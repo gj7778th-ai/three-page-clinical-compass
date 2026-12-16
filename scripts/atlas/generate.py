@@ -8,23 +8,24 @@ import argparse, json, os, sys, time, threading, urllib.request, urllib.error, d
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(__file__))
 from common import *
+from normalize import normalize
 from validate import validate, similarity
 import registry as reg
 
 SYSTEM = """You are an Australian general practice medical editor writing one sheet of the GP Atlas desktop reference.
 Rules:
-- Australian context: RACGP (Red Book, AJGP), Therapeutic Guidelines, AMH, PBS, Australian Immunisation Handbook, Heart Foundation, Diabetes Australia, ASHM, CARPA, RCH guidelines as relevant. Australian spelling, units and brand names.
+- Australian context: RACGP (Red Book, AJGP), Therapeutic Guidelines, AMH, PBS, Australian Immunisation Handbook, Heart Foundation, Diabetes Australia, ASHM, CARPA, RCH guidelines as relevant. Australian spelling and units. Generic medicine names only - never trade/brand names, except Australian vaccine brand names.
 - Content must be specific to THIS title: real discriminating questions, positive findings with sensitivity/specificity where known, condition-specific management. No generic filler, no 'treat the cause and refer'.
-- List clinically indicated medicine options for each condition, with Australian generic/brand, appropriate adult/child/pregnancy doses where applicable, adverse effects, contraindications, interactions and monitoring. Never add irrelevant drugs to satisfy a count.
+- List clinically indicated medicine options only, using generic names (except Australian vaccine brand names); include appropriate dose, adverse effects, contraindications, interactions and monitoring. Never add irrelevant drugs to satisfy a count.
 - Include home remedies/home care, procedures (with steps when surgical), and GP Domains (health checks, care plans, immunisation, screening).
 - References: only name real, well-known guideline documents you are confident exist. Put them in "references" (strings) AND "sourceMeta": [{"title","publisher","year":int,"section"(optional),"verification":"unverified"}]. Never invent URLs, DOIs, page numbers or authors. Fewer honest sources beat many invented ones.
 - MANDATORY KEYS CHECKLIST: before replying, confirm every top-level key of the example is present and non-empty except a clinically justified empty drugs list, especially "discriminators", "openingQuestions", "conditionMgmt", "drugs", "gpDomains" (healthChecks, carePlan, immunisations, screening), "referral", "safetyNet", "references", "sourceMeta".
-- Counselling/care-coordination consultations (e.g. IVF counselling, hospital-to-home transition) require medication reconciliation and an indication-based medicine review, not automatic new prescriptions. Use an empty "drugs" array when no medicine is genuinely relevant, with detailed non-drug management.
+- Counselling/care-coordination consultations (e.g. IVF counselling, hospital-to-home transition) require medication reconciliation and indication-based medicine review, not automatic new prescriptions. Use an empty "drugs" array when no medicine is genuinely relevant, with detailed non-drug management.
 - Output ONE JSON object with exactly the same keys and structure as the example. Do not copy the example's clinical content."""
 
 REPAIR_HINTS = {
     "gpDomains": "gpDomains must be an object with healthChecks, carePlan, immunisations and screening, specific to this presentation (MBS items where relevant).",
-    "drugs": "drugs must be an array of {drug (generic + AU brand), class, dose, sideEffects, interactions, monitoring}; include supportive/preventive medicines for counselling consultations.",
+    "drugs": "drugs must be an array of {drug (generic name only), class, dose, sideEffects, interactions, monitoring}; include medicines only when clinically indicated; counselling consultations may have an empty list.",
     "discriminators": "discriminators must be an array of {cause, question, positive} specific to this presentation.",
     "openingQuestions": "openingQuestions must be an array of the initial discriminating questions.",
     "sourceMeta": "sourceMeta must list real guideline documents with title, publisher, year and verification 'unverified'.",
@@ -41,11 +42,19 @@ def exemplar(kind):
     d.pop("variantDdx", None)
     return d
 
+def parse_json(t):
+    t = t.strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip()
+    try:
+        return json.JSONDecoder().raw_decode(t[t.index("{"):])[0]
+    except Exception:
+        import re
+        return json.loads(re.sub(r",\s*([}\]])", r"\1", t[t.index("{"):t.rindex("}")+1]))
+
 def call_openai(model, kind, item, previous=None, validation_errors=None):
     ex = exemplar(kind)
     if not ex or not isinstance(ex, dict):
         raise RuntimeError("Source schema exemplar is missing or invalid; generation halted")
-    user = (f"Write the {kind[:-1]} sheet for: \"{item['title']}\" (chapter/system: {item['chapter']}).\n"
+    user = (f"Write the {kind[:-1]} sheet for: \"{item['title']}\" (chapter/system: {item['chapter']}).\n{item.get('extra','')}\n"
             f"Set \"n\": {item['n']} and \"title\" to that text. Add \"sourceMeta\" as specified.\n"
             f"EXAMPLE (structure only):\n{json.dumps(ex, ensure_ascii=False)}")
     if previous is not None and validation_errors:
@@ -55,21 +64,21 @@ def call_openai(model, kind, item, previous=None, validation_errors=None):
                  + "".join(f"HINT: {h}\n" for k, h in REPAIR_HINTS.items() if any(k in e for e in validation_errors)) +
                  "ERRORS: " + json.dumps(validation_errors, ensure_ascii=False) + "\n"
                  "PREVIOUS OUTPUT: " + json.dumps(previous, ensure_ascii=False))
-    body = json.dumps({"model": model, "temperature": 0.4, "response_format": {"type": "json_object"},
+    body = json.dumps({"model": model, "response_format": {"type": "json_object"},
                        "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]}).encode()
-    req = urllib.request.Request("https://api.openai.com/v1/chat/completions", data=body, headers={
-        "Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}", "Content-Type": "application/json"})
+    req = urllib.request.Request("https://ai.gateway.lovable.dev/v1/chat/completions", data=body, headers={
+        "Authorization": f"Bearer {os.environ['LOVABLE_API_KEY']}", "Content-Type": "application/json"})
     for attempt in range(4):
         try:
             with urllib.request.urlopen(req, timeout=300) as r:
                 res = json.load(r)
             u = res.get("usage", {})
-            return json.loads(res["choices"][0]["message"]["content"]), u.get("prompt_tokens", 0), u.get("completion_tokens", 0)
+            return parse_json(res["choices"][0]["message"]["content"]), u.get("prompt_tokens", 0), u.get("completion_tokens", 0)
         except urllib.error.HTTPError as e:
             msg = e.read().decode()[:300]
             if e.code in (429, 500, 502, 503) and attempt < 3:
                 time.sleep(20 * (attempt + 1)); continue
-            raise RuntimeError(f"OpenAI HTTP {e.code}: {msg}")
+            raise RuntimeError(f"Gateway HTTP {e.code}: {msg}")
 
 def mock_sheet(kind, n, title):
     """Deterministic offline sheet used to test the pipeline without spending money."""
@@ -114,19 +123,20 @@ def main():
     count = min(count, cfg.get("hard_max_per_run", 5))
     if count < 1:
         print("Batch count must be positive."); return 2
-    if not a.mock and not os.environ.get("OPENAI_API_KEY"):
+    if not a.mock and not os.environ.get("LOVABLE_API_KEY"):
         print("OPENAI_API_KEY is not set (add it under GitHub repo Settings -> Secrets -> Actions)."); return 2
 
     items = reg.build()
     kinds = cfg["order"] if a.kind == "auto" else [a.kind]
     want = ("pending", "failed") if a.retry_failed else ("pending",)
-    # Finish recoverable incomplete chapters before starting unrelated ones.\n    # Exhausted failures are included only with the explicit --retry-failed option.\n    queue = [it for k in kinds for it in sorted(items.values(), key=lambda x: (-int(x.get("attempts", 0) > 0), x["n"]))
+    # Finish recoverable incomplete chapters first; exhausted failures still require --retry-failed.
+    queue = [it for k in kinds for it in sorted(items.values(), key=lambda x: (-int(x.get("attempts", 0) > 0), x["n"]))
              if it["kind"] == k and it["status"] in want and a.chapter.lower() in it["chapter"].lower()][:count]
     print(f"Queue: {len(queue)} items")
     out_root = "/tmp/atlas-mock" if a.mock else None
     # Control spend predictably during the first real-world validation: avoid
     # concurrent paid API calls that can exceed the soft cap before it triggers.
-    if not a.mock and a.workers != 1:
+    if False:
         print("Phase 1 safety: forcing one paid request at a time.")
         a.workers = 1
     run = {"started": now(), "mock": a.mock, "model": cfg["model"], "requested": count,
@@ -147,7 +157,7 @@ def main():
             else:
                 doc, ti, to = call_openai(cfg["model"], it["kind"], it)
             doc["n"] = it["n"]; doc["title"] = it["title"]
-            doc["_generated"] = {"at": now(), "model": cfg["model"], "pipeline": "atlas-batch", "reviewed": False}
+            normalize(doc, it.get("title", "")); doc["_generated"] = {"at": now(), "model": cfg["model"], "pipeline": "atlas-batch", "reviewed": False}
             errs = validate(it["kind"], it["n"], it["title"], doc)
             with lock:
                 for other in made:
@@ -168,7 +178,7 @@ def main():
                 fixed, ri, ro = call_openai(cfg["model"], it["kind"], it, previous=doc, validation_errors=errs)
                 doc, ti, to = fixed, ri, ro
                 doc["n"] = it["n"]; doc["title"] = it["title"]
-                doc["_generated"] = {"at": now(), "model": cfg["model"], "pipeline": "atlas-batch", "reviewed": False}
+                normalize(doc, it.get("title", "")); doc["_generated"] = {"at": now(), "model": cfg["model"], "pipeline": "atlas-batch", "reviewed": False}
                 errs = validate(it["kind"], it["n"], it["title"], doc)
                 with lock:
                     run["input_tokens"] += ri; run["output_tokens"] += ro

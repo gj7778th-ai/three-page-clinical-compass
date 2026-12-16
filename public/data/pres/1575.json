@@ -1,0 +1,1096 @@
+{
+ "id": "p-1575",
+ "number": 1575,
+ "n": 1575,
+ "title": "I need to arrange safe care during a practice emergency, system outage or temporary",
+ "shortTitle": "Practice Emergency / Outage Care",
+ "subtitle": "Business continuity, triage, medication safety, and risk mitigation during practice disruption",
+ "objectives": [
+  "Recognise when a practice disruption requires emergency procedures, escalation, or diversion of patients",
+  "Identify which patients can be safely managed in an outage and which need urgent face-to-face or hospital care",
+  "Maintain safe prescribing, pathology, imaging, communication, and documentation when usual systems are unavailable",
+  "Use practice emergency plans, downtime workflows, and clinical governance processes to reduce patient harm",
+  "Coordinate continuity of care, including discharge planning, medication reconciliation, and follow-up after service restoration"
+ ],
+ "presentation": "I need to arrange safe care during a practice emergency, system outage or temporary",
+ "discriminators": [
+  {
+   "cause": "Life-threatening emergency",
+   "question": "Is anyone currently collapsing, severely short of breath, having chest pain, seizure, severe bleeding, or anaphylaxis?",
+   "positive": "Immediate instability or rapidly worsening symptoms",
+   "followUp": "Call 000, start first aid/resuscitation, use emergency equipment, and document time and actions"
+  },
+  {
+   "cause": "Need for unsafe improvisation",
+   "question": "Can we safely verify the patient’s identity, allergies, current medicines, pregnancy status, and key history without the usual record?",
+   "positive": "Important information is unavailable and the presentation is urgent or high risk",
+   "followUp": "Defer non-urgent care, use paper downtime systems, contact pharmacy/carer, or transfer if required"
+  },
+  {
+   "cause": "Medication safety risk",
+   "question": "Is the patient on insulin, sulfonylureas, anticoagulants, opioids, anticonvulsants, or other high-risk medicines?",
+   "positive": "High-risk medicines with uncertain dose or recent changes",
+   "followUp": "Reconcile medicines before prescribing, avoid duplicate therapy, and give only short verified supply if needed"
+  },
+  {
+   "cause": "Cyber or data integrity incident",
+   "question": "Do we suspect ransomware, unauthorised access, data corruption, or loss of trust in the electronic record?",
+   "positive": "Unexpected logouts, inaccessible records, altered data, or locked systems",
+   "followUp": "Restrict access, preserve evidence, notify leadership, and follow cyber incident procedures"
+  },
+  {
+   "cause": "Building or environmental emergency",
+   "question": "Is the practice unsafe because of fire, smoke, flood, power failure, heat, gas leak, or evacuation?",
+   "positive": "Unsafe environment or loss of essential facilities",
+   "followUp": "Stop routine care, evacuate or relocate as directed, and transfer patients as needed"
+  },
+  {
+   "cause": "Temporary service disruption",
+   "question": "Is this a contained outage affecting phones, internet, printers, pathology, or software but the patient is clinically stable?",
+   "positive": "Stable patient and workable paper processes",
+   "followUp": "Proceed with limited essential care, document manually, and arrange follow-up when systems return"
+  }
+ ],
+ "openingQuestions": [
+  {
+   "patientSays": "The practice has lost power / computers / phones. What do I do now?",
+   "ask": "What systems are affected, when did the outage start, and is the building itself safe? Are there patients currently in the waiting room, on oxygen, needing urgent scripts, or waiting for results?",
+   "pointsTo": "Defines whether this is a contained downtime event or a broader emergency requiring evacuation/diversion and immediate escalation. [National Safety and Quality Health Service Standards; RACGP practice management resources]"
+  },
+  {
+   "patientSays": "I’m unwell and the clinic seems to be in emergency mode.",
+   "ask": "Do you have chest pain, severe breathlessness, fainting, seizure, heavy bleeding, or a severe allergic reaction?",
+   "pointsTo": "Life-threatening presentations must override downtime processes and trigger emergency response. [Therapeutic Guidelines: Emergencies]"
+  },
+  {
+   "patientSays": "I need my medicines but the computer record isn’t available.",
+   "ask": "What medicines do you take, what doses, when was your last dose, and do you have a medication list, blister pack, discharge summary, or your pharmacist’s details?",
+   "pointsTo": "Medication reconciliation and safe short-term supply decisions depend on verifying the regimen, especially for high-risk medicines. [Australian Medicines Handbook; RACGP standards for medication safety]"
+  },
+  {
+   "patientSays": "I have an appointment but staff say the system is down.",
+   "ask": "Is your problem urgent today, or can it wait until tomorrow? Have your symptoms changed, and do you have any red-flag symptoms such as fever, confusion, breathing difficulty, or severe pain?",
+   "pointsTo": "Separates urgent care from low-risk care that can be deferred while paper workflows are used. [RACGP business continuity guidance]"
+  },
+  {
+   "patientSays": "We’re worried this is a cyber incident.",
+   "ask": "Have records disappeared, been altered, or become inaccessible unexpectedly? Are staff locked out, seeing suspicious messages, or unable to trust the data?",
+   "pointsTo": "Potential data integrity compromise should be managed as a cyber incident with restricted access and incident preservation. [Australian Digital Health Agency guidance]"
+  }
+ ],
+ "triage": {
+  "abcde": [
+   {
+    "letter": "A",
+    "label": "Airway",
+    "detail": "Any patient with airway compromise, angioedema, anaphylaxis, severe facial swelling, or reduced consciousness needs emergency response and ambulance transfer."
+   },
+   {
+    "letter": "B",
+    "label": "Breathing",
+    "detail": "Respiratory distress, cyanosis, wheeze unresponsive to initial treatment, oxygen saturation persistently low, or severe asthma/COPD symptoms require urgent escalation."
+   },
+   {
+    "letter": "C",
+    "label": "Circulation",
+    "detail": "Shock, syncope, chest pain, severe haemorrhage, major dehydration, or suspected sepsis require immediate emergency response and monitoring."
+   },
+   {
+    "letter": "D",
+    "label": "Disability",
+    "detail": "Acute confusion, seizure, stroke symptoms, severe hypoglycaemia, or reduced GCS require urgent assessment and transfer."
+   },
+   {
+    "letter": "E",
+    "label": "Exposure",
+    "detail": "Major trauma, burns, severe rash with mucosal involvement, or limb-threatening infection require emergency care and clear documentation of treatments given."
+   }
+  ],
+  "call000": [
+   "Any patient with chest pain suggestive of acute coronary syndrome, stroke symptoms, anaphylaxis, severe breathlessness, seizures, or collapse during a practice outage",
+   "Failure of essential systems during a life-threatening presentation where safe monitoring, oxygen, suction, or emergency medicines cannot be reliably provided",
+   "Evacuation, fire, gas leak, flood, structural damage, or other practice emergency with risk to patients or staff",
+   "Suspected sepsis, major bleeding, or head injury when transfer is needed and in-practice observation is unsafe",
+   "Any patient requiring emergency department care that cannot be safely delayed until systems are restored"
+  ]
+ },
+ "history": {
+  "mnemonic": "OUTAGE",
+  "items": [
+   {
+    "letter": "O",
+    "label": "Onset",
+    "detail": "What happened, and when did the outage or emergency start? Which systems are affected: power, internet, phones, pathology, prescribing, records, or building access?"
+   },
+   {
+    "letter": "U",
+    "label": "Urgency",
+    "detail": "What is the immediate clinical risk? Is anyone currently unwell, bleeding, short of breath, confused, or deteriorating?"
+   },
+   {
+    "letter": "T",
+    "label": "Treatment already given",
+    "detail": "What care has already been provided today, including medicines, injections, dressings, oxygen, fluids, or written advice?"
+   },
+   {
+    "letter": "A",
+    "label": "Access to records",
+    "detail": "Do we have enough information to treat safely without the electronic record? Does the patient have a paper list, shared health summary, My Health Record printout, or medication list?"
+   },
+   {
+    "letter": "G",
+    "label": "Go/no-go decisions",
+    "detail": "Can this problem wait until systems return, or does the patient need transfer, same-day review, or a paper-based workaround now?"
+   },
+   {
+    "letter": "E",
+    "label": "Escalation contacts",
+    "detail": "Who can be contacted if needed: practice owner, medical director, nurse lead, IT support, pathology provider, local hospital, ambulance, or after-hours service?"
+   }
+  ]
+ },
+ "riskFactors": [
+  {
+   "group": "Clinical",
+   "detail": "Polypharmacy, insulin or sulfonylurea use, anticoagulants, opioids, anticonvulsants, or patients at risk of sudden deterioration."
+  },
+  {
+   "group": "Operational",
+   "detail": "Single-site practices, no backup phone/internet, no paper downtime forms, no recent outage drill, or limited staff on site."
+  },
+  {
+   "group": "Population",
+   "detail": "Children, frail older adults, cognitive impairment, non-English speaking patients, and people with low health literacy or no reliable phone access."
+  },
+  {
+   "group": "Security",
+   "detail": "Cyber incident, ransomware, compromised accounts, or uncertain data integrity requiring restricted access and careful documentation."
+  },
+  {
+   "group": "Environmental",
+   "detail": "Power failure, heat wave, flood, fire, smoke, contamination, or building access disruption."
+  }
+ ],
+ "examination": [
+  {
+   "area": "First look",
+   "detail": "Check if the patient appears unwell, distressed, confused, dyspnoeic, pale, sweaty, or unable to wait."
+  },
+  {
+   "area": "Vitals",
+   "detail": "Blood pressure, pulse, respiratory rate, temperature, SpO2, and capillary BGL where clinically indicated."
+  },
+  {
+   "area": "Mental state",
+   "detail": "Assess orientation, agitation, delirium, intoxication, self-harm risk, and ability to understand temporary care limitations."
+  },
+  {
+   "area": "Targeted exam",
+   "detail": "Perform only essential examination needed to make a safe disposition decision during outage conditions."
+  },
+  {
+   "area": "Environment",
+   "detail": "Assess immediate hazards: fire, smoke, wet floors, unsafe equipment, poor lighting, or inadequate infection control conditions."
+  }
+ ],
+ "investigations": [
+  {
+   "test": "Point-of-care tests",
+   "detail": "Use available bedside tests only if results can be acted on safely: capillary BGL, urine dipstick, pregnancy test, INR if service available, pulse oximetry."
+  },
+  {
+   "test": "Paper-based alternatives",
+   "detail": "Use paper forms for pathology, imaging, referrals, and consent if electronic systems are unavailable; record time, reason, and clinician name."
+  },
+  {
+   "test": "Clinical record check",
+   "detail": "Verify allergies, medicines, anticoagulation, insulin use, pregnancy, and advance care directives from printed or accessible backup sources."
+  },
+  {
+   "test": "Post-incident audit",
+   "detail": "Review outage logs, prescribing errors, delayed follow-up, missed results, and incident reports after service restoration."
+  }
+ ],
+ "riskTool": {
+  "name": "Practice outage safety check",
+  "columns": [
+   "Domain",
+   "Question",
+   "Action"
+  ],
+  "rows": [
+   [
+    "Clinical urgency",
+    "Can this patient safely wait until systems are restored?",
+    "If no, escalate to same-day review, ambulance, or ED."
+   ],
+   [
+    "Information availability",
+    "Do we know allergies, current medicines, and relevant history?",
+    "If no, minimise risk, use backups, confirm with patient/carer/pharmacy."
+   ],
+   [
+    "Staffing and equipment",
+    "Do we have enough staff, oxygen, suction, emergency medicines, and lighting?",
+    "If no, limit to essential care or divert patients."
+   ],
+   [
+    "Documentation",
+    "Can we record care contemporaneously on paper or local downtime system?",
+    "If no, defer non-urgent care and create a retrospective entry immediately after restoration."
+   ]
+  ],
+  "actions": [
+   {
+    "band": "Unsafe to continue",
+    "action": "Stop routine consultations, activate emergency response, and divert patients to ED/other services."
+   },
+   {
+    "band": "Conditional continuation",
+    "action": "Continue only low-risk, time-limited care using paper downtime processes and clear recall arrangements."
+   },
+   {
+    "band": "Safe to continue",
+    "action": "Proceed with essential care, document manually, and reconcile records when systems return."
+   }
+  ]
+ },
+ "pathway": [
+  "Activate the practice emergency or downtime plan as soon as disruption is identified.",
+  "Allocate a single clinician or team lead to triage patients, maintain communication, and coordinate escalation.",
+  "Separate emergency care from routine care; defer non-urgent appointments, scripts, results, and administrative tasks.",
+  "Use paper downtime packs: encounter notes, prescription pads, referral forms, pathology requests, consent forms, and incident logs.",
+  "Confirm patient identity, allergies, current medicines, pregnancy status, and key risks before any treatment or prescription.",
+  "Document contemporaneously on paper with date, time, clinician, advice given, medicines supplied, and follow-up plan.",
+  "When systems return, reconcile all paper notes into the medical record, check for missed results, and notify affected patients.",
+  "Complete a post-incident review, report near misses, and update the business continuity plan."
+ ],
+ "differentials": {
+  "common": [
+   "Power outage or internet failure",
+   "Electronic medical record or cloud service downtime",
+   "Telephone or messaging outage",
+   "Printer/scanner failure",
+   "Staff shortage due to illness or emergency",
+   "Cyber incident without confirmed data loss"
+  ],
+  "lessCommon": [
+   "Pathology or imaging provider outage",
+   "Building access failure or key security failure",
+   "Water supply failure affecting infection control",
+   "Generator failure",
+   "Heat-related practice closure",
+   "Local disaster causing surges in patient demand"
+  ],
+  "rare": [
+   "Ransomware with data integrity compromise",
+   "Fire, flood, or structural damage requiring evacuation",
+   "Chemical spill or contamination of the premises",
+   "Major civil emergency requiring prolonged service suspension"
+  ]
+ },
+ "conditionMgmt": [
+  {
+   "condition": "Routine care can be deferred safely",
+   "medicines": "No new medicines unless clinically necessary; continue essential chronic medicines if supply and verification are reliable.",
+   "sideEffects": "Risks are from medication error, duplication, omission, or incorrect dose if records are incomplete.",
+   "contraindications": "Do not initiate new high-risk medicines without verified history, allergies, and monitoring capacity.",
+   "monitoring": "Review after system restoration for missed results, recalls, and medication reconciliation."
+  },
+  {
+   "condition": "Pain or fever during outage",
+   "medicines": "Paracetamol 500 mg to 1 g orally every 4-6 hours as required; maximum 4 g/day in adults. Ibuprofen 200-400 mg orally every 6-8 hours as required with food if no contraindications.",
+   "sideEffects": "Paracetamol overdose; ibuprofen dyspepsia, renal injury, fluid retention, hypertension.",
+   "contraindications": "Avoid ibuprofen in CKD, peptic ulcer disease, anticoagulation, dehydration, or late pregnancy.",
+   "monitoring": "Check symptom response and renal/GI risk if use continues."
+  },
+  {
+   "condition": "Hypoglycaemia",
+   "medicines": "Oral glucose 15 g if awake and able to swallow; glucagon 1 mg IM/SC for severe hypoglycaemia when IV access is unavailable; IV glucose in monitored settings if available.",
+   "sideEffects": "Nausea, vomiting; rebound hyperglycaemia.",
+   "contraindications": "Do not give orally if reduced consciousness or aspiration risk.",
+   "monitoring": "Repeat BGL after 15 minutes and reassess cause; review insulin/sulfonylurea dosing."
+  },
+  {
+   "condition": "Anaphylaxis",
+   "medicines": "Adrenaline 500 micrograms IM (0.5 mL of 1:1000) in adults; children 10 micrograms/kg IM up to 500 micrograms. Repeat every 5 minutes if needed. Add oxygen, bronchodilator, and antihistamine after adrenaline.",
+   "sideEffects": "Tachycardia, tremor, pallor, arrhythmia.",
+   "contraindications": "No absolute contraindication in anaphylaxis.",
+   "monitoring": "Observe for biphasic reaction and arrange ambulance transfer."
+  },
+  {
+   "condition": "Asthma/COPD exacerbation",
+   "medicines": "Salbutamol 4-12 puffs via spacer, repeated as needed; prednisolone 37.5-50 mg orally daily for 5 days in adults; ipratropium bromide 4-8 puffs via spacer or nebules if severe; oxygen titrated to target saturation.",
+   "sideEffects": "Tachycardia, tremor, hyperglycaemia, agitation.",
+   "contraindications": "Use caution with severe tachyarrhythmia; follow asthma/COPD action plans.",
+   "monitoring": "SpO2, respiratory effort, peak flow if available, and need for transfer."
+  },
+  {
+   "condition": "Seizure",
+   "medicines": "If prolonged seizure or cluster and no immediate transfer: midazolam buccal or intranasal 10 mg adult; diazepam rectal 0.2-0.5 mg/kg child when appropriate and available.",
+   "sideEffects": "Sedation, respiratory depression.",
+   "contraindications": "Use caution with respiratory compromise.",
+   "monitoring": "Airway, breathing, glucose, and ambulance transfer if seizure not rapidly resolving."
+  },
+  {
+   "condition": "Medication reconciliation after outage",
+   "medicines": "Continue the patient’s usual medicines only after verification; provide short interim supply when clinically safe and legally documented.",
+   "sideEffects": "Omission or duplication if lists are inaccurate.",
+   "contraindications": "Avoid issuing unfamiliar high-risk medicines without checking current regimen and indications.",
+   "monitoring": "Compare paper notes with pharmacy, patient list, and later electronic record; document discrepancies."
+  }
+ ],
+ "chronicPrevention": [
+  "Maintain a written business continuity plan with clinical, administrative, IT, and evacuation procedures.",
+  "Keep downtime packs stocked: paper notes, scripts, referrals, labels, pens, emergency contacts, and consent forms.",
+  "Test backup phone lines, generator capacity, internet failover, and data restoration processes regularly.",
+  "Train all staff in triage, paper documentation, emergency medicines access, and escalation pathways.",
+  "Maintain current medication and allergy summary access for high-risk patients and planned recalls.",
+  "Use cyber hygiene: MFA, password governance, software updates, backups, and restricted access to sensitive systems."
+ ],
+ "drugs": [
+  {
+   "drug": "Paracetamol (paracetamol)",
+   "class": "Analgesic/antipyretic",
+   "indication": "Mild pain or fever during outage",
+   "dose": "Adults 500 mg to 1 g orally every 4-6 hours as required; maximum 4 g/day. Children 15 mg/kg per dose every 4-6 hours as required.",
+   "sideEffects": "Generally well tolerated; overdose can cause hepatotoxicity.",
+   "contraindications": "Severe hepatic impairment or active overdose.",
+   "interactions": "Warfarin with regular use may increase INR.",
+   "monitoring": "Total daily dose, liver risk, and duplication with combination products.",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Ibuprofen (ibuprofen)",
+   "class": "NSAID",
+   "indication": "Pain or inflammation when appropriate",
+   "dose": "Adults 200-400 mg orally every 6-8 hours as required; use lowest effective dose for shortest duration. Children 5-10 mg/kg per dose every 6-8 hours as required.",
+   "sideEffects": "Dyspepsia, GI bleeding, renal impairment, fluid retention, bronchospasm in aspirin-sensitive asthma.",
+   "contraindications": "CKD, peptic ulcer disease, active bleeding, dehydration, severe heart failure, third trimester pregnancy.",
+   "interactions": "Anticoagulants, ACE inhibitors/ARBs, diuretics, lithium, methotrexate.",
+   "monitoring": "Renal function and GI/cardiovascular risk if ongoing use.",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Salbutamol (salbutamol)",
+   "class": "Short-acting beta2 agonist",
+   "indication": "Asthma or bronchospasm",
+   "dose": "4-12 puffs via spacer, repeated as needed; nebulised dosing if equipment available and clinically indicated.",
+   "sideEffects": "Tremor, tachycardia, hypokalaemia.",
+   "contraindications": "Caution in tachyarrhythmia.",
+   "interactions": "Beta-blockers may antagonise effect; excess sympathomimetic exposure increases adverse effects.",
+   "monitoring": "Clinical response, heart rate, and potassium if high doses used.",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Prednisolone (prednisolone)",
+   "class": "Systemic corticosteroid",
+   "indication": "Asthma/COPD exacerbation, severe inflammatory flare",
+   "dose": "Adults 37.5-50 mg orally daily for 5 days in asthma exacerbation; COPD regimens vary by severity and local guideline.",
+   "sideEffects": "Mood change, insomnia, hyperglycaemia, fluid retention, dyspepsia.",
+   "contraindications": "Systemic fungal infection; caution in uncontrolled diabetes or severe infection.",
+   "interactions": "NSAIDs increase GI risk; may worsen glycaemic control.",
+   "monitoring": "Symptoms, glucose if diabetes, and duration of use.",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Adrenaline (epinephrine)",
+   "class": "Sympathomimetic",
+   "indication": "Anaphylaxis",
+   "dose": "Adults 500 micrograms IM (0.5 mL of 1:1000) into lateral thigh; children 10 micrograms/kg IM up to 500 micrograms.",
+   "sideEffects": "Tachycardia, tremor, anxiety, pallor, arrhythmia.",
+   "contraindications": "No absolute contraindication in anaphylaxis.",
+   "interactions": "Beta-blockers may reduce response; caution with MAOIs and tricyclics but do not withhold adrenaline.",
+   "monitoring": "Repeat vitals, response, and transfer to ED.",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Glucagon (glucagon)",
+   "class": "Hyperglycaemia agent",
+   "indication": "Severe hypoglycaemia when oral glucose not possible and IV access unavailable",
+   "dose": "Adults 1 mg IM/SC; children 0.5 mg if <25 kg, 1 mg if ≥25 kg.",
+   "sideEffects": "Nausea, vomiting, transient hyperglycaemia.",
+   "contraindications": "Phaeochromocytoma, insulinoma.",
+   "interactions": "May be less effective if glycogen depleted (starvation, alcohol).",
+   "monitoring": "BGL recovery and recurrence.",
+   "pbs": "PBS General"
+  },
+  {
+   "drug": "Midazolam (midazolam)",
+   "class": "Benzodiazepine",
+   "indication": "Prolonged seizure requiring prehospital rescue treatment",
+   "dose": "Buccal/intranasal 10 mg adult; paediatric dose per weight and local protocol.",
+   "sideEffects": "Sedation, respiratory depression, hypotension.",
+   "contraindications": "Severe respiratory depression without airway support.",
+   "interactions": "Opioids and other sedatives increase CNS depression.",
+   "monitoring": "Airway, breathing, and need for transfer.",
+   "pbs": "PBS General"
+  }
+ ],
+ "interactionAlerts": [
+  "New or repeated prescribing during outage increases risk of duplicate therapy, allergy omission, and dosing errors.",
+  "NSAIDs plus ACE inhibitors/ARBs plus diuretics increase acute kidney injury risk, especially if dehydrated.",
+  "Glucagon may be less effective in alcohol-related or starvation-related hypoglycaemia.",
+  "Sedatives such as midazolam plus opioids increase respiratory depression risk.",
+  "System restoration can reveal duplicated pathology results, missed urgent recalls, or conflicting medication lists requiring reconciliation."
+ ],
+ "specialPopulations": [
+  {
+   "group": "Children",
+   "advice": "Use weight-based dosing, child-specific downtime forms, and guardian contact details. Escalate earlier if the child is unwell because deterioration can be rapid."
+  },
+  {
+   "group": "Pregnancy",
+   "advice": "Avoid unnecessary medication changes; confirm gestational age and obstetric team contact details. Maintain access to prenatal vitamins if ongoing care is disrupted."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Higher risk of delirium, medication misadventure, dehydration, and loss of support services if an outage delays care."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Use culturally safe communication, involve family/support people as appropriate, and ensure continuity with the usual care team and community services."
+  },
+  {
+   "group": "Disability or cognitive impairment",
+   "advice": "Use carers, interpreters, accessible communication, and documented substitute decision-maker details if available."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Prioritise assessment if feeding is poor, breathing is abnormal or the infant is unusually sleepy; deterioration can be rapid. Maintain safe feeding and temperature control during disruptions."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess the young person’s capacity to consent and involve a parent or support person as appropriate. Preserve confidentiality when using temporary records or alternative contact methods."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Plan for longer transfer times and loss of phone or internet access; agree on an alternative communication method and escalation pathway with local emergency services. Check continuity of essential medicines and arrange transport early when urgent assessment is needed."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person’s affirmed name and pronouns, and protect sensitive information when sharing temporary records or contacting support people. Avoid interrupting established care, including gender-affirming treatment, where possible."
+  }
+ ],
+ "patientEducation": [
+  "Explain that safety comes first and some non-urgent care may be delayed until accurate records are available.",
+  "Ask patients to bring their own medication list, discharge summary, insulin chart, or asthma action plan if they re-attend.",
+  "Tell patients how to contact the practice once systems are restored and how urgent results will be communicated.",
+  "Advise what to do if symptoms worsen, including after-hours services and emergency care.",
+  "Encourage keeping a current medicines list and emergency contact details on paper or in a phone note."
+ ],
+ "homeRemedies": [
+  "Keep a current paper list of medicines, allergies, and emergency contacts at home.",
+  "Store a copy of discharge summaries, action plans, and care directives in a visible place or with a carer.",
+  "Have a charged phone, backup charger, and a written list of after-hours and emergency contacts.",
+  "For chronic conditions, keep an emergency supply plan agreed with the usual GP and pharmacist."
+ ],
+ "homeCare": [
+  "If the practice advises delay, monitor symptoms at home only if the condition is clearly low risk and return precautions are understood.",
+  "Use the patient’s usual action plan for asthma, diabetes, or epilepsy if available.",
+  "Bring all medicines to the next review for reconciliation.",
+  "Seek help sooner if symptoms change rather than waiting for systems to be restored."
+ ],
+ "procedures": [
+  {
+   "procedure": "Practice downtime triage",
+   "indication": "To sort urgent from non-urgent presentations when electronic systems are unavailable",
+   "steps": [
+    "Assign a lead clinician and one documenter",
+    "Rapidly assess ABCDE and immediate risk",
+    "Use a paper encounter sheet and issue a manual identifier",
+    "Decide: treat now, defer, or transfer",
+    "Record time, advice, and follow-up manually"
+   ]
+  },
+  {
+   "procedure": "Medication reconciliation after outage",
+   "indication": "To identify missed, duplicated, or incorrect medicines after temporary disruption",
+   "steps": [
+    "Compare paper notes, discharge papers, patient-carried lists, and pharmacy information",
+    "Check allergies and adverse drug reactions",
+    "Update the electronic record item by item",
+    "Contact the patient if a significant discrepancy or safety issue is identified",
+    "Document who completed reconciliation and when"
+   ]
+  },
+  {
+   "procedure": "Emergency evacuation and patient relocation",
+   "indication": "Fire, flood, structural damage, gas leak, or other unsafe premises",
+   "steps": [
+    "Activate evacuation alarm/procedure",
+    "Take emergency phone, paper triage list, and essential medicines only if safe",
+    "Move patients to the nominated assembly point",
+    "Hand over urgent cases to ambulance or receiving service",
+    "Complete headcount and incident log"
+   ]
+  }
+ ],
+ "followUp": [
+  "Book a post-outage review for patients whose care was delayed, changed, or incompletely documented.",
+  "Recheck high-risk prescriptions, pathology follow-up, and referrals once systems are restored.",
+  "Audit all emergency calls, transfers, and incident reports after the event.",
+  "Debrief staff and update the continuity plan, phone tree, and downtime pack based on lessons learned."
+ ],
+ "referral": [
+  {
+   "specialist": "Ambulance / ED",
+   "when": "Any life-threatening presentation, need for monitored transfer, or inability to provide safe in-practice treatment."
+  },
+  {
+   "specialist": "Practice manager / IT support",
+   "when": "System outage, cyber incident, or infrastructure failure requiring continuity actions and restoration planning."
+  },
+  {
+   "specialist": "Local hospital or after-hours service",
+   "when": "Patient needs urgent care that cannot wait for restoration of systems or safe review next day."
+  },
+  {
+   "specialist": "Pharmacist",
+   "when": "Medication reconciliation, emergency supply advice, dose verification, or review of high-risk medicines."
+  },
+  {
+   "specialist": "Clinical governance lead / insurer",
+   "when": "Serious incident, medication error, near miss, or suspected reportable breach requiring formal review."
+  }
+ ],
+ "safetyNet": [
+  "Seek immediate emergency care if the patient deteriorates, collapses, has chest pain, stroke symptoms, severe breathlessness, or anaphylaxis.",
+  "Escalate if you cannot safely confirm medicines, allergies, or recent treatment and the problem is clinically urgent.",
+  "Return or contact the practice urgently if results were pending during the outage and symptoms worsen or new red flags occur."
+ ],
+ "gpDomains": {
+  "healthChecks": [
+   "Periodic review of practice emergency and business continuity plans as part of clinical governance",
+   "Medication safety reviews for patients on high-risk medicines who may be affected by service disruption"
+  ],
+  "carePlan": [
+   "Chronic disease management plans should include updated contact pathways, scripts, and contingency arrangements for recalls and results",
+   "Mental health care plans may be needed if the outage or emergency has caused significant distress, anxiety, or trauma"
+  ],
+  "immunisations": [
+   "Ensure staff are up to date with influenza, COVID-19, and other workplace-recommended immunisations as relevant to maintaining workforce continuity",
+   "Document vaccines administered during downtime and reconcile when systems return"
+  ],
+  "screening": [
+   "Recall and screening programs must be paused or paper-tracked so that overdue results are not lost during outage",
+   "After restoration, reconcile pathology and imaging follow-up for cancer and chronic disease screening"
+  ],
+  "gpAids": [
+   "Practice emergency contact tree",
+   "Downtime paper encounter form",
+   "Incident reporting form",
+   "Medication reconciliation checklist",
+   "Patient emergency contact list"
+  ],
+  "populationHealth": [
+   "Maintain registers for frail older adults, insulin-treated diabetes, anticoagulation, and complex care patients who may need proactive contact during outages",
+   "Plan culturally safe communication pathways for Aboriginal and Torres Strait Islander patients, interpreters, and carers",
+   "Use disaster and outage events as opportunities to identify vulnerable patients lacking reliable access to medicines or follow-up"
+  ]
+ },
+ "references": [
+  "RACGP Standards for General Practices",
+  "National Safety and Quality Health Service Standards",
+  "Australian Digital Health Agency guidance for My Health Record providers",
+  "Therapeutic Guidelines: Emergencies",
+  "Australian Medicines Handbook",
+  "Australian Government Department of Health and Aged Care emergency preparedness and business continuity resources"
+ ],
+ "sourceMeta": [
+  {
+   "title": "RACGP Standards for General Practices",
+   "publisher": "Royal Australian College of General Practitioners",
+   "year": 2024,
+   "section": "Clinical governance and practice systems",
+   "verification": "unverified"
+  },
+  {
+   "title": "National Safety and Quality Health Service Standards",
+   "publisher": "Australian Commission on Safety and Quality in Health Care",
+   "year": 2021,
+   "section": "Clinical governance",
+   "verification": "unverified"
+  },
+  {
+   "title": "My Health Record guidance for healthcare providers",
+   "publisher": "Australian Digital Health Agency",
+   "year": 2024,
+   "verification": "unverified"
+  },
+  {
+   "title": "Therapeutic Guidelines: Emergencies",
+   "publisher": "Therapeutic Guidelines Limited",
+   "year": 2024,
+   "section": "General emergency management",
+   "verification": "unverified"
+  },
+  {
+   "title": "Australian Medicines Handbook",
+   "publisher": "AMH",
+   "year": 2024,
+   "verification": "unverified"
+  },
+  {
+   "title": "General practice business continuity and emergency preparedness resources",
+   "publisher": "Australian Government Department of Health and Aged Care",
+   "year": 2024,
+   "verification": "unverified"
+  }
+ ],
+ "ecgPatterns": [
+  "none",
+  "brady"
+ ],
+ "positiveFindings": {
+  "exam": [
+   {
+    "sign": "Marked distress or collapse in the waiting room",
+    "suggests": "Immediate emergency requiring ambulance or resuscitation",
+    "sn": "High clinical significance",
+    "sp": "High clinical significance",
+    "lr": "Not applicable"
+   },
+   {
+    "sign": "Confusion, agitation, or reduced consciousness",
+    "suggests": "Hypoglycaemia, sepsis, stroke, intoxication, or other critical illness",
+    "sn": "Not specific",
+    "sp": "Not specific",
+    "lr": "Not applicable"
+   },
+   {
+    "sign": "Severe breathlessness, cyanosis, or inability to speak full sentences",
+    "suggests": "Respiratory emergency",
+    "sn": "High clinical significance",
+    "sp": "High clinical significance",
+    "lr": "Not applicable"
+   },
+   {
+    "sign": "Persistent hypotension or tachycardia",
+    "suggests": "Shock, bleeding, dehydration, sepsis, or anaphylaxis",
+    "sn": "Not specific",
+    "sp": "Not specific",
+    "lr": "Not applicable"
+   }
+  ],
+  "systems": [
+   {
+    "finding": "No access to EMR, pathology, or prescribing software",
+    "suggests": "Need for downtime workflow and strict documentation controls"
+   },
+   {
+    "finding": "No reliable phones or internet",
+    "suggests": "Need to divert or use alternate communication pathways"
+   },
+   {
+    "finding": "Power loss affecting oxygen, suction, or lighting",
+    "suggests": "Unsafe to continue routine care"
+   }
+  ]
+ },
+ "masquerades": [
+  {
+   "masquerade": "Medication list appears unavailable but patient can provide own list or pharmacist confirmation",
+   "clue": "Use multiple sources before prescribing; avoid assuming the list is complete or current."
+  },
+  {
+   "masquerade": "Cyber incident",
+   "clue": "Unexpected lockouts, altered data, suspicious prompts, or inability to trust the electronic record."
+  },
+  {
+   "masquerade": "Environmental hazard",
+   "clue": "Power, fire, flood, gas, smoke, heat, or access problems may be the primary issue rather than a software outage."
+  },
+  {
+   "masquerade": "Administrative delay",
+   "clue": "Stable patient with paper workflow available may not need diversion if safe care can still be documented contemporaneously."
+  }
+ ],
+ "notToBeMissed": [
+  {
+   "condition": "Life-threatening emergency",
+   "why": "Airway, breathing, circulation, seizure, stroke, anaphylaxis, or major bleeding cannot wait for systems restoration.",
+   "ruleOut": "ABCDE assessment and ambulance transfer if unstable"
+  },
+  {
+   "condition": "Hypoglycaemia",
+   "why": "Common and rapidly reversible; may mimic agitation, confusion, or collapse.",
+   "ruleOut": "Capillary BGL and immediate treatment"
+  },
+  {
+   "condition": "Medication error/duplication",
+   "why": "Outage-related prescribing or reconciliation errors can cause harm after the incident as well as during it.",
+   "ruleOut": "Paper reconciliation and post-incident audit"
+  },
+  {
+   "condition": "Evacuation hazard",
+   "why": "Fire, smoke, gas, flood, or structural damage makes routine care unsafe regardless of patient urgency.",
+   "ruleOut": "Environmental assessment and incident response"
+  },
+  {
+   "condition": "Cyber/data integrity compromise",
+   "why": "Incorrect or altered records can lead to incorrect treatment, unsafe prescribing, and privacy breach.",
+   "ruleOut": "Restrict access, preserve evidence, and verify records from alternate sources"
+  }
+ ],
+ "_generated": {
+  "at": "2026-11-12T11:55:45+00:00",
+  "model": "openai/gpt-5.4-mini",
+  "pipeline": "atlas-batch",
+  "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Rural and remote",
+   "ddx": "Telephone or messaging outage, Local disaster causing surges in patient demand",
+   "clue": "Long transfer times and communication loss change the first action: establish an alternative contact and transport plan early.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is anyone acutely unwell or deteriorating?",
+    "answers": [
+     {
+      "answer": "Collapse, severe breathing difficulty, suspected stroke or anaphylaxis",
+      "pointsTo": "Life-threatening emergency",
+      "why": "Clinical resuscitation and ambulance transfer take priority over downtime work."
+     },
+     {
+      "answer": "Confusion or collapse in a person taking insulin or a sulfonylurea",
+      "pointsTo": "Hypoglycaemia",
+      "why": "A bedside glucose check can identify a rapidly treatable cause."
+     }
+    ]
+   },
+   {
+    "q": "Is the building safe and are essential services functioning?",
+    "answers": [
+     {
+      "answer": "Fire, smoke, flood or structural damage",
+      "pointsTo": "Fire, flood, or structural damage requiring evacuation",
+      "why": "An unsafe site cannot continue routine care."
+     },
+     {
+      "answer": "Power or internet unavailable but the building is safe",
+      "pointsTo": "Power outage or internet failure",
+      "why": "The affected services determine whether limited paper-based care is feasible."
+     }
+    ]
+   },
+   {
+    "q": "Can the medicine, dose, allergies and recent changes be verified?",
+    "answers": [
+     {
+      "answer": "No reliable confirmation, especially for a high-risk medicine",
+      "pointsTo": "Medication safety risk",
+      "why": "An unverified prescription may cause omission, duplication or overdose."
+     }
+    ]
+   },
+   {
+    "q": "Are there unexplained lockouts, suspicious messages or altered records?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Cyber incident without confirmed data loss",
+      "why": "An apparent routine outage may involve compromised access or data integrity."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "ABCDE assessment and available vital signs",
+    "why": "Identify instability before deciding whether downtime care is safe.",
+    "positive": "Airway compromise, severe respiratory distress, shock or reduced consciousness.",
+    "changes": "Call 000, begin appropriate emergency care and arrange monitored transfer."
+   },
+   {
+    "test": "Capillary blood glucose",
+    "why": "Check a patient with confusion, seizure or collapse for hypoglycaemia.",
+    "positive": "Blood glucose below 4 mmol/L.",
+    "changes": "Give glucose if safe to swallow; escalate severe or persistent hypoglycaemia."
+   },
+   {
+    "test": "Independent medicine and allergy reconciliation",
+    "why": "Reduce prescribing error when the record is unavailable or untrustworthy.",
+    "positive": "A confirmed discrepancy or an unverified high-risk dose.",
+    "changes": "Resolve with the usual pharmacy, prescriber or reliable documents before prescribing; arrange urgent assessment if treatment cannot safely wait."
+   },
+   {
+    "test": "Essential systems and environmental check",
+    "why": "Determine whether safe care and emergency response can continue on site.",
+    "positive": "Unavailable essential equipment or an unsafe building hazard.",
+    "changes": "Stop affected services, relocate or evacuate, and divert patients as indicated."
+   },
+   {
+    "test": "Affected-system and incident-log review",
+    "why": "Distinguish a contained service outage from suspected compromise.",
+    "positive": "Unexplained lockouts, suspicious messages or altered data.",
+    "changes": "Activate the cyber response, preserve evidence and independently verify clinical information."
+   },
+   {
+    "test": "Pending-results and referral register review",
+    "why": "Identify time-critical results or referrals interrupted by downtime.",
+    "positive": "An unacknowledged urgent result or referral without confirmed receipt.",
+    "changes": "Contact the provider and patient using an agreed secure alternative; assign an owner and deadline."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Power outage or internet failure",
+    "features": "Loss of mains power or connectivity affects practice operations.",
+    "discriminator": "Check whether power-dependent equipment or only internet-dependent services have stopped.",
+    "tests": "Check power supply, emergency equipment and alternative connectivity.",
+    "expected": "Affected power circuits or connectivity fail.",
+    "management": "Activate the relevant downtime plan; use safe paper processes and available backups. No condition-specific medicine.",
+    "disposition": "Practice lead reassesses capacity immediately; divert urgent patients if safe care cannot be provided."
+   },
+   {
+    "tier": "common",
+    "condition": "Electronic medical record or cloud service downtime",
+    "features": "Records or prescribing software cannot be accessed.",
+    "discriminator": "Other essential systems may remain functional.",
+    "tests": "Check service status and approved backup access.",
+    "expected": "The record service is unavailable despite functioning local equipment or connectivity.",
+    "management": "Use paper notes and lawful paper prescriptions; independently verify medicines and allergies. No condition-specific medicine.",
+    "disposition": "Defer low-risk work with a booked review; reconcile all downtime records and prescriptions after restoration."
+   },
+   {
+    "tier": "common",
+    "condition": "Telephone or messaging outage",
+    "features": "Patients or providers cannot reach the practice through usual channels.",
+    "discriminator": "A test call or message fails while other services may work.",
+    "tests": "Test incoming and outgoing calls and approved alternative channels.",
+    "expected": "Calls or messages fail on the affected service.",
+    "management": "Publish an alternative contact pathway and redirect urgent calls if possible. No condition-specific medicine.",
+    "disposition": "Contact patients awaiting urgent results by an alternative route; review communications when restored."
+   },
+   {
+    "tier": "common",
+    "condition": "Printer/scanner failure",
+    "features": "Paper output or document scanning is unavailable.",
+    "discriminator": "Consultation and electronic access may otherwise be functional.",
+    "tests": "Test the affected printer or scanner.",
+    "expected": "The device cannot print or scan a test document.",
+    "management": "Use approved handwritten forms or another secure device; retain documents for later scanning. No condition-specific medicine.",
+    "disposition": "Continue only care that can be safely documented and communicated; reconcile documents after restoration."
+   },
+   {
+    "tier": "common",
+    "condition": "Staff shortage due to illness or emergency",
+    "features": "Insufficient clinical or administrative staff are available for normal demand.",
+    "discriminator": "Staffing, rather than equipment or records, limits safe throughput.",
+    "tests": "Compare available staff and competencies with immediate clinical and emergency-response needs.",
+    "expected": "A critical staffing or skill gap is identified.",
+    "management": "Assign a triage lead, reduce bookings and arrange cover. No condition-specific medicine.",
+    "disposition": "Divert patients whose urgency exceeds capacity; rebook deferred patients with a defined interval."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pathology or imaging provider outage",
+    "features": "Requests, specimens or results cannot be processed or communicated normally.",
+    "discriminator": "The external provider confirms a service interruption.",
+    "tests": "Contact the provider about collection, processing and result delivery.",
+    "expected": "Provider confirms a disrupted service or delayed result.",
+    "management": "Use an available alternative provider and paper requests where appropriate; track outstanding results. No condition-specific medicine.",
+    "disposition": "Arrange same-day alternative assessment for urgent investigations; assign follow-up for every pending result."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Water supply failure affecting infection control",
+    "features": "Running water is unavailable or unsafe.",
+    "discriminator": "Handwashing, cleaning or procedures requiring water cannot be performed safely.",
+    "tests": "Check water supply and available infection-control alternatives.",
+    "expected": "Water is absent or declared unsafe.",
+    "management": "Stop procedures that cannot meet infection-control requirements; use approved alternatives where appropriate. No condition-specific medicine.",
+    "disposition": "Relocate or defer affected care; practice lead reassesses before reopening services."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Local disaster causing surges in patient demand",
+    "features": "A local disaster produces increased demand while transport or services may be disrupted.",
+    "discriminator": "Demand exceeds available staff, equipment or referral capacity.",
+    "tests": "Assess patient acuity, staffing, transport and receiving-service capacity.",
+    "expected": "A surge or critical resource shortfall is identified.",
+    "management": "Activate the disaster plan, prioritise clinical urgency and coordinate with local emergency services. No condition-specific medicine.",
+    "disposition": "Transfer emergencies promptly; give other patients a specific alternative service or review plan."
+   },
+   {
+    "tier": "rare",
+    "condition": "Ransomware with data integrity compromise",
+    "features": "Systems are locked or data are encrypted, altered or unreliable.",
+    "discriminator": "Evidence of ransomware or verified data alteration distinguishes it from an ordinary outage.",
+    "tests": "Review incident evidence with authorised IT and security personnel.",
+    "expected": "Ransomware indicators or confirmed data compromise.",
+    "management": "Follow the cyber incident plan, restrict affected access, preserve evidence and verify information independently. No condition-specific medicine.",
+    "disposition": "Escalate immediately to practice leadership and incident responders; assess privacy notification obligations and reconcile records before routine use."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Life-threatening emergency",
+    "features": "Collapse, airway compromise, severe breathlessness, shock, prolonged seizure or acute stroke symptoms.",
+    "discriminator": "Immediate physiological instability or rapidly worsening symptoms overrides outage procedures.",
+    "tests": "ABCDE assessment; capillary glucose if available and indicated.",
+    "expected": "An abnormal ABCDE finding or low blood glucose.",
+    "management": "Call 000, start appropriate first aid and resuscitation. For suspected anaphylaxis, give adult adrenaline 500 micrograms intramuscularly into the outer mid-thigh; repeat after 5 minutes if needed.",
+    "disposition": "Ambulance transfer to ED; hand over findings, treatments and times."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Fire, flood, or structural damage requiring evacuation",
+    "features": "Smoke, fire, floodwater or structural damage threatens occupants.",
+    "discriminator": "The premises are unsafe regardless of whether clinical systems function.",
+    "tests": "Observe the hazard and follow emergency-service or site safety instructions.",
+    "expected": "Fire, dangerous floodwater or unsafe structural conditions.",
+    "management": "Activate evacuation procedures; move patients to safety without entering a hazardous area. No condition-specific medicine.",
+    "disposition": "Call 000 for an immediate hazard; account for occupants and arrange transfer of patients needing urgent care."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Cyber incident without confirmed data loss",
+    "features": "Unexpected lockouts, suspicious prompts or unexplained inaccessibility may initially resemble routine downtime.",
+    "discriminator": "Suspicious security indicators are present even though data loss has not been confirmed.",
+    "tests": "Report indicators to the authorised IT or cyber response team for assessment.",
+    "expected": "Suspicious access or system activity requiring investigation.",
+    "management": "Activate the incident plan, restrict affected access as directed and preserve evidence; do not assume records are trustworthy. No condition-specific medicine.",
+    "disposition": "Escalate immediately to practice leadership and IT; maintain safe alternative care until cleared."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "adrenaline",
+    "dose": "Adult: 500 micrograms (0.5 mL of 1 mg/mL); child: 10 micrograms/kg, maximum 500 micrograms",
+    "route": "Intramuscular, outer mid-thigh",
+    "frequency": "Repeat after 5 minutes if needed",
+    "duration": "Emergency treatment pending ambulance transfer",
+    "adverse": "Tremor, pallor, tachycardia and arrhythmia",
+    "contraindications": "No absolute contraindication in anaphylaxis",
+    "monitoring": "Airway, breathing, circulation and response; call 000",
+    "source": "ASCIA acute management of anaphylaxis"
+   },
+   {
+    "drug": "glucose",
+    "dose": "15 g for a conscious adult with hypoglycaemia",
+    "route": "Oral",
+    "frequency": "Recheck glucose after 15 minutes and repeat if still low",
+    "duration": "Until glucose recovers; follow with longer-acting carbohydrate when appropriate",
+    "adverse": "Nausea",
+    "contraindications": "Do not give orally if unable to swallow safely",
+    "monitoring": "Blood glucose, consciousness and recurrence",
+    "source": "Australian Diabetes Society hypoglycaemia guidance"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe breathing difficulty, suspected stroke, anaphylaxis, major bleeding or other immediate danger.",
+    "Evacuate an unsafe building as directed; call 000 for fire, gas or another immediate hazard.",
+    "Do not give oral glucose to a person unable to swallow safely; call 000 for severe hypoglycaemia."
+   ],
+   "amber": [
+    "Arrange same-day alternative assessment if urgent care, essential medicines or time-critical testing cannot safely wait for restoration.",
+    "Escalate unverified high-risk medicine doses, outstanding urgent results and suspected cyber compromise to the responsible clinician or incident lead.",
+    "Give each affected patient a named follow-up contact and a clear plan if symptoms worsen."
+   ],
+   "green": [
+    "Defer only low-risk care after agreeing on a review date and accessible contact method.",
+    "After restoration, reconcile paper notes, prescriptions, referrals and outstanding results; contact patients about clinically significant discrepancies."
+   ]
+  },
+  "pearls": [
+   "An outage does not change the threshold for emergency assessment.",
+   "Also check for building access failure, generator failure, heat-related closure, chemical contamination and prolonged civil emergencies when assessing the disruption.",
+   "Document contemporaneously with patient identifiers, date, time, clinician, treatment and follow-up; protect paper records.",
+   "A patient-carried list is useful but may be outdated: verify high-risk regimens against another reliable source.",
+   "Assign an owner and deadline for each pending result, referral and patient callback.",
+   "Consider reportable data-breach obligations with the practice privacy lead; suspected compromise does not itself prove a notifiable breach."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Rural and remote",
+    "ddx": "Telephone or messaging outage, Local disaster causing surges in patient demand",
+    "clue": "Long transfer times and communication loss change the first action: establish an alternative contact and transport plan early."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and scope",
+    "q": "When did the disruption begin, and which systems or services failed first?",
+    "why": "Defines duration, scope and possible escalation."
+   },
+   {
+    "area": "Course",
+    "q": "Is the problem stable, spreading to other systems or repeatedly recurring?",
+    "why": "Identifies deterioration or a broader incident."
+   },
+   {
+    "area": "Environment",
+    "q": "Is there smoke, fire, flooding, structural damage, gas smell, unsafe heat or loss of water?",
+    "why": "Identifies hazards requiring evacuation or service suspension."
+   },
+   {
+    "area": "Immediate clinical risk",
+    "q": "Is anyone collapsed, severely breathless, bleeding heavily, having a seizure or showing stroke symptoms?",
+    "why": "Identifies patients needing immediate emergency response."
+   },
+   {
+    "area": "Patient urgency",
+    "q": "What problem brought each patient today, when did it start, and has it worsened while waiting?",
+    "why": "Separates urgent presentations from safely deferrable care."
+   },
+   {
+    "area": "Treatment already given",
+    "q": "What medicines, procedures, oxygen or advice have already been given today, and at what time?",
+    "why": "Prevents duplication and supports handover."
+   },
+   {
+    "area": "Medicine verification",
+    "q": "Which medicines and doses are taken, when was the last dose, and are there recent changes, allergies or a pharmacy to contact?",
+    "why": "Supports safe reconciliation and prescribing."
+   },
+   {
+    "area": "High-risk treatment",
+    "q": "Does anyone need an imminent dose of insulin, an anticoagulant, an anticonvulsant or another medicine where interruption could be harmful?",
+    "why": "Prioritises verification and timely continuity."
+   },
+   {
+    "area": "Records and equipment",
+    "q": "Can staff access reliable records, paper forms, lighting, oxygen, suction and emergency medicines?",
+    "why": "Determines whether care and emergency response are feasible."
+   },
+   {
+    "area": "Results and referrals",
+    "q": "Which results, specimens, referrals or callbacks are pending, and is any decision time-critical?",
+    "why": "Prevents missed or delayed follow-up."
+   },
+   {
+    "area": "Cyber exposure",
+    "q": "Were there suspicious messages, unexpected lockouts, altered records or recent unusual account activity?",
+    "why": "Identifies possible compromise rather than ordinary downtime."
+   },
+   {
+    "area": "Communication",
+    "q": "Which phone, internet or messaging channels still work, and can patients and receiving services use them?",
+    "why": "Establishes a workable contact and handover route."
+   },
+   {
+    "area": "Patient support and access",
+    "q": "Can the patient travel, understand the plan and be contacted; do they need an interpreter, carer or accessible communication?",
+    "why": "Makes diversion and follow-up practical and safe."
+   },
+   {
+    "area": "Coordination",
+    "q": "Who is leading triage, who is managing the incident, and what backup or receiving services are available?",
+    "why": "Assigns accountability and enables escalation."
+   }
+  ]
+ }
+}

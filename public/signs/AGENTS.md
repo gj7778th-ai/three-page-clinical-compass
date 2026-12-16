@@ -1,0 +1,1 @@
+- ENT/oral signs 0122–0171 (/signs): built only by scripts/build-ent-signs.py into public/signs/ent-oral.json; image fields stay null until the archive arrives — why: deterministic, bundle-free, pictures attach in one place.

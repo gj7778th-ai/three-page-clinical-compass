@@ -270,7 +270,7 @@
  ],
  "drugs": [
   {
-   "drug": "Paracetamol (Panadol)",
+   "drug": "Paracetamol (paracetamol)",
    "class": "Analgesic",
    "indication": "First-line pain relief for all sports injuries",
    "dose": "1g PO every 4-6 hours (max 4g/day).",
@@ -281,7 +281,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Ibuprofen (Advil/Nurofen)",
+   "drug": "Ibuprofen (Advil/ibuprofen)",
    "class": "NSAID",
    "indication": "Pain and inflammation (after initial 48h)",
    "dose": "200-400mg PO TDS with food.",
@@ -292,7 +292,7 @@
    "pbs": "Over the counter"
   },
   {
-   "drug": "Naproxen (Naprosyn)",
+   "drug": "Naproxen (naproxen)",
    "class": "NSAID",
    "indication": "Longer-acting relief for significant inflammation",
    "dose": "250-500mg PO BD.",
@@ -303,7 +303,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Celecoxib (Celebrex)",
+   "drug": "Celecoxib (celecoxib)",
    "class": "COX-2 Selective NSAID",
    "indication": "Inflammation with higher GI risk profile",
    "dose": "100-200mg PO daily or BD.",
@@ -314,7 +314,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Oxycodone (Endone)",
+   "drug": "Oxycodone (oxycodone)",
    "class": "Opioid",
    "indication": "Severe acute pain (e.g., acute fracture)",
    "dose": "2.5-5mg PO q4-6h PRN (max 2-3 days).",
@@ -325,7 +325,7 @@
    "pbs": "PBS General (Restricted)"
   },
   {
-   "drug": "Diclofenac Gel (Voltaren Emulgel)",
+   "drug": "Diclofenac Gel (diclofenac Emulgel)",
    "class": "Topical NSAID",
    "indication": "Localised soft tissue pain",
    "dose": "Apply to affected area TDS/QID.",
@@ -370,6 +370,26 @@
   {
    "group": "Aboriginal & Torres Strait Islander",
    "detail": "Consider barriers to physiotherapy access and provide culturally safe rehab options."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Consider growth-plate injuries and traction apophysitis, particularly with persistent focal pain. If concussion is suspected, remove the young person from play and do not allow return that day."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use an accredited interpreter to discuss the injury, examination and management rather than relying on family members. Check understanding of rehabilitation exercises and return-to-sport advice."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider availability of imaging, physiotherapy and follow-up when planning management. Arrange urgent transfer for suspected compartment syndrome or neurovascular compromise."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Assess the injury against the person’s usual function and mobility, including their use of assistive equipment. Adapt examination, rehabilitation and return-to-activity plans to their communication and access needs."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person’s affirmed name and pronouns, and obtain consent before examining injured areas; offer a chaperone where appropriate. Discuss rehabilitation and return to sport in an inclusive setting that the person feels safe accessing."
   }
  ],
  "patientEducation": [
@@ -606,5 +626,460 @@
    "ask": "\"How much alcohol do you drink, particularly after a match?\"",
    "reason": "Post-injury alcohol consumption increases swelling and impairs soft tissue healing."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Fracture",
+   "clue": "Focal physeal tenderness after trauma may indicate a growth-plate injury even if the initial X-ray is normal.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Slipped Capital Femoral Epiphysis, Osteochondritis Dissecans",
+   "clue": "Examine the hip in a limping adolescent with knee pain; keep non-weight-bearing and obtain urgent hip imaging if slip is suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Fracture",
+   "clue": "Lower-energy trauma can cause fracture; assess focal bone tenderness and consider imaging.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Endurance or repetitive-impact sport",
+   "ddx": "Stress Fracture",
+   "clue": "Escalating focal bone pain after a training-load increase warrants assessment; early X-rays can be normal.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Did the knee pop and swell rapidly, or is it mechanically locked?",
+    "answers": [
+     {
+      "answer": "Pop with rapid swelling",
+      "pointsTo": "ACL Rupture",
+      "why": "Suggests haemarthrosis after ligament injury."
+     },
+     {
+      "answer": "Twist followed by locking",
+      "pointsTo": "Knee Meniscal Tear",
+      "why": "A displaced tear can obstruct extension."
+     }
+    ]
+   },
+   {
+    "q": "Was there a head impact or jolt followed by headache, confusion or memory loss?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Concussion",
+      "why": "Remove from play immediately; no same-day return."
+     }
+    ]
+   },
+   {
+    "q": "Did you fall onto the point of your shoulder?",
+    "answers": [
+     {
+      "answer": "Yes, with focal tenderness over the AC joint",
+      "pointsTo": "AC Joint Injury",
+      "why": "Direct impact commonly injures the acromioclavicular joint."
+     }
+    ]
+   },
+   {
+    "q": "Is there foot weakness or altered sensation after trauma near the outside of the knee?",
+    "answers": [
+     {
+      "answer": "Foot drop or numbness over the dorsum of the foot",
+      "pointsTo": "Peroneal Nerve Entrapment",
+      "why": "The nerve is vulnerable near the fibular neck."
+     }
+    ]
+   },
+   {
+    "q": "Does the posterior thigh pain start in your back or extend below the knee?",
+    "answers": [
+     {
+      "answer": "Yes, especially with tingling",
+      "pointsTo": "Lumbar referred pain",
+      "why": "Neurological radiation suggests a spinal source rather than a local hamstring injury."
+     }
+    ]
+   },
+   {
+    "q": "Have you recently taken a fluoroquinolone or used anabolic steroids?",
+    "answers": [
+     {
+      "answer": "Yes, with sudden posterior ankle pain or weakness",
+      "pointsTo": "Achilles Tendon Rupture",
+      "why": "These exposures can increase tendon injury risk."
+     }
+    ]
+   },
+   {
+    "q": "Was there pre-existing stiffness and activity-related joint pain before this event?",
+    "answers": [
+     {
+      "answer": "Yes, with a gradual rather than traumatic onset",
+      "pointsTo": "Osteoarthritis",
+      "why": "Pre-existing degenerative symptoms can resemble a new meniscal injury."
+     }
+    ]
+   },
+   {
+    "q": "Is fear of reinjury stopping you resuming activity despite physical improvement?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Anxiety",
+      "why": "Fear can impede rehabilitation, but does not exclude physical injury."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Mechanism",
+    "q": "What sport and movement were involved: landing, twisting, sprinting, collision or direct fall?",
+    "why": "Mechanism directs the site-specific examination."
+   },
+   {
+    "area": "Onset and course",
+    "q": "Was pain sudden or gradual, and has it improved or worsened since?",
+    "why": "Distinguishes acute trauma from load-related injury."
+   },
+   {
+    "area": "Site and character",
+    "q": "Point to the most painful spot; does pain radiate, burn or feel like a pull?",
+    "why": "Focal bone pain, muscle pain and nerve pain have different implications."
+   },
+   {
+    "area": "Sound and swelling",
+    "q": "Did you hear a pop or snap, and how quickly did swelling appear?",
+    "why": "A pop with rapid knee swelling raises concern for ACL injury."
+   },
+   {
+    "area": "Function",
+    "q": "Could you continue playing and take four steps immediately and now?",
+    "why": "Assesses functional loss and informs Ottawa ankle or foot imaging rules when applicable."
+   },
+   {
+    "area": "Mechanical symptoms",
+    "q": "Does the joint give way, catch or become stuck so you cannot fully straighten it?",
+    "why": "Identifies instability or true mechanical locking."
+   },
+   {
+    "area": "Neurovascular symptoms",
+    "q": "Is the limb cold or pale, or have you developed numbness, tingling or weakness?",
+    "why": "May indicate limb-threatening vascular or nerve injury."
+   },
+   {
+    "area": "Pain progression",
+    "q": "Is pain rapidly increasing, severe despite rest or medication, or worse when the digits are moved?",
+    "why": "Escalating pain raises concern for compartment syndrome."
+   },
+   {
+    "area": "Infection and wounds",
+    "q": "Is there a wound, fever, a hot swollen joint, or a recent injection or procedure?",
+    "why": "Identifies open injury and possible joint infection."
+   },
+   {
+    "area": "Head and spine",
+    "q": "Was there a head or neck impact, loss of consciousness, vomiting, confusion or neck pain?",
+    "why": "Screens for concussion and serious head or cervical injury."
+   },
+   {
+    "area": "Training exposure",
+    "q": "Has training volume, intensity, surface, footwear or equipment changed recently?",
+    "why": "A load change supports overuse or bone stress injury."
+   },
+   {
+    "area": "Previous injury and treatment",
+    "q": "Have you injured this area before, had surgery or instability, or already taken pain medicines?",
+    "why": "Previous injury affects assessment and avoids duplicate analgesia."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "Do you take anticoagulants, corticosteroids or recent fluoroquinolones, or use performance-enhancing drugs?",
+    "why": "Identifies bleeding and tendon injury risks."
+   },
+   {
+    "area": "Impact and goals",
+    "q": "How does this affect work, walking, sleep and sport, and what activity do you want to return to?",
+    "why": "Guides rehabilitation and follow-up."
+   },
+   {
+    "area": "Adolescent hip",
+    "q": "For a young person with knee or thigh pain, is there a limp or groin or hip pain?",
+    "why": "Hip pathology including slipped capital femoral epiphysis can present as knee pain."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Ankle or foot X-ray when Ottawa Ankle Rules are positive",
+    "why": "Detect fracture after acute ankle or midfoot trauma when validated criteria apply.",
+    "positive": "Fracture line or avulsion at the symptomatic site.",
+    "changes": "Immobilise and arrange fracture-specific follow-up or urgent referral."
+   },
+   {
+    "test": "Knee X-ray when Ottawa Knee Rule criteria are met",
+    "why": "Identify fracture after acute knee trauma.",
+    "positive": "Fracture or avulsion.",
+    "changes": "Immobilisation and referral depend on the fracture and stability."
+   },
+   {
+    "test": "MRI knee",
+    "why": "Clarify suspected ACL, meniscal or osteochondral injury when the result will guide treatment.",
+    "positive": "ACL fibre disruption, meniscal tear or osteochondral lesion.",
+    "changes": "Supports targeted rehabilitation or orthopaedic assessment."
+   },
+   {
+    "test": "X-ray then MRI for suspected stress fracture",
+    "why": "Initial X-rays can be normal despite significant bone stress injury.",
+    "positive": "MRI marrow oedema with or without a fracture line.",
+    "changes": "Reduce loading and arrange follow-up; high-risk sites need urgent specialist advice."
+   },
+   {
+    "test": "Ultrasound for an uncertain Achilles tendon injury",
+    "why": "Can demonstrate a tendon defect when examination is equivocal.",
+    "positive": "Discontinuity of tendon fibres.",
+    "changes": "Supports urgent definitive management; do not delay immobilisation or referral for imaging."
+   },
+   {
+    "test": "Joint aspiration for suspected septic arthritis",
+    "why": "Synovial fluid microscopy and culture identify infection and guide treatment.",
+    "positive": "Purulent inflammatory fluid or positive Gram stain or culture.",
+    "changes": "Urgent drainage and antibiotics, tailored to results; do not delay ED transfer."
+   },
+   {
+    "test": "Hip and pelvis X-ray for suspected slipped capital femoral epiphysis",
+    "why": "Detect displacement in an adolescent with hip, thigh or knee pain and limp.",
+    "positive": "Displacement of the femoral epiphysis relative to the neck.",
+    "changes": "Keep non-weight-bearing and arrange urgent orthopaedic assessment; avoid forced frog-leg positioning if unstable."
+   },
+   {
+    "test": "Compartment pressure measurement",
+    "why": "May assist the receiving surgical team when compartment syndrome is clinically uncertain.",
+    "positive": "Elevated compartment pressure in the relevant clinical context.",
+    "changes": "Urgent surgical assessment for decompression; do not delay transfer for measurement."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Lateral Ankle Sprain",
+    "features": "Inversion injury with lateral ligament tenderness and swelling.",
+    "discriminator": "Maximal tenderness over ATFL or CFL rather than bone.",
+    "tests": "Clinical diagnosis; ankle or foot X-ray if Ottawa criteria are positive.",
+    "expected": "Ligament tenderness; X-ray may show an associated fracture or avulsion.",
+    "management": "Protect with a brace or compression, then progressively load and perform balance and strengthening exercises.",
+    "disposition": "GP review in 48–72 hours if significant swelling or impaired walking; physiotherapy for rehabilitation."
+   },
+   {
+    "tier": "common",
+    "condition": "Knee Meniscal Tear",
+    "features": "Twisting injury with joint-line pain, delayed swelling or catching.",
+    "discriminator": "Joint-line tenderness and loss of extension or true locking.",
+    "tests": "Clinical examination; MRI if persistent mechanical symptoms or specialist planning.",
+    "expected": "MRI shows a meniscal tear.",
+    "management": "Modify activity, restore movement and strength with physiotherapy; paracetamol if needed.",
+    "disposition": "GP review in 1–2 weeks; urgent orthopaedic assessment for a truly locked knee."
+   },
+   {
+    "tier": "common",
+    "condition": "Hamstring or Calf Strain",
+    "features": "Sudden local muscle pain during sprinting or push-off, sometimes followed by bruising.",
+    "discriminator": "Pain and tenderness over the injured muscle, reproduced by resisted contraction.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Localised muscle tenderness and pain on resisted contraction.",
+    "management": "Protect initially, then use progressive loading and strengthening within tolerance; paracetamol if needed.",
+    "disposition": "GP or physiotherapy review in 1 week; earlier if function deteriorates."
+   },
+   {
+    "tier": "common",
+    "condition": "Patellofemoral Pain Syndrome",
+    "features": "Anterior knee pain aggravated by stairs, squatting or prolonged sitting.",
+    "discriminator": "Pain around or behind the patella with loaded knee flexion.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Anterior knee pain reproduced by squatting or similar loading.",
+    "management": "Adjust aggravating load and strengthen quadriceps and hip muscles.",
+    "disposition": "Physiotherapy and GP review in 4–6 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Rotator Cuff Tendinopathy",
+    "features": "Lateral shoulder pain during overhead activity, sometimes disturbing sleep.",
+    "discriminator": "Painful arc and pain with resisted shoulder abduction or external rotation.",
+    "tests": "Clinical diagnosis – no routine investigations required initially.",
+    "expected": "Pain reproduced by resisted cuff testing.",
+    "management": "Modify overhead load and commence progressive rotator cuff and scapular strengthening.",
+    "disposition": "GP or physiotherapy review in 4–6 weeks; assess promptly if marked weakness after trauma."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "ACL Rupture",
+    "features": "Pivot injury with pop, rapid knee swelling and instability.",
+    "discriminator": "Increased anterior translation or soft endpoint on Lachman testing.",
+    "tests": "Clinical examination; MRI when needed for confirmation and associated injuries.",
+    "expected": "MRI shows disrupted ACL fibres, sometimes with bone bruising.",
+    "management": "Protect from further pivoting, manage swelling and begin guided rehabilitation.",
+    "disposition": "GP review within 1 week and orthopaedic or sports physician referral; urgent assessment if neurovascular deficit or locked knee."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Stress Fracture",
+    "features": "Progressive, focal bone pain with repetitive loading.",
+    "discriminator": "Localised bony tenderness and pain that recurs with impact.",
+    "tests": "X-ray initially; MRI if suspicion persists despite normal X-ray.",
+    "expected": "MRI shows focal marrow oedema, with or without a fracture line.",
+    "management": "Stop impact loading; protect weight-bearing according to site and symptoms.",
+    "disposition": "Review within 1 week; urgent orthopaedic advice for high-risk sites such as the femoral neck."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Achilles Tendon Rupture",
+    "features": "Sudden posterior ankle pain or sensation of being kicked, followed by weak push-off.",
+    "discriminator": "Reduced or absent plantarflexion on calf-squeeze test.",
+    "tests": "Clinical diagnosis; ultrasound if examination is equivocal.",
+    "expected": "Positive calf-squeeze test; ultrasound may show tendon discontinuity.",
+    "management": "Immobilise in plantarflexion and avoid active stretching; arrange urgent definitive management.",
+    "disposition": "Urgent same-day orthopaedic or local acute tendon pathway assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Syndesmosis High Ankle Sprain",
+    "features": "Ankle pain above the joint after external rotation or forced dorsiflexion.",
+    "discriminator": "Tenderness over the distal tibiofibular syndesmosis and pain with external rotation.",
+    "tests": "Ankle X-ray if indicated; specialist-directed imaging if instability is suspected.",
+    "expected": "Widening of the distal tibiofibular relationship may indicate instability; a normal X-ray does not exclude injury.",
+    "management": "Protect in a boot and limit painful weight-bearing pending stability assessment.",
+    "disposition": "GP review within 1 week; urgent orthopaedic assessment if instability or fracture is suspected."
+   },
+   {
+    "tier": "rare",
+    "condition": "Osteochondritis Dissecans",
+    "features": "Activity-related joint pain and swelling in a young athlete, sometimes with catching or locking.",
+    "discriminator": "Persistent focal knee pain with mechanical symptoms rather than a single acute muscle injury.",
+    "tests": "Knee X-ray; MRI to assess lesion stability.",
+    "expected": "Subchondral osteochondral lesion, often at the femoral condyle.",
+    "management": "Avoid impact and loading that provokes pain while lesion stability is assessed.",
+    "disposition": "Refer to orthopaedics; urgent assessment for a locked joint."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Compartment Syndrome",
+    "features": "Rapidly increasing severe limb pain after trauma, with a tense compartment.",
+    "discriminator": "Pain out of proportion and pain on passive stretch; pulses may remain present.",
+    "tests": "Clinical diagnosis; compartment pressure measurement may assist in hospital.",
+    "expected": "Tense compartment with severe stretch pain; pressure may be elevated.",
+    "management": "Remove constricting dressings and arrange immediate emergency transfer; do not delay for imaging.",
+    "disposition": "Call 000 for ED and urgent surgical assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Septic Arthritis",
+    "features": "Acute painful, swollen joint with restricted active and passive movement; fever may be absent.",
+    "discriminator": "A hot joint with severe pain on passive movement, particularly with infection risk.",
+    "tests": "Urgent hospital joint aspiration for microscopy and culture, with blood cultures as appropriate.",
+    "expected": "Inflammatory or purulent synovial fluid; culture may grow an organism.",
+    "management": "Urgent hospital drainage and antibiotics; do not delay transfer for outpatient tests.",
+    "disposition": "Immediate ED referral."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Fracture",
+    "features": "Traumatic focal bony pain, swelling, deformity or inability to bear weight.",
+    "discriminator": "Point bony tenderness or deformity at the injured bone.",
+    "tests": "Site-specific X-ray, using Ottawa rules where applicable.",
+    "expected": "Fracture line, displacement or avulsion; early imaging can occasionally be normal.",
+    "management": "Immobilise, provide analgesia and assess distal circulation and sensation.",
+    "disposition": "ED immediately for open fracture, neurovascular compromise or major deformity; stable fractures require timely fracture-clinic follow-up."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Slipped Capital Femoral Epiphysis",
+    "features": "Adolescent limp with hip, groin, thigh or referred knee pain.",
+    "discriminator": "Restricted hip internal rotation, often with obligatory external rotation on hip flexion.",
+    "tests": "Pelvis and hip X-ray; avoid forced frog-leg positioning if unstable.",
+    "expected": "Displacement of the femoral head epiphysis relative to the neck.",
+    "management": "Keep strictly non-weight-bearing and arrange urgent orthopaedic assessment.",
+    "disposition": "Same-day ED transfer."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Lumbar referred pain",
+    "features": "Posterior thigh pain associated with back pain or radiation below the knee.",
+    "discriminator": "Neurological symptoms or pain influenced by spinal movement rather than local muscle loading.",
+    "tests": "Clinical neurological and lumbar examination; no routine imaging for uncomplicated symptoms.",
+    "expected": "Dermatomal sensory change, weakness or neural tension may be present if a nerve root is involved.",
+    "management": "Encourage tolerable activity and targeted rehabilitation; assess and treat neurological deficits.",
+    "disposition": "GP review within 1–2 weeks; immediate ED assessment for new bladder or bowel dysfunction, saddle numbness or progressive weakness."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "500 mg to 1 g; maximum 4 g in 24 hours for an adult",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term; review ongoing need",
+    "adverse": "Nausea or rash; overdose can cause severe liver injury.",
+    "contraindications": "Hypersensitivity; seek individual dosing advice in significant liver disease or low body weight.",
+    "monitoring": "Check total daily dose from all products and response.",
+    "source": "Australian Medicines Handbook: paracetamol"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for a cold, pale or pulseless limb, rapidly increasing severe pain, major deformity with neurovascular deficit, suspected spinal injury or deteriorating consciousness.",
+    "Attend ED immediately for an open fracture, a hot acutely swollen joint, a suspected unstable adolescent hip injury, or new bladder or bowel dysfunction with saddle numbness."
+   ],
+   "amber": [
+    "Seek prompt reassessment for inability to bear weight, a locked joint, increasing swelling, new weakness or persistent focal bone pain.",
+    "After a head impact, remove from play immediately and do not return the same day; seek urgent assessment for worsening symptoms."
+   ],
+   "green": [
+    "For a minor stable injury, protect briefly and progressively reload as symptoms allow.",
+    "Return to sport gradually after recovery of movement, strength and sport-specific function, with confidence and a plan to prevent recurrence."
+   ]
+  },
+  "pearls": [
+   "Ottawa rules guide X-rays in appropriate acute ankle or foot injuries; they do not diagnose a sprain or exclude every fracture.",
+   "Normal distal pulses do not exclude compartment syndrome.",
+   "PEACE and LOVE provides a rehabilitation framework, but evidence is insufficient to mandate avoiding ice or all anti-inflammatory medicines in every patient.",
+   "After concussion, use relative rest for the first 24–48 hours rather than prolonged strict rest; follow a graduated return-to-learn and sport plan.",
+   "A negative slump test alone does not exclude lumbar referred pain."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Fracture",
+    "clue": "Focal physeal tenderness after trauma may indicate a growth-plate injury even if the initial X-ray is normal."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Slipped Capital Femoral Epiphysis, Osteochondritis Dissecans",
+    "clue": "Examine the hip in a limping adolescent with knee pain; keep non-weight-bearing and obtain urgent hip imaging if slip is suspected."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Fracture",
+    "clue": "Lower-energy trauma can cause fracture; assess focal bone tenderness and consider imaging."
+   },
+   {
+    "variant": "Endurance or repetitive-impact sport",
+    "ddx": "Stress Fracture",
+    "clue": "Escalating focal bone pain after a training-load increase warrants assessment; early X-rays can be normal."
+   }
+  ]
+ }
 }

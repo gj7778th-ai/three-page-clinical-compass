@@ -1,0 +1,15 @@
+import names from "@/data/refs/drug-names.json";
+
+/** Static set of Australian generic and brand medicine names (lower case), built from the written sheets. */
+const NAMES = new Set(names as string[]);
+const SUFFIX = /^[a-z-]{3,}(olol|alol|pril|sartan|statin|mab|nib|azole|cillin|mycin|micin|cycline|floxacin|prazole|tidine|gliptin|gliflozin|glutide|parin|xaban|gatran|triptan|setron|oxetine|azepam|azolam|pine|pam|done|codone|morphone|caine|sone|olone|onide|asone|lukast|terol|tropium|dronate|vir|navir|tegravir|buvir|asvir|conazole|fungin|afil|osin|zosin|dipine|semide|thiazide|actone|amide|tinib|zumab|ximab|cept|kinra|ercept|mustine|platin|rubicin|taxel|trexate|lamide|grel|fibrate|profen|fenac|coxib|triptyline|ipramine|peridol|apine|idone|iprazole|barbital|toin|trigine|iracetam|gabalin|zolamide|stigmine|giline|pirox|tadine|atadine|ifen|oxacin|nidazole|bendazole|quine|vudine|tecan|lukast|parinux)$/;
+const NOT_DRUG = new Set(["patient", "monitor", "examine", "examination", "consultation", "explain", "supine", "spine", "alpine", "routine", "medicine", "medicines", "discipline", "magazine", "machine", "combine", "decline", "outline", "baseline", "online", "define", "guideline", "guidelines", "uterine", "intestine", "urine", "canine", "feline", "uterine", "turpentine", "quarantine", "decide", "provide", "aside", "outside", "inside", "wide", "beside", "side", "slide", "guide", "reside", "override", "abide", "tide", "ride", "bride", "pride", "hide", "stride", "glide", "cascade", "phone", "alone", "done", "none", "bone", "tone", "zone", "stone", "abandoned", "postpone", "condone", "ozone", "cortisone", "clone", "throne", "drone", "prone", "lone", "gone", "someone", "anyone", "everyone", "undone", "hormone", "hormones", "milestone", "telephone", "smartphone", "headphone", "cornerstone", "keystone", "gallstone", "kidney", "person", "reason", "season", "lesson", "poison", "comparison", "prison", "venison", "mason", "bison", "unison", "liaison", "orison", "parkinson", "jameson", "amide"]);
+
+export function isDrugName(word: string): boolean {
+  const w = word.toLowerCase().replace(/[®™]/g, "");
+  if (w.length < 4 || NOT_DRUG.has(w)) return false;
+  return NAMES.has(w) || SUFFIX.test(w);
+}
+
+/** Drug class words shown in blue. */
+export const CLASS_RE = /\b(?:SSRIs?|SNRIs?|TCAs?|MAOIs?|NSAIDs?|PPIs?|ACEi|ACE inhibitors?|ARBs?|ARNI|MRAs?|SGLT2i?|SGLT2 inhibitors?|GLP-1 RAs?|GLP-1 agonists?|DPP-4i?|DPP-4 inhibitors?|sulfonylureas?|statins?|beta[- ]blockers?|calcium channel blockers?|CCBs?|diuretics?|loop diuretics?|thiazides?|anticoagulants?|DOACs?|antiplatelets?|antibiotics?|antivirals?|antifungals?|antihistamines?|antiemetics?|antipsychotics?|antidepressants?|benzodiazepines?|anticonvulsants?|antiepileptics?|opioids?|corticosteroids?|steroids?|ICS|LABA|LAMA|SABA|bronchodilators?|bisphosphonates?|triptans?|biologics?|DMARDs?|immunosuppressants?|laxatives?|emollients?|vaccines?|insulins?|anti-CGRP|5-ASA|H2RAs?|alpha[- ]blockers?|5-alpha reductase inhibitors?|anticholinergics?|cholinesterase inhibitors?|stimulants?|nitrates?)\b/g;

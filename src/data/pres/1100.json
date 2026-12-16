@@ -233,7 +233,7 @@
  ],
  "drugs": [
   {
-   "drug": "Apixaban (Eliquis)",
+   "drug": "Apixaban (apixaban)",
    "class": "DOAC (Factor Xa inhibitor)",
    "indication": "AF, VTE",
    "dose": "5mg BD. Reduce to 2.5mg BD if 2 of: Age >80, Wt <60kg, Cr >133.",
@@ -244,7 +244,7 @@
    "pbs": "PBS Authority (Streamlined)"
   },
   {
-   "drug": "Rivaroxaban (Xarelto)",
+   "drug": "Rivaroxaban (rivaroxaban)",
    "class": "DOAC (Factor Xa inhibitor)",
    "indication": "AF, VTE",
    "dose": "20mg daily (15mg if CrCl 30-49). Must take with food.",
@@ -255,7 +255,7 @@
    "pbs": "PBS Authority (Streamlined)"
   },
   {
-   "drug": "Dabigatran (Pradaxa)",
+   "drug": "Dabigatran (dabigatran)",
    "class": "DOAC (Direct Thrombin Inhibitor)",
    "indication": "AF, VTE",
    "dose": "150mg BD (110mg if age >75 or CrCl 30-50).",
@@ -266,7 +266,7 @@
    "pbs": "PBS Authority (Streamlined)"
   },
   {
-   "drug": "Warfarin (Coumadin/Marevan)",
+   "drug": "Warfarin (warfarin/warfarin)",
    "class": "Vitamin K Antagonist",
    "indication": "Mechanical valves, Valvular AF, CrCl <15.",
    "dose": "Variable; titrate to INR target.",
@@ -277,7 +277,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Enoxaparin (Clexane)",
+   "drug": "Enoxaparin (enoxaparin)",
    "class": "LMWH",
    "indication": "VTE prophylaxis, bridging therapy.",
    "dose": "1.5mg/kg daily or 1mg/kg BD (Treatment). 40mg daily (Prophylaxis).",
@@ -288,7 +288,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Aspirin (Cartia)",
+   "drug": "Aspirin (aspirin)",
    "class": "Antiplatelet",
    "indication": "Vascular disease (Avoid combining with AC unless clear indication).",
    "dose": "100mg daily.",
@@ -299,7 +299,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Pantoprazole (Somac)",
+   "drug": "Pantoprazole (pantoprazole)",
    "class": "PPI",
    "indication": "Gastroprotection in high-risk patients.",
    "dose": "20-40mg daily.",
@@ -328,6 +328,38 @@
   {
    "group": "CKD",
    "advice": "DOACs accumulate. Avoid Dabigatran if CrCl <30. Warfarin safer for CrCl <15."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Anticoagulant choice and dosing require paediatric haematology input, with weight-based dosing and appropriate monitoring. Assess bleeding promptly, as small blood losses can be significant."
+  },
+  {
+   "group": "Children",
+   "advice": "Use an anticoagulant appropriate for the child’s age and indication, with weight-based dosing and specialist guidance. Discuss injury-related bleeding risks with the child and caregivers without unnecessarily restricting activity."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Discuss confidentiality, treatment adherence, pregnancy prevention where relevant, and heavy menstrual bleeding. Involve the adolescent in consent according to their decision-making capacity."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe, shared decision-making and involve an Aboriginal health worker or family member if the patient wishes. Discuss practical access to medicines and monitoring without assuming individual circumstances."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and translated or pictorial information about dosing, missed doses and bleeding warning signs. Check understanding and ask about medicines obtained overseas or complementary products."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider reliable access to anticoagulants, blood tests and warfarin INR monitoring when selecting treatment. Agree on an emergency plan for major bleeding or head injury, including transport to urgent care."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and supported decision-making, and assess each person’s capacity for the treatment decision. Consider whether assistance is needed with dosing, monitoring or recognising bleeding."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask sensitively about anatomy, menstrual bleeding, pregnancy potential and hormone use where relevant, rather than making assumptions based on identity. Discuss any thrombosis risk associated with oestrogen therapy as part of individualised anticoagulation decisions."
   }
  ],
  "patientEducation": [
@@ -555,5 +587,436 @@
    "ask": "\"Have your periods become significantly heavier since starting this medication?\"",
    "reason": "Anticoagulants frequently cause menorrhagia; may require dose timing adjustment or PPI/Tranexamic acid."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Chronic subdural haematoma",
+   "clue": "Ask about even minor falls and gradual confusion or gait change; arrange urgent CT assessment if suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman",
+   "ddx": "Urinary tract infection",
+   "clue": "Dysuria and frequency with haematuria support infection; obtain urine testing and confirm haematuria resolves.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Why was anticoagulation started?",
+    "answers": [
+     {
+      "answer": "Atrial fibrillation",
+      "pointsTo": "Stroke prevention",
+      "why": "Use CHA2DS2-VA and discuss benefit and bleeding risk."
+     },
+     {
+      "answer": "Venous thromboembolism",
+      "pointsTo": "VTE treatment",
+      "why": "Confirm the event, provoking factors and intended treatment duration."
+     },
+     {
+      "answer": "Mechanical heart valve",
+      "pointsTo": "Warfarin management",
+      "why": "DOACs are unsuitable; confirm the individual's INR target with their specialist."
+     }
+    ]
+   },
+   {
+    "q": "Is there severe headache, weakness, collapse or black stool?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Major haemorrhage",
+      "why": "Arrange emergency assessment; do not delay for GP investigations."
+     }
+    ]
+   },
+   {
+    "q": "Has there been a recent heparin injection and a new clot or falling platelet count?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Heparin-induced thrombocytopenia",
+      "why": "Stop heparin and arrange urgent hospital assessment."
+     }
+    ]
+   },
+   {
+    "q": "Have any medicines, supplements or doses changed?",
+    "answers": [
+     {
+      "answer": "NSAID or new interacting medicine",
+      "pointsTo": "Medication-related bleeding risk",
+      "why": "Review the interaction and, for warfarin, arrange an INR check."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Indication",
+    "q": "What was the anticoagulant prescribed for, when did the event occur, and what treatment duration was planned?",
+    "why": "Determines the expected benefit and need for ongoing treatment."
+   },
+   {
+    "area": "Regimen",
+    "q": "Which anticoagulant, dose and times do you take, and when was the last dose?",
+    "why": "Identifies dosing errors and informs emergency or procedure planning."
+   },
+   {
+    "area": "Adherence",
+    "q": "Have you missed, doubled or stopped any doses, and what made taking them difficult?",
+    "why": "Interruptions increase clot risk; extra doses increase bleeding risk."
+   },
+   {
+    "area": "Bleeding onset",
+    "q": "When did bleeding or bruising start, how often does it occur, and is it getting worse?",
+    "why": "Distinguishes a minor stable problem from progressive bleeding."
+   },
+   {
+    "area": "Bleeding sites",
+    "q": "Have you had nose or gum bleeding, black or bloody stools, vomiting blood, red urine or unusually heavy periods?",
+    "why": "Identifies the bleeding site and potential hidden blood loss."
+   },
+   {
+    "area": "Severity",
+    "q": "How much blood have you lost, how long does it take to stop, and have you felt faint or breathless?",
+    "why": "Assesses blood loss and possible haemodynamic compromise."
+   },
+   {
+    "area": "Neurology and injury",
+    "q": "Have you had a head strike, fall, new severe headache, confusion, weakness or speech difficulty?",
+    "why": "Identifies possible intracranial bleeding, including delayed subdural bleeding."
+   },
+   {
+    "area": "Pain and swelling",
+    "q": "Have you developed new severe back, abdominal or groin pain, or a hot, swollen painful joint?",
+    "why": "May indicate retroperitoneal bleeding or haemarthrosis."
+   },
+   {
+    "area": "Prior events",
+    "q": "Have you previously had major bleeding, an ulcer, stroke, blood clot or a transfusion?",
+    "why": "Informs the balance of bleeding and thromboembolic risks."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "Have you started or stopped aspirin, anti-inflammatories, antibiotics, herbal products or medicines obtained overseas?",
+    "why": "Identifies additive bleeding risk and drug interactions."
+   },
+   {
+    "area": "Warfarin control",
+    "q": "If taking warfarin, what is your INR target and last result, and have your diet, alcohol intake or health changed?",
+    "why": "Identifies unstable anticoagulation and the need for earlier INR testing."
+   },
+   {
+    "area": "Comorbidity",
+    "q": "Do you have kidney or liver disease, high blood pressure, anaemia or low platelets?",
+    "why": "These can change bleeding risk, drug selection and monitoring."
+   },
+   {
+    "area": "Heparin exposure",
+    "q": "Have you received heparin or enoxaparin recently, including during a hospital admission?",
+    "why": "A new platelet fall or clot may indicate heparin-induced thrombocytopenia."
+   },
+   {
+    "area": "Procedures and life stage",
+    "q": "Are surgery, dental work or pregnancy planned, or could you be pregnant?",
+    "why": "Anticoagulation may need specialist planning; do not stop it independently."
+   },
+   {
+    "area": "Impact and access",
+    "q": "How is treatment or bleeding affecting work, activities and quality of life, and can you access medicines and tests?",
+    "why": "Supports a practical shared treatment and monitoring plan."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Full blood count",
+    "why": "Assess anaemia and platelet count at baseline or with bleeding.",
+    "positive": "Low haemoglobin or platelet count, or a substantial platelet fall from baseline.",
+    "changes": "Promptly investigate the cause; severity and symptoms determine urgency."
+   },
+   {
+    "test": "Creatinine and Cockcroft–Gault creatinine clearance",
+    "why": "Assess renal function for DOAC selection and dosing.",
+    "positive": "Reduced creatinine clearance or a meaningful decline from baseline.",
+    "changes": "Review the specific drug's dosing guidance and repeat testing sooner if renal function is unstable."
+   },
+   {
+    "test": "INR",
+    "why": "Monitor warfarin and assess suspected excessive warfarin effect.",
+    "positive": "INR above the patient's prescribed target.",
+    "changes": "Manage according to INR, bleeding severity and local warfarin guidance; urgent assessment if major bleeding."
+   },
+   {
+    "test": "Liver function tests",
+    "why": "Identify liver disease that may affect drug choice and bleeding risk.",
+    "positive": "Abnormal liver tests or evidence of impaired synthetic function.",
+    "changes": "Assess severity and seek specialist advice before selecting or continuing treatment where appropriate."
+   },
+   {
+    "test": "Urinalysis and urine culture",
+    "why": "Investigate haematuria when urinary infection is suspected.",
+    "positive": "Blood with pyuria and a positive culture.",
+    "changes": "Treat infection and ensure haematuria resolves; persistent or unexplained haematuria needs further assessment."
+   },
+   {
+    "test": "Non-contrast CT brain",
+    "why": "Urgently investigate suspected intracranial or subdural haemorrhage.",
+    "positive": "Intracerebral blood or a subdural collection.",
+    "changes": "Emergency hospital management and appropriate reversal and specialist assessment."
+   },
+   {
+    "test": "Iron studies",
+    "why": "Investigate anaemia or suspected occult gastrointestinal blood loss.",
+    "positive": "Low ferritin consistent with iron deficiency.",
+    "changes": "Investigate the cause, including gastrointestinal malignancy when appropriate; do not attribute it to anticoagulation alone."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Minor mucosal bleeding",
+    "features": "Small-volume nose or gum bleeding without systemic symptoms.",
+    "discriminator": "Bleeding stops with sustained local pressure.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "A visible superficial bleeding site.",
+    "management": "Apply firm local pressure; avoid NSAIDs and review anticoagulant dose and interacting medicines.",
+    "disposition": "GP review within days if recurrent; ED if bleeding remains uncontrolled after 15–20 minutes of pressure."
+   },
+   {
+    "tier": "common",
+    "condition": "Simple ecchymosis",
+    "features": "Localised bruising after minor trauma without expanding swelling.",
+    "discriminator": "A stable bruise at the injury site with no spontaneous mucosal bleeding.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "A localised, non-expanding ecchymosis.",
+    "management": "Cold pack and protection from further trauma; review medicines if bruising is recurrent or disproportionate.",
+    "disposition": "GP review within days if unexplained or worsening; urgent assessment for a rapidly expanding haematoma."
+   },
+   {
+    "tier": "common",
+    "condition": "Haemorrhoids",
+    "features": "Small amounts of bright red blood on paper or in the bowl with defecation.",
+    "discriminator": "Visible external haemorrhoid or haemorrhoid identified on anorectal examination.",
+    "tests": "Anorectal examination when appropriate.",
+    "expected": "Haemorrhoidal swelling or bleeding.",
+    "management": "Increase fibre and fluids and avoid straining; consider an appropriate laxative if constipated.",
+    "disposition": "GP review within 1–2 weeks; investigate persistent bleeding or cancer features rather than assuming haemorrhoids."
+   },
+   {
+    "tier": "common",
+    "condition": "NSAID-induced gastritis",
+    "features": "Epigastric discomfort or dyspepsia after NSAID use.",
+    "discriminator": "Symptoms develop or worsen with NSAID exposure.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Compatible symptoms and NSAID exposure; examination may show epigastric tenderness.",
+    "management": "Stop the NSAID and consider pantoprazole 40 mg orally daily; assess for alarm features.",
+    "disposition": "GP review within 1–2 weeks; ED for haematemesis, melaena, collapse or severe deterioration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Renal calculus",
+    "features": "Colicky unilateral flank pain radiating towards the groin with haematuria.",
+    "discriminator": "Pain occurs in waves and may be accompanied by restlessness.",
+    "tests": "Urinalysis and imaging guided by clinical assessment.",
+    "expected": "Urine blood; CT may show a ureteric stone.",
+    "management": "Use paracetamol for pain; avoid NSAIDs while anticoagulated unless specifically advised.",
+    "disposition": "Same-day assessment for significant pain; ED for fever, uncontrolled pain, vomiting or anuria."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Immune thrombocytopenia",
+    "features": "Petechiae, purpura and mucosal bleeding with an isolated low platelet count.",
+    "discriminator": "Platelet reduction is disproportionate to other blood count abnormalities.",
+    "tests": "Full blood count and blood film.",
+    "expected": "Isolated thrombocytopenia without an alternative explanation on the film.",
+    "management": "Review bleeding severity and medicines; discuss anticoagulation and platelet-directed treatment with haematology.",
+    "disposition": "Urgent haematology assessment for marked thrombocytopenia or bleeding; ED for major bleeding."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Major haemarthrosis",
+    "features": "Acute painful joint swelling with restricted movement, sometimes after minor trauma.",
+    "discriminator": "A tense joint effusion developing while anticoagulated.",
+    "tests": "Joint assessment and imaging if fracture is suspected; aspiration if needed to distinguish infection or crystals.",
+    "expected": "Bloody joint aspirate when aspiration is clinically indicated.",
+    "management": "Rest and support the joint; seek advice on anticoagulant interruption and exclude septic arthritis.",
+    "disposition": "Same-day hospital assessment for a large acute effusion, severe pain or suspected infection."
+   },
+   {
+    "tier": "rare",
+    "condition": "Warfarin-induced skin necrosis",
+    "features": "Painful skin lesions progressing to purpura and necrosis, usually soon after warfarin initiation.",
+    "discriminator": "Rapid evolution of painful lesions in fatty areas such as thighs or breasts.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Characteristic painful purpuric lesions progressing to necrosis after warfarin initiation.",
+    "management": "Stop warfarin and urgently arrange hospital-led reversal and alternative anticoagulation.",
+    "disposition": "Immediate ED and haematology assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Intracerebral haemorrhage",
+    "features": "Sudden severe headache, focal neurological deficit, vomiting or reduced consciousness.",
+    "discriminator": "Acute neurological change in a person taking an anticoagulant.",
+    "tests": "Urgent non-contrast CT brain.",
+    "expected": "Acute blood within brain tissue.",
+    "management": "Call 000; withhold further anticoagulant and arrange emergency hospital reversal and stroke care.",
+    "disposition": "Immediate ED by ambulance."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Chronic subdural haematoma",
+    "features": "Progressive headache, confusion, gait change or focal weakness after a fall, sometimes weeks earlier.",
+    "discriminator": "Gradual neurological decline after even minor head injury.",
+    "tests": "Urgent non-contrast CT brain.",
+    "expected": "Subdural collection, often with low or mixed density.",
+    "management": "Withhold further anticoagulant and arrange emergency hospital assessment for reversal and neurosurgical advice.",
+    "disposition": "Immediate ED; call 000 for significant neurological symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Retroperitoneal haemorrhage",
+    "features": "New severe flank, abdominal, back or groin pain with pallor, weakness or hypotension.",
+    "discriminator": "Possible major concealed blood loss without obvious external bleeding.",
+    "tests": "Urgent hospital blood count and CT abdomen/pelvis.",
+    "expected": "Falling haemoglobin and a retroperitoneal haematoma on CT.",
+    "management": "Call 000, withhold further anticoagulant and arrange hospital resuscitation and reversal.",
+    "disposition": "Immediate ED by ambulance."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Major gastrointestinal bleed",
+    "features": "Haematemesis, melaena or substantial rectal bleeding, possibly with syncope.",
+    "discriminator": "Overt gastrointestinal blood loss with haemodynamic compromise or ongoing bleeding.",
+    "tests": "Urgent hospital full blood count, coagulation tests and endoscopy after resuscitation.",
+    "expected": "A falling haemoglobin and an identifiable bleeding source on endoscopy.",
+    "management": "Call 000 for major bleeding; withhold further anticoagulant and arrange resuscitation, reversal and endoscopic treatment in hospital.",
+    "disposition": "Immediate ED; do not delay transfer for a blood test."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Heparin-induced thrombocytopenia",
+    "features": "Platelet fall after heparin exposure, sometimes with new thrombosis.",
+    "discriminator": "A platelet fall of more than 50% from baseline after recent heparin exposure, particularly with a new clot.",
+    "tests": "Full blood count, clinical probability assessment and hospital HIT antibody testing.",
+    "expected": "A substantial platelet fall and a positive HIT assay in a compatible clinical setting.",
+    "management": "Stop all heparin products and urgently seek haematology advice about non-heparin anticoagulation.",
+    "disposition": "Immediate hospital assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Occult gastrointestinal malignancy",
+    "features": "Fatigue, iron-deficiency anaemia, change in bowel habit or occult bleeding while anticoagulated.",
+    "discriminator": "Iron deficiency or persistent bleeding not adequately explained by anticoagulation.",
+    "tests": "Full blood count, ferritin and specialist-directed endoscopy.",
+    "expected": "Iron-deficiency anaemia and a lesion on endoscopy or biopsy.",
+    "management": "Investigate the source and treat iron deficiency; do not assume anticoagulation alone is the cause.",
+    "disposition": "Prompt gastroenterology referral; ED for major bleeding or instability."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Urinary tract infection",
+    "features": "Dysuria, frequency and haematuria, sometimes attributed solely to anticoagulation.",
+    "discriminator": "Urinary symptoms with pyuria and a positive urine culture.",
+    "tests": "Urinalysis and urine culture.",
+    "expected": "Pyuria and growth of a urinary pathogen.",
+    "management": "Treat according to culture, clinical context and current Australian antibiotic guidance; review warfarin interactions if relevant.",
+    "disposition": "GP review within 48–72 hours if not improving; reassess persistent haematuria after treatment. ED for sepsis or inability to pass urine."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "apixaban",
+    "dose": "5 mg; for AF, 2.5 mg if at least two of age ≥80 years, weight ≤60 kg and serum creatinine ≥133 micromol/L",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "According to indication and ongoing benefit–risk review",
+    "adverse": "Bleeding, anaemia",
+    "contraindications": "Active major bleeding; mechanical heart valve",
+    "monitoring": "Baseline and periodic full blood count, renal and liver function; review interactions and adherence",
+    "source": "Australian Medicines Handbook, apixaban"
+   },
+   {
+    "drug": "rivaroxaban",
+    "dose": "20 mg for AF; renal dose adjustment may be required",
+    "route": "oral, with food",
+    "frequency": "once daily",
+    "duration": "According to indication and ongoing benefit–risk review",
+    "adverse": "Bleeding, anaemia",
+    "contraindications": "Active major bleeding; mechanical heart valve",
+    "monitoring": "Baseline and periodic full blood count, renal and liver function; review interactions and adherence",
+    "source": "Australian Medicines Handbook, rivaroxaban"
+   },
+   {
+    "drug": "warfarin",
+    "dose": "Individualised to the prescribed INR target",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "According to indication and specialist plan",
+    "adverse": "Bleeding; rare skin necrosis",
+    "contraindications": "Active major bleeding; pregnancy requires specialist assessment",
+    "monitoring": "INR regularly and after relevant medicine, diet or health changes",
+    "source": "Australian Medicines Handbook, warfarin"
+   },
+   {
+    "drug": "pantoprazole",
+    "dose": "40 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Review according to indication and response",
+    "adverse": "Headache, diarrhoea; rare interstitial nephritis",
+    "contraindications": "Hypersensitivity",
+    "monitoring": "Symptom response and ongoing need",
+    "source": "Australian Medicines Handbook, pantoprazole"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for sudden severe headache, new weakness, confusion or collapse.",
+    "Call 000 for substantial or ongoing bleeding, haematemesis, black tarry stools with illness, or fainting.",
+    "Seek immediate ED assessment after a head injury while anticoagulated, especially with neurological symptoms.",
+    "Seek emergency assessment for severe new abdominal, back or groin pain with weakness or faintness."
+   ],
+   "amber": [
+    "Seek same-day assessment for red urine, recurrent bleeding, an acutely swollen joint or significant unexplained bruising.",
+    "If a nosebleed continues after 15–20 minutes of firm pressure, attend ED.",
+    "Contact the prescriber promptly about a missed or extra dose, a new interacting medicine, or a planned procedure; do not independently change long-term treatment."
+   ],
+   "green": [
+    "For a minor nosebleed, lean forward and pinch the soft part of the nose continuously for 15 minutes.",
+    "Carry an anticoagulant alert and an up-to-date medicine list.",
+    "Avoid over-the-counter NSAIDs and check new medicines or supplements with a pharmacist or GP."
+   ]
+  },
+  "pearls": [
+   "Use CHA2DS2-VA for stroke risk in AF; HAS-BLED identifies modifiable bleeding risks and should not by itself prompt anticoagulant cessation.",
+   "DOAC dosing depends on indication as well as renal function; AF doses should not be assumed to be VTE treatment doses.",
+   "Calculate creatinine clearance using Cockcroft–Gault when applying DOAC dosing guidance.",
+   "Mechanical valve INR targets depend on valve type, position and patient factors; confirm the individual target.",
+   "Falls risk alone is not an automatic reason to withhold anticoagulation.",
+   "Unexplained haematuria or iron-deficiency anaemia requires investigation, even when anticoagulation may have unmasked it.",
+   "Pregnancy with a mechanical valve requires specialist planning; anticoagulant choices involve maternal and fetal trade-offs."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Chronic subdural haematoma",
+    "clue": "Ask about even minor falls and gradual confusion or gait change; arrange urgent CT assessment if suspected."
+   },
+   {
+    "variant": "Adult woman",
+    "ddx": "Urinary tract infection",
+    "clue": "Dysuria and frequency with haematuria support infection; obtain urine testing and confirm haematuria resolves."
+   }
+  ]
+ }
 }

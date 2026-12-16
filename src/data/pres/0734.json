@@ -267,7 +267,7 @@
    "pbs": "Over the counter"
   },
   {
-   "drug": "Denosumab (Prolia)",
+   "drug": "Denosumab (denosumab)",
    "class": "RANKL inhibitor",
    "indication": "Osteoporosis (T-score < -2.5 or minimal trauma fracture)",
    "dose": "60mg SC every 6 months.",
@@ -289,7 +289,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Alendronate (Fosamax)",
+   "drug": "Alendronate (alendronate)",
    "class": "Bisphosphonate",
    "indication": "Osteoporosis",
    "dose": "70mg PO once weekly.",
@@ -300,7 +300,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Sertraline (Zoloft)",
+   "drug": "Sertraline (sertraline)",
    "class": "SSRI",
    "indication": "Co-morbid anxiety disorder / Panic",
    "dose": "25mg start, titrate to 50-100mg PO daily.",
@@ -322,7 +322,7 @@
    "pbs": "SAS / Private"
   },
   {
-   "drug": "Melatonin (Circadin)",
+   "drug": "Melatonin (melatonin MR)",
    "class": "Melatonin receptor agonist",
    "indication": "Insomnia (>55 years) - alternative to benzos",
    "dose": "2mg PO nocte 1-2 hours before bed.",
@@ -351,6 +351,34 @@
   {
    "group": "Aboriginal & Torres Strait Islander",
    "detail": "Address cultural safety; consider impacts of social isolation and access to community transport."
+  },
+  {
+   "group": "Children",
+   "advice": "Ask the child and caregiver about previous falls, pain, balance and effects on play or school. New or progressive weakness or gait change warrants prompt assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Ask about injury or concussion, dizziness and avoidance of school, sport or social activities. Offer confidential time alone and explain consent and confidentiality according to maturity and the clinical circumstances."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "During pregnancy, assess balance, dizziness, previous falls and barriers to safe activity. After a fall, seek prompt obstetric advice, particularly with abdominal trauma, bleeding or reduced fetal movements."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter rather than relying on family, and ask about previous injuries, trauma and barriers to leaving home. Discuss acceptable local exercise and mobility services."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Ask about uneven terrain, transport and access to physiotherapy or falls services. Consider telehealth assessment and a locally supported exercise plan where appropriate."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about the person's usual mobility, recent changes, support needs and whether mobility aids and the home environment are suitable. Use accessible communication and involve the person in decisions about adaptations rather than assuming they should restrict activity."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask whether concerns about discrimination make exercise groups, transport or care services feel unsafe. Use inclusive language and involve chosen supports with the person's consent."
   }
  ],
  "patientEducation": [
@@ -625,5 +653,443 @@
    "ask": "Do you feel lightheaded when you first stand up from a chair? This helps us check if your blood pressure meds are too strong.",
    "why": "Iatrogenic orthostatic hypotension is a highly modifiable risk factor for falls."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Post-fall syndrome (psychological loss of confidence), Sarcopenia / Deconditioning, Orthostatic hypotension, Vision impairment (Cataracts, Glaucoma)",
+   "clue": "Ask about recurrent falls and activity restriction; assess gait, medicines, vision and lying/standing blood pressure.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult with diabetes",
+   "ddx": "Peripheral neuropathy (e.g. Diabetes, B12 deficiency)",
+   "clue": "Check foot sensation and ask about hypoglycaemic episodes if taking glucose-lowering medicines.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Did the fear begin after a fall, and what activities have you stopped?",
+    "answers": [
+     {
+      "answer": "Fear and avoidance began after a fall",
+      "pointsTo": "Post-fall syndrome (psychological loss of confidence)",
+      "why": "A prior fall can trigger loss of confidence and activity restriction."
+     }
+    ]
+   },
+   {
+    "q": "What happens immediately before you feel unsteady?",
+    "answers": [
+     {
+      "answer": "Lightheadedness on standing",
+      "pointsTo": "Orthostatic hypotension",
+      "why": "Symptoms related to standing warrant lying and standing blood pressure."
+     },
+     {
+      "answer": "Brief spinning when turning over in bed",
+      "pointsTo": "Benign Paroxysmal Positional Vertigo (BPPV)",
+      "why": "Brief position-triggered vertigo is characteristic."
+     },
+     {
+      "answer": "Loss of consciousness or palpitations",
+      "pointsTo": "Cardiac arrhythmia",
+      "why": "A cardiac cause of an unexplained fall requires urgent assessment."
+     }
+    ]
+   },
+   {
+    "q": "What happens to your walking in doorways or when turning?",
+    "answers": [
+     {
+      "answer": "Feet feel stuck or steps become short",
+      "pointsTo": "Parkinson’s Disease",
+      "why": "Freezing and shuffling are characteristic gait clues."
+     }
+    ]
+   },
+   {
+    "q": "Are you avoiding going out because of panic, persistent low mood, or loss of interest as well as fear of falling?",
+    "answers": [
+     {
+      "answer": "Panic or persistent anxiety",
+      "pointsTo": "Anxiety",
+      "why": "An anxiety disorder may coexist with fall-related fear."
+     },
+     {
+      "answer": "Low mood or loss of interest",
+      "pointsTo": "Depression",
+      "why": "Depression can reduce motivation and mobility and needs a separate assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Lying and standing blood pressure",
+    "why": "Assess symptoms on standing or unexplained falls; measure after supine rest and at 1 and 3 minutes standing if safe.",
+    "positive": "Sustained fall of at least 20 mmHg systolic or 10 mmHg diastolic within 3 minutes.",
+    "changes": "Review volume status and medicines; manage symptomatic orthostatic hypotension."
+   },
+   {
+    "test": "Timed Up and Go and gait assessment",
+    "why": "Characterise transfers, gait and balance and establish a baseline.",
+    "positive": "Slow, unsteady or unsafe performance, including difficulty turning.",
+    "changes": "Guide physiotherapy and mobility-aid assessment; do not use a single time cutoff as a diagnosis."
+   },
+   {
+    "test": "Full Falls Efficacy Scale–International (FES-I)",
+    "why": "Measure concern about falling and monitor change.",
+    "positive": "Higher score indicates greater concern about falling.",
+    "changes": "Target confidence-building and repeat using the same validated version."
+   },
+   {
+    "test": "12-lead ECG",
+    "why": "Assess unexplained falls, syncope, palpitations or suspected cardiac disease.",
+    "positive": "Bradycardia, conduction block or tachyarrhythmia.",
+    "changes": "Abnormal findings and symptoms determine urgent cardiac assessment or ambulatory monitoring."
+   },
+   {
+    "test": "Dix–Hallpike manoeuvre",
+    "why": "Assess brief positional vertigo when safe to perform.",
+    "positive": "Typical positional vertigo with torsional upbeat nystagmus.",
+    "changes": "Treat posterior canal BPPV with a repositioning manoeuvre."
+   },
+   {
+    "test": "Full blood count",
+    "why": "Investigate pallor, fatigue or exertional breathlessness when anaemia is suspected.",
+    "positive": "Low haemoglobin.",
+    "changes": "Investigate and treat the cause of anaemia."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Investigate compatible symptoms or signs of hypothyroidism.",
+    "positive": "Raised TSH with low free T4 in primary overt hypothyroidism.",
+    "changes": "Treat confirmed hypothyroidism and reassess function."
+   },
+   {
+    "test": "Glucose or HbA1c, vitamin B12",
+    "why": "Investigate distal sensory loss or suspected diabetes or B12 deficiency.",
+    "positive": "Diabetic-range glucose or HbA1c, or low B12 consistent with deficiency.",
+    "changes": "Treat the identified cause and address foot safety."
+   },
+   {
+    "test": "25-hydroxyvitamin D",
+    "why": "Consider testing when deficiency is clinically suspected or risk is high, rather than routinely for every fall.",
+    "positive": "Low 25-hydroxyvitamin D.",
+    "changes": "Replace vitamin D when deficient and address contributing factors."
+   },
+   {
+    "test": "DXA bone density",
+    "why": "Assess fracture risk when indicated; check current MBS eligibility.",
+    "positive": "T-score at or below -2.5 at an eligible site.",
+    "changes": "Assess osteoporosis treatment, calcium and vitamin D needs and fracture prevention."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Post-fall syndrome (psychological loss of confidence)",
+    "features": "Fear and avoidance of previously manageable activities after a fall.",
+    "discriminator": "Loss of confidence is linked to the fall and may exceed current physical limitation.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "History demonstrates post-fall fear and avoidance.",
+    "management": "Graded exposure to meaningful activities, physiotherapy and CBT if persistent.",
+    "disposition": "GP review in 2–4 weeks; physiotherapy and OT for mobility and home safety."
+   },
+   {
+    "tier": "common",
+    "condition": "Sarcopenia / Deconditioning",
+    "features": "Reduced strength and endurance after inactivity, with difficulty rising from a chair.",
+    "discriminator": "Weakness and reduced activity tolerance rather than a discrete positional trigger.",
+    "tests": "Chair-rise and gait assessment; consider formal muscle-strength and muscle-mass assessment.",
+    "expected": "Slow or difficult chair rise and reduced strength.",
+    "management": "Progressive resistance and balance training; assess dietary protein and nutrition.",
+    "disposition": "Physiotherapy and dietitian as indicated; GP review in 4–6 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Osteoarthritis (causing 'giving way' sensation)",
+    "features": "Activity-related knee or hip pain, brief stiffness and reduced joint movement.",
+    "discriminator": "Pain or instability localised to the affected joint.",
+    "tests": "Clinical diagnosis – no routine investigations required; X-ray if diagnosis is uncertain or it will change management.",
+    "expected": "Joint-line tenderness or restricted movement; X-ray may show joint-space narrowing and osteophytes.",
+    "management": "Joint-specific strengthening, activity modification and weight management where appropriate.",
+    "disposition": "Physiotherapy; GP review in 4–6 weeks, or orthopaedic referral for persistent severe disability."
+   },
+   {
+    "tier": "common",
+    "condition": "Benign Paroxysmal Positional Vertigo (BPPV)",
+    "features": "Brief spinning triggered by rolling in bed or looking up.",
+    "discriminator": "Discrete vertigo episodes provoked by head position.",
+    "tests": "Dix–Hallpike manoeuvre when safe.",
+    "expected": "Reproduction of vertigo with characteristic torsional upbeat nystagmus in posterior canal BPPV.",
+    "management": "Epley manoeuvre for confirmed posterior canal BPPV, if safe.",
+    "disposition": "GP review in 1–2 weeks; vestibular physiotherapy or ENT if persistent or atypical."
+   },
+   {
+    "tier": "common",
+    "condition": "Orthostatic hypotension",
+    "features": "Lightheadedness or visual dimming after standing, relieved by sitting or lying.",
+    "discriminator": "Symptoms and blood pressure drop occur on standing.",
+    "tests": "Supine and standing blood pressure at 1 and 3 minutes.",
+    "expected": "Sustained systolic drop of at least 20 mmHg or diastolic drop of at least 10 mmHg within 3 minutes.",
+    "management": "Review causative medicines, hydration and slow positional changes; consider specialist treatment for persistent symptoms.",
+    "disposition": "GP review within 1–2 weeks after changes; ED for syncope, injury or ongoing severe symptoms."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Peripheral neuropathy (e.g. Diabetes, B12 deficiency)",
+    "features": "Distal numbness, tingling or burning with impaired balance, particularly in the dark.",
+    "discriminator": "Symmetrical distal sensory loss and reduced ankle reflexes.",
+    "tests": "Foot sensory examination; HbA1c or glucose and vitamin B12 when indicated.",
+    "expected": "Reduced distal vibration or monofilament sensation; tests may identify diabetes or B12 deficiency.",
+    "management": "Treat the cause, provide foot care and balance training.",
+    "disposition": "GP review within 2–4 weeks; podiatry and neurology if progressive, asymmetric or unexplained."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Parkinson’s Disease",
+    "features": "Slowness, reduced arm swing, shuffling, rigidity or resting tremor.",
+    "discriminator": "Bradykinesia with rigidity or rest tremor; freezing may occur at doorways.",
+    "tests": "Clinical neurological examination.",
+    "expected": "Bradykinesia with decrement on repetitive movement and rigidity or rest tremor.",
+    "management": "Parkinson-specific physiotherapy and specialist-directed dopaminergic treatment.",
+    "disposition": "Refer to neurology or geriatric medicine; GP review while awaiting assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Vision impairment (Cataracts, Glaucoma)",
+    "features": "Glare, poor vision in low light or difficulty detecting obstacles.",
+    "discriminator": "Cataracts commonly cause glare and reduced acuity; glaucoma can cause peripheral field loss.",
+    "tests": "Visual acuity and optometry assessment, including visual fields when indicated.",
+    "expected": "Reduced acuity with cataract or characteristic visual field loss with glaucoma.",
+    "management": "Optimise vision and lighting; ophthalmology treatment according to the identified disorder.",
+    "disposition": "Optometry referral; ophthalmology urgency according to findings, with urgent assessment for acute painful visual loss."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Vitamin D deficiency",
+    "features": "May cause proximal muscle weakness or bone pain when significant.",
+    "discriminator": "Risk factors and proximal weakness or bone symptoms support targeted testing.",
+    "tests": "Serum 25-hydroxyvitamin D.",
+    "expected": "Low 25-hydroxyvitamin D.",
+    "management": "Colecalciferol 1000–2000 units orally daily when deficient, tailored to severity and clinical circumstances.",
+    "disposition": "GP review of replacement and underlying risk; repeat testing if clinically indicated."
+   },
+   {
+    "tier": "rare",
+    "condition": "Normal Pressure Hydrocephalus",
+    "features": "Progressive gait difficulty, urinary urgency or incontinence and cognitive decline.",
+    "discriminator": "Broad-based, short-stepped or magnetic gait with ventricular enlargement.",
+    "tests": "Brain CT or MRI.",
+    "expected": "Ventriculomegaly disproportionate to cortical atrophy.",
+    "management": "Specialist assessment for CSF drainage testing and possible shunting.",
+    "disposition": "Refer to neurology or neurosurgery; expedite if rapidly deteriorating."
+   },
+   {
+    "tier": "rare",
+    "condition": "Vestibular Schwannoma",
+    "features": "Progressive unilateral hearing loss, tinnitus and imbalance.",
+    "discriminator": "Asymmetric sensorineural hearing loss.",
+    "tests": "Audiometry followed by MRI of the internal auditory canals when indicated.",
+    "expected": "Asymmetric sensorineural hearing loss and an enhancing vestibular nerve lesion on MRI.",
+    "management": "Specialist-directed surveillance, surgery or radiotherapy according to tumour characteristics.",
+    "disposition": "Refer to ENT for asymmetric hearing loss; urgent assessment for sudden hearing loss."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Aortic Stenosis",
+    "features": "Exertional syncope, chest pain or breathlessness.",
+    "discriminator": "Exertional symptoms with an ejection systolic murmur, often radiating to the carotids.",
+    "tests": "Transthoracic echocardiogram.",
+    "expected": "Calcified, restricted aortic valve with increased transvalvular velocity and gradient.",
+    "management": "Avoid strenuous exertion and arrange valve assessment for symptomatic disease.",
+    "disposition": "ED for exertional syncope or ongoing chest pain; urgent cardiology referral for suspected symptomatic stenosis."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cervical Myelopathy",
+    "features": "Progressive gait imbalance, hand clumsiness, limb weakness or bladder symptoms.",
+    "discriminator": "Upper motor neuron signs such as hyperreflexia and a broad-based gait.",
+    "tests": "MRI cervical spine.",
+    "expected": "Cervical cord compression, sometimes with cord signal change.",
+    "management": "Avoid cervical manipulation; arrange urgent spinal specialist assessment.",
+    "disposition": "ED for rapidly progressive weakness or new bladder or bowel dysfunction; otherwise urgent spinal referral."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cardiac Arrhythmia",
+    "features": "Unexplained collapse, syncope or palpitations before a fall.",
+    "discriminator": "Sudden transient loss of consciousness or an abnormal pulse or ECG.",
+    "tests": "12-lead ECG; ambulatory rhythm monitoring if intermittent.",
+    "expected": "Clinically significant bradyarrhythmia, conduction block or tachyarrhythmia, ideally correlated with symptoms.",
+    "management": "Treat the identified rhythm disturbance and review rate-affecting medicines.",
+    "disposition": "ED for recent syncope, chest pain, ongoing palpitations or significant ECG abnormality; urgent cardiology assessment as indicated."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Anxiety",
+    "features": "Persistent worry or panic with autonomic symptoms and avoidance of going out.",
+    "discriminator": "Anxiety extends beyond situations with a realistic falling hazard or persists without a preceding fall.",
+    "tests": "Clinical diagnosis – no routine investigations required; GAD-7 may support assessment.",
+    "expected": "Clinical assessment establishes excessive anxiety, impairment and the relevant anxiety disorder.",
+    "management": "CBT with graded exposure; consider medication for a diagnosed disorder when appropriate.",
+    "disposition": "GP review in 2–4 weeks; psychology referral according to preference and impairment."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "colecalciferol",
+    "dose": "1000–2000 units",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Individualise according to deficiency and ongoing risk",
+    "adverse": "Hypercalcaemia with excessive dosing",
+    "contraindications": "Hypercalcaemia or vitamin D toxicity",
+    "monitoring": "Review calcium and vitamin D testing when clinically indicated",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "alendronate",
+    "dose": "70 mg",
+    "route": "oral",
+    "frequency": "once weekly",
+    "duration": "Individualise and periodically reassess fracture risk",
+    "adverse": "Oesophageal irritation; rare atypical femoral fracture and osteonecrosis of the jaw",
+    "contraindications": "Oesophageal emptying disorders, inability to remain upright for 30 minutes, hypocalcaemia or severe renal impairment",
+    "monitoring": "Renal function, calcium, adherence and fracture risk; take with plain water before food and remain upright",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "denosumab",
+    "dose": "60 mg",
+    "route": "subcutaneous",
+    "frequency": "every 6 months",
+    "duration": "Individualise; plan sequential antiresorptive treatment before stopping",
+    "adverse": "Hypocalcaemia; rare osteonecrosis of the jaw and atypical femoral fracture",
+    "contraindications": "Hypocalcaemia",
+    "monitoring": "Correct hypocalcaemia before treatment; check calcium and renal risk, and avoid delayed doses",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for sudden focal neurological symptoms, collapse with persistent symptoms, severe chest pain or inability to mobilise after a suspected fracture.",
+    "Attend ED urgently after syncope, head injury while taking anticoagulants, rapidly worsening weakness, or new bladder or bowel dysfunction."
+   ],
+   "amber": [
+    "Arrange prompt GP assessment for recurrent falls, new near-falls, worsening gait, new unilateral hearing loss or medication-related dizziness.",
+    "Seek urgent assessment for sudden hearing loss or acute painful visual loss."
+   ],
+   "green": [
+    "Practise the agreed graded activity and balance plan; use prescribed mobility aids.",
+    "Consider a personal alarm if living alone and arrange help after a fall rather than remaining on the floor."
+   ]
+  },
+  "pearls": [
+   "Fear of falling can coexist with a real mobility problem; assess both without assuming either is the sole cause.",
+   "The full FES-I has 16 items with four response options. Do not apply full-scale score bands to the five-item excerpt on the sheet.",
+   "Review sedatives, antihypertensives and other fall-risk medicines individually; do not stop benzodiazepines abruptly.",
+   "Depression, anaemia and hypothyroidism can also present with reduced activity or unsteadiness; assess each when supported by history and examination.",
+   "A diagnosis of diabetes is relevant to falls through complications such as peripheral neuropathy or hypoglycaemia; assess the specific mechanism.",
+   "Osteoporosis increases fracture consequences rather than necessarily causing the fall. Check current MBS criteria rather than relying on old item numbers."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Post-fall syndrome (psychological loss of confidence), Sarcopenia / Deconditioning, Orthostatic hypotension, Vision impairment (Cataracts, Glaucoma)",
+    "clue": "Ask about recurrent falls and activity restriction; assess gait, medicines, vision and lying/standing blood pressure."
+   },
+   {
+    "variant": "Adult with diabetes",
+    "ddx": "Peripheral neuropathy (e.g. Diabetes, B12 deficiency)",
+    "clue": "Check foot sensation and ask about hypoglycaemic episodes if taking glucose-lowering medicines."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did you first become afraid of falling, and has the fear been getting better or worse?",
+    "why": "Establishes timing, progression and response to previous measures."
+   },
+   {
+    "area": "Previous falls",
+    "q": "How many falls or near-falls have you had in the past 12 months, and what happened immediately before each one?",
+    "why": "Identifies recurrent falls and possible triggers."
+   },
+   {
+    "area": "Injury and long lie",
+    "q": "Were you injured, did you hit your head, or were you unable to get up after a fall? How long were you on the floor?",
+    "why": "Identifies injury, long-lie risk and need for a recovery plan."
+   },
+   {
+    "area": "Activity and setting",
+    "q": "Where do you feel least safe: at home, on stairs, outdoors, in crowds or in poor light?",
+    "why": "Targets environmental and visual contributors."
+   },
+   {
+    "area": "Impact",
+    "q": "What activities have you stopped, and how has this affected shopping, exercise, relationships and independence?",
+    "why": "Measures participation restriction and sets patient-centred goals."
+   },
+   {
+    "area": "Postural symptoms",
+    "q": "Do you feel faint or have your vision dim when standing, and does it improve when you sit or lie down?",
+    "why": "Identifies possible orthostatic hypotension."
+   },
+   {
+    "area": "Vertigo",
+    "q": "Does the room spin when you roll over in bed or look up, and how long does the spinning last?",
+    "why": "Distinguishes brief positional vertigo from other dizziness."
+   },
+   {
+    "area": "Cardiac red flags",
+    "q": "Have you blacked out, had palpitations, chest pain or breathlessness before a fall, especially during exertion?",
+    "why": "Identifies possible arrhythmia or symptomatic aortic stenosis."
+   },
+   {
+    "area": "Neurological symptoms",
+    "q": "Have you noticed freezing, smaller steps, tremor, hand clumsiness, new weakness or changes in bladder control?",
+    "why": "Screens for parkinsonism, myelopathy and other neurological causes."
+   },
+   {
+    "area": "Feet and sensation",
+    "q": "Do your feet feel numb, painful or unreliable, particularly when walking in the dark?",
+    "why": "Identifies sensory neuropathy and foot problems."
+   },
+   {
+    "area": "Pain and strength",
+    "q": "Do your knees or hips hurt or give way, and can you rise from a chair or climb stairs without using your arms?",
+    "why": "Assesses joint disease and functional weakness."
+   },
+   {
+    "area": "Vision and hearing",
+    "q": "Have you noticed glare, difficulty seeing steps, new hearing loss or ringing in one ear?",
+    "why": "Identifies sensory contributors and unilateral auditory symptoms."
+   },
+   {
+    "area": "Medicines and alcohol",
+    "q": "What prescription, over-the-counter and sleep medicines do you take, have any doses changed, and how much alcohol do you drink?",
+    "why": "Identifies sedatives, blood-pressure medicines and alcohol as modifiable contributors."
+   },
+   {
+    "area": "Mood and confidence",
+    "q": "Do you feel panicky about leaving home, or have you had persistent low mood, loss of interest or thoughts of harming yourself?",
+    "why": "Assesses anxiety, depression and immediate mental health risk."
+   },
+   {
+    "area": "Supports and environment",
+    "q": "Who can help if you fall, and do you use a walking aid, alarm or equipment at home?",
+    "why": "Identifies support needs and opportunities for a home safety plan."
+   }
+  ]
+ }
 }

@@ -216,7 +216,7 @@
  },
  "pathway": [
   "Establish communication with Haematology CNC/Registrar and obtain a written Shared Care Plan.",
-  "Review current medications and ensure prophylactic agents (Valaciclovir, Bactrim) are prescribed.",
+  "Review current medications and ensure prophylactic agents (Valaciclovir, trimethoprim-sulfamethoxazole) are prescribed.",
   "Perform baseline 'Red Book' preventative health assessment (Skin check, CVD risk).",
   "Organise MBS GP Management Plan (721) and Team Care Arrangements (723).",
   "Schedule regular reviews (e.g., monthly) to monitor bloods and psychological wellbeing."
@@ -274,7 +274,7 @@
   },
   {
    "condition": "Pneumocystis (PJP) Prophylaxis",
-   "medicines": "Trimethoprim/Sulfamethoxazole (Bactrim) 160/800mg 3x per week.",
+   "medicines": "Trimethoprim/Sulfamethoxazole (trimethoprim-sulfamethoxazole) 160/800mg 3x per week.",
    "sideEffects": "Rash, hyperkalaemia, cytopenias.",
    "contraindications": "Sulfa allergy.",
    "monitoring": "FBC, UEC."
@@ -303,7 +303,7 @@
  ],
  "drugs": [
   {
-   "drug": "Ondansetron (Zofran)",
+   "drug": "Ondansetron (ondansetron)",
    "class": "5-HT3 antagonist",
    "indication": "Chemotherapy induced nausea",
    "dose": "4-8mg PO BD PRN.",
@@ -314,7 +314,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Valaciclovir (Valtrex)",
+   "drug": "Valaciclovir (valaciclovir)",
    "class": "Antiviral",
    "indication": "VZV/HSV prophylaxis in immunocompromised",
    "dose": "500mg PO daily.",
@@ -347,7 +347,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Fluconazole (Diflucan)",
+   "drug": "Fluconazole (fluconazole)",
    "class": "Antifungal",
    "indication": "Fungal prophylaxis",
    "dose": "100-200mg PO daily.",
@@ -369,7 +369,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Allopurinol (Zyloprim)",
+   "drug": "Allopurinol (allopurinol)",
    "class": "Xanthine oxidase inhibitor",
    "indication": "Tumour Lysis Syndrome prophylaxis",
    "dose": "100-300mg PO daily.",
@@ -383,7 +383,7 @@
  "interactionAlerts": [
   "Allopurinol + Azathioprine/Mercaptopurine: Severe bone marrow suppression (Avoid).",
   "Ondansetron + Other QT prolongers: Risk of Torsades de Pointes.",
-  "Bactrim + Methotrexate: Increased methotrexate toxicity.",
+  "trimethoprim-sulfamethoxazole + Methotrexate: Increased methotrexate toxicity.",
   "Fluconazole + Warfarin: Significant increase in INR.",
   "St John's Wort / Grapefruit: May interfere with many TKI/chemotherapy levels."
  ],
@@ -403,6 +403,34 @@
   {
    "group": "Rural/Remote",
    "advice": "Ensure patient has a 'Fever Kit' (thermometer + emergency plan) and knows the nearest 24h ED."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Coordinate care with a paediatric haematology-oncology team; treatment and supportive medicine doses require age- and weight-specific prescribing. Give caregivers a clear plan for urgent assessment of fever or poor feeding."
+  },
+  {
+   "group": "Children",
+   "advice": "Shared care should follow the paediatric oncology team's treatment and fever-management plan. Involve the child in decisions at a developmentally appropriate level, alongside parents or guardians, and monitor growth, schooling and late treatment effects."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer confidential consultation, assess decision-making capacity and involve the adolescent in consent and shared-care planning. Discuss fertility preservation before treatment and plan transition between paediatric and adult services when appropriate."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care and, if the person wishes, involve an Aboriginal and Torres Strait Islander health worker or liaison officer. Discuss family involvement, travel away from Country and practical support for treatment and follow-up."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use an accredited healthcare interpreter for diagnosis, consent and treatment discussions rather than relying on family members. Provide a translated emergency plan where available and help navigate costs, transport and specialist appointments."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Offer accessible communication and reasonable adjustments for appointments and treatment. Support the person to make decisions and, with their consent, involve carers in the shared-care and emergency plans."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person's affirmed name and pronouns, and ask whom they want involved in care. Discuss fertility preservation and sexual health without assumptions about anatomy, partners or reproductive goals."
   }
  ],
  "patientEducation": [
@@ -676,5 +704,416 @@
    "ask": "\"Has the treatment affected your sexual health or interest?\"",
    "reason": "Chemotherapy can cause vaginal dryness, erectile dysfunction, and premature menopause."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Deep vein thrombosis",
+   "clue": "Pregnancy and the postpartum period increase thrombosis risk; new unilateral limb swelling warrants same-day assessment and pregnancy-appropriate imaging.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Iron or vitamin B12 deficiency",
+   "clue": "Consider nutritional deficiency or malabsorption when anaemia or neuropathy is attributed to treatment; check ferritin and B12 when clinically appropriate.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Have you had a temperature of 38°C or higher, shaking chills, or felt suddenly unwell?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Febrile neutropenia",
+      "why": "Immediate ED assessment is needed; do not wait for a blood count."
+     }
+    ]
+   },
+   {
+    "q": "Do you have new back pain, leg weakness, numbness, or bladder or bowel changes?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Spinal cord compression",
+      "why": "Possible cord compression requires emergency imaging and specialist treatment."
+     }
+    ]
+   },
+   {
+    "q": "Have you developed headache, blurred vision, or nose or gum bleeding?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Hyperviscosity syndrome",
+      "why": "The combination can indicate symptomatic hyperviscosity."
+     }
+    ]
+   },
+   {
+    "q": "Are you passing less urine or experiencing new muscle cramps or palpitations after treatment?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Tumour lysis syndrome",
+      "why": "Acute kidney injury and electrolyte abnormalities can cause arrhythmias."
+     }
+    ]
+   },
+   {
+    "q": "Do you have progressive breathlessness or a dry cough, and have you missed any prescribed infection prophylaxis?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Opportunistic infection",
+      "why": "Pneumocystis pneumonia is a concern during immunosuppression."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC and blood film",
+    "why": "Assess treatment-related cytopenias and possible marrow disease.",
+    "positive": "Low haemoglobin, neutrophils or platelets; blasts or dysplastic cells may be seen.",
+    "changes": "Escalate significant cytopenias or blasts to haematology; do not delay ED transfer for suspected febrile neutropenia."
+   },
+   {
+    "test": "Electrolytes, creatinine, calcium, phosphate and urate",
+    "why": "Assess renal function and possible tumour lysis after treatment.",
+    "positive": "Raised potassium, phosphate, urate or creatinine, with possible low calcium.",
+    "changes": "Suspected tumour lysis requires urgent ED management."
+   },
+   {
+    "test": "Iron studies and vitamin B12",
+    "why": "Investigate anaemia when nutritional deficiency is plausible.",
+    "positive": "Low ferritin supports iron deficiency; low vitamin B12 supports B12 deficiency.",
+    "changes": "Replace the demonstrated deficiency and investigate its cause; ferritin can be elevated by inflammation."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Investigate fatigue, particularly after neck irradiation.",
+    "positive": "Raised TSH with low free T4 indicates primary overt hypothyroidism.",
+    "changes": "Treat confirmed hypothyroidism and monitor thyroid function."
+   },
+   {
+    "test": "Chest imaging and respiratory sampling",
+    "why": "Investigate suspected opportunistic lung infection.",
+    "positive": "Pneumocystis pneumonia may show bilateral ground-glass changes on CT and Pneumocystis DNA on respiratory PCR.",
+    "changes": "Urgent hospital assessment and pathogen-directed treatment; a normal chest X-ray does not exclude early disease."
+   },
+   {
+    "test": "MRI spine",
+    "why": "Investigate suspected malignant spinal cord compression.",
+    "positive": "Epidural tumour compressing the cord or cauda equina.",
+    "changes": "Emergency specialist treatment to preserve neurological function; arrange through ED."
+   },
+   {
+    "test": "LDH",
+    "why": "May assist haematology assessment of disease activity alongside examination and other results.",
+    "positive": "An elevated or rising LDH is nonspecific.",
+    "changes": "Discuss concerning trends with haematology; LDH alone does not diagnose relapse."
+   },
+   {
+    "test": "Echocardiogram",
+    "why": "Assess cardiac function after cardiotoxic treatment or with new heart-failure symptoms.",
+    "positive": "Reduced left ventricular systolic function compared with baseline.",
+    "changes": "Discuss with haematology and cardiology; acute breathlessness or chest pain requires urgent assessment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Chemotherapy-induced anaemia/fatigue",
+    "features": "Fatigue and exertional breathlessness developing with treatment cycles.",
+    "discriminator": "Falling haemoglobin temporally related to myelosuppressive treatment.",
+    "tests": "FBC and blood film.",
+    "expected": "Reduced haemoglobin, often with other treatment-related cytopenias.",
+    "management": "Conserve energy and support graded activity if safe; discuss transfusion or treatment adjustment with haematology when indicated.",
+    "disposition": "Review with the treating team promptly if haemoglobin is falling or symptoms are worsening; ED for severe breathlessness, chest pain or syncope."
+   },
+   {
+    "tier": "common",
+    "condition": "Viral upper respiratory tract infection",
+    "features": "Coryza, sore throat and cough.",
+    "discriminator": "Predominant nasal and upper-airway symptoms with a viral contact.",
+    "tests": "Respiratory viral PCR when it will guide treatment or infection control.",
+    "expected": "Detection of a respiratory virus.",
+    "management": "Fluids and symptom relief; discuss eligibility for antiviral treatment with the treating team.",
+    "disposition": "Same-day advice from the cancer team if unwell; immediate ED assessment for fever at the threshold in the patient's plan or respiratory distress."
+   },
+   {
+    "tier": "common",
+    "condition": "Steroid-induced insomnia or mood lability",
+    "features": "Difficulty sleeping or irritability after starting or increasing corticosteroids.",
+    "discriminator": "Symptoms follow steroid dosing and improve between courses.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Sleep and mood changes temporally related to steroid exposure.",
+    "management": "Discuss morning dosing or regimen adjustment with haematology; do not stop prescribed corticosteroids abruptly.",
+    "disposition": "GP or haematology review within days if persistent; urgent assessment for mania, psychosis or suicidal thoughts."
+   },
+   {
+    "tier": "common",
+    "condition": "Gastroenteritis",
+    "features": "Acute diarrhoea, vomiting or abdominal cramps, sometimes after a sick contact.",
+    "discriminator": "New gastrointestinal symptoms with an infectious exposure; treatment-related diarrhoea remains possible.",
+    "tests": "Stool pathogen testing when indicated; electrolytes and creatinine if dehydrated.",
+    "expected": "A stool pathogen may be detected; dehydration may raise creatinine.",
+    "management": "Oral rehydration if able to drink; discuss treatment and infection-control precautions with the cancer team.",
+    "disposition": "Contact haematology the same day; ED for fever, severe abdominal pain, blood in stool, inability to drink or dehydration."
+   },
+   {
+    "tier": "common",
+    "condition": "Peripheral neuropathy",
+    "features": "Symmetrical distal tingling, numbness or reduced dexterity after neurotoxic treatment.",
+    "discriminator": "Glove-and-stocking sensory symptoms following exposure such as vincristine.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Distal sensory loss, sometimes with reduced ankle reflexes.",
+    "management": "Falls and foot-care advice; ask haematology to review the causative regimen.",
+    "disposition": "GP and haematology review within days to weeks; urgent assessment for rapidly progressive weakness or falls."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Iron or vitamin B12 deficiency",
+    "features": "Fatigue and anaemia; B12 deficiency may also cause sensory or gait disturbance.",
+    "discriminator": "Low ferritin supports iron deficiency; low B12 with compatible findings supports B12 deficiency.",
+    "tests": "FBC, blood film, ferritin and vitamin B12.",
+    "expected": "Low ferritin or low B12; microcytosis or macrocytosis may be present but can be masked.",
+    "management": "Replace the confirmed deficiency and investigate its cause in consultation with haematology.",
+    "disposition": "GP review of results within 1–2 weeks; expedite assessment for neurological symptoms or suspected significant bleeding."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypothyroidism",
+    "features": "Fatigue, cold intolerance, constipation or weight gain, particularly after neck irradiation.",
+    "discriminator": "Raised TSH with low free T4 distinguishes overt primary hypothyroidism from treatment-related fatigue alone.",
+    "tests": "TSH and free T4.",
+    "expected": "Raised TSH and low free T4 in overt primary hypothyroidism.",
+    "management": "Start levothyroxine with an individualised dose, considering age and cardiac disease.",
+    "disposition": "GP review within 1–2 weeks for treatment planning; repeat thyroid function after dose changes."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Deep vein thrombosis",
+    "features": "Unilateral leg swelling, pain and warmth, or arm swelling on the side of a central line.",
+    "discriminator": "New asymmetric limb swelling in a patient with malignancy or venous access.",
+    "tests": "Compression venous ultrasound.",
+    "expected": "Non-compressible vein or visible thrombus.",
+    "management": "Arrange anticoagulation with haematology after assessing platelet count, bleeding risk, renal function and drug interactions.",
+    "disposition": "Same-day assessment and imaging; ED for chest pain, breathlessness, syncope or a threatened limb."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Opportunistic infection",
+    "features": "Pneumocystis pneumonia can cause progressive breathlessness, dry cough and hypoxaemia during immunosuppression.",
+    "discriminator": "Subacute respiratory symptoms with relevant immunosuppression, especially absent or interrupted Pneumocystis prophylaxis.",
+    "tests": "Chest imaging and respiratory Pneumocystis PCR, arranged urgently.",
+    "expected": "Bilateral ground-glass changes on CT and positive respiratory PCR may support Pneumocystis pneumonia.",
+    "management": "Hospital-led oxygen and pathogen-directed treatment, typically trimethoprim-sulfamethoxazole for confirmed or strongly suspected Pneumocystis pneumonia.",
+    "disposition": "Urgent ED assessment for suspected pneumonia or hypoxaemia; notify haematology."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Early disease relapse",
+    "features": "New or enlarging nodes, recurrent night sweats, weight loss or unexplained cytopenias.",
+    "discriminator": "A new pattern resembling the person's original disease or a progressive examination abnormality.",
+    "tests": "FBC, blood film and LDH; imaging or biopsy as directed by haematology.",
+    "expected": "New cytopenias or blasts, or disease-specific imaging or biopsy findings; LDH may rise but is nonspecific.",
+    "management": "Contact haematology for disease-specific reassessment rather than initiating treatment in primary care.",
+    "disposition": "Prompt haematology review, generally within days; ED for acute compression, severe bleeding or systemic deterioration."
+   },
+   {
+    "tier": "rare",
+    "condition": "Graft-versus-host disease",
+    "features": "Rash, persistent diarrhoea or abnormal liver tests after allogeneic stem-cell transplantation.",
+    "discriminator": "Compatible symptoms in a recipient of an allogeneic graft.",
+    "tests": "Liver tests and assessment by the transplant team; biopsy when directed.",
+    "expected": "Liver enzyme abnormalities or biopsy findings compatible with graft-versus-host disease.",
+    "management": "Contact the transplant team before changing immunosuppression; treatment is specialist-directed.",
+    "disposition": "Same-day transplant-team advice; ED for severe diarrhoea, dehydration or systemic deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Febrile neutropenia",
+    "features": "Fever or rigors during or after myelosuppressive treatment; infection signs may be subtle.",
+    "discriminator": "Temperature of 38°C or higher, or feeling acutely unwell, in a patient at risk of neutropenia.",
+    "tests": "FBC and blood cultures in hospital; do not delay transfer for results.",
+    "expected": "Neutrophils may be below 0.5 × 10⁹/L; cultures may identify a pathogen but can be negative.",
+    "management": "Immediate ED transfer and alert the treating team; hospital gives prompt empiric intravenous antibiotics according to local protocol.",
+    "disposition": "ED immediately; call 000 if severely unwell or safe transport is unavailable."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Spinal cord compression",
+    "features": "New progressive back pain, leg weakness, sensory change or bladder or bowel dysfunction.",
+    "discriminator": "Back pain with a new neurological deficit in a person with malignancy.",
+    "tests": "Urgent MRI spine through ED.",
+    "expected": "Epidural disease compressing the spinal cord or cauda equina.",
+    "management": "Emergency specialist assessment for corticosteroids and radiotherapy or surgery as appropriate.",
+    "disposition": "ED immediately; call 000 for new weakness, bladder or bowel dysfunction, or inability to travel safely."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Tumour lysis syndrome",
+    "features": "Reduced urine output, nausea, muscle cramps or palpitations around initiation of cancer treatment.",
+    "discriminator": "Characteristic electrolyte abnormalities and acute kidney injury in the setting of high tumour burden or recent treatment.",
+    "tests": "Potassium, creatinine, calcium, phosphate and urate; ECG.",
+    "expected": "Raised potassium, phosphate, urate or creatinine, possibly low calcium and ECG changes.",
+    "management": "Urgent hospital-led fluids, electrolyte management and urate-lowering treatment as indicated.",
+    "disposition": "ED immediately; do not delay transfer while awaiting outpatient blood results."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hyperviscosity syndrome",
+    "features": "Headache, blurred vision and mucosal bleeding, particularly with a high paraprotein burden.",
+    "discriminator": "The combination of neurological or visual symptoms with mucosal bleeding.",
+    "tests": "FBC, serum proteins and serum viscosity, arranged in hospital.",
+    "expected": "Elevated serum viscosity and often a high paraprotein concentration.",
+    "management": "Urgent haematology-led treatment, including plasma exchange when indicated.",
+    "disposition": "ED immediately and notify haematology; call 000 for confusion, focal neurological symptoms or severe deterioration."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "trimethoprim-sulfamethoxazole",
+    "dose": "160 mg/800 mg",
+    "route": "oral",
+    "frequency": "Three times weekly",
+    "duration": "As directed by haematology for Pneumocystis prophylaxis",
+    "adverse": "Rash, cytopenias and hyperkalaemia.",
+    "contraindications": "Previous serious hypersensitivity; regimen may need adjustment for renal impairment.",
+    "monitoring": "FBC, potassium and renal function; check interactions, particularly methotrexate.",
+    "source": "eviQ: Pneumocystis prophylaxis protocols"
+   },
+   {
+    "drug": "valaciclovir",
+    "dose": "500 mg",
+    "route": "oral",
+    "frequency": "Once daily",
+    "duration": "As directed by haematology for viral prophylaxis",
+    "adverse": "Headache and nausea; renal or neurological toxicity can occur with accumulation.",
+    "contraindications": "Hypersensitivity; adjust dose in renal impairment.",
+    "monitoring": "Renal function and adherence.",
+    "source": "eviQ: antiviral prophylaxis protocols"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Go to ED immediately for temperature 38°C or higher, rigors or feeling suddenly very unwell during immunosuppressive treatment; do not wait for a blood test.",
+    "Call 000 for severe breathlessness, chest pain, collapse, confusion, uncontrolled bleeding, or new weakness or bladder/bowel dysfunction.",
+    "Go to ED immediately for suspected tumour lysis, including markedly reduced urine output or palpitations after treatment."
+   ],
+   "amber": [
+    "Contact haematology the same day for new diarrhoea, worsening cough, progressive breathlessness, new limb swelling or difficulty maintaining fluids.",
+    "Arrange prompt review for new lumps, worsening fatigue, new neuropathy or concerning blood-count changes."
+   ],
+   "green": [
+    "Keep a thermometer, written fever plan and haematology and after-hours contact numbers accessible.",
+    "Continue prescribed prophylaxis and blood monitoring; check with haematology before stopping treatment.",
+    "Book planned GP reviews and discuss vaccines with the treating team; avoid live vaccines unless specifically advised by specialists."
+   ]
+  },
+  "pearls": [
+   "Obtain the diagnosis, treatment protocol, expected nadir, transfusion and monitoring plan, and named haematology contacts.",
+   "A normal or pending neutrophil count must not delay assessment of a febrile or acutely unwell patient at risk.",
+   "Coordinate vaccine selection and timing with the Australian Immunisation Handbook and haematology, especially after transplantation.",
+   "Check cancer-treatment interactions and renal function before prescribing; avoid assuming an elevated LDH alone means relapse.",
+   "Use current Services Australia item rules when arranging a GP chronic condition management plan."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Deep vein thrombosis",
+    "clue": "Pregnancy and the postpartum period increase thrombosis risk; new unilateral limb swelling warrants same-day assessment and pregnancy-appropriate imaging."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Iron or vitamin B12 deficiency",
+    "clue": "Consider nutritional deficiency or malabsorption when anaemia or neuropathy is attributed to treatment; check ferritin and B12 when clinically appropriate."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Diagnosis and treatment",
+    "q": "What blood cancer subtype do you have, what treatment are you receiving, and when was your last dose or transplant?",
+    "why": "Defines expected complications and timing of immunosuppression."
+   },
+   {
+    "area": "Shared-care arrangements",
+    "q": "Who is your haematologist or nurse contact, what monitoring has been assigned to your GP, and do you have an after-hours plan?",
+    "why": "Clarifies responsibility and escalation pathways."
+   },
+   {
+    "area": "Fever and infection",
+    "q": "Have you measured a temperature of 38°C or higher, had shaking chills, or felt suddenly unwell, even without a fever?",
+    "why": "Identifies possible neutropenic sepsis requiring immediate assessment."
+   },
+   {
+    "area": "Respiratory symptoms",
+    "q": "Have you developed a cough, breathlessness, chest pain or reduced exercise tolerance, and how quickly did it start?",
+    "why": "Assesses infection, thromboembolism and treatment-related lung or cardiac toxicity."
+   },
+   {
+    "area": "Bleeding",
+    "q": "Have you noticed new bruises, pinpoint spots, nose or gum bleeding, black stools or bleeding that will not stop?",
+    "why": "Identifies thrombocytopenia or clinically significant bleeding."
+   },
+   {
+    "area": "Neurological and back symptoms",
+    "q": "Is there new or worsening back pain, leg weakness, numbness around the groin, or a change in bladder or bowel control?",
+    "why": "Screens for spinal cord or cauda equina compression."
+   },
+   {
+    "area": "Renal and metabolic symptoms",
+    "q": "Since treatment started, have you passed less urine or had muscle cramps, weakness or palpitations?",
+    "why": "Raises concern for tumour lysis and electrolyte disturbance."
+   },
+   {
+    "area": "Gastrointestinal symptoms",
+    "q": "How often are you vomiting or passing loose stools, is there abdominal pain or blood, and can you keep fluids down?",
+    "why": "Assesses dehydration and potentially serious gastrointestinal complications."
+   },
+   {
+    "area": "Disease activity",
+    "q": "Have you noticed new or enlarging lumps, drenching night sweats, unexplained weight loss or pain similar to when your cancer was diagnosed?",
+    "why": "Identifies possible relapse or progression."
+   },
+   {
+    "area": "Treatment effects",
+    "q": "Do you have mouth sores, painful swallowing, tingling or numbness, or difficulty using your hands or walking?",
+    "why": "Identifies mucosal toxicity, infection and treatment-related neuropathy."
+   },
+   {
+    "area": "Clot symptoms and access",
+    "q": "Is one leg or the arm with your line newly swollen or painful, or is there redness, discharge or tenderness around the line?",
+    "why": "Identifies possible thrombosis or line infection."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "Which cancer medicines, prophylactic medicines, over-the-counter products and supplements are you taking or missing, and have you had recent infectious contacts?",
+    "why": "Identifies interaction, adherence and infection risks."
+   },
+   {
+    "area": "Function and fatigue",
+    "q": "How has fatigue affected walking, self-care, work, sleep and daily activities, and is it changing with treatment cycles?",
+    "why": "Assesses impact and guides supportive care."
+   },
+   {
+    "area": "Mood and support",
+    "q": "How are you coping, what support do you have at home, and have you had thoughts of harming yourself?",
+    "why": "Identifies distress, practical needs and immediate safety concerns."
+   },
+   {
+    "area": "Prevention and reproductive needs",
+    "q": "What vaccines have you had, and would you like to discuss fertility, contraception or sexual effects of treatment?",
+    "why": "Supports individualised immunisation and reproductive care."
+   }
+  ]
+ }
 }

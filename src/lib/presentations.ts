@@ -1,3 +1,7 @@
+import manifest from "@/data/sheet-manifest.json";
+import { fetchSheetAsset } from "@/lib/sheetAssets";
+import { classifyPresentation, type PresentationCategory, type PresentationModule } from "@/lib/presentationClassification";
+
 export type Row = Record<string, string>;
 export interface Presentation {
   id: string;
@@ -5,12 +9,26 @@ export interface Presentation {
   presentation: string;
   title: string;
   shortTitle: string;
+  /** A clinical, B semi-clinical, C non-clinical; individual author/owner choice wins. */
+  presentationCategory?: PresentationCategory;
+  activatedModules?: PresentationModule[];
+  clinicalEmergency?: boolean;
+  professionalSections?: { title: string; items: string[] }[];
+  /** Structured mental health opening; the previous consultation remains a reading addition. */
+  mentalHealthAssessment?: {
+    category: "A" | "B";
+    introduction: string;
+    sections: { title: string; items: string[] }[];
+    mentalState: { domain: string; assess: string; interpretation: string }[];
+  };
+  additionSheet?: Presentation;
+  completionChecklist?: string[];
   subtitle: string;
   objectives: string[];
   triage: { abcde: { letter: string; label: string; detail: string }[]; call000: string[] };
   history: { mnemonic: string; items: { letter: string; label: string; question: string }[] };
   riskFactors: { group: string; detail: string }[];
-  examination: { area: string; detail: string }[];
+  examination: { area: string; detail: string; findingIndex?: number }[];
   investigations: { test: string; detail: string; positive?: string }[];
   riskTool: { name: string; columns: string[]; rows: string[][]; actions: { band: string; action: string }[] };
   pathway: string[];
@@ -31,15 +49,17 @@ export interface Presentation {
   /** High-yield closing questions (biggest change, worry, why today...). */
   closingQuestions?: string[];
   /** Differentials by presentation variant (new/acute, chronic, recurrent, red flags, child, older/frail). */
-  variantDdx?: { variant: string; ddx: string; clue: string }[];
+  variantDdx?: { variant: string; ddx: string; clue: string; kind?: "age-sex" }[];
+  /** Optional description mnemonics (e.g. PMSPETAL for rashes): [letter, label, detail]. */
+  lesionMnemonics?: { name: string; items: [string, string, string][] }[];
   /** Cascading discriminating history: cause → key question → positive answer → next probe. */
   discriminators?: { cause: string; question: string; positive: string; followUp: string }[];
   positiveFindings?: {
     /** sn/sp/lr = diagnostic accuracy of that sign: sensitivity, specificity, likelihood ratio. */
-    exam: { sign: string; suggests: string; sn?: string; sp?: string; lr?: string }[];
+    exam: { sign: string; suggests: string; sn?: string; sp?: string; lr?: string; source?: string; context?: string }[];
     ecg: { finding: string; suggests: string }[];
     bloods: { test: string; result: string; suggests: string }[];
-    imaging?: { modality: string; finding: string; suggests: string; sn?: string; sp?: string; lr?: string }[];
+    imaging?: { modality: string; finding: string; suggests: string; sn?: string; sp?: string; lr?: string; source?: string; context?: string }[];
   };
   /** Keys from ECG_PATTERNS; "normal" is always shown first. */
   ecgPatterns?: string[];
@@ -66,17 +86,14 @@ export interface Presentation {
   drugSexHistory?: { topic: string; ask: string }[];
 }
 
-/** Sheets are loaded on demand (one JSON per presentation) so the book stays fast with 1,800+ sheets. */
-const loaders = {
-  ...import.meta.glob<{ default: Presentation }>("../data/cardio/*.json"),
-  ...import.meta.glob<{ default: Presentation }>("../data/pres/*.json"),
-};
-const byNumber = new Map<number, () => Promise<{ default: Presentation }>>();
-for (const [path, load] of Object.entries(loaders)) byNumber.set(Number(path.match(/(\d+)\.json$/)![1]), load);
-
-export const builtNumbers = new Set(byNumber.keys());
-export const sortedBuilt = [...byNumber.keys()].sort((a, b) => a - b);
+/** Only paths are bundled; clinical sheet contents are fetched individually. */
+const paths: Record<string, string> = manifest.presentations;
+export const builtNumbers = new Set(Object.keys(paths).map(Number));
+export const sortedBuilt = [...builtNumbers].sort((a, b) => a - b);
 export async function loadPresentation(n: number): Promise<Presentation | undefined> {
-  const l = byNumber.get(n);
-  return l ? (await l()).default : undefined;
+  if (!Number.isSafeInteger(n) || n < 1) return undefined;
+  const path = paths[String(n)];
+  if (!path) return undefined;
+  const p = await fetchSheetAsset<Presentation>(path);
+  return { ...p, presentationCategory: classifyPresentation(p) };
 }

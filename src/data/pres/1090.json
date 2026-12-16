@@ -250,7 +250,7 @@
  ],
  "drugs": [
   {
-   "drug": "Rivaroxaban (Xarelto)",
+   "drug": "Rivaroxaban (rivaroxaban)",
    "class": "DOAC (Factor Xa inhibitor)",
    "indication": "Treatment and prevention of PE/DVT",
    "dose": "PE start: 15mg BD (21 days) then 20mg daily with food.",
@@ -261,7 +261,7 @@
    "pbs": "PBS Authority (Streamlined)"
   },
   {
-   "drug": "Apixaban (Eliquis)",
+   "drug": "Apixaban (apixaban)",
    "class": "DOAC (Factor Xa inhibitor)",
    "indication": "Treatment and prevention of PE/DVT",
    "dose": "PE start: 10mg BD (7 days) then 5mg BD. Long-term prevention: 2.5mg BD.",
@@ -272,7 +272,7 @@
    "pbs": "PBS Authority (Streamlined)"
   },
   {
-   "drug": "Warfarin (Coumadin/Marevan)",
+   "drug": "Warfarin (warfarin/warfarin)",
    "class": "Vitamin K Antagonist",
    "indication": "VTE in CKD, APS, or DOAC failure",
    "dose": "Adjusted to target INR 2.0-3.0.",
@@ -283,7 +283,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Enoxaparin (Clexane)",
+   "drug": "Enoxaparin (enoxaparin)",
    "class": "LMWH",
    "indication": "Initial PE treatment, VTE in pregnancy/cancer",
    "dose": "1.5mg/kg SC daily or 1mg/kg BD.",
@@ -294,7 +294,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Dabigatran (Pradaxa)",
+   "drug": "Dabigatran (dabigatran)",
    "class": "DOAC (Direct Thrombin Inhibitor)",
    "indication": "VTE treatment after 5 days of LMWH",
    "dose": "150mg BD.",
@@ -349,6 +349,42 @@
   {
    "group": "Obesity (>120kg)",
    "advice": "Standard DOAC dosing is usually effective, but some guidelines suggest monitoring levels or using Warfarin."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "PE is rare and may be associated with a central venous catheter or congenital heart disease. Suspected PE requires urgent paediatric hospital assessment, with anticoagulation directed by a specialist using weight-based dosing."
+  },
+  {
+   "group": "Children",
+   "advice": "PE is uncommon and often associated with underlying illness, a central venous catheter or immobility. Adult diagnostic scores should not be relied upon; involve paediatric specialists for investigation and weight-based anticoagulation."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess confidentially for pregnancy, oestrogen-containing contraception and other provoking factors where relevant. Involve the adolescent in consent and explain the risks of missed anticoagulant doses."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Symptoms may be atypical, and renal function, interacting medicines and bleeding risk should be reviewed when selecting and dosing anticoagulation. Falls risk alone is not usually a reason to withhold treatment."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe, shared decision-making and involvement of an Aboriginal and Torres Strait Islander health worker if the patient wishes. Discuss practical access to anticoagulants, monitoring and follow-up, particularly when care involves travel away from Country."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter for discussions about PE, anticoagulation and bleeding precautions rather than relying on family members. Check understanding and ask about barriers to accessing medicines and follow-up."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange urgent ambulance transfer or retrieval for suspected acute PE with haemodynamic instability or severe breathlessness. Plan ongoing access to anticoagulants and any required blood tests, using telehealth and local services where appropriate."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and communication support, and assess decision-making capacity for the specific decision rather than assuming incapacity. Discuss anticoagulant administration and follow-up with the patient and, with consent, their support people; consider immobility as a potential risk factor."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask sensitively about relevant hormone use, pregnancy possibility and other PE risk factors without assumptions about anatomy or relationships. Discuss any changes to gender-affirming hormones through shared decision-making, balancing thrombosis risk with the person's priorities."
   }
  ],
  "patientEducation": [
@@ -607,7 +643,7 @@
   {
    "topic": "Contraception",
    "ask": "\"What method of contraception are you using?\"",
-   "reason": "Combined OCP must be stopped immediately; switch to Mirena or Progesterone-only options."
+   "reason": "Combined OCP must be stopped immediately; switch to levonorgestrel IUD or Progesterone-only options."
   },
   {
    "topic": "Alcohol",
@@ -619,5 +655,419 @@
    "ask": "\"Have your periods become much heavier since starting the new medication?\"",
    "reason": "DOACs (especially Rivaroxaban) often cause significant menorrhagia requiring management."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Recurrent PE",
+   "clue": "Pregnancy and the postpartum period increase VTE risk; suspected recurrence requires urgent obstetric and hospital assessment, and treatment is usually with LMWH.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Pneumonia / Lower RTI, Congestive Heart Failure, Myocardial Ischaemia, Intracranial Haemorrhage",
+   "clue": "Symptoms may be atypical; assess oxygenation, haemodynamics, renal function and bleeding risk, including after falls or head injury.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Infant or child",
+   "ddx": "Recurrent PE",
+   "clue": "VTE is uncommon and often associated with a central line or underlying illness; involve paediatric specialists and do not rely on adult diagnostic scores.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Have you developed sudden new breathlessness, chest pain, fainting or coughing up blood?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Recurrent PE",
+      "why": "New acute symptoms after PE require urgent assessment, including while anticoagulated."
+     }
+    ]
+   },
+   {
+    "q": "Have you had a severe headache, head injury, weakness or difficulty speaking?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Intracranial haemorrhage",
+      "why": "Anticoagulation increases the consequences of intracranial bleeding."
+     }
+    ]
+   },
+   {
+    "q": "Has your exercise tolerance remained poor or worsened since the PE?",
+    "answers": [
+     {
+      "answer": "Progressively worse over weeks to months",
+      "pointsTo": "Chronic Thromboembolic Pulmonary Hypertension",
+      "why": "Persistent or progressive exertional limitation warrants assessment for chronic thromboembolic disease."
+     }
+    ]
+   },
+   {
+    "q": "Have you noticed new bruising, blood in urine or stool, or unusually heavy periods?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Anticoagulant-related bleeding",
+      "why": "Bleeding severity determines whether emergency assessment or prompt outpatient review is needed."
+     }
+    ]
+   },
+   {
+    "q": "Did you receive heparin injections in hospital, and was a platelet fall mentioned?",
+    "answers": [
+     {
+      "answer": "Recent heparin exposure with falling platelets or new thrombosis",
+      "pointsTo": "Heparin-Induced Thrombocytopenia",
+      "why": "Heparin-induced thrombocytopenia can cause dangerous new thrombosis."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Diagnosis",
+    "q": "When was the PE diagnosed, what scan confirmed it, and was right-heart strain or a leg clot identified?",
+    "why": "Verify the diagnosis and hospital risk assessment."
+   },
+   {
+    "area": "Course",
+    "q": "Since discharge, has your breathing steadily improved, stayed the same or worsened?",
+    "why": "Distinguishes recovery from persistent or recurrent symptoms."
+   },
+   {
+    "area": "Acute symptoms",
+    "q": "Have you developed sudden new breathlessness, pleuritic chest pain, fainting or coughing up blood?",
+    "why": "Identifies possible recurrent PE requiring urgent assessment."
+   },
+   {
+    "area": "Function",
+    "q": "How far can you walk or climb stairs now compared with before the PE?",
+    "why": "Measures recovery and identifies persistent exertional limitation."
+   },
+   {
+    "area": "Anticoagulation",
+    "q": "Which anticoagulant and dose are you taking, when did you start it, have you missed doses, and what duration did the hospital recommend?",
+    "why": "Checks the regimen, adherence and planned treatment review."
+   },
+   {
+    "area": "Bleeding",
+    "q": "Have you had black stools, vomiting blood, red urine, prolonged nosebleeds, large bruises or heavier menstrual bleeding?",
+    "why": "Identifies anticoagulant complications and their severity."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Have you had a head injury, a new severe headache, weakness, confusion or trouble speaking?",
+    "why": "Identifies possible intracranial bleeding."
+   },
+   {
+    "area": "Provoking factors",
+    "q": "In the months before the PE, did you have surgery, injury, hospitalisation, prolonged immobility, pregnancy or long-distance travel?",
+    "why": "Helps classify transient provoking factors and plan treatment duration."
+   },
+   {
+    "area": "Persistent risk",
+    "q": "Do you have cancer, inflammatory bowel disease, lupus or a previous clot, and is there a strong family history of VTE?",
+    "why": "Identifies persistent risk and possible indications for specialist advice."
+   },
+   {
+    "area": "Cancer symptoms",
+    "q": "Have you had unexplained weight loss, persistent pain, a new lump, altered bowel habit or other new symptoms?",
+    "why": "Directs assessment for an underlying malignancy."
+   },
+   {
+    "area": "Medication exposures",
+    "q": "Do you take oestrogen-containing contraception or hormone therapy, anti-inflammatories, antiplatelets, new medicines or herbal supplements?",
+    "why": "Identifies thrombosis risks and bleeding or anticoagulant interactions."
+   },
+   {
+    "area": "Pregnancy and plans",
+    "q": "Could you be pregnant, are you breastfeeding, or are you planning pregnancy or a change in contraception?",
+    "why": "Pregnancy and breastfeeding affect anticoagulant and contraceptive choices."
+   },
+   {
+    "area": "Leg symptoms",
+    "q": "Do you have new one-sided leg swelling or pain, or persistent heaviness and skin changes since a leg clot?",
+    "why": "Identifies possible recurrent DVT or post-thrombotic symptoms."
+   },
+   {
+    "area": "Heparin exposure",
+    "q": "Did you receive heparin injections recently, and were you told your platelet count fell?",
+    "why": "Identifies possible heparin-induced thrombocytopenia."
+   },
+   {
+    "area": "Practical needs",
+    "q": "Are cost, supply, swallowing tablets, injections, travel or understanding the plan making treatment difficult?",
+    "why": "Addresses barriers to safe treatment and follow-up."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Hospital CTPA or V/Q report and discharge summary",
+    "why": "Confirm the original PE, treatment phase and intended duration.",
+    "positive": "Pulmonary arterial filling defect on CTPA or a diagnostic V/Q scan.",
+    "changes": "Clarifies the treatment plan and provides a baseline for comparison if recurrence is suspected."
+   },
+   {
+    "test": "FBC, creatinine with calculated CrCl and liver function",
+    "why": "Assess bleeding, platelet count and anticoagulant safety.",
+    "positive": "Falling haemoglobin, thrombocytopenia, impaired renal function or significant liver dysfunction.",
+    "changes": "Investigate bleeding or platelet fall and reassess anticoagulant choice and monitoring."
+   },
+   {
+    "test": "INR when taking warfarin",
+    "why": "Assess warfarin effect.",
+    "positive": "INR outside the prescribed range, usually 2–3 for VTE.",
+    "changes": "Adjust warfarin and retest according to the anticoagulation plan."
+   },
+   {
+    "test": "CTPA or V/Q scan for suspected recurrent PE",
+    "why": "Investigate new symptoms suggestive of recurrent PE, comparing with prior imaging where available.",
+    "positive": "New pulmonary arterial filling defect or new diagnostic perfusion defect.",
+    "changes": "Requires urgent specialist assessment of recurrence, adherence, interactions and anticoagulant management."
+   },
+   {
+    "test": "Echocardiogram for persistent or progressive dyspnoea",
+    "why": "Assess for pulmonary hypertension or right ventricular dysfunction after PE.",
+    "positive": "Elevated estimated pulmonary pressures or right ventricular enlargement or dysfunction.",
+    "changes": "Refer to respiratory or pulmonary hypertension services; echo alone does not confirm CTEPH."
+   },
+   {
+    "test": "V/Q scan when CTEPH is suspected",
+    "why": "Detect persistent mismatched perfusion defects.",
+    "positive": "Segmental mismatched perfusion defects.",
+    "changes": "Refer to a pulmonary hypertension or CTEPH centre for definitive assessment."
+   },
+   {
+    "test": "Cancer assessment",
+    "why": "For unprovoked PE, take a targeted history and examination and check participation in age-appropriate screening.",
+    "positive": "A suspicious symptom, examination finding or positive screening result.",
+    "changes": "Investigate the specific abnormality; extensive imaging is not routine without a clinical indication."
+   },
+   {
+    "test": "Thrombophilia testing",
+    "why": "Consider only if the result would change management, usually with haematology advice.",
+    "positive": "A confirmed clinically relevant thrombophilia or persistent antiphospholipid antibodies.",
+    "changes": "May affect anticoagulant choice, duration or family counselling; acute thrombosis and anticoagulants can interfere with testing."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Pneumonia / Lower RTI",
+    "features": "Fever, productive cough and focal chest signs.",
+    "discriminator": "New infective symptoms with focal consolidation.",
+    "tests": "Chest X-ray.",
+    "expected": "New focal air-space consolidation.",
+    "management": "For suitable non-severe community-acquired pneumonia, consider amoxicillin 1 g orally three times daily for 5 days, guided by allergy and local advice.",
+    "disposition": "ED if hypoxic, unstable or unable to manage at home; otherwise GP review within 48 hours if not improving."
+   },
+   {
+    "tier": "common",
+    "condition": "Musculoskeletal chest wall pain",
+    "features": "Localised pain after coughing, strain or movement.",
+    "discriminator": "Pain reproduced by palpation or twisting.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Focal reproducible chest wall tenderness.",
+    "management": "Gentle activity and paracetamol 500–1000 mg orally up to four times daily, maximum 4 g daily in adults; avoid routine NSAIDs while anticoagulated.",
+    "disposition": "GP review within 1–2 weeks if persistent; urgent assessment for new cardiopulmonary symptoms."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Congestive Heart Failure",
+    "features": "Orthopnoea, exertional breathlessness, bilateral oedema and basal crackles.",
+    "discriminator": "Progressive fluid retention with raised jugular venous pressure.",
+    "tests": "ECG, chest X-ray and echocardiogram.",
+    "expected": "Pulmonary congestion on X-ray or structural or functional cardiac abnormality on echocardiogram.",
+    "management": "Assess volume status and arrange diuretic treatment and heart-failure therapy according to haemodynamics, renal function and cardiac findings.",
+    "disposition": "ED for hypoxia or acute severe breathlessness; otherwise prompt GP and cardiology review."
+   },
+   {
+    "tier": "rare",
+    "condition": "Chronic Thromboembolic Pulmonary Hypertension",
+    "features": "Persistent or progressive exertional dyspnoea months after PE, sometimes with oedema or exertional presyncope.",
+    "discriminator": "Persistent mismatched perfusion defects with evidence of pulmonary hypertension.",
+    "tests": "Echocardiogram and V/Q scan; specialist right-heart catheterisation for confirmation.",
+    "expected": "Right ventricular enlargement or elevated estimated pressure, mismatched perfusion defects and pulmonary hypertension on catheterisation.",
+    "management": "Continue anticoagulation as directed and refer for assessment of pulmonary endarterectomy, balloon pulmonary angioplasty or specialist drug therapy.",
+    "disposition": "Prompt respiratory or pulmonary hypertension centre referral; ED for syncope, severe hypoxia or rapid deterioration."
+   },
+   {
+    "tier": "rare",
+    "condition": "Heparin-Induced Thrombocytopenia",
+    "features": "Platelet fall after recent heparin exposure, sometimes with new thrombosis.",
+    "discriminator": "Typically a substantial platelet fall beginning 5–10 days after heparin exposure, or sooner with recent prior exposure.",
+    "tests": "FBC trend, clinical 4Ts assessment and PF4 antibody testing with confirmatory testing as advised.",
+    "expected": "Platelet count fall and positive heparin-PF4 antibody test in a compatible clinical setting.",
+    "management": "Stop all heparin immediately when clinically suspected and arrange specialist-directed non-heparin anticoagulation.",
+    "disposition": "Urgent same-day hospital and haematology assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Recurrent PE",
+    "features": "New sudden dyspnoea, pleuritic pain, syncope or haemoptysis.",
+    "discriminator": "Acute change from post-discharge baseline, including despite anticoagulation.",
+    "tests": "CTPA or V/Q scan, compared with previous imaging where possible.",
+    "expected": "New pulmonary arterial filling defect or new diagnostic perfusion defect.",
+    "management": "Urgent stabilisation and specialist-directed anticoagulation; investigate missed doses, interactions and treatment failure.",
+    "disposition": "Call 000 for severe symptoms, syncope or instability; otherwise urgent ED assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Intracranial Haemorrhage",
+    "features": "New severe headache, vomiting, confusion, focal deficit or head injury while anticoagulated.",
+    "discriminator": "Acute neurological change or significant head trauma on anticoagulation.",
+    "tests": "Urgent non-contrast CT brain.",
+    "expected": "Acute intracranial blood.",
+    "management": "Emergency stabilisation, stop anticoagulant and arrange hospital-directed reversal where indicated.",
+    "disposition": "Call 000; urgent ED and neurosurgical assessment as indicated."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Malignancy",
+    "features": "Unprovoked PE with unexplained weight loss, a new lump, persistent focal symptoms or abnormal bleeding.",
+    "discriminator": "A specific cancer symptom, examination abnormality or positive screening test.",
+    "tests": "Targeted examination and investigations guided by findings; age-appropriate cancer screening.",
+    "expected": "Suspicious lesion or positive screening result requiring diagnostic work-up.",
+    "management": "Investigate the abnormality and coordinate anticoagulation with cancer treatment.",
+    "disposition": "Urgent suspected-cancer referral when clinically indicated; GP review of results within 1–2 weeks."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Myocardial Ischaemia",
+    "features": "Central pressure or tightness, possibly radiating to arm or jaw, with sweating or nausea.",
+    "discriminator": "Prolonged or exertional pressure-type pain.",
+    "tests": "Serial ECGs and troponins in hospital.",
+    "expected": "Ischaemic ECG changes and/or a dynamic troponin rise or fall.",
+    "management": "Emergency acute coronary syndrome assessment and treatment; disclose current anticoagulant before antithrombotic treatment.",
+    "disposition": "Call 000 for suspected acute coronary syndrome."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Aortic Dissection",
+    "features": "Abrupt severe chest or back pain, sometimes with syncope or neurological symptoms.",
+    "discriminator": "Pain maximal at onset with pulse or blood-pressure asymmetry.",
+    "tests": "Urgent CT aortography in hospital.",
+    "expected": "Aortic intimal flap with true and false lumens.",
+    "management": "Emergency haemodynamic management and urgent aortic surgical assessment.",
+    "disposition": "Call 000 for immediate ED transfer."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pneumothorax",
+    "features": "Sudden unilateral pleuritic pain and breathlessness with reduced breath sounds.",
+    "discriminator": "Unilateral reduced air entry with a visible pleural line on imaging.",
+    "tests": "Chest X-ray; bedside ultrasound in acute care.",
+    "expected": "Visceral pleural line without peripheral lung markings, or absent lung sliding on ultrasound.",
+    "management": "Hospital observation, aspiration or chest drain according to size and clinical status; tension pneumothorax requires immediate decompression.",
+    "disposition": "Urgent ED; call 000 for severe breathlessness or instability."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Anxiety / Panic",
+    "features": "Episodes of fear with hyperventilation, palpitations and perioral or limb tingling after the PE.",
+    "discriminator": "Recurrent episodes with a recognisable panic pattern after appropriate assessment of new symptoms.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Typical panic symptoms with no alternative cause identified on appropriate assessment.",
+    "management": "Explain symptoms, offer breathing strategies and psychological therapy; consider treatment for an established anxiety disorder.",
+    "disposition": "GP review within 1–2 weeks; new or severe cardiopulmonary symptoms require urgent reassessment."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "apixaban",
+    "dose": "10 mg twice daily for 7 days, then 5 mg twice daily; 2.5 mg twice daily may be used for extended prevention after at least 6 months of treatment",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "Initial and extended treatment depend on recurrence and bleeding risk",
+    "adverse": "Bleeding, bruising, heavy menstrual bleeding",
+    "contraindications": "Active major bleeding; avoid in pregnancy; assess renal and hepatic impairment and interactions",
+    "monitoring": "FBC, renal and liver function; adherence and bleeding",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "rivaroxaban",
+    "dose": "15 mg twice daily for 21 days, then 20 mg once daily with food",
+    "route": "oral",
+    "frequency": "Twice daily initially, then once daily",
+    "duration": "At least 3 months; subsequent duration depends on recurrence and bleeding risk",
+    "adverse": "Bleeding, bruising, heavy menstrual bleeding",
+    "contraindications": "Active major bleeding; avoid in pregnancy; assess renal and hepatic impairment and interactions",
+    "monitoring": "FBC, renal and liver function; adherence and bleeding",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "warfarin",
+    "dose": "Individually adjusted to INR, usually target 2–3 for VTE",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Individualised",
+    "adverse": "Bleeding; rare skin necrosis",
+    "contraindications": "Active major bleeding; generally avoided in pregnancy",
+    "monitoring": "Regular INR, FBC and review of medicine and dietary interactions",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "enoxaparin",
+    "dose": "1 mg/kg",
+    "route": "subcutaneous",
+    "frequency": "twice daily",
+    "duration": "Individualised; pregnancy-associated PE generally requires treatment through pregnancy and at least 6 weeks postpartum, with at least 3 months total",
+    "adverse": "Bleeding, injection-site bruising, heparin-induced thrombocytopenia",
+    "contraindications": "Active major bleeding or current or previous heparin-induced thrombocytopenia; dose adjustment may be needed in renal impairment",
+    "monitoring": "FBC, platelet count, renal function and bleeding; specialist-directed anti-Xa testing in selected patients",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe or sudden breathlessness, chest pain, collapse, significant haemoptysis, major bleeding, or new neurological symptoms.",
+    "Seek urgent ED assessment after a head injury while anticoagulated, even if there is no obvious external injury."
+   ],
+   "amber": [
+    "Seek same-day advice for new unilateral leg swelling, worsening breathlessness, recurrent minor bleeding, heavy periods or suspected missed doses.",
+    "Contact the treating clinician promptly if anticoagulant supply is interrupted or a new interacting medicine is prescribed."
+   ],
+   "green": [
+    "Review within 1 week of discharge to reconcile medicines, check adherence and bleeding, and confirm the planned duration.",
+    "Review at about 3 months to decide whether to stop or continue anticoagulation; reassess extended treatment and bleeding risk periodically.",
+    "Arrange assessment of persistent exercise limitation, including consideration of CTEPH at 3–6 months."
+   ]
+  },
+  "pearls": [
+   "A major transient provoking factor often supports 3 months of treatment; unprovoked, recurrent or persistent-risk PE requires an individualised discussion of extended treatment and bleeding risk.",
+   "Do not apply a negative D-dimer result or standard initial-PE rules uncritically to suspected recurrence in someone already anticoagulated.",
+   "Thrombophilia testing is not automatic for a young person with unprovoked PE; test only if results will change management and account for assay interference.",
+   "Routine extensive cancer imaging is not indicated solely because PE was unprovoked; investigate symptoms and maintain appropriate screening.",
+   "For long travel, encourage mobility and calf exercises; pharmacological prophylaxis is not routine for every traveller with previous PE and requires individual risk assessment.",
+   "Do not stop oestrogen-containing contraception abruptly without discussing pregnancy risk, alternatives and the anticoagulation plan."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Recurrent PE",
+    "clue": "Pregnancy and the postpartum period increase VTE risk; suspected recurrence requires urgent obstetric and hospital assessment, and treatment is usually with LMWH."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Pneumonia / Lower RTI, Congestive Heart Failure, Myocardial Ischaemia, Intracranial Haemorrhage",
+    "clue": "Symptoms may be atypical; assess oxygenation, haemodynamics, renal function and bleeding risk, including after falls or head injury."
+   },
+   {
+    "variant": "Infant or child",
+    "ddx": "Recurrent PE",
+    "clue": "VTE is uncommon and often associated with a central line or underlying illness; involve paediatric specialists and do not rely on adult diagnostic scores."
+   }
+  ]
+ }
 }

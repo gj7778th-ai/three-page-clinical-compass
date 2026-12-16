@@ -253,7 +253,7 @@
   },
   {
    "condition": "Chronic Constipation",
-   "medicines": "Macrogol 3350 (Movicol) 1-3 sachets daily. Consider stimulant if needed.",
+   "medicines": "Macrogol 3350 (macrogol) 1-3 sachets daily. Consider stimulant if needed.",
    "sideEffects": "Bloating, diarrhoea.",
    "contraindications": "Bowel obstruction.",
    "monitoring": "Bristol Stool Chart, regularity."
@@ -314,7 +314,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Macrogol (Movicol)",
+   "drug": "Macrogol (macrogol)",
    "class": "Osmotic laxative",
    "indication": "Neurogenic bowel / Chronic constipation",
    "dose": "1-2 sachets daily dissolved in water.",
@@ -325,7 +325,7 @@
    "pbs": "PBS General (restricted for paraplegia/quadriplegia)"
   },
   {
-   "drug": "Glyceryl trinitrate (Nitrolingual)",
+   "drug": "Glyceryl trinitrate (glyceryl trinitrate)",
    "class": "Vasodilator (Nitrate)",
    "indication": "Emergency management of Autonomic Dysreflexia",
    "dose": "1 spray (400mcg) sublingual, repeat every 5-10 mins if BP >160mmHg.",
@@ -402,6 +402,30 @@
   {
    "group": "Spinal Cord Injury (SCI)",
    "advice": "High vigilance for Autonomic Dysreflexia in lesions T6 and above; medical emergency."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Ask caregivers about changes from the infant’s usual feeding, movement, alertness and developmental progress. Poor feeding or reduced responsiveness needs urgent assessment; severe breathing difficulty requires emergency care."
+  },
+  {
+   "group": "Children",
+   "advice": "Compare new symptoms with the child’s usual function and developmental trajectory, using information from the child and caregivers. Investigate loss of previously acquired skills rather than attributing it to an existing disability."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer time alone to discuss new symptoms and assess the adolescent’s capacity to participate in decisions. Consider changes during transition from paediatric to adult disability and health services."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Do not assume new symptoms are caused by a pre-existing disability; consider pregnancy and postpartum complications. Severe headache or visual changes during pregnancy or after birth need urgent assessment."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Compare symptoms with usual cognition and function and review medicines, sensory impairment and intercurrent illness. An acute change in attention or awareness may be delirium and requires urgent assessment."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use an accredited interpreter to establish the person’s usual function, new symptoms and preferences; do not rely on family members to interpret. Ask about culturally appropriate support and barriers to accessing disability services."
   }
  ],
  "patientEducation": [
@@ -645,5 +669,425 @@
    "ask": "\"Do you use alcohol or other substances to help manage your symptoms or mood?\"",
    "reason": "High risk of interactions with anti-seizure or anti-spasticity meds."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Osteoporosis-related fracture, Medication side effects, Urinary tract infection",
+   "clue": "Acute functional or attention change warrants urgent assessment; check for focal injury and recent medicine changes.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child with Down syndrome",
+   "ddx": "Atlanto-axial instability",
+   "clue": "New gait change, weakness or neck pain requires prompt neurological assessment; suspected cord compression needs ED assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy or postpartum",
+   "ddx": "Urinary tract infection",
+   "clue": "Assess new urinary or systemic symptoms promptly and choose investigations and treatment appropriate to pregnancy or breastfeeding.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What has changed from your usual function, and over what time?",
+    "answers": [
+     {
+      "answer": "Sudden change in attention or consciousness",
+      "pointsTo": "Acute illness or delirium",
+      "why": "An abrupt change requires urgent assessment rather than attribution to disability."
+     },
+     {
+      "answer": "Gradually progressive weakness or sensory change",
+      "pointsTo": "Syringomyelia",
+      "why": "Progressive neurological changes after spinal injury warrant investigation."
+     }
+    ]
+   },
+   {
+    "q": "Have urination, catheter drainage or bladder sensations changed?",
+    "answers": [
+     {
+      "answer": "New fever or urinary symptoms",
+      "pointsTo": "Urinary tract infection",
+      "why": "Symptoms plus a urine culture help distinguish infection from colonisation."
+     },
+     {
+      "answer": "Blocked catheter with headache and sweating in a person with high spinal cord injury",
+      "pointsTo": "Autonomic dysreflexia",
+      "why": "Bladder distension is a common trigger."
+     }
+    ]
+   },
+   {
+    "q": "Has your bowel pattern changed, including hard stool or leakage?",
+    "answers": [
+     {
+      "answer": "Infrequent hard stools with overflow leakage",
+      "pointsTo": "Chronic constipation or faecal impaction",
+      "why": "Loose leakage can occur around impacted stool."
+     }
+    ]
+   },
+   {
+    "q": "Do you cough or develop a wet voice during meals?",
+    "answers": [
+     {
+      "answer": "Yes, especially with fever or breathlessness",
+      "pointsTo": "Aspiration",
+      "why": "Swallowing difficulty can lead to aspiration pneumonia."
+     }
+    ]
+   },
+   {
+    "q": "Has a medicine or baclofen pump dose changed recently?",
+    "answers": [
+     {
+      "answer": "New sedation or tremor after a medicine change",
+      "pointsTo": "Medication side effects",
+      "why": "The timing may identify a reversible adverse effect."
+     },
+     {
+      "answer": "Pump alarm or interrupted delivery with increased tone and fever",
+      "pointsTo": "Baclofen pump malfunction or withdrawal",
+      "why": "Intrathecal baclofen withdrawal can rapidly become life-threatening."
+     }
+    ]
+   },
+   {
+    "q": "Have you noticed a new mark, wound or change in sitting tolerance?",
+    "answers": [
+     {
+      "answer": "Persistent redness or breakdown over a pressure point",
+      "pointsTo": "Pressure injury",
+      "why": "Inspect areas under clothing, splints and seating supports."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "What is new, when did it start, and has it changed suddenly or gradually?",
+    "why": "Distinguishes acute illness from progressive problems."
+   },
+   {
+    "area": "Baseline and communication",
+    "q": "What is your usual communication, movement and behaviour, and how would you prefer to tell us about symptoms?",
+    "why": "Makes change detectable and supports direct participation."
+   },
+   {
+    "area": "Pain",
+    "q": "Where is the discomfort, what does it feel like, and does movement, positioning or touch change it?",
+    "why": "Localises pain, including possible injury or pressure damage."
+   },
+   {
+    "area": "Non-verbal distress",
+    "q": "Have there been new facial expressions, vocalisations, guarding, sleep disruption or resistance to care?",
+    "why": "These can be individual signs of pain or illness."
+   },
+   {
+    "area": "Bladder",
+    "q": "Any new pain on urination, fever, leakage, increased spasticity, reduced output or catheter blockage?",
+    "why": "Identifies symptomatic urinary infection or retention."
+   },
+   {
+    "area": "Bowel",
+    "q": "When was the last usual bowel movement, and are stools hard, painful or leaking around a blockage?",
+    "why": "Looks for constipation and overflow from impaction."
+   },
+   {
+    "area": "Swallowing and breathing",
+    "q": "Do coughing, choking, a wet voice or breathlessness occur during or after food or drink?",
+    "why": "Identifies swallowing difficulty and possible aspiration."
+   },
+   {
+    "area": "Skin and equipment",
+    "q": "Any new redness, wounds or pain under clothing, splints, seating or other equipment?",
+    "why": "Finds otherwise hidden pressure injury."
+   },
+   {
+    "area": "Neurological change",
+    "q": "Any new weakness, altered sensation, loss of skills, change in tone or seizures?",
+    "why": "Identifies acute or progressive neurological complications."
+   },
+   {
+    "area": "Spinal cord injury",
+    "q": "If you have a spinal cord injury, what is its level, and have you had headache, flushing or sweating with bladder or bowel problems?",
+    "why": "Screens for autonomic dysreflexia in susceptible people."
+   },
+   {
+    "area": "Medicines and devices",
+    "q": "Have any medicines, doses, missed doses or pump settings changed, or has a pump alarm sounded?",
+    "why": "Identifies adverse effects or baclofen withdrawal."
+   },
+   {
+    "area": "Sleep and mood",
+    "q": "Have sleep, snoring, daytime alertness, enjoyment or social participation changed?",
+    "why": "Screens for sleep apnoea and depression or anxiety."
+   },
+   {
+    "area": "Nutrition and function",
+    "q": "Have eating, weight, transfers, walking or daily activities changed, and what support is now difficult?",
+    "why": "Identifies nutritional risk and the practical impact of illness."
+   },
+   {
+    "area": "Safety and care",
+    "q": "Can we speak privately? Do you feel safe with the people supporting you, and have your care or equipment arrangements changed?",
+    "why": "Enables disclosure of harm or unmet support needs."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Urinalysis and urine microscopy, culture and susceptibility",
+    "why": "Use when new symptoms or systemic findings suggest urinary infection; obtain a suitable specimen before antibiotics when feasible.",
+    "positive": "Pyuria and growth of a urinary pathogen support infection in a compatible clinical context.",
+    "changes": "Guides antibiotic choice; bacteriuria or cloudy or smelly urine alone does not establish symptomatic infection."
+   },
+   {
+    "test": "Observations and blood tests including FBC, electrolytes, renal function and CRP",
+    "why": "Assess physiological instability, inflammation and dehydration when clinically indicated.",
+    "positive": "Hypotension, tachycardia, hypoxaemia, raised inflammatory markers or acute kidney injury may indicate serious illness.",
+    "changes": "Abnormal observations prompt urgent escalation; normal blood results do not exclude sepsis."
+   },
+   {
+    "test": "Chest X-ray",
+    "why": "Consider when aspiration pneumonia is suspected.",
+    "positive": "A new infiltrate in a dependent lung region supports pneumonia.",
+    "changes": "Supports pneumonia treatment and disposition; a normal early film does not exclude aspiration."
+   },
+   {
+    "test": "Focused bowel examination",
+    "why": "Assess suspected constipation or impaction; offer rectal examination when appropriate, with consent and attention to spinal injury precautions.",
+    "positive": "Hard stool in the rectum supports faecal impaction.",
+    "changes": "Guides disimpaction and bowel regimen; abdominal X-ray is not routinely needed to diagnose constipation."
+   },
+   {
+    "test": "Blood pressure compared with usual baseline",
+    "why": "Essential for suspected autonomic dysreflexia in spinal cord injury at or above T6.",
+    "positive": "A marked rise above the person's usual systolic pressure with compatible symptoms supports the diagnosis.",
+    "changes": "Sit upright, seek emergency help, monitor repeatedly and address triggers safely."
+   },
+   {
+    "test": "Medication and pump review",
+    "why": "Compare prescribed and administered medicines, recent changes and pump function with symptom onset.",
+    "positive": "A temporal relationship to a dose change or interrupted pump delivery supports an adverse effect or withdrawal.",
+    "changes": "Guides supervised medicine adjustment or emergency pump assessment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Urinary tract infection",
+    "features": "New urinary symptoms or fever; in neurogenic bladder, new leakage or increased spasticity may occur.",
+    "discriminator": "A compatible new clinical syndrome is needed; odour or bacteriuria alone is insufficient.",
+    "tests": "Urine microscopy, culture and susceptibility; observations.",
+    "expected": "Pyuria and pathogen growth with compatible symptoms; fever or tachycardia may be present.",
+    "management": "Treat symptomatic infection using a guideline-appropriate antibiotic guided by allergies, renal function and culture; address catheter problems.",
+    "disposition": "GP review within 48 hours; ED for sepsis, inability to maintain intake or rapid deterioration."
+   },
+   {
+    "tier": "common",
+    "condition": "Chronic constipation or faecal impaction",
+    "features": "Hard, infrequent or difficult stools, abdominal discomfort or overflow leakage.",
+    "discriminator": "Hard stool on examination with leakage around it suggests impaction.",
+    "tests": "Clinical bowel assessment; rectal examination when appropriate and consented.",
+    "expected": "Hard stool in the rectum or a characteristic constipation history.",
+    "management": "Exclude obstruction; use an individualised bowel regimen, including oral macrogol where appropriate, and arrange disimpaction if needed.",
+    "disposition": "GP review within 48–72 hours; urgent assessment for severe pain, vomiting, distension or suspected obstruction."
+   },
+   {
+    "tier": "common",
+    "condition": "Pressure injury",
+    "features": "Persistent redness or skin breakdown over a bony prominence or beneath a device.",
+    "discriminator": "Non-blanching localised erythema or tissue damage at a pressure site.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Visible localised pressure-related skin or tissue damage.",
+    "management": "Relieve pressure, provide appropriate wound care and review seating and equipment.",
+    "disposition": "Arrange wound nurse and occupational therapy review; urgent same-day assessment for spreading infection, deep injury or systemic illness."
+   },
+   {
+    "tier": "common",
+    "condition": "GORD or oesophagitis",
+    "features": "Heartburn, regurgitation or discomfort associated with meals or lying down.",
+    "discriminator": "Recurrent post-meal or positional reflux symptoms.",
+    "tests": "Clinical diagnosis – no routine investigations required for typical uncomplicated symptoms.",
+    "expected": "Typical reflux symptoms; endoscopy, if indicated, may show oesophagitis.",
+    "management": "Adjust meal and positioning practices; consider pantoprazole 20 mg orally daily for an adult, with review.",
+    "disposition": "GP review in 4–8 weeks; urgent assessment for dysphagia, gastrointestinal bleeding or unexplained weight loss."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Nutritional deficiencies",
+    "features": "Restricted intake, weight loss, fatigue or neurological change.",
+    "discriminator": "A specific deficiency is supported by a compatible dietary history and laboratory result.",
+    "tests": "FBC, ferritin, vitamin B12 or other tests selected by diet and symptoms.",
+    "expected": "Low ferritin or vitamin B12, sometimes with anaemia or characteristic red-cell changes.",
+    "management": "Replace the identified deficiency, investigate its cause and refer to a dietitian.",
+    "disposition": "GP review of results and response within 2–4 weeks; earlier if severe anaemia or neurological symptoms."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Sleep apnoea",
+    "features": "Loud snoring, witnessed breathing pauses, unrefreshing sleep or daytime sleepiness.",
+    "discriminator": "Witnessed apnoeas during sleep are a useful clue.",
+    "tests": "Sleep study after clinical assessment.",
+    "expected": "Obstructive or central respiratory events during sleep.",
+    "management": "Address contributing factors and arrange sleep specialist assessment for appropriate therapy.",
+    "disposition": "Refer routinely to a sleep service; expedite for severe daytime sleepiness or respiratory compromise."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Osteoporosis-related fracture",
+    "features": "New pain, swelling, deformity or refusal to transfer, sometimes after minimal trauma.",
+    "discriminator": "Focal tenderness or loss of function at a specific bone or joint.",
+    "tests": "X-ray of the symptomatic site.",
+    "expected": "Fracture line or vertebral compression deformity.",
+    "management": "Protect and immobilise the suspected injury; provide suitable analgesia and assess bone health after acute care.",
+    "disposition": "Same-day assessment and imaging; ED for deformity, neurovascular compromise or inability to transfer safely."
+   },
+   {
+    "tier": "rare",
+    "condition": "Syringomyelia",
+    "features": "Gradual new weakness, pain or sensory loss after spinal cord injury.",
+    "discriminator": "Progressive neurological change beyond the person's established baseline.",
+    "tests": "MRI of the relevant spinal cord.",
+    "expected": "A fluid-filled cavity within the spinal cord.",
+    "management": "Protect function and arrange specialist assessment of the syrinx.",
+    "disposition": "Prompt neurology or spinal service referral; urgent ED assessment for rapidly progressive weakness or new bladder or bowel dysfunction."
+   },
+   {
+    "tier": "rare",
+    "condition": "Atlanto-axial instability",
+    "features": "New neck pain, gait change, weakness or altered hand function in a person with Down syndrome.",
+    "discriminator": "New cervical myelopathic symptoms rather than an isolated longstanding motor difference.",
+    "tests": "Urgent neurological assessment and cervical imaging directed by the treating specialist.",
+    "expected": "Imaging may show upper cervical instability or cord compression.",
+    "management": "Avoid unnecessary neck movement and arrange urgent spinal assessment when symptomatic.",
+    "disposition": "ED for new weakness, gait deterioration or suspected cord compression; urgent specialist review for concerning neck symptoms."
+   },
+   {
+    "tier": "rare",
+    "condition": "Tethered cord syndrome",
+    "features": "Progressive leg weakness, back or leg pain, or new bladder or bowel dysfunction.",
+    "discriminator": "Progressive neurological or urological change, particularly with a known spinal dysraphism.",
+    "tests": "MRI of the lumbosacral spine.",
+    "expected": "Findings consistent with cord tethering, such as a low-lying conus in the appropriate context.",
+    "management": "Arrange neurosurgical assessment; protect bladder and neurological function.",
+    "disposition": "Prompt neurosurgical referral; ED for rapidly progressive weakness or acute bladder dysfunction."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Autonomic dysreflexia",
+    "features": "Spinal cord injury at or above T6 with sudden headache, flushing or sweating and elevated blood pressure.",
+    "discriminator": "Blood pressure markedly above the person's usual baseline, often with a bladder or bowel trigger.",
+    "tests": "Immediate blood pressure measurement and repeat monitoring; assess catheter and other triggers.",
+    "expected": "Significant blood pressure rise from baseline, sometimes with bradycardia.",
+    "management": "Call 000, sit upright, loosen tight clothing and check for a blocked catheter; follow the person's emergency plan. Avoid rectal manipulation unless directed by an experienced clinician.",
+    "disposition": "Emergency ambulance and ED assessment; monitor blood pressure while awaiting help."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Aspiration",
+    "features": "Coughing or choking with meals, wet voice, or fever and breathlessness after swallowing difficulty.",
+    "discriminator": "Respiratory symptoms linked to swallowing suggest aspiration; silent aspiration is also possible.",
+    "tests": "Oxygen saturation, chest X-ray when pneumonia is suspected, and swallowing assessment.",
+    "expected": "A new dependent infiltrate supports aspiration pneumonia; swallowing assessment may demonstrate impaired swallow.",
+    "management": "Manage airway and oxygenation; treat pneumonia when present and arrange speech pathology assessment before individualising food or fluid modifications.",
+    "disposition": "ED for respiratory distress, hypoxaemia or systemic illness; prompt GP and speech pathology review for new swallowing difficulty."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Baclofen pump malfunction or withdrawal",
+    "features": "Abrupt increase in spasticity, itching, fever, agitation or confusion after interrupted intrathecal delivery.",
+    "discriminator": "Recent pump alarm, refill problem or suspected interruption of baclofen delivery.",
+    "tests": "Urgent pump interrogation and specialist assessment.",
+    "expected": "Evidence of delivery interruption, pump malfunction or an empty reservoir may be identified.",
+    "management": "Call 000 for suspected severe withdrawal; urgently contact the treating pump service for restoration of therapy and monitored treatment.",
+    "disposition": "Immediate ED transfer; severe withdrawal requires hospital-level monitoring."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medication side effects",
+    "features": "New sedation, confusion, constipation, tremor or abnormal movements after a medicine or dose change.",
+    "discriminator": "Temporal relationship to a medicine change, with an effect consistent with that medicine.",
+    "tests": "Clinical medication reconciliation and adverse-effect assessment.",
+    "expected": "A plausible medicine–symptom relationship; no single diagnostic test is required.",
+    "management": "Review prescribed and administered medicines; adjust the suspected medicine safely and do not abruptly stop baclofen.",
+    "disposition": "GP or pharmacist review within days; ED for severe sedation, breathing difficulty or suspected serious drug reaction."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Depression or anxiety",
+    "features": "Persistent withdrawal, loss of enjoyment, distress or reduced participation compared with baseline.",
+    "discriminator": "A sustained mood or anxiety syndrome established through accessible communication and collateral history.",
+    "tests": "Clinical mental health assessment adapted to communication needs.",
+    "expected": "Symptoms and functional impact consistent with depression or anxiety.",
+    "management": "Offer accessible psychological support, address contributing factors and consider medication when appropriate.",
+    "disposition": "GP review within 1–2 weeks; same-day mental health assessment for suicidal thoughts or immediate safety concerns."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "pantoprazole",
+    "dose": "20 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Review after 4–8 weeks",
+    "adverse": "Headache, diarrhoea",
+    "contraindications": "Hypersensitivity",
+    "monitoring": "Symptom response and ongoing need",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathing difficulty, collapse, prolonged seizure or suspected autonomic dysreflexia.",
+    "Call 000 for suspected severe intrathecal baclofen withdrawal, particularly fever, confusion or rapidly increasing spasticity.",
+    "Attend ED urgently for suspected sepsis, rapidly progressive weakness, new acute bladder dysfunction or suspected spinal cord compression."
+   ],
+   "amber": [
+    "Arrange same-day assessment for fever with new functional decline, a blocked catheter, spreading wound infection, suspected fracture or new swallowing difficulty.",
+    "Seek urgent help if there are concerns about abuse or neglect; speak with the person privately and follow applicable local safeguarding and reporting requirements.",
+    "Review sooner if treatment is not helping or new symptoms develop."
+   ],
+   "green": [
+    "Use the person's preferred communication method and document their baseline and individual signs of distress.",
+    "Agree on a specific follow-up plan and involve carers or support workers with the person's consent.",
+    "Review pressure care, bowel and bladder plans, equipment and funded supports when needs change."
+   ]
+  },
+  "pearls": [
+   "Do not attribute a new symptom or behaviour to disability without assessing potentially treatable causes.",
+   "Ask the person directly and use accessible communication; obtain collateral history with consent.",
+   "A positive urine culture alone does not diagnose symptomatic UTI, particularly with a catheter or neurogenic bladder.",
+   "In autonomic dysreflexia, compare blood pressure with the person's usual baseline; do not wait for bradycardia.",
+   "Do not abruptly discontinue baclofen."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Osteoporosis-related fracture, Medication side effects, Urinary tract infection",
+    "clue": "Acute functional or attention change warrants urgent assessment; check for focal injury and recent medicine changes."
+   },
+   {
+    "variant": "Child with Down syndrome",
+    "ddx": "Atlanto-axial instability",
+    "clue": "New gait change, weakness or neck pain requires prompt neurological assessment; suspected cord compression needs ED assessment."
+   },
+   {
+    "variant": "Pregnancy or postpartum",
+    "ddx": "Urinary tract infection",
+    "clue": "Assess new urinary or systemic symptoms promptly and choose investigations and treatment appropriate to pregnancy or breastfeeding."
+   }
+  ]
+ }
 }

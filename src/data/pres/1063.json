@@ -267,7 +267,7 @@
  ],
  "drugs": [
   {
-   "drug": "Sertraline (Zoloft)",
+   "drug": "Sertraline (sertraline)",
    "class": "SSRI",
    "indication": "Depression, Social Anxiety",
    "dose": "50mg to 200mg PO daily.",
@@ -278,7 +278,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Escitalopram (Lexapro)",
+   "drug": "Escitalopram (escitalopram)",
    "class": "SSRI",
    "indication": "Major Depression, GAD",
    "dose": "10mg to 20mg PO daily.",
@@ -289,7 +289,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Venlafaxine (Efexor)",
+   "drug": "Venlafaxine (venlafaxine)",
    "class": "SNRI",
    "indication": "Depression, Social Phobia",
    "dose": "75mg to 225mg PO daily.",
@@ -300,7 +300,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Fluoxetine (Prozac)",
+   "drug": "Fluoxetine (fluoxetine)",
    "class": "SSRI",
    "indication": "Depression, Bulimia",
    "dose": "20mg to 60mg PO daily.",
@@ -311,7 +311,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Diazepam (Valium)",
+   "drug": "Diazepam (diazepam)",
    "class": "Benzodiazepine",
    "indication": "Short-term crisis management only",
    "dose": "2-5mg PO PRN (max twice daily) for <2 weeks.",
@@ -322,7 +322,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Quetiapine (Seroquel)",
+   "drug": "Quetiapine (quetiapine)",
    "class": "Atypical Antipsychotic",
    "indication": "Adjunct in severe depression/agitation",
    "dose": "25mg to 50mg nocte (low dose off-label).",
@@ -366,6 +366,30 @@
   {
    "group": "Aboriginal & Torres Strait Islander",
    "advice": "Focus on 'social and emotional wellbeing' rather than just individual pathology. Consider family and community connections."
+  },
+  {
+   "group": "Children",
+   "advice": "Assess friendships, bullying, family relationships and school supports using age-appropriate questions, including time with the child alone when appropriate. Involve parents or carers while explaining confidentiality and its limits."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Ask about relationship changes, social support and perinatal mental health. Screen for intimate partner violence privately, without the partner present."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Explore separation from family, resettlement stress and culturally shaped expectations without making assumptions. Offer a professional interpreter rather than relying on family members, particularly when discussing safety or sensitive relationships."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider isolation, transport and limited local relationship or mental health services. Discuss privacy concerns in small communities and offer telehealth or phone support where suitable."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about barriers to social participation, communication needs and dependence on carers, speaking directly to the patient and providing accessible information. Assess for exploitation or abuse privately where possible, while respecting the person's autonomy."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person's name, pronouns and terms for relationships, and ask about stigma, family rejection or safety without assuming these are the cause of difficulties. Discuss confidentiality and offer affirming peer or counselling support if wanted."
   }
  ],
  "patientEducation": [
@@ -593,5 +617,424 @@
    "ask": "\"Has this stress affected your sex life or your desire to be intimate with your partner?\"",
    "reason": "Relationship distress often presents as sexual dysfunction (ED or low libido)."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Adolescent",
+   "ddx": "Social Anxiety Disorder, Depressive disorder, Autism Spectrum Disorder, ADHD",
+   "clue": "Ask privately and developmentally about bullying, online interactions and self-harm; clarify confidentiality limits.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Depressive disorder, Adjustment Disorder, Domestic and Family Violence",
+   "clue": "Ask privately about safety, support and perinatal mood changes.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Domestic and Family Violence, Depressive disorder, Hypothyroidism",
+   "clue": "Ask privately about financial or carer control; assess new cognitive or hearing changes.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult",
+   "ddx": "Early-onset Dementia",
+   "clue": "Progressive acquired disinhibition or loss of empathy before age 65 warrants collateral history and cognitive assessment.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Are you afraid of anyone close to you, or do they control who you see or how you use money?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Domestic and Family Violence",
+      "why": "Fear and coercive control are safety concerns, even without physical injury."
+     }
+    ]
+   },
+   {
+    "q": "Do you avoid people because you fear embarrassment or negative judgement?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Social Anxiety Disorder",
+      "why": "Fear of scrutiny drives avoidance despite wanting connection."
+     }
+    ]
+   },
+   {
+    "q": "Have social communication differences been present since childhood?",
+    "answers": [
+     {
+      "answer": "Yes, across settings, with sensory sensitivities or a strong need for sameness",
+      "pointsTo": "Autism Spectrum Disorder",
+      "why": "A developmental pattern is more informative than eye contact alone."
+     }
+    ]
+   },
+   {
+    "q": "Have you lost interest in people and other activities, or felt persistently low?",
+    "answers": [
+     {
+      "answer": "Yes, most days for at least two weeks",
+      "pointsTo": "Depressive disorder",
+      "why": "Pervasive low mood or anhedonia suggests more than a relationship disagreement."
+     }
+    ]
+   },
+   {
+    "q": "Have others noticed a recent change in your judgement, empathy or behaviour?",
+    "answers": [
+     {
+      "answer": "Yes, with progressive change",
+      "pointsTo": "Early-onset Dementia",
+      "why": "Progressive disinhibition or loss of empathy can precede prominent memory problems."
+     }
+    ]
+   },
+   {
+    "q": "Do arguments or withdrawal change when you drink or use other drugs?",
+    "answers": [
+     {
+      "answer": "Yes, particularly during intoxication or withdrawal",
+      "pointsTo": "Alcohol/Substance Use Disorder",
+      "why": "A temporal relationship helps identify a substance contribution."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the relationship difficulties start, and were they present in childhood or only after a particular event?",
+    "why": "Distinguishes developmental patterns from acquired or situational change."
+   },
+   {
+    "area": "Relationships affected",
+    "q": "Is this happening with one person or across friendships, family, work and intimate relationships?",
+    "why": "Clarifies context and pervasiveness."
+   },
+   {
+    "area": "Character and triggers",
+    "q": "What happened in a recent difficult interaction, and what tends to trigger disagreements or withdrawal?",
+    "why": "Identifies the interaction pattern without assigning blame."
+   },
+   {
+    "area": "Social desire and anxiety",
+    "q": "Would you like more connection, or do you prefer solitude? Do you avoid people because you expect criticism or embarrassment?",
+    "why": "Distinguishes preference for solitude from fear-driven avoidance."
+   },
+   {
+    "area": "Mood and function",
+    "q": "Have your mood, enjoyment, sleep, appetite or energy changed, and how has this affected work or daily life?",
+    "why": "Assesses depressive symptoms and functional impact."
+   },
+   {
+    "area": "Self-harm and suicide",
+    "q": "Since these difficulties began, have you thought about harming yourself or ending your life? Have you made a plan or taken any steps?",
+    "why": "Identifies immediate safety needs."
+   },
+   {
+    "area": "Private safety enquiry",
+    "q": "When alone with me: does anyone frighten, threaten, hurt, sexually pressure or control you, your contacts, money or medicines?",
+    "why": "Screens for domestic, family or carer abuse."
+   },
+   {
+    "area": "Dependants and housing",
+    "q": "Are children or other dependants exposed to conflict or harm, and do you have somewhere safe to stay?",
+    "why": "Informs urgent safeguarding and practical support."
+   },
+   {
+    "area": "Development and communication",
+    "q": "Growing up, how were friendships and attention at school? Were there longstanding differences in communication, routines or sensory experiences?",
+    "why": "Explores autism and ADHD without inferring a diagnosis from current behaviour."
+   },
+   {
+    "area": "Trauma and attachment",
+    "q": "Have past frightening experiences or fears of abandonment affected how safe you feel in relationships?",
+    "why": "Guides trauma-informed assessment and support."
+   },
+   {
+    "area": "Episodic change",
+    "q": "Have there been periods of unusually high or irritable mood, much less need for sleep, increased activity or risky behaviour?",
+    "why": "Screens for manic or hypomanic episodes."
+   },
+   {
+    "area": "Thoughts and perceptions",
+    "q": "Have you felt people are deliberately targeting you, or heard or seen things others do not?",
+    "why": "Identifies possible psychosis and associated distress or risk."
+   },
+   {
+    "area": "Substances",
+    "q": "What alcohol, prescribed medicines or other drugs do you use, how often, and do arguments occur during use or withdrawal?",
+    "why": "Identifies substance-related conflict and withdrawal risk."
+   },
+   {
+    "area": "Cognition and physical symptoms",
+    "q": "Have you or someone you trust noticed a progressive change in memory, judgement, personality or hearing, or symptoms such as cold intolerance and constipation?",
+    "why": "Identifies cognitive, sensory or thyroid contributors."
+   },
+   {
+    "area": "Context and support",
+    "q": "Have separation, bereavement, parenting, migration, bullying or online interactions changed your support network? What help would you find acceptable?",
+    "why": "Identifies relevant stressors, supports and patient priorities."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Private DFV enquiry",
+    "why": "Detects abuse or coercive control; a questionnaire is not required for disclosure.",
+    "positive": "Disclosure of fear, threats, control, sexual coercion or injury.",
+    "changes": "Assess immediate safety, safe contact and options for specialist DFV support."
+   },
+   {
+    "test": "PHQ-9",
+    "why": "Measures depressive symptoms and supports monitoring; it does not establish a diagnosis.",
+    "positive": "Frequent depressive symptoms or any positive response to the self-harm item.",
+    "changes": "Complete a clinical assessment; directly assess suicide risk if indicated."
+   },
+   {
+    "test": "AUDIT-C",
+    "why": "Identifies potentially harmful alcohol consumption.",
+    "positive": "Responses indicating hazardous consumption.",
+    "changes": "Assess dependence, withdrawal risk and readiness for treatment."
+   },
+   {
+    "test": "Developmental history and specialist assessment",
+    "why": "Evaluate longstanding social-communication or attention differences.",
+    "positive": "Relevant symptoms beginning in development, present across settings and meeting clinical diagnostic criteria.",
+    "changes": "Guide individualised supports and specialist treatment; screening questionnaires alone are not diagnostic."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Consider when physical symptoms or clinical findings suggest hypothyroidism.",
+    "positive": "Elevated TSH with low free T4 in primary overt hypothyroidism.",
+    "changes": "Confirm the cause and treat thyroid dysfunction rather than attributing symptoms solely to mood."
+   },
+   {
+    "test": "Cognitive assessment with collateral history",
+    "why": "Investigate progressive acquired behavioural or cognitive change.",
+    "positive": "Documented decline from previous function; a brief cognitive screen may be abnormal.",
+    "changes": "Arrange medical evaluation and specialist referral; a normal brief screen does not exclude frontotemporal dementia."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Depressive disorder",
+    "features": "Persistent low mood or loss of pleasure, reduced energy and social withdrawal.",
+    "discriminator": "Symptoms extend beyond one relationship and impair function.",
+    "tests": "Clinical assessment; PHQ-9 supports assessment.",
+    "expected": "Depressive symptoms most days for at least two weeks; PHQ-9 reflects symptom burden.",
+    "management": "Offer psychological therapy; for an adult when indicated, consider sertraline 50 mg orally daily.",
+    "disposition": "Review within 1–2 weeks after starting medication, sooner if risk rises; ED for imminent suicide risk."
+   },
+   {
+    "tier": "common",
+    "condition": "Social Anxiety Disorder",
+    "features": "Fear of scrutiny, embarrassment and avoidance of social situations.",
+    "discriminator": "Wants connection but avoids it because of anticipated negative judgement.",
+    "tests": "Clinical assessment; a social anxiety scale may support monitoring.",
+    "expected": "Persistent fear and avoidance with distress or functional impairment.",
+    "management": "Offer disorder-specific CBT with graded exposure; consider an SSRI if indicated.",
+    "disposition": "Refer to a psychologist; GP review in 2–4 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Relationship conflict/breakdown",
+    "features": "Distress related to a specific disagreement, separation or communication pattern.",
+    "discriminator": "Difficulties are context-specific without a necessary psychiatric diagnosis.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Not applicable.",
+    "management": "Support communication, practical problem-solving and individual counselling; offer relationship counselling only when safe and both freely agree.",
+    "disposition": "GP review in 2–4 weeks; earlier if distress escalates."
+   },
+   {
+    "tier": "common",
+    "condition": "Alcohol/Substance Use Disorder",
+    "features": "Recurrent conflict linked to use, impaired control or continued use despite harm.",
+    "discriminator": "Arguments or behavioural changes track intoxication, use or withdrawal.",
+    "tests": "Clinical substance-use assessment; AUDIT-C for alcohol.",
+    "expected": "Hazardous alcohol responses or a pattern meeting substance-use disorder criteria.",
+    "management": "Offer brief intervention and alcohol and other drug treatment; assess withdrawal risk before abrupt cessation.",
+    "disposition": "GP review within 1–2 weeks; urgent addiction service or ED for severe withdrawal, overdose or acute danger."
+   },
+   {
+    "tier": "common",
+    "condition": "Adjustment Disorder",
+    "features": "Distress and impaired functioning after an identifiable life stressor.",
+    "discriminator": "Symptoms follow a stressor and do not meet criteria for another disorder.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Not applicable.",
+    "management": "Offer supportive or psychological therapy and practical help with the stressor.",
+    "disposition": "GP review in 2–4 weeks; sooner if risk or function deteriorates."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Autism Spectrum Disorder",
+    "features": "Lifelong differences in social communication alongside restricted interests, routines or sensory differences.",
+    "discriminator": "Developmental history and patterns across settings, not poor eye contact alone.",
+    "tests": "Developmental history and comprehensive clinical assessment; screening tools are not diagnostic.",
+    "expected": "Developmental pattern meeting diagnostic criteria.",
+    "management": "Provide communication adjustments and strengths-based supports tailored to the person's goals.",
+    "disposition": "Routine referral to a clinician experienced in autism assessment if desired; GP review in 4–6 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "ADHD",
+    "features": "Inattention, disorganisation or impulsivity affecting relationships and other activities.",
+    "discriminator": "Symptoms began in childhood and cause impairment across settings.",
+    "tests": "Clinical developmental assessment with collateral where available; ASRS may assist screening.",
+    "expected": "Persistent age-inappropriate symptoms meeting diagnostic criteria.",
+    "management": "Offer organisational and psychological supports; consider medication following specialist assessment and applicable prescribing rules.",
+    "disposition": "Routine specialist referral for assessment; GP review in 4–6 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Borderline Personality Disorder",
+    "features": "Persistent instability in relationships, self-image and emotions, sometimes with self-harm.",
+    "discriminator": "Pervasive pattern including marked sensitivity to abandonment, not a single difficult relationship.",
+    "tests": "Clinical assessment – no routine investigations required.",
+    "expected": "Not applicable.",
+    "management": "Offer structured psychological therapy such as dialectical behaviour therapy and a collaborative safety plan when needed.",
+    "disposition": "Refer to an appropriate psychologist or mental health service; review within 1–2 weeks if unstable, urgently if safety deteriorates."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Generalized Anxiety Disorder",
+    "features": "Excessive, difficult-to-control worry about several domains, with tension or sleep disturbance.",
+    "discriminator": "Worry extends beyond social scrutiny or one relationship.",
+    "tests": "Clinical assessment; GAD-7 may support monitoring.",
+    "expected": "Persistent, impairing multi-domain worry; elevated symptom burden on GAD-7.",
+    "management": "Offer CBT; consider an SSRI when indicated.",
+    "disposition": "GP review in 2–4 weeks; refer for psychological therapy."
+   },
+   {
+    "tier": "rare",
+    "condition": "Delusional Disorder",
+    "features": "Persistent fixed delusional belief, such as being targeted, without prominent disorganisation.",
+    "discriminator": "Belief remains fixed despite contrary evidence and is not culturally shared.",
+    "tests": "Clinical mental state assessment; investigate medical or substance causes as indicated.",
+    "expected": "A sustained delusion on clinical assessment; no routine test confirms the diagnosis.",
+    "management": "Engage without confrontation, assess risk and arrange psychiatric treatment.",
+    "disposition": "Urgent mental health assessment if risk or function is deteriorating; ED for immediate danger."
+   },
+   {
+    "tier": "rare",
+    "condition": "Schizoid Personality Disorder",
+    "features": "Longstanding detachment from social relationships and restricted emotional expression.",
+    "discriminator": "Limited desire for close relationships rather than avoidance driven by fear of judgement.",
+    "tests": "Clinical assessment – no routine investigations required.",
+    "expected": "Not applicable.",
+    "management": "Offer collaborative psychological support if the person experiences distress or impairment.",
+    "disposition": "Routine psychological or psychiatric assessment if diagnostic clarification is wanted; GP review in 4–6 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Bipolar Disorder",
+    "features": "Episodes of elevated or irritable mood, increased activity and reduced need for sleep.",
+    "discriminator": "A distinct episodic change from usual functioning, sometimes with risky behaviour.",
+    "tests": "Clinical assessment and collateral history when available; investigate mimics as indicated.",
+    "expected": "A current or past manic or hypomanic episode meeting clinical criteria.",
+    "management": "Arrange specialist assessment; avoid initiating antidepressant monotherapy when bipolar disorder is suspected.",
+    "disposition": "Urgent mental health assessment for mania; ED for severe agitation, psychosis or immediate danger."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Domestic and Family Violence",
+    "features": "Fear, coercive control, threats, physical or sexual harm, or financial exploitation by a partner, family member or carer.",
+    "discriminator": "The person feels unsafe or constrained by another person's behaviour; older people may experience abuse by a family member or carer.",
+    "tests": "Private, direct enquiry – no routine investigations required; examine injuries with consent.",
+    "expected": "Not applicable; disclosure or injuries may identify harm.",
+    "management": "Validate disclosure, assess immediate safety, document safely and offer 1800RESPECT and a tailored safety plan; do not offer couples counselling while abuse is active.",
+    "disposition": "Call 000 for immediate danger; otherwise arrange safe, prompt follow-up and specialist DFV support."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Early-onset Dementia",
+    "features": "Progressive acquired personality change, disinhibition, apathy or loss of empathy before age 65.",
+    "discriminator": "Collateral history shows a decline from prior behaviour; memory may initially be relatively preserved in frontotemporal dementia.",
+    "tests": "Cognitive assessment and collateral history; MRI brain when clinically indicated.",
+    "expected": "Progressive functional or cognitive decline; MRI may show frontal or temporal atrophy.",
+    "management": "Address safety and support needs; assess reversible contributors and arrange specialist evaluation.",
+    "disposition": "Refer to neurology or a cognitive disorders service; GP review within 2–4 weeks."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypothyroidism",
+    "features": "Fatigue, slowed thinking, cold intolerance, constipation and social withdrawal.",
+    "discriminator": "Physical slowing and thyroid symptoms accompany the interpersonal change.",
+    "tests": "TSH and free T4.",
+    "expected": "Elevated TSH and low free T4 in primary overt hypothyroidism.",
+    "management": "Treat confirmed overt hypothyroidism with levothyroxine; individualise the starting dose.",
+    "disposition": "GP follow-up for thyroid treatment and repeat thyroid function testing."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "sertraline",
+    "dose": "50 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Individualise according to response and indication; avoid abrupt cessation.",
+    "adverse": "Nausea, diarrhoea, sexual dysfunction and initial agitation.",
+    "contraindications": "Concurrent monoamine oxidase inhibitor use.",
+    "monitoring": "Review mood, adverse effects and suicidality within 1–2 weeks of starting; monitor for activation and mania.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 or attend ED for immediate danger, a suicide plan with intent, serious self-harm, overdose or severe withdrawal.",
+    "Seek urgent mental health assessment for acute mania or psychosis with danger, severe distress or inability to care for self."
+   ],
+   "amber": [
+    "Arrange prompt GP or mental health review for escalating suicidal thoughts without immediate intent, worsening function or increasing substance use.",
+    "If abuse is disclosed, agree on a safe way to contact the patient and offer 1800RESPECT; do not send information that could increase danger."
+   ],
+   "green": [
+    "Keep the agreed GP review and seek earlier help if mood, safety or functioning worsens.",
+    "Lifeline: 13 11 14. For relationship support when safe, consider Relationships Australia."
+   ]
+  },
+  "pearls": [
+   "Ask about abuse privately, including when the possible perpetrator is a carer; use a professional interpreter rather than a family member.",
+   "Suicidality is a safety assessment, not a diagnosis: ask directly about thoughts, plan, intent, means and protective supports.",
+   "Do not diagnose autism from eye contact or a screening score; use developmental history and a comprehensive assessment.",
+   "Menopausal symptoms such as hot flushes and sleep disruption can contribute to irritability; assess the symptom pattern rather than assuming menopause is the cause.",
+   "Routine urine drug screening or broad blood panels are not required for every relationship presentation; investigate according to history and consent.",
+   "Check current Services Australia item requirements when preparing a GP mental health treatment plan."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Adolescent",
+    "ddx": "Social Anxiety Disorder, Depressive disorder, Autism Spectrum Disorder, ADHD",
+    "clue": "Ask privately and developmentally about bullying, online interactions and self-harm; clarify confidentiality limits."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Depressive disorder, Adjustment Disorder, Domestic and Family Violence",
+    "clue": "Ask privately about safety, support and perinatal mood changes."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Domestic and Family Violence, Depressive disorder, Hypothyroidism",
+    "clue": "Ask privately about financial or carer control; assess new cognitive or hearing changes."
+   },
+   {
+    "variant": "Adult",
+    "ddx": "Early-onset Dementia",
+    "clue": "Progressive acquired disinhibition or loss of empathy before age 65 warrants collateral history and cognitive assessment."
+   }
+  ]
+ }
 }

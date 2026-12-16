@@ -247,7 +247,7 @@
  ],
  "drugs": [
   {
-   "drug": "Allopurinol (Zyloprim)",
+   "drug": "Allopurinol (allopurinol)",
    "class": "Xanthine oxidase inhibitor",
    "indication": "Chronic gout prevention",
    "dose": "Start 50-100mg daily. Titrate to target (Max 900mg).",
@@ -269,10 +269,10 @@
    "pbs": "PBS Authority"
   },
   {
-   "drug": "Colchicine (Colgout)",
+   "drug": "Colchicine (colchicine)",
    "class": "Antimitotic agent",
    "indication": "Acute flare and ULT prophylaxis",
-   "dose": "Flare: 1.2mg stat then 600mcg 1h later (low dose). Prophylaxis: 500mcg daily-BD.",
+   "dose": "Adult acute gout: 1 mg orally at onset followed by 500 micrograms one hour later (maximum 1.5 mg over one hour); do not repeat within 3 days. Assess renal and hepatic function, interacting medicines and frailty before use; dose reduction or avoidance may be necessary. Stop if gastrointestinal toxicity occurs. Prophylaxis is a separate individualised regimen.",
    "sideEffects": "Diarrhoea, vomiting, myopathy.",
    "contraindications": "Severe renal or hepatic impairment.",
    "interactions": "Clarithromycin, Verapamil, Cyclosporin.",
@@ -280,7 +280,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Naproxen (Naprosyn)",
+   "drug": "Naproxen (naproxen)",
    "class": "NSAID",
    "indication": "Acute flare",
    "dose": "500mg PO BD with food for 3-5 days.",
@@ -342,6 +342,34 @@
   {
    "group": "First Nations / Pacific Islander",
    "advice": "Higher prevalence and earlier onset. Screening for HLA-B*5801 in Han Chinese/Thai/Korean before allopurinol."
+  },
+  {
+   "group": "Children",
+   "advice": "Gout is very rare in children; consider septic arthritis and underlying renal, metabolic or genetic disease. Confirm the diagnosis and seek paediatric specialist advice."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Early-onset gout warrants assessment for renal disease and inherited or metabolic causes, particularly with a family history. Consider specialist referral."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Gout is uncommon in pregnancy, so reconsider the diagnosis and seek specialist advice before treatment. Prednisolone may be an option for a flare; check medicine safety for the individual during pregnancy or breastfeeding."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe, non-judgemental care and involve an Aboriginal health worker if the patient wishes. Discuss practical access to medicines and serum urate monitoring when agreeing on a treatment plan."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a professional interpreter when needed to discuss the diagnosis, flare treatment and long-term urate-lowering therapy. Consider HLA-B*58:01 testing before allopurinol in people of Han Chinese, Thai or Korean ancestry."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange accessible pathology and follow-up for serum urate monitoring, using telehealth where appropriate. A suspected septic joint needs urgent assessment and may require transfer for aspiration."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Offer accessible information and assess whether pain, mobility or dexterity affects medicine use and attendance for blood tests. With the patient's consent, involve a support person in the agreed flare and follow-up plan."
   }
  ],
  "patientEducation": [
@@ -389,7 +417,8 @@
   "AJGP: Gout - An update on management (2020).",
   "Australian Rheumatology Association (ARA) Patient Medicine Information - Gout.",
   "Australian Medicines Handbook (AMH) 2024.",
-  "RACGP: Management of gout in primary care (2016)."
+  "RACGP: Management of gout in primary care (2016).",
+  "Australian Colchicine-WGR PI, section 4.2, revised May 2026. https://www.safetyandquality.gov.au/medicine-finder/colchicine-wgr (accessed 2026-12-16)."
  ],
  "presentation": "Doctor, I have gout.",
  "discriminators": [
@@ -575,6 +604,442 @@
    "topic": "Sugar-Sweetened Beverages",
    "ask": "How often do you drink soft drinks or fruit juices? High fructose intake is a known trigger for gout.",
    "why": "Fructose metabolism increases uric acid production; dietary modification is a first-line non-pharmacological step."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the pain start, how quickly did it peak, and have you had similar attacks before?",
+    "why": "A rapid peak and recurrent self-limited attacks support gout."
+   },
+   {
+    "area": "Site and number of joints",
+    "q": "Which joint was first affected, and are any other joints swollen?",
+    "why": "First MTP involvement supports gout; distribution also guides the differential."
+   },
+   {
+    "area": "Pain character",
+    "q": "Is the pain severe enough that a bedsheet or gentle touch hurts?",
+    "why": "Extreme tenderness is characteristic of an acute gout flare."
+   },
+   {
+    "area": "Inflammation and function",
+    "q": "Is the area hot, red or swollen, and can you move the joint or bear weight?",
+    "why": "Defines severity and need for urgent assessment."
+   },
+   {
+    "area": "Infection red flags",
+    "q": "Have you had fever, rigors, felt acutely unwell, or noticed rapidly spreading redness?",
+    "why": "Raises concern for joint or soft-tissue infection."
+   },
+   {
+    "area": "Infection exposures",
+    "q": "Have you had a skin break, ulcer, recent injection, joint surgery, prosthetic joint or bloodstream infection?",
+    "why": "Identifies routes and risk factors for joint infection."
+   },
+   {
+    "area": "Trauma",
+    "q": "Was there an injury, unusual walking or running, or a sudden increase in activity before the pain?",
+    "why": "Suggests fracture or another mechanical injury."
+   },
+   {
+    "area": "Inflammatory arthritis",
+    "q": "Do you have prolonged morning stiffness, swollen fingers or toes, psoriasis, nail changes, or recent diarrhoea, urethritis or red eyes?",
+    "why": "Looks for inflammatory arthritis that may resemble gout."
+   },
+   {
+    "area": "Tophi and previous confirmation",
+    "q": "Have you noticed firm chalky lumps, and has a joint ever been aspirated to confirm gout crystals?",
+    "why": "Assesses chronic urate deposition and diagnostic certainty."
+   },
+   {
+    "area": "Gout treatment",
+    "q": "Are you taking allopurinol or another urate-lowering medicine regularly, and what happened with previous flare treatments?",
+    "why": "Identifies adherence, effectiveness and adverse effects."
+   },
+   {
+    "area": "Medicines and interactions",
+    "q": "Do you take a diuretic, low-dose aspirin, ciclosporin, tacrolimus, azathioprine or a recent antibiotic such as clarithromycin?",
+    "why": "Identifies urate-raising medicines and important treatment interactions."
+   },
+   {
+    "area": "Treatment safety",
+    "q": "Do you have kidney or liver disease, a stomach ulcer, heart failure, diabetes, or a possibility of pregnancy?",
+    "why": "Helps select a safe flare treatment and urate-lowering regimen."
+   },
+   {
+    "area": "Triggers and intake",
+    "q": "Before this attack, were you dehydrated, fasting or drinking more alcohol, particularly beer? How often do you have sugary drinks or purine-rich foods?",
+    "why": "Identifies possible triggers without assuming diet is the sole cause."
+   },
+   {
+    "area": "Impact and access",
+    "q": "How is the pain affecting walking, sleep and work, and can you access medicines, blood tests and follow-up?",
+    "why": "Guides practical treatment and review arrangements."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Did a single joint become very painful and swollen within a day?",
+    "answers": [
+     {
+      "answer": "Yes, particularly the first MTP joint",
+      "pointsTo": "Acute gout",
+      "why": "Rapid-onset podagra is characteristic, but does not exclude infection."
+     },
+     {
+      "answer": "Yes, with fever or marked illness",
+      "pointsTo": "Septic arthritis",
+      "why": "A hot joint with systemic illness requires emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is the redness centred on the skin or on the joint?",
+    "answers": [
+     {
+      "answer": "Spreading skin redness with a skin break",
+      "pointsTo": "Cellulitis",
+      "why": "A portal of entry and spreading cutaneous inflammation support cellulitis."
+     },
+     {
+      "answer": "Deep joint pain with painful passive movement",
+      "pointsTo": "Intra-articular inflammation or infection",
+      "why": "Pain throughout passive joint movement suggests joint involvement."
+     }
+    ]
+   },
+   {
+    "q": "Has a new rash appeared since starting allopurinol?",
+    "answers": [
+     {
+      "answer": "Yes, especially with fever, facial swelling or mouth sores",
+      "pointsTo": "Possible severe allopurinol hypersensitivity",
+      "why": "Stop allopurinol and arrange emergency assessment for systemic or mucosal symptoms."
+     }
+    ]
+   },
+   {
+    "q": "Have you had psoriasis, nail pitting or a whole swollen digit?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Psoriatic arthritis",
+      "why": "Psoriasis, nail disease and dactylitis are useful clues."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Joint aspiration for crystal analysis, cell count, Gram stain and culture",
+    "why": "Confirm crystal arthritis and investigate infection in an uncertain or potentially septic joint.",
+    "positive": "Gout: needle-shaped, negatively birefringent monosodium urate crystals. Septic arthritis: positive Gram stain or culture; a negative Gram stain does not exclude infection.",
+    "changes": "Crystals do not exclude concurrent infection. Suspected septic arthritis needs urgent ED assessment and aspiration; do not delay antibiotics in a severely unwell patient."
+   },
+   {
+    "test": "Serum urate",
+    "why": "Establish a treatment baseline and monitor urate-lowering therapy.",
+    "positive": "Elevated urate supports the context but does not establish gout; a normal result during a flare does not exclude it.",
+    "changes": "Repeat at least two weeks after flare resolution if needed; titrate treatment to below 0.36 mmol/L for most patients."
+   },
+   {
+    "test": "UEC and eGFR",
+    "why": "Assess kidney disease and safety of colchicine, NSAIDs and allopurinol.",
+    "positive": "Reduced eGFR or elevated creatinine indicates renal impairment.",
+    "changes": "Adjust treatment and monitoring to kidney function; avoid NSAIDs in severe renal impairment."
+   },
+   {
+    "test": "FBC and liver function tests",
+    "why": "Provide a baseline for treatment and investigate suspected medicine toxicity.",
+    "positive": "Eosinophilia, cytopenias or elevated liver enzymes may accompany drug hypersensitivity.",
+    "changes": "Systemic symptoms or mucosal involvement after allopurinol require immediate cessation and emergency assessment."
+   },
+   {
+    "test": "Joint ultrasound or dual-energy CT",
+    "why": "Support diagnosis when aspiration is not feasible or remains inconclusive.",
+    "positive": "Ultrasound may show a double-contour sign or tophus; dual-energy CT may identify urate deposits.",
+    "changes": "Supports urate deposition but does not exclude simultaneous infection."
+   },
+   {
+    "test": "Plain radiograph of the affected joint or bone",
+    "why": "Investigate trauma, chronic joint damage or an alternative diagnosis.",
+    "positive": "A fracture line supports fracture; late gout may show punched-out erosions; chondrocalcinosis supports CPPD.",
+    "changes": "Directs condition-specific care; a normal early radiograph does not exclude stress fracture or osteomyelitis."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Acute gout",
+    "features": "Abrupt severe pain, warmth and swelling, often at the first MTP joint; previous self-limited attacks or tophi may be present.",
+    "discriminator": "Needle-shaped, negatively birefringent monosodium urate crystals confirm urate deposition.",
+    "tests": "Joint aspirate for crystals and culture when diagnosis is uncertain or infection is possible; serum urate for baseline.",
+    "expected": "Monosodium urate crystals; serum urate may be normal during a flare.",
+    "management": "Rest and ice. Choose one suitable anti-inflammatory: colchicine 500 micrograms orally twice daily, naproxen 500 mg orally twice daily, or prednisolone 30–50 mg orally daily for 3–5 days. Check contraindications and interactions. Continue established allopurinol.",
+    "disposition": "Review within 48 hours if not improving; arrange urate and treatment review after the flare."
+   },
+   {
+    "tier": "common",
+    "condition": "Calcium pyrophosphate deposition disease",
+    "features": "Acute swollen knee or wrist, particularly in an older person.",
+    "discriminator": "Synovial calcium pyrophosphate crystals are typically rhomboid and weakly positively birefringent.",
+    "tests": "Joint aspirate for crystals and culture; joint radiograph.",
+    "expected": "CPP crystals; radiograph may show chondrocalcinosis.",
+    "management": "After infection is excluded, consider a suitable NSAID, colchicine or corticosteroid; aspiration can also relieve a large effusion.",
+    "disposition": "GP review within 48 hours if not improving; rheumatology referral for recurrent or uncertain disease."
+   },
+   {
+    "tier": "common",
+    "condition": "Cellulitis",
+    "features": "Expanding, tender skin erythema and warmth, sometimes with a fissure, ulcer or other skin break.",
+    "discriminator": "Inflammation is predominantly cutaneous rather than centred on the joint; passive joint movement may be relatively preserved.",
+    "tests": "Clinical diagnosis – no routine investigations required for uncomplicated cellulitis.",
+    "expected": "Spreading erythema and tenderness of skin and subcutaneous tissue.",
+    "management": "For uncomplicated non-purulent cellulitis, flucloxacillin 500 mg orally four times daily for 5 days if appropriate; elevate the limb and treat the portal of entry.",
+    "disposition": "Review within 24–48 hours; ED urgently for systemic illness, rapidly progressive infection or suspected deep infection."
+   },
+   {
+    "tier": "common",
+    "condition": "Osteoarthritis flare",
+    "features": "Activity-related joint pain, short-lived stiffness and bony enlargement; first MTP involvement may limit push-off.",
+    "discriminator": "Chronic mechanical symptoms and restricted movement with bony enlargement rather than recurrent abrupt inflammatory attacks.",
+    "tests": "Clinical diagnosis – no routine investigations required when presentation is typical.",
+    "expected": "Bony enlargement and reduced range of motion; radiographs, if needed, may show joint-space narrowing and osteophytes.",
+    "management": "Activity modification, appropriate footwear and exercise; consider topical NSAID if suitable.",
+    "disposition": "GP review in 2–6 weeks; refer for persistent functional limitation."
+   },
+   {
+    "tier": "common",
+    "condition": "Trauma or stress fracture",
+    "features": "Focal bone pain after injury or increased repetitive loading, with local tenderness and pain on weight-bearing.",
+    "discriminator": "Point tenderness over bone and a clear injury or load history.",
+    "tests": "Plain radiograph; MRI if stress fracture remains suspected despite normal radiographs.",
+    "expected": "Fracture line on radiograph or bone marrow oedema and fracture line on MRI.",
+    "management": "Protect or immobilise the affected area, reduce weight-bearing and provide appropriate analgesia.",
+    "disposition": "Same-day ED or fracture service for deformity, neurovascular compromise or inability to bear weight; otherwise review imaging and symptoms promptly."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Rheumatoid arthritis",
+    "features": "Persistent inflammatory pain and swelling, often symmetrical at MCP, PIP or wrist joints, with prolonged morning stiffness.",
+    "discriminator": "Persistent symmetrical small-joint synovitis rather than isolated intermittent podagra.",
+    "tests": "Rheumatoid factor and anti-CCP antibodies; inflammatory markers.",
+    "expected": "Anti-CCP or rheumatoid factor may be positive; inflammatory markers may be elevated.",
+    "management": "Arrange early specialist assessment for disease-modifying treatment; provide suitable analgesia while awaiting review.",
+    "disposition": "Refer promptly to rheumatology for persistent suspected inflammatory synovitis."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Psoriatic arthritis",
+    "features": "Asymmetric joint swelling, dactylitis, enthesitis or inflammatory back pain, with psoriasis or nail pitting.",
+    "discriminator": "A whole swollen digit or nail changes alongside inflammatory arthritis.",
+    "tests": "Clinical assessment of joints, skin and nails; inflammatory markers and imaging if indicated.",
+    "expected": "Dactylitis or psoriatic skin or nail changes; imaging may show erosive or entheseal changes.",
+    "management": "Provide suitable analgesia and arrange rheumatology assessment for disease-modifying treatment.",
+    "disposition": "Prompt rheumatology referral for suspected persistent inflammatory arthritis."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Reactive arthritis",
+    "features": "Asymmetric lower-limb arthritis after gastrointestinal or genitourinary infection, sometimes with enthesitis or conjunctivitis.",
+    "discriminator": "Recent diarrhoeal illness or urethritis preceding arthritis.",
+    "tests": "Urine or site-specific nucleic acid testing for chlamydia if indicated; stool testing if ongoing diarrhoea.",
+    "expected": "Pathogen testing may identify a triggering infection; negative tests do not exclude reactive arthritis.",
+    "management": "Treat an identified active infection according to its cause; use a suitable NSAID for arthritis and assess for eye inflammation.",
+    "disposition": "Rheumatology referral if persistent; urgent ophthalmology assessment for a painful red eye or visual symptoms."
+   },
+   {
+    "tier": "rare",
+    "condition": "Palindromic rheumatism",
+    "features": "Recurrent, abrupt episodes of joint or periarticular swelling that resolve completely between attacks.",
+    "discriminator": "Complete resolution between attacks, often with different joints involved on different occasions.",
+    "tests": "Clinical assessment during an attack; rheumatoid factor and anti-CCP antibodies.",
+    "expected": "Intermittent synovitis with a normal examination between attacks; rheumatoid factor or anti-CCP may be positive.",
+    "management": "Document attacks and offer suitable analgesia; specialist assessment can guide preventive treatment.",
+    "disposition": "Refer to rheumatology for diagnostic confirmation and follow-up."
+   },
+   {
+    "tier": "rare",
+    "condition": "Löfgren syndrome",
+    "features": "Acute ankle arthritis or periarthritis with erythema nodosum and bilateral hilar lymphadenopathy.",
+    "discriminator": "Tender shin nodules and bilateral hilar lymphadenopathy with ankle symptoms.",
+    "tests": "Chest radiograph and clinical skin and joint examination.",
+    "expected": "Bilateral hilar lymphadenopathy and erythema nodosum.",
+    "management": "Provide suitable NSAID if safe and arrange specialist assessment; investigate atypical findings for other causes.",
+    "disposition": "Refer to respiratory medicine or rheumatology; urgent assessment for breathlessness, eye symptoms or systemic deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Septic arthritis",
+    "features": "Acutely painful, swollen joint with marked pain on passive movement; fever or systemic illness may be present.",
+    "discriminator": "Synovial fluid culture identifying an organism; fever can be absent and crystals can coexist with infection.",
+    "tests": "Urgent joint aspiration for cell count, crystals, Gram stain and culture; blood cultures when appropriate.",
+    "expected": "Purulent inflammatory fluid or positive culture; Gram stain may be negative.",
+    "management": "Urgent hospital aspiration and specialist-directed antibiotics and drainage; do not delay antibiotics for aspiration if severely unwell.",
+    "disposition": "Immediate ED transfer; call 000 if unstable or ambulance transport is needed."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Osteomyelitis",
+    "features": "Persistent focal bone pain, sometimes with an overlying ulcer, wound or prior surgery; fever may be absent.",
+    "discriminator": "Focal bone involvement, particularly beneath a chronic ulcer or sinus.",
+    "tests": "MRI and appropriate deep-tissue or bone culture; plain radiograph as initial imaging.",
+    "expected": "MRI shows bone marrow changes consistent with infection; early radiographs may be normal.",
+    "management": "Arrange specialist-directed antibiotics and assessment for surgical debridement; obtain cultures when feasible without delaying urgent treatment.",
+    "disposition": "Same-day ED assessment if systemically unwell or rapidly progressive; otherwise urgent hospital or specialist assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Diabetes-related neuropathic foot disease",
+    "features": "Diabetes with a warm, swollen foot, reduced protective sensation or an ulcer; pain may be less than expected.",
+    "discriminator": "Peripheral sensory loss with a disproportionately warm swollen foot suggests acute Charcot neuroarthropathy.",
+    "tests": "Monofilament sensory examination and foot radiographs; MRI if Charcot disease is suspected despite normal radiographs.",
+    "expected": "Reduced protective sensation; early radiographs may be normal, while MRI may show bone marrow oedema.",
+    "management": "Immediately immobilise and offload a suspected acute Charcot foot; assess for ulceration and infection.",
+    "disposition": "Urgent same-day multidisciplinary diabetic-foot or hospital assessment; ED if infection or systemic illness is suspected."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Obesity-associated mechanical foot pain",
+    "features": "Weight-bearing foot or joint pain developing gradually, with limited inflammatory signs.",
+    "discriminator": "Pain linked to loading rather than an abruptly hot, swollen joint.",
+    "tests": "Clinical diagnosis – no routine investigations required when the mechanical presentation is typical.",
+    "expected": "Reproducible pain with loading and no acute joint effusion.",
+    "management": "Discuss supportive footwear, graded activity and patient-led weight management without assuming obesity explains an acutely inflamed joint.",
+    "disposition": "GP review in 2–6 weeks; consider physiotherapy or podiatry if symptoms persist."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medication-associated hyperuricaemia",
+    "features": "Elevated serum urate during treatment with medicines such as thiazide or loop diuretics.",
+    "discriminator": "A relevant medicine exposure may contribute to hyperuricaemia but does not itself diagnose the cause of a hot joint.",
+    "tests": "Medicine reconciliation, serum urate and renal function.",
+    "expected": "Elevated serum urate may be present.",
+    "management": "Review the indication and alternatives with the prescriber; do not stop prescribed diuretics or low-dose aspirin without a clinical plan.",
+    "disposition": "GP medicine and urate review after the acute episode; assess any hot joint on its own merits."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "colchicine",
+    "dose": "500 micrograms",
+    "route": "oral",
+    "frequency": "twice daily for an acute flare; once or twice daily for prophylaxis when appropriate",
+    "duration": "Acute treatment until the flare settles or adverse effects occur; prophylaxis commonly 6 months when starting urate-lowering therapy",
+    "adverse": "Diarrhoea, nausea, vomiting, myopathy and bone marrow toxicity",
+    "contraindications": "Avoid with significant renal or hepatic impairment when interacting medicines are present; assess renal and hepatic function before prescribing.",
+    "monitoring": "Check interactions, especially clarithromycin and ciclosporin; monitor for gastrointestinal or muscle toxicity and check FBC and renal function when indicated.",
+    "source": "Australian Medicines Handbook; RACGP, Management of gout in general practice"
+   },
+   {
+    "drug": "naproxen",
+    "dose": "500 mg",
+    "route": "oral",
+    "frequency": "twice daily with food",
+    "duration": "3–5 days for an acute flare, with review",
+    "adverse": "Gastrointestinal bleeding, acute kidney injury and fluid retention",
+    "contraindications": "Active peptic ulcer, severe renal impairment or severe heart failure",
+    "monitoring": "Renal function, blood pressure and gastrointestinal symptoms; check anticoagulant and ACE inhibitor or diuretic use.",
+    "source": "Australian Medicines Handbook; RACGP, Management of gout in general practice"
+   },
+   {
+    "drug": "prednisolone",
+    "dose": "30–50 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "3–5 days for an acute flare",
+    "adverse": "Hyperglycaemia, insomnia and mood changes",
+    "contraindications": "Avoid treating a potentially infected joint with corticosteroid before infection is appropriately assessed.",
+    "monitoring": "Clinical response and blood glucose in people with diabetes",
+    "source": "Australian Medicines Handbook; RACGP, Management of gout in general practice"
+   },
+   {
+    "drug": "allopurinol",
+    "dose": "Start 100 mg daily, or 50 mg daily in renal impairment; titrate to serum urate target",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Long term",
+    "adverse": "Rash, severe hypersensitivity, liver injury and cytopenias",
+    "contraindications": "Previous serious allopurinol hypersensitivity; positive HLA-B*58:01. Azathioprine or mercaptopurine requires specialist-directed interaction management.",
+    "monitoring": "Serum urate, renal function and liver tests during titration; stop immediately and seek assessment for a new rash. Consider HLA-B*58:01 testing in higher-risk ancestry groups.",
+    "source": "Australian Medicines Handbook; RACGP, Management of gout in general practice"
+   },
+   {
+    "drug": "flucloxacillin",
+    "dose": "500 mg",
+    "route": "oral",
+    "frequency": "four times daily",
+    "duration": "5 days for uncomplicated cellulitis, with clinical review",
+    "adverse": "Nausea, diarrhoea, rash and rare liver injury",
+    "contraindications": "Immediate hypersensitivity to penicillins or previous flucloxacillin-associated liver injury",
+    "monitoring": "Clinical response and signs of allergy",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines, Antibiotic"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Go to ED immediately for a hot swollen joint with severe illness, rigors, rapidly worsening pain, or inability to move the joint; fever may be absent in septic arthritis.",
+    "Call 000 for collapse, confusion, breathing difficulty or other signs of instability.",
+    "Stop allopurinol and attend ED immediately for rash with fever, facial swelling, blistering, mouth sores or feeling very unwell.",
+    "Seek emergency assessment for rapidly spreading redness, severe pain out of proportion or skin discolouration."
+   ],
+   "amber": [
+    "Arrange GP review within 48 hours if a presumed gout flare is not improving or treatment causes adverse effects.",
+    "Stop allopurinol and contact a clinician promptly for any new rash, even without systemic symptoms.",
+    "Seek prompt assessment for vomiting, severe diarrhoea, muscle weakness or pain while taking colchicine."
+   ],
+   "green": [
+    "Rest, elevate and apply a wrapped cold pack to the affected joint; resume activity as symptoms allow.",
+    "Continue established allopurinol during a flare unless a clinician advises stopping it or a suspected adverse reaction occurs.",
+    "Keep planned urate and kidney-function blood tests and agree on a written plan for future flares."
+   ]
+  },
+  "pearls": [
+   "A normal serum urate during a flare does not exclude gout, and hyperuricaemia alone does not diagnose it.",
+   "Gout crystals and septic arthritis can coexist; a negative Gram stain does not rule out infection.",
+   "Discuss long-term urate-lowering therapy after recurrent flares, tophi or other relevant indications; individualise the decision.",
+   "Treat to serum urate below 0.36 mmol/L for most patients; a lower target may be used for tophaceous disease.",
+   "Start allopurinol low and titrate to target, with flare prophylaxis when appropriate; review kidney function and interacting medicines.",
+   "Diet and alcohol can contribute to flares, but recurrent gout often needs urate-lowering medicine as well."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Septic Arthritis",
+   "clue": "Reduced limb movement or irritability can be the presenting sign; arrange emergency assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Reactive Arthritis, Trauma / Stress fracture, Septic Arthritis",
+   "clue": "Ask about recent gastrointestinal or sexually transmitted infection and activity-related injury; an acutely hot joint warrants urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Pseudogout (CPPD - often older patients, knees/wrists), Osteoarthritis flare (1st MTP 'bunions', less inflammatory), Septic Arthritis",
+   "clue": "CPPD often affects the knee or wrist; urgently aspirate if septic arthritis is suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Injecting drug use",
+   "ddx": "Septic Arthritis, Osteomyelitis",
+   "clue": "A hot joint or focal bone pain requires urgent assessment for infection and joint aspiration if septic arthritis is suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Endurance sport",
+   "ddx": "Trauma / Stress fracture",
+   "clue": "Ask about a recent training increase and focal, load-related bone pain.",
+   "kind": "age-sex"
   }
  ]
 }

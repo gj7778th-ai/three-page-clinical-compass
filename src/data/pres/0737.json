@@ -280,7 +280,7 @@
   },
   {
    "condition": "Insomnia (avoid Benzos)",
-   "medicines": "Melatonin 2mg PR (Circadin) 1-2 hours before bed.",
+   "medicines": "Melatonin 2mg PR (melatonin MR) 1-2 hours before bed.",
    "sideEffects": "Drowsiness, irritability.",
    "contraindications": "Autoimmune disease (caution).",
    "monitoring": "Sleep hygiene adherence."
@@ -302,7 +302,7 @@
  ],
  "drugs": [
   {
-   "drug": "Donepezil (Aricept)",
+   "drug": "Donepezil (donepezil)",
    "class": "Cholinesterase inhibitor",
    "indication": "Alzheimer's dementia",
    "dose": "5mg-10mg PO nocte.",
@@ -313,7 +313,7 @@
    "pbs": "PBS Authority"
   },
   {
-   "drug": "Sertraline (Zoloft)",
+   "drug": "Sertraline (sertraline)",
    "class": "SSRI",
    "indication": "Depression, Anxiety",
    "dose": "25mg start, target 50-100mg PO daily.",
@@ -335,7 +335,7 @@
    "pbs": "OTC / PBS Restricted"
   },
   {
-   "drug": "Paracetamol (Panadol Osteo)",
+   "drug": "Paracetamol (paracetamol Osteo)",
    "class": "Analgesic",
    "indication": "Chronic pain",
    "dose": "665mg 2 tabs PO TDS (Total 3.99g/day).",
@@ -346,7 +346,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Melatonin (Circadin)",
+   "drug": "Melatonin (melatonin MR)",
    "class": "Melatonin agonist",
    "indication": "Insomnia (>55 years)",
    "dose": "2mg PO 1-2 hours before bed.",
@@ -368,7 +368,7 @@
    "pbs": "OTC"
   },
   {
-   "drug": "Mirtazapine (Avanza)",
+   "drug": "Mirtazapine (mirtazapine)",
    "class": "NaSSA antidepressant",
    "indication": "Depression with weight loss/insomnia",
    "dose": "7.5mg-15mg PO nocte.",
@@ -413,6 +413,38 @@
   {
    "group": "End of Life",
    "advice": "Discuss Advanced Care Directives and Goals of Care as functional decline progresses."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess feeding, growth and developmental milestones with the caregiver. Loss of acquired skills, poor feeding or reduced responsiveness warrants urgent assessment."
+  },
+  {
+   "group": "Children",
+   "advice": "Ask about changes in play, self-care, school participation and developmental skills, using caregiver and teacher observations. Investigate loss of previously acquired skills promptly."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess changes in school attendance, self-care, sleep, substance use and mental health, with private time to speak with the young person. Consider their capacity to consent and explain confidentiality and its safety-related limits."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Assess function alongside sleep, mood, anaemia and pregnancy or postpartum complications. Severe headache, breathlessness or heavy bleeding requires urgent assessment."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter rather than relying on family, particularly when discussing symptoms, consent and support needs. Ask about trauma, settlement pressures and barriers to accessing services without assuming these explain the decline."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider telehealth and local outreach for assessment and rehabilitation, and ask about travel, transport and service availability. Arrange urgent transfer when a serious acute cause is suspected."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Establish the person's usual function and support needs, and do not attribute a new decline to their existing disability without assessment. Use accessible communication and involve chosen supporters while seeking the person's own consent and preferences."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person's affirmed name and pronouns, and ask whom they want involved in decisions and support. Consider whether discrimination or lack of culturally safe services is affecting access to care or daily functioning."
   }
  ],
  "patientEducation": [
@@ -726,5 +758,451 @@
    "ask": "Has your ability to manage daily life affected your intimate relationships or sexual health? It's a common area that changes with health.",
    "why": "Assesses impact of chronic disease, vascular health, or depression on quality of life."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Frailty syndrome, Sarcopenia, Dementia (Alzheimer's, vascular, Lewy body), Polypharmacy, Subdural haematoma",
+   "clue": "Ask about baseline ADLs, falls, minor head injury and recent medicine changes; acute inattention requires urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Depression, Anaemia (iron or B12 deficiency), Hypothyroidism / hyperthyroidism",
+   "clue": "Ask about mood, bleeding, fatigue and thyroid symptoms; assess severe breathlessness or heavy bleeding urgently.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Did the change develop over hours or days, with fluctuating attention?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Delirium",
+      "why": "An acute, fluctuating change in attention requires urgent assessment."
+     }
+    ]
+   },
+   {
+    "q": "Was there a recent fall or head strike, even a minor one?",
+    "answers": [
+     {
+      "answer": "Yes, followed by headache, confusion or worsening mobility",
+      "pointsTo": "Subdural haematoma",
+      "why": "Symptoms can emerge gradually after head trauma, particularly with anticoagulant use."
+     }
+    ]
+   },
+   {
+    "q": "Did walking change before memory, with short, shuffling steps and urinary urgency?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Normal pressure hydrocephalus",
+      "why": "A gait-predominant syndrome with urinary and cognitive symptoms warrants assessment."
+     }
+    ]
+   },
+   {
+    "q": "Does weakness worsen with repeated activity or later in the day, with drooping eyelids or double vision?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Myasthenia gravis",
+      "why": "Fatigable ocular or bulbar weakness is a distinguishing clue; breathing or swallowing difficulty requires ED assessment."
+     }
+    ]
+   },
+   {
+    "q": "Are there backward falls, stiffness and difficulty looking down?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Progressive supranuclear palsy",
+      "why": "Early postural instability and vertical gaze difficulty suggest atypical parkinsonism."
+     }
+    ]
+   },
+   {
+    "q": "Has there been unintentional weight loss, persistent pain or bleeding?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Occult malignancy",
+      "why": "Investigate according to symptoms and examination; a normal screening test does not exclude cancer."
+     }
+    ]
+   },
+   {
+    "q": "Are there numb feet, worsening balance in the dark or difficulty sensing the floor?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "B12 deficiency myelopathy",
+      "why": "Loss of vibration or position sense with gait impairment can occur without anaemia."
+     }
+    ]
+   },
+   {
+    "q": "Is fatigue accompanied by thirst, frequent urination or weight loss?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Diabetes mellitus",
+      "why": "Check blood glucose promptly; marked illness or dehydration needs urgent assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "4AT and collateral history",
+    "why": "Assess acute change in alertness, attention and cognition.",
+    "positive": "Acute change or fluctuation with impaired attention or alertness supports delirium.",
+    "changes": "Arrange urgent medical assessment and investigate the cause; a negative screen does not exclude delirium."
+   },
+   {
+    "test": "FBC, ferritin and B12",
+    "why": "Assess for anaemia and nutritional deficiency when fatigue, dietary risk or neurological findings are present.",
+    "positive": "Low haemoglobin with low ferritin supports iron deficiency; low B12 with compatible findings supports B12 deficiency.",
+    "changes": "Replace the deficiency and investigate its cause; neurological B12 deficiency requires prompt treatment."
+   },
+   {
+    "test": "Electrolytes, creatinine and eGFR",
+    "why": "Assess renal impairment or electrolyte disturbance contributing to decline and medicine accumulation.",
+    "positive": "Reduced eGFR or abnormal sodium, potassium or calcium.",
+    "changes": "Assess acuity, review medicines and treat the specific abnormality."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Assess suspected thyroid disease in fatigue, weight change or cognitive slowing.",
+    "positive": "High TSH with low free T4 supports primary hypothyroidism; suppressed TSH with high free T4 supports hyperthyroidism.",
+    "changes": "Treat or refer according to the result and clinical severity."
+   },
+   {
+    "test": "ECG",
+    "why": "Investigate exertional symptoms, syncope or an irregular or slow pulse.",
+    "positive": "Bradyarrhythmia or atrial fibrillation may explain symptoms or alter management.",
+    "changes": "Assess haemodynamic stability and review rate-slowing medicines; urgent transfer if unstable."
+   },
+   {
+    "test": "Non-contrast CT brain",
+    "why": "Investigate suspected subdural haematoma after a fall or head injury with neurological change.",
+    "positive": "Extra-axial blood collection.",
+    "changes": "Urgent ED and neurosurgical assessment."
+   },
+   {
+    "test": "CT or MRI brain for suspected normal pressure hydrocephalus",
+    "why": "Investigate a compatible gait-predominant syndrome.",
+    "positive": "Ventricular enlargement disproportionate to sulcal enlargement supports the diagnosis but is not diagnostic alone.",
+    "changes": "Refer for specialist assessment and consideration of a CSF tap test."
+   },
+   {
+    "test": "AChR antibodies",
+    "why": "Investigate suspected myasthenia gravis with fatigable ocular, bulbar or limb weakness.",
+    "positive": "Positive acetylcholine receptor antibodies support the diagnosis; a negative result does not exclude it.",
+    "changes": "Arrange neurological assessment; respiratory or significant swallowing weakness needs ED assessment."
+   },
+   {
+    "test": "Urine culture",
+    "why": "Use when urinary symptoms or other clinical findings suggest urinary infection, rather than as a routine test for decline.",
+    "positive": "A significant bacterial growth in a compatible clinical syndrome supports infection.",
+    "changes": "Guide antibiotics when infection is clinically present; bacteriuria alone does not establish the cause of decline."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Dementia (Alzheimer's, vascular, Lewy body)",
+    "features": "Progressive cognitive decline interfering with independent daily tasks.",
+    "discriminator": "Lewy body disease may feature visual hallucinations and fluctuating cognition; vascular disease may have a stepwise course.",
+    "tests": "Cognitive assessment with collateral history; consider brain imaging when clinically indicated.",
+    "expected": "Objective cognitive impairment with functional loss; imaging may show vascular changes or atrophy but does not establish subtype alone.",
+    "management": "Provide dementia education, individualised supports and advance-care planning; consider donepezil 5 mg orally daily for appropriate Alzheimer's disease after assessment.",
+    "disposition": "GP review within 2–4 weeks; refer to a geriatrician or memory service if subtype or management is uncertain."
+   },
+   {
+    "tier": "common",
+    "condition": "Frailty syndrome",
+    "features": "Reduced reserve, exhaustion, slow walking and unintentional weight loss.",
+    "discriminator": "Small illnesses or stressors cause a disproportionate loss of independence.",
+    "tests": "Clinical frailty assessment and serial weight and gait assessment.",
+    "expected": "Low reserve with slow gait, weakness or weight loss.",
+    "management": "Offer progressive strength and balance exercise, nutrition support and a comprehensive geriatric assessment.",
+    "disposition": "GP review within 2–4 weeks; refer to physiotherapy, dietetics and occupational therapy as needed."
+   },
+   {
+    "tier": "common",
+    "condition": "Sarcopenia",
+    "features": "Loss of strength and muscle function, with difficulty rising from a chair or climbing stairs.",
+    "discriminator": "Reduced muscle strength is prominent, rather than pain alone limiting movement.",
+    "tests": "Grip strength and chair-rise assessment; muscle mass assessment if available.",
+    "expected": "Reduced strength and performance; low muscle mass supports confirmation.",
+    "management": "Offer progressive resistance exercise and individualised protein and nutritional support.",
+    "disposition": "GP review in 4–6 weeks; refer to physiotherapy and dietetics."
+   },
+   {
+    "tier": "common",
+    "condition": "Osteoarthritis",
+    "features": "Activity-related joint pain and brief stiffness limiting dressing, walking or transfers.",
+    "discriminator": "Pain is localised to an affected joint and worsens with loading.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Joint-line tenderness, restricted movement or bony enlargement.",
+    "management": "Offer joint-specific exercise and aids; consider a topical NSAID if appropriate.",
+    "disposition": "GP review in 4–6 weeks; refer to physiotherapy or occupational therapy."
+   },
+   {
+    "tier": "common",
+    "condition": "Polypharmacy",
+    "features": "Sedation, falls, postural dizziness or cognitive clouding after medicine changes.",
+    "discriminator": "Symptoms began or worsened after a sedative, anticholinergic or other implicated medicine was started or increased.",
+    "tests": "Medicine reconciliation, including non-prescription products; lying and standing blood pressure if dizzy.",
+    "expected": "A plausible medicine–symptom relationship or symptomatic postural blood pressure fall.",
+    "management": "Review indications and interactions; deprescribe the implicated medicine gradually when withdrawal is possible.",
+    "disposition": "GP review within 1–2 weeks after changes; consider a Home Medicines Review."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Congestive heart failure",
+    "features": "Exertional breathlessness, reduced exercise tolerance, orthopnoea and ankle swelling.",
+    "discriminator": "Breathlessness when lying flat or waking breathless suggests congestion.",
+    "tests": "ECG, chest X-ray and echocardiography when clinically indicated.",
+    "expected": "Chest X-ray may show pulmonary congestion; echocardiography may show impaired cardiac function.",
+    "management": "Assess volume status, treat congestion and initiate guideline-directed therapy according to cardiac function and renal status.",
+    "disposition": "Same-day assessment for worsening breathlessness; ED for severe breathlessness or instability. Otherwise review within 1 week and arrange cardiology assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Chronic kidney disease / electrolyte imbalance",
+    "features": "Fatigue, reduced appetite or weakness with renal impairment; electrolyte disturbance may cause acute decline.",
+    "discriminator": "Known kidney disease, reduced urine output or a recent medicine or fluid-balance change.",
+    "tests": "Creatinine, eGFR, sodium, potassium and urine albumin-to-creatinine ratio.",
+    "expected": "Persistently reduced eGFR or albuminuria supports chronic kidney disease; abnormal electrolytes identify a disturbance.",
+    "management": "Review renal dosing and nephrotoxins; correct the identified disturbance according to severity.",
+    "disposition": "ED for severe electrolyte abnormality or acute illness; otherwise review results within 1 week and refer to nephrology when indicated."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Parkinson's disease",
+    "features": "Slowness, reduced arm swing, rigidity and difficulty initiating movement.",
+    "discriminator": "Asymmetric bradykinesia with rest tremor or rigidity.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Bradykinesia with rest tremor or rigidity on examination.",
+    "management": "Arrange exercise and falls support; specialist assessment for dopaminergic treatment.",
+    "disposition": "Refer to neurology or geriatrics; GP review within 2–4 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Sensory deprivation",
+    "features": "Difficulty hearing conversations or seeing faces, print or obstacles.",
+    "discriminator": "Function improves with visual or hearing assistance; cataract or impacted wax may be evident.",
+    "tests": "Visual acuity, otoscopy and hearing assessment.",
+    "expected": "Reduced acuity, obstructing wax or hearing loss on audiometry.",
+    "management": "Address reversible wax and arrange appropriate visual or hearing aids.",
+    "disposition": "Refer to optometry or audiology; GP review in 4–6 weeks."
+   },
+   {
+    "tier": "rare",
+    "condition": "Normal pressure hydrocephalus",
+    "features": "Gait impairment with urinary urgency or incontinence and cognitive slowing.",
+    "discriminator": "Short-stepped, difficulty-initiating gait is often the earliest or most prominent feature.",
+    "tests": "CT or MRI brain; specialist assessment for a CSF tap test.",
+    "expected": "Ventriculomegaly disproportionate to sulcal enlargement; gait may improve after CSF removal.",
+    "management": "Refer for assessment of suitability for CSF diversion.",
+    "disposition": "Refer to neurology or neurosurgery; expedite if rapidly worsening."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Delirium",
+    "features": "Acute or fluctuating change in attention and awareness, sometimes with agitation or drowsiness.",
+    "discriminator": "Change over hours to days from the person's usual mental state.",
+    "tests": "4AT and collateral history; targeted examination and tests for the precipitating cause.",
+    "expected": "Acute fluctuation with impaired attention or alertness supports delirium.",
+    "management": "Treat precipitating causes, support hydration and orientation, and avoid unnecessary sedatives.",
+    "disposition": "Urgent same-day medical assessment; ED or 000 if unstable, severely drowsy or unsafe."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Subdural haematoma",
+    "features": "Headache, confusion, gait deterioration or focal weakness after head trauma.",
+    "discriminator": "Progressive decline after even a minor fall, particularly with anticoagulant use.",
+    "tests": "Urgent non-contrast CT brain.",
+    "expected": "Extra-axial blood collection.",
+    "management": "Urgent hospital assessment, including anticoagulant management and neurosurgical advice.",
+    "disposition": "ED immediately; call 000 for acute neurological deficit, reduced consciousness or inability to transfer safely."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Depression",
+    "features": "Low mood or loss of interest, sleep or appetite change, and reduced participation in daily tasks.",
+    "discriminator": "Loss of pleasure and motivation accompanies functional decline; ask directly about suicidal thoughts.",
+    "tests": "Clinical assessment; PHQ-9 or Geriatric Depression Scale can support assessment.",
+    "expected": "Depressive symptoms causing distress or functional impairment; a screening score alone is not diagnostic.",
+    "management": "Offer psychological therapy and social support; consider sertraline 25 mg orally daily initially when medication is appropriate.",
+    "disposition": "GP review within 1–2 weeks; urgent mental health assessment for active suicidal intent or inability to remain safe."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypothyroidism / hyperthyroidism",
+    "features": "Fatigue and functional loss with cold intolerance and constipation in hypothyroidism, or weight loss and palpitations in hyperthyroidism.",
+    "discriminator": "Thyroid-specific symptoms and examination findings accompany the decline.",
+    "tests": "TSH and free T4.",
+    "expected": "High TSH with low free T4 in primary hypothyroidism; suppressed TSH with high free T4 in overt hyperthyroidism.",
+    "management": "Treat according to thyroid status, age, cardiac disease and severity; seek specialist advice for complicated hyperthyroidism.",
+    "disposition": "Review results within 1 week; urgent hospital assessment if severely unwell."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Anaemia (iron or B12 deficiency)",
+    "features": "Fatigue, exertional breathlessness or pallor; B12 deficiency may also cause neuropathy.",
+    "discriminator": "Low ferritin suggests iron deficiency; sensory changes or glossitis suggest B12 deficiency.",
+    "tests": "FBC, ferritin and B12.",
+    "expected": "Low haemoglobin with low ferritin or low B12, as applicable.",
+    "management": "Replace the identified deficiency and investigate its cause, including gastrointestinal blood loss when appropriate.",
+    "disposition": "Review results within 1 week; urgent assessment for severe symptomatic anaemia or suspected active bleeding."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "donepezil",
+    "dose": "5 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Review benefit and tolerability; ongoing if beneficial",
+    "adverse": "Nausea, diarrhoea, bradycardia, weight loss",
+    "contraindications": "Hypersensitivity; seek specialist advice with significant conduction disease",
+    "monitoring": "Pulse, weight, gastrointestinal effects and function",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "sertraline",
+    "dose": "25 mg initially",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Individualise and review response",
+    "adverse": "Nausea, hyponatraemia, initial agitation and falls",
+    "contraindications": "Concurrent or recent monoamine oxidase inhibitor use",
+    "monitoring": "Mood, suicide risk, falls and sodium, particularly in the first few weeks",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for sudden focal weakness, severe breathing difficulty, markedly reduced consciousness or inability to transfer safely after a suspected fracture.",
+    "Seek emergency assessment for acute confusion with severe illness, rapidly worsening headache after head injury, or new swallowing or breathing weakness."
+   ],
+   "amber": [
+    "Arrange same-day assessment for new fluctuating confusion, worsening breathlessness, inability to maintain fluids, or a rapid unexplained decline.",
+    "Contact the GP promptly after a fall, new medicine-related dizziness, or increasing difficulty managing essential tasks."
+   ],
+   "green": [
+    "Agree on a review date, emergency contact and practical support for meals, medicines, mobility and personal care.",
+    "Keep a record of function, weight, falls and medicine changes; seek earlier review if deterioration occurs."
+   ]
+  },
+  "pearls": [
+   "Establish the person's baseline and goals, with collateral history from a chosen supporter where consent permits.",
+   "A positive urine test alone does not diagnose symptomatic UTI or explain delirium.",
+   "B12 deficiency can cause myelopathy without anaemia; treat promptly when neurological involvement is suspected.",
+   "Unexplained weight loss, focal pain or bleeding warrants targeted investigation for occult malignancy; screening tests do not replace diagnostic assessment.",
+   "Fatigable ptosis or bulbar weakness suggests myasthenia gravis; early backward falls and vertical gaze difficulty suggest progressive supranuclear palsy.",
+   "Check current Services Australia eligibility and item descriptors rather than relying on historical MBS care-plan item numbers."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Frailty syndrome, Sarcopenia, Dementia (Alzheimer's, vascular, Lewy body), Polypharmacy, Subdural haematoma",
+    "clue": "Ask about baseline ADLs, falls, minor head injury and recent medicine changes; acute inattention requires urgent assessment."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Depression, Anaemia (iron or B12 deficiency), Hypothyroidism / hyperthyroidism",
+    "clue": "Ask about mood, bleeding, fatigue and thyroid symptoms; assess severe breathlessness or heavy bleeding urgently."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When were you last managing as usual, and did the change occur over hours, days or months?",
+    "why": "Distinguishes acute illness from gradual decline."
+   },
+   {
+    "area": "Fluctuation and attention",
+    "q": "Does your alertness or ability to follow a conversation vary through the day?",
+    "why": "Identifies possible delirium."
+   },
+   {
+    "area": "Basic activities",
+    "q": "Which parts of bathing, dressing, toileting, transferring and eating can you do without help?",
+    "why": "Defines current ADL needs."
+   },
+   {
+    "area": "Instrumental activities",
+    "q": "Can you still manage medicines, meals, shopping, transport, phone calls and finances as before?",
+    "why": "Identifies earlier loss of independent function."
+   },
+   {
+    "area": "Mobility and falls",
+    "q": "Have you fallen, nearly fallen, struck your head or become afraid to walk? Can you rise from a chair?",
+    "why": "Identifies injury, weakness and falls risk."
+   },
+   {
+    "area": "Cognition",
+    "q": "Have you or someone close to you noticed changes in memory, planning, language or getting lost?",
+    "why": "Characterises cognitive change and obtains a collateral perspective."
+   },
+   {
+    "area": "Mood and safety",
+    "q": "Have you felt down or stopped enjoying things? Have you thought that life is not worth living or of harming yourself?",
+    "why": "Identifies depression and immediate safety needs."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "What prescription, over-the-counter, herbal, sleep or alcohol products do you use, and what has recently changed?",
+    "why": "Identifies sedation, interactions and medicine-related decline."
+   },
+   {
+    "area": "Nutrition and swallowing",
+    "q": "Has your appetite or weight changed? Can you obtain, prepare and swallow food and drinks safely?",
+    "why": "Identifies malnutrition, dysphagia and practical barriers."
+   },
+   {
+    "area": "Cardiorespiratory symptoms",
+    "q": "Does breathlessness, chest discomfort or dizziness limit activity, especially when walking or lying flat?",
+    "why": "Identifies cardiac disease and urgent symptoms."
+   },
+   {
+    "area": "Neurological symptoms",
+    "q": "Have you noticed one-sided weakness, numbness, double vision, drooping eyelids, tremor or weakness that worsens with use?",
+    "why": "Distinguishes focal, sensory, parkinsonian and fatigable weakness."
+   },
+   {
+    "area": "Bladder and bowel",
+    "q": "Is there new urgency, leakage, difficulty reaching the toilet, constipation or blood in the stool?",
+    "why": "Identifies functional barriers and potential causes requiring investigation."
+   },
+   {
+    "area": "Pain and joint function",
+    "q": "Where is the pain, what brings it on, and which tasks does it prevent?",
+    "why": "Identifies joint-specific or other pain-related limitations."
+   },
+   {
+    "area": "Vision and hearing",
+    "q": "Are you missing conversations or having trouble reading, recognising people or seeing obstacles?",
+    "why": "Detects potentially reversible sensory loss."
+   },
+   {
+    "area": "Home supports and preferences",
+    "q": "Who helps you, are they able to continue, and do you feel safe at home? What matters most to you?",
+    "why": "Identifies unmet needs, carer strain and goals for care."
+   }
+  ]
+ }
 }

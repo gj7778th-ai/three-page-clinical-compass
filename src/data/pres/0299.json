@@ -263,7 +263,7 @@
  ],
  "drugs": [
   {
-   "drug": "Sertraline (Zoloft)",
+   "drug": "Sertraline (sertraline)",
    "class": "SSRI",
    "indication": "Depression, GAD, Social Anxiety",
    "dose": "50mg to 200mg PO daily.",
@@ -274,7 +274,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Escitalopram (Lexapro)",
+   "drug": "Escitalopram (escitalopram)",
    "class": "SSRI",
    "indication": "Depression, GAD",
    "dose": "10mg to 20mg PO daily.",
@@ -285,7 +285,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Fluoxetine (Prozac)",
+   "drug": "Fluoxetine (fluoxetine)",
    "class": "SSRI",
    "indication": "Depression, Bulimia",
    "dose": "20mg to 60mg PO daily.",
@@ -296,7 +296,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Venlafaxine (Efexor)",
+   "drug": "Venlafaxine (venlafaxine)",
    "class": "SNRI",
    "indication": "MDD, GAD, Panic Disorder",
    "dose": "75mg to 225mg PO daily (Modified Release).",
@@ -307,7 +307,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Mirtazapine (Avanza)",
+   "drug": "Mirtazapine (mirtazapine)",
    "class": "NaSSA",
    "indication": "Depression with insomnia/weight loss",
    "dose": "15mg to 45mg PO nocte.",
@@ -318,7 +318,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Diazepam (Valium)",
+   "drug": "Diazepam (diazepam)",
    "class": "Benzodiazepine",
    "indication": "Acute severe anxiety (short term only)",
    "dose": "2mg to 5mg PO PRN (up to BD/TDS).",
@@ -329,7 +329,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Melatonin (Circadin)",
+   "drug": "Melatonin (melatonin MR)",
    "class": "Melatonin Receptor Agonist",
    "indication": "Insomnia (age >55 or primary insomnia)",
    "dose": "2mg PO nocte 1-2 hours before bed.",
@@ -374,6 +374,26 @@
   {
    "group": "Aboriginal & Torres Strait Islander",
    "advice": "Culturally safe care essential. Consider social/emotional wellbeing (SEWB) framework. Link with local ALO."
+  },
+  {
+   "group": "Children",
+   "advice": "Assess distress in a developmentally appropriate way, including school, sleep, bullying, family circumstances and possible neurodevelopmental difficulties. Seek the child’s perspective as well as a caregiver’s, and assess safety and safeguarding concerns."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter rather than relying on family members, especially when discussing distress or safety. Explore settlement stress, separation, loss and trauma sensitively without assuming a particular experience."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Discuss barriers to confidential care, travel and local mental health services; offer telehealth where suitable. Agree on a safety plan that accounts for local crisis resources and distance from urgent care."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible communication and allow extra time; ask the person how they prefer to participate and whether they want support with decisions. Explore pain, fatigue, support needs and environmental barriers without attributing all distress to disability."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person’s name and pronouns and ask about relationships without assumptions. Explore discrimination, identity-related stress and safety at home sensitively, and clarify confidentiality before involving others."
   }
  ],
  "patientEducation": [
@@ -485,9 +505,14 @@
    {
     "sign": "Conjunctival pallor",
     "suggests": "Anaemia / Iron deficiency",
-    "sn": "Sn 20-30%",
-    "sp": "Sp 95-98%",
-    "lr": "LR+ 5.2"
+    "lr": "LR+ 4.49; LR− 0.61",
+    "legacyAccuracy": {
+     "sn": "Sn 20-30%",
+     "sp": "Sp 95-98%",
+     "lr": "LR+ 5.2"
+    },
+    "source": "https://pubmed.ncbi.nlm.nih.gov/9051559/",
+    "context": "Severe anaemia, Hb ≤90 g/L, adult inpatients (Sheth, 1997)"
    },
    {
     "sign": "Excoriations or scars on forearms",
@@ -659,6 +684,419 @@
   {
    "topic": "Safety/DV",
    "ask": "Sometimes when people feel overwhelmed, there are things at home making it harder. Do you feel safe in your current relationship? (Essential for safety planning)."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did you first feel overwhelmed? Did it start suddenly or gradually, and is it constant or episodic?",
+    "why": "Establishes duration and identifies an acute change."
+   },
+   {
+    "area": "Stressors",
+    "q": "What was happening when this began? Are work, housing, finances, caring or relationships contributing?",
+    "why": "Identifies potentially modifiable stressors and their timing."
+   },
+   {
+    "area": "Mood and enjoyment",
+    "q": "Have you felt down or lost interest or pleasure in things most days? For how long?",
+    "why": "Explores core depressive symptoms."
+   },
+   {
+    "area": "Worry",
+    "q": "Are you worrying about several different things, and is it difficult to control the worry?",
+    "why": "Distinguishes pervasive anxiety from a circumscribed concern."
+   },
+   {
+    "area": "Sleep and energy",
+    "q": "How are you sleeping? Do you wake refreshed, snore or fall asleep unintentionally during the day?",
+    "why": "Identifies insomnia and possible sleep-disordered breathing."
+   },
+   {
+    "area": "Function",
+    "q": "What everyday tasks, work, study or caring responsibilities have become difficult? Are you managing meals, hygiene and bills?",
+    "why": "Assesses impairment and capacity for self-care."
+   },
+   {
+    "area": "Suicide and self-harm",
+    "q": "Have you thought about harming yourself or that life is not worth living? Have you made a plan, have access to means, or acted on these thoughts?",
+    "why": "Assesses immediate safety and need for urgent support."
+   },
+   {
+    "area": "Home safety",
+    "q": "When we can speak privately: are you afraid of anyone at home, or is anyone controlling or hurting you?",
+    "why": "Identifies domestic and family violence without increasing risk."
+   },
+   {
+    "area": "Mania and psychosis",
+    "q": "Have you had periods of unusually high or irritable mood, needing much less sleep, racing thoughts or risky behaviour? Have you heard or seen things others do not?",
+    "why": "Identifies possible bipolar disorder or psychosis."
+   },
+   {
+    "area": "Alcohol and other drugs",
+    "q": "What alcohol, cannabis, stimulants or other drugs do you use, how often, and have you had withdrawal symptoms when cutting down?",
+    "why": "Identifies substance-related distress and withdrawal risk."
+   },
+   {
+    "area": "Physical symptoms",
+    "q": "Have you noticed breathlessness, heavy bleeding, cold intolerance, constipation, weight change, thirst or increased urination?",
+    "why": "Guides targeted investigation for physical contributors."
+   },
+   {
+    "area": "Menstrual and perinatal context",
+    "q": "If relevant, have your periods changed, have you had hot flushes or night sweats, or are you pregnant or recently postpartum?",
+    "why": "Identifies perimenopausal and perinatal contexts."
+   },
+   {
+    "area": "Cognition and lifelong attention",
+    "q": "Were organisation and attention difficult in childhood as well as now, or is this a new and progressively worsening change?",
+    "why": "Distinguishes longstanding executive difficulties from acquired decline."
+   },
+   {
+    "area": "Exertion and recovery",
+    "q": "Does physical or mental activity cause a delayed worsening of symptoms, and how long does recovery take?",
+    "why": "Identifies post-exertional symptom exacerbation."
+   },
+   {
+    "area": "Supports and preferences",
+    "q": "Who can support you, what has helped before, and what would you like help with first?",
+    "why": "Supports a collaborative, practical plan."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Did the distress begin after a particular stressor?",
+    "answers": [
+     {
+      "answer": "Yes, within about three months",
+      "pointsTo": "Adjustment disorder",
+      "why": "A time-linked stress response with impairment supports the diagnosis after assessment for other disorders."
+     }
+    ]
+   },
+   {
+    "q": "Is the exhaustion and cynicism particularly connected to work?",
+    "answers": [
+     {
+      "answer": "Yes, with reduced professional effectiveness",
+      "pointsTo": "Occupational burnout",
+      "why": "The symptoms are specifically related to the occupational context."
+     }
+    ]
+   },
+   {
+    "q": "Are you thinking about ending your life?",
+    "answers": [
+     {
+      "answer": "Yes, with intent or difficulty staying safe",
+      "pointsTo": "Immediate safety assessment",
+      "why": "Intent, access to means and ability to remain safe determine the urgency of intervention."
+     }
+    ]
+   },
+   {
+    "q": "Have you had periods of elevated mood with much less need for sleep?",
+    "answers": [
+     {
+      "answer": "Yes, with increased energy or risky behaviour",
+      "pointsTo": "Bipolar affective disorder",
+      "why": "A possible manic or hypomanic episode changes treatment selection."
+     }
+    ]
+   },
+   {
+    "q": "Is anyone at home frightening, controlling or hurting you?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Domestic and family violence",
+      "why": "Ask privately, assess immediate safety and offer survivor-led support."
+     }
+    ]
+   },
+   {
+    "q": "Does exertion make symptoms substantially worse afterwards?",
+    "answers": [
+     {
+      "answer": "Yes, with delayed worsening and prolonged recovery",
+      "pointsTo": "Myalgic encephalomyelitis/chronic fatigue syndrome",
+      "why": "Post-exertional symptom exacerbation is a distinguishing feature."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "K10, PHQ-9 or GAD-7",
+    "why": "Quantify reported symptoms and support monitoring alongside clinical assessment.",
+    "positive": "Elevated distress, depression or anxiety score.",
+    "changes": "Explore the relevant symptoms and impairment; a score alone does not establish diagnosis or suicide risk."
+   },
+   {
+    "test": "Full blood count and ferritin",
+    "why": "Investigate fatigue, particularly with heavy bleeding or dietary risk.",
+    "positive": "Low haemoglobin and low ferritin support iron deficiency anaemia.",
+    "changes": "Treat iron deficiency and investigate its cause."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Assess for thyroid disease when compatible symptoms are present.",
+    "positive": "Elevated TSH with low free T4 supports primary hypothyroidism.",
+    "changes": "Confirm and treat thyroid dysfunction."
+   },
+   {
+    "test": "HbA1c or plasma glucose",
+    "why": "Assess possible diabetes when thirst, polyuria or other suggestive features are present.",
+    "positive": "Diabetes-range glucose or HbA1c, confirmed when required.",
+    "changes": "Assess for diabetes and arrange treatment; marked illness or suspected ketoacidosis requires urgent assessment."
+   },
+   {
+    "test": "Liver function tests",
+    "why": "Assess possible liver injury when clinically indicated, including with heavy alcohol use.",
+    "positive": "Abnormal liver enzymes may indicate liver injury but do not establish alcohol dependence.",
+    "changes": "Investigate abnormalities and offer alcohol treatment based on clinical assessment."
+   },
+   {
+    "test": "Plasma free or urinary fractionated metanephrines",
+    "why": "Investigate suggestive episodic headache, sweating, palpitations and hypertension.",
+    "positive": "Elevated fractionated metanephrines.",
+    "changes": "Arrange endocrinology assessment and confirmatory evaluation."
+   },
+   {
+    "test": "Late-night salivary cortisol or other validated Cushing syndrome screening test",
+    "why": "Investigate when characteristic physical features suggest cortisol excess.",
+    "positive": "Elevated late-night salivary cortisol.",
+    "changes": "Refer to endocrinology for confirmation and cause assessment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Adjustment disorder",
+    "features": "Distress and functional impairment following an identifiable stressor.",
+    "discriminator": "Symptoms begin within three months of the stressor and are not better explained by another disorder.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Time-linked emotional or behavioural symptoms with impairment.",
+    "management": "Offer supportive counselling, problem-solving and help with the stressor.",
+    "disposition": "GP review in 1–2 weeks; refer for psychological therapy if symptoms persist or impairment is significant."
+   },
+   {
+    "tier": "common",
+    "condition": "Generalised anxiety disorder",
+    "features": "Excessive, difficult-to-control worry across multiple areas with tension, poor concentration or sleep disturbance.",
+    "discriminator": "Pervasive worry on most days over at least six months.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Persistent excessive worry and associated impairment; GAD-7 may be elevated.",
+    "management": "Offer cognitive behavioural therapy; consider sertraline 50 mg orally daily when medication is appropriate.",
+    "disposition": "GP review within 1–2 weeks after starting medication; psychological therapy referral as agreed."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Major depressive disorder, including depression with suicidality",
+    "features": "Persistent low mood or loss of interest, with impaired sleep, energy, concentration or function.",
+    "discriminator": "Symptoms occur most days for at least two weeks; directly assess suicidal thoughts, intent and means.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "A depressive episode on clinical assessment; PHQ-9 may support symptom monitoring.",
+    "management": "Develop a collaborative safety plan and offer psychological therapy; consider sertraline 50 mg orally daily when indicated, after screening for mania.",
+    "disposition": "ED or 000 if imminent danger or unable to remain safe; otherwise arrange review within 1–2 weeks, sooner according to risk."
+   },
+   {
+    "tier": "common",
+    "condition": "Occupational burnout",
+    "features": "Work-related exhaustion, cynicism or detachment and reduced professional efficacy.",
+    "discriminator": "Symptoms are specifically linked to chronic workplace stress.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Work-related exhaustion and impaired occupational functioning.",
+    "management": "Discuss workplace changes, recovery time and psychological support; provide a work capacity certificate if appropriate.",
+    "disposition": "GP review in 1–2 weeks to assess function and return-to-work planning."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Iron deficiency anaemia",
+    "features": "Fatigue, exertional breathlessness, pallor or pica; heavy menstrual bleeding may be a clue.",
+    "discriminator": "Objective anaemia with depleted iron stores.",
+    "tests": "Full blood count and ferritin.",
+    "expected": "Low haemoglobin and low ferritin, sometimes with microcytosis.",
+    "management": "Treat the cause and consider ferrous sulfate 325 mg orally on alternate days, checking the product's elemental iron content.",
+    "disposition": "GP review of tolerance and response within 2–4 weeks; urgent assessment for severe symptomatic anaemia or significant active bleeding."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Perimenopause",
+    "features": "Changing menstrual pattern, hot flushes or night sweats with disturbed sleep and mood changes.",
+    "discriminator": "Vasomotor symptoms and cycle changes in the appropriate age group.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Characteristic menstrual and vasomotor symptom pattern.",
+    "management": "Discuss sleep and symptom management and, if appropriate, menopausal hormone therapy after assessing risks and preferences.",
+    "disposition": "GP review in 4–6 weeks; refer to a menopause specialist or gynaecologist for complex or persistent symptoms."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Adult attention-deficit/hyperactivity disorder",
+    "features": "Chronic disorganisation, distractibility and difficulty completing tasks across settings.",
+    "discriminator": "Symptoms trace back to childhood rather than starting only with the current stressor.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Developmental history and corroborating information support persistent impairment across settings.",
+    "management": "Offer organisational strategies and assess coexisting difficulties; discuss specialist assessment and treatment options.",
+    "disposition": "Routine referral to an appropriately qualified ADHD clinician; GP follow-up while awaiting assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Substance use disorder, including alcohol use disorder",
+    "features": "Increasing use to cope, loss of control, craving or withdrawal despite harm.",
+    "discriminator": "A temporal relationship between use or withdrawal and distress, with impaired control.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Clinical assessment identifies a problematic pattern; AUDIT or ASSIST may support assessment.",
+    "management": "Offer non-judgemental brief intervention and alcohol and other drug support; assess withdrawal risk before abrupt cessation.",
+    "disposition": "GP review within 1–2 weeks and refer to alcohol and other drug services; ED for severe withdrawal, seizures or acute toxicity."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypothyroidism",
+    "features": "Fatigue, low mood, cold intolerance, constipation and weight gain.",
+    "discriminator": "Physical symptoms accompanied by biochemical thyroid dysfunction.",
+    "tests": "TSH and free T4.",
+    "expected": "Elevated TSH and low free T4 in primary overt hypothyroidism.",
+    "management": "Start levothyroxine with an individualised dose and investigate the cause.",
+    "disposition": "GP follow-up with repeat thyroid function testing after treatment initiation; urgent assessment for severe systemic illness."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Myalgic encephalomyelitis/chronic fatigue syndrome",
+    "features": "Substantial reduction in function, unrefreshing sleep and cognitive difficulty.",
+    "discriminator": "Delayed worsening after physical or mental exertion with prolonged recovery.",
+    "tests": "Clinical diagnosis; targeted investigations to assess alternative or coexisting conditions.",
+    "expected": "Characteristic symptom pattern and post-exertional symptom exacerbation; no diagnostic blood test.",
+    "management": "Support energy management within the person's limits, manage sleep and symptoms, and avoid fixed incremental exercise programmes.",
+    "disposition": "GP review in 2–4 weeks; refer to a clinician experienced in ME/CFS for complex or severe disease."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Bipolar affective disorder",
+    "features": "Depressive episodes with a history of elevated or irritable mood and increased energy.",
+    "discriminator": "Previous periods of reduced need for sleep, increased activity or risky behaviour.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Clinical history supports mania or hypomania, ideally corroborated with consent.",
+    "management": "Arrange psychiatric assessment; avoid antidepressant monotherapy when bipolar disorder is suspected.",
+    "disposition": "Urgent mental health assessment for mania, psychosis or safety concerns; otherwise refer to psychiatry."
+   },
+   {
+    "tier": "rare",
+    "condition": "Cushing syndrome",
+    "features": "Progressive central weight gain, proximal muscle weakness, easy bruising or wide purple striae.",
+    "discriminator": "Characteristic physical changes alongside possible mood symptoms.",
+    "tests": "Late-night salivary cortisol or another validated cortisol screening test.",
+    "expected": "Elevated late-night salivary cortisol.",
+    "management": "Review glucocorticoid exposure and arrange endocrine assessment; do not abruptly stop prescribed glucocorticoids.",
+    "disposition": "Refer to endocrinology for confirmatory testing and treatment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Young-onset dementia",
+    "features": "Progressive acquired difficulty with memory, language or executive tasks, affecting independence.",
+    "discriminator": "A progressive decline from previous function, corroborated by an informant when possible.",
+    "tests": "Cognitive assessment and targeted assessment for reversible contributors.",
+    "expected": "Objective cognitive deficits consistent with the reported decline.",
+    "management": "Assess function and safety, involve a support person with consent and arrange specialist evaluation.",
+    "disposition": "Refer to a neurologist, geriatrician or memory service; GP follow-up while awaiting assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Phaeochromocytoma",
+    "features": "Episodes of headache, sweating and palpitations, often with hypertension.",
+    "discriminator": "Stereotyped adrenergic spells, particularly with marked hypertension.",
+    "tests": "Plasma free or urinary fractionated metanephrines.",
+    "expected": "Elevated fractionated metanephrines.",
+    "management": "Arrange endocrine assessment; avoid beta-blocker treatment without appropriate alpha blockade when phaeochromocytoma is suspected.",
+    "disposition": "Urgent endocrinology referral; ED for severe hypertension with acute symptoms or end-organ concerns."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Autoimmune encephalitis",
+    "features": "Rapidly evolving psychiatric or cognitive symptoms with seizures, abnormal movements or altered consciousness.",
+    "discriminator": "Subacute neurological deterioration accompanying psychiatric symptoms.",
+    "tests": "Hospital assessment with MRI, EEG and cerebrospinal fluid studies, including neuronal antibody testing when indicated.",
+    "expected": "Inflammatory cerebrospinal fluid findings, supportive MRI or EEG abnormalities, or relevant neuronal antibodies; tests can initially be normal.",
+    "management": "Urgent hospital assessment and specialist-directed immunotherapy after evaluation for infection and other causes.",
+    "disposition": "Immediate ED transfer; call 000 if acutely unsafe or medically unstable."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "sertraline",
+    "dose": "50 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Individualise; review response and ongoing need.",
+    "adverse": "Nausea, insomnia, sweating, sexual dysfunction and initial agitation.",
+    "contraindications": "Concurrent monoamine oxidase inhibitor use; avoid antidepressant monotherapy in bipolar disorder.",
+    "monitoring": "Review mood, suicidality and adverse effects within 1–2 weeks; consider sodium monitoring in people at risk of hyponatraemia.",
+    "source": "Australian Medicines Handbook: sertraline."
+   },
+   {
+    "drug": "ferrous sulfate",
+    "dose": "325 mg; check elemental iron content on the product",
+    "route": "oral",
+    "frequency": "alternate days",
+    "duration": "Individualise according to haemoglobin response and iron-store replenishment.",
+    "adverse": "Nausea, constipation and dark stools.",
+    "contraindications": "Iron overload or anaemia not caused by iron deficiency.",
+    "monitoring": "Assess tolerance and haemoglobin response; repeat ferritin to confirm replenishment.",
+    "source": "Australian Medicines Handbook: oral iron preparations."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 or attend ED for imminent self-harm risk, inability to stay safe, overdose, severe withdrawal, acute psychosis with danger, or rapidly worsening confusion or seizures.",
+    "If domestic or family violence poses immediate danger, call 000 when safe to do so."
+   ],
+   "amber": [
+    "Arrange same-day assessment for escalating suicidal thoughts, new mania or psychotic symptoms, worsening self-neglect, or deteriorating ability to function.",
+    "Seek prompt review for medication-related agitation, marked adverse effects or suspected withdrawal."
+   ],
+   "green": [
+    "Agree on a written safety plan, supportive contacts and a booked GP follow-up.",
+    "For crisis support, contact Lifeline on 13 11 14; use emergency services if immediate safety cannot be maintained."
+   ]
+  },
+  "pearls": [
+   "A K10 score measures distress; it does not by itself diagnose a disorder or determine suicide risk.",
+   "Ask about domestic and family violence privately, offer support without pressure, and check applicable state or territory reporting obligations.",
+   "Order investigations according to symptoms and clinical context; urine drug screening and hormone panels are not routine for all presentations.",
+   "Screen for past mania before prescribing an antidepressant, and arrange early follow-up after starting one.",
+   "A mental health treatment plan and referral should follow clinical assessment and patient preferences, not a screening score alone."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Adolescent",
+   "ddx": "Major Depressive Disorder, Generalised Anxiety Disorder, Adjustment Disorder",
+   "clue": "Ask about school and peer stress, functioning, and suicidal thoughts; assess privately where appropriate.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman, particularly in the perimenopausal years",
+   "ddx": "Iron Deficiency / Anaemia, Perimenopause",
+   "clue": "Ask about heavy menstrual bleeding, cycle changes, hot flushes and sleep disturbance; check a full blood count and ferritin if iron deficiency is suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Major Depressive Disorder with Suicidality, Iron Deficiency / Anaemia",
+   "clue": "Ask about mood, functioning and thoughts of self-harm or harm to the baby; check a full blood count and ferritin if anaemia is suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Occupation involving chronic work stress",
+   "ddx": "Occupational Burnout, Major Depressive Disorder, Generalised Anxiety Disorder",
+   "clue": "Ask whether exhaustion and reduced efficacy are work-related and whether symptoms persist away from work.",
+   "kind": "age-sex"
   }
  ]
 }

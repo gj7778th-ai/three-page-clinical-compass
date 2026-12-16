@@ -227,7 +227,7 @@
  ],
  "drugs": [
   {
-   "drug": "Mometasone furoate 0.1% (Elocon)",
+   "drug": "Mometasone furoate 0.1% (mometasone)",
    "class": "Potent Topical Corticosteroid",
    "indication": "Severe eczema flares",
    "dose": "Apply once daily to affected areas until cleared (max 4 weeks).",
@@ -238,7 +238,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Betamethasone dipropionate 0.05% (Diprosone)",
+   "drug": "Betamethasone dipropionate 0.05% (betamethasone dipropionate)",
    "class": "Potent Topical Corticosteroid",
    "indication": "Refractory thickened eczema",
    "dose": "Apply BD for up to 2 weeks.",
@@ -249,7 +249,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Methylprednisolone aceponate (Advantan)",
+   "drug": "Methylprednisolone aceponate (methylprednisolone aceponate)",
    "class": "Potent Topical Corticosteroid",
    "indication": "Flares on sensitive skin",
    "dose": "Apply once daily.",
@@ -260,7 +260,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Dupilumab (Dupixent)",
+   "drug": "Dupilumab (dupilumab)",
    "class": "IL-4/IL-13 Inhibitor (Biologic)",
    "indication": "Severe refractory AD (EASI >20)",
    "dose": "600mg SC stat, then 300mg every 2 weeks.",
@@ -293,7 +293,7 @@
    "pbs": "PBS Authority (Dermatologist only)"
   },
   {
-   "drug": "Pimecrolimus 1% (Elidel)",
+   "drug": "Pimecrolimus 1% (pimecrolimus)",
    "class": "Topical Calcineurin Inhibitor",
    "indication": "Face/eyelid eczema (steroid alternative)",
    "dose": "Apply BD.",
@@ -322,6 +322,30 @@
   {
    "group": "Aboriginal & Torres Strait Islander",
    "advice": "High risk of secondary glomerulonephritis from skin sores (S. pyogenes). Prompt treatment of impetiginized eczema essential."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Use low-potency topical steroids cautiously, particularly under nappies where absorption is increased. Urgently assess a febrile or systemically unwell infant, or one with widespread blistering or poor growth."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer confidential time to discuss treatment, sleep, body image and adherence; assess capacity to consent according to maturity. Agree on a manageable treatment plan with the adolescent."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Reconsider the diagnosis, including contact dermatitis, scabies and cutaneous lymphoma, particularly with new-onset or atypical disease. Check for skin fragility and difficulties applying treatment."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and translated or pictorial treatment instructions where available. Ask about previous treatments and access to emollients without assuming health beliefs or practices."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider teledermatology and plan access to adequate quantities of treatment and follow-up. Arrange urgent local assessment for painful, rapidly worsening eczema, clustered blisters or systemic illness."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide an accessible treatment plan and assess whether support is needed to apply treatments or attend appointments. Involve carers with the person's consent and make reasonable adjustments for examination and communication."
   }
  ],
  "patientEducation": [
@@ -378,7 +402,7 @@
    "cause": "Under-treatment",
    "question": "Are you using 1% hydrocortisone for thick, lichenified plaques?",
    "positive": "Yes",
-   "followUp": "Escalate to potent/very potent steroid (e.g., Diprosone)."
+   "followUp": "Escalate to potent/very potent steroid (e.g., betamethasone dipropionate)."
   },
   {
    "cause": "Allergic Contact",
@@ -514,5 +538,468 @@
    "ask": "\"Does drinking alcohol make your skin feel hotter or itchier?\"",
    "reason": "Alcohol is a common vasodilator that exacerbates eczema itch and can interact with systemic therapies like Methotrexate."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Immunodeficiency, Scabies",
+   "clue": "Recurrent unusual infections or poor growth prompt immune assessment; scabies may involve the scalp, palms and soles.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Cutaneous T-cell lymphoma, Allergic contact dermatitis, Scabies",
+   "clue": "Reconsider new-onset or atypical eczema; examine for burrows and refer persistent atypical plaques for biopsy.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Occupation involving wet work",
+   "ddx": "Irritant contact dermatitis, Allergic contact dermatitis",
+   "clue": "Ask about handwashing, gloves and workplace products; consider patch testing when allergy is suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Atopic dermatitis",
+   "clue": "Review pregnancy status before systemic therapy; specialist advice is needed for treatment selection.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "How are you applying your prescribed treatments?",
+    "answers": [
+     {
+      "answer": "Small amounts or infrequent use because of steroid concerns",
+      "pointsTo": "Under-treated atopic dermatitis",
+      "why": "Insufficient quantity or frequency can mimic treatment resistance."
+     }
+    ]
+   },
+   {
+    "q": "Has the skin suddenly become painful or developed uniform blisters?",
+    "answers": [
+     {
+      "answer": "Yes, especially with fever or eye involvement",
+      "pointsTo": "Eczema herpeticum",
+      "why": "Painful monomorphic vesicles and erosions require urgent assessment."
+     }
+    ]
+   },
+   {
+    "q": "Does the rash follow exposure to a product or work task?",
+    "answers": [
+     {
+      "answer": "Yes, at sites contacting a product",
+      "pointsTo": "Allergic or irritant contact dermatitis",
+      "why": "The distribution and exposure timing guide avoidance and patch testing."
+     }
+    ]
+   },
+   {
+    "q": "Is anyone else close to you itching?",
+    "answers": [
+     {
+      "answer": "Yes, especially with night-time itch",
+      "pointsTo": "Scabies",
+      "why": "Household itch and burrows support infestation."
+     }
+    ]
+   },
+   {
+    "q": "Did a ring-shaped patch worsen after steroid treatment?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Tinea corporis",
+      "why": "Topical steroids can mask the active scaly edge."
+     }
+    ]
+   },
+   {
+    "q": "How much of the skin is red, and do you feel unwell or chilled?",
+    "answers": [
+     {
+      "answer": "Nearly all skin is red, especially with chills or weakness",
+      "pointsTo": "Erythroderma",
+      "why": "Extensive inflammation can cause fluid and temperature instability."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the rash begin, and has it been continuous or relapsing? What changed before it stopped responding?",
+    "why": "Distinguishes longstanding atopic disease from a new diagnosis or superimposed trigger."
+   },
+   {
+    "area": "Distribution",
+    "q": "Where did it start and where is it now? Are the face, folds, hands, scalp or previously covered areas involved?",
+    "why": "Distribution helps distinguish eczema, contact dermatitis and mimics."
+   },
+   {
+    "area": "Symptoms",
+    "q": "Is the main sensation itch, burning or pain? Is the itch worse at night?",
+    "why": "Pain suggests infection; prominent nocturnal itch suggests scabies."
+   },
+   {
+    "area": "Morphology",
+    "q": "Have you noticed blisters, punched-out sores, ring-shaped patches, thick plaques or greasy scale?",
+    "why": "These features point to specific infections or inflammatory mimics."
+   },
+   {
+    "area": "Infection",
+    "q": "Is there new spreading redness, warmth, tenderness, pus, crusting, fever or chills?",
+    "why": "Assesses for clinically significant bacterial infection or systemic illness."
+   },
+   {
+    "area": "Herpes exposure and eyes",
+    "q": "Have you had cold sores or contact with someone who has them? Is there eye pain, redness or blurred vision?",
+    "why": "HSV exposure and ocular symptoms raise concern for eczema herpeticum and keratitis."
+   },
+   {
+    "area": "Treatment details",
+    "q": "Which creams and medicines have you tried, at what strength, how often and for how long? How much do you use and on which areas?",
+    "why": "Identifies inadequate potency, quantity or duration and unsafe use on thin skin."
+   },
+   {
+    "area": "Treatment barriers",
+    "q": "What makes treatment difficult: cost, application time, access, discomfort or concern about steroid harm?",
+    "why": "A practical plan requires addressing adherence barriers without assuming non-adherence."
+   },
+   {
+    "area": "Exposures",
+    "q": "What soaps, moisturisers, cosmetics, gloves, metals, cleaning products or workplace substances contact the affected skin?",
+    "why": "Identifies irritants and potential contact allergens, including treatment ingredients."
+   },
+   {
+    "area": "Contacts and infestation",
+    "q": "Do household members or sexual contacts itch, and have you noticed burrows between fingers or at wrists?",
+    "why": "Supports scabies and identifies contacts needing treatment."
+   },
+   {
+    "area": "Atopy and prior diagnosis",
+    "q": "Have you previously had eczema, asthma or allergic rhinitis, and has a clinician confirmed the diagnosis?",
+    "why": "Atopic history supports eczema but does not exclude a mimic."
+   },
+   {
+    "area": "Systemic and atypical features",
+    "q": "Have you had weight loss, night sweats, enlarged glands, unusual infections or itch without an obvious primary rash?",
+    "why": "Prompts reconsideration of lymphoma, immunodeficiency or systemic causes of itch."
+   },
+   {
+    "area": "Function and wellbeing",
+    "q": "How many nights is sleep disturbed, and how is your skin affecting work, relationships and mood? Have you felt unsafe or thought of suicide?",
+    "why": "Measures severity and identifies urgent psychosocial risk."
+   },
+   {
+    "area": "Treatment planning",
+    "q": "Are you pregnant or planning pregnancy, immunosuppressed, or using other prescribed or non-prescribed medicines?",
+    "why": "Changes the safety and selection of systemic treatment."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Bacterial swab for microscopy, culture and susceptibility",
+    "why": "Use when infection is clinically suspected, particularly if recurrent, severe or not responding.",
+    "positive": "A pathogen such as Staphylococcus aureus or Streptococcus pyogenes grows.",
+    "changes": "Guide antibiotics by clinical response and susceptibility; colonisation alone does not establish infection."
+   },
+   {
+    "test": "HSV PCR from a fresh vesicle or erosion",
+    "why": "Suspected eczema herpeticum.",
+    "positive": "HSV DNA detected.",
+    "changes": "Confirms HSV; do not delay urgent treatment while awaiting the result."
+   },
+   {
+    "test": "Patch testing",
+    "why": "Persistent dermatitis with a suspected contact allergy or product-related distribution.",
+    "positive": "A delayed reaction to a clinically relevant contact allergen.",
+    "changes": "Avoid the identified allergen and products containing it."
+   },
+   {
+    "test": "Skin scraping for fungal microscopy and culture",
+    "why": "Annular or asymmetric scaly rash, especially if altered by steroids.",
+    "positive": "Fungal elements on microscopy or dermatophyte growth.",
+    "changes": "Treat dermatophyte infection rather than escalating steroids."
+   },
+   {
+    "test": "Scabies scraping or dermoscopy",
+    "why": "Burrows, typical distribution or itchy close contacts.",
+    "positive": "Mite, eggs or faecal pellets identified.",
+    "changes": "Treat the patient and close contacts; a negative test does not exclude scabies."
+   },
+   {
+    "test": "Skin biopsy",
+    "why": "Atypical, persistent or progressive dermatitis when cutaneous T-cell lymphoma is suspected.",
+    "positive": "Histology and immunophenotyping support cutaneous T-cell lymphoma.",
+    "changes": "Specialist staging and treatment; repeat biopsy may be needed if suspicion persists."
+   },
+   {
+    "test": "Full blood count and ferritin",
+    "why": "Unexplained generalised itch, fatigue or suspected iron deficiency.",
+    "positive": "Low haemoglobin with low ferritin supports iron deficiency anaemia.",
+    "changes": "Investigate the cause of iron deficiency and replace iron."
+   },
+   {
+    "test": "Serum IgE or specific IgE",
+    "why": "Not a routine test for eczema severity or for identifying eczema triggers.",
+    "positive": "A positive specific IgE indicates sensitisation, not necessarily clinical allergy.",
+    "changes": "Test only for a suspected immediate allergy based on history; interpret in clinical context."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Atopic dermatitis",
+    "features": "Chronic relapsing itchy dermatitis, commonly affecting flexures, with dryness and lichenification.",
+    "discriminator": "Inadequate treatment quantity, technique or access can explain apparent resistance.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Typical morphology and distribution with a compatible history.",
+    "management": "Use soap-free wash and generous emollient; for an adult body flare, mometasone furoate 0.1% thinly once daily, avoiding face and folds unless specifically directed.",
+    "disposition": "GP review in 1–2 weeks; refer to dermatology if severe, uncertain or inadequately controlled despite optimised care."
+   },
+   {
+    "tier": "common",
+    "condition": "Allergic contact dermatitis",
+    "features": "Itchy eczematous eruption at sites exposed to fragrances, preservatives, metals or topical products.",
+    "discriminator": "Delayed or recurrent flares linked to a particular contact, including a moisturiser or medicament.",
+    "tests": "Dermatologist-directed patch testing.",
+    "expected": "Delayed reaction to an allergen relevant to the affected site.",
+    "management": "Avoid the identified allergen; use bland emollient and an appropriate site-specific topical corticosteroid.",
+    "disposition": "GP review in 1–2 weeks; refer for patch testing if persistent or the allergen is uncertain."
+   },
+   {
+    "tier": "common",
+    "condition": "Irritant contact dermatitis",
+    "features": "Dry, fissured or burning dermatitis on repeatedly exposed skin, often the hands.",
+    "discriminator": "Worsens with wet work, detergents or friction and improves away from exposure.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Dermatitis confined predominantly to sites of repeated irritant exposure.",
+    "management": "Reduce wet work and irritants, use suitable protective gloves and frequent emollient; treat inflammation with a site-appropriate topical corticosteroid.",
+    "disposition": "GP review in 1–2 weeks; consider occupational assessment or dermatology if persistent."
+   },
+   {
+    "tier": "common",
+    "condition": "Seborrhoeic dermatitis",
+    "features": "Greasy yellow-white scale on the scalp, eyebrows and nasolabial folds.",
+    "discriminator": "Characteristic sebaceous-area distribution.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Greasy scale and erythema in sebaceous areas.",
+    "management": "Use ketoconazole 2% shampoo twice weekly for 2–4 weeks for scalp disease.",
+    "disposition": "GP review in 2–4 weeks if not improving; refer if diagnosis remains uncertain."
+   },
+   {
+    "tier": "common",
+    "condition": "Psoriasis",
+    "features": "Well-demarcated erythematous plaques with scale, often on elbows, knees or scalp.",
+    "discriminator": "Nail pitting or associated inflammatory joint symptoms supports psoriasis.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Characteristic sharply demarcated plaques, sometimes with nail changes.",
+    "management": "Use emollient and a site-appropriate topical corticosteroid; consider a topical vitamin D analogue for suitable plaques.",
+    "disposition": "GP review in 2–4 weeks; refer to dermatology for extensive disease or rheumatology for suspected inflammatory arthritis."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Scabies",
+    "features": "Intense itch, often worse at night, with papules or burrows in finger webs and on wrists.",
+    "discriminator": "Close contacts may also itch; infants can have palm, sole and scalp involvement.",
+    "tests": "Clinical diagnosis; dermoscopy or scraping if available.",
+    "expected": "Mite, eggs or faecal pellets if testing is positive.",
+    "management": "Apply permethrin 5% to the whole body as age-appropriate, leave for 8–12 hours, wash off and repeat after 7 days; treat close contacts simultaneously.",
+    "disposition": "GP review in 2–4 weeks if new burrows or ongoing concerns; persistent itch alone can follow successful treatment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Tinea corporis",
+    "features": "An enlarging annular plaque with peripheral scale; steroid use can alter the appearance.",
+    "discriminator": "An active scaly edge or asymmetric lesion suggests dermatophyte infection.",
+    "tests": "Scraping from the active edge for fungal microscopy and culture.",
+    "expected": "Fungal hyphae or dermatophyte growth.",
+    "management": "For localised disease, apply terbinafine 1% cream once daily for 1–2 weeks; avoid steroid monotherapy.",
+    "disposition": "GP review in 2–4 weeks; consider dermatology if extensive, atypical or unresponsive."
+   },
+   {
+    "tier": "rare",
+    "condition": "Immunodeficiency",
+    "features": "Severe early-onset eczema with recurrent or unusual infections, abscesses or poor growth.",
+    "discriminator": "Recurrent invasive infections or candidiasis raise concern for an underlying immune disorder.",
+    "tests": "Full blood count with differential and immunoglobulins, guided by immunology.",
+    "expected": "May show lymphopenia or abnormal immunoglobulins; findings depend on the disorder.",
+    "management": "Treat clinically significant infections and maintain skin care; immune-specific treatment requires specialist assessment.",
+    "disposition": "Refer to clinical immunology; urgently assess any child with serious infection or failure to thrive."
+   },
+   {
+    "tier": "rare",
+    "condition": "Dermatitis herpetiformis",
+    "features": "Intensely itchy grouped papules and vesicles, often excoriated, on elbows, knees and buttocks.",
+    "discriminator": "Symmetrical extensor distribution and coeliac association.",
+    "tests": "Perilesional skin biopsy for direct immunofluorescence and coeliac serology.",
+    "expected": "Granular IgA at dermal papillae; coeliac serology may be positive.",
+    "management": "Refer for diagnosis and a supervised gluten-free diet; dapsone may be prescribed and monitored by a specialist.",
+    "disposition": "Refer to dermatology and consider gastroenterology; advise continuing gluten until diagnostic testing is arranged."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Eczema herpeticum",
+    "features": "Rapid onset of painful, monomorphic vesicles or punched-out erosions, sometimes with fever.",
+    "discriminator": "Painful clustered erosions and possible eye involvement distinguish it from an uncomplicated flare.",
+    "tests": "HSV PCR swab of a fresh lesion.",
+    "expected": "HSV DNA detected.",
+    "management": "Arrange immediate assessment and start systemic aciclovir promptly according to severity and local guidance; do not wait for PCR.",
+    "disposition": "Same-day ED assessment; urgent ophthalmology assessment if lesions are near the eye or there are ocular symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Erythroderma",
+    "features": "Widespread erythema and scaling involving more than 90% of body surface area.",
+    "discriminator": "Chills, oedema, tachycardia or systemic illness indicate potential instability.",
+    "tests": "Clinical assessment; full blood count, electrolytes, renal function and albumin in hospital.",
+    "expected": "Diffuse erythema; investigations may show dehydration, electrolyte abnormalities or low albumin.",
+    "management": "Support temperature and fluid balance and identify the cause under hospital and dermatology supervision.",
+    "disposition": "Immediate ED assessment; call 000 for haemodynamic instability or severe systemic illness."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cutaneous T-cell lymphoma",
+    "features": "Persistent or progressive patches and plaques, often in covered areas, resistant to treatment.",
+    "discriminator": "Atypical distribution, changing morphology or lymphadenopathy warrants biopsy rather than indefinite escalation of eczema treatment.",
+    "tests": "Dermatology-directed skin biopsy, sometimes repeated.",
+    "expected": "Histology and immunophenotyping consistent with cutaneous T-cell lymphoma.",
+    "management": "Dermatologist-directed treatment after diagnostic confirmation and staging.",
+    "disposition": "Prompt dermatology referral; expedite for rapidly progressive disease, tumours or lymphadenopathy."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Diabetes mellitus",
+    "features": "Recurrent candidal intertrigo or vulval itch can be mistaken for eczema.",
+    "discriminator": "Moist erythema with satellite pustules, recurrent thrush or osmotic symptoms suggests this association.",
+    "tests": "HbA1c or fasting plasma glucose.",
+    "expected": "Glucose or HbA1c in the diabetes range, confirmed when required.",
+    "management": "Treat confirmed candidiasis with clotrimazole 1% cream twice daily and address confirmed hyperglycaemia.",
+    "disposition": "GP review in 1–2 weeks; urgent assessment for marked hyperglycaemia with vomiting, dehydration or drowsiness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Iron deficiency anaemia",
+    "features": "Generalised itch may occur without a primary inflammatory rash; fatigue or pallor may coexist.",
+    "discriminator": "Excoriations without typical primary eczema lesions should prompt consideration of systemic itch.",
+    "tests": "Full blood count and ferritin.",
+    "expected": "Anaemia with low ferritin.",
+    "management": "Investigate the source of iron deficiency and replace iron according to the clinical context.",
+    "disposition": "GP follow-up of results and response; expedite investigation for suspected gastrointestinal blood loss."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypothyroidism",
+    "features": "Diffuse dry, rough skin with possible fatigue, cold intolerance or constipation.",
+    "discriminator": "Xerosis without characteristic inflamed eczema plaques and compatible systemic symptoms.",
+    "tests": "TSH and free T4.",
+    "expected": "Raised TSH with low free T4 in primary overt hypothyroidism.",
+    "management": "Use emollient and treat confirmed hypothyroidism with individualised levothyroxine.",
+    "disposition": "GP review of results and thyroid treatment; urgent assessment for severe systemic deterioration."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Mometasone furoate 0.1%",
+    "dose": "Apply a thin layer to affected adult body skin",
+    "route": "Topical",
+    "frequency": "Once daily",
+    "duration": "Review after 1–2 weeks",
+    "adverse": "Skin atrophy and striae with excessive or prolonged use.",
+    "contraindications": "Hypersensitivity; avoid use on untreated skin infections unless specifically advised.",
+    "monitoring": "Response, quantity used and skin atrophy; avoid routine use on face and folds.",
+    "source": "Australian Medicines Handbook: topical corticosteroids"
+   },
+   {
+    "drug": "Cephalexin",
+    "dose": "500 mg for adults",
+    "route": "Oral",
+    "frequency": "Four times daily",
+    "duration": "7 days",
+    "adverse": "Nausea, diarrhoea and hypersensitivity.",
+    "contraindications": "Cephalosporin hypersensitivity; assess serious beta-lactam allergy history.",
+    "monitoring": "Clinical response and renal function when relevant; use for clinically significant bacterial infection, not colonisation alone.",
+    "source": "Existing sheet; check Therapeutic Guidelines for the infection and local resistance"
+   },
+   {
+    "drug": "Permethrin 5%",
+    "dose": "Apply to the whole body as age-appropriate",
+    "route": "Topical",
+    "frequency": "Leave on for 8–12 hours, then wash off; repeat after 7 days",
+    "duration": "Two applications",
+    "adverse": "Transient irritation or increased itch.",
+    "contraindications": "Hypersensitivity to permethrin or formulation components.",
+    "monitoring": "Check application technique, simultaneous contact treatment and emergence of new burrows.",
+    "source": "Australian Medicines Handbook: scabies treatments"
+   },
+   {
+    "drug": "Terbinafine 1%",
+    "dose": "Apply to affected skin",
+    "route": "Topical",
+    "frequency": "Once daily",
+    "duration": "1–2 weeks",
+    "adverse": "Local irritation.",
+    "contraindications": "Hypersensitivity.",
+    "monitoring": "Resolution of the advancing edge and scale.",
+    "source": "Australian Medicines Handbook: topical antifungals"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe breathing difficulty, confusion or signs of shock.",
+    "Attend ED immediately for painful rapidly spreading uniform blisters or punched-out sores, especially with fever; do not wait for swab results.",
+    "Attend ED for redness over nearly the entire body, particularly with chills, weakness or a racing heart.",
+    "Seek immediate assessment for eye pain, red eye or blurred vision with suspected herpes infection.",
+    "Seek immediate crisis or emergency help for suicidal intent or inability to stay safe."
+   ],
+   "amber": [
+    "Seek same-day assessment for rapidly spreading warmth, redness, tenderness, fever or worsening infected-looking skin.",
+    "Arrange prompt review for progressive atypical plaques, enlarged lymph nodes or unexplained weight loss.",
+    "Return if treatment is impractical, causes concerning adverse effects or the skin continues to worsen."
+   ],
+   "green": [
+    "Use the agreed written plan for moisturiser, flare treatment and avoidance of identified irritants.",
+    "Review an acute flare with the GP in 1–2 weeks, bringing treatments to demonstrate application."
+   ]
+  },
+  "pearls": [
+   "Assess diagnosis, application technique, quantity, access and contact allergy before labelling eczema treatment-resistant.",
+   "Weeping or crusting alone does not prove bacterial infection; avoid routine antibiotics for colonisation.",
+   "EASI is a weighted clinical score, not simply a body-surface-area percentage; record sleep and quality-of-life impact separately.",
+   "Use lower-potency treatment on thin skin when appropriate; specialist advice may support a topical calcineurin inhibitor.",
+   "Discuss phototherapy or systemic treatment with dermatology when optimised topical care is insufficient; eligibility and monitoring vary by treatment.",
+   "Do not use unvalidated sensitivity or specificity estimates for clinical skin signs."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Immunodeficiency, Scabies",
+    "clue": "Recurrent unusual infections or poor growth prompt immune assessment; scabies may involve the scalp, palms and soles."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Cutaneous T-cell lymphoma, Allergic contact dermatitis, Scabies",
+    "clue": "Reconsider new-onset or atypical eczema; examine for burrows and refer persistent atypical plaques for biopsy."
+   },
+   {
+    "variant": "Occupation involving wet work",
+    "ddx": "Irritant contact dermatitis, Allergic contact dermatitis",
+    "clue": "Ask about handwashing, gloves and workplace products; consider patch testing when allergy is suspected."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Atopic dermatitis",
+    "clue": "Review pregnancy status before systemic therapy; specialist advice is needed for treatment selection."
+   }
+  ]
+ }
 }

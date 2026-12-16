@@ -8,6 +8,10 @@ COND_REQUIRED = ["title", "system", "short", "long", "sourceMeta"]
 PLACEHOLDERS = re.compile(r"lorem ipsum|\bTBD\b|\bTODO\b|\[insert|placeholder|example drug|drug name here|"
                           r"\bXXX\b|treat the (underlying )?cause and refer|as per (local )?guidelines only|"
                           r"consult (a|your) (doctor|physician)\.?$", re.I)
+NONCLIN = re.compile(r"form|certificate|centrelink|ndis|insurance|work ?cover|complain|legal|consent|capacity|"
+    r"advance|directive|refus|ethic|dilemma|record|custody|donat|report|letter|licen[cs]e|driv|fitness|"
+    r"guardian|power of attorney|confidential|anxi|depress|mental|stress|grief|suicid|self-harm|worry|understand|advice|"
+    r"know|want|need help|cultur|religio|prescription|referral|medicare|cost|afford", re.I)
 STOP = set("doctor i have my is am the a an of and or with in on to for it has been feel feeling pain".split())
 
 def _text(o):
@@ -24,6 +28,9 @@ def validate(kind, n, expected_title, doc):
     if not isinstance(doc, dict):
         return ["not a JSON object"]
     req = PRES_REQUIRED if kind == "presentations" else COND_REQUIRED
+    if kind == "presentations" and NONCLIN.search(expected_title or ""):
+        # non-clinical / mental health: no ABCDE triage, differentials or discriminators required
+        req = [k for k in req if k not in ("triage", "differentials", "discriminators", "drugs")]
     for k in req:
         if k == "drugs" and kind == "presentations" and doc.get(k) == []:
             continue  # explicitly empty is acceptable when substantive non-drug care is provided
@@ -55,6 +62,21 @@ def validate(kind, n, expected_title, doc):
         for d in drugs:
             if not isinstance(d, dict) or _empty(d.get("dose")) or _empty(d.get("drug")):
                 errs.append("drug entry without name or dose"); break
+    # Structural checks prevent malformed but long AI responses from being accepted.
+    # These are format checks only, not clinical or citation verification.
+    if kind == "presentations":
+        for field in ("objectives", "history", "examination", "investigations",
+                      "differentials", "conditionMgmt", "referral", "safetyNet",
+                      "discriminators", "openingQuestions", "gpDomains", "references"):
+            value = doc.get(field)
+            if value is not None and not isinstance(value, (list, dict)):
+                errs.append(f"{field} must be an array or object")
+        triage = doc.get("triage")
+        if triage is not None and not isinstance(triage, (list, dict)):
+            errs.append("triage must be an array or object")
+        for d in doc.get("drugs", []) if isinstance(doc.get("drugs"), list) else []:
+            if isinstance(d, dict) and any(isinstance(d.get(k), (list, dict)) for k in ("drug", "dose")):
+                errs.append("drug and dose must be plain text"); break
     # references: honest provenance, no fabricated URLs/DOIs
     yr = datetime.date.today().year
     sm = doc.get("sourceMeta") or []

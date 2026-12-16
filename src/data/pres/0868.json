@@ -276,7 +276,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Oxycodone (Endone)",
+   "drug": "Oxycodone (oxycodone)",
    "class": "Opioid",
    "indication": "Severe burn pain",
    "dose": "5mg PO q4-6h PRN (short course).",
@@ -326,6 +326,34 @@
   {
    "group": "Diabetes",
    "detail": "Poor healing in foot scalds; requires aggressive infection monitoring."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Cool the burn under cool running water for 20 minutes while keeping the rest of the infant warm; hypothermia can develop quickly. Seek urgent burns service advice for infants under 12 months and assess the history for possible non-accidental injury."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer a confidential discussion and assess capacity to consent in line with local requirements. Consider non-accidental injury or self-harm if the history or burn pattern raises concern."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Major burns in pregnancy require urgent hospital assessment and obstetric involvement. Paracetamol is generally compatible with pregnancy and breastfeeding; avoid NSAIDs from 20 weeks’ gestation unless specifically advised by a specialist."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer an Aboriginal and Torres Strait Islander health worker or interpreter and ask about preferences for family involvement and examination. Discuss travel, accommodation and follow-up needs if burns care requires attendance away from Country."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Seek early advice from a burns service, using clinical photographs with consent where available, and arrange transfer when indicated. Cool the burn and prevent hypothermia while awaiting retrieval."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt communication and examination to the person’s needs, and involve a support person with their consent. Reduced sensation or mobility may delay recognition or escape from a scald; assess the history and consider safeguarding concerns where indicated."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "For scalds involving the chest or genital area, explain the examination, obtain consent and ask about clinician and support-person preferences. Use the person’s affirmed name and terms for their body."
   }
  ],
  "patientEducation": [
@@ -525,5 +553,420 @@
    "ask": "\"Do you smoke?\"",
    "reason": "Strongly inhibits microvascular healing and increases infection risk."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Superficial partial thickness scald, Non-accidental injury",
+   "clue": "Use an age-adjusted Lund-Browder chart, prevent hypothermia during cooling and seek early burns-service advice; assess whether the history fits development and the injury.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Superficial partial thickness scald, Non-accidental injury, Toxic shock syndrome",
+   "clue": "Assess the mechanism and developmental ability; fever, rash or rapid systemic deterioration after even a small burn requires emergency assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Deep partial thickness scald, Full thickness scald",
+   "clue": "Thin skin and impaired mobility can increase depth and contact time; have a low threshold for burns-service advice.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Deep partial thickness scald, Full thickness scald",
+   "clue": "Seek early burns-service advice and arrange transfer when indicated; use photographs with consent and prevent hypothermia while awaiting retrieval.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Was there a definite hot-liquid exposure, and what was the liquid?",
+    "answers": [
+     {
+      "answer": "Boiling water or a hot drink contacted the skin",
+      "pointsTo": "Scald injury",
+      "why": "The temperature and contact time help estimate injury severity."
+     },
+     {
+      "answer": "A cleaning product or other chemical was involved",
+      "pointsTo": "Contact dermatitis",
+      "why": "An irritant or chemical injury needs assessment specific to the substance."
+     }
+    ]
+   },
+   {
+    "q": "What does the most affected area feel and look like?",
+    "answers": [
+     {
+      "answer": "Painful, moist and blistered",
+      "pointsTo": "Superficial partial thickness scald",
+      "why": "These features favour a superficial dermal injury."
+     },
+     {
+      "answer": "Pale or leathery with reduced sensation",
+      "pointsTo": "Full thickness scald",
+      "why": "Absent blanching and sensation raise concern for deep tissue injury."
+     }
+    ]
+   },
+   {
+    "q": "Has the wound become more painful or developed spreading redness or pus?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Infected burn",
+      "why": "Progressive local inflammation or purulence suggests infection."
+     }
+    ]
+   },
+   {
+    "q": "Was there steam exposure with hoarseness, cough or difficulty breathing?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Inhalation injury",
+      "why": "Airway swelling can progress rapidly."
+     }
+    ]
+   },
+   {
+    "q": "Does the account explain the burn pattern and timing?",
+    "answers": [
+     {
+      "answer": "The account is inconsistent, or there was an unexplained delay",
+      "pointsTo": "Non-accidental injury",
+      "why": "Safeguarding assessment is needed; no single pattern proves abuse."
+     }
+    ]
+   },
+   {
+    "q": "Were medicines started recently, or are the eyes, mouth or genitals sore?",
+    "answers": [
+     {
+      "answer": "Yes, with widespread painful skin or blisters",
+      "pointsTo": "Stevens-Johnson syndrome",
+      "why": "Mucosal involvement and a recent medicine exposure suggest a serious skin reaction."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Clinical depth and TBSA assessment, using a Lund-Browder chart where appropriate",
+    "why": "Estimates severity and guides referral; exclude erythema without blistering from burn TBSA.",
+    "positive": "Blistered or deeper areas are mapped; pale, non-blanching or insensate areas suggest deeper injury.",
+    "changes": "Larger or deeper burns prompt urgent burns-service discussion and possible transfer."
+   },
+   {
+    "test": "Clinical photograph with consent and a scale",
+    "why": "Supports comparison at review and remote specialist assessment.",
+    "positive": "Documents the distribution, blisters and colour of the wound.",
+    "changes": "Helps the burns service advise on dressing and referral; does not replace examination."
+   },
+   {
+    "test": "Wound swab for microscopy and culture",
+    "why": "Useful if there is clinical wound infection; not routinely required for a clean burn.",
+    "positive": "Growth of a plausible pathogen from a clinically infected wound.",
+    "changes": "Helps tailor antibiotics if the response is inadequate or resistance is identified."
+   },
+   {
+    "test": "FBC, electrolytes, creatinine and glucose",
+    "why": "Consider for significant burns, systemic illness or relevant comorbidity.",
+    "positive": "For example, elevated creatinine or glucose may identify complications or comorbidity.",
+    "changes": "Guides hospital monitoring and fluid management; results do not reliably establish burn depth."
+   },
+   {
+    "test": "Tetanus immunisation history",
+    "why": "Burns may require wound-specific tetanus prophylaxis.",
+    "positive": "Incomplete, unknown or insufficiently recent vaccination for the wound type.",
+    "changes": "Give vaccine and, where indicated, tetanus immunoglobulin according to the Australian Immunisation Handbook."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Superficial scald",
+    "features": "Red, dry and painful skin without blisters.",
+    "discriminator": "Blanches briskly and involves epidermis only.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Erythema without blistering.",
+    "management": "Cool under running water for 20 minutes, ideally within 3 hours; keep the rest of the patient warm. After cooling, use a simple moisturiser. For adults, paracetamol 1 g orally every 4–6 hours as needed, maximum 4 g/day.",
+    "disposition": "Home care if otherwise well; GP review if blistering develops or pain worsens."
+   },
+   {
+    "tier": "common",
+    "condition": "Superficial partial thickness scald",
+    "features": "Painful, moist, pink wound with blisters.",
+    "discriminator": "Brisk blanching and retained sensation.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Blistered, moist skin with brisk capillary refill.",
+    "management": "Cool for 20 minutes, clean gently and apply a non-adherent dressing; check tetanus status. Adult paracetamol 1 g orally every 4–6 hours as needed, maximum 4 g/day.",
+    "disposition": "GP review in 24–48 hours for depth and dressing reassessment; discuss with a burns service if referral criteria are met."
+   },
+   {
+    "tier": "common",
+    "condition": "Infected burn",
+    "features": "Increasing wound pain, spreading erythema or purulent discharge.",
+    "discriminator": "Progressive inflammation or pus after the initial injury, rather than stable early redness alone.",
+    "tests": "Wound swab for culture when clinically infected.",
+    "expected": "A plausible bacterial pathogen may grow; culture can be negative.",
+    "management": "Clean and dress the wound. For uncomplicated adult cellulitis, cephalexin 500 mg orally four times daily for 5 days if appropriate; adjust to allergy, culture and clinical response.",
+    "disposition": "Review within 24 hours; ED urgently for systemic illness, rapidly spreading infection or uncontrolled pain."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Deep partial thickness scald",
+    "features": "Mottled pink or pale wound with reduced sensation and sluggish blanching.",
+    "discriminator": "Less blanching and sensation than a superficial partial thickness scald.",
+    "tests": "Clinical assessment of depth and TBSA.",
+    "expected": "Sluggish or absent blanching in the deeper area.",
+    "management": "Cool if within the useful window, cover with a clean non-adherent dressing and provide analgesia. Adult paracetamol 1 g orally every 4–6 hours as needed, maximum 4 g/day.",
+    "disposition": "Discuss urgently with a burns service; arrange ED transfer if extensive, circumferential, over a critical area or otherwise unmanageable in primary care."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Friction burn",
+    "features": "Painful abrasion with superficial skin loss after rubbing against a moving or rough surface.",
+    "discriminator": "History of friction, such as treadmill contact, rather than hot-liquid exposure.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Abraded skin in a distribution matching the friction surface.",
+    "management": "Irrigate to remove debris, apply a non-adherent dressing and check tetanus status. Adult paracetamol 1 g orally every 4–6 hours as needed, maximum 4 g/day.",
+    "disposition": "GP review in 24–48 hours; discuss deep or extensive injuries with a burns service."
+   },
+   {
+    "tier": "rare",
+    "condition": "Stevens-Johnson syndrome",
+    "features": "Painful widespread skin eruption with blisters or detachment and mouth, eye or genital erosions.",
+    "discriminator": "Mucosal involvement and recent medicine exposure rather than a localised scald pattern.",
+    "tests": "Clinical assessment; hospital skin biopsy may support diagnosis.",
+    "expected": "Epidermal necrosis and detachment on biopsy.",
+    "management": "Stop the suspected causative medicine, cover exposed skin gently and arrange emergency transfer.",
+    "disposition": "ED immediately; urgent dermatology and burns or intensive-care assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Full thickness scald",
+    "features": "Waxy white, brown or leathery skin, often with reduced sensation.",
+    "discriminator": "Non-blanching, insensate centre after thermal exposure.",
+    "tests": "Clinical assessment of depth and TBSA.",
+    "expected": "Non-blanching skin with absent or markedly reduced sensation.",
+    "management": "Cool if within the useful window, prevent hypothermia and cover with a clean non-adherent dressing. Adult paracetamol 1 g orally every 4–6 hours as needed, maximum 4 g/day; escalate analgesia in hospital.",
+    "disposition": "Urgent burns-service discussion and ED assessment; call 000 for major burns or physiological instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Non-accidental injury",
+    "features": "A history inconsistent with the injury or development, unexplained delay, or a sharply demarcated immersion pattern.",
+    "discriminator": "The whole history, examination and context raise concern; a pattern alone is not diagnostic.",
+    "tests": "Clinical safeguarding assessment and documentation; additional investigations guided by the child-protection or hospital team.",
+    "expected": "Possible inconsistencies or additional injuries identified on assessment.",
+    "management": "Treat the burn, document the account verbatim and findings objectively, and follow local safeguarding and mandatory reporting requirements.",
+    "disposition": "Urgent ED and child-protection or relevant safeguarding referral when abuse is suspected; arrange immediate safety."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Inhalation injury",
+    "features": "Hoarseness, cough, stridor or breathing difficulty after steam or smoke exposure.",
+    "discriminator": "Respiratory or voice symptoms following inhaled hot vapour or smoke.",
+    "tests": "Serial airway and respiratory assessment; hospital airway examination as indicated.",
+    "expected": "Progressive hoarseness, stridor or airway swelling may develop; a normal initial examination does not exclude deterioration.",
+    "management": "Call 000, monitor airway and breathing, and give oxygen if available while awaiting emergency assistance.",
+    "disposition": "Immediate ED transfer by ambulance; early airway and burns-service assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Toxic shock syndrome",
+    "features": "Rapid systemic illness with fever, diffuse rash, vomiting or diarrhoea and hypotension after a burn.",
+    "discriminator": "Severe systemic deterioration can occur despite a relatively small wound.",
+    "tests": "Hospital blood cultures, FBC, electrolytes, renal function and lactate.",
+    "expected": "Possible raised lactate, organ dysfunction and positive bacterial cultures; cultures may be negative.",
+    "management": "Call 000; urgent hospital resuscitation, cultures and intravenous antibiotics are required.",
+    "disposition": "Immediate ED transfer; urgent paediatric or intensive-care assessment as appropriate."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Contact dermatitis",
+    "features": "Itchy or burning erythema, sometimes with vesicles, confined to a contact area.",
+    "discriminator": "Exposure to an irritant or allergen without a convincing thermal mechanism.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Inflammation in a distribution matching contact with the substance.",
+    "management": "Remove the trigger, rinse residual irritant and use a bland emollient; seek specialist advice if chemical exposure is possible.",
+    "disposition": "GP review within 2–3 days if not improving; urgent assessment for significant chemical exposure or eye involvement."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Bullous impetigo",
+    "features": "Fragile superficial blisters that rupture, leaving a moist erosion and crust.",
+    "discriminator": "Blisters develop without a hot-liquid exposure and may spread to other skin sites.",
+    "tests": "Clinical diagnosis; swab an erosion for culture if extensive, recurrent or not responding.",
+    "expected": "Culture may grow Staphylococcus aureus.",
+    "management": "Clean lesions and cover where practical. For extensive infection in an adult, cephalexin 500 mg orally four times daily for 5 days if appropriate.",
+    "disposition": "GP review in 48 hours if worsening or not improving; urgent assessment for fever or systemic illness."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "paracetamol",
+    "dose": "Adults: 1 g; maximum 4 g/day",
+    "route": "oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term",
+    "adverse": "Liver injury in overdose.",
+    "contraindications": "Hypersensitivity; seek advice with significant liver disease.",
+    "monitoring": "Track total dose from all products; consider a lower maximum in low body weight or liver disease.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "ibuprofen",
+    "dose": "Adults: 400 mg with food",
+    "route": "oral",
+    "frequency": "Three times daily as needed",
+    "duration": "Short term",
+    "adverse": "Dyspepsia, gastrointestinal bleeding and kidney injury.",
+    "contraindications": "Active peptic ulcer, significant renal impairment, NSAID hypersensitivity or significant dehydration; avoid from 20 weeks of pregnancy unless specifically advised.",
+    "monitoring": "Pain, hydration, gastrointestinal symptoms and renal function when indicated.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "cephalexin",
+    "dose": "Adults: 500 mg",
+    "route": "oral",
+    "frequency": "Four times daily",
+    "duration": "5 days for uncomplicated cellulitis; reassess response",
+    "adverse": "Diarrhoea, nausea and rash.",
+    "contraindications": "Serious hypersensitivity to cephalexin or a relevant beta-lactam; assess allergy history.",
+    "monitoring": "Erythema, pain, fever and culture results where taken; adjust for renal impairment.",
+    "source": "Therapeutic Guidelines: Antibiotic"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for breathing difficulty, stridor, collapse or signs of shock.",
+    "Attend ED urgently for a rapidly worsening wound, severe uncontrolled pain, fever with rash or systemic illness, or a circumferential burn with increasing tightness or impaired circulation.",
+    "Arrange immediate safeguarding and emergency assessment if a child or vulnerable person may be unsafe."
+   ],
+   "amber": [
+    "Seek review within 24 hours for spreading redness, pus, increasing pain or a damaged dressing.",
+    "Discuss deep burns, burns of the face, hands, feet, genitalia or major joints, and burns meeting local TBSA criteria with a burns service."
+   ],
+   "green": [
+    "Keep the dressing intact, elevate an affected limb and attend the booked 24–48-hour review.",
+    "For a fresh scald, cool the affected area under running water for 20 minutes, ideally within 3 hours; avoid ice and keep the rest of the body warm."
+   ]
+  },
+  "pearls": [
+   "Remove wet clothing and jewellery unless adherent; do not peel off material stuck to the wound.",
+   "Cover temporarily with clean plastic film laid lengthwise, not wrapped tightly around a limb.",
+   "Burn depth can evolve; reassess at 24–48 hours.",
+   "Do not count isolated erythema without blistering in burn TBSA.",
+   "Use local burns-service criteria and clinical judgement; critical-site or deep burns warrant discussion even when small."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Superficial partial thickness scald, Non-accidental injury",
+    "clue": "Use an age-adjusted Lund-Browder chart, prevent hypothermia during cooling and seek early burns-service advice; assess whether the history fits development and the injury."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Superficial partial thickness scald, Non-accidental injury, Toxic shock syndrome",
+    "clue": "Assess the mechanism and developmental ability; fever, rash or rapid systemic deterioration after even a small burn requires emergency assessment."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Deep partial thickness scald, Full thickness scald",
+    "clue": "Thin skin and impaired mobility can increase depth and contact time; have a low threshold for burns-service advice."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Deep partial thickness scald, Full thickness scald",
+    "clue": "Seek early burns-service advice and arrange transfer when indicated; use photographs with consent and prevent hypothermia while awaiting retrieval."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Mechanism",
+    "q": "What liquid caused the injury, how hot was it, and how did it contact the skin?",
+    "why": "Distinguishes thermal scald from chemical or friction injury."
+   },
+   {
+    "area": "Timing",
+    "q": "When did it happen, and how long was the skin in contact with the liquid or soaked clothing?",
+    "why": "Contact duration affects depth and timing guides cooling."
+   },
+   {
+    "area": "First aid",
+    "q": "Was the area cooled under running water, for how long, and when was cooling started?",
+    "why": "Identifies whether effective first aid has been given."
+   },
+   {
+    "area": "Clothing and products",
+    "q": "Were wet clothes, nappies and jewellery removed, and has anything been applied to the skin?",
+    "why": "Retained heat, constriction and applied substances can complicate care."
+   },
+   {
+    "area": "Pain and sensation",
+    "q": "Which areas are painful, and is any part numb or less sensitive?",
+    "why": "Reduced sensation can indicate a deeper burn."
+   },
+   {
+    "area": "Evolution",
+    "q": "Have blisters, colour changes or swelling appeared or progressed since the injury?",
+    "why": "Burn depth and swelling may evolve."
+   },
+   {
+    "area": "Airway",
+    "q": "Was steam or smoke inhaled, especially in an enclosed space, and is there cough, hoarseness or breathlessness?",
+    "why": "Identifies possible inhalation injury."
+   },
+   {
+    "area": "Circulation",
+    "q": "Does a burn go all the way around a limb, and are the fingers or toes becoming numb, cold or difficult to move?",
+    "why": "Circumferential burns can compromise distal circulation."
+   },
+   {
+    "area": "Infection",
+    "q": "Has pain increased after the initial injury, or is there spreading redness, pus, fever, vomiting or a new rash?",
+    "why": "Screens for wound infection and systemic complications."
+   },
+   {
+    "area": "Function and location",
+    "q": "Which body areas are affected, and can you use the hand, foot or nearby joint normally?",
+    "why": "Critical-site involvement and functional limitation affect referral and rehabilitation."
+   },
+   {
+    "area": "Tetanus",
+    "q": "Have you completed tetanus vaccinations, and when was the last dose?",
+    "why": "Guides wound-specific prophylaxis."
+   },
+   {
+    "area": "Healing risks",
+    "q": "Do you have diabetes, poor circulation, reduced sensation or immune suppression, and do you smoke?",
+    "why": "These can increase injury severity or delay healing."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "What medicines do you take, have you started any recently, and were alcohol or other drugs involved when the injury occurred?",
+    "why": "Identifies treatment risks, impaired escape and possible medicine-related skin reactions."
+   },
+   {
+    "area": "Safeguarding",
+    "q": "Who witnessed the event, what happened immediately afterwards, and is the person safe at home?",
+    "why": "Assesses whether the account fits the injury and identifies safeguarding needs."
+   },
+   {
+    "area": "Practical support",
+    "q": "Can you keep the dressing in place, obtain pain relief and return for review, or do travel or care needs make this difficult?",
+    "why": "Determines whether outpatient care and follow-up are feasible."
+   }
+  ]
+ }
 }

@@ -255,7 +255,7 @@
  ],
  "drugs": [
   {
-   "drug": "Cephalexin (Keflex)",
+   "drug": "Cephalexin (cefalexin)",
    "class": "First-generation Cephalosporin",
    "indication": "Skin and soft tissue infection (infected cyst)",
    "dose": "500mg PO QID (Adult); 12.5-25mg/kg/dose BD/QID (Paeds)",
@@ -266,7 +266,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Amoxicillin (Amoxil)",
+   "drug": "Amoxicillin (amoxicillin)",
    "class": "Penicillin",
    "indication": "Acute Otitis Media",
    "dose": "500mg PO TDS (Adult); 15mg/kg/dose TDS (Paeds)",
@@ -277,7 +277,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Terbinafine (Lamisil)",
+   "drug": "Terbinafine (terbinafine)",
    "class": "Antifungal",
    "indication": "Tinea capitis with lymphadenopathy",
    "dose": "250mg PO daily (Adult)",
@@ -349,6 +349,34 @@
   {
    "group": "Immunocompromised",
    "advice": "Higher risk of atypical infections and rapid progression of mastoiditis."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess for scalp or ear infection and congenital lesions as well as reactive nodes. A baby under 3 months with a temperature of 38°C or higher, or any infant who is unwell, needs urgent hospital assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Ask about ear piercings and examine for infection; a painful, red, swollen cartilage piercing warrants same-day assessment. Offer a confidential consultation and assess the young person’s capacity to consent."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "If a pregnant patient has a rash or known rubella exposure with post-auricular lymphadenopathy, arrange prompt assessment with their maternity team. Ask them to call before attending so infection-control precautions can be arranged."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Ask about ear disease and hearing concerns without assuming the cause of the lump. Offer culturally safe care and, with the patient’s agreement, involve an Aboriginal health worker or practitioner."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter when needed to discuss the history, examination and follow-up. Consider tuberculosis or other infections in a persistent lump when exposure or travel history supports it, without assuming risk based on origin alone."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange timely in-person ear and lump examination, with a clear follow-up plan if imaging or specialist care requires travel. Suspected mastoiditis, particularly with fever, post-auricular swelling or a protruding ear, requires urgent hospital assessment and transfer planning."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt communication and examination to the person’s needs, and offer supported decision-making. If the person has difficulty reporting symptoms, ask them and, with permission, a familiar support person about changes in pain, behaviour or hearing."
   }
  ],
  "patientEducation": [
@@ -556,5 +584,400 @@
    "ask": "\"Have you had any new partners recently, and do you use protection?\"",
    "reason": "Secondary syphilis or HIV seroconversion can present with head/neck lymphadenopathy."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Reactive Lymphadenopathy, Acute Mastoiditis",
+   "clue": "Examine the ear and scalp; fever of 38°C or higher in a baby under 3 months requires urgent hospital assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Reactive Lymphadenopathy, Acute Mastoiditis, Histiocytosis X",
+   "clue": "Check for otitis and scalp inflammation; persistent destructive ear disease warrants urgent specialist assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Keloid, Reactive Lymphadenopathy",
+   "clue": "Ask about piercing or trauma; a painful, red cartilage piercing needs same-day assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy",
+   "ddx": "Reactive Lymphadenopathy",
+   "clue": "Ask about rubella exposure and rash; contact the maternity team promptly and call ahead before attending.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Skin Malignancy (BCC/SCC), Parotid Tail Tumour, Lymphoma",
+   "clue": "Inspect sun-exposed skin and promptly investigate a persistent, firm or unexplained mass.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is there ear pain or discharge, fever, or a newly protruding ear?",
+    "answers": [
+     {
+      "answer": "Ear pain and fever with swelling or protrusion of the ear",
+      "pointsTo": "Acute Mastoiditis",
+      "why": "Post-auricular inflammation with pinna displacement after ear infection requires emergency assessment."
+     },
+     {
+      "answer": "Persistent foul-smelling ear discharge and hearing loss",
+      "pointsTo": "Cholesteatoma (extending)",
+      "why": "Chronic discharge and hearing loss suggest destructive middle-ear disease."
+     }
+    ]
+   },
+   {
+    "q": "Is there a central opening in the lump?",
+    "answers": [
+     {
+      "answer": "A small punctum is visible",
+      "pointsTo": "Epidermal (Sebaceous) Cyst",
+      "why": "A skin-based mobile lump with a punctum is characteristic."
+     }
+    ]
+   },
+   {
+    "q": "Are there scalp sores or a recent viral illness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Reactive Lymphadenopathy",
+      "why": "Inflammation in the drainage area can produce a tender mobile node."
+     }
+    ]
+   },
+   {
+    "q": "Has a skin lesion bled, ulcerated or failed to heal?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Skin Malignancy (BCC/SCC)",
+      "why": "A persistent ulcer or pearly or scaly lesion warrants biopsy."
+     }
+    ]
+   },
+   {
+    "q": "Is there pulsatile tinnitus or a pulse in the mass?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Glomus Jugulare",
+      "why": "A vascular temporal-bone tumour can cause pulsatile tinnitus; avoid blind biopsy."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Ultrasound of lump and regional nodes",
+    "why": "Characterise a persistent or suspicious superficial or parotid-region mass.",
+    "positive": "A suspicious node may show rounded shape, loss of fatty hilum or abnormal vascularity; a cyst is usually well circumscribed.",
+    "changes": "Guide urgency, specialist referral and image-guided sampling; suspicious clinical findings still need assessment despite reassuring imaging."
+   },
+   {
+    "test": "Ultrasound-guided fine-needle aspiration",
+    "why": "Sample a suspicious solid node or parotid mass.",
+    "positive": "Malignant cells or an atypical lymphoid population.",
+    "changes": "Arrange urgent specialty assessment; a non-diagnostic or negative result does not exclude malignancy, and lymphoma may require tissue biopsy."
+   },
+   {
+    "test": "Skin biopsy",
+    "why": "Establish the diagnosis of a suspicious post-auricular skin lesion.",
+    "positive": "Histology showing basal or squamous cell carcinoma.",
+    "changes": "Plan definitive excision or specialist treatment and assess margins."
+   },
+   {
+    "test": "CT temporal bones",
+    "why": "Hospital imaging when complications or bony destruction from mastoiditis or cholesteatoma are suspected.",
+    "positive": "Mastoid opacification with bony septal erosion, or a soft-tissue lesion with temporal-bone erosion.",
+    "changes": "Helps ENT plan drainage or surgery; do not delay emergency referral for outpatient imaging."
+   },
+   {
+    "test": "FBC and CRP",
+    "why": "Assess inflammatory or haematological abnormalities when systemic infection or malignancy is suspected.",
+    "positive": "Leucocytosis or elevated CRP in infection; abnormal blood counts may occur in lymphoma.",
+    "changes": "Supports assessment of severity but normal results do not exclude serious disease."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Epidermal (Sebaceous) Cyst",
+    "features": "Slow-growing, dermal, mobile lump, sometimes discharging keratin.",
+    "discriminator": "Central punctum tethered to the skin.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Punctum and a well-defined skin-based nodule.",
+    "management": "Leave an asymptomatic cyst alone or arrange complete elective excision. Drain an abscess; antibiotics are reserved for associated cellulitis or systemic infection.",
+    "disposition": "GP review if inflamed or changing; elective procedural referral if recurrent or troublesome."
+   },
+   {
+    "tier": "common",
+    "condition": "Reactive Lymphadenopathy",
+    "features": "Small, mobile, sometimes tender node after scalp inflammation or viral illness.",
+    "discriminator": "A scalp or ear source, or a compatible viral prodrome.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "A mobile node with an identifiable inflammatory trigger.",
+    "management": "Treat the identified scalp or ear condition and avoid repeatedly manipulating the node.",
+    "disposition": "GP review in 2–4 weeks to document regression; investigate earlier if enlarging or suspicious."
+   },
+   {
+    "tier": "common",
+    "condition": "Lipoma",
+    "features": "Soft, painless, slow-growing subcutaneous lump.",
+    "discriminator": "Soft, mobile, lobulated mass without a skin punctum.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Typical soft, mobile subcutaneous mass.",
+    "management": "Reassure; consider excision if symptomatic or diagnosis uncertain.",
+    "disposition": "Routine GP review; investigate or refer if rapidly growing, deep or atypical."
+   },
+   {
+    "tier": "common",
+    "condition": "Insect Bite",
+    "features": "Sudden itchy papule or local swelling after exposure.",
+    "discriminator": "Itch and a recent bite with a central mark.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Localised itchy papule, sometimes with a punctum.",
+    "management": "Cold compress and avoid scratching.",
+    "disposition": "GP review if not settling or if spreading redness develops."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Keloid",
+    "features": "Firm, raised scar after ear piercing or other trauma.",
+    "discriminator": "Scar tissue extends beyond the original wound.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "A firm scar overgrowing the injury boundary.",
+    "management": "Avoid further trauma; discuss silicone therapy or specialist intralesional treatment.",
+    "disposition": "Routine GP review or dermatology referral if painful, enlarging or bothersome."
+   },
+   {
+    "tier": "rare",
+    "condition": "Histiocytosis X",
+    "features": "Child with persistent mastoid swelling, ear discharge or bone pain.",
+    "discriminator": "Persistent ear disease with destructive temporal-bone lesions.",
+    "tests": "Temporal-bone imaging and biopsy arranged by specialists.",
+    "expected": "Lytic bone lesion and biopsy consistent with Langerhans cell histiocytosis.",
+    "management": "Specialist-directed assessment of disease extent and treatment.",
+    "disposition": "Urgent paediatric ENT referral; ED if acutely unwell or neurological signs."
+   },
+   {
+    "tier": "rare",
+    "condition": "Glomus Jugulare",
+    "features": "Pulsatile tinnitus and progressive hearing loss, sometimes lower cranial nerve symptoms.",
+    "discriminator": "A vascular middle-ear mass or pulsatile tinnitus.",
+    "tests": "Specialist MRI and vascular imaging.",
+    "expected": "Enhancing vascular lesion at the jugular foramen.",
+    "management": "Avoid blind biopsy; treatment is specialist-directed and may include surveillance, surgery or radiotherapy.",
+    "disposition": "Urgent ENT referral; ED for new neurological deficits."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute Mastoiditis",
+    "features": "Ear pain, fever, post-auricular erythema and tenderness after otitis media.",
+    "discriminator": "Post-auricular swelling displaces the pinna forward.",
+    "tests": "Clinical assessment; hospital CT temporal bones when complications or bone erosion are suspected.",
+    "expected": "Inflamed ear findings and post-auricular swelling; CT may show mastoid opacification with bony erosion.",
+    "management": "Immediate hospital assessment for ENT review, intravenous antibiotics and possible drainage.",
+    "disposition": "Immediate ED referral; call 000 for sepsis, altered consciousness or an unsafe transfer."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Parotid Tail Tumour",
+    "features": "Persistent firm mass near the ear lobe or angle of the jaw.",
+    "discriminator": "A mass arising from the parotid region; facial weakness raises concern for malignancy.",
+    "tests": "Ultrasound and ultrasound-guided fine-needle aspiration.",
+    "expected": "Solid parotid lesion; cytology may identify neoplastic cells.",
+    "management": "Arrange ENT or head-and-neck surgical assessment; do not rely on negative aspiration alone if suspicion remains.",
+    "disposition": "Urgent specialist referral for a suspicious mass; immediate ED assessment for acute facial weakness."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Skin Malignancy (BCC/SCC)",
+    "features": "Persistent pearly, scaly, bleeding or ulcerated lesion on sun-exposed skin.",
+    "discriminator": "Non-healing lesion or indurated ulcer with skin changes.",
+    "tests": "Skin biopsy for histology.",
+    "expected": "Basal or squamous cell carcinoma on histology.",
+    "management": "Arrange appropriate biopsy and definitive excision or specialist treatment; examine regional nodes.",
+    "disposition": "Urgent GP procedural or dermatology referral if SCC or aggressive disease is suspected."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Lymphoma",
+    "features": "Persistent, painless rubbery lymphadenopathy, sometimes with night sweats, fever or weight loss.",
+    "discriminator": "Persistent or multiple enlarged nodes without a resolving local cause.",
+    "tests": "FBC and specialist-arranged tissue biopsy.",
+    "expected": "Biopsy showing a clonal lymphoid malignancy; blood count may be normal or abnormal.",
+    "management": "Arrange prompt tissue diagnosis and haematology assessment; avoid treating an unexplained node empirically with corticosteroids.",
+    "disposition": "Urgent haematology or appropriate surgical referral; ED if acutely unwell."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Cholesteatoma (extending)",
+    "features": "Chronic, often foul-smelling ear discharge and conductive hearing loss, occasionally with post-auricular swelling.",
+    "discriminator": "Retraction pocket or keratin debris on otoscopy with persistent discharge.",
+    "tests": "ENT otomicroscopy and, when indicated, CT temporal bones.",
+    "expected": "Keratin debris in a retraction pocket; CT may show soft tissue with bony erosion.",
+    "management": "Keep the ear dry and arrange ENT assessment for definitive treatment, usually surgery.",
+    "disposition": "Urgent ENT referral; immediate ED assessment for facial weakness, severe pain or systemic illness."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "cefalexin",
+    "dose": "500 mg",
+    "route": "oral",
+    "frequency": "four times daily",
+    "duration": "5–7 days",
+    "adverse": "Nausea, diarrhoea, rash.",
+    "contraindications": "Cephalosporin hypersensitivity; assess the nature of any beta-lactam allergy.",
+    "monitoring": "Adult dose for bacterial cellulitis around a cyst; review clinical response and need for abscess drainage.",
+    "source": "Therapeutic Guidelines: Antibiotic"
+   },
+   {
+    "drug": "paracetamol",
+    "dose": "1 g",
+    "route": "oral",
+    "frequency": "up to four times daily as needed",
+    "duration": "Short term",
+    "adverse": "Liver injury in overdose.",
+    "contraindications": "Hypersensitivity; seek individual dosing advice in severe liver disease.",
+    "monitoring": "Adult dose; maximum 4 g in 24 hours from all preparations. Assess pain and need for reassessment.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Attend ED immediately for fever or severe ear pain with swelling behind the ear or a protruding ear.",
+    "Attend ED immediately for new facial weakness, severe headache, neck stiffness, confusion or rapidly worsening illness.",
+    "Call 000 for collapse, severe breathing difficulty, confusion or suspected sepsis when safe transport is not available."
+   ],
+   "amber": [
+    "Seek prompt GP review for a rapidly growing, hard or fixed lump; a non-healing or bleeding skin lesion; persistent ear discharge; or unexplained weight loss or night sweats.",
+    "Return promptly for spreading redness, increasing pain or failure to improve after treatment.",
+    "A pregnant person with possible rubella exposure or a compatible rash should call their maternity team promptly before attending."
+   ],
+   "green": [
+    "Do not squeeze or puncture the lump.",
+    "Keep the agreed review appointment to confirm a presumed reactive node is shrinking and to discuss investigation results."
+   ]
+  },
+  "pearls": [
+   "Examine the ear canal and tympanic membrane, scalp, skin and facial nerve as well as the lump.",
+   "A punctum favours an epidermal cyst, but an inflamed cyst is not necessarily infected.",
+   "A normal blood count or non-diagnostic aspiration does not exclude malignancy.",
+   "Hard, fixed or ulcerated lesions need urgent cancer assessment, but do not automatically require an ambulance."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Reactive Lymphadenopathy, Acute Mastoiditis",
+    "clue": "Examine the ear and scalp; fever of 38°C or higher in a baby under 3 months requires urgent hospital assessment."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Reactive Lymphadenopathy, Acute Mastoiditis, Histiocytosis X",
+    "clue": "Check for otitis and scalp inflammation; persistent destructive ear disease warrants urgent specialist assessment."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Keloid, Reactive Lymphadenopathy",
+    "clue": "Ask about piercing or trauma; a painful, red cartilage piercing needs same-day assessment."
+   },
+   {
+    "variant": "Pregnancy",
+    "ddx": "Reactive Lymphadenopathy",
+    "clue": "Ask about rubella exposure and rash; contact the maternity team promptly and call ahead before attending."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Skin Malignancy (BCC/SCC), Parotid Tail Tumour, Lymphoma",
+    "clue": "Inspect sun-exposed skin and promptly investigate a persistent, firm or unexplained mass."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did you first notice the lump, and has it grown, fluctuated or appeared suddenly?",
+    "why": "Distinguishes acute inflammation from a persistent or progressive mass."
+   },
+   {
+    "area": "Location",
+    "q": "Is it in the skin behind the ear, over the bone, or closer to the earlobe and jaw?",
+    "why": "Helps localise skin, mastoid, nodal or parotid disease."
+   },
+   {
+    "area": "Pain and itch",
+    "q": "Is it painful, tender or itchy, and is the discomfort getting worse?",
+    "why": "Itch suggests a bite; progressive pain can indicate infection."
+   },
+   {
+    "area": "Surface changes",
+    "q": "Have you noticed a central opening, discharge, bleeding, crusting or an ulcer that will not heal?",
+    "why": "A punctum suggests a cyst; persistent bleeding or ulceration raises concern for skin cancer."
+   },
+   {
+    "area": "Ear infection",
+    "q": "Have you had recent earache, fever, an ear infection or a change in the position of the ear?",
+    "why": "Identifies possible mastoiditis after otitis media."
+   },
+   {
+    "area": "Ear function",
+    "q": "Have you had persistent ear discharge, reduced hearing or a pulsing sound in the ear?",
+    "why": "Distinguishes chronic ear disease and possible vascular tumour."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Have you developed facial weakness, severe headache, neck stiffness, dizziness or confusion?",
+    "why": "May indicate complicated ear disease or serious neurological involvement."
+   },
+   {
+    "area": "Scalp and skin",
+    "q": "Have you had scalp sores, scaling, hair loss, lice, scratching or a recent skin infection?",
+    "why": "Identifies causes of reactive post-auricular nodes."
+   },
+   {
+    "area": "Systemic symptoms",
+    "q": "Have you had persistent fever, drenching night sweats, unexplained weight loss or lumps elsewhere?",
+    "why": "Raises suspicion of systemic infection or lymphoma."
+   },
+   {
+    "area": "Rash and exposure",
+    "q": "Have you had a recent viral illness or rash, or contact with someone with rubella; could you be pregnant?",
+    "why": "Rubella can cause post-auricular nodes and needs prompt pregnancy-specific assessment."
+   },
+   {
+    "area": "Trauma",
+    "q": "Have you had an ear piercing, bite, injury, surgery or previous scar at this site?",
+    "why": "Supports a bite, local infection or keloid."
+   },
+   {
+    "area": "Cancer risk",
+    "q": "Have you had a skin cancer or substantial sun exposure, or noticed a changing lesion on the ear or scalp?",
+    "why": "Identifies a possible skin primary or nodal spread."
+   },
+   {
+    "area": "Infection risk",
+    "q": "Have you had relevant tuberculosis exposure, recent travel or other exposures, or a condition or treatment that weakens immunity?",
+    "why": "Guides targeted investigation of persistent nodes or atypical infection."
+   },
+   {
+    "area": "Impact and prior treatment",
+    "q": "Does the lump affect sleep, hearing or daily activities, and have you tried any treatment or had a similar lump before?",
+    "why": "Assesses severity, recurrence and response to treatment."
+   }
+  ]
+ }
 }

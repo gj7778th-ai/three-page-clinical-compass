@@ -283,7 +283,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Coloxyl with Senna",
+   "drug": "docusate with Senna",
    "class": "Laxative",
    "indication": "Prevent straining post-hernia",
    "dose": "1-2 tabs at night",
@@ -333,6 +333,34 @@
   {
    "group": "Aboriginal & Torres Strait Islander",
    "advice": "Ensure access to surgical services; follow up if there are barriers to specialist attendance."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "An inguinal lump may be a hernia or hydrocele; examine for an undescended testis where relevant. A painful or irreducible lump, especially with vomiting or distress, requires immediate emergency assessment for incarceration."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Consider hernia, reactive lymph nodes, sexually transmitted infections and testicular pathology according to anatomy and history. Offer confidential assessment and an appropriate chaperone, and assess consent capacity; acute testicular pain requires emergency assessment."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Consider femoral hernia, vascular lesions and malignancy, including lymphoma or metastatic cancer. A pulsatile lump may be an aneurysm: avoid needle sampling and arrange urgent vascular assessment."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter rather than relying on family for sensitive discussions. Consider infections such as tuberculosis when exposure history and the pattern of persistent lymphadenopathy make them relevant."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange imaging and surgical review locally where possible, and help coordinate travel and follow-up if services are distant. A painful irreducible lump or suspected strangulated hernia requires urgent transfer rather than waiting for imaging."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and examination adjustments, and seek the patient's consent directly with supported decision-making where needed. Consider whether communication or mobility barriers could obscure pain or delay recognition of an enlarging lump."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask sensitively about relevant anatomy, sexual practices and prior gender-affirming surgery rather than making assumptions. Offer a chaperone and consider sexually transmitted infections as a cause of inguinal lymphadenopathy when relevant."
   }
  ],
  "patientEducation": [
@@ -558,5 +586,466 @@
    "ask": "\"Do you use any performance enhancing drugs?\"",
    "reason": "Heavy lifting in bodybuilders is a risk; also, local injections can cause infection/nodes."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Inguinal hernia (indirect or direct), Hydrocele or spermatic cord cyst, Undescended testis",
+   "clue": "Check whether the testis is in the scrotum; a painful or irreducible lump, distress or vomiting requires immediate ED assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman",
+   "ddx": "Femoral hernia, Inguinal endometriosis",
+   "clue": "Check for a lump below and lateral to the pubic tubercle and ask about cyclical swelling or pain.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Ectopic pregnancy in a hernia sac, Inguinal hernia (indirect or direct)",
+   "clue": "Assess pregnancy possibility and pain or bleeding; ectopic pregnancy in a hernia sac is exceptionally rare. Consider round ligament varicosities on Doppler ultrasound.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Femoral hernia, Femoral artery aneurysm, Metastatic cancer (including Cloquet's node), Lymphoma",
+   "clue": "Assess pulsatility and persistent suspicious nodes; avoid needle sampling a potentially vascular mass.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee with relevant tuberculosis exposure",
+   "ddx": "Psoas abscess",
+   "clue": "Ask about tuberculosis exposure, back pain and constitutional symptoms; arrange urgent assessment if a deep infection is suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Men who have sex with men",
+   "ddx": "STI-related lymphadenopathy",
+   "clue": "Ask about exposures and proctitis without assumptions; offer site-specific NAAT, syphilis serology and HIV testing.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Does the lump come out on standing or straining and disappear when lying down?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Inguinal hernia",
+      "why": "A reducible protrusion that varies with pressure is characteristic."
+     },
+     {
+      "answer": "Disappears immediately on lying down",
+      "pointsTo": "Saphena varix",
+      "why": "Venous filling changes rapidly with posture."
+     }
+    ]
+   },
+   {
+    "q": "Has a previously reducible lump become stuck or painful?",
+    "answers": [
+     {
+      "answer": "Yes, especially with vomiting or redness",
+      "pointsTo": "Strangulated hernia",
+      "why": "Possible incarceration, obstruction or ischaemia requires emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is there a leg or foot wound, genital ulcer or relevant sexual exposure?",
+    "answers": [
+     {
+      "answer": "Leg or foot infection",
+      "pointsTo": "Reactive lymphadenopathy",
+      "why": "Inguinal nodes drain the lower limb."
+     },
+     {
+      "answer": "Genital ulcer or relevant sexual exposure",
+      "pointsTo": "STI-related lymphadenopathy",
+      "why": "Syphilis and lymphogranuloma venereum can cause inguinal nodes."
+     }
+    ]
+   },
+   {
+    "q": "Does the lump or its pain vary with menstruation?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Inguinal endometriosis",
+      "why": "Cyclical swelling or tenderness is a distinguishing clue."
+     }
+    ]
+   },
+   {
+    "q": "Is pregnancy possible, and is there abdominal or pelvic pain, bleeding or dizziness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Ectopic pregnancy",
+      "why": "A positive pregnancy test with pain or bleeding requires urgent assessment, regardless of the lump's cause."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Dynamic groin ultrasound",
+    "why": "Clarify an uncertain non-emergency lump, including its relation to the inguinal canal and femoral vessels.",
+    "positive": "Hernia contents protrude with standing or Valsalva; nodes and cysts have distinct appearances.",
+    "changes": "Directs surgical referral or further node or cyst assessment; do not delay ED transfer for suspected strangulation."
+   },
+   {
+    "test": "Duplex vascular ultrasound",
+    "why": "Assess a suspected vascular groin lump.",
+    "positive": "Arterial dilatation with arterial flow suggests aneurysm; a communicating dilated vein with reflux suggests saphena varix.",
+    "changes": "Directs vascular referral and avoids unsafe needle sampling."
+   },
+   {
+    "test": "FBC and CRP",
+    "why": "Support assessment of suspected infection or systemic illness.",
+    "positive": "Raised inflammatory markers or abnormal blood count.",
+    "changes": "Helps assess severity and further investigation; normal results do not exclude strangulation or malignancy."
+   },
+   {
+    "test": "Site-specific chlamydia and gonorrhoea NAAT and syphilis serology",
+    "why": "Investigate nodes when sexual history or examination suggests an STI.",
+    "positive": "Chlamydia or gonorrhoea NAAT detected, or syphilis serology consistent with infection.",
+    "changes": "Guides treatment, partner management and sexual health referral; request LGV typing when indicated."
+   },
+   {
+    "test": "Pregnancy test",
+    "why": "Assess pregnancy possibility in a patient with groin or pelvic pain or bleeding.",
+    "positive": "Urine or serum hCG detected.",
+    "changes": "Pain or bleeding with a positive result warrants urgent ectopic pregnancy assessment."
+   },
+   {
+    "test": "Node biopsy",
+    "why": "Investigate unexplained persistent or suspicious lymphadenopathy after clinical assessment.",
+    "positive": "Histology identifies lymphoma or metastatic malignancy.",
+    "changes": "Directs staging and specialist treatment; coordinate tissue sampling with the receiving specialist."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Inguinal hernia (indirect or direct)",
+    "features": "Groin bulge increases with standing or strain and may extend into the scrotum.",
+    "discriminator": "Usually above and medial to the pubic tubercle; often reducible with a cough impulse.",
+    "tests": "Clinical diagnosis – no routine investigations required; dynamic ultrasound if uncertain.",
+    "expected": "Ultrasound shows protruding fat or bowel through the inguinal region.",
+    "management": "Discuss elective repair; avoid provoking strain. Paracetamol 1 g orally up to four times daily as needed in a suitable adult.",
+    "disposition": "Refer to general surgery; aim for review within 2–4 weeks if reducible. ED if painful and irreducible."
+   },
+   {
+    "tier": "common",
+    "condition": "Reactive lymphadenopathy",
+    "features": "Mobile, sometimes tender inguinal node with a draining leg or foot wound or infection.",
+    "discriminator": "A local inflammatory source in the node's drainage area supports a reactive cause.",
+    "tests": "Clinical diagnosis – no routine investigations required when the source is clear.",
+    "expected": "Examination identifies the lower-limb infection and enlarged node.",
+    "management": "Treat the source; for uncomplicated non-purulent cellulitis, flucloxacillin 500 mg orally four times daily for 5 days in a suitable adult.",
+    "disposition": "Review cellulitis within 48 hours and the node in 2–3 weeks; investigate if enlarging or not resolving."
+   },
+   {
+    "tier": "common",
+    "condition": "Hydrocele or spermatic cord cyst",
+    "features": "Smooth, usually painless fluid-filled inguinoscrotal swelling.",
+    "discriminator": "Often transilluminates; a cord cyst is separate from the testis.",
+    "tests": "Scrotal and groin ultrasound if anatomy or diagnosis is uncertain.",
+    "expected": "Anechoic fluid around the testis or a discrete cyst along the cord.",
+    "management": "Observe if uncomplicated and asymptomatic; discuss repair if symptomatic.",
+    "disposition": "Routine urology referral for persistent or symptomatic swelling; acute severe scrotal pain requires ED assessment."
+   },
+   {
+    "tier": "common",
+    "condition": "Lipoma of the cord",
+    "features": "Soft, slowly growing, usually painless groin or cord mass.",
+    "discriminator": "Fatty mass does not typically reduce like a hernia.",
+    "tests": "Groin ultrasound if the diagnosis is uncertain.",
+    "expected": "Fatty mass along the spermatic cord, without a demonstrable hernia sac.",
+    "management": "Observe if confidently benign and asymptomatic; consider surgical excision if symptomatic.",
+    "disposition": "Routine surgical review if symptomatic, growing or diagnosis uncertain."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Femoral hernia",
+    "features": "Groin lump below and lateral to the pubic tubercle; may be small and lack a cough impulse.",
+    "discriminator": "Location below the inguinal ligament and high risk of incarceration.",
+    "tests": "Clinical diagnosis – no routine investigations required if clear; ultrasound if uncertain and it will not delay referral.",
+    "expected": "Ultrasound shows hernia contents through the femoral canal.",
+    "management": "Arrange surgical repair; do not rely on watchful waiting.",
+    "disposition": "Urgent general surgical referral even if reducible; ED immediately if painful or irreducible."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Saphena varix",
+    "features": "Soft groin swelling that rapidly empties when supine, sometimes with varicose veins.",
+    "discriminator": "Venous swelling at the saphenofemoral junction can have a cough impulse.",
+    "tests": "Venous duplex ultrasound.",
+    "expected": "Dilated great saphenous vein communicating with the femoral vein, often with reflux.",
+    "management": "Treat associated venous disease; vascular specialist can assess suitability for intervention.",
+    "disposition": "Routine vascular referral if symptomatic; arrange earlier assessment if thrombosis is suspected."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Undescended testis",
+    "features": "Inguinal lump with an empty ipsilateral hemiscrotum.",
+    "discriminator": "Testis cannot be maintained in the scrotum on examination.",
+    "tests": "Clinical diagnosis – no routine investigations required before specialist referral.",
+    "expected": "Examination identifies an absent scrotal testis, sometimes palpable in the inguinal canal.",
+    "management": "Arrange specialist assessment for orchidopexy when appropriate.",
+    "disposition": "Refer to paediatric surgery or urology; acute pain or tenderness requires immediate ED assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "STI-related lymphadenopathy",
+    "features": "Inguinal nodes with a genital ulcer, proctitis or relevant sexual exposure.",
+    "discriminator": "Painful unilateral nodes or buboes can occur with lymphogranuloma venereum; syphilis may cause nodes with a painless ulcer.",
+    "tests": "Site-specific chlamydia and gonorrhoea NAAT, syphilis serology and HIV test; request LGV typing if indicated.",
+    "expected": "Pathogen-specific NAAT or serology is positive.",
+    "management": "For confirmed or suspected LGV, doxycycline 100 mg orally twice daily for 21 days; arrange partner notification and specialist advice.",
+    "disposition": "Sexual health review promptly; review earlier for worsening pain, fever or enlarging bubo."
+   },
+   {
+    "tier": "rare",
+    "condition": "Psoas abscess",
+    "features": "Groin swelling with fever, back or flank pain and painful hip extension.",
+    "discriminator": "Deep collection may track towards the groin; tuberculosis exposure can be relevant.",
+    "tests": "CT abdomen and pelvis with contrast when appropriate; blood cultures if febrile.",
+    "expected": "Rim-enhancing psoas collection; cultures may identify the organism.",
+    "management": "Hospital-led intravenous antibiotics and drainage, with microbiological sampling.",
+    "disposition": "Same-day ED assessment; urgent transfer if septic."
+   },
+   {
+    "tier": "rare",
+    "condition": "Ectopic pregnancy in a hernia sac",
+    "features": "Exceptionally rare groin mass in a patient who can become pregnant, potentially with pelvic pain or bleeding.",
+    "discriminator": "Positive pregnancy test and pregnancy tissue outside the uterus; an inguinal location is exceptionally uncommon.",
+    "tests": "Urine or serum hCG and urgent pelvic ultrasound; groin imaging as directed by the treating team.",
+    "expected": "Positive hCG with ectopic pregnancy identified on imaging or surgery.",
+    "management": "Urgent gynaecological assessment and treatment; resuscitation and surgery if unstable or ruptured.",
+    "disposition": "ED immediately for pain, bleeding, syncope or instability with possible pregnancy."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Strangulated hernia",
+    "features": "Painful irreducible lump, sometimes with redness, vomiting or abdominal distension.",
+    "discriminator": "A previously reducible hernia becomes persistently painful and stuck; shock or peritonism are late concerning signs.",
+    "tests": "Clinical emergency; surgical assessment without waiting for imaging. ED may arrange CT and blood tests.",
+    "expected": "CT may show trapped bowel, obstruction or compromised bowel; normal blood tests do not exclude ischaemia.",
+    "management": "Keep nil by mouth and arrange emergency transfer; hospital provides analgesia, fluids and urgent surgical management. Do not force reduction.",
+    "disposition": "Immediate ED; call 000 for severe pain, systemic instability or suspected obstruction."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Femoral artery aneurysm",
+    "features": "Pulsatile groin mass, sometimes with limb ischaemia or thromboembolic symptoms.",
+    "discriminator": "Expansile arterial pulsation or bruit; thrombosis can make pulsation less obvious.",
+    "tests": "Arterial duplex ultrasound; CT angiography as directed by vascular surgery.",
+    "expected": "Dilated femoral artery with arterial flow, sometimes containing mural thrombus.",
+    "management": "Avoid needle sampling or incision; arrange vascular assessment.",
+    "disposition": "Urgent vascular referral; ED immediately for rapid enlargement, severe pain, bleeding or acute limb ischaemia."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Metastatic cancer (including Cloquet's node)",
+    "features": "Persistent, enlarging, firm or fixed inguinal node; possible skin, genital or pelvic primary.",
+    "discriminator": "A suspicious node with a lesion in its drainage area or known prior malignancy.",
+    "tests": "Examine draining skin and relevant genital sites; ultrasound and specialist-directed biopsy.",
+    "expected": "Biopsy demonstrates metastatic malignant cells; ultrasound may show abnormal nodal architecture.",
+    "management": "Coordinate tissue diagnosis and primary-site assessment with the appropriate specialist.",
+    "disposition": "Urgent specialist referral for a suspicious node; do not wait for prolonged observation if highly concerning."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Lymphoma",
+    "features": "Persistent, usually painless lymphadenopathy, sometimes with other enlarged nodes, fever, night sweats or weight loss.",
+    "discriminator": "Persistent unexplained nodes, particularly with systemic symptoms or generalised lymphadenopathy.",
+    "tests": "FBC and specialist-directed lymph node biopsy.",
+    "expected": "Biopsy shows lymphoma; FBC may be abnormal or normal.",
+    "management": "Arrange tissue diagnosis and haematology-led staging and treatment.",
+    "disposition": "Urgent haematology referral for suspicious persistent lymphadenopathy."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Inguinal endometriosis",
+    "features": "Inguinal lump or pain that may swell or become tender around menstruation.",
+    "discriminator": "Cyclical symptoms in the inguinal canal or round ligament region.",
+    "tests": "Groin ultrasound or MRI to define the lesion; histology after excision confirms diagnosis.",
+    "expected": "Imaging shows a solid inguinal lesion; histology identifies endometrial-type tissue.",
+    "management": "Gynaecology and surgical assessment; excision may be considered.",
+    "disposition": "Refer to gynaecology or a surgeon experienced in endometriosis; GP review after imaging."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "paracetamol",
+    "dose": "1 g; maximum 4 g in 24 hours for a suitable adult",
+    "route": "oral",
+    "frequency": "up to four times daily as needed",
+    "duration": "short term",
+    "adverse": "Liver injury in overdose",
+    "contraindications": "Hypersensitivity; use caution and consider a lower dose with liver disease, low body weight or regular heavy alcohol use",
+    "monitoring": "Pain and total paracetamol from all products",
+    "source": "Australian Medicines Handbook: paracetamol"
+   },
+   {
+    "drug": "flucloxacillin",
+    "dose": "500 mg for uncomplicated cellulitis in a suitable adult",
+    "route": "oral",
+    "frequency": "four times daily",
+    "duration": "5 days",
+    "adverse": "Nausea, diarrhoea, rash; rarely liver injury",
+    "contraindications": "Serious penicillin hypersensitivity",
+    "monitoring": "Clinical response and allergy; review within 48 hours",
+    "source": "Therapeutic Guidelines: cellulitis"
+   },
+   {
+    "drug": "doxycycline",
+    "dose": "100 mg for lymphogranuloma venereum",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "21 days",
+    "adverse": "Photosensitivity, nausea, oesophagitis",
+    "contraindications": "Tetracycline hypersensitivity; generally avoid in pregnancy",
+    "monitoring": "Symptom resolution, adherence and STI follow-up; separate from iron and antacids",
+    "source": "Australian STI Management Guidelines: lymphogranuloma venereum"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 or attend ED immediately for a painful irreducible lump, especially with vomiting, abdominal distension, redness or severe pain.",
+    "Call 000 for collapse, shock, severe illness, a rapidly enlarging painful pulsatile lump or a suddenly cold, painful leg.",
+    "Attend ED immediately for acute severe scrotal pain or possible pregnancy with significant pain, bleeding or fainting."
+   ],
+   "amber": [
+    "Seek same-day assessment for a newly painful lump, fever, spreading redness or a rapidly enlarging node.",
+    "Arrange urgent surgical assessment for a suspected femoral hernia even if reducible.",
+    "Return promptly for an enlarging, hard or fixed node, or unexplained fever, night sweats or weight loss."
+   ],
+   "green": [
+    "For a comfortable reducible lump, follow the agreed surgical referral and avoid activities that provoke it.",
+    "Review an apparently reactive node in 2–3 weeks; return earlier if it grows or new symptoms develop.",
+    "Do not force a lump back in or attempt to puncture it."
+   ]
+  },
+  "pearls": [
+   "Examine standing and supine, including the abdomen, both groins, draining skin and relevant genital anatomy, with consent and a chaperone offered.",
+   "Landmarks help distinguish femoral from inguinal hernia but can be difficult to assess; an absent cough impulse does not exclude hernia.",
+   "Do not delay emergency surgical assessment for ultrasound or reassuring blood tests.",
+   "Do not biopsy or incise a potentially vascular lump before vascular assessment.",
+   "Round ligament varicosities can mimic hernia in pregnancy; Doppler ultrasound can distinguish venous flow.",
+   "Referred spinal pain or anxiety does not explain a confirmed persistent mass; reassess if examination and symptoms do not fit."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Inguinal hernia (indirect or direct), Hydrocele or spermatic cord cyst, Undescended testis",
+    "clue": "Check whether the testis is in the scrotum; a painful or irreducible lump, distress or vomiting requires immediate ED assessment."
+   },
+   {
+    "variant": "Adult woman",
+    "ddx": "Femoral hernia, Inguinal endometriosis",
+    "clue": "Check for a lump below and lateral to the pubic tubercle and ask about cyclical swelling or pain."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Ectopic pregnancy in a hernia sac, Inguinal hernia (indirect or direct)",
+    "clue": "Assess pregnancy possibility and pain or bleeding; ectopic pregnancy in a hernia sac is exceptionally rare. Consider round ligament varicosities on Doppler ultrasound."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Femoral hernia, Femoral artery aneurysm, Metastatic cancer (including Cloquet's node), Lymphoma",
+    "clue": "Assess pulsatility and persistent suspicious nodes; avoid needle sampling a potentially vascular mass."
+   },
+   {
+    "variant": "Migrant or refugee with relevant tuberculosis exposure",
+    "ddx": "Psoas abscess",
+    "clue": "Ask about tuberculosis exposure, back pain and constitutional symptoms; arrange urgent assessment if a deep infection is suspected."
+   },
+   {
+    "variant": "Men who have sex with men",
+    "ddx": "STI-related lymphadenopathy",
+    "clue": "Ask about exposures and proctitis without assumptions; offer site-specific NAAT, syphilis serology and HIV testing."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did you first notice the lump, and has it appeared suddenly, grown or come and gone?",
+    "why": "Distinguishes an acute complication from a slowly developing mass."
+   },
+   {
+    "area": "Location",
+    "q": "Where is the lump, and does it extend into the scrotum, labia or upper thigh?",
+    "why": "Helps localise the mass and plan examination."
+   },
+   {
+    "area": "Posture and reducibility",
+    "q": "Does it appear when you stand and disappear when you lie down? Has it stopped going back in?",
+    "why": "A changing bulge suggests hernia or venous swelling; a newly stuck lump is concerning."
+   },
+   {
+    "area": "Triggers",
+    "q": "Does coughing, lifting, exercise, constipation or straining to urinate make it more prominent?",
+    "why": "Pressure-related change supports hernia."
+   },
+   {
+    "area": "Pain",
+    "q": "Is it painful or tender, when did pain start, and is it getting worse?",
+    "why": "Sudden persistent pain can signal incarceration, ischaemia or infection."
+   },
+   {
+    "area": "Obstruction",
+    "q": "Have you had vomiting, abdominal swelling, worsening abdominal pain or trouble passing stool or wind?",
+    "why": "Identifies possible bowel obstruction."
+   },
+   {
+    "area": "Systemic and skin changes",
+    "q": "Have you noticed fever, rigors, redness or warmth over the lump?",
+    "why": "Suggests infection or a complicated hernia."
+   },
+   {
+    "area": "Draining skin",
+    "q": "Any recent foot or leg wounds, bites, rash, skin infection or changing skin lesions?",
+    "why": "Looks for an infectious or malignant source draining to inguinal nodes."
+   },
+   {
+    "area": "Sexual and genital history",
+    "q": "Any genital sores, discharge, proctitis or new sexual exposures? Which sites were exposed?",
+    "why": "Guides examination and site-specific STI testing."
+   },
+   {
+    "area": "Cancer symptoms",
+    "q": "Have you had other enlarged glands, unexplained weight loss, drenching night sweats or a previous cancer?",
+    "why": "Raises concern for lymphoma or metastatic disease."
+   },
+   {
+    "area": "Vascular symptoms",
+    "q": "Does the lump seem to pulse, and have you had sudden leg pain, coldness or colour change?",
+    "why": "Suggests an arterial lesion or acute limb ischaemia."
+   },
+   {
+    "area": "Reproductive history",
+    "q": "Could you be pregnant, and have you had pelvic pain, vaginal bleeding or faintness? Does the lump change with your cycle?",
+    "why": "Identifies possible ectopic pregnancy or cyclical endometriosis."
+   },
+   {
+    "area": "Relevant exposures",
+    "q": "Any tuberculosis exposure, persistent back pain, recent travel or previous groin surgery?",
+    "why": "Identifies possible deep infection or recurrent postoperative hernia."
+   },
+   {
+    "area": "Impact and prior assessment",
+    "q": "Does the lump limit walking, work, sleep or daily activities, and have you had previous imaging or treatment?",
+    "why": "Establishes impact, urgency and what is already known."
+   }
+  ]
+ }
 }

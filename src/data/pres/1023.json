@@ -238,9 +238,9 @@
   },
   {
    "condition": "Neurogenic Bladder / UTI Prevention",
-   "medicines": "D-Mannose 2g daily or Hiprex 1g BD.",
+   "medicines": "D-Mannose 2g daily or methenamine hippurate 1g BD.",
    "sideEffects": "GI upset.",
-   "contraindications": "Severe renal failure (Hiprex).",
+   "contraindications": "Severe renal failure (methenamine hippurate).",
    "monitoring": "Urine culture only if symptomatic."
   },
   {
@@ -299,7 +299,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Pregabalin (Lyrica)",
+   "drug": "Pregabalin (pregabalin)",
    "class": "Gabapentinoid",
    "indication": "Neuropathic pain",
    "dose": "25-75mg BD initially, max 300mg BD.",
@@ -310,7 +310,7 @@
    "pbs": "PBS Authority (Streamlined)"
   },
   {
-   "drug": "Diazepam (Valium)",
+   "drug": "Diazepam (diazepam)",
    "class": "Benzodiazepine",
    "indication": "Acute muscle spasm / Procedural distress",
    "dose": "2-5mg PO PRN.",
@@ -332,7 +332,7 @@
    "pbs": "OTC / PBS Restricted"
   },
   {
-   "drug": "Macrogol (Movicol)",
+   "drug": "Macrogol (macrogol)",
    "class": "Osmotic Laxative",
    "indication": "Chronic constipation / Neurogenic bowel",
    "dose": "1-2 sachets daily.",
@@ -343,7 +343,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Oxybutynin (Ditropan)",
+   "drug": "Oxybutynin (oxybutynin)",
    "class": "Anticholinergic",
    "indication": "Urinary urge incontinence",
    "dose": "2.5-5mg BD-TDS.",
@@ -387,6 +387,34 @@
   {
    "group": "Transition to Adult Care",
    "advice": "Critical period (16-18 yrs); requires transition plan from Paediatricians to Adult Rehab Specialists."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Consider congenital, genetic and perinatal causes, and refer for developmental assessment and early intervention without waiting for a definitive diagnosis. Developmental regression warrants prompt specialist assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Include the young person in referral and transition planning, assessing their capacity to consent and offering confidential time without carers where appropriate."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Coordinate referral with maternity services to address disability-related care, accessibility and support needs; check medication safety in pregnancy or breastfeeding when relevant."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Assess for treatable contributors to new or worsening disability, including cognitive impairment and medication effects. Discuss access to aged-care services and NDIS eligibility, which depends on age and individual circumstances."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter when needed for assessment and consent, rather than relying on family members. Explain the Australian referral and disability-support systems and ask about cultural preferences."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider telehealth and coordinate local assessment and ongoing care; discuss travel assistance and accommodation if an in-person specialist appointment is needed."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person's affirmed name and pronouns, ask who they want involved in care, and consider previous discrimination when arranging an accessible specialist referral."
   }
  ],
  "patientEducation": [
@@ -450,7 +478,7 @@
    "cause": "Spasticity Progression",
    "question": "Are muscles feeling tighter or causing more pain than usual?",
    "positive": "Yes - waking at night with spasms",
-   "followUp": "Review Baclofen; refer Rehab Physician for Botox/Pump review"
+   "followUp": "Review Baclofen; refer Rehab Physician for onabotulinumtoxinA/Pump review"
   },
   {
    "cause": "Carer Burnout",
@@ -599,5 +627,362 @@
    "ask": "\"Do you use alcohol or other substances to help with pain or sleep?\"",
    "reason": "High risk of interactions with spasticity medications (Baclofen/Benzodiazepines)."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Adult or child with spinal cord injury at or above T6",
+   "ddx": "Autonomic dysreflexia (in patients with SCI T6 or above), Syringomyelia (post-traumatic SCI progression)",
+   "clue": "Compare acute blood pressure with the person's baseline; new progressive neurological loss warrants spinal assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Medication side effects (anticonvulsants/antispasmodics), Pathological fractures (silent osteoporosis)",
+   "clue": "Review sedating medicines and investigate focal swelling or pain after minimal trauma.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What has changed, and what do you want the specialist to help achieve?",
+    "answers": [
+     {
+      "answer": "Transfers have become harder because of increased stiffness",
+      "pointsTo": "Spasticity",
+      "why": "A rehabilitation assessment can address tone, pain, equipment and transfer goals."
+     },
+     {
+      "answer": "Pain or redness occurs where the wheelchair contacts the body",
+      "pointsTo": "Equipment failure",
+      "why": "A seating mismatch can cause focal pressure and injury."
+     }
+    ]
+   },
+   {
+    "q": "Is there a new severe headache, sweating or a sudden rise in blood pressure?",
+    "answers": [
+     {
+      "answer": "Yes, with spinal cord injury at or above T6",
+      "pointsTo": "Autonomic dysreflexia",
+      "why": "This is a hypertensive emergency; call 000."
+     }
+    ]
+   },
+   {
+    "q": "Has a baclofen pump alarmed, missed a refill or been followed by sudden severe spasms?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Baclofen pump failure/withdrawal",
+      "why": "Intrathecal baclofen withdrawal can rapidly become life-threatening."
+     }
+    ]
+   },
+   {
+    "q": "Is there new swelling or distress when a limb is moved, even without a known injury?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Pathological fracture",
+      "why": "A low-trauma fracture may be difficult to recognise in a person with impaired sensation or communication."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Referral goal",
+    "q": "Which specialist are you seeking, what question should they answer, and what outcome matters most to you?",
+    "why": "Makes the referral purposeful and patient-directed."
+   },
+   {
+    "area": "Baseline",
+    "q": "What could you do previously for transfers, mobility, communication, eating and personal care, and what assistance did you need?",
+    "why": "Establishes an individual functional baseline."
+   },
+   {
+    "area": "Course",
+    "q": "What has changed, when did it start, and was the change sudden, fluctuating or progressive?",
+    "why": "Separates acute complications from gradual change."
+   },
+   {
+    "area": "Pain and behaviour",
+    "q": "Where is the discomfort, what brings it on, and are there facial, vocal or behavioural signs that others recognise as pain?",
+    "why": "Identifies pain when verbal reporting is limited."
+   },
+   {
+    "area": "Spasticity and medicines",
+    "q": "Are spasms or stiffness affecting sleep, hygiene or transfers; have any medicines or pump refills recently changed or been missed?",
+    "why": "Assesses functional impact and possible withdrawal."
+   },
+   {
+    "area": "Autonomic symptoms",
+    "q": "With a spinal cord injury, have you had sudden headache, flushing, sweating or blood pressure above your usual level, especially with bladder or bowel problems?",
+    "why": "Screens for autonomic dysreflexia."
+   },
+   {
+    "area": "Bladder and bowel",
+    "q": "Have catheter function, continence, urine symptoms, bowel frequency or stool consistency changed?",
+    "why": "Identifies urinary or bowel complications and possible triggers for autonomic dysreflexia."
+   },
+   {
+    "area": "Swallowing and breathing",
+    "q": "Is there coughing or choking with food or drink, a wet voice, weight loss, recurrent chest infection or breathlessness?",
+    "why": "Identifies dysphagia, aspiration and respiratory compromise."
+   },
+   {
+    "area": "Sleep",
+    "q": "Do you snore, stop breathing in sleep, wake unrefreshed or have daytime sleepiness?",
+    "why": "Screens for obstructive sleep apnoea."
+   },
+   {
+    "area": "Skin and equipment",
+    "q": "Are there persistent red areas, wounds or pain under seating, footwear or orthoses; has equipment fit or function changed?",
+    "why": "Identifies pressure injury and equipment problems."
+   },
+   {
+    "area": "Injury",
+    "q": "Has there been a fall, difficult transfer, swelling or distress when a limb is dressed or moved?",
+    "why": "Identifies possible low-trauma fracture."
+   },
+   {
+    "area": "Mood and safety",
+    "q": "How have your mood and enjoyment changed, and do you feel safe with the people supporting you? May we speak privately?",
+    "why": "Identifies depression and possible abuse or neglect."
+   },
+   {
+    "area": "Supports",
+    "q": "Who provides support, are their hours sufficient, and what would happen if a carer became unwell?",
+    "why": "Identifies carer strain and gaps in the safety plan."
+   },
+   {
+    "area": "Existing care and access",
+    "q": "Which specialists and therapists are involved, do you have an NDIS plan or support coordinator, and what communication, interpreter, transport or accessibility needs should the referral include?",
+    "why": "Coordinates existing care and makes the referral accessible."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Blood pressure compared with the person's usual reading",
+    "why": "Assess suspected autonomic dysreflexia in a person with spinal cord injury at or above T6.",
+    "positive": "Acute rise above the person's baseline, often with headache or sweating.",
+    "changes": "Treat as an emergency; do not delay transfer while seeking investigations."
+   },
+   {
+    "test": "X-ray of the symptomatic limb",
+    "why": "Assess focal swelling, deformity or movement-related distress.",
+    "positive": "Fracture line or displaced bone.",
+    "changes": "Immobilise and arrange urgent hospital assessment."
+   },
+   {
+    "test": "Urine culture",
+    "why": "Use when new symptoms or signs suggest urinary infection, rather than for routine screening.",
+    "positive": "A pathogen grows in a properly collected specimen in a compatible clinical presentation.",
+    "changes": "Guide antibiotic selection; bacteriuria alone does not establish symptomatic infection."
+   },
+   {
+    "test": "MRI of the spinal cord",
+    "why": "Investigate new progressive neurological loss after spinal cord injury.",
+    "positive": "A spinal cord cavity consistent with post-traumatic syringomyelia.",
+    "changes": "Guides spinal specialist assessment."
+   },
+   {
+    "test": "Sleep study",
+    "why": "Investigate snoring, witnessed apnoeas and daytime sleepiness.",
+    "positive": "Recurrent obstructive respiratory events during sleep.",
+    "changes": "Guides sleep physician management."
+   },
+   {
+    "test": "Full blood count and ferritin",
+    "why": "Investigate unexplained fatigue or functional decline when iron deficiency is plausible.",
+    "positive": "Anaemia with low ferritin supports iron deficiency.",
+    "changes": "Prompt iron replacement and investigation of the cause."
+   },
+   {
+    "test": "Thyroid-stimulating hormone and free thyroxine",
+    "why": "Investigate fatigue or weight change suggestive of hypothyroidism.",
+    "positive": "Elevated TSH with low free thyroxine in primary overt hypothyroidism.",
+    "changes": "Supports treatment and follow-up of thyroid function."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Condition progression (e.g., increasing spasticity in CP)",
+    "features": "Increased velocity-dependent tone or spasms interfere with dressing, sleep or transfers.",
+    "discriminator": "Cerebral palsy itself is non-progressive; new worsening warrants assessment for triggers or another cause.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Increased tone or spasms on examination compared with baseline.",
+    "management": "Address the person's functional goal and reversible triggers; consider oral baclofen when appropriate, with rehabilitation input.",
+    "disposition": "GP review within 1–2 weeks; refer to rehabilitation medicine for persistent functional impact."
+   },
+   {
+    "tier": "common",
+    "condition": "Equipment failure (ill-fitting wheelchair causing pain)",
+    "features": "Pain, redness or difficulty maintaining position at the seating contact point.",
+    "discriminator": "Symptoms relate to a particular chair, cushion, posture or recent equipment change.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Focal pressure area or poor fit on seating assessment.",
+    "management": "Relieve pressure and arrange wheelchair, cushion and posture review; manage any wound.",
+    "disposition": "Urgent OT or seating review if skin is damaged; GP review within 1 week."
+   },
+   {
+    "tier": "common",
+    "condition": "Carer burnout (manifesting as patient decline)",
+    "features": "Exhaustion, interrupted sleep or inability to maintain usual support.",
+    "discriminator": "Care needs exceed available support or there is no contingency if the carer becomes unavailable.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Carer describes strain or difficulty sustaining care.",
+    "management": "With consent, arrange social work, Carer Gateway respite and disability-support review.",
+    "disposition": "GP review within 1 week; same-day social work or emergency services if immediate care or safety cannot be maintained."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Obstructive Sleep Apnoea",
+    "features": "Loud snoring, witnessed breathing pauses and unrefreshing sleep.",
+    "discriminator": "Sleep-related obstruction with daytime sleepiness.",
+    "tests": "Sleep study",
+    "expected": "Recurrent obstructive apnoeas or hypopnoeas.",
+    "management": "Arrange sleep assessment and discuss positive airway pressure if indicated.",
+    "disposition": "Refer to sleep medicine; GP review within 2–4 weeks while awaiting assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Syringomyelia (post-traumatic SCI progression)",
+    "features": "New progressive weakness, sensory change or neuropathic pain after spinal cord injury.",
+    "discriminator": "Delayed neurological deterioration below or around the previous injury level.",
+    "tests": "MRI of the spinal cord",
+    "expected": "Fluid-filled cavity within the spinal cord.",
+    "management": "Obtain spinal specialist assessment of the cavity and neurological change.",
+    "disposition": "Urgent spinal or neurosurgical referral; ED for rapid deterioration."
+   },
+   {
+    "tier": "rare",
+    "condition": "Heterotopic ossification",
+    "features": "Warmth, swelling and progressive loss of joint movement after neurological injury.",
+    "discriminator": "New restricted movement around a joint with extra-skeletal bone formation.",
+    "tests": "X-ray of the affected joint",
+    "expected": "Extra-skeletal bone around the joint; early X-rays may be normal.",
+    "management": "Protect the joint and seek rehabilitation specialist advice; avoid forceful stretching.",
+    "disposition": "Prompt rehabilitation referral; GP review within 1 week, or same-day assessment if infection is suspected."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Autonomic dysreflexia (in patients with SCI T6 or above)",
+    "features": "Sudden headache, sweating or flushing with an acute blood pressure rise.",
+    "discriminator": "Spinal cord injury at or above T6, often with a bladder or bowel trigger.",
+    "tests": "Blood pressure compared with usual baseline",
+    "expected": "Acute blood pressure elevation above baseline.",
+    "management": "Sit upright, loosen restrictive clothing, call 000 and check for an obvious blocked catheter while awaiting help.",
+    "disposition": "Emergency ambulance and ED assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Baclofen pump failure/withdrawal",
+    "features": "Abrupt rebound spasms, fever, agitation or altered mental state in a person receiving intrathecal baclofen.",
+    "discriminator": "Pump alarm, missed refill or suspected interruption of intrathecal delivery.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Acute symptoms following interrupted or suspected interrupted intrathecal baclofen delivery.",
+    "management": "Call 000 and urgently contact the treating pump service; do not rely on oral baclofen as a substitute for specialist emergency treatment.",
+    "disposition": "Emergency ambulance and hospital assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pathological fractures (silent osteoporosis)",
+    "features": "Local swelling, deformity or distress with movement after minimal or unnoticed trauma.",
+    "discriminator": "A fracture may present without typical pain in someone with impaired sensation or communication.",
+    "tests": "X-ray of the affected limb",
+    "expected": "Fracture at the site of swelling or movement-related distress.",
+    "management": "Immobilise the limb and provide appropriate analgesia.",
+    "disposition": "Same-day ED assessment; call 000 if transfer is unsafe or the person is unstable."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Urinary Tract Infection (atypical presentation in neuro-disability)",
+    "features": "New urinary symptoms, fever, malaise or increased spasticity in a compatible clinical context.",
+    "discriminator": "A new change from baseline accompanies evidence of infection; bacteriuria alone is common with catheter use.",
+    "tests": "Urine culture from an appropriately collected specimen",
+    "expected": "Pathogen growth with compatible new symptoms or signs.",
+    "management": "Treat symptomatic infection using culture results and Australian antibiotic guidance; do not routinely treat asymptomatic bacteriuria.",
+    "disposition": "Same-day assessment if systemically unwell; ED for sepsis or autonomic dysreflexia; otherwise GP review within 48 hours."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medication side effects (anticonvulsants/antispasmodics)",
+    "features": "New sedation, dizziness or weakness after starting or increasing a medicine.",
+    "discriminator": "Timing follows a dose change or addition of another sedating medicine.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "A temporal relationship between the medicine change and symptoms.",
+    "management": "Review the complete medicine list and adjust the suspected medicine with the prescriber; do not abruptly stop baclofen.",
+    "disposition": "GP review within 1 week; urgent assessment for marked sedation or breathing difficulty."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Depression",
+    "features": "Persistent low mood or loss of interest, withdrawal and reduced participation.",
+    "discriminator": "Mood or enjoyment changes extend beyond a single physical task and differ from baseline.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Clinical assessment supports a depressive disorder and establishes risk.",
+    "management": "Discuss accessible psychological support and consider antidepressant treatment when indicated.",
+    "disposition": "GP review within 1–2 weeks; same-day crisis assessment or ED for imminent suicide risk."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "baclofen",
+    "dose": "5 mg initially",
+    "route": "oral",
+    "frequency": "three times daily",
+    "duration": "Individualise and review response; taper rather than stop abruptly.",
+    "adverse": "Sedation, dizziness and weakness.",
+    "contraindications": "Hypersensitivity; use particular caution and specialist advice in significant renal impairment.",
+    "monitoring": "Review alertness, strength, renal function and functional benefit; monitor for withdrawal if doses are interrupted.",
+    "source": "Australian Medicines Handbook; verify current dosing and renal advice."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for sudden severe headache or sweating with a blood pressure rise in a person with spinal cord injury at or above T6.",
+    "Call 000 for suspected intrathecal baclofen withdrawal, severe breathing difficulty, or immediate danger from abuse or neglect.",
+    "Seek emergency assessment for rapid neurological deterioration, suspected serious fracture, sepsis or imminent suicide risk."
+   ],
+   "amber": [
+    "Arrange same-day assessment for fever with new urinary symptoms, a rapidly worsening wound, or inability to maintain safe care at home.",
+    "Arrange prompt review for new swallowing difficulty, progressive weakness, persistent skin redness, unexplained pain or missed pump appointments."
+   ],
+   "green": [
+    "Agree on a GP review date and a named contact for referral results and specialist recommendations.",
+    "Keep an accessible health summary with baseline function, medicines, equipment, communication needs and emergency contacts.",
+    "With consent, coordinate functional evidence and support needs with the person, carers, allied health and the relevant disability services."
+   ]
+  },
+  "pearls": [
+   "A specialist referral should state the clinical question, functional goals, baseline and recent change, relevant investigations, current supports and accessibility needs.",
+   "Cerebral palsy is non-progressive: investigate new deterioration rather than attributing it automatically to the underlying disability.",
+   "Consider chronic neuropathic or musculoskeletal pain, hypothyroidism and iron deficiency when function changes without an obvious cause.",
+   "New neurological symptoms in a person with Down syndrome warrant assessment for atlanto-axial instability; progressive neurological or bladder changes can also warrant assessment for tethered cord syndrome.",
+   "Assess possible abuse or neglect privately where safe, document objectively and follow applicable state or territory reporting requirements.",
+   "Do not order routine urine cultures in the absence of compatible symptoms, or assume all non-ambulatory patients require two-yearly bone density scans.",
+   "NDIS access and plan decisions depend on individual eligibility and evidence; a GP referral or care plan is not itself an access decision.",
+   "Use an age-appropriate validated functional assessment when useful; wheelchair dependence alone does not establish urgency or a PEDI-CAT risk band."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Adult or child with spinal cord injury at or above T6",
+    "ddx": "Autonomic dysreflexia (in patients with SCI T6 or above), Syringomyelia (post-traumatic SCI progression)",
+    "clue": "Compare acute blood pressure with the person's baseline; new progressive neurological loss warrants spinal assessment."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Medication side effects (anticonvulsants/antispasmodics), Pathological fractures (silent osteoporosis)",
+    "clue": "Review sedating medicines and investigate focal swelling or pain after minimal trauma."
+   }
+  ]
+ }
 }

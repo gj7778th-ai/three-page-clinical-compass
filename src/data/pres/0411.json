@@ -265,7 +265,7 @@
  ],
  "drugs": [
   {
-   "drug": "Apixaban (Eliquis)",
+   "drug": "Apixaban (apixaban)",
    "class": "DOAC (Factor Xa Inhibitor)",
    "indication": "AF stroke prevention, VTE tx",
    "dose": "5mg BD (2.5mg if age >80/wt <60/Cr >133).",
@@ -276,7 +276,7 @@
    "pbs": "PBS Authority"
   },
   {
-   "drug": "Rivaroxaban (Xarelto)",
+   "drug": "Rivaroxaban (rivaroxaban)",
    "class": "DOAC (Factor Xa Inhibitor)",
    "indication": "AF stroke prevention, VTE tx",
    "dose": "20mg daily with food (15mg if CrCl 30-49).",
@@ -287,7 +287,7 @@
    "pbs": "PBS Authority"
   },
   {
-   "drug": "Warfarin (Coumadin)",
+   "drug": "Warfarin (warfarin)",
    "class": "Vitamin K Antagonist",
    "indication": "Valvular AF, Mechanical valves",
    "dose": "Variable, titrated to INR (target 2.0-3.0).",
@@ -298,7 +298,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Dabigatran (Pradaxa)",
+   "drug": "Dabigatran (dabigatran)",
    "class": "DOAC (Direct Thrombin Inhibitor)",
    "indication": "AF, VTE",
    "dose": "110mg or 150mg BD.",
@@ -309,7 +309,7 @@
    "pbs": "PBS Authority"
   },
   {
-   "drug": "Enoxaparin (Clexane)",
+   "drug": "Enoxaparin (enoxaparin)",
    "class": "LMWH",
    "indication": "Bridging or initial VTE tx",
    "dose": "1.5mg/kg daily or 1mg/kg BD SubCut.",
@@ -349,6 +349,38 @@
   {
    "group": "Renal Impairment",
    "advice": "Dose reduce if CrCl <50. Avoid DOACs if CrCl <15 (Warfarin preferred)."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Discuss a parent’s request to stop anticoagulation with the treating paediatric haematology team; treatment duration depends on the indication and clot history. Check administration difficulties and arrange urgent assessment for significant bleeding."
+  },
+  {
+   "group": "Children",
+   "advice": "Involve the child and their parent or guardian in an age-appropriate discussion, and consult the treating specialist before changing treatment. Consider the indication, planned treatment duration, bleeding, activity restrictions and difficulties taking or monitoring the medicine."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer a confidential discussion about bleeding, adherence, sport, contraception and pregnancy where relevant. Assess the young person’s capacity to consent and involve parents or guardians appropriately, with specialist input before changing treatment."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe, shared decision-making and ask whether the patient would like an Aboriginal and Torres Strait Islander health worker or family member involved. Explore practical barriers to ongoing treatment and monitoring without assuming the reasons for wanting to stop."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use an accredited healthcare interpreter rather than relying on family to explain the indication, risks of stopping and alternatives. Check understanding and explore medicine costs, health literacy and access to blood-test monitoring."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Explore access to prescriptions, pathology and follow-up, particularly INR monitoring for warfarin. Consider telehealth or local specialist support and make a practical plan to avoid unplanned treatment gaps."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and supported decision-making, and assess capacity for this decision rather than assuming incapacity. Ask about difficulties with administration, transport, monitoring or dependence on carers."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and ask relevant questions without assuming anatomy, partners or pregnancy potential. If venous thrombosis or pregnancy is relevant, discuss how contraception or gender-affirming hormones may affect the treatment plan without assuming they must be stopped."
   }
  ],
  "patientEducation": [
@@ -574,8 +606,386 @@
   },
   {
    "topic": "Over-the-counter drugs",
-   "ask": "\"Do you use anti-inflammatory creams or tablets like Nurofen or Voltaren for aches?\"",
+   "ask": "\"Do you use anti-inflammatory creams or tablets like ibuprofen or diclofenac for aches?\"",
    "why": "NSAID use significantly increases GI bleeding risk and influences the decision to stop or continue anticoagulation."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Reason for request",
+    "q": "What makes you want to stop now, and what outcome are you hoping for?",
+    "why": "Identifies the patient's priorities and alternatives to cessation."
+   },
+   {
+    "area": "Original indication",
+    "q": "What were you told the anticoagulant was for, and which hospital or specialist started it?",
+    "why": "Allows the diagnosis and intended duration to be verified."
+   },
+   {
+    "area": "Medicine and adherence",
+    "q": "Which anticoagulant and dose do you take, when was your last dose, and have you missed any recently?",
+    "why": "Identifies treatment gaps and the immediate risk of interruption."
+   },
+   {
+    "area": "Course and duration",
+    "q": "When did you start treatment, and were you given a planned review or stop date?",
+    "why": "Determines whether the initial treatment course has been completed."
+   },
+   {
+    "area": "Clot history",
+    "q": "Have you had a DVT or pulmonary embolism before, and was there more than one episode?",
+    "why": "Recurrence and event location affect the long-term treatment decision."
+   },
+   {
+    "area": "VTE triggers",
+    "q": "Was the clot associated with surgery, injury, immobility, travel, pregnancy, hormones or cancer, and is that factor still present?",
+    "why": "Distinguishes resolved transient triggers from persistent risks."
+   },
+   {
+    "area": "AF and valve history",
+    "q": "Have you had atrial fibrillation, an ablation, a valve replacement or rheumatic valve disease?",
+    "why": "Identifies indications that may persist despite symptom improvement."
+   },
+   {
+    "area": "Bleeding",
+    "q": "Have you had nosebleeds, heavy periods, blood in urine, black stools, vomiting blood or bruising? When did it start and how severe is it?",
+    "why": "Distinguishes minor bleeding from potentially life-threatening haemorrhage."
+   },
+   {
+    "area": "Emergency symptoms",
+    "q": "Any sudden breathlessness, chest pain, coughing blood, one-sided leg swelling, severe headache, weakness, speech difficulty or recent head injury?",
+    "why": "Screens for acute thrombosis, stroke and intracranial bleeding."
+   },
+   {
+    "area": "Anaemia and cancer clues",
+    "q": "Have you developed fatigue, exertional breathlessness, weight loss, changed bowel habit or persistent abdominal pain?",
+    "why": "May identify anaemia, occult bleeding or malignancy."
+   },
+   {
+    "area": "Procedure",
+    "q": "Are you stopping for a procedure? What is it, when is it scheduled and who is performing it?",
+    "why": "Interruption and bridging depend on the procedure, drug and thrombotic risk."
+   },
+   {
+    "area": "Interacting medicines and alcohol",
+    "q": "What prescribed medicines, anti-inflammatories, supplements and alcohol do you use?",
+    "why": "Identifies modifiable bleeding risks and interactions."
+   },
+   {
+    "area": "Pregnancy and hormones",
+    "q": "Could you be pregnant, planning pregnancy or using oestrogen-containing contraception or hormone therapy?",
+    "why": "Pregnancy and hormones affect VTE risk and anticoagulant choice."
+   },
+   {
+    "area": "Impact and access",
+    "q": "How does treatment affect your work, activities, cost, access to prescriptions or blood tests, and confidence taking it?",
+    "why": "Identifies practical barriers that may be addressed without stopping."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Was the clot associated with major surgery or trauma that has resolved?",
+    "answers": [
+     {
+      "answer": "Yes; at least 3 months of treatment completed",
+      "pointsTo": "Provoked VTE",
+      "why": "A resolved major transient trigger generally supports a finite course after individual review."
+     },
+     {
+      "answer": "No clear trigger or previous VTE",
+      "pointsTo": "Unprovoked or recurrent VTE",
+      "why": "Recurrence risk may favour extended treatment."
+     }
+    ]
+   },
+   {
+    "q": "Do you have a mechanical heart valve?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Mechanical valve",
+      "why": "Long-term warfarin is generally required; interruption requires a specialist plan."
+     }
+    ]
+   },
+   {
+    "q": "Have you had black tarry stools or vomited blood?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Acute gastrointestinal bleeding",
+      "why": "Potentially life-threatening bleeding requires emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Have you had an AF ablation and been told you are now in sinus rhythm?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "AF after ablation",
+      "why": "Long-term anticoagulation decisions still depend on stroke risk, not apparent rhythm alone."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Original discharge summary, imaging and specialist correspondence",
+    "why": "Confirm the indication, clot location, valve type and intended duration.",
+    "positive": "Documented proximal DVT, PE, AF or mechanical valve.",
+    "changes": "Directs recurrence assessment and whether a finite course is appropriate."
+   },
+   {
+    "test": "FBC",
+    "why": "Assess anaemia and platelet count when bleeding or continued treatment is being considered.",
+    "positive": "Low or falling haemoglobin, or thrombocytopenia.",
+    "changes": "Prompts assessment for bleeding and affects treatment safety; severe symptomatic bleeding requires ED."
+   },
+   {
+    "test": "Creatinine and Cockcroft–Gault creatinine clearance",
+    "why": "Assess renal function for drug-specific DOAC dosing.",
+    "positive": "Reduced creatinine clearance.",
+    "changes": "May require dose adjustment, a different agent or closer monitoring according to the specific drug and indication."
+   },
+   {
+    "test": "INR for warfarin",
+    "why": "Assess current anticoagulation against the patient's indication-specific target.",
+    "positive": "INR above the prescribed target range.",
+    "changes": "Manage according to INR, bleeding and local guidance; major bleeding needs emergency treatment."
+   },
+   {
+    "test": "ECG",
+    "why": "Document rhythm when AF status is uncertain.",
+    "positive": "Irregularly irregular rhythm without discrete P waves.",
+    "changes": "Supports AF diagnosis; a sinus-rhythm ECG does not exclude paroxysmal AF or negate stroke risk."
+   },
+   {
+    "test": "Compression venous ultrasound",
+    "why": "Investigate suspected new lower-limb DVT.",
+    "positive": "Non-compressible vein containing thrombus.",
+    "changes": "Confirms DVT and guides anticoagulation and disposition."
+   },
+   {
+    "test": "Antiphospholipid antibodies",
+    "why": "Consider with haematology when APS is clinically suspected.",
+    "positive": "Persistent lupus anticoagulant, anticardiolipin or anti-beta-2-glycoprotein I antibodies on appropriately spaced testing.",
+    "changes": "May support APS diagnosis and influence anticoagulant choice; anticoagulants can interfere with lupus anticoagulant testing."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "VTE provoked by a transient risk factor",
+    "features": "DVT or PE followed surgery, trauma, prolonged travel or oestrogen exposure.",
+    "discriminator": "The trigger has resolved and there has been no prior VTE.",
+    "tests": "Review original imaging and treatment dates.",
+    "expected": "Previously documented DVT on venous ultrasound or PE on CT pulmonary angiography.",
+    "management": "After major surgery or trauma, a 3-month course is usually sufficient if the trigger has resolved; individualise for other triggers and ongoing hormone use.",
+    "disposition": "GP review before the planned end date; reassess promptly if new clot symptoms occur."
+   },
+   {
+    "tier": "common",
+    "condition": "Atrial fibrillation, including after ablation",
+    "features": "Documented paroxysmal or persistent AF, sometimes without current palpitations.",
+    "discriminator": "Stroke risk persists after successful ablation; sinus rhythm alone is not a reason to stop.",
+    "tests": "ECG and documented AF history; calculate CHA2DS2-VASc.",
+    "expected": "AF on ECG or prior documentation; score identifies stroke risk factors.",
+    "management": "If stroke risk warrants ongoing treatment, apixaban 5 mg orally twice daily is a standard adult option; check drug-specific dose-reduction criteria, renal function and interactions.",
+    "disposition": "GP review within 1–2 weeks for shared decision-making; cardiology review if considering cessation after ablation or the indication is unclear."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Bioprosthetic aortic valve replacement",
+    "features": "Prior tissue aortic valve replacement with anticoagulation started around surgery.",
+    "discriminator": "A bioprosthesis is different from a mechanical valve; other indications such as AF may independently require anticoagulation.",
+    "tests": "Operation record and cardiology correspondence.",
+    "expected": "Documentation of a bioprosthetic rather than mechanical valve.",
+    "management": "Confirm valve-specific postoperative plan and any separate indication before changing anticoagulation; do not assume aspirin is always required.",
+    "disposition": "Contact the treating cardiologist before cessation; GP review within 1–2 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Isolated distal DVT",
+    "features": "Prior thrombus confined to calf veins, with calf pain or swelling.",
+    "discriminator": "No documented extension into proximal veins.",
+    "tests": "Review diagnostic venous ultrasound.",
+    "expected": "Thrombus limited to distal calf veins.",
+    "management": "If treated, duration is individualised; a 3-month course is commonly used. Confirm extension and recurrence risks before stopping.",
+    "disposition": "GP review before the planned end of treatment; urgent assessment for new or worsening swelling."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Unprovoked or recurrent VTE",
+    "features": "DVT or PE without a clear transient trigger, or more than one VTE.",
+    "discriminator": "Recurrent unprovoked events generally carry greater recurrence risk than a single transiently provoked event.",
+    "tests": "Review previous imaging and event history.",
+    "expected": "Confirmed DVT or PE without a resolved major provoking factor, or documentation of recurrent events.",
+    "management": "Discuss extended anticoagulation against bleeding risk and patient preference; review periodically rather than assuming a fixed stop date.",
+    "disposition": "GP review within 1–2 weeks; haematology advice for complex recurrence or cessation decisions."
+   },
+   {
+    "tier": "rare",
+    "condition": "Antiphospholipid syndrome with thrombosis",
+    "features": "Prior thrombosis with persistent antiphospholipid antibodies, sometimes with pregnancy morbidity.",
+    "discriminator": "Persistent antibody positivity with a compatible clinical event supports APS; a single positive test is insufficient.",
+    "tests": "Lupus anticoagulant, anticardiolipin and anti-beta-2-glycoprotein I antibodies with specialist interpretation.",
+    "expected": "Persistent relevant antibodies on tests at least 12 weeks apart.",
+    "management": "Warfarin is generally preferred for thrombotic APS; avoid switching to a DOAC without specialist advice. INR target is individualised.",
+    "disposition": "Haematology review before changing treatment; urgent discussion if doses have been missed."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Mechanical heart valve",
+    "features": "Documented mechanical valve replacement, particularly in the mitral position.",
+    "discriminator": "A mechanical prosthesis requires long-term vitamin K antagonist therapy; a valve click is not sufficient to establish valve type.",
+    "tests": "Operation record or echocardiography and current INR.",
+    "expected": "Documented mechanical prosthesis; INR interpreted against the patient's prescribed target.",
+    "management": "Continue warfarin unless an emergency clinician directs otherwise; dose is adjusted to the valve-specific INR target. DOACs are not suitable.",
+    "disposition": "Contact cardiology or the anticoagulation service promptly before any interruption; urgent same-day advice for missed doses or a very abnormal INR."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cancer-associated VTE",
+    "features": "VTE with active cancer or cancer treatment, or symptoms suggestive of an undiagnosed cancer.",
+    "discriminator": "Active malignancy is a persistent recurrence risk; unexplained weight loss or focal symptoms warrant assessment.",
+    "tests": "Review cancer records; targeted investigations guided by symptoms and examination.",
+    "expected": "Documented active malignancy or an abnormality on a clinically indicated investigation.",
+    "management": "Treatment is often extended while cancer is active, balancing bleeding risk, interactions and patient goals.",
+    "disposition": "Discuss cessation with oncology or haematology before changing treatment; urgent referral for concerning cancer symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute gastrointestinal bleeding",
+    "features": "Haematemesis, melaena, syncope or haemodynamic compromise while anticoagulated.",
+    "discriminator": "Black tarry stool or blood in vomit suggests gastrointestinal haemorrhage rather than uncomplicated bruising.",
+    "tests": "Emergency FBC, coagulation tests and endoscopy as clinically indicated.",
+    "expected": "Falling haemoglobin or an identifiable bleeding lesion; early haemoglobin may be normal.",
+    "management": "Call 000 for significant bleeding or instability; emergency clinicians assess resuscitation, anticoagulant interruption and reversal.",
+    "disposition": "Immediate ED assessment by ambulance for major bleeding."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Iron-deficiency anaemia from occult blood loss",
+    "features": "Fatigue, pallor or exertional breathlessness attributed to the anticoagulant.",
+    "discriminator": "Low ferritin and microcytic or normocytic anaemia suggest iron deficiency; occult gastrointestinal pathology needs consideration.",
+    "tests": "FBC and ferritin; targeted gastrointestinal investigation when indicated.",
+    "expected": "Low haemoglobin and ferritin, potentially with microcytosis.",
+    "management": "Investigate and treat iron deficiency and its source rather than assuming the anticoagulant is the sole cause; reassess anticoagulation against bleeding and thrombotic risks.",
+    "disposition": "Prompt GP review; urgent gastroenterology referral if concerning features. ED for instability or significant active bleeding."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Health anxiety about anticoagulation",
+    "features": "Persistent fear of serious bleeding or repeated reassurance-seeking despite minor bruising.",
+    "discriminator": "The request is driven primarily by fear and its impact on daily life, not necessarily by a major bleeding event.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Disproportionate ongoing health concerns and associated functional impact on assessment.",
+    "management": "Acknowledge concerns, assess actual bleeding and thrombotic risk, provide shared decision support and offer psychological treatment if appropriate.",
+    "disposition": "GP review within 2–4 weeks; refer for psychological care according to severity and preference."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Alcohol-related harm",
+    "features": "Heavy alcohol use, falls, inconsistent dosing or difficulty maintaining a stable INR.",
+    "discriminator": "Alcohol exposure contributes to bleeding and adherence risk rather than being an indication for anticoagulation itself.",
+    "tests": "Clinical assessment of alcohol use; FBC and liver function tests if indicated.",
+    "expected": "Reported harmful alcohol use; liver tests may be abnormal but can be normal.",
+    "management": "Offer non-judgemental brief intervention and support to reduce alcohol-related harm; review interactions and anticoagulant monitoring.",
+    "disposition": "GP review within 1–2 weeks; offer alcohol and other drug service referral if needed."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "apixaban",
+    "dose": "5 mg; lower-dose criteria are indication-specific",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "Ongoing for AF when indicated, with periodic review",
+    "adverse": "Bleeding, bruising",
+    "contraindications": "Active clinically significant bleeding; mechanical heart valve",
+    "monitoring": "FBC, renal and liver function; review adherence and interactions",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "rivaroxaban",
+    "dose": "15 mg twice daily for 21 days, then 20 mg once daily with food",
+    "route": "oral",
+    "frequency": "As specified for initial VTE treatment",
+    "duration": "At least 3 months; subsequent duration individualised",
+    "adverse": "Bleeding, bruising",
+    "contraindications": "Active clinically significant bleeding; significant liver disease associated with coagulopathy",
+    "monitoring": "FBC and renal and liver function; review adherence and interactions",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "warfarin",
+    "dose": "Individualised to indication-specific INR target",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "According to indication; usually long term for a mechanical valve",
+    "adverse": "Bleeding; rare skin necrosis",
+    "contraindications": "Active major bleeding; pregnancy requires specialist assessment",
+    "monitoring": "INR regularly and after relevant medicine or health changes; review bleeding and interactions",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for stroke symptoms, severe sudden headache, collapse, major bleeding, or sudden breathlessness or chest pain suggestive of PE.",
+    "Seek emergency assessment after a head injury while taking an anticoagulant, even if initially well."
+   ],
+   "amber": [
+    "Seek urgent same-day assessment for new unilateral leg swelling, persistent bleeding, blood in urine, or worsening unexplained fatigue or breathlessness.",
+    "Contact the treating team promptly about missed doses when anticoagulation is needed for a mechanical valve or a recent clot."
+   ],
+   "green": [
+    "Do not change or stop treatment without an agreed plan; discuss concerns and barriers with the GP.",
+    "If cessation is agreed, document the last dose, reason, recurrence warning signs and follow-up plan.",
+    "For elective procedures, obtain a written drug-specific interruption and restart plan; bridging is not routine for DOACs."
+   ]
+  },
+  "pearls": [
+   "Confirm the original indication and treatment duration from records; patient recollection and a valve click alone may be unreliable.",
+   "HAS-BLED identifies modifiable bleeding risks and supports review; it is not a stand-alone reason to withhold anticoagulation.",
+   "AF stroke-risk scores require careful interpretation, including the role of female sex; do not apply a single threshold without clinical context.",
+   "Ablation or a sinus-rhythm ECG does not by itself justify stopping anticoagulation in someone with AF and ongoing stroke risk.",
+   "D-dimer after cessation is not a routine stand-alone decision test for all patients with unprovoked VTE.",
+   "Routine compression stockings for two years are not required to prevent post-thrombotic syndrome; consider compression for symptoms.",
+   "DOAC dosing depends on the specific drug, indication and renal function; do not apply one renal dose rule to all agents.",
+   "Aspirin is not an equivalent substitute for anticoagulation for AF stroke prevention."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Adult woman using oestrogen",
+   "ddx": "Provoked VTE (Oestrogen/Travel)",
+   "clue": "Ask about oestrogen-containing contraception or hormone therapy and whether exposure has stopped; review recurrence risk before stopping anticoagulation.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Mechanical Mitral Valve",
+   "clue": "Do not stop anticoagulation without urgent specialist advice; pregnancy changes anticoagulant choice and dosing.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Unprovoked VTE (First event)",
+   "clue": "Review bleeding and recurrence risks and assess for malignancy using history, examination and appropriate screening.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller",
+   "ddx": "Provoked VTE (Oestrogen/Travel)",
+   "clue": "Clarify whether prolonged travel preceded the clot and assess whether it was a sufficient transient provoking factor.",
+   "kind": "age-sex"
   }
  ]
 }

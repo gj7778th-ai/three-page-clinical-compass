@@ -315,7 +315,7 @@
    "pbs": "NP (Special access only)"
   },
   {
-   "drug": "Cephalexin (Keflex)",
+   "drug": "Cephalexin (cefalexin)",
    "class": "Cephalosporin",
    "indication": "Secondary bacterial infection (Impetigo)",
    "dose": "Adult: 500mg BD. Child: 12.5mg/kg BD for 5 days.",
@@ -343,6 +343,26 @@
   {
    "group": "Aboriginal & Torres Strait Islander",
    "advice": "Ensure culturally appropriate resources (e.g., visual brochures). Consider housing density and treat all household members."
+  },
+  {
+   "group": "Children",
+   "advice": "Confirm infestation by finding live lice with a fine-toothed comb. Check household and close contacts, but treat only those with live lice."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer a confidential discussion and assess the adolescent’s capacity to consent. Address embarrassment and explain that head lice are not a sign of poor hygiene."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and translated or visual instructions for treatment and combing. Discuss hair-care practices respectfully and agree on a practical approach."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Check access to a suitable lice comb and treatment, and discuss how to obtain supplies. Provide clear instructions for checking and repeating treatment according to the product directions."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt treatment to sensory, mobility or communication needs and seek the person’s consent. With permission, involve a support person if assistance with combing or treatment is needed."
   }
  ],
  "patientEducation": [
@@ -494,5 +514,428 @@
    "ruleOut": "Clinical exam for fever, rigors, and rapidly spreading erythema."
   }
  ],
- "drugSexHistory": []
+ "drugSexHistory": [
+  {
+   "topic": "Previous treatments and medicines",
+   "ask": "\"What lice treatments have you tried, how were they applied, and did you repeat them? What medicines are you taking?\" Why: Incomplete application, reinfestation or resistance can explain persistent live lice.",
+   "management": "Check the active ingredient and product instructions; confirm live lice before retreating. Consider wet combing or a different treatment if correctly used treatment fails."
+  },
+  {
+   "topic": "Allergies and scalp sensitivity",
+   "ask": "\"Have you reacted to lice treatments, insecticides, chrysanthemums or other products? Is your scalp broken or irritated?\" Why: Treatments can cause irritation or hypersensitivity.",
+   "management": "Avoid the implicated product after a significant reaction; consider conditioner and fine-toothed combing."
+  },
+  {
+   "topic": "Pregnancy, breastfeeding and young children",
+   "ask": "\"Are you pregnant or breastfeeding, or is an infant or young child also affected?\" Why: Treatment suitability and age restrictions vary by formulation.",
+   "management": "Offer wet combing and check product-specific advice before using a pediculicide; seek pharmacist or specialist advice when uncertain."
+  },
+  {
+   "topic": "Home remedies and substance exposure",
+   "ask": "\"Have you put any oils, essential oils, household chemicals or animal treatments on the scalp?\" Why: Some products can irritate, poison or burn.",
+   "management": "Advise against kerosene, petrol, household insecticides and animal products. For suspected poisoning, contact the Poisons Information Centre on 13 11 26."
+  },
+  {
+   "topic": "Sexual contact and pubic lice",
+   "ask": "\"Have you noticed lice or itching in the pubic area or eyelashes? If relevant, have any recent sexual partners had similar symptoms?\" Why: Head lice are usually spread by head-to-head contact and do not themselves indicate an STI; pubic lice may be sexually transmitted.",
+   "management": "If pubic lice are suspected, examine with consent, offer appropriate STI screening and partner notification, and arrange suitable treatment. Eyelash infestation requires specific management."
+  },
+  {
+   "topic": "Children and safeguarding",
+   "ask": "\"Where else has the child been itchy, and who has had close contact with them?\" Why: Pubic lice in a child warrant careful assessment; head lice alone are not evidence of abuse or neglect.",
+   "management": "Use a sensitive, developmentally appropriate assessment. If pubic lice or other safeguarding concerns are identified, seek paediatric advice and follow local child-protection and mandatory-reporting requirements."
+  }
+ ],
+ "aiDrafted": [
+  "drugSexHistory",
+  "specialPopulations",
+  "template"
+ ],
+ "review": "AI-drafted, unreviewed",
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Head lice, Tinea capitis",
+   "clue": "Close head-to-head contact favours lice; scaling with broken hairs or patchy alopecia warrants fungal testing.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Infant",
+   "ddx": "Head lice, Dandruff / seborrhoeic dermatitis",
+   "clue": "Cradle cap can mimic lice-related scale; confirm live lice and check product age restrictions before treatment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "People with relevant sexual exposure",
+   "ddx": "Pubic lice",
+   "clue": "Pubic or eyelash itching warrants a consent-based examination and, if pubic lice are confirmed, consideration of STI testing and partner notification.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Have you seen a moving insect on the scalp or in a lice comb?",
+    "answers": [
+     {
+      "answer": "A live, crawling louse was found",
+      "pointsTo": "Head lice",
+      "why": "A live louse confirms active infestation."
+     },
+     {
+      "answer": "Only attached eggs or white specks were found",
+      "pointsTo": "Hair casts / pseudonits",
+      "why": "Eggs alone do not establish active infestation; hair casts can mimic nits."
+     }
+    ]
+   },
+   {
+    "q": "Do the white particles slide off the hair or stay firmly attached?",
+    "answers": [
+     {
+      "answer": "They slide along the shaft",
+      "pointsTo": "Hair casts / pseudonits",
+      "why": "Keratin casts move along the hair shaft."
+     },
+     {
+      "answer": "They are loose flakes on the scalp",
+      "pointsTo": "Dandruff / seborrhoeic dermatitis",
+      "why": "Scalp scale is not glued to individual hairs."
+     }
+    ]
+   },
+   {
+    "q": "Is there patchy hair loss or a tender, swollen scalp area?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Tinea capitis",
+      "why": "Broken hairs, alopecia and a boggy inflammatory plaque suggest scalp fungal infection."
+     }
+    ]
+   },
+   {
+    "q": "Is there crusting, pain, spreading redness or fever?",
+    "answers": [
+     {
+      "answer": "Honey-coloured crusting",
+      "pointsTo": "Impetigo",
+      "why": "Characteristic crusts suggest superficial bacterial infection."
+     },
+     {
+      "answer": "Rapidly spreading redness with fever or systemic illness",
+      "pointsTo": "Secondary bacterial sepsis",
+      "why": "Infected skin with systemic deterioration needs emergency assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Conditioner and fine-toothed wet combing",
+    "why": "Detect active head lice when visual inspection is inconclusive.",
+    "positive": "A live, crawling louse is recovered on the comb or tissue.",
+    "changes": "Treat active infestation and check close contacts; nits alone do not confirm active lice."
+   },
+   {
+    "test": "Fungal microscopy and culture of scalp scale and affected hairs",
+    "why": "Confirm suspected tinea capitis and identify the organism.",
+    "positive": "Fungal elements on microscopy or a dermatophyte on culture.",
+    "changes": "Supports systemic antifungal treatment; do not delay assessment for a kerion while awaiting results."
+   },
+   {
+    "test": "Skin swab for microscopy, culture and susceptibility",
+    "why": "Consider for extensive, recurrent or treatment-resistant impetigo.",
+    "positive": "Growth of a relevant pathogen, commonly Staphylococcus aureus or Streptococcus pyogenes.",
+    "changes": "Guides antibiotic choice if empirical treatment fails or resistance is identified."
+   },
+   {
+    "test": "Examination of hair, clothing seams or a specimen with magnification",
+    "why": "Distinguish lice, eggs, hair casts and incidental insects when identification is uncertain.",
+    "positive": "A characteristic louse or egg is identified, or a freely sliding keratin cast is seen.",
+    "changes": "Directs treatment to the identified cause and avoids unnecessary pediculicides."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Head lice",
+    "features": "Scalp itch or crawling sensation, often behind the ears or at the nape; infestation may be asymptomatic.",
+    "discriminator": "A live louse moves through scalp hair; attached eggs alone do not prove active infestation.",
+    "tests": "Conditioner and fine-toothed wet combing.",
+    "expected": "A live, crawling head louse.",
+    "management": "Use conditioner and fine-toothed combing every 2–3 days for 2 weeks, or a suitable pediculicide such as dimeticone according to the specific product directions. Check close contacts and treat only those with live lice.",
+    "disposition": "Return to school after the first treatment, subject to local rules. GP review if live lice persist after a correctly completed course."
+   },
+   {
+    "tier": "common",
+    "condition": "Dandruff / seborrhoeic dermatitis",
+    "features": "Itchy scalp with diffuse white or yellow greasy scale, sometimes involving eyebrows or sides of the nose.",
+    "discriminator": "Flakes brush away easily rather than remaining glued to a hair shaft.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Greasy or dry scalp scale in a typical distribution.",
+    "management": "Ketoconazole 2% shampoo twice weekly for 2–4 weeks; follow product directions.",
+    "disposition": "GP review in 2–4 weeks if not improving."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hair casts / pseudonits",
+    "features": "White cylindrical keratin sleeves encircle individual hairs.",
+    "discriminator": "Casts slide along the hair shaft; louse eggs are firmly attached.",
+    "tests": "Clinical examination with magnification if needed.",
+    "expected": "Freely sliding sleeves around the hair shaft.",
+    "management": "Reassure; gently remove casts and address any associated scalp inflammation.",
+    "disposition": "GP review if persistent or diagnosis remains uncertain."
+   },
+   {
+    "tier": "common",
+    "condition": "Atopic dermatitis",
+    "features": "Itchy, inflamed scalp with a history of recurrent eczema or other atopic disease.",
+    "discriminator": "Eczematous patches and excoriations rather than attached eggs or moving lice.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Eczematous inflammation in a compatible distribution.",
+    "management": "Use a fragrance-free emollient and hydrocortisone 1% thinly to inflamed skin twice daily for up to 7 days.",
+    "disposition": "GP review in 1–2 weeks if not settling; consider dermatology referral for persistent disease."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Tinea capitis",
+    "features": "Scalp scaling with broken hairs or patchy alopecia; a kerion is boggy and inflamed.",
+    "discriminator": "Broken hairs and focal hair loss are more suggestive than isolated itch.",
+    "tests": "Fungal microscopy and culture of scalp scale and affected hairs.",
+    "expected": "Fungal elements or dermatophyte growth.",
+    "management": "Arrange systemic antifungal treatment; shampoo alone is insufficient. Check the organism, age and interactions when selecting treatment.",
+    "disposition": "GP review promptly; urgent dermatology or paediatric advice for kerion because of scarring risk."
+   },
+   {
+    "tier": "common",
+    "condition": "Impetigo",
+    "features": "Superficial erosions with honey-coloured crusts, sometimes over scratched scalp.",
+    "discriminator": "Adherent golden crust over an erosion.",
+    "tests": "Clinical diagnosis – no routine investigations required; swab if extensive, recurrent or not responding.",
+    "expected": "Typical crusting; swab may grow Staphylococcus aureus or Streptococcus pyogenes.",
+    "management": "Clean lesions gently. For extensive infection, an adult option is cefalexin 500 mg orally twice daily for 5 days; check allergy and local guidance.",
+    "disposition": "GP review within 48 hours if worsening or not improving; same-day assessment for spreading redness or fever."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Psoriasis",
+    "features": "Well-demarcated erythematous scalp plaques with thick silvery scale, sometimes extending beyond the hairline.",
+    "discriminator": "Thick, sharply bordered plaques; look for nail pitting or plaques on elbows and knees.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Characteristic plaques and scale.",
+    "management": "Use a scalp emollient or scale-softening preparation and an appropriate topical corticosteroid scalp formulation.",
+    "disposition": "GP review in 2–4 weeks; refer to dermatology if severe or treatment-resistant."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Psychogenic itch / delusional parasitosis",
+    "features": "Persistent crawling or infestation concern despite repeated negative examinations; skin may show self-inflicted excoriations.",
+    "discriminator": "No parasite is identified on careful examination or specimen assessment; consider medical and substance-related causes before attributing symptoms to a psychiatric disorder.",
+    "tests": "Targeted examination and investigations guided by associated symptoms and medication or substance history.",
+    "expected": "No lice or other parasites identified on appropriate examination.",
+    "management": "Validate distress, avoid repeated unnecessary insecticide use, and assess sleep, mental health and relevant medical causes.",
+    "disposition": "Arrange regular GP follow-up; offer dermatology or mental health referral according to findings and patient agreement."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Piesmatidae or other non-parasitic insects trapped in hair",
+    "features": "An incidental small insect is found in the hair, often after outdoor exposure.",
+    "discriminator": "Specimen morphology is inconsistent with a human louse; no active scalp infestation is found.",
+    "tests": "Examine the specimen with magnification or seek expert identification.",
+    "expected": "An insect other than a human louse.",
+    "management": "Remove the insect and reassure; pediculicide is not indicated for an incidental non-parasitic insect.",
+    "disposition": "GP review if symptoms persist or identification remains uncertain."
+   },
+   {
+    "tier": "rare",
+    "condition": "Body lice",
+    "features": "Itching and scratch marks mainly on the trunk or waist, especially where clothing contacts skin.",
+    "discriminator": "Lice and eggs are usually found in clothing seams rather than scalp hair.",
+    "tests": "Inspect clothing seams and affected skin.",
+    "expected": "Lice or eggs in clothing seams.",
+    "management": "Bathing and laundering or replacing infested clothing and bedding; address access to clean clothing and washing facilities.",
+    "disposition": "GP review if symptoms persist; involve appropriate housing or outreach support with consent."
+   },
+   {
+    "tier": "rare",
+    "condition": "Pubic lice",
+    "features": "Itching and lice or eggs in coarse pubic hair; occasionally eyelashes are affected.",
+    "discriminator": "Crab-shaped lice in pubic hair or eyelashes rather than typical scalp lice.",
+    "tests": "Examine affected hair with consent, using magnification if needed.",
+    "expected": "Characteristic lice or attached eggs in affected hair.",
+    "management": "Use a suitable pubic-lice treatment according to product directions; offer STI testing and partner notification when sexually acquired. Do not apply scalp pediculicide to eyelashes.",
+    "disposition": "Prompt GP or sexual health review; seek prompt eye specialist advice for eyelash involvement. In a child, seek paediatric and safeguarding advice."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Secondary bacterial sepsis",
+    "features": "Systemic illness with fever or rigors and a painful, spreading infected scalp lesion.",
+    "discriminator": "Rapid deterioration, altered mental state, hypotension or other signs of systemic compromise.",
+    "tests": "Urgent clinical assessment; ED blood cultures and other sepsis investigations as indicated.",
+    "expected": "Systemic compromise with evidence of infection; blood cultures may identify a pathogen.",
+    "management": "Call 000 for suspected sepsis with systemic compromise; urgent hospital treatment including intravenous antibiotics and fluids as indicated.",
+    "disposition": "Immediate ED transfer by ambulance when severely unwell."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Dimeticone",
+    "dose": "Apply enough to cover scalp and hair; use the concentration and application time specified for the product.",
+    "route": "Topical",
+    "frequency": "Repeat according to product directions, commonly after 7 days.",
+    "duration": "Product-dependent course",
+    "adverse": "Scalp irritation; hair may feel oily.",
+    "contraindications": "Hypersensitivity to ingredients; check product-specific age restrictions.",
+    "monitoring": "Check for live lice after treatment and investigate persistent live lice after the completed course.",
+    "source": "Australian Medicines Handbook; product information"
+   },
+   {
+    "drug": "Ketoconazole",
+    "dose": "2% shampoo applied to the scalp according to product directions.",
+    "route": "Topical",
+    "frequency": "Twice weekly",
+    "duration": "2–4 weeks",
+    "adverse": "Scalp irritation or altered hair texture.",
+    "contraindications": "Hypersensitivity to ingredients.",
+    "monitoring": "Scalp scale and itch.",
+    "source": "Australian Medicines Handbook; product information"
+   },
+   {
+    "drug": "Hydrocortisone",
+    "dose": "1% preparation, applied thinly to affected skin.",
+    "route": "Topical",
+    "frequency": "Twice daily",
+    "duration": "Up to 7 days",
+    "adverse": "Local irritation; skin thinning with prolonged use.",
+    "contraindications": "Hypersensitivity; avoid use on untreated infected skin.",
+    "monitoring": "Inflammation and signs of infection.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Cefalexin",
+    "dose": "500 mg for adults with extensive impetigo.",
+    "route": "Oral",
+    "frequency": "Twice daily",
+    "duration": "5 days",
+    "adverse": "Nausea, diarrhoea and rash.",
+    "contraindications": "Serious immediate hypersensitivity to cefalexin or relevant beta-lactams; assess allergy history.",
+    "monitoring": "Clinical improvement, allergy symptoms and renal function when relevant.",
+    "source": "Therapeutic Guidelines: Antibiotic; Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe illness, confusion, collapse or rapidly spreading painful scalp redness with systemic compromise.",
+    "Seek urgent assessment for a boggy, tender scalp swelling with hair loss, which may be a kerion."
+   ],
+   "amber": [
+    "Seek same-day assessment for fever, spreading redness, increasing pain or pus.",
+    "Arrange review if live lice remain after a correctly completed treatment course, or if the diagnosis is uncertain.",
+    "Seek prompt assessment for suspected lice on the eyelashes."
+   ],
+   "green": [
+    "Itch and attached empty eggs can persist after successful treatment; neither alone proves treatment failure.",
+    "Check close contacts and treat those with live lice at the same time.",
+    "Follow the chosen product's instructions, including its repeat-treatment schedule."
+   ]
+  },
+  "pearls": [
+   "Lice crawl; they do not jump or fly. Infestation is not a sign of poor hygiene.",
+   "Conditioner helps immobilise lice for combing; it is not necessary to disinfect the entire home.",
+   "Live lice after treatment may reflect missed applications, reinfestation or resistance; confirm the cause before switching treatment.",
+   "School return rules vary by jurisdiction; generally a child can return after the first treatment.",
+   "Avoid petrol, kerosene, household insecticides and animal treatments on the scalp. For suspected poisoning call 13 11 26."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Head lice, Tinea capitis",
+    "clue": "Close head-to-head contact favours lice; scaling with broken hairs or patchy alopecia warrants fungal testing."
+   },
+   {
+    "variant": "Infant",
+    "ddx": "Head lice, Dandruff / seborrhoeic dermatitis",
+    "clue": "Cradle cap can mimic lice-related scale; confirm live lice and check product age restrictions before treatment."
+   },
+   {
+    "variant": "People with relevant sexual exposure",
+    "ddx": "Pubic lice",
+    "clue": "Pubic or eyelash itching warrants a consent-based examination and, if pubic lice are confirmed, consideration of STI testing and partner notification."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the itching or concern about lice begin, and has it been continuous or recurrent?",
+    "why": "Establishes the course and whether recurrence followed treatment."
+   },
+   {
+    "area": "Evidence of infestation",
+    "q": "Have you seen a live insect moving, or only eggs or white specks? Where and when were they seen?",
+    "why": "Live lice distinguish active infestation from residual nits or debris."
+   },
+   {
+    "area": "Symptom character",
+    "q": "Is there itching, a crawling sensation, tenderness or no symptom at all?",
+    "why": "Infestation can be asymptomatic; tenderness suggests another process or complication."
+   },
+   {
+    "area": "Distribution",
+    "q": "Where is the scalp affected: behind the ears, at the nape, or in a patch? Is there itch elsewhere?",
+    "why": "Distribution helps distinguish head lice from scalp disease or lice in other sites."
+   },
+   {
+    "area": "Scale and hair",
+    "q": "Do the specks brush off or slide along hairs, and have you noticed broken hairs or bald patches?",
+    "why": "Sliding casts or loose scale differ from attached eggs; hair loss suggests tinea."
+   },
+   {
+    "area": "Inflammation and red flags",
+    "q": "Is there pain, weeping, yellow crust, rapidly spreading redness, fever or a swollen tender scalp area?",
+    "why": "Identifies infection, systemic illness or a possible kerion."
+   },
+   {
+    "area": "Contacts",
+    "q": "Has anyone in the household, school, childcare or another close-contact setting had confirmed live lice?",
+    "why": "Direct head-to-head exposure supports infestation and guides contact checks."
+   },
+   {
+    "area": "Previous treatment",
+    "q": "Which treatments have you tried, when, how much did you apply, and did you repeat them as directed?",
+    "why": "Incorrect application or a missed repeat can explain persistent live lice."
+   },
+   {
+    "area": "Combing and reassessment",
+    "q": "Have you used conditioner and a fine-toothed comb, and were live lice found after treatment?",
+    "why": "Confirms whether there is ongoing infestation rather than residual itch or nits."
+   },
+   {
+    "area": "Reinfestation",
+    "q": "Were close contacts checked and any people with live lice treated at the same time?",
+    "why": "Untreated affected contacts can cause reinfestation."
+   },
+   {
+    "area": "Skin and hair products",
+    "q": "Have you used hair dyes, new shampoos, essential oils, household chemicals or animal treatments on the scalp?",
+    "why": "Exposures can cause dermatitis or poisoning and may mimic persistent infestation."
+   },
+   {
+    "area": "Allergy and treatment suitability",
+    "q": "Have you reacted to a lice product or its ingredients, and is the affected person pregnant, breastfeeding or an infant?",
+    "why": "Safety and age restrictions vary by formulation."
+   },
+   {
+    "area": "Other hair sites and sexual exposure",
+    "q": "Is there itching or are there lice in pubic hair or eyelashes? If relevant, has a sexual partner had similar symptoms?",
+    "why": "Pubic lice need site-specific care and may warrant STI and partner assessment."
+   },
+   {
+    "area": "Impact and practical needs",
+    "q": "How is this affecting sleep, school, work or wellbeing, and can you access a suitable comb and complete the treatment?",
+    "why": "Identifies distress and practical barriers to effective treatment."
+   }
+  ]
+ }
 }

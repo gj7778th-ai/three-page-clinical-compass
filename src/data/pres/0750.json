@@ -243,7 +243,7 @@
   },
   {
    "condition": "Insomnia (Behavioural)",
-   "medicines": "Melatonin 2mg PR (Circadin) 1-2 hours before bed.",
+   "medicines": "Melatonin 2mg PR (melatonin MR) 1-2 hours before bed.",
    "sideEffects": "Drowsiness next day, irritability.",
    "contraindications": "Autoimmune disease (relative).",
    "monitoring": "Sleep hygiene adherence review."
@@ -280,7 +280,7 @@
    "pbs": "General"
   },
   {
-   "drug": "Varenicline (Champix)",
+   "drug": "Varenicline (varenicline)",
    "class": "Nicotinic receptor partial agonist",
    "indication": "Smoking cessation",
    "dose": "1mg PO BD (after titration)",
@@ -313,7 +313,7 @@
    "pbs": "General"
   },
   {
-   "drug": "Semaglutide (Wegovy)",
+   "drug": "Semaglutide (semaglutide)",
    "class": "GLP-1 RA",
    "indication": "Weight management",
    "dose": "0.25mg-2.4mg SC weekly",
@@ -353,6 +353,38 @@
   {
    "group": "Peri-menopausal Women",
    "detail": "Bone health (calcium/exercise) and increased CVD risk tracking post-menopause."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Develop the plan with parents or carers, focusing on growth, feeding, immunisations, safe sleep and developmental surveillance. Consider family wellbeing and access to child health services."
+  },
+  {
+   "group": "Children",
+   "advice": "Include growth and development, immunisations, sleep, physical activity, nutrition and oral health. Involve the child in decisions as developmentally appropriate and obtain consent from a parent or authorised guardian."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer confidential time to discuss mental health, sleep, substance use, sexual health and relationships. Assess the young person’s capacity to consent and explain the limits of confidentiality."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Ask about pregnancy plans or breastfeeding and tailor nutrition, physical activity, immunisation and medicine reviews accordingly. Discuss folate before conception and assess pregnancy-related risks or previous complications."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and ask about the person’s health priorities, migration history and previous access to care. Tailor screening and catch-up immunisations to their history, country of origin and documented records."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Agree on a plan that accounts for travel, cost and access to preventive services, pathology and specialists. Use telehealth and local services where suitable, with arrangements for follow-up and urgent care."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about communication, accessibility and support needs, and offer supported decision-making without assuming incapacity. Tailor prevention and screening to the person’s goals, functional needs and barriers to care."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person’s stated name, pronouns and terms for their body, and avoid assumptions about partners or practices. Tailor screening to organs present and individual risks, including any relevant effects of gender-affirming treatment."
   }
  ],
  "patientEducation": [
@@ -631,5 +663,465 @@
    "ask": "How much time do you spend sitting on an average day? We now know this is a risk factor independent of exercise.",
    "why": "Drives metabolic syndrome and insulin resistance."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Aboriginal and Torres Strait Islander people",
+   "ddx": "Metabolic syndrome, Diabetes mellitus, Early-stage chronic kidney disease",
+   "clue": "Offer culturally safe preventive care; assess CVD risk from age 30 and consider kidney and diabetes risk.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Post-menopause",
+   "ddx": "Osteopenia / osteoporosis",
+   "clue": "Ask about fragility fractures and height loss; assess whether DXA is indicated.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Osteopenia / osteoporosis, Early-stage chronic kidney disease",
+   "clue": "Assess falls, fracture history, kidney function when indicated and medicine burden.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman with heavy menstrual bleeding",
+   "ddx": "Iron deficiency / anaemia",
+   "clue": "Ask about menstrual blood loss and check FBC and ferritin if symptomatic or otherwise indicated.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy or planning pregnancy",
+   "ddx": "Iron deficiency / anaemia, Subclinical hypothyroidism",
+   "clue": "Review pregnancy-specific testing and avoid statins and angiotensin receptor blockers in pregnancy.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What matters most to you about your long-term health?",
+    "answers": [
+     {
+      "answer": "A specific goal or concern",
+      "pointsTo": "Shared preventive plan",
+      "why": "Choose achievable priorities before ordering tests."
+     }
+    ]
+   },
+   {
+    "q": "Has a close relative had early heart disease or very high cholesterol?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Familial hypercholesterolaemia",
+      "why": "Premature vascular disease or markedly raised LDL cholesterol warrants assessment."
+     }
+    ]
+   },
+   {
+    "q": "Do you snore loudly or has anyone noticed pauses in your breathing?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Obstructive sleep apnoea",
+      "why": "Witnessed apnoeas support a sleep study."
+     }
+    ]
+   },
+   {
+    "q": "Have you had bleeding, a persistent change in bowel habit or unexplained weight loss?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Colorectal cancer",
+      "why": "Symptoms require diagnostic assessment rather than screening."
+     }
+    ]
+   },
+   {
+    "q": "Have your periods changed, or have you had hot flushes or night sweats?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Menopause",
+      "why": "Menopausal symptoms and bone-health needs may affect the plan."
+     }
+    ]
+   },
+   {
+    "q": "Have low mood, loss of interest or worry affected your daily life?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Depression or generalised anxiety disorder",
+      "why": "Assess symptoms, functioning and safety rather than relying on a screening score alone."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Goals",
+    "q": "What prompted you to seek a plan now, and what would you most like to improve?",
+    "why": "Establishs priorities and motivation."
+   },
+   {
+    "area": "Course and impact",
+    "q": "Have your energy, weight, fitness or ability to do usual activities changed, and over what period?",
+    "why": "Distinguishes a preventive request from a new clinical problem."
+   },
+   {
+    "area": "Cardiovascular symptoms",
+    "q": "Do you get chest pressure, breathlessness, palpitations or faintness, especially with exertion?",
+    "why": "Symptoms may need assessment before an exercise programme."
+   },
+   {
+    "area": "Personal and family history",
+    "q": "Have you or close relatives had diabetes, kidney disease, high cholesterol, early heart disease, fractures or cancer; at what age?",
+    "why": "Guides risk assessment and possible inherited-condition testing."
+   },
+   {
+    "area": "Smoking and vaping",
+    "q": "Do you smoke or vape now or previously, how much and for how long, and would you like help to stop?",
+    "why": "Quantifies exposure and readiness for support."
+   },
+   {
+    "area": "Alcohol and other drugs",
+    "q": "How many standard drinks do you have on a typical day and week, and do you use other substances?",
+    "why": "Identifies potentially harmful use and support needs."
+   },
+   {
+    "area": "Nutrition",
+    "q": "What do you usually eat and drink, including vegetables, fruit, salt and sugary drinks; are cost or food access barriers?",
+    "why": "Identifies practical, individual dietary changes."
+   },
+   {
+    "area": "Activity",
+    "q": "What activity and strength exercise do you do, how much time do you spend sitting, and what limits activity?",
+    "why": "Helps agree on a safe, feasible starting point."
+   },
+   {
+    "area": "Sleep",
+    "q": "How well do you sleep; do you snore, wake choking, have witnessed breathing pauses or feel sleepy while driving?",
+    "why": "Identifies possible sleep apnoea and immediate driving risk."
+   },
+   {
+    "area": "Mental health",
+    "q": "Over the past few weeks, have mood, enjoyment, anxiety or stress changed your functioning; have you had thoughts of harming yourself?",
+    "why": "Identifies mental health needs and urgency."
+   },
+   {
+    "area": "Cancer symptoms and screening",
+    "q": "Any bleeding, persistent bowel change, new breast or skin change, or unexplained weight loss; when were your last screening tests?",
+    "why": "Separates diagnostic investigation from routine screening."
+   },
+   {
+    "area": "Medicines and prevention",
+    "q": "What prescribed medicines, supplements and vaccines have you had, and have you had adverse effects?",
+    "why": "Supports medication review and individualised immunisation."
+   },
+   {
+    "area": "Life stage and sexual health",
+    "q": "Could you be pregnant, planning pregnancy or breastfeeding; are there menstrual, menopausal or sexual health concerns you would like to discuss?",
+    "why": "Changes prevention, testing and medicine choices."
+   },
+   {
+    "area": "Access and preferences",
+    "q": "What work, caring, financial, cultural, language or transport factors might affect your plan, and what support would help?",
+    "why": "Makes the agreed plan accessible and sustainable."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Blood pressure and Australian CVD Risk Calculator",
+    "why": "Estimate five-year primary prevention risk in eligible adults using BP, lipids and clinical history.",
+    "positive": "Intermediate risk 5–9% or high risk 10% or greater; some conditions confer high risk without calculation.",
+    "changes": "Discuss lifestyle and, when indicated, lipid- and BP-lowering treatment; assess established CVD separately."
+   },
+   {
+    "test": "Lipids",
+    "why": "Support CVD risk estimation and identify markedly elevated LDL cholesterol or possible familial hypercholesterolaemia.",
+    "positive": "Markedly elevated LDL cholesterol, especially with premature family CVD.",
+    "changes": "Assess for familial hypercholesterolaemia and discuss statin treatment according to risk."
+   },
+   {
+    "test": "AUSDRISK followed by HbA1c or fasting glucose when indicated",
+    "why": "Target diabetes testing to age and risk.",
+    "positive": "HbA1c at least 6.5% or fasting plasma glucose at least 7.0 mmol/L; confirm on another day if asymptomatic.",
+    "changes": "Diagnose and treat diabetes after appropriate confirmation; symptomatic hyperglycaemia may need urgent assessment."
+   },
+   {
+    "test": "eGFR and urine albumin-to-creatinine ratio",
+    "why": "Assess kidney disease when risk factors such as diabetes or hypertension are present.",
+    "positive": "Reduced eGFR or increased albuminuria persisting for at least three months.",
+    "changes": "Stage CKD, address cardiovascular and renal risk and consider referral."
+   },
+   {
+    "test": "National cancer screening and immunisation record review",
+    "why": "Offer programmes and vaccines appropriate to age, organs present and individual risk.",
+    "positive": "An overdue screening test or vaccine, or a positive screening result.",
+    "changes": "Arrange catch-up or diagnostic follow-up; do not use screening tests to investigate symptoms."
+   },
+   {
+    "test": "Targeted FBC, ferritin, TSH or other tests",
+    "why": "Investigate specific symptoms, signs or risk factors rather than ordering a universal wellness panel.",
+    "positive": "For example, low haemoglobin with low ferritin, or elevated TSH with normal free T4.",
+    "changes": "Investigate and manage the identified condition."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Metabolic syndrome",
+    "features": "Central adiposity with a cluster of raised BP, glucose and triglycerides or low HDL cholesterol.",
+    "discriminator": "Several metabolic abnormalities occur together rather than an isolated measurement.",
+    "tests": "Waist circumference, BP, lipid profile and fasting glucose or HbA1c.",
+    "expected": "Central adiposity plus a combination of raised BP, dysglycaemia and characteristic lipid abnormalities.",
+    "management": "Agree on feasible nutrition, activity and weight goals; treat individual risk factors according to CVD risk.",
+    "disposition": "GP review of results in 1–2 weeks and goals in approximately 3 months."
+   },
+   {
+    "tier": "common",
+    "condition": "Iron deficiency / anaemia",
+    "features": "Fatigue, reduced exercise tolerance, pallor or restless legs; heavy menstrual bleeding may be a clue.",
+    "discriminator": "Low ferritin supports iron deficiency; identify the source rather than attributing it to diet alone.",
+    "tests": "FBC and ferritin; investigate blood loss or malabsorption according to history.",
+    "expected": "Low ferritin, with or without low haemoglobin and microcytosis.",
+    "management": "Offer oral iron and treat the cause; investigate gastrointestinal blood loss when indicated.",
+    "disposition": "GP review in 2–4 weeks; urgent assessment for severe symptomatic anaemia or active bleeding."
+   },
+   {
+    "tier": "common",
+    "condition": "Subclinical hypothyroidism",
+    "features": "Often asymptomatic; may be found during investigation of fatigue, cold intolerance or weight change.",
+    "discriminator": "Elevated TSH with normal free T4 distinguishes it from overt hypothyroidism.",
+    "tests": "TSH and free T4; repeat to confirm persistence and consider thyroid antibodies.",
+    "expected": "Persistently elevated TSH with free T4 in the reference range.",
+    "management": "Consider treatment according to TSH, symptoms, age and pregnancy context; many patients can be monitored.",
+    "disposition": "GP review of repeat results and ongoing thyroid function; seek endocrine advice when uncertain or in pregnancy."
+   },
+   {
+    "tier": "common",
+    "condition": "Vitamin D deficiency",
+    "features": "Often asymptomatic; risk increases with limited sun exposure, malabsorption or deeply pigmented skin.",
+    "discriminator": "Test people with relevant risk factors or suggestive bone or muscle symptoms, not routinely.",
+    "tests": "Serum 25-hydroxyvitamin D when indicated.",
+    "expected": "Low 25-hydroxyvitamin D.",
+    "management": "Address safe sun exposure and dietary intake; consider cholecalciferol 1000–2000 units orally daily for deficiency.",
+    "disposition": "GP review after approximately 3 months if supplementation or repeat testing is indicated."
+   },
+   {
+    "tier": "common",
+    "condition": "Generalised anxiety disorder",
+    "features": "Persistent excessive worry across multiple domains with tension, sleep disturbance or impaired functioning.",
+    "discriminator": "Worry is difficult to control and affects daily life, rather than being limited to one health decision.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Clinical assessment supports persistent excessive generalised worry and impairment.",
+    "management": "Offer psychological therapy, including CBT, and discuss medication when appropriate.",
+    "disposition": "GP review within 2–4 weeks; urgent mental health assessment if immediate safety concerns."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Obstructive sleep apnoea",
+    "features": "Loud snoring, witnessed apnoeas, unrefreshing sleep and daytime sleepiness.",
+    "discriminator": "Witnessed breathing pauses and sleepiness while driving increase concern.",
+    "tests": "Sleep study when clinically indicated.",
+    "expected": "Recurrent obstructive breathing events during sleep.",
+    "management": "Discuss weight management when appropriate and CPAP or a mandibular advancement device according to severity and preference.",
+    "disposition": "Refer to sleep medicine; expedite if marked sleepiness or safety-critical driving. Advise against driving while sleepy."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Metabolic dysfunction-associated steatotic liver disease (MASLD)",
+    "features": "Often asymptomatic, with metabolic risk factors and sometimes mildly elevated liver enzymes.",
+    "discriminator": "Hepatic steatosis with metabolic risk factors after assessment for other liver causes.",
+    "tests": "Liver enzymes, platelet count and liver ultrasound when indicated; calculate FIB-4 to assess fibrosis risk.",
+    "expected": "Steatosis on imaging; raised FIB-4 suggests need for further fibrosis assessment.",
+    "management": "Support sustainable weight reduction, physical activity and metabolic risk management; assess alcohol intake.",
+    "disposition": "GP review in 1–3 months; refer for fibrosis assessment or hepatology if fibrosis risk is raised or cause uncertain."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Early-stage chronic kidney disease",
+    "features": "Usually asymptomatic; more likely with diabetes, hypertension or albuminuria.",
+    "discriminator": "Kidney abnormality must persist for at least three months to establish chronicity.",
+    "tests": "Serum creatinine and eGFR; urine albumin-to-creatinine ratio, repeated to confirm abnormalities.",
+    "expected": "Persistently reduced eGFR or increased urine albumin.",
+    "management": "Control BP and diabetes, reduce cardiovascular risk and review nephrotoxic medicines.",
+    "disposition": "GP review of abnormal results within 1–2 weeks; refer to nephrology according to severity, progression and albuminuria."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Osteopenia / osteoporosis",
+    "features": "Often silent until a low-trauma fracture or loss of height; risk rises after menopause and with age or glucocorticoid exposure.",
+    "discriminator": "A fragility fracture or low bone density indicates increased fracture risk.",
+    "tests": "DXA when indicated; assess fracture risk and secondary causes.",
+    "expected": "Low bone mineral density; osteoporosis is defined by a T-score of −2.5 or lower at an appropriate site.",
+    "management": "Recommend resistance and balance exercise, adequate calcium and vitamin D; consider osteoporosis medicine according to fracture risk.",
+    "disposition": "GP review of results within 2–4 weeks; refer for complex secondary causes or recurrent fractures."
+   },
+   {
+    "tier": "rare",
+    "condition": "Hereditary haemochromatosis",
+    "features": "Often asymptomatic; may present with fatigue, raised liver enzymes or characteristic hand arthropathy.",
+    "discriminator": "Persistently elevated transferrin saturation supports iron overload; ferritin alone is not specific.",
+    "tests": "Iron studies including transferrin saturation; consider HFE testing when indicated.",
+    "expected": "Transferrin saturation above 45% on repeat testing, sometimes with raised ferritin.",
+    "management": "Confirm iron overload and arrange therapeutic venesection when indicated; avoid iron supplements.",
+    "disposition": "GP review of results within 2–4 weeks; refer to haematology or hepatology for significant overload, liver disease or uncertainty."
+   },
+   {
+    "tier": "rare",
+    "condition": "Latent autoimmune diabetes in adults",
+    "features": "Adult-onset diabetes with relatively rapid progression to insulin requirement, sometimes without typical metabolic risk factors.",
+    "discriminator": "Diabetes-associated autoantibodies support autoimmune rather than typical type 2 diabetes.",
+    "tests": "Plasma glucose or HbA1c, diabetes autoantibodies and C-peptide when classification is uncertain.",
+    "expected": "Diabetic-range glucose or HbA1c with positive islet autoantibodies, commonly GAD antibodies.",
+    "management": "Arrange specialist-guided diabetes treatment; insulin may be required.",
+    "disposition": "Prompt endocrinology referral; ED immediately if vomiting, dehydration, abdominal pain or suspected ketoacidosis."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Familial hypercholesterolaemia",
+    "features": "Markedly elevated LDL cholesterol, premature coronary disease or affected relatives; tendon xanthomas may occur.",
+    "discriminator": "High LDL cholesterol and premature family CVD suggest inherited lifelong exposure.",
+    "tests": "Lipid profile and clinical familial hypercholesterolaemia assessment; consider genetic testing through a specialist.",
+    "expected": "Markedly elevated LDL cholesterol, often above 5 mmol/L in an untreated adult.",
+    "management": "Discuss statin therapy and cascade testing of relatives; risk management is not based solely on a calculator score.",
+    "disposition": "GP review within 1–2 weeks; refer to a lipid specialist for confirmation and treatment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Colorectal cancer",
+    "features": "Rectal bleeding, persistent bowel habit change, iron deficiency anaemia or unexplained weight loss.",
+    "discriminator": "Symptoms or iron deficiency require diagnostic evaluation, even after a negative screening test.",
+    "tests": "Diagnostic colonoscopy following clinical assessment; biopsy of a suspicious lesion.",
+    "expected": "Colorectal lesion with malignancy confirmed on histology.",
+    "management": "Arrange prompt diagnostic assessment and specialist management; do not substitute screening iFOBT for symptom investigation.",
+    "disposition": "Urgent gastroenterology or colorectal referral; ED for severe bleeding, obstruction or marked clinical instability."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Diabetes mellitus",
+    "features": "May be asymptomatic or present with thirst, frequent urination, fatigue and unexplained weight loss.",
+    "discriminator": "Persistent diabetic-range glycaemia distinguishes diabetes from nonspecific fatigue.",
+    "tests": "HbA1c or fasting plasma glucose; repeat on another day if asymptomatic.",
+    "expected": "HbA1c at least 6.5% or fasting plasma glucose at least 7.0 mmol/L, confirmed when required.",
+    "management": "Provide diabetes education and an individualised nutrition and activity plan; consider metformin for type 2 diabetes if appropriate.",
+    "disposition": "GP review promptly after abnormal results; same-day assessment for symptomatic marked hyperglycaemia, ED if ketoacidosis is suspected."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Depression",
+    "features": "Low mood or loss of interest with sleep, energy or concentration changes and impaired functioning.",
+    "discriminator": "Persistent loss of pleasure or low mood helps explain fatigue that may be attributed solely to poor fitness.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Clinical assessment supports a depressive disorder; a questionnaire can assist assessment but does not diagnose it alone.",
+    "management": "Offer psychological treatment and discuss antidepressant treatment when appropriate; develop a safety plan if needed.",
+    "disposition": "GP review within 1–2 weeks when symptomatic; immediate crisis assessment for imminent self-harm risk."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "atorvastatin",
+    "dose": "10–20 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "ongoing if indicated and tolerated",
+    "adverse": "Myalgia, gastrointestinal upset; rarely serious muscle injury.",
+    "contraindications": "Pregnancy, active liver disease.",
+    "monitoring": "Baseline liver function and lipids; repeat lipids and liver function after starting or changing treatment; assess muscle symptoms.",
+    "source": "Australian CVD Risk Guidelines 2023; Australian Medicines Handbook"
+   },
+   {
+    "drug": "telmisartan",
+    "dose": "40 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "ongoing if indicated and tolerated",
+    "adverse": "Dizziness, increased potassium and creatinine.",
+    "contraindications": "Pregnancy; bilateral renal artery stenosis.",
+    "monitoring": "BP, creatinine and potassium at baseline and approximately 1–2 weeks after initiation or dose increase.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "cholecalciferol",
+    "dose": "1000–2000 units",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Individualise; review after approximately 3 months.",
+    "adverse": "Hypercalcaemia with excessive dosing.",
+    "contraindications": "Hypercalcaemia.",
+    "monitoring": "Clinical response; calcium and repeat vitamin D when indicated.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "varenicline",
+    "dose": "0.5 mg daily for 3 days, then 0.5 mg twice daily for 4 days, then 1 mg twice daily",
+    "route": "oral",
+    "frequency": "as per titration",
+    "duration": "12 weeks",
+    "adverse": "Nausea, vivid dreams and sleep disturbance.",
+    "contraindications": "Hypersensitivity; assess suitability in pregnancy.",
+    "monitoring": "Quit progress, mood, sleep and adverse effects; dose adjustment is needed in severe renal impairment.",
+    "source": "RACGP Supporting smoking cessation; Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for current severe or persistent chest pain, stroke symptoms, severe breathlessness or collapse.",
+    "Arrange immediate crisis assessment for imminent self-harm risk.",
+    "Go to ED for severe gastrointestinal bleeding, bowel obstruction symptoms or suspected diabetic ketoacidosis."
+   ],
+   "amber": [
+    "Seek prompt assessment for exertional chest discomfort, unexplained weight loss, rectal bleeding, persistent bowel change or marked thirst and urination.",
+    "Do not drive while sleepy; arrange prompt assessment for sleepiness at the wheel.",
+    "Contact the GP about significant medicine adverse effects or abnormal test results."
+   ],
+   "green": [
+    "Agree on one or two achievable goals and review results in 1–2 weeks.",
+    "Review progress and barriers at approximately 3 months.",
+    "Report new symptoms even if a screening test was normal."
+   ]
+  },
+  "pearls": [
+   "Use the current RACGP Red Book, Australian CVD Risk Guidelines and Australian Immunisation Handbook; tailor prevention to risk and patient preference.",
+   "The National Bowel Cancer Screening Program offers two-yearly screening from age 45 to 74; ages 45–49 can request their first kit, while routine invitations begin at 50.",
+   "Cervical screening is generally a five-yearly HPV test from age 25 to 74 for eligible people with a cervix; breast screening invitations generally target ages 50–74.",
+   "Do not order a routine ECG, vitamin D level or broad blood panel for every asymptomatic person without an indication.",
+   "Check current Services Australia rules before selecting a health assessment or chronic disease management item."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Aboriginal and Torres Strait Islander people",
+    "ddx": "Metabolic syndrome, Diabetes mellitus, Early-stage chronic kidney disease",
+    "clue": "Offer culturally safe preventive care; assess CVD risk from age 30 and consider kidney and diabetes risk."
+   },
+   {
+    "variant": "Post-menopause",
+    "ddx": "Osteopenia / osteoporosis",
+    "clue": "Ask about fragility fractures and height loss; assess whether DXA is indicated."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Osteopenia / osteoporosis, Early-stage chronic kidney disease",
+    "clue": "Assess falls, fracture history, kidney function when indicated and medicine burden."
+   },
+   {
+    "variant": "Adult woman with heavy menstrual bleeding",
+    "ddx": "Iron deficiency / anaemia",
+    "clue": "Ask about menstrual blood loss and check FBC and ferritin if symptomatic or otherwise indicated."
+   },
+   {
+    "variant": "Pregnancy or planning pregnancy",
+    "ddx": "Iron deficiency / anaemia, Subclinical hypothyroidism",
+    "clue": "Review pregnancy-specific testing and avoid statins and angiotensin receptor blockers in pregnancy."
+   }
+  ]
+ }
 }

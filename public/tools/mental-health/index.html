@@ -1,0 +1,686 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GP Atlas | Mental Health Compass</title><style>
+:root{--ink:#142c38;--muted:#586d78;--teal:#087e79;--line:#dce5e9;--bg:#f4f7f8}*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}header{background:#123b48;color:white;padding:24px max(18px,calc((100vw - 1150px)/2));}header h1{margin:4px 0;font-size:30px}header p{margin:4px 0;color:#c6e5e7}main{max-width:1150px;margin:auto;padding:18px}nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}button,select,input,textarea{font:inherit}button{border:1px solid var(--line);border-radius:8px;padding:9px 14px;background:white;color:var(--ink);cursor:pointer}button:hover,button.active{background:var(--teal);color:white}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #0e9995;outline-offset:2px}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;margin:12px 0}h2,h3{line-height:1.2}h2{margin:0 0 15px}h3{color:#146c70;margin-top:22px}p{margin:8px 0}label.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #eef1f3}input[type=checkbox]{width:19px;height:19px;accent-color:var(--teal);flex:none;margin:3px 0}input[type=text],textarea,select{border:1px solid #becdd2;padding:9px;border-radius:7px;background:white;width:100%;color:var(--ink)}textarea{min-height:85px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.small{font-size:14px;color:var(--muted)}.warning{border-left:5px solid #b34237;background:#fff4f1;padding:13px 17px;border-radius:5px;margin:10px 0}.notice{border-left:4px solid #12807b;background:#eef8f7;padding:12px 16px;margin:10px 0}.score{font-size:30px;font-weight:750;color:var(--teal)}.q{display:grid;grid-template-columns:1fr minmax(155px,220px);gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.pill{font-size:12px;font-weight:700;color:#087e79;letter-spacing:1px}a{color:#076f79}li{margin:7px 0}section[hidden]{display:none}#summary{min-height:330px}footer{max-width:1150px;margin:auto;padding:20px;color:var(--muted);font-size:13px}@media(max-width:650px){.grid,.q{grid-template-columns:1fr}.card{padding:15px}header h1{font-size:24px}}@media print{nav,button,header p,.no-print{display:none!important}body{background:white}main{padding:0}.card{break-inside:avoid}textarea{border:0}a{color:black}}
+</style></head><body><header><span class="pill" style="color:#9be1dc">GP ATLAS • CLINICAL DECISION SUPPORT</span><h1>Mental Health Compass</h1><p>Australian general practice · Adult assessment · FPS &amp; internet-based CBT</p></header><main><div class="warning" id="alert" role="alert">Safety assessment not yet completed. Assess urgent risk before routine treatment.</div><nav aria-label="Modules" id="nav"></nav>
+<section id="safety" class="card"><h2>1. Immediate safety and clinical context</h2><p>Ask directly and document findings. A negative screen or low score does not establish safety.</p><div id="risks"></div><h3>Clinical context</h3><div class="grid"><label>Age group<select id="age"><option value="">Select</option><option>Under 18 – youth pathway required</option><option>18–25</option><option>26–64</option><option>65+</option></select></label><label>Functional impairment<select id="function"><option>Not assessed</option><option>None/minimal</option><option>Mild</option><option>Moderate</option><option>Severe</option></select></label></div><h3>Clinical assessment notes</h3><label>Presenting complaint, chronology, triggers, previous episodes<textarea id="history"></textarea></label><label>MSE: appearance, behaviour, speech, mood/affect, thought, perception, cognition, insight and judgement<textarea id="mse"></textarea></label><label>Medical/substance causes, medicines, family history, supports, trauma and safeguarding<textarea id="context"></textarea></label><label>Risk formulation, protective factors, safety plan and disposition<textarea id="risknotes"></textarea></label><button onclick="go('scales')">Continue to scores</button></section>
+<section id="scales" class="card" hidden><h2>2. Standardised symptom measures</h2><p>Answer every item to calculate a score. Scores describe symptom burden, not a definitive diagnosis.</p><div id="scaleList"></div><h3>Other measures (external official tools)</h3><p><a href="https://comorbidityguidelines.org.au/resources/tools" target="_blank" rel="noopener">Australian comorbidity guidelines assessment tools</a> — DASS-21, ASRS, PC-PTSD-5, substance use and other measures. Use the original instrument and its scoring instructions.</p><label>Other measure and result<textarea id="otherscores" placeholder="Instrument, date, score and interpretation"></textarea></label><button onclick="go('diagnosis')">Continue to diagnostic checklist</button></section>
+<section id="diagnosis" class="card" hidden><h2>3. Diagnostic exploration</h2><label>Choose a presentation<select id="condition"></select></label><div id="diagnosisContent"></div><p class="small">Checklist counts are unvalidated descriptive counts; they must not be interpreted as probability or diagnostic confirmation.</p><label>Clinician's working diagnosis and differential<textarea id="working"></textarea></label><button onclick="go('therapy')">View management and therapy</button></section>
+<section id="therapy" class="card" hidden><h2>4. Management and psychological strategies</h2><div id="therapyContent"></div><h3>iCBT referral workflow</h3><ol><li>Confirm diagnosis, clinical stability, digital access, literacy, preference and suitability.</li><li>Select a disorder-specific accredited service and verify eligibility; arrange therapist guidance if needed.</li><li>Agree on one measurable goal and a regular time for modules and homework.</li><li>Review engagement, symptoms, adverse changes and safety in 1–2 weeks or sooner as clinically indicated.</li><li>Escalate to face-to-face or specialist treatment if deterioration, non-response or complexity; review at course completion.</li></ol><p><a href="https://www.mindspot.org.au/treatment/our-courses/" target="_blank" rel="noopener">MindSpot</a> · <a href="https://thiswayup.org.au/" target="_blank" rel="noopener">THIS WAY UP</a> · <a href="https://www.medicarementalhealth.gov.au/" target="_blank" rel="noopener">Medicare Mental Health</a></p><h3>FPS session record</h3><div class="grid"><label>Session number<select id="session"><option>Not selected</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option></select></label><label>Next review<input id="review" type="text" placeholder="Date / interval"></label></div><label>Collaborative goal<textarea id="goal"></textarea></label><label>Technique delivered, patient response and homework<textarea id="homework"></textarea></label><label>Medication discussion, referrals, monitoring and agreed management<textarea id="plan"></textarea></label><p class="small">FPS Medicare claiming depends on recognised training, registration, eligibility and current MBS rules. Session outlines are original clinical prompts, not accredited therapy manuals.</p><button onclick="go('report')">Generate consultation summary</button></section>
+<section id="report" class="card" hidden><h2>5. Consultation summary</h2><p>Review and edit before copying into an approved clinical record. Do not enter patient identifiers in this prototype.</p><textarea id="summary"></textarea><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><button onclick="generate()">Regenerate</button><button onclick="copyReport()">Copy summary</button><button onclick="downloadReport()">Save text report</button><button onclick="window.print()">Print</button></div><p id="copymsg" role="status"></p></section>
+<section id="references" class="card" hidden><h2>Clinical references and limitations</h2><ul><li><a href="https://www.racgp.org.au/education/education-providers/curriculum/curriculum-and-syllabus/units/mental-health">RACGP mental health curriculum</a></li><li><a href="https://mentalhealth.racgp.org.au/guidelines/index/3196c496-3a69-4179-aaa9-97b23d17bb1e">GPMHSC suicide risk assessment</a></li><li><a href="https://www9.health.gov.au/mbs/fullDisplay.cfm?q=MN.7.4&type=note">MBS FPS eligibility and approved strategies</a></li><li><a href="https://maic.qld.gov.au/rehabilitation/outcome-and-treatment-measures/">PHQ-9 and GAD-7 scoring</a></li><li><a href="https://www.abs.gov.au/methodologies/national-study-mental-health-and-wellbeing-methodology/2020-2022">ABS K10 scoring categories</a></li><li><a href="https://www.phoenixaustralia.org/australian-guidelines-for-ptsd/">Phoenix Australia trauma guidelines</a></li><li><a href="https://adhdguideline.aadpa.com.au/">Australian ADHD guideline</a></li><li><a href="https://nedc.com.au/">National Eating Disorders Collaboration</a></li><li><a href="https://www.safetyandquality.gov.au/your-health-service/register-accredited-digital-mental-health-services">Accredited digital mental health services</a></li></ul><p>Version 0.1 · December 2026. Adult educational prototype; not clinically validated or a medical device clearance claim. Diagnostic summaries are abbreviated. Medication doses, paediatric diagnostic pathways and formal billing verification are not implemented. No patient details are transmitted or persisted by this app; exported files are the user's responsibility.</p></section>
+<div class="no-print" style="margin:16px 0"><button onclick="if(confirm('Clear all assessment data?')) location.reload()">Clear / new consultation</button></div></main><footer>For immediate danger in Australia call 000. Lifeline 13 11 14 is an additional crisis support service, not a substitute for emergency assessment.</footer>
+<script>
+const CONDITIONS=[
+  {
+    "name": "Major depressive episode",
+    "sym": [
+      "Low mood",
+      "Loss of interest or pleasure",
+      "Sleep disturbance",
+      "Appetite or weight change",
+      "Low energy",
+      "Worthlessness or excessive guilt",
+      "Poor concentration",
+      "Psychomotor change",
+      "Thoughts of death or self-harm"
+    ],
+    "criteria": [
+      "At least 2 weeks",
+      "At least 5 symptoms including low mood or anhedonia",
+      "Clinically significant impairment",
+      "Exclude mania/hypomania, substances and medical causes"
+    ],
+    "diff": "Bipolar depression, grief, adjustment disorder, hypothyroidism, anaemia, medication effects",
+    "management": [
+      "Behavioural activation and CBT",
+      " discuss antidepressant when indicated after bipolar review",
+      " shared decision and early follow-up"
+    ],
+    "fps": [
+      "Agree on formulation and one achievable goal",
+      "Track activity and mood",
+      "Schedule graded pleasurable and mastery activities",
+      "Identify automatic thoughts and test alternatives",
+      "Practise problem solving and review progress",
+      "Create relapse signature and maintenance plan"
+    ],
+    "digital": "MindSpot Wellbeing / THIS WAY UP depression",
+    "escalation": "Psychotic depression, severe self-neglect, suicidality or suspected bipolarity require urgent or specialist review."
+  },
+  {
+    "name": "Generalised anxiety disorder",
+    "sym": [
+      "Excessive worry across domains",
+      "Difficulty controlling worry",
+      "Restlessness",
+      "Fatigue",
+      "Concentration problems",
+      "Irritability",
+      "Muscle tension",
+      "Sleep disturbance"
+    ],
+    "criteria": [
+      "Worry on most days for at least 6 months",
+      "At least 3 associated symptoms in adults",
+      "Distress or impairment",
+      "Exclude other anxiety disorders, substances and medical causes"
+    ],
+    "diff": "Hyperthyroidism, stimulant use, depression, OCD, PTSD",
+    "management": [
+      "CBT or guided iCBT",
+      " consider SSRI/SNRI for persistent impairing illness",
+      " avoid routine benzodiazepines"
+    ],
+    "fps": [
+      "Explain worry and avoidance cycle",
+      "Keep worry diary",
+      "Distinguish solvable and hypothetical worries",
+      "Practise scheduled worry and structured problem solving",
+      "Test uncertainty predictions through graded behavioural experiments",
+      "Plan maintenance and review GAD-7"
+    ],
+    "digital": "THIS WAY UP GAD / MindSpot Wellbeing",
+    "escalation": "Severe functional impairment, suicidality or complex comorbidity."
+  },
+  {
+    "name": "Panic disorder",
+    "sym": [
+      "Abrupt intense fear",
+      "Palpitations",
+      "Sweating or trembling",
+      "Shortness of breath",
+      "Chest discomfort",
+      "Dizziness",
+      "Fear of dying or losing control",
+      "Anticipatory worry",
+      "Avoidance"
+    ],
+    "criteria": [
+      "Recurrent unexpected panic attacks",
+      "At least 1 month of worry or maladaptive behaviour",
+      "Exclude substances, cardiac and respiratory causes"
+    ],
+    "diff": "Arrhythmia, ACS, PE, asthma, hypoglycaemia, hyperthyroidism",
+    "management": [
+      "Panic-focused CBT",
+      " consider SSRI",
+      " investigate medical red flags rather than attributing new chest pain to anxiety"
+    ],
+    "fps": [
+      "Explain fight-or-flight response",
+      "Map panic sensations and catastrophic interpretations",
+      "Identify safety behaviours",
+      "Develop exposure hierarchy with therapist",
+      "Practise medically appropriate interoceptive exposure under trained supervision",
+      "Review avoidance and relapse plan"
+    ],
+    "digital": "THIS WAY UP Panic / guided online CBT",
+    "escalation": "Acute chest pain, syncope, severe dyspnoea or new neurological signs need medical assessment."
+  },
+  {
+    "name": "Social anxiety disorder",
+    "sym": [
+      "Fear of scrutiny",
+      "Fear of embarrassment",
+      "Avoids social situations",
+      "Anticipatory anxiety",
+      "Post-event rumination",
+      "Physical anxiety symptoms"
+    ],
+    "criteria": [
+      "Persistent usually 6 months or longer",
+      "Fear out of proportion",
+      "Distress or impairment",
+      "Not better explained by other conditions"
+    ],
+    "diff": "Autism, avoidant personality, depression, body dysmorphic disorder",
+    "management": [
+      "Individual disorder-specific CBT",
+      " consider SSRI if indicated"
+    ],
+    "fps": [
+      "Identify feared social predictions",
+      "Map self-focused attention and safety behaviours",
+      "Plan graded social experiments",
+      "Practise shifting attention outward",
+      "Compare predicted and observed outcomes",
+      "Reduce post-event rumination and maintain practice"
+    ],
+    "digital": "THIS WAY UP Social Anxiety",
+    "escalation": "Severe isolation, depression or suicidality."
+  },
+  {
+    "name": "Agoraphobia",
+    "sym": [
+      "Fear of public transport",
+      "Fear of open spaces",
+      "Fear of enclosed places",
+      "Fear of crowds or queues",
+      "Fear of being outside home alone",
+      "Avoidance or reliance on companion"
+    ],
+    "criteria": [
+      "Fear in at least 2 situation categories",
+      "Typically 6 months or longer",
+      "Escape/help perceived difficult",
+      "Impairment"
+    ],
+    "diff": "Panic disorder, social anxiety, vestibular disease, PTSD",
+    "management": [
+      "Exposure-based CBT",
+      " consider SSRI with clinical review"
+    ],
+    "fps": [
+      "Map avoidance and safety behaviours",
+      "Choose meaningful mobility goal",
+      "Build graded hierarchy",
+      "Agree on safe repeated in-vivo practice",
+      "Review predictions and reduce unnecessary reassurance",
+      "Plan independent practice and setbacks"
+    ],
+    "digital": "THIS WAY UP panic/agoraphobia options; confirm suitability",
+    "escalation": "Housebound patients may need outreach or intensive care."
+  },
+  {
+    "name": "Specific phobia",
+    "sym": [
+      "Marked fear of a specific object or situation",
+      "Immediate anxiety",
+      "Avoidance",
+      "Disproportionate fear"
+    ],
+    "criteria": [
+      "Typically at least 6 months",
+      "Clinically significant impairment",
+      "Exclude OCD and trauma-related avoidance"
+    ],
+    "diff": "PTSD, OCD, agoraphobia",
+    "management": [
+      "Graded exposure with trained clinician",
+      " avoid routine medication"
+    ],
+    "fps": [
+      "Identify trigger and feared outcome",
+      "Explain avoidance reinforcement",
+      "Build hierarchy",
+      "Agree on safe exposure with consent",
+      "Repeat practice and review learning",
+      "Generalise skills to real-world situations"
+    ],
+    "digital": "Clinician-guided exposure; no generic course assumed",
+    "escalation": "Specialist referral for complex phobias or medical-procedure avoidance."
+  },
+  {
+    "name": "Obsessive-compulsive disorder",
+    "sym": [
+      "Unwanted intrusive thoughts or images",
+      "Repetitive behaviours",
+      "Mental rituals",
+      "Reassurance seeking",
+      "Avoidance",
+      "Time-consuming rituals"
+    ],
+    "criteria": [
+      "Obsessions and/or compulsions",
+      "Often more than 1 hour daily or significant impairment",
+      "Assess insight and distinguish intrusive thoughts from intent"
+    ],
+    "diff": "GAD, psychosis, autism, OCPD, tic disorder",
+    "management": [
+      "Exposure and response prevention (ERP) with trained therapist",
+      " consider SSRI",
+      " specialist review if refractory"
+    ],
+    "fps": [
+      "Explain obsession-distress-ritual cycle",
+      "Map triggers and rituals without repeated reassurance",
+      "Set functional goals",
+      "Collaboratively construct ERP hierarchy",
+      "Practise therapist-guided response prevention",
+      "Review family accommodation and relapse prevention"
+    ],
+    "digital": "MindSpot OCD / THIS WAY UP OCD, guided where appropriate",
+    "escalation": "Severe impairment, poor insight, self-neglect or genuine intent to harm."
+  },
+  {
+    "name": "Post-traumatic stress disorder",
+    "sym": [
+      "Trauma exposure",
+      "Intrusive memories or nightmares",
+      "Avoidance",
+      "Negative beliefs or mood",
+      "Hypervigilance",
+      "Startle",
+      "Sleep disturbance",
+      "Dissociation"
+    ],
+    "criteria": [
+      "Qualifying trauma",
+      "Required symptom clusters",
+      "Duration over 1 month",
+      "Impairment",
+      "Assess ongoing danger"
+    ],
+    "diff": "Acute stress disorder, depression, substance use, traumatic brain injury",
+    "management": [
+      "Trauma-focused CBT or EMDR by trained clinician",
+      " consider medication if indicated",
+      " address safety and comorbidity"
+    ],
+    "fps": [
+      "Establish safety and choice",
+      "Explain trauma responses without forced disclosure",
+      "Practise grounding and stabilisation",
+      "Identify triggers and avoidance",
+      "Refer for structured trauma-focused treatment",
+      "Review functioning and recovery goals"
+    ],
+    "digital": "MindSpot PTSD after clinical suitability assessment; therapist support preferred",
+    "escalation": "Ongoing abuse, severe dissociation, suicide risk or unstable comorbidity; no forced trauma narration."
+  },
+  {
+    "name": "Acute stress disorder",
+    "sym": [
+      "Recent trauma",
+      "Intrusions",
+      "Negative mood",
+      "Dissociation",
+      "Avoidance",
+      "Hyperarousal"
+    ],
+    "criteria": [
+      "3 days to 1 month after qualifying trauma",
+      "Assess full criteria and impairment"
+    ],
+    "diff": "Normal acute stress response, PTSD, concussion, delirium",
+    "management": [
+      "Practical support and monitoring",
+      " trauma-focused therapy for clinically significant symptoms",
+      " avoid compulsory debriefing"
+    ],
+    "fps": [
+      "Establish physical safety",
+      "Provide practical assistance and psychoeducation",
+      "Support sleep and social connection",
+      "Teach grounding",
+      "Arrange review and specialist therapy if indicated",
+      "Reassess after 1 month"
+    ],
+    "digital": "No standalone self-guided pathway assumed",
+    "escalation": "Ongoing danger, severe dissociation or inability to function."
+  },
+  {
+    "name": "Adjustment disorder",
+    "sym": [
+      "Identifiable stressor",
+      "Low mood or anxiety",
+      "Behaviour change",
+      "Functional impairment"
+    ],
+    "criteria": [
+      "Onset within 3 months of stressor",
+      "Disproportionate distress or impairment",
+      "Not another disorder or normal grief",
+      "Usually resolves within 6 months after stressor consequences end"
+    ],
+    "diff": "Major depression, GAD, grief, PTSD",
+    "management": [
+      "Supportive therapy, problem solving, address social or occupational stressors"
+    ],
+    "fps": [
+      "Identify stressor and controllable factors",
+      "Validate response and set goals",
+      "Brainstorm solutions",
+      "Select one practical action",
+      "Strengthen supports and coping",
+      "Review recovery and reassess diagnosis"
+    ],
+    "digital": "THIS WAY UP coping with stress where suitable",
+    "escalation": "Suicidality or evolving major disorder."
+  },
+  {
+    "name": "Bipolar disorder / mania",
+    "sym": [
+      "Elevated or irritable mood",
+      "Increased energy",
+      "Reduced need for sleep",
+      "Pressured speech",
+      "Racing thoughts",
+      "Grandiosity",
+      "Distractibility",
+      "Risky behaviour"
+    ],
+    "criteria": [
+      "Assess episode duration, change from baseline and impairment",
+      "Mania typically at least 1 week or hospitalisation",
+      "Hypomania typically at least 4 days",
+      "Exclude substances and medical causes"
+    ],
+    "diff": "Stimulants, antidepressant activation, ADHD, thyroid disease, psychosis",
+    "management": [
+      "Psychiatry-led mood stabilisation",
+      " avoid antidepressant monotherapy in suspected bipolar disorder",
+      " sleep and routine support"
+    ],
+    "fps": [
+      "Obtain collateral with consent",
+      "Assess safety and capacity",
+      "Identify personal early warning signs",
+      "Develop routine and sleep plan when stable",
+      "Support adherence and family education",
+      "Coordinate specialist relapse plan"
+    ],
+    "digital": "No standalone iCBT for mania; adjunct psychoeducation only",
+    "escalation": "Active mania, psychosis, dangerous behaviour or inability to care for self: urgent same-day assessment."
+  },
+  {
+    "name": "Psychosis / schizophrenia spectrum",
+    "sym": [
+      "Hallucinations",
+      "Delusions",
+      "Disorganised speech",
+      "Disorganised behaviour",
+      "Negative symptoms",
+      "Functional decline"
+    ],
+    "criteria": [
+      "Assess onset, duration, mood relationship and medical/substance causes",
+      "Collateral and physical examination",
+      "Do not infer schizophrenia from checklist"
+    ],
+    "diff": "Delirium, mania, substance-induced psychosis, neurological illness",
+    "management": [
+      "Early psychosis/psychiatric referral",
+      " antipsychotic treatment and monitoring in coordinated care",
+      " psychosocial support"
+    ],
+    "fps": [
+      "Engage calmly and assess distress",
+      "Ask about command hallucinations and safety",
+      "Avoid confrontation over beliefs",
+      "Identify coping strategies and trusted supports",
+      "Coordinate specialist CBT for psychosis if appropriate",
+      "Support recovery goals and physical health"
+    ],
+    "digital": "No standalone iCBT for acute psychosis",
+    "escalation": "First episode or acute psychosis requires urgent assessment; imminent danger or delirium is emergency."
+  },
+  {
+    "name": "Insomnia disorder",
+    "sym": [
+      "Difficulty initiating sleep",
+      "Difficulty maintaining sleep",
+      "Early awakening",
+      "Daytime impairment",
+      "Sleep-related worry"
+    ],
+    "criteria": [
+      "At least 3 nights weekly for at least 3 months for chronic insomnia",
+      "Adequate sleep opportunity",
+      "Assess sleep apnoea, restless legs and mania"
+    ],
+    "diff": "OSA, circadian disorder, pain, medication, mood disorder",
+    "management": [
+      "CBT-I first line",
+      " assess medical causes",
+      " avoid long-term sedative dependence"
+    ],
+    "fps": [
+      "Keep 1–2 week sleep diary",
+      "Agree on consistent wake time",
+      "Teach stimulus control",
+      "Consider supervised sleep-window adjustment with safety screening",
+      "Address unhelpful sleep beliefs",
+      "Review sleep efficiency and maintenance"
+    ],
+    "digital": "THIS WAY UP Managing Insomnia",
+    "escalation": "Screen for bipolar disorder, epilepsy, severe daytime sleepiness and driving risk before sleep restriction."
+  },
+  {
+    "name": "Health anxiety / illness anxiety",
+    "sym": [
+      "Preoccupation with serious illness",
+      "Repeated checking",
+      "Reassurance seeking",
+      "Avoids medical settings",
+      "High health anxiety"
+    ],
+    "criteria": [
+      "Persistent preoccupation generally at least 6 months",
+      "Minimal or mild somatic symptoms in illness anxiety disorder",
+      "Appropriate assessment of new symptoms"
+    ],
+    "diff": "Somatic symptom disorder, OCD, GAD, genuine medical illness",
+    "management": [
+      "Continuity with one GP, planned reviews, CBT",
+      " proportionate investigation"
+    ],
+    "fps": [
+      "Validate concerns and assess medical red flags",
+      "Map checking-reassurance cycle",
+      "Agree on planned reviews",
+      "Track predictions and checking",
+      "Gradually reduce unnecessary checking with safety plan",
+      "Review beliefs and functioning"
+    ],
+    "digital": "THIS WAY UP Health Anxiety",
+    "escalation": "New or changing red flags require medical assessment, not automatic psychological attribution."
+  },
+  {
+    "name": "Adult ADHD",
+    "sym": [
+      "Inattention",
+      "Disorganisation",
+      "Forgetfulness",
+      "Impulsivity",
+      "Restlessness",
+      "Difficulty completing tasks",
+      "Functional problems"
+    ],
+    "criteria": [
+      "Symptoms present before age 12",
+      "Persistent at least 6 months",
+      "Across at least 2 settings",
+      "Adults typically at least 5 symptoms in either domain",
+      "Collateral and alternative causes"
+    ],
+    "diff": "Bipolar disorder, sleep disorder, anxiety, substance use, learning difficulties",
+    "management": [
+      "Comprehensive assessment under local pathways",
+      " medication only with appropriate authorisation and monitoring",
+      " skills-based support"
+    ],
+    "fps": [
+      "Identify functional goals",
+      "Use external reminders and calendar",
+      "Break tasks into manageable chunks",
+      "Plan distraction reduction",
+      "Practise time estimation and routines",
+      "Review outcomes and coordinate specialist care"
+    ],
+    "digital": "ADHD-specific clinician-guided skills support; generic iCBT only for comorbidity",
+    "escalation": "Severe comorbidity, substance dependence or diagnostic uncertainty."
+  },
+  {
+    "name": "Eating disorder spectrum",
+    "sym": [
+      "Restriction",
+      "Binge episodes",
+      "Compensatory behaviours",
+      "Weight or shape overvaluation",
+      "Fear of weight gain",
+      "Rapid weight change",
+      "Dizziness or syncope"
+    ],
+    "criteria": [
+      "Clarify anorexia, bulimia, binge eating, ARFID or other presentation",
+      "Assess vitals, orthostasis, ECG and labs as indicated",
+      "Risk at any BMI"
+    ],
+    "diff": "Medical weight loss, GI disease, diabetes, OCD, depression",
+    "management": [
+      "Medical stabilisation when needed",
+      " multidisciplinary eating disorder care, dietitian and evidence-based therapy",
+      " family-based treatment for eligible youth"
+    ],
+    "fps": [
+      "Engage nonjudgmentally",
+      "Assess medical risk and nutrition",
+      "Explain specialist team roles",
+      "Agree on safety and support contacts",
+      "Coordinate disorder-specific treatment",
+      "Monitor physical and psychological recovery"
+    ],
+    "digital": "Not standalone iCBT when medically unstable; specialist-directed digital support only",
+    "escalation": "Syncope, marked instability, electrolyte disturbance, acute food refusal or suicidality require urgent assessment."
+  },
+  {
+    "name": "Alcohol use disorder",
+    "sym": [
+      "Loss of control",
+      "Craving",
+      "Tolerance",
+      "Withdrawal",
+      "Continued use despite harm",
+      "Role impairment",
+      "Hazardous use"
+    ],
+    "criteria": [
+      "Assess quantity in Australian standard drinks",
+      "Assess withdrawal history and dependence",
+      "Clarify diagnostic criteria and medical complications"
+    ],
+    "diff": "Other substance use, mood disorder, medication effects",
+    "management": [
+      "Brief intervention or addiction care",
+      " supervised withdrawal if dependent",
+      " consider relapse prevention medication when appropriate"
+    ],
+    "fps": [
+      "Ask permission and give personalised feedback",
+      "Explore readiness and ambivalence",
+      "Set negotiated harm reduction goal",
+      "Identify triggers and alternatives",
+      "Build coping and social supports",
+      "Review lapses without blame"
+    ],
+    "digital": "Counselling Online / clinician-guided digital support",
+    "escalation": "Seizures, confusion, severe withdrawal or high withdrawal risk require urgent supervised care; do not advise abrupt cessation in dependence."
+  },
+  {
+    "name": "Borderline personality disorder",
+    "sym": [
+      "Emotional instability",
+      "Fear of abandonment",
+      "Unstable relationships",
+      "Identity disturbance",
+      "Impulsivity",
+      "Recurrent self-harm",
+      "Chronic emptiness",
+      "Anger",
+      "Stress-related dissociation"
+    ],
+    "criteria": [
+      "Enduring pervasive pattern across contexts",
+      "Comprehensive longitudinal assessment",
+      "Do not diagnose from crisis presentation alone"
+    ],
+    "diff": "Complex PTSD, bipolar disorder, ADHD, substance use",
+    "management": [
+      "Structured psychotherapy such as DBT or MBT",
+      " consistent care and crisis plan",
+      " medication not primary treatment for core features"
+    ],
+    "fps": [
+      "Validate emotions and agree on boundaries",
+      "Develop collaborative crisis plan",
+      "Track emotional triggers",
+      "Practise grounding and distress tolerance",
+      "Teach problem solving and interpersonal skills within competence",
+      "Coordinate structured specialist therapy"
+    ],
+    "digital": "No standalone generic iCBT for core disorder; adjunct skills only",
+    "escalation": "Acute self-harm, suicidality or severe dissociation require timely risk assessment."
+  },
+  {
+    "name": "Perinatal depression / anxiety",
+    "sym": [
+      "Low mood",
+      "Anhedonia",
+      "Excessive worry",
+      "Sleep disturbance beyond infant care",
+      "Guilt",
+      "Intrusive thoughts",
+      "Difficulty functioning or bonding"
+    ],
+    "criteria": [
+      "Assess pregnancy/postpartum timing",
+      "Use official EPDS if appropriate",
+      "Ask about mania, psychosis, infant safety and supports"
+    ],
+    "diff": "Postpartum blues, bipolar disorder, thyroid disease, OCD, postpartum psychosis",
+    "management": [
+      "Perinatal mental health referral as indicated",
+      " CBT/IPT",
+      " individualised medication discussion with pregnancy/lactation considerations"
+    ],
+    "fps": [
+      "Explore expectations and support needs",
+      "Agree on practical rest and support plan",
+      "Schedule achievable activities",
+      "Address guilt and unhelpful thoughts",
+      "Practise communication and help-seeking",
+      "Review parent and infant safety"
+    ],
+    "digital": "THIS WAY UP perinatal programs; MumMoodBooster for suitable postnatal depression",
+    "escalation": "Postpartum psychosis, mania, intent to harm infant or self: emergency assessment."
+  },
+  {
+    "name": "Prolonged grief disorder",
+    "sym": [
+      "Intense yearning",
+      "Preoccupation with deceased",
+      "Identity disruption",
+      "Avoidance of reminders",
+      "Emotional pain",
+      "Difficulty reintegrating"
+    ],
+    "criteria": [
+      "Assess cultural context, impairment and duration",
+      "DSM-5-TR adult threshold 12 months after death",
+      "ICD-11 threshold differs"
+    ],
+    "diff": "Normal grief, depression, PTSD",
+    "management": [
+      "Grief-focused therapy if persistent and impairing",
+      " social and cultural support"
+    ],
+    "fps": [
+      "Listen and validate without pathologising grief",
+      "Assess functioning and safety",
+      "Identify meaningful supports",
+      "Set gentle restoration goals",
+      "Refer for grief-focused therapy if indicated",
+      "Review anniversaries and maintenance"
+    ],
+    "digital": "Clinician-guided bereavement resources; no generic course presumed",
+    "escalation": "Suicidality, severe self-neglect or major depression."
+  }
+];
+const $=id=>document.getElementById(id);const names={safety:'Safety & MSE',scales:'Scores',diagnosis:'Diagnosis',therapy:'FPS & iCBT',report:'Summary',references:'References'};let current='safety',checks={},completed={};
+const riskItems=[['Current suicidal intent, plan, access to means or recent attempt','emergency'],['Immediate threat to others or infant','emergency'],['Delirium, severe intoxication, withdrawal or medical instability','emergency'],['Acute psychosis, mania or severe behavioural disturbance','urgent'],['Unable to maintain basic self-care or safety','urgent'],['Recent self-harm or suicidal thoughts without established immediate intent','urgent'],['Family violence, abuse or safeguarding concern','urgent']];
+const scales=[{id:'phq',name:'PHQ-9',period:'Over the last 2 weeks, how often have you been bothered by any of the following problems?',items:['Little interest or pleasure in doing things','Feeling down, depressed, or hopeless','Trouble falling or staying asleep, or sleeping too much','Feeling tired or having little energy','Poor appetite or overeating','Feeling bad about yourself — or that you are a failure or have let yourself or your family down','Trouble concentrating on things, such as reading the newspaper or watching television','Moving or speaking so slowly that other people could have noticed? Or the opposite — being so fidgety or restless that you have been moving around a lot more than usual','Thoughts that you would be better off dead or of hurting yourself in some way'],opts:['Not at all','Several days','More than half the days','Nearly every day'],offset:0,bands:[[5,'Minimal'],[10,'Mild'],[15,'Moderate'],[20,'Moderately severe'],[28,'Severe']]},{id:'gad',name:'GAD-7',period:'Over the last 2 weeks, how often have you been bothered by the following problems?',items:['Feeling nervous, anxious, or on edge','Not being able to stop or control worrying','Worrying too much about different things','Trouble relaxing','Being so restless that it is hard to sit still','Becoming easily annoyed or irritable','Feeling afraid, as if something awful might happen'],opts:['Not at all','Several days','More than half the days','Nearly every day'],offset:0,bands:[[5,'Minimal'],[10,'Mild'],[15,'Moderate'],[22,'Severe']]},{id:'k10',name:'K10',period:'During the past 4 weeks, about how often did you feel…',items:['Tired out for no good reason','Nervous','So nervous that nothing could calm you down','Hopeless','Restless or fidgety','So restless you could not sit still','Depressed','That everything was an effort','So sad that nothing could cheer you up','Worthless'],opts:['None of the time','A little of the time','Some of the time','Most of the time','All of the time'],offset:1,bands:[[16,'Low distress'],[22,'Moderate distress'],[30,'High distress'],[51,'Very high distress']]}];
+function go(id){current=id;Object.keys(names).forEach(k=>{$(k).hidden=k!==id; $('nav-'+k).classList.toggle('active',k===id)});if(id==='therapy')renderTherapy();if(id==='report')generate();window.scrollTo(0,0)}
+Object.entries(names).forEach(([k,v])=>{let b=document.createElement('button');b.id='nav-'+k;b.textContent=v;b.onclick=()=>go(k);$('nav').append(b)});
+riskItems.forEach(([label],i)=>{let d=document.createElement('div');d.className='q';d.innerHTML=`<label for="risk${i}">${label}</label><select id="risk${i}"><option value="">Not assessed</option><option value="no">No / not identified</option><option value="yes">Yes / concern</option></select>`;$('risks').append(d);$('risk'+i).onchange=alertRisk});
+function alertRisk(){let vals=riskItems.map((r,i)=>$('risk'+i).value);let em=vals.some((v,i)=>v==='yes'&&riskItems[i][1]==='emergency'),urg=vals.includes('yes'),p9=Number($('phq8')?.value)>0,death=checks[0]?.sym?.[8];let msg=em?'EMERGENCY: immediate assessment and emergency services/ED as indicated; do not leave an unsafe patient unsupported.':urg||p9||death?'URGENT CLINICAL REVIEW: complete direct risk assessment, decide disposition and document safety planning before routine treatment.':vals.includes('')?'Safety assessment incomplete. Assess outstanding items before routine management.':'No listed red flags identified on this screen; complete individual risk formulation and document follow-up.';$('alert').textContent=msg;$('alert').className=em||urg||p9||death||vals.includes('')?'warning':'notice';return msg}
+scales.forEach(s=>{let d=document.createElement('div');d.className='card';d.innerHTML=`<h3>${s.name}</h3><p>${s.period}</p>`;s.items.forEach((q,i)=>{let r=document.createElement('div');r.className='q';r.innerHTML=`<label for="${s.id}${i}">${i+1}. ${q}</label><select id="${s.id}${i}"><option value="">Unanswered</option>${s.opts.map((o,j)=>`<option value="${j+s.offset}">${j+s.offset} · ${o}</option>`).join('')}</select>`;d.append(r)});let r=document.createElement('div');r.id=s.id+'result';r.className='notice';d.append(r);$('scaleList').append(d);s.items.forEach((_,i)=>$(s.id+i).onchange=()=>{updateScale(s);alertRisk()});updateScale(s)});
+function result(s){let v=s.items.map((_,i)=>$(s.id+i).value);if(v.includes(''))return `${v.filter(x=>x!=='').length}/${v.length} answered – incomplete`;let n=v.reduce((a,b)=>a+Number(b),0);return `${n}/${(s.opts.length-1+s.offset)*v.length} – ${s.bands.find(b=>n<b[0])[1]}`}
+function updateScale(s){$(s.id+'result').textContent=result(s)}
+CONDITIONS.forEach((c,i)=>{let o=document.createElement('option');o.value=i;o.textContent=c.name;$('condition').append(o)});$('condition').onchange=()=>{renderDiagnosis();renderTherapy()};function idx(){return Number($('condition').value)}function state(){let i=idx();return checks[i]??=( {sym:[],criteria:[]} )}function renderDiagnosis(){let c=CONDITIONS[idx()],s=state();$('diagnosisContent').innerHTML='<h3>Symptoms present</h3>'+c.sym.map((x,i)=>`<label class="check"><input type="checkbox" ${s.sym[i]?'checked':''} onchange="setCheck('sym',${i},this.checked)">${x}</label>`).join('')+'<p id="count"></p><h3>Diagnostic considerations confirmed by clinician</h3>'+c.criteria.map((x,i)=>`<label class="check"><input type="checkbox" ${s.criteria[i]?'checked':''} onchange="setCheck('criteria',${i},this.checked)">${x}</label>`).join('')+`<h3>Differentials and mimics</h3><p>${c.diff}</p><div class="warning">${c.escalation}</div>`;count()}
+function count(){let c=CONDITIONS[idx()],s=state();$('count').textContent=`${s.sym.filter(Boolean).length}/${c.sym.length} symptoms marked present; unchecked = not confirmed, not necessarily absent.`}function setCheck(k,i,v){state()[k][i]=v;count();alertRisk()}
+function renderTherapy(){let i=idx(),c=CONDITIONS[i];let s=completed[i]??=[];$('therapyContent').innerHTML=`<h3>${c.name}</h3><div class="warning">${c.escalation}</div><h3>Management options</h3><ul>${c.management.map(x=>`<li>${x}</li>`).join('')}</ul><h3>Suggested FPS / coordinated-care steps</h3><p class="small">Flexible sequence; not necessarily one step per appointment. Deliver only within competence.</p>${c.fps.map((x,j)=>`<label class="check"><input type="checkbox" ${s[j]?'checked':''} onchange="completed[${i}][${j}]=this.checked">${j+1}. ${x}</label>`).join('')}<h3>Digital treatment option</h3><p>${c.digital}</p>`}
+function generate(){let c=CONDITIONS[idx()],s=state(),t=(id)=>$(id).value||'Not documented';let all=Object.entries(checks).filter(([i,v])=>v.sym.some(Boolean)||v.criteria.some(Boolean)).map(([i,v])=>`${CONDITIONS[i].name}: symptoms: ${CONDITIONS[i].sym.filter((_,j)=>v.sym[j]).join('; ')||'none confirmed'}; considerations: ${CONDITIONS[i].criteria.filter((_,j)=>v.criteria[j]).join('; ')||'none confirmed'}`).join('\n');$('summary').value=`GP ATLAS – MENTAL HEALTH CONSULTATION\nDate: ${new Date().toLocaleDateString('en-AU')}\nAge group: ${t('age')}\nFunction: ${t('function')}\nSAFETY: ${alertRisk()}\n${riskItems.map(([r],i)=>r+': '+($('risk'+i).value||'not assessed')).join('\n')}\nRisk formulation: ${t('risknotes')}\nHistory: ${t('history')}\nMSE: ${t('mse')}\nContext: ${t('context')}\nSCORES (not diagnoses):\n${scales.map(x=>x.name+': '+result(x)).join('\n')}\nOther scores: ${t('otherscores')}\nCHECKLIST FINDINGS:\n${all||'None recorded'}\nWorking diagnosis/differential: ${t('working')}\nSelected pathway: ${c.name}\nFPS session: ${t('session')}\nSteps marked complete: ${c.fps.filter((_,j)=>completed[idx()]?.[j]).join('; ')||'None'}\nGoal: ${t('goal')}\nIntervention/homework: ${t('homework')}\nAgreed plan: ${t('plan')}\nReview: ${t('review')}\nClinician to review before filing. Unvalidated decision support.`}
+async function copyReport(){try{await navigator.clipboard.writeText($('summary').value);$('copymsg').textContent='Copied.'}catch{ $('summary').select();$('copymsg').textContent='Select and copy using Ctrl+C.'}}
+function downloadReport(){let a=document.createElement('a');let u=URL.createObjectURL(new Blob([$('summary').value],{type:'text/plain'}));a.href=u;a.download='mental-health-consultation.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+renderDiagnosis();renderTherapy();go('safety');alertRisk();
+</script></body></html>

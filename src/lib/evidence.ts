@@ -27,5 +27,5 @@ const RULES: [RegExp, string][] = [
 ];
 export function evidenceFor(text: string): string {
   for (const [re, ev] of RULES) if (re.test(text)) return ev;
-  return "Guideline consensus (TG/AMH)";
+  return "";
 }

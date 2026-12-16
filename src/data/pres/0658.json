@@ -276,7 +276,7 @@
  ],
  "drugs": [
   {
-   "drug": "Levothyroxine (Eutroxsig)",
+   "drug": "Levothyroxine (levothyroxine)",
    "class": "Thyroid Hormone",
    "indication": "Hypothyroidism",
    "dose": "50-100mcg PO daily, 30 mins before food.",
@@ -298,7 +298,7 @@
    "pbs": "OTC / PBS General"
   },
   {
-   "drug": "Melatonin (Circadin)",
+   "drug": "Melatonin (melatonin MR)",
    "class": "Sleep Hormone",
    "indication": "Jet lag, shift work sleep disorder",
    "dose": "2mg PO 1-2h before bed.",
@@ -309,7 +309,7 @@
    "pbs": "PBS (age >55) / Private"
   },
   {
-   "drug": "Sertraline (Zoloft)",
+   "drug": "Sertraline (sertraline)",
    "class": "SSRI",
    "indication": "Depression / Anxiety",
    "dose": "50-100mg PO daily.",
@@ -320,7 +320,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Pantoprazole (Somac)",
+   "drug": "Pantoprazole (pantoprazole)",
    "class": "PPI",
    "indication": "GORD",
    "dose": "20-40mg PO daily.",
@@ -331,7 +331,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Metformin (Diabex)",
+   "drug": "Metformin (metformin)",
    "class": "Biguanide",
    "indication": "Type 2 Diabetes",
    "dose": "500mg PO BD to 1g PO BD.",
@@ -375,6 +375,26 @@
   {
    "group": "Aboriginal & Torres Strait Islander",
    "advice": "Higher prevalence of OSA and T2DM; use 715 health check for comprehensive screening."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess sleep duration, training and study demands, and mental health; a fatigued trainee should not undertake flying duties. Discuss confidentiality and assess the young person's capacity to consent."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and ask about sleep, work schedules, diet and relevant migration history without making assumptions. Explain confidentiality and any aviation medical reporting obligations."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider telehealth and local pathology for initial assessment, and plan access to sleep studies or an aviation medical examiner if needed. Discuss how travel and roster demands affect sleep and follow-up."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask how fatigue differs from the person's usual function and review sleep, medications and access needs. Provide accessible communication and support informed consent without assuming impaired capacity."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person's name and pronouns and ask about relevant medicines, including hormone therapy, without assumptions. Offer a confidential, inclusive assessment of sleep, mental health and possible sources of stress."
   }
  ],
  "patientEducation": [
@@ -472,9 +492,14 @@
    {
     "sign": "Conjunctival pallor",
     "suggests": "Anaemia",
-    "sn": "Sn 5-10%",
-    "sp": "Sp 95-99%",
-    "lr": "LR+ 4.5"
+    "lr": "LR+ 4.49; LR− 0.61",
+    "legacyAccuracy": {
+     "sn": "Sn 5-10%",
+     "sp": "Sp 95-99%",
+     "lr": "LR+ 4.5"
+    },
+    "source": "https://pubmed.ncbi.nlm.nih.gov/9051559/",
+    "context": "Severe anaemia, Hb ≤90 g/L, adult inpatients (Sheth, 1997)"
    },
    {
     "sign": "Delayed relaxation of ankle reflexes",
@@ -636,13 +661,445 @@
   },
   {
    "topic": "Sedative / Sleep Aid Use",
-   "ask": "\"Are you taking any over-the-counter or prescribed aids like Stilnox or Restavit to help you sleep?\"",
+   "ask": "\"Are you taking any over-the-counter or prescribed aids like zolpidem or Restavit to help you sleep?\"",
    "reason": "Residual 'hangover' effects can severely impair pilot performance next day."
   },
   {
    "topic": "Stimulant Use",
    "ask": "\"Do you use any stimulants, including high-dose pre-workouts or other substances, to stay awake?\"",
    "reason": "CASA prohibits illicit stimulants; caffeine toxicity can mimic anxiety/fatigue cycles."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the fatigue start, was it sudden or gradual, and is it constant or related to particular duties?",
+    "why": "Distinguishes acute illness from a persistent or roster-related pattern."
+   },
+   {
+    "area": "Character",
+    "q": "Do you feel sleepy and prone to nodding off, physically weak, short of stamina, or mentally exhausted?",
+    "why": "Separates sleepiness from weakness and other forms of fatigue."
+   },
+   {
+    "area": "Flight safety",
+    "q": "Have you had microsleeps, missed calls, checklist errors, poor decisions or difficulty staying alert during flight or driving?",
+    "why": "Identifies immediate safety risk and need to stop safety-critical duties."
+   },
+   {
+    "area": "Sleep opportunity",
+    "q": "How many hours do you actually sleep before duty and on days off? Is your sleep interrupted or unrefreshing?",
+    "why": "Identifies insufficient sleep and sleep fragmentation."
+   },
+   {
+    "area": "Roster and circadian timing",
+    "q": "What are your recent start times, night duties, time-zone crossings and recovery periods? Do symptoms improve after several days off?",
+    "why": "Links symptoms to shift work, jet lag and recovery opportunity."
+   },
+   {
+    "area": "Sleep apnoea",
+    "q": "Do you snore, wake choking, have morning headaches, or has anyone witnessed pauses in breathing?",
+    "why": "Identifies features of obstructive sleep apnoea."
+   },
+   {
+    "area": "Other sleep disorders",
+    "q": "Do your legs feel uncomfortable at rest with an urge to move at night? Have you had sudden sleep attacks or weakness triggered by laughter?",
+    "why": "Screens for restless legs syndrome and narcolepsy."
+   },
+   {
+    "area": "Mood and suicide risk",
+    "q": "Have you felt persistently low, lost interest in activities, or felt hopeless? Have you had thoughts of harming yourself or ending your life?",
+    "why": "Identifies depression and immediate mental health risk."
+   },
+   {
+    "area": "Cardiorespiratory red flags",
+    "q": "Have you had chest pain, palpitations, fainting, new breathlessness or ankle swelling?",
+    "why": "Identifies possible arrhythmia, ischaemia or heart failure."
+   },
+   {
+    "area": "Anaemia and bleeding",
+    "q": "Have you noticed heavy menstrual bleeding, black or bloody stools, reduced exercise tolerance or cravings for ice?",
+    "why": "Identifies iron deficiency and potential blood loss."
+   },
+   {
+    "area": "Endocrine and metabolic symptoms",
+    "q": "Have you had unusual thirst or urination, cold intolerance, constipation, weight change, dizziness on standing or increased skin pigmentation?",
+    "why": "Screens for diabetes, hypothyroidism and adrenal insufficiency."
+   },
+   {
+    "area": "Systemic and gastrointestinal symptoms",
+    "q": "Have you had fever, night sweats, unexplained weight loss, persistent bowel changes, bloating or heartburn that wakes you?",
+    "why": "Identifies possible malignancy, coeliac disease or sleep-disrupting reflux."
+   },
+   {
+    "area": "Neuromuscular symptoms",
+    "q": "Do you develop drooping eyelids, double vision or difficulty chewing or swallowing that worsens with repeated use?",
+    "why": "Identifies fatigable weakness suggestive of myasthenia gravis."
+   },
+   {
+    "area": "Exertion and impact",
+    "q": "Does physical or mental activity cause a delayed worsening lasting hours or days? How has fatigue affected work, driving and daily life?",
+    "why": "Identifies post-exertional malaise and functional impact."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "What prescribed medicines, sleep aids, antihistamines, supplements, caffeine, alcohol or other substances do you use, and when relative to duty?",
+    "why": "Identifies residual sedation, substance effects and disrupted sleep."
+   },
+   {
+    "area": "Reproductive and nutritional history",
+    "q": "Could you be pregnant, have you had hot flushes or menstrual changes, and are there dietary restrictions or previous low iron or B12?",
+    "why": "Identifies pregnancy, menopausal sleep disruption and nutritional deficiencies."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Have you had microsleeps or made errors while flying?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Immediate aviation safety risk",
+      "why": "Stop safety-critical duties and arrange prompt assessment rather than relying on a sleepiness score."
+     }
+    ]
+   },
+   {
+    "q": "Does sleep improve and alertness return after adequate time off?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Insufficient sleep or circadian disruption",
+      "why": "Recovery away from a demanding roster supports an occupational sleep contribution."
+     }
+    ]
+   },
+   {
+    "q": "Are there loud snoring and witnessed breathing pauses?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Obstructive sleep apnoea",
+      "why": "Witnessed apnoeas support referral for sleep assessment regardless of Epworth score."
+     }
+    ]
+   },
+   {
+    "q": "Do you experience sudden weakness with laughter or strong emotion?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Narcolepsy with cataplexy",
+      "why": "Emotion-triggered loss of muscle tone is a distinctive clue."
+     }
+    ]
+   },
+   {
+    "q": "Have you lost interest in usual activities or had thoughts of suicide?",
+    "answers": [
+     {
+      "answer": "Persistent loss of interest",
+      "pointsTo": "Depression",
+      "why": "Anhedonia suggests a mood disorder rather than sleep deprivation alone."
+     },
+     {
+      "answer": "Current suicidal intent or plan",
+      "pointsTo": "Mental health emergency",
+      "why": "Requires immediate safety assessment and emergency help."
+     }
+    ]
+   },
+   {
+    "q": "Does activity cause delayed, prolonged worsening of symptoms?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "ME/CFS",
+      "why": "Post-exertional malaise is a characteristic feature."
+     }
+    ]
+   },
+   {
+    "q": "Is there an evening urge to move the legs that improves with movement?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Restless legs syndrome",
+      "why": "The rest-related, movement-relieved pattern is characteristic."
+     }
+    ]
+   },
+   {
+    "q": "Are there palpitations or fainting with the fatigue?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Cardiac arrhythmia",
+      "why": "An intermittent rhythm disturbance may impair consciousness or performance."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC and ferritin",
+    "why": "Assess suspected anaemia and iron deficiency, particularly with bleeding or dietary risk.",
+    "positive": "Low haemoglobin with low ferritin supports iron deficiency anaemia.",
+    "changes": "Treat iron deficiency and investigate its cause; interpret ferritin cautiously during inflammation."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Assess symptoms suggestive of hypothyroidism.",
+    "positive": "Raised TSH with low free T4 supports primary hypothyroidism.",
+    "changes": "Consider thyroid replacement and monitoring."
+   },
+   {
+    "test": "HbA1c or fasting plasma glucose",
+    "why": "Assess possible diabetes when thirst, polyuria or risk factors are present.",
+    "positive": "HbA1c or glucose in the diagnostic range supports diabetes; confirmation is usually needed if asymptomatic.",
+    "changes": "Arrange diabetes assessment, treatment and aviation medical review."
+   },
+   {
+    "test": "UEC and LFT",
+    "why": "Look for renal, electrolyte or liver abnormalities guided by the clinical assessment.",
+    "positive": "Reduced kidney function, electrolyte disturbance or abnormal liver enzymes may indicate a contributing illness.",
+    "changes": "Investigate and manage the specific abnormality."
+   },
+   {
+    "test": "Vitamin B12",
+    "why": "Assess dietary risk, macrocytosis, neuropathy or suspected malabsorption.",
+    "positive": "Low B12 supports deficiency.",
+    "changes": "Treat deficiency and investigate its cause, especially if neurological symptoms are present."
+   },
+   {
+    "test": "Coeliac serology: tissue transglutaminase IgA and total IgA",
+    "why": "Assess unexplained iron deficiency, malabsorptive symptoms or other suggestive features while the patient is eating gluten.",
+    "positive": "Raised tissue transglutaminase IgA supports coeliac disease; IgA deficiency affects interpretation.",
+    "changes": "Refer for diagnostic confirmation before starting a gluten-free diet."
+   },
+   {
+    "test": "Sleep study",
+    "why": "Investigate suspected obstructive sleep apnoea or another sleep disorder.",
+    "positive": "Recurrent obstructive respiratory events on an appropriate sleep study support OSA.",
+    "changes": "Sleep specialist management and DAME/CASA fitness assessment."
+   },
+   {
+    "test": "ECG and ambulatory rhythm monitoring if indicated",
+    "why": "Assess palpitations, syncope or suspected arrhythmia.",
+    "positive": "Atrial fibrillation or another clinically relevant rhythm disturbance.",
+    "changes": "Urgent or routine cardiac assessment according to stability and symptoms; reassess aviation fitness."
+   },
+   {
+    "test": "PHQ-9 and clinical mental health assessment",
+    "why": "Assess depressive symptoms and suicide risk; the questionnaire does not establish a diagnosis alone.",
+    "positive": "Persistent depressive symptoms with functional impairment and clinical assessment consistent with depression.",
+    "changes": "Offer psychological treatment and safety planning; consider medication and aviation implications."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Obstructive sleep apnoea",
+    "features": "Loud snoring, witnessed apnoeas, gasping and unrefreshing sleep.",
+    "discriminator": "Breathing pauses during sleep distinguish it from simple sleep restriction.",
+    "tests": "Sleep study.",
+    "expected": "Recurrent obstructive apnoeas or hypopnoeas.",
+    "management": "Sleep specialist assessment; CPAP when indicated, weight management and avoidance of alcohol before sleep.",
+    "disposition": "Stop flying if alertness is impaired; prompt sleep specialist and DAME review. GP review after results and around 4 weeks after treatment starts."
+   },
+   {
+    "tier": "common",
+    "condition": "Insufficient sleep syndrome",
+    "features": "Habitually shortened sleep with sleepiness and longer sleep when unrestricted.",
+    "discriminator": "Alertness improves with sustained adequate sleep opportunity.",
+    "tests": "Sleep diary over approximately 2 weeks.",
+    "expected": "Repeated short sleep periods, often with recovery sleep on days off.",
+    "management": "Increase protected sleep opportunity and address roster, environment and sleep habits.",
+    "disposition": "Do not fly while impaired; review within 1–2 weeks and involve the DAME and workplace fatigue process."
+   },
+   {
+    "tier": "common",
+    "condition": "Circadian rhythm sleep-wake disorder",
+    "features": "Insomnia or sleepiness associated with night shifts, early starts or time-zone travel.",
+    "discriminator": "Symptoms track sleep scheduled at an adverse biological time.",
+    "tests": "Sleep and duty diary.",
+    "expected": "Sleep disruption and impaired alertness recurring with circadian-misaligned duties.",
+    "management": "Adjust roster and recovery sleep where feasible; plan light exposure and sleep timing. Check aviation acceptability before using sleep medicines.",
+    "disposition": "Do not fly while impaired; GP and DAME review within 1–2 weeks; refer to a sleep physician if persistent."
+   },
+   {
+    "tier": "common",
+    "condition": "Iron deficiency anaemia",
+    "features": "Reduced exercise tolerance, pallor, exertional breathlessness or pica.",
+    "discriminator": "Pica or a history of blood loss supports iron deficiency.",
+    "tests": "FBC and ferritin.",
+    "expected": "Low haemoglobin and low ferritin, often with microcytosis.",
+    "management": "Ferrous fumarate 200 mg orally daily or on alternate days if appropriate; investigate and treat the source of iron loss.",
+    "disposition": "GP review in 2–4 weeks with response monitoring; urgent assessment for significant bleeding, severe symptoms or unstable observations."
+   },
+   {
+    "tier": "common",
+    "condition": "Major depressive disorder",
+    "features": "Persistent low mood or anhedonia, impaired concentration and sleep or appetite change.",
+    "discriminator": "Loss of pleasure across settings persists beyond a poor night's sleep.",
+    "tests": "Clinical mental health and suicide risk assessment; PHQ-9 may support symptom monitoring.",
+    "expected": "Clinical assessment consistent with depression and functional impairment.",
+    "management": "Offer psychological therapy and a safety plan; consider antidepressant treatment after discussing benefits, risks and aviation clearance.",
+    "disposition": "GP review within 1–2 weeks or sooner according to risk; immediate emergency assessment for current suicidal intent or plan. Involve DAME."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Myalgic encephalomyelitis/chronic fatigue syndrome",
+    "features": "Substantial functional reduction, unrefreshing sleep and post-exertional malaise.",
+    "discriminator": "Delayed, prolonged worsening after physical or cognitive exertion.",
+    "tests": "Clinical assessment and targeted tests to identify alternative or coexisting causes.",
+    "expected": "Characteristic symptom pattern without another explanation for the full presentation.",
+    "management": "Use activity and energy management within individual limits; manage sleep and symptoms. Avoid fixed incremental exercise programmes.",
+    "disposition": "GP review within 2–4 weeks; consider specialist referral for diagnostic uncertainty or severe impairment and DAME review."
+   },
+   {
+    "tier": "rare",
+    "condition": "Narcolepsy",
+    "features": "Irresistible sleep attacks, possible sleep paralysis or hallucinations.",
+    "discriminator": "Cataplexy is sudden emotion-triggered loss of muscle tone.",
+    "tests": "Specialist-directed overnight polysomnography and multiple sleep latency testing.",
+    "expected": "Objective excessive sleepiness with sleep-onset REM periods consistent with narcolepsy.",
+    "management": "Sleep physician-directed treatment and planned sleep; check aviation acceptability before any alerting medicine.",
+    "disposition": "Stop flying and driving if sleep attacks occur; prompt sleep specialist and DAME assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Adrenal insufficiency",
+    "features": "Fatigue with postural dizziness, weight loss, nausea and sometimes hyperpigmentation.",
+    "discriminator": "Postural hypotension and hyperpigmentation suggest primary adrenal insufficiency.",
+    "tests": "Morning cortisol and electrolytes; specialist-directed ACTH stimulation testing.",
+    "expected": "Low cortisol with an inadequate stimulated response; hyponatraemia or hyperkalaemia may occur.",
+    "management": "Endocrinologist-directed glucocorticoid replacement and sick-day education after assessment; suspected adrenal crisis requires immediate emergency treatment.",
+    "disposition": "Same-day assessment if clinically suspected; ED immediately for collapse, vomiting, severe hypotension or suspected adrenal crisis."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cardiac arrhythmia",
+    "features": "Palpitations, episodic fatigue, dizziness or syncope.",
+    "discriminator": "An irregular pulse or abrupt episodes of palpitations and presyncope suggest a rhythm disturbance.",
+    "tests": "ECG; ambulatory monitoring if episodes are intermittent.",
+    "expected": "Atrial fibrillation or another clinically significant arrhythmia during symptoms.",
+    "management": "Treat the specific rhythm and any haemodynamic instability; consider stroke prevention when atrial fibrillation is confirmed.",
+    "disposition": "ED for syncope, chest pain, severe breathlessness or instability; otherwise prompt GP/cardiology and DAME review. Do not fly pending assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Occult malignancy",
+    "features": "Unexplained weight loss, persistent night sweats, lymphadenopathy or a sustained change in bowel habit.",
+    "discriminator": "Progressive constitutional symptoms or a focal abnormality warrant cancer investigation.",
+    "tests": "Examination and targeted investigations based on the suspected site, including FBC and appropriate imaging or endoscopy.",
+    "expected": "A suspicious lesion, abnormal blood count or tissue pathology identifying malignancy.",
+    "management": "Arrange site-specific diagnostic investigation and specialist treatment; a normal FBC alone does not exclude cancer.",
+    "disposition": "Urgent specialist referral for a suspicious finding; ED if acutely unwell, obstructed or significantly bleeding."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypothyroidism",
+    "features": "Cold intolerance, constipation, dry skin and weight gain.",
+    "discriminator": "Cold intolerance with slowed bodily functions suggests thyroid hormone deficiency.",
+    "tests": "TSH and free T4.",
+    "expected": "Raised TSH and low free T4 in primary hypothyroidism.",
+    "management": "Levothyroxine replacement with an individualised starting dose; adjust using TSH, allowing for cardiac disease and age.",
+    "disposition": "GP review in 6–8 weeks with repeat TSH after starting or changing treatment; DAME review if fitness is affected."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Type 2 diabetes mellitus",
+    "features": "Thirst, polyuria, nocturia and sometimes unexplained weight loss.",
+    "discriminator": "Polyuria and polydipsia point to hyperglycaemia rather than isolated sleep loss.",
+    "tests": "HbA1c or plasma glucose.",
+    "expected": "HbA1c or glucose in the diagnostic range, confirmed when required.",
+    "management": "Individualise nutrition and activity advice and glucose-lowering treatment; assess cardiovascular and renal risk.",
+    "disposition": "GP review within 1–2 weeks for confirmed diabetes; urgent assessment for marked hyperglycaemia or acute illness. Discuss treatment and certification with DAME."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "ferrous fumarate",
+    "dose": "200 mg",
+    "route": "oral",
+    "frequency": "daily or on alternate days",
+    "duration": "Individualise; continue after haemoglobin correction to replenish iron stores.",
+    "adverse": "Nausea, constipation and dark stools.",
+    "contraindications": "Iron overload or anaemia not caused by iron deficiency.",
+    "monitoring": "FBC response and ferritin; investigate the cause of deficiency.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "levothyroxine",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Usually long term",
+    "adverse": "Excess replacement can cause palpitations, tremor and anxiety.",
+    "contraindications": "Untreated adrenal insufficiency; use particular caution with cardiac disease.",
+    "monitoring": "TSH 6–8 weeks after starting or changing dose; separate from iron supplements.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for chest pain, collapse, severe breathlessness, acute confusion, focal neurological symptoms or suspected adrenal crisis.",
+    "Current suicidal intent or plan requires immediate emergency assessment; do not leave the person alone.",
+    "Do not fly or drive with microsleeps, sleep attacks, syncope or impaired concentration."
+   ],
+   "amber": [
+    "Arrange prompt assessment for palpitations, progressive breathlessness, unexplained weight loss, bleeding or witnessed sleep apnoeas.",
+    "Contact a DAME promptly about fatigue affecting duties, relevant diagnoses and treatment; confirm applicable CASA reporting and return-to-duty requirements.",
+    "Check aviation acceptability before starting, stopping or changing sedating medicines, sleep aids or other relevant treatments."
+   ],
+   "green": [
+    "Keep a sleep and duty diary and protect adequate recovery sleep.",
+    "Use the workplace fatigue reporting process and arrange review of investigation results.",
+    "Return to flying only when clinically safe and any applicable aviation medical requirements are met."
+   ]
+  },
+  "pearls": [
+   "An Epworth score alone neither diagnoses nor excludes obstructive sleep apnoea and does not determine fitness to fly.",
+   "Fatigue can have multiple contributors; a demanding roster does not exclude medical disease.",
+   "For suspected ME/CFS, ask specifically about delayed post-exertional worsening; do not prescribe a fixed graded exercise programme.",
+   "Aviation medical certification and CPAP evidence requirements should be confirmed with the DAME and current CASA guidance."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Flying duties",
+   "ddx": "Circadian Rhythm Sleep Disorder, Insufficient Sleep Syndrome, Obstructive Sleep Apnoea",
+   "clue": "Ask about rosters, time-zone crossings, sleep duration and in-flight sleepiness. Do not fly while impaired; seek advice from a designated aviation medical examiner.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman",
+   "ddx": "Iron Deficiency Anaemia",
+   "clue": "Ask about heavy menstrual bleeding; check FBC and ferritin.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Iron Deficiency Anaemia, Insufficient Sleep Syndrome, Depression / Burnout",
+   "clue": "Ask about blood loss, disrupted sleep and mood; check FBC and ferritin and assess mental health.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Post-menopause",
+   "ddx": "Menopause, Occult Malignancy",
+   "clue": "Ask about vasomotor symptoms and sleep disruption; investigate any postmenopausal bleeding promptly.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Cardiac Arrhythmia, Occult Malignancy",
+   "clue": "Ask about palpitations, syncope and weight loss; perform an ECG if arrhythmia is suspected.",
+   "kind": "age-sex"
   }
  ]
 }

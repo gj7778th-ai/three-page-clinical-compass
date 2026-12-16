@@ -1,17 +1,22 @@
-# GP Atlas Phase 1: MANUAL ONLY. No schedule, no auto-merge, no deploy.
-name: GP Atlas batch (manual test)
+# GP Atlas: scheduled target 200/day, gated by clinical validation; no auto-merge or deploy.
+name: GP Atlas batch (review-only)
 on:
+  schedule:
+    # 10am Melbourne: 23:00 UTC during AEDT, 00:00 UTC during AEST.
+    # The scheduled job checks Melbourne local time before any paid request.
+    - cron: '0 23 * * *'
+    - cron: '0 0 * * *'
   workflow_dispatch:
     inputs:
       count:
-        description: "How many sheets to write (Phase 1 max 5)"
-        default: "5"
+        description: "Manual test count (subject to config validation and cap)"
+        default: "200"
       kind:
         description: "auto, presentations or conditions"
         default: "presentations"
       mock:
         description: "true = free dry run without OpenAI"
-        default: "true"
+        default: "false"
 permissions:
   contents: write
   pull-requests: write
@@ -19,25 +24,45 @@ concurrency: { group: atlas-batch, cancel-in-progress: false }
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - name: Scheduled run safety gate
+        id: gate
+        shell: bash
+        run: |
+          python - <<'PY'
+          import datetime, json, os
+          from zoneinfo import ZoneInfo
+          c=json.load(open('scripts/atlas/config.json'))
+          now=datetime.datetime.now(ZoneInfo('Australia/Melbourne'))
+          scheduled=os.environ['EVENT_NAME']=='schedule'
+          enabled=(c.get('schedule_enabled') is True and c.get('pipeline_validated') is True and c.get('hard_max_per_run',0)>=200)
+          permitted=(not scheduled) or (enabled and now.hour==10)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: f.write('run='+str(permitted).lower()+'\n')
+          print('Scheduled gate:', 'open' if permitted else 'closed', 'Melbourne hour:',now.hour)
+          PY
+        env:
+          EVENT_NAME: ${{ github.event_name }}
       - name: Validation self-tests
+        if: steps.gate.outputs.run == 'true'
         run: python -m unittest scripts/atlas/test_validate.py
       - name: Create development branch
+        if: steps.gate.outputs.run == 'true'
         run: |
           BR="atlas/dev-batch-${{ github.run_id }}"
           echo "BR=$BR" >> $GITHUB_ENV
           git checkout -b "$BR"
       - name: Generate sheets
+        if: steps.gate.outputs.run == 'true'
         id: generate
         continue-on-error: true
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
-          if [ "${{ inputs.mock }}" = "true" ]; then
+          if [ "${{ github.event_name }}" != "schedule" ] && [ "${{ inputs.mock }}" = "true" ]; then
             echo "MOCK MODE: no OpenAI request or paid usage."
             python scripts/atlas/generate.py --count "${{ inputs.count }}" --kind "${{ inputs.kind }}" --workers 1 --mock
           else
@@ -45,11 +70,16 @@ jobs:
               echo "::error::OPENAI_API_KEY secret is missing or unavailable; cannot start paid generation."
               exit 2
             fi
-            echo "REAL MODE: maximum five sequential API requests. Check API billing before running."
-            python scripts/atlas/generate.py --count "${{ inputs.count }}" --kind "${{ inputs.kind }}" --workers 1
+            if [ "${{ github.event_name }}" = "schedule" ]; then
+              echo "SCHEDULED MODE: requested 200 sheets; cost cap and validation gates enforced."
+              python scripts/atlas/generate.py --scheduled --count 200 --kind auto --workers 1
+            else
+              echo "MANUAL REAL MODE: capped by validated configuration."
+              python scripts/atlas/generate.py --count "${{ inputs.count }}" --kind "${{ inputs.kind }}" --workers 1
+            fi
           fi
       - name: Commit and open DRAFT pull request (never merged automatically)
-        if: always() && steps.generate.outcome != 'skipped' && inputs.mock != 'true'
+        if: always() && steps.generate.outcome != 'skipped' && (github.event_name == 'schedule' || inputs.mock != 'true')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

@@ -290,6 +290,38 @@
   {
    "group": "Pediatrics",
    "advice": "Monitor growth velocity and pubertal development. Refer early if microcytosis is noted on FBC."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Review newborn screening results and family history; beta-thalassaemia severity may not become apparent until fetal haemoglobin falls over the first months of life. Promptly assess pallor, poor feeding, jaundice or faltering growth and refer suspected significant disease to paediatric haematology."
+  },
+  {
+   "group": "Children",
+   "advice": "Monitor growth, development and haemoglobin, and arrange paediatric haematology follow-up for clinically significant disease. Check iron status before prescribing iron, as microcytosis may be due to thalassaemia rather than iron deficiency."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Discuss treatment adherence, iron overload monitoring and transition to adult haematology services. Offer confidential, age-appropriate counselling about inheritance and reproductive options."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Do not attribute new or worsening anaemia solely to thalassaemia; assess for iron deficiency, bleeding, kidney disease and other causes. Review comorbidities and, where relevant, complications of iron overload with the treating specialist."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter for discussion of diagnosis, inheritance and treatment rather than relying on family members. Review any overseas results and treatment history, and offer culturally responsive genetic counselling without making assumptions based on ancestry."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Coordinate haematology review by telehealth where appropriate, with a local plan for blood tests, transfusions and iron-overload monitoring if needed. Discuss travel support and establish where to seek urgent care for severe anaemia or transfusion reactions."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and supported decision-making suited to the person's communication needs, and obtain consent from the person wherever possible. Coordinate appointments and treatment access with their chosen supporters and care team."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and discuss genetic counselling and reproductive options according to the person's goals and circumstances, including donor or partner testing where relevant. Avoid assumptions about partners, fertility or pregnancy potential."
   }
  ],
  "patientEducation": [
@@ -514,5 +546,412 @@
    "ask": "\"Do you take any multivitamins or health supplements from the chemist?\"",
    "reason": "Many contain iron which can be harmful in thalassaemia."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Thalassaemia Major",
+   "clue": "Pallor, poor feeding or faltering growth may emerge as fetal haemoglobin falls; arrange prompt paediatric assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy or pre-conception",
+   "ddx": "Hydrops Fetalis, Beta-thalassaemia Trait, HbE Trait",
+   "clue": "Clarify both biological parents' carrier results and offer timely genetic counselling.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Southeast Asian ancestry",
+   "ddx": "HbE Trait, Alpha-thalassaemia Trait, HbH Disease",
+   "clue": "Haemoglobin analysis and, when indicated, alpha-globin genetic testing clarify the variant and reproductive risk.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Iron Deficiency Anaemia, Anaemia of Chronic Disease, Sideroblastic Anaemia",
+   "clue": "Investigate new anaemia or a changed baseline rather than attributing it to an existing carrier diagnosis.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Lead-exposed occupation or activity",
+   "ddx": "Lead Poisoning",
+   "clue": "Ask about old-paint renovation, mining, metal work or other lead exposure and obtain a venous blood lead level if suspected.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What type of thalassaemia were you diagnosed with, and have you ever needed transfusions?",
+    "answers": [
+     {
+      "answer": "Trait, with no transfusions",
+      "pointsTo": "Alpha-thalassaemia Trait, Beta-thalassaemia Trait",
+      "why": "Trait is usually asymptomatic and does not require transfusion."
+     },
+     {
+      "answer": "Severe anaemia from infancy and regular transfusions",
+      "pointsTo": "Thalassaemia Major",
+      "why": "Early severe anaemia with ongoing transfusion needs suggests a transfusion-dependent syndrome."
+     },
+     {
+      "answer": "Chronic anaemia with occasional or no transfusions",
+      "pointsTo": "HbH Disease",
+      "why": "HbH disease can cause chronic haemolysis without regular transfusions."
+     }
+    ]
+   },
+   {
+    "q": "Have you had transfusions, high ferritin or iron chelation?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Iron Overload",
+      "why": "Transfusions and increased intestinal absorption can cause iron accumulation."
+     }
+    ]
+   },
+   {
+    "q": "Has your spleen been removed, and do you currently have a fever?",
+    "answers": [
+     {
+      "answer": "Yes to both",
+      "pointsTo": "Post-Splenectomy Sepsis",
+      "why": "Infection can progress rapidly after splenectomy."
+     }
+    ]
+   },
+   {
+    "q": "Are you pregnant or planning a pregnancy, and has the other biological parent been screened?",
+    "answers": [
+     {
+      "answer": "Both biological parents have relevant alpha-thalassaemia variants",
+      "pointsTo": "Hydrops Fetalis",
+      "why": "Some combinations can cause fetal Hb Bart's hydrops fetalis."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC and blood film",
+    "why": "Characterise anaemia and compare with the patient's baseline.",
+    "positive": "Low MCV and MCH, often with target cells; trait may have a normal or high red-cell count.",
+    "changes": "New or marked Hb decline requires assessment for bleeding, haemolysis or marrow suppression; indices alone do not establish the diagnosis."
+   },
+   {
+    "test": "Ferritin and iron studies",
+    "why": "Identify coexisting iron deficiency and assess iron burden.",
+    "positive": "Low ferritin supports iron deficiency; persistently elevated ferritin can suggest iron overload but is also raised by inflammation or liver disease.",
+    "changes": "Treat confirmed deficiency and investigate its cause; discuss suspected overload with haematology."
+   },
+   {
+    "test": "Haemoglobin analysis by HPLC or electrophoresis",
+    "why": "Characterise beta-thalassaemia and haemoglobin variants.",
+    "positive": "Raised HbA2 supports beta-thalassaemia trait; an HbE fraction supports HbE trait.",
+    "changes": "Guides counselling and further testing. Alpha-thalassaemia trait can have normal results; recent transfusion and iron deficiency may complicate interpretation."
+   },
+   {
+    "test": "Alpha-globin genetic testing",
+    "why": "Clarify suspected alpha-thalassaemia and reproductive risk when clinically indicated.",
+    "positive": "Pathogenic alpha-globin deletion or other variant, with genotype defining the affected genes.",
+    "changes": "Guides partner testing and genetic counselling, including assessment of fetal risk."
+   },
+   {
+    "test": "Liver iron MRI and cardiac MRI T2*",
+    "why": "Assess tissue iron in clinically significant thalassaemia under specialist care.",
+    "positive": "Elevated liver iron concentration or reduced cardiac T2* indicates tissue iron loading.",
+    "changes": "Helps the treating specialist adjust chelation and monitoring; ferritin alone does not reliably exclude cardiac iron."
+   },
+   {
+    "test": "Bilirubin, LDH, reticulocytes and haptoglobin",
+    "why": "Investigate a new Hb fall, jaundice or dark urine.",
+    "positive": "Raised indirect bilirubin and LDH, low haptoglobin and usually increased reticulocytes support haemolysis.",
+    "changes": "A rapid Hb fall or clinical instability warrants urgent hospital assessment."
+   },
+   {
+    "test": "Oral glucose tolerance test",
+    "why": "Screen for glucose intolerance in clinically significant thalassaemia as directed by the specialist.",
+    "positive": "Elevated fasting or post-load glucose.",
+    "changes": "Abnormal results prompt diabetes assessment and management; HbA1c may be unreliable with haemolysis or transfusions."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Alpha-thalassaemia Trait",
+    "features": "Usually asymptomatic lifelong microcytosis with little or no anaemia.",
+    "discriminator": "HbA2 is often normal; relevant alpha-globin variants may require DNA testing.",
+    "tests": "FBC, iron studies, haemoglobin analysis; alpha-globin DNA testing when indicated.",
+    "expected": "Low MCV/MCH, normal iron stores if not iron deficient, and often normal haemoglobin analysis; DNA testing can identify the genotype.",
+    "management": "Explain carrier status; no routine medicine is required. Avoid iron unless deficiency is confirmed.",
+    "disposition": "GP review when results return, usually within 2–4 weeks; offer reproductive genetic counselling and partner testing when relevant."
+   },
+   {
+    "tier": "common",
+    "condition": "Beta-thalassaemia Trait",
+    "features": "Lifelong microcytosis with mild or absent anaemia, often with a relatively high red-cell count.",
+    "discriminator": "Raised HbA2 supports the diagnosis.",
+    "tests": "FBC, ferritin and haemoglobin analysis.",
+    "expected": "Low MCV/MCH and usually HbA2 above 3.5%; iron deficiency or recent transfusion can complicate interpretation.",
+    "management": "Explain carrier status; no routine medicine is required. Treat iron deficiency only if confirmed.",
+    "disposition": "GP review within 2–4 weeks for results; offer reproductive genetic counselling and partner testing when relevant."
+   },
+   {
+    "tier": "common",
+    "condition": "Iron Deficiency Anaemia",
+    "features": "Fatigue with possible heavy menstrual bleeding, gastrointestinal blood loss or low iron intake.",
+    "discriminator": "Low ferritin supports iron deficiency, which can coexist with thalassaemia.",
+    "tests": "FBC, ferritin and iron studies; investigate the source of deficiency according to history and risk.",
+    "expected": "Low ferritin and microcytic anaemia; red-cell distribution width may be raised.",
+    "management": "If confirmed, replace iron; for adults, elemental iron 100 mg orally daily or on alternate days is an option. Identify and treat the cause.",
+    "disposition": "GP review in 2–4 weeks to assess tolerance and Hb response; expedite investigation or ED assessment for significant bleeding or instability."
+   },
+   {
+    "tier": "common",
+    "condition": "Anaemia of Chronic Disease",
+    "features": "Anaemia in the setting of chronic inflammation, infection, malignancy or kidney disease.",
+    "discriminator": "Iron is restricted despite normal or increased ferritin; a mixed iron deficiency can coexist.",
+    "tests": "FBC, ferritin, transferrin saturation, inflammatory markers and renal function.",
+    "expected": "Low serum iron and transferrin saturation, often low transferrin and normal or elevated ferritin.",
+    "management": "Treat the underlying disease; do not prescribe iron solely for microcytosis without assessing iron status.",
+    "disposition": "GP review within 2–4 weeks; refer to the relevant specialty if the cause is unexplained or treatment is complex."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "HbE Trait",
+    "features": "Usually asymptomatic mild microcytosis, particularly with relevant Southeast Asian ancestry or family history.",
+    "discriminator": "An HbE fraction on haemoglobin analysis distinguishes it from isolated alpha-thalassaemia trait.",
+    "tests": "FBC and haemoglobin analysis by HPLC or electrophoresis.",
+    "expected": "Microcytosis with a detectable HbE fraction.",
+    "management": "Explain carrier status; no routine treatment is required.",
+    "disposition": "GP review within 2–4 weeks; offer reproductive counselling and partner testing because HbE combined with beta-thalassaemia can cause significant disease."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "HbH Disease",
+    "features": "Chronic microcytic haemolytic anaemia, jaundice or splenomegaly, sometimes worsened by infection.",
+    "discriminator": "HbH is detectable on specialised haemoglobin or inclusion testing; severity varies by genotype.",
+    "tests": "FBC, haemolysis markers, HbH inclusion testing or haemoglobin analysis, and alpha-globin DNA testing.",
+    "expected": "Microcytic anaemia with haemolysis and detectable HbH or characteristic alpha-globin variants.",
+    "management": "Coordinate monitoring and transfusion decisions with haematology; avoid iron unless deficient.",
+    "disposition": "Refer to haematology; arrange prompt assessment for a sudden Hb fall, and ED assessment if severe or unstable."
+   },
+   {
+    "tier": "rare",
+    "condition": "Sideroblastic Anaemia",
+    "features": "Anaemia with a potentially dimorphic blood film; may be acquired or inherited.",
+    "discriminator": "Ring sideroblasts on marrow examination distinguish it from thalassaemia trait.",
+    "tests": "FBC, blood film and iron studies; specialist-directed bone marrow examination.",
+    "expected": "A dimorphic red-cell population may be present; marrow shows ring sideroblasts.",
+    "management": "Identify and address a reversible cause with haematology; treatment depends on the subtype.",
+    "disposition": "Refer to haematology for unexplained suspected sideroblastic anaemia; urgency depends on anaemia severity."
+   },
+   {
+    "tier": "rare",
+    "condition": "Thalassaemia Major",
+    "features": "Severe anaemia beginning in infancy, with regular transfusion dependence and possible growth or bone complications.",
+    "discriminator": "Early severe disease and ongoing transfusion requirement distinguish it from carrier status.",
+    "tests": "FBC, haemoglobin analysis and genotype testing, with specialist assessment of transfusion and iron burden.",
+    "expected": "Severe anaemia without transfusion and a disease-associated haemoglobin pattern or genotype.",
+    "management": "Coordinate specialist-directed transfusions and iron chelation; monitor cardiac, liver, endocrine and bone complications.",
+    "disposition": "Ongoing haematology care; GP follow-up coordinated with the treating team. ED for severe symptomatic anaemia or acute transfusion reaction."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Iron Overload",
+    "features": "May be asymptomatic initially; later cardiac dysfunction, liver disease or endocrine dysfunction can occur.",
+    "discriminator": "Risk occurs with repeated transfusions and also from increased absorption in non-transfusion-dependent disease.",
+    "tests": "Serial ferritin and specialist-directed liver iron MRI and cardiac MRI T2*.",
+    "expected": "Persistently raised ferritin and/or increased liver iron or reduced cardiac T2*.",
+    "management": "Specialist-directed chelation tailored to tissue iron, organ function and formulation; avoid unnecessary iron supplements.",
+    "disposition": "Discuss suspected overload with haematology promptly; ED for acute heart failure or other severe acute symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Post-Splenectomy Sepsis",
+    "features": "Fever or rigors after splenectomy, sometimes progressing rapidly to shock.",
+    "discriminator": "A history of splenectomy makes any fever an emergency, even if the patient initially appears well.",
+    "tests": "Blood cultures and other sepsis investigations in hospital; do not delay antibiotics for tests.",
+    "expected": "Blood cultures may grow bacteria, but can be negative.",
+    "management": "Immediate emergency assessment and empiric antibiotics according to the local sepsis protocol; use the patient's emergency antibiotic plan if prescribed.",
+    "disposition": "ED immediately; call 000 if unwell or unable to reach ED safely."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hydrops Fetalis",
+    "features": "Fetal oedema and severe anaemia in Hb Bart's disease; maternal mirror syndrome can also occur.",
+    "discriminator": "Risk arises when both biological parents carry alpha-globin variants capable of producing Hb Bart's disease.",
+    "tests": "Parental alpha-globin genotyping, fetal ultrasound and specialist-directed prenatal diagnostic testing.",
+    "expected": "Fetal fluid accumulation on ultrasound and fetal genotype consistent with Hb Bart's disease.",
+    "management": "Urgent maternal-fetal medicine and haematology counselling about fetal and maternal risks and available management options.",
+    "disposition": "Urgent referral during pregnancy; immediate maternity assessment for concerning maternal symptoms or fetal findings."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Lead Poisoning",
+    "features": "Possible abdominal pain, neuropathy or anaemia after exposure to lead-containing paint, dust or occupational materials.",
+    "discriminator": "Exposure history and an elevated blood lead level; basophilic stippling alone is not specific.",
+    "tests": "Venous blood lead level, FBC and blood film.",
+    "expected": "Elevated venous blood lead level; blood film may show basophilic stippling.",
+    "management": "Stop exposure and seek public health or toxicology advice; chelation is specialist-directed when indicated.",
+    "disposition": "Prompt GP review of results and exposure; urgent toxicology or ED assessment for significant symptoms or markedly elevated levels."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "elemental iron",
+    "dose": "100 mg",
+    "route": "oral",
+    "frequency": "daily or on alternate days",
+    "duration": "Individualise; reassess response in 2–4 weeks and continue after Hb normalises to replenish stores",
+    "adverse": "Nausea, constipation, abdominal discomfort, dark stools",
+    "contraindications": "Iron overload or iron therapy without demonstrated deficiency",
+    "monitoring": "Hb response, ferritin and tolerability; investigate the cause of deficiency",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "phenoxymethylpenicillin",
+    "dose": "250 mg for adults",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "As advised by the treating specialist according to postsplenectomy risk",
+    "adverse": "Rash, gastrointestinal upset, hypersensitivity",
+    "contraindications": "Serious penicillin hypersensitivity",
+    "monitoring": "Adherence, allergy and review of the asplenia infection plan",
+    "source": "Therapeutic Guidelines; Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Fever after splenectomy: go to ED immediately; do not wait for a GP appointment.",
+    "Call 000 for collapse, severe breathlessness, acute heart failure symptoms, severe chest pain or marked deterioration.",
+    "Severe sudden abdominal pain, rapidly worsening pallor, syncope or dark urine with severe weakness: urgent ED assessment.",
+    "During transfusion, new fever, breathing difficulty, back pain or collapse: stop the transfusion and activate the local emergency protocol."
+   ],
+   "amber": [
+    "Contact the treating team promptly for increasing fatigue, jaundice, dark urine or a fall from the usual Hb.",
+    "Discuss rising ferritin, missed chelation monitoring or suspected medicine toxicity promptly with haematology.",
+    "If pregnant or planning pregnancy, arrange timely partner testing and genetic counselling; do not wait until late pregnancy."
+   ],
+   "green": [
+    "Keep a record of the thalassaemia genotype, baseline Hb, transfusions and specialist contacts.",
+    "Take iron only when deficiency is confirmed or specifically advised.",
+    "After splenectomy, maintain an individual vaccination, antibiotic and fever action plan."
+   ]
+  },
+  "pearls": [
+   "Mentzer index is a screening clue, not a diagnostic test; thalassaemia and iron deficiency can coexist.",
+   "Normal haemoglobin analysis does not exclude alpha-thalassaemia trait.",
+   "Normal or high ferritin does not reliably exclude iron deficiency in inflammation, and ferritin alone does not exclude cardiac iron loading.",
+   "Do not automatically attribute a new or worsening anaemia to known thalassaemia.",
+   "HbA1c can be misleading with haemolysis or transfusion; use specialist-recommended glucose testing.",
+   "Routine folic acid is not required for uncomplicated thalassaemia trait; pregnancy supplementation should be individualised.",
+   "Partner screening is offered with consent; relevant combinations of beta-thalassaemia or HbE variants can also cause severe fetal disease."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Thalassaemia Major",
+    "clue": "Pallor, poor feeding or faltering growth may emerge as fetal haemoglobin falls; arrange prompt paediatric assessment."
+   },
+   {
+    "variant": "Pregnancy or pre-conception",
+    "ddx": "Hydrops Fetalis, Beta-thalassaemia Trait, HbE Trait",
+    "clue": "Clarify both biological parents' carrier results and offer timely genetic counselling."
+   },
+   {
+    "variant": "Southeast Asian ancestry",
+    "ddx": "HbE Trait, Alpha-thalassaemia Trait, HbH Disease",
+    "clue": "Haemoglobin analysis and, when indicated, alpha-globin genetic testing clarify the variant and reproductive risk."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Iron Deficiency Anaemia, Anaemia of Chronic Disease, Sideroblastic Anaemia",
+    "clue": "Investigate new anaemia or a changed baseline rather than attributing it to an existing carrier diagnosis."
+   },
+   {
+    "variant": "Lead-exposed occupation or activity",
+    "ddx": "Lead Poisoning",
+    "clue": "Ask about old-paint renovation, mining, metal work or other lead exposure and obtain a venous blood lead level if suspected."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Diagnosis",
+    "q": "What type of thalassaemia were you told you have, when was it diagnosed, and do you have the original results?",
+    "why": "Distinguishes confirmed genotype from an uncertain label."
+   },
+   {
+    "area": "Baseline and course",
+    "q": "What is your usual haemoglobin, and have fatigue, pallor or breathlessness changed recently?",
+    "why": "A change from baseline may indicate an additional problem."
+   },
+   {
+    "area": "Transfusions",
+    "q": "Have you needed transfusions, how often, and have you ever had a reaction or developed antibodies?",
+    "why": "Defines transfusion burden and alerts the team to compatibility or reaction risks."
+   },
+   {
+    "area": "Haemolysis",
+    "q": "Have you noticed new jaundice, dark urine, fever or a sudden drop in energy, particularly during an infection?",
+    "why": "Suggests worsening haemolysis or an acute anaemic episode."
+   },
+   {
+    "area": "Iron burden",
+    "q": "Have you been told your ferritin or liver or heart iron is high, and when were your last iron tests or MRI?",
+    "why": "Identifies possible iron overload and monitoring gaps."
+   },
+   {
+    "area": "Chelation",
+    "q": "Do you take an iron chelator, what formulation and dose, and have you missed doses or had side effects?",
+    "why": "Supports safe specialist coordination and assessment of adherence or toxicity."
+   },
+   {
+    "area": "Spleen and infection",
+    "q": "Has your spleen been removed, and do you have fever, an emergency antibiotic plan and current vaccinations?",
+    "why": "Asplenia creates a risk of rapidly progressive infection."
+   },
+   {
+    "area": "Cardiac symptoms",
+    "q": "Have you developed palpitations, ankle swelling, breathlessness on exertion or difficulty breathing when lying flat?",
+    "why": "Can indicate cardiac complications including iron-related dysfunction."
+   },
+   {
+    "area": "Bleeding and iron intake",
+    "q": "Have you had heavy periods, black or bloody stools, or taken iron tablets or iron-containing supplements?",
+    "why": "Identifies possible coexisting deficiency, bleeding or unnecessary iron exposure."
+   },
+   {
+    "area": "Endocrine and bone health",
+    "q": "Have you had increased thirst or urination, delayed puberty, menstrual changes, fractures or persistent bone pain?",
+    "why": "Screens for endocrine and bone complications of significant disease."
+   },
+   {
+    "area": "Family and reproduction",
+    "q": "Does anyone in your biological family have anaemia or a haemoglobin condition, and are you pregnant or considering having children?",
+    "why": "Identifies inheritance and time-sensitive reproductive counselling needs."
+   },
+   {
+    "area": "Partner testing",
+    "q": "If relevant to your reproductive plans, has the other biological parent or donor had haemoglobin and carrier testing?",
+    "why": "Both genetic contributions determine the risk to a child."
+   },
+   {
+    "area": "Exposure",
+    "q": "Have you worked with lead, renovated old paint or had other significant metal or dust exposure?",
+    "why": "Lead exposure can cause anaemia and mimic thalassaemia on the blood film."
+   },
+   {
+    "area": "Impact and access",
+    "q": "How does the diagnosis or treatment affect work, study and daily life, and can you access your tests and specialist appointments?",
+    "why": "Identifies treatment burden and barriers to ongoing care."
+   }
+  ]
+ }
 }

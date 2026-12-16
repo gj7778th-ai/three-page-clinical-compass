@@ -1,0 +1,1 @@
+ALTER TABLE public.content_overrides ADD COLUMN reviewed_by text, ADD COLUMN revised_by text;

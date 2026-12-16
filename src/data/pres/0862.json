@@ -303,7 +303,7 @@
  ],
  "drugs": [
   {
-   "drug": "Amoxicillin/Clavulanate (Augmentin Duo)",
+   "drug": "Amoxicillin/Clavulanate (amoxicillin-clavulanate Duo)",
    "class": "Penicillin antibiotic",
    "indication": "Suspected wound infection (cellulitis)",
    "dose": "875/125mg PO BD",
@@ -347,7 +347,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Clexane (Enoxaparin)",
+   "drug": "enoxaparin (Enoxaparin)",
    "class": "LMWH",
    "indication": "VTE prophylaxis in immobile patients",
    "dose": "40mg SC daily (adjust for CrCl).",
@@ -402,6 +402,38 @@
   {
    "group": "Aboriginal & Torres Strait Islander",
    "advice": "Ensure culturally appropriate home nursing support and access to affordable dressings via Close the Gap."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Check for pressure injuries beneath medical devices as well as over bony areas; fragile skin can deteriorate rapidly. Involve a paediatric wound team and use age-appropriate repositioning and dressings."
+  },
+  {
+   "group": "Children",
+   "advice": "Assess pressure from mobility equipment, casts and medical devices, and involve the child and carers in an age-appropriate offloading plan. Consider safeguarding assessment if the history or care arrangements raise concerns."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer a private discussion and obtain assent or consent as appropriate, including for skin examination. Agree on an offloading and dressing plan that accommodates school, sport and independence."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Adapt repositioning to pregnancy and avoid prolonged supine positioning in later pregnancy. Choose dressings and medicines with pregnancy or breastfeeding in mind, and prevent infant contact with wound treatments."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter for assessment, consent and wound-care education rather than relying on family members. Check understanding and any barriers to accessing dressings or follow-up."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange accessible dressing supplies, local nursing support and telehealth wound review where available. Agree on an escalation plan for spreading redness, fever, increasing pain or a deepening wound, including how to reach urgent care."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use the person's preferred communication method and assess wheelchair seating, transfers, sensation and available support for repositioning. Seek consent directly from the person wherever possible and involve carers according to their wishes."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask permission before examining sensitive areas and use the person's preferred name and terms for their body. If a binder or prosthesis contributes to pressure, discuss safer fit and offloading without assuming it must be abandoned."
   }
  ],
  "patientEducation": [
@@ -664,5 +696,406 @@
    "ask": "\"What are you taking for the pain?\"",
    "reason": "Chronic use increases sedation, further reducing spontaneous movement/turning."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Pressure injury",
+   "clue": "Inspect beneath medical devices and around the occiput; involve a paediatric wound team.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Pressure injury, skin tear, incontinence-associated dermatitis",
+   "clue": "Fragile skin, immobility and moisture exposure can produce overlapping lesions; examine the distribution and any traumatic flap.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "People with spinal cord injury or wheelchair use",
+   "ddx": "Pressure injury, osteomyelitis",
+   "clue": "Loss of sensation can mask a deep lesion; inspect seating contact points and assess depth and equipment.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Does the mark persist when pressure is relieved, and is it over a bone or under a device?",
+    "answers": [
+     {
+      "answer": "Persistent non-blanching redness over a pressure point",
+      "pointsTo": "Pressure injury",
+      "why": "Sustained pressure is the causal exposure; intact non-blanching skin suggests stage 1."
+     },
+     {
+      "answer": "Diffuse soreness where urine or stool contacts the skin",
+      "pointsTo": "Incontinence-associated dermatitis",
+      "why": "The distribution follows moisture exposure rather than a pressure point."
+     }
+    ]
+   },
+   {
+    "q": "Is there fever, new confusion, rapidly spreading redness or severe escalating pain?",
+    "answers": [
+     {
+      "answer": "Yes, with systemic illness or rapid deterioration",
+      "pointsTo": "Sepsis or necrotising fasciitis",
+      "why": "These require emergency assessment, resuscitation and source control."
+     }
+    ]
+   },
+   {
+    "q": "Did a painful ulcer appear or worsen rapidly after minor trauma or debridement?",
+    "answers": [
+     {
+      "answer": "Yes, with a purple undermined edge",
+      "pointsTo": "Pyoderma gangrenosum",
+      "why": "Pathergy and a violaceous border are characteristic clues."
+     }
+    ]
+   },
+   {
+    "q": "Has a longstanding wound developed a raised, friable or changing edge?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Marjolin ulcer",
+      "why": "Squamous cell carcinoma can arise in a chronic wound."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Wound examination and documentation",
+    "why": "Identify pressure-related tissue loss and establish a baseline.",
+    "positive": "Non-blanching erythema or tissue loss in a pressure distribution; document size, tissue and depth.",
+    "changes": "Stage by the deepest visible tissue; slough or eschar obscuring full depth makes the wound unstageable."
+   },
+   {
+    "test": "FBC, CRP and renal function when infection is suspected",
+    "why": "Assess inflammatory response and organ function; normal results do not exclude infection.",
+    "positive": "Raised inflammatory markers or impaired renal function.",
+    "changes": "Supports urgency assessment and safe treatment but does not diagnose wound infection alone."
+   },
+   {
+    "test": "Wound culture after cleaning, only for clinically suspected infection",
+    "why": "Identify organisms when results will guide antibiotic treatment.",
+    "positive": "A plausible pathogen grown from an appropriately collected specimen.",
+    "changes": "Tailor antibiotics to clinical response and susceptibility; colonisation alone does not justify antibiotics."
+   },
+   {
+    "test": "MRI and specialist bone biopsy when pressure-related osteomyelitis is suspected",
+    "why": "Assess bone and soft-tissue extent; exposed bone or probe-to-bone alone is not diagnostic.",
+    "positive": "Marrow signal abnormality on MRI; bone histology supports osteomyelitis.",
+    "changes": "Guides surgical planning and microbiologically directed antibiotics; MRI findings can be non-specific."
+   },
+   {
+    "test": "Ankle-brachial index when arterial disease is suspected",
+    "why": "Assess perfusion before compression or debridement decisions.",
+    "positive": "A reduced index suggests arterial insufficiency; a falsely high index can occur with calcified arteries.",
+    "changes": "Arrange vascular assessment and avoid routine compression until perfusion is clarified."
+   },
+   {
+    "test": "Biopsy of a suspicious non-healing wound or edge",
+    "why": "Identify malignancy or an inflammatory ulcer.",
+    "positive": "Malignant cells or a diagnostic inflammatory pattern on histology.",
+    "changes": "Directs urgent specialty treatment; discuss biopsy site and technique with the relevant specialist."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Pressure injury",
+    "features": "Localised injury over a bony prominence or beneath a device after sustained pressure or shear.",
+    "discriminator": "Stage 1: intact non-blanching erythema; stage 2: partial-thickness loss; stage 3: visible fat; stage 4: exposed deeper structures. Obscured depth is unstageable.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Pressure-pattern skin or tissue damage.",
+    "management": "Immediately offload, individualise repositioning and support surfaces, manage moisture and nutrition, and dress according to wound depth and exudate. Do not routinely debride stable, dry, intact heel eschar without infection or vascular assessment.",
+    "disposition": "Arrange wound nursing and GP review within 1 week; urgent specialist review for deep, rapidly worsening or infected wounds."
+   },
+   {
+    "tier": "common",
+    "condition": "Incontinence-associated dermatitis",
+    "features": "Diffuse superficial redness and soreness of skin exposed to urine or stool.",
+    "discriminator": "Often bilateral with irregular edges and skin-fold involvement rather than a focal lesion over bone.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Moisture-associated superficial skin damage in the exposure pattern.",
+    "management": "Clean gently after soiling, manage leakage, and apply a zinc oxide barrier after cleansing.",
+    "disposition": "GP or community nurse review within 1 week; earlier if spreading redness or deterioration."
+   },
+   {
+    "tier": "common",
+    "condition": "Skin tear",
+    "features": "Acute partial- or full-thickness traumatic wound, often on a fragile limb.",
+    "discriminator": "A linear or flap-shaped wound after friction or blunt trauma rather than prolonged local pressure.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A traumatic skin flap or exposed superficial wound bed.",
+    "management": "Gently cleanse, approximate a viable flap without stretching, and apply a non-adherent dressing; check tetanus status.",
+    "disposition": "Community nurse or GP review within 1 week; earlier for a large tear, bleeding or infection."
+   },
+   {
+    "tier": "common",
+    "condition": "Venous leg ulcer",
+    "features": "Shallow irregular ulcer in the gaiter area with oedema, haemosiderin staining or varicosities.",
+    "discriminator": "Medial lower-leg location and chronic venous skin changes.",
+    "tests": "Clinical vascular examination and ankle-brachial index before compression.",
+    "expected": "Venous skin changes with adequate arterial perfusion for the proposed compression.",
+    "management": "Dress for exudate and use graduated compression only after arterial assessment; encourage calf movement where feasible.",
+    "disposition": "Wound nurse or GP review within 1 week; vascular referral if arterial disease or poor healing."
+   },
+   {
+    "tier": "common",
+    "condition": "Diabetic foot ulcer",
+    "features": "Plantar ulcer at a weight-bearing point, often surrounded by callus and associated with sensory loss.",
+    "discriminator": "Neuropathy and plantar pressure distribution in a person with diabetes.",
+    "tests": "Monofilament and vascular examination; assess HbA1c and infection when indicated.",
+    "expected": "Loss of protective sensation; perfusion may also be impaired.",
+    "management": "Offload the foot, dress the ulcer and optimise diabetes care; prescribe antibiotics only for clinical infection.",
+    "disposition": "Urgent multidisciplinary high-risk foot service assessment; ED for severe infection, ischaemia or systemic illness."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Vasculitic ulcer",
+    "features": "Painful ulcer with palpable purpura or other inflammatory lesions, sometimes with systemic features.",
+    "discriminator": "Purpura at the ulcer margin or lesions beyond pressure sites.",
+    "tests": "Skin biopsy of a suitable active lesion, urinalysis and renal function.",
+    "expected": "Biopsy may show vessel-wall inflammation; urine may show blood or protein with systemic involvement.",
+    "management": "Protect the wound and investigate the cause; systemic immunosuppression requires specialist direction.",
+    "disposition": "Urgent dermatology review; ED for rapidly progressive ulcers or suspected systemic organ involvement."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Calciphylaxis",
+    "features": "Severely painful retiform purpura progressing to necrotic ulcers, particularly in advanced kidney disease or dialysis.",
+    "discriminator": "Painful retiform lesions in a patient with major renal risk.",
+    "tests": "Clinical assessment, renal function and calcium-phosphate studies; biopsy only after specialist discussion.",
+    "expected": "Advanced renal dysfunction or mineral abnormalities may be present; biopsy can show small-vessel calcification.",
+    "management": "Urgent specialist-led wound care, pain control and correction of contributing mineral abnormalities.",
+    "disposition": "Same-day nephrology and dermatology assessment; ED if extensive necrosis, infection or uncontrolled pain."
+   },
+   {
+    "tier": "rare",
+    "condition": "Ecthyma gangrenosum",
+    "features": "Rapidly evolving haemorrhagic lesion with a necrotic centre, particularly in an immunocompromised patient.",
+    "discriminator": "Rapid necrotic skin lesion with neutropenia or severe systemic illness.",
+    "tests": "Blood cultures and lesion culture; biopsy when advised without delaying treatment.",
+    "expected": "Pseudomonas aeruginosa may be isolated from blood or the lesion.",
+    "management": "Immediate hospital treatment with intravenous antipseudomonal antibiotics and source control guided by local protocols.",
+    "disposition": "Call 000 for systemic illness or rapid deterioration; otherwise immediate ED transfer."
+   },
+   {
+    "tier": "rare",
+    "condition": "Hidradenitis suppurativa",
+    "features": "Recurrent painful nodules or abscesses with draining tunnels and scars in axillae, groin or perineum.",
+    "discriminator": "Recurrent lesions in intertriginous sites with interconnected sinus tracts.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Typical recurrent nodules, tunnels or scarring.",
+    "management": "Reduce friction and support smoking cessation if relevant; arrange stage-directed medical or surgical treatment.",
+    "disposition": "GP review within 1–2 weeks and dermatology referral for recurrent or tunnelling disease."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Osteomyelitis",
+    "features": "A deep, longstanding or non-healing pressure wound with possible exposed bone or persistent drainage.",
+    "discriminator": "Bone involvement beneath a deep ulcer; exposed bone or probing to bone raises suspicion but is not definitive.",
+    "tests": "MRI and specialist-directed bone biopsy for histology and culture when appropriate.",
+    "expected": "MRI marrow abnormality; bone histology may confirm infection.",
+    "management": "Arrange specialist assessment for surgical source control and bone-culture-directed antibiotics; do not rely on a superficial swab.",
+    "disposition": "Urgent hospital or infectious diseases and surgical assessment; ED if systemically unwell."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis",
+    "features": "Suspected infection with acute deterioration, such as new confusion, hypotension, tachypnoea or poor perfusion.",
+    "discriminator": "Systemic organ dysfunction or acute physiological deterioration, not wound odour alone.",
+    "tests": "Immediate observations, lactate, blood cultures and organ-function tests in hospital.",
+    "expected": "Abnormal observations or organ-function results; lactate may be elevated and cultures may be positive.",
+    "management": "Immediate resuscitation and intravenous antibiotics with source control in hospital; do not delay transfer for investigations.",
+    "disposition": "Call 000."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Necrotising fasciitis",
+    "features": "Rapidly progressive infection with severe pain, swelling, skin discolouration, bullae or systemic toxicity.",
+    "discriminator": "Pain out of proportion or progression over hours; crepitus may be absent.",
+    "tests": "Immediate surgical assessment; imaging or blood tests must not delay surgery.",
+    "expected": "Operative assessment may reveal necrotic fascia; imaging may show deep fascial abnormalities.",
+    "management": "Emergency surgical exploration and debridement, intravenous broad-spectrum antibiotics and resuscitation.",
+    "disposition": "Call 000 for immediate ED transfer."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Pyoderma gangrenosum",
+    "features": "Rapidly enlarging, very painful ulcer with an undermined violaceous border.",
+    "discriminator": "Pathergy after minor trauma or debridement; may be associated with inflammatory bowel disease or arthritis.",
+    "tests": "Dermatology-directed biopsy and cultures to help exclude infection and other causes.",
+    "expected": "Biopsy may show a neutrophilic inflammatory pattern but is not diagnostic alone.",
+    "management": "Avoid routine traumatic debridement; arrange specialist-directed immunosuppression after assessment for infection.",
+    "disposition": "Urgent dermatology assessment; ED if rapidly progressive, systemically unwell or pain is uncontrolled."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Basal cell carcinoma or squamous cell carcinoma",
+    "features": "Persistent ulcer or nodular lesion with a rolled, pearly, indurated or irregular edge.",
+    "discriminator": "A lesion that fails to heal despite appropriate care, especially with a suspicious raised edge.",
+    "tests": "Biopsy of the lesion.",
+    "expected": "Histology identifies basal cell or squamous cell carcinoma.",
+    "management": "Arrange definitive excision or other treatment according to histology and site.",
+    "disposition": "Prompt GP skin cancer or dermatology referral; urgent referral for rapidly growing or high-risk lesions."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Marjolin ulcer",
+    "features": "Squamous cell carcinoma arising in a longstanding wound or scar, with new growth, bleeding or a raised edge.",
+    "discriminator": "A change in the appearance or behaviour of a chronic pressure wound.",
+    "tests": "Biopsy of suspicious wound edge and tissue, with specialist-directed sampling.",
+    "expected": "Histology shows squamous cell carcinoma.",
+    "management": "Arrange cancer staging and specialist surgical management.",
+    "disposition": "Urgent referral to a skin cancer or surgical service."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "paracetamol",
+    "dose": "1 g",
+    "route": "oral",
+    "frequency": "up to four times daily",
+    "duration": "short term as needed",
+    "adverse": "Liver injury in overdose.",
+    "contraindications": "Hypersensitivity; use caution with liver disease, low body weight or malnutrition.",
+    "monitoring": "Pain, total daily dose and other paracetamol-containing products; individualise the maximum dose in frailty or low body weight.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "cefalexin",
+    "dose": "500 mg",
+    "route": "oral",
+    "frequency": "four times daily",
+    "duration": "7 days",
+    "adverse": "Nausea, diarrhoea and rash.",
+    "contraindications": "Serious immediate hypersensitivity to cefalexin or other relevant beta-lactams.",
+    "monitoring": "Review clinical response within 48 hours; adjust for renal impairment. Use only for suitable mild cellulitis, not colonisation alone.",
+    "source": "Existing sheet; check current Therapeutic Guidelines and local antimicrobial guidance."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for new confusion, collapse, breathing difficulty, severe weakness, poor perfusion or other suspected sepsis.",
+    "Call 000 for rapidly spreading skin changes, severe pain out of proportion, blistering or rapidly developing black tissue.",
+    "Uncontrolled heavy bleeding requires emergency help."
+   ],
+   "amber": [
+    "Seek same-day assessment for spreading redness, pus, fever, increasing pain or a rapidly deepening wound.",
+    "Arrange urgent assessment for exposed bone, new necrosis, suspected poor foot circulation or a suspicious changing wound edge.",
+    "If oral antibiotics are started, review within 48 hours; seek help sooner if worsening."
+   ],
+   "green": [
+    "Offload the affected area, follow the agreed repositioning plan and inspect skin daily.",
+    "Keep dressings and moisture care consistent with the wound plan; arrange weekly wound measurement and review.",
+    "Contact the wound nurse or GP if healing stalls or supplies and support are insufficient."
+   ]
+  },
+  "pearls": [
+   "A pressure injury can coexist with moisture damage; assess and document each separately.",
+   "Darkly pigmented skin may show persistent colour change, warmth, firmness or pain rather than obvious redness.",
+   "Do not reverse-stage a healing pressure injury; document its original stage and healing progress.",
+   "Foul odour or a positive swab alone does not establish infection. Albumin alone does not diagnose malnutrition.",
+   "Repositioning frequency must be individualised to tissue tolerance, support surface, mobility and goals of care."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Pressure injury",
+    "clue": "Inspect beneath medical devices and around the occiput; involve a paediatric wound team."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Pressure injury, skin tear, incontinence-associated dermatitis",
+    "clue": "Fragile skin, immobility and moisture exposure can produce overlapping lesions; examine the distribution and any traumatic flap."
+   },
+   {
+    "variant": "People with spinal cord injury or wheelchair use",
+    "ddx": "Pressure injury, osteomyelitis",
+    "clue": "Loss of sensation can mask a deep lesion; inspect seating contact points and assess depth and equipment."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When was the skin change first noticed, and how quickly has it enlarged or deepened?",
+    "why": "Distinguishes gradual pressure damage from rapidly progressive disease."
+   },
+   {
+    "area": "Location",
+    "q": "Where did it start, and is that area pressed against a bed, chair, shoe or medical device?",
+    "why": "Identifies a pressure or device-related distribution."
+   },
+   {
+    "area": "Pressure exposure",
+    "q": "How long do you remain in one position, and can you shift your weight or turn independently?",
+    "why": "Establishes sustained pressure exposure and offloading needs."
+   },
+   {
+    "area": "Transfers and shear",
+    "q": "Do you slide down in bed or chair, or need help with transfers?",
+    "why": "Identifies friction and shear contributing to tissue injury."
+   },
+   {
+    "area": "Pain and sensation",
+    "q": "Is the area painful, burning or numb, and has the pain suddenly increased?",
+    "why": "Assesses sensory loss and disproportionate or escalating pain."
+   },
+   {
+    "area": "Wound change",
+    "q": "Has there been a blister, black tissue, bleeding, a raised edge or visible deep tissue?",
+    "why": "Identifies depth, necrosis and suspicious change."
+   },
+   {
+    "area": "Drainage",
+    "q": "Has the amount or colour of drainage changed, or is there pus or a new odour?",
+    "why": "Assesses exudate and possible infection without assuming odour proves infection."
+   },
+   {
+    "area": "Systemic symptoms",
+    "q": "Have you had fever, chills, new confusion, dizziness or felt suddenly much more unwell?",
+    "why": "Screens for systemic infection and deterioration."
+   },
+   {
+    "area": "Moisture",
+    "q": "Does urine, stool or sweat regularly contact the area, and how often can the skin be cleaned and pads changed?",
+    "why": "Identifies moisture-associated dermatitis and practical care needs."
+   },
+   {
+    "area": "Nutrition and hydration",
+    "q": "Have your appetite, weight, food intake or fluid intake changed recently?",
+    "why": "Identifies potentially reversible barriers to healing."
+   },
+   {
+    "area": "Medical risks",
+    "q": "Do you have diabetes, poor circulation, kidney disease, reduced sensation or a condition affecting mobility?",
+    "why": "Changes the likely cause, healing potential and first assessment."
+   },
+   {
+    "area": "Previous care",
+    "q": "What dressings, creams, antibiotics or debridement have been tried, and did the wound improve or worsen?",
+    "why": "Assesses response, possible sensitivity and worsening after trauma."
+   },
+   {
+    "area": "Equipment and support",
+    "q": "What mattress, cushion and transfer equipment do you use, and who can help with turning and dressing changes?",
+    "why": "Identifies pressure sources and whether the care plan is feasible."
+   },
+   {
+    "area": "Impact and goals",
+    "q": "How does the wound affect sleep, sitting, transfers and daily life, and what matters most to you in its treatment?",
+    "why": "Guides pain management, practical care and shared goals."
+   }
+  ]
+ }
 }

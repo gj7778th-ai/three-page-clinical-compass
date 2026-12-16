@@ -240,7 +240,7 @@
  ],
  "drugs": [
   {
-   "drug": "Permethrin 5% (Lyclear)",
+   "drug": "Permethrin 5% (permethrin)",
    "class": "Pyrethroid insecticide",
    "indication": "Scabies and crab lice",
    "dose": "Apply neck-down to dry skin, leave 8-24h, wash off. Repeat in 7 days.",
@@ -251,7 +251,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Ivermectin (Stromectol)",
+   "drug": "Ivermectin (ivermectin)",
    "class": "Anthelmintic/Antiparasitic",
    "indication": "Refractory or crusted scabies",
    "dose": "200 mcg/kg PO single dose, repeated in 8-15 days.",
@@ -262,7 +262,7 @@
    "pbs": "PBS Authority (Streamlined)"
   },
   {
-   "drug": "Mometasone furoate (Elocon)",
+   "drug": "Mometasone furoate (mometasone)",
    "class": "Potent Topical Corticosteroid",
    "indication": "Itch and inflammation from bites",
    "dose": "Apply sparingly once daily to affected spots for up to 2 weeks.",
@@ -273,7 +273,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Cetirizine (Zyrtec)",
+   "drug": "Cetirizine (cetirizine)",
    "class": "Antihistamine (H1-receptor antagonist)",
    "indication": "Symptomatic relief of pruritus",
    "dose": "10mg PO daily (Adults); weight-based in children.",
@@ -306,7 +306,7 @@
    "pbs": "Over the counter"
   },
   {
-   "drug": "Cephalexin (Keflex)",
+   "drug": "Cephalexin (cefalexin)",
    "class": "First-generation Cephalosporin",
    "indication": "Secondary skin infection (impetigo/cellulitis)",
    "dose": "500mg PO QID for 5-7 days.",
@@ -338,6 +338,22 @@
   {
    "group": "Elderly",
    "detail": "High risk for crusted scabies in residential care; may present without significant itch."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Consider scabies if itch is worse at night or close contacts are also itchy. Offer confidential assessment and involve the adolescent in consent, according to their maturity."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a professional interpreter when needed and ask about recent travel, accommodation and whether household members are itchy. Consider scabies or bedbug exposure based on the history, without assuming either from migration status."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt the skin examination and communication to the person’s needs, and obtain their consent. Check whether they need practical support to apply treatment or manage scratching, particularly in shared living settings."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person’s chosen name and pronouns, and do not assume the gender of close or sexual contacts. If genital skin examination is indicated, explain why and obtain consent."
   }
  ],
  "patientEducation": [
@@ -556,5 +572,462 @@
    "topic": "Sexual Activity",
    "ask": "Have you noticed any similar itchy spots in the genital area or on your partner? Necessary to identify Pubic Lice (Phthirus pubis) or sexually transmitted Scabies."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Scabies, Papular urticaria",
+   "clue": "Scabies can involve the scalp, face, palms and soles; include the scalp and face in treatment while avoiding eyes and mouth.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy or breastfeeding",
+   "ddx": "Scabies",
+   "clue": "Check treatment suitability; topical permethrin is generally preferred.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Bullous pemphigoid, Scabies",
+   "clue": "Persistent itch with tense blisters warrants biopsy; extensive crusting can indicate highly infectious crusted scabies.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Aboriginal and Torres Strait Islander people in some remote communities",
+   "ddx": "Scabies, Impetigo",
+   "clue": "Assess household contacts and skin sores; follow local community and regional treatment guidance.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller",
+   "ddx": "Rickettsial infection, Tularaemia",
+   "clue": "Ask where and when travel occurred and assess fever urgently; alert the laboratory if tularaemia is suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Animal handling or bushland activity",
+   "ddx": "Fleas, Tick bite, Rickettsial infection, Tularaemia",
+   "clue": "Ask about animals, ticks and geography; examine for an attached tick or eschar.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is the itch worse at night, and are close contacts itchy?",
+    "answers": [
+     {
+      "answer": "Yes, with finger-web or wrist lesions",
+      "pointsTo": "Scabies",
+      "why": "Nocturnal itch, a typical distribution and affected contacts support infestation."
+     }
+    ]
+   },
+   {
+    "q": "Where are the spots, and what exposures preceded them?",
+    "answers": [
+     {
+      "answer": "Ankles after contact with pets",
+      "pointsTo": "Fleas",
+      "why": "Lower-leg papules and animal exposure suggest a flea source."
+     },
+     {
+      "answer": "Exposed skin after sleeping away from home",
+      "pointsTo": "Bed bugs",
+      "why": "Overnight exposure and evidence in mattress seams support the diagnosis."
+     },
+     {
+      "answer": "New crops of persistent papules after bites",
+      "pointsTo": "Papular urticaria",
+      "why": "Recurrent delayed hypersensitivity can reactivate older lesions."
+     }
+    ]
+   },
+   {
+    "q": "Have you had fever, severe headache, an eschar or a recent tick exposure?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Rickettsial infection",
+      "why": "Systemic illness after vector exposure requires urgent assessment."
+     }
+    ]
+   },
+   {
+    "q": "Did breathing difficulty, tongue swelling, collapse or dizziness occur after a sting or bite?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Anaphylaxis",
+      "why": "Airway, breathing or circulatory compromise after exposure is an emergency."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the first spots appear, and are new ones appearing in crops?",
+    "why": "Distinguishes a continuing exposure from a single event."
+   },
+   {
+    "area": "Itch",
+    "q": "How severe is the itch, and is it worse at night or disturbing sleep?",
+    "why": "Nocturnal itch supports scabies and identifies functional impact."
+   },
+   {
+    "area": "Lesions",
+    "q": "Did the spots start as punctured bumps, wheals, blisters or a rash before scratching?",
+    "why": "Helps distinguish bites from blistering or eczematous disease."
+   },
+   {
+    "area": "Distribution",
+    "q": "Are spots on exposed skin, ankles, finger webs, wrists, waist or genitals?",
+    "why": "Distribution directs examination and likely source."
+   },
+   {
+    "area": "Contacts",
+    "q": "Are household members, bed partners or other close contacts itchy, even without visible spots?",
+    "why": "Supports scabies or a shared environmental exposure."
+   },
+   {
+    "area": "Accommodation",
+    "q": "Have you stayed somewhere new, shared bedding or noticed insects or dark spots in mattress seams?",
+    "why": "Identifies possible bed bug exposure."
+   },
+   {
+    "area": "Animals",
+    "q": "Do you have pets, contact with animals, or birds nesting near the home?",
+    "why": "Suggests fleas, bird mites or other animal-associated exposures."
+   },
+   {
+    "area": "Outdoor exposure",
+    "q": "Have you been in bushland, long grass or an area with mosquitoes or sandflies, and was a tick attached?",
+    "why": "Identifies vector exposure and a possible retained tick."
+   },
+   {
+    "area": "Travel",
+    "q": "Where and when have you travelled, and did fever or rash begin during or after travel?",
+    "why": "Changes the differential and urgency of infectious disease assessment."
+   },
+   {
+    "area": "Systemic red flags",
+    "q": "Have you had fever, severe headache, confusion, weakness, breathing difficulty, tongue swelling or faintness?",
+    "why": "Screens for systemic infection, tick paralysis and anaphylaxis."
+   },
+   {
+    "area": "Skin infection",
+    "q": "Are any spots painful, hot, rapidly spreading, weeping or crusted?",
+    "why": "Identifies secondary bacterial infection."
+   },
+   {
+    "area": "Prior treatment",
+    "q": "What creams or medicines have you tried, how were they applied, and were contacts treated at the same time?",
+    "why": "Identifies inadequate scabies treatment, reinfestation or irritation."
+   },
+   {
+    "area": "Background and medicines",
+    "q": "Have you had eczema, immune suppression or a new medicine before the itch began?",
+    "why": "Identifies eczema, crusted scabies risk and medication-related itch."
+   },
+   {
+    "area": "Personal context",
+    "q": "Are you pregnant, breastfeeding or caring for an affected young child, and can everyone access treatment and laundry facilities?",
+    "why": "Changes treatment selection and feasibility."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Scabies dermoscopy or scraping of a burrow",
+    "why": "Useful when confirmation is needed; a negative test does not exclude scabies.",
+    "positive": "Mite on dermoscopy, or mite, eggs or faecal pellets on microscopy.",
+    "changes": "Confirms scabies and supports simultaneous treatment of close contacts."
+   },
+   {
+    "test": "Lesion swab for microscopy, culture and susceptibility",
+    "why": "Consider for purulent or extensive impetigo, recurrent infection or treatment failure.",
+    "positive": "Growth of a relevant pathogen such as Staphylococcus aureus or Streptococcus pyogenes.",
+    "changes": "Guides antibiotic choice; do not delay treatment of clinically significant infection."
+   },
+   {
+    "test": "Rickettsial PCR and paired serology",
+    "why": "For compatible febrile illness after tick or mite exposure; early serology can be negative.",
+    "positive": "Rickettsial DNA, preferably from an eschar swab when present, or seroconversion on paired sera.",
+    "changes": "Supports diagnosis and public health assessment; do not delay treatment while awaiting results."
+   },
+   {
+    "test": "Skin biopsy for histology and direct immunofluorescence",
+    "why": "For suspected bullous pemphigoid.",
+    "positive": "Subepidermal blister and linear IgG and/or C3 at the basement membrane.",
+    "changes": "Supports urgent dermatology-directed treatment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Papular urticaria",
+    "features": "Recurrent crops of very itchy, persistent papules, often with a central punctum.",
+    "discriminator": "New bites can reactivate older spots; common in children.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Compatible recurrent papules and exposure history.",
+    "management": "Avoid the source; cool compresses, hydrocortisone 1% cream and cetirizine for itch.",
+    "disposition": "GP review in 1–2 weeks if ongoing or infected."
+   },
+   {
+    "tier": "common",
+    "condition": "Scabies",
+    "features": "Intense itch, often worse at night; papules or burrows on finger webs, wrists, waist or genitals.",
+    "discriminator": "Burrows and itchy close contacts are particularly supportive.",
+    "tests": "Clinical diagnosis; dermoscopy or scraping if confirmation needed.",
+    "expected": "Mite, eggs or faecal pellets if the test is positive; a negative test does not exclude it.",
+    "management": "Permethrin 5% cream, repeat after 7 days; treat household and close contacts simultaneously. Wash recently used clothing and bedding or seal unwashable items.",
+    "disposition": "GP review in 2 weeks; urgent dermatology or infectious diseases advice for suspected crusted scabies."
+   },
+   {
+    "tier": "common",
+    "condition": "Fleas",
+    "features": "Grouped itchy papules, often on ankles and lower legs.",
+    "discriminator": "Pet exposure or fleas seen in the home supports the source.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Compatible papules and, when found, fleas on pets or in the environment.",
+    "management": "Hydrocortisone 1% cream or cetirizine for itch; arrange veterinary treatment of pets and environmental flea control.",
+    "disposition": "GP review in 1–2 weeks if lesions continue or become infected."
+   },
+   {
+    "tier": "common",
+    "condition": "Mosquito or sandfly bites",
+    "features": "Itchy wheals or papules on exposed skin after outdoor exposure.",
+    "discriminator": "Seasonal outdoor exposure and new lesions after being outside.",
+    "tests": "Clinical diagnosis – no routine investigations required for uncomplicated bites.",
+    "expected": "Compatible exposed-site lesions after exposure.",
+    "management": "Cool compresses, hydrocortisone 1% cream or cetirizine; use repellent and protective clothing.",
+    "disposition": "GP review if persistent, infected or accompanied by fever."
+   },
+   {
+    "tier": "common",
+    "condition": "Atopic dermatitis",
+    "features": "Chronic relapsing itch with dry, inflamed skin, often in flexures.",
+    "discriminator": "Eczematous patches and a history of atopy rather than discrete new punctured papules.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Typical eczema morphology and distribution.",
+    "management": "Regular emollient and hydrocortisone 1% cream for a mild flare; avoid irritants.",
+    "disposition": "GP review in 1–2 weeks if not improving; dermatology referral if severe or uncertain."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Bed bugs",
+    "features": "Itchy papules on exposed skin after sleep, sometimes grouped or linear.",
+    "discriminator": "Bugs, shed skins or dark faecal spots in mattress seams; lesion pattern alone is not diagnostic.",
+    "tests": "Clinical and environmental assessment – no routine investigations required.",
+    "expected": "Identification of bed bugs or characteristic signs in the sleeping area.",
+    "management": "Hydrocortisone 1% cream or cetirizine for itch; arrange professional pest control.",
+    "disposition": "GP review in 1–2 weeks if ongoing or infected."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Bird mites",
+    "features": "Itchy papules after exposure to mites entering from nearby bird nests.",
+    "discriminator": "Bird nests near vents or windows and tiny moving mites in the environment.",
+    "tests": "Clinical and environmental assessment – no routine investigations required.",
+    "expected": "Mites identified from the environment when available.",
+    "management": "Hydrocortisone 1% cream or cetirizine for itch; arrange safe nest and environmental mite control.",
+    "disposition": "GP review if lesions continue after source control."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Tick bite",
+    "features": "Local itchy or painful papule, sometimes with an attached tick after bush exposure.",
+    "discriminator": "A visible attached tick identifies the source.",
+    "tests": "Clinical diagnosis – no routine investigations required for an uncomplicated bite.",
+    "expected": "Attached tick or compatible local bite.",
+    "management": "Freeze an adult tick with an appropriate ether-containing tick-freezing product without squeezing; seek medical help if unable to freeze it or if tick allergy is known.",
+    "disposition": "Call 000 for anaphylaxis or weakness; GP review for expanding inflammation, fever or concerns about removal."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Body lice",
+    "features": "Itchy excoriated papules on the trunk or waist where clothing contacts skin.",
+    "discriminator": "Lice or nits in clothing seams, particularly with limited access to laundry.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Lice or nits visible in clothing seams.",
+    "management": "Hot-wash and dry or replace clothing and bedding; support access to washing facilities.",
+    "disposition": "GP review in 1–2 weeks to confirm eradication and treat secondary infection."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Impetigo",
+    "features": "Superficial erosions with honey-coloured crust after scratching.",
+    "discriminator": "Crusted, weeping skin sores rather than isolated uncomplicated bites.",
+    "tests": "Clinical diagnosis; swab for culture if extensive, recurrent or not responding.",
+    "expected": "If swabbed, growth of S. aureus or S. pyogenes may support targeted treatment.",
+    "management": "Clean sores; mupirocin 2% ointment for limited impetigo. Consider oral antibiotics for extensive disease.",
+    "disposition": "GP review in 48–72 hours if spreading or not improving; urgent assessment if systemically unwell."
+   },
+   {
+    "tier": "rare",
+    "condition": "Tularaemia",
+    "features": "Fever and regional lymphadenopathy, sometimes with an ulcer at an inoculation site.",
+    "discriminator": "Exposure to infected animals, ticks or relevant travel; rare in Australia.",
+    "tests": "Contact infectious diseases and the laboratory before collecting specimens; arrange appropriate PCR or serology.",
+    "expected": "Francisella tularensis DNA or compatible seroconversion.",
+    "management": "Prompt specialist-directed antibiotics and laboratory notification of suspected infection.",
+    "disposition": "Same-day hospital or infectious diseases assessment if suspected."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anaphylaxis",
+    "features": "Acute airway, breathing or circulatory compromise after a sting or bite; skin signs may be absent.",
+    "discriminator": "Tongue swelling, wheeze, persistent dizziness or collapse.",
+    "tests": "Clinical diagnosis – no routine investigations required before treatment.",
+    "expected": "Compatible acute systemic reaction after exposure.",
+    "management": "Lay flat, call 000 and give adrenaline 0.01 mg/kg intramuscularly into the outer mid-thigh, maximum 0.5 mg; repeat after 5 minutes if needed.",
+    "disposition": "Emergency ambulance and hospital assessment; arrange allergy follow-up after stabilisation."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Rickettsial infection",
+    "features": "Fever, headache and sometimes rash or a dark eschar after tick or mite exposure.",
+    "discriminator": "Systemic illness with an eschar or compatible vector exposure; absence of an eschar does not exclude it.",
+    "tests": "Rickettsial PCR, including eschar swab if present, and paired serology.",
+    "expected": "Positive PCR or seroconversion; early serology may be negative.",
+    "management": "Start doxycycline promptly when clinically suspected; do not wait for test results.",
+    "disposition": "Same-day assessment; ED if severely unwell, confused or hypotensive."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Bullous pemphigoid",
+    "features": "Persistent itch with urticarial plaques, later developing tense blisters, usually in older adults.",
+    "discriminator": "Tense bullae or persistent urticarial plaques without a convincing exposure.",
+    "tests": "Skin biopsy for histology and direct immunofluorescence.",
+    "expected": "Subepidermal blister and linear basement-membrane IgG and/or C3.",
+    "management": "Protect blistered skin and obtain dermatology-directed corticosteroid treatment.",
+    "disposition": "Urgent dermatology referral; ED for extensive blistering, dehydration or systemic illness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Delusional infestation",
+    "features": "Persistent conviction of infestation despite repeated assessment, often with excoriations.",
+    "discriminator": "No organism found after appropriate examination; brought-in material alone is not diagnostic.",
+    "tests": "Clinical assessment; examine submitted material and investigate alternative causes of itch when indicated.",
+    "expected": "No infestation identified despite appropriate assessment.",
+    "management": "Acknowledge distress, maintain follow-up and assess medicines, substance use and mental health; consider specialist treatment collaboratively.",
+    "disposition": "GP review within 1–2 weeks; dermatology or mental health referral as appropriate, urgent assessment for self-harm or severe skin injury."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Permethrin",
+    "dose": "5% cream; apply thoroughly to the whole body from the neck down, including under nails and skin folds; include scalp and face in infants, avoiding eyes and mouth",
+    "route": "Topical",
+    "frequency": "Leave on for 8–24 hours, then wash off; repeat once after 7 days",
+    "duration": "Two applications",
+    "adverse": "Transient stinging, irritation or itch.",
+    "contraindications": "Hypersensitivity to permethrin or formulation ingredients.",
+    "monitoring": "Check application and contact treatment; itch may persist for weeks after successful treatment.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "Hydrocortisone",
+    "dose": "1% cream, thin layer to inflamed areas",
+    "route": "Topical",
+    "frequency": "Once or twice daily",
+    "duration": "Up to 7 days initially",
+    "adverse": "Local irritation; skin thinning with prolonged use.",
+    "contraindications": "Untreated skin infection at the application site.",
+    "monitoring": "Improvement in inflammation and signs of infection.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Cetirizine",
+    "dose": "10 mg for adults",
+    "route": "Oral",
+    "frequency": "Once daily",
+    "duration": "While needed for itch",
+    "adverse": "Drowsiness, dry mouth.",
+    "contraindications": "Hypersensitivity; dose adjustment may be needed in renal impairment.",
+    "monitoring": "Sedation and itch relief.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Mupirocin",
+    "dose": "2% ointment, thin layer to limited impetigo",
+    "route": "Topical",
+    "frequency": "Three times daily",
+    "duration": "5 days",
+    "adverse": "Local irritation or sensitisation.",
+    "contraindications": "Hypersensitivity to mupirocin or formulation ingredients.",
+    "monitoring": "Improvement in crusting and spread.",
+    "source": "Therapeutic Guidelines; Australian Medicines Handbook"
+   },
+   {
+    "drug": "Adrenaline",
+    "dose": "0.01 mg/kg of 1 mg/mL solution, maximum 0.5 mg",
+    "route": "Intramuscular, outer mid-thigh",
+    "frequency": "Repeat after 5 minutes if symptoms persist",
+    "duration": "Emergency treatment while awaiting ambulance",
+    "adverse": "Tremor, pallor and palpitations.",
+    "contraindications": "No absolute contraindication in anaphylaxis.",
+    "monitoring": "Airway, breathing, circulation and response; call 000.",
+    "source": "Australasian Society of Clinical Immunology and Allergy anaphylaxis guidelines"
+   }
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Scabies, Papular urticaria",
+    "clue": "Scabies can involve the scalp, face, palms and soles; include the scalp and face in treatment while avoiding eyes and mouth."
+   },
+   {
+    "variant": "Pregnancy or breastfeeding",
+    "ddx": "Scabies",
+    "clue": "Check treatment suitability; topical permethrin is generally preferred."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Bullous pemphigoid, Scabies",
+    "clue": "Persistent itch with tense blisters warrants biopsy; extensive crusting can indicate highly infectious crusted scabies."
+   },
+   {
+    "variant": "Aboriginal and Torres Strait Islander people in some remote communities",
+    "ddx": "Scabies, Impetigo",
+    "clue": "Assess household contacts and skin sores; follow local community and regional treatment guidance."
+   },
+   {
+    "variant": "Returned traveller",
+    "ddx": "Rickettsial infection, Tularaemia",
+    "clue": "Ask where and when travel occurred and assess fever urgently; alert the laboratory if tularaemia is suspected."
+   },
+   {
+    "variant": "Animal handling or bushland activity",
+    "ddx": "Fleas, Tick bite, Rickettsial infection, Tularaemia",
+    "clue": "Ask about animals, ticks and geography; examine for an attached tick or eschar."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for tongue swelling, wheeze, breathing difficulty, collapse or rapidly developing weakness.",
+    "Attend ED urgently for confusion, severe systemic illness or extensive blistering."
+   ],
+   "amber": [
+    "Seek same-day assessment for fever or severe headache after a tick bite or travel, rapidly spreading redness, or suspected crusted scabies.",
+    "See a GP promptly for dark urine or facial swelling after skin sores."
+   ],
+   "green": [
+    "For uncomplicated bites, use cool compresses, avoid scratching and arrange source control.",
+    "After scabies treatment, itch can persist for several weeks; review if new burrows appear or symptoms persist beyond 4 weeks."
+   ]
+  },
+  "pearls": [
+   "Bite patterns suggest a source but do not reliably identify the insect without environmental evidence.",
+   "For scabies, treat close contacts simultaneously even if asymptomatic; persistent itch alone does not prove treatment failure.",
+   "Crusted scabies may itch little and requires urgent specialist-directed combination treatment and infection control.",
+   "Do not squeeze an attached tick; freezing is preferred where an appropriate product is available.",
+   "Fever after vector exposure needs assessment; absence of an eschar or early negative serology does not rule out rickettsial infection."
+  ]
+ }
 }

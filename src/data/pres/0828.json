@@ -265,7 +265,7 @@
   },
   {
    "condition": "Inverse Psoriasis",
-   "medicines": "Methylprednisolone aceponate (Elocon) cream used sparingly.",
+   "medicines": "Methylprednisolone aceponate (mometasone) cream used sparingly.",
    "sideEffects": "Atrophy, tachyphylaxis.",
    "contraindications": "Infected skin.",
    "monitoring": "Specialist review if diagnosis uncertain."
@@ -280,7 +280,7 @@
  ],
  "drugs": [
   {
-   "drug": "Clotrimazole (Canesten)",
+   "drug": "Clotrimazole (clotrimazole)",
    "class": "Imidazole Antifungal",
    "indication": "Candidal and dermatophyte infections",
    "dose": "Apply BD for 2-4 weeks (continue 1 week after resolution).",
@@ -291,7 +291,7 @@
    "pbs": "OTC / PBS Restricted"
   },
   {
-   "drug": "Terbinafine (Lamisil)",
+   "drug": "Terbinafine (terbinafine)",
    "class": "Allylamine Antifungal",
    "indication": "Dermatophyte (tinea) infections",
    "dose": "Apply daily or BD for 1-2 weeks.",
@@ -302,7 +302,7 @@
    "pbs": "OTC / PBS General"
   },
   {
-   "drug": "Nystatin (Nilstat)",
+   "drug": "Nystatin (nystatin)",
    "class": "Polyene Antifungal",
    "indication": "Isolated Candidal infection",
    "dose": "Apply BD-TDS until 7 days after healing.",
@@ -390,6 +390,38 @@
   {
    "group": "Obese Patients",
    "detail": "Intertrigo in abdominal apron (panniculitis) may require wick-style dressings (InterDry) to manage moisture."
+  },
+  {
+   "group": "Children",
+   "advice": "Consider flexural eczema and bacterial infection as well as intertrigo; a painful, spreading or weeping rash needs assessment. Avoid potent topical corticosteroids in skin folds unless specifically prescribed."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Consider hidradenitis suppurativa if there are recurrent painful lumps or draining lesions in the armpits or groin. Offer confidential assessment and discuss consent directly with the young person."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Moisture beneath enlarged breasts or in abdominal folds can contribute to intertrigo. Topical clotrimazole can be used for suspected candidiasis; seek prescribing advice before using oral antifungals in pregnancy."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer a culturally safe examination, including a choice of clinician or support person where possible. Ask about access to washing facilities, dry clothing and follow-up without making assumptions."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter rather than relying on family members, particularly when discussing intimate skin areas. Explain the examination and treatment and check understanding."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Telehealth and patient-provided photographs may help assessment if the patient consents, but arrange in-person review for diagnostic uncertainty or deterioration. Spreading redness, severe pain or fever warrants prompt assessment."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Assess whether mobility, continence or difficulty reaching skin folds affects washing, drying or applying treatment. Ask what assistance and communication adjustments the person wants, and obtain their consent before involving carers."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person's preferred language for their body and explain why examination of an intimate area is needed. Ask sensitively whether binders, tucking garments or other clothing cause friction or trap moisture."
   }
  ],
  "patientEducation": [
@@ -596,7 +628,7 @@
  "drugSexHistory": [
   {
    "topic": "Diabetes Medications",
-   "ask": "\"Are you taking any new tablets for your sugar, like Forxiga or Jardiance?\"",
+   "ask": "\"Are you taking any new tablets for your sugar, like dapagliflozin or empagliflozin?\"",
    "reason": "These cause glycosuria, significantly increasing the risk of candidal intertrigo and thrush."
   },
   {
@@ -604,5 +636,456 @@
    "ask": "\"Do you have any sores or rashes on the genitals themselves, and do you have any new partners?\"",
    "reason": "Tinea cruris and Candida can be sexually transmitted or mimic STIs like syphilis or herpes."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Granuloma Gluteale Infantum, Candidal Intertrigo, Simple Intertrigo",
+   "clue": "Examine the napkin area for satellite pustules or persistent red-purple nodules.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Hidradenitis Suppurativa",
+   "clue": "Ask about recurrent painful axillary or groin nodules, drainage and scars.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Extramammary Paget's Disease, Simple Intertrigo",
+   "clue": "Biopsy a persistent unilateral genital or perianal eczematous plaque; assess moisture and continence.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Candidal Intertrigo, Simple Intertrigo",
+   "clue": "Inspect moist inframammary and abdominal folds; check medicine suitability before systemic antifungals.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Are there small spots or pustules just beyond the main red rash?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Candidal Intertrigo",
+      "why": "Satellite lesions favour Candida."
+     }
+    ]
+   },
+   {
+    "q": "Does the rash have a scaly advancing edge, or do you have athlete's foot?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Tinea Cruris",
+      "why": "An active border and concurrent foot infection favour dermatophytes."
+     }
+    ]
+   },
+   {
+    "q": "Is there a persistent brown-red patch with little itch?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Erythrasma",
+      "why": "Coral-red fluorescence supports the diagnosis."
+     }
+    ]
+   },
+   {
+    "q": "Do you get recurrent painful lumps that drain or leave scars?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Hidradenitis Suppurativa",
+      "why": "Recurrent nodules, tunnels and scars are characteristic."
+     }
+    ]
+   },
+   {
+    "q": "Is the patch persistent and mainly on one side despite treatment?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Extramammary Paget's Disease",
+      "why": "Persistent unilateral genital or perianal eczema-like skin warrants biopsy."
+     }
+    ]
+   },
+   {
+    "q": "Is the pain severe or is redness spreading rapidly with fever or feeling very unwell?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Necrotising Fasciitis (Fournier's Gangrene), Cellulitis",
+      "why": "Severe disproportionate pain or systemic illness requires emergency assessment."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the rash start, how quickly did it develop, and has it recurred?",
+    "why": "Distinguishes acute infection from recurrent or persistent dermatoses."
+   },
+   {
+    "area": "Distribution",
+    "q": "Which folds are involved, is it on one or both sides, and is the genital skin affected?",
+    "why": "Distribution helps distinguish tinea, Candida and unilateral malignancy."
+   },
+   {
+    "area": "Appearance",
+    "q": "Did it begin as a patch, a ring, blisters, pustules or painful lumps?",
+    "why": "Initial morphology can identify infection, blistering disease or hidradenitis."
+   },
+   {
+    "area": "Symptoms",
+    "q": "Is it itchy, burning or painful, and is pain much worse than the rash looks?",
+    "why": "Severe disproportionate pain is an emergency warning."
+   },
+   {
+    "area": "Discharge",
+    "q": "Is there weeping, pus, bleeding or an odour?",
+    "why": "Helps assess erosion, infection and persistent suspicious lesions."
+   },
+   {
+    "area": "Systemic symptoms",
+    "q": "Have you had fever, rigors, dizziness or felt rapidly more unwell?",
+    "why": "Identifies possible serious infection or sepsis."
+   },
+   {
+    "area": "Triggers",
+    "q": "Does sweating, heat, exercise, tight clothing or skin rubbing make it worse?",
+    "why": "Identifies moisture and friction as contributors."
+   },
+   {
+    "area": "Contact exposures",
+    "q": "Have you changed deodorant, soap, pads, laundry products or creams before it started?",
+    "why": "A timed exposure suggests contact dermatitis."
+   },
+   {
+    "area": "Other skin sites",
+    "q": "Do you have itchy or scaly feet, scalp or facial scale, nail changes, or psoriasis elsewhere?",
+    "why": "Identifies a dermatophyte source or inflammatory skin disease."
+   },
+   {
+    "area": "Recurrent nodules",
+    "q": "Do painful lumps recur in the armpits or groin, drain, or leave tunnels or scars?",
+    "why": "Identifies hidradenitis suppurativa."
+   },
+   {
+    "area": "Treatments",
+    "q": "What creams, including steroid or antifungal creams, have you used, for how long and with what effect?",
+    "why": "Steroids can alter tinea and persistent disease may need testing or biopsy."
+   },
+   {
+    "area": "Medical risks",
+    "q": "Do you have diabetes, immune suppression or incontinence, or have you recently taken antibiotics or corticosteroids?",
+    "why": "Identifies infection and moisture risks."
+   },
+   {
+    "area": "Medicines",
+    "q": "Do you take an SGLT2 inhibitor such as dapagliflozin or empagliflozin?",
+    "why": "These medicines increase the risk of genital yeast infection."
+   },
+   {
+    "area": "Family and impact",
+    "q": "Does anyone in your family have recurrent painful fold erosions, and is the rash affecting sleep, work, mobility or care?",
+    "why": "A family history may suggest Hailey-Hailey disease; impact guides support and review."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Skin scraping for fungal microscopy and culture",
+    "why": "Use when tinea or yeast is uncertain, recurrent or treatment-resistant; scrape the active scaly edge when present.",
+    "positive": "Dermatophyte hyphae on microscopy or dermatophyte growth on culture; budding yeast may support candidiasis.",
+    "changes": "Directs antifungal choice and prompts treatment of a foot reservoir."
+   },
+   {
+    "test": "Wood's lamp",
+    "why": "Assess a suspected erythrasma patch before washing the area.",
+    "positive": "Coral-red fluorescence supports erythrasma.",
+    "changes": "Supports antibacterial rather than antifungal treatment; a negative result does not exclude it."
+   },
+   {
+    "test": "Bacterial swab for microscopy and culture",
+    "why": "Sample purulent discharge or suspected secondary infection.",
+    "positive": "Growth of a plausible pathogen with susceptibility results.",
+    "changes": "Helps tailor antibiotics when clinically indicated."
+   },
+   {
+    "test": "HbA1c or fasting glucose",
+    "why": "Assess for diabetes in recurrent candidiasis or other patients at risk.",
+    "positive": "A result in the diabetic range, confirmed as required by diagnostic guidelines.",
+    "changes": "Prompts diabetes assessment and management."
+   },
+   {
+    "test": "Skin biopsy",
+    "why": "Investigate a persistent unilateral or treatment-resistant lesion, or suspected rare blistering disease.",
+    "positive": "Paget cells for extramammary Paget's disease; characteristic acantholysis may support Hailey-Hailey disease or pemphigus vegetans.",
+    "changes": "Directs urgent cancer care or specialist dermatological treatment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Candidal Intertrigo",
+    "features": "Moist, beefy-red fold rash with soreness or itch.",
+    "discriminator": "Satellite papules or pustules; genital skin may be involved.",
+    "tests": "Clinical diagnosis – no routine investigations required; fungal testing if uncertain or refractory.",
+    "expected": "Budding yeast on microscopy or yeast growth may support diagnosis.",
+    "management": "Dry and separate folds; clotrimazole 1% cream topically twice daily for 2 weeks.",
+    "disposition": "GP review in 1–2 weeks; assess diabetes risk if recurrent."
+   },
+   {
+    "tier": "common",
+    "condition": "Tinea Cruris",
+    "features": "Itchy groin plaque with a scaling, advancing edge.",
+    "discriminator": "Often asymmetric with central clearing and relative scrotal sparing.",
+    "tests": "Scrape the active border for fungal microscopy and culture if uncertain or refractory.",
+    "expected": "Dermatophyte hyphae or growth.",
+    "management": "Terbinafine 1% cream topically daily or twice daily for 1–2 weeks; treat concurrent foot tinea.",
+    "disposition": "GP review in 2 weeks if not clearing."
+   },
+   {
+    "tier": "common",
+    "condition": "Erythrasma",
+    "features": "Well-defined red-brown fold patches with fine scale.",
+    "discriminator": "Coral-red fluorescence under Wood's lamp.",
+    "tests": "Wood's lamp examination.",
+    "expected": "Coral-red fluorescence; washing can reduce fluorescence.",
+    "management": "Clindamycin 1% lotion or gel topically twice daily for 7 days; reduce moisture.",
+    "disposition": "GP review in 1–2 weeks if not improving."
+   },
+   {
+    "tier": "common",
+    "condition": "Simple Intertrigo",
+    "features": "Opposing fold surfaces are red, chafed or macerated.",
+    "discriminator": "Friction and moisture distribution without a characteristic active edge or satellite pustules.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "No characteristic evidence of infection.",
+    "management": "Gently clean and dry, separate skin surfaces and apply zinc oxide barrier paste.",
+    "disposition": "GP review in 2 weeks, sooner if pain, spreading redness or discharge develops."
+   },
+   {
+    "tier": "common",
+    "condition": "Seborrhoeic Dermatitis",
+    "features": "Red fold patches with fine greasy scale.",
+    "discriminator": "Concurrent scalp dandruff or scale around eyebrows and nose.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Characteristic distribution and greasy scale.",
+    "management": "Ketoconazole 2% cream topically twice daily for 2–4 weeks.",
+    "disposition": "GP review in 2–4 weeks if not improving."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Inverse Psoriasis",
+    "features": "Smooth, shiny, sharply demarcated red plaques in folds.",
+    "discriminator": "Often little scale; nail pitting or psoriasis elsewhere provides a clue.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Typical plaques and supportive changes at other psoriasis sites.",
+    "management": "Hydrocortisone 1% cream topically twice daily for up to 7 days; avoid prolonged steroid use in folds.",
+    "disposition": "GP review in 1–2 weeks; refer to dermatology if uncertain or recurrent."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Contact Dermatitis",
+    "features": "Itchy or burning erythema, sometimes with weeping, at sites of product contact.",
+    "discriminator": "Onset or worsening after a deodorant, pad, cleanser or topical product.",
+    "tests": "Clinical diagnosis – no routine investigations required; patch testing for persistent suspected allergy.",
+    "expected": "Patch-test reaction to a relevant allergen when allergic contact dermatitis is present.",
+    "management": "Stop the suspected product; hydrocortisone 1% cream topically twice daily for up to 7 days.",
+    "disposition": "GP review in 1–2 weeks; dermatology referral for persistent disease or patch testing."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hidden Tinea Pedis",
+    "features": "Toe-web maceration or plantar scale may accompany a groin rash.",
+    "discriminator": "Foot dermatophyte infection can act as a reservoir for recurrent groin tinea.",
+    "tests": "Foot skin scraping for fungal microscopy and culture if uncertain.",
+    "expected": "Dermatophyte hyphae or growth.",
+    "management": "Terbinafine 1% cream topically daily or twice daily for 1–2 weeks; keep toe webs dry.",
+    "disposition": "GP review in 2 weeks if persistent; treat concurrent groin tinea."
+   },
+   {
+    "tier": "rare",
+    "condition": "Hailey-Hailey Disease",
+    "features": "Recurrent painful, fissured or eroded plaques in folds, often triggered by heat and friction.",
+    "discriminator": "Family history and repeated blistering or erosions at the same fold sites.",
+    "tests": "Skin biopsy when suspected.",
+    "expected": "Widespread suprabasal acantholysis.",
+    "management": "Reduce friction and moisture; treat secondary infection if present and arrange specialist-directed therapy.",
+    "disposition": "Refer to dermatology; earlier review for extensive pain or secondary infection."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Extramammary Paget's Disease",
+    "features": "Persistent eczematous, red or eroded genital, perianal or axillary plaque.",
+    "discriminator": "Often unilateral and unresponsive to usual treatment.",
+    "tests": "Skin biopsy.",
+    "expected": "Paget cells within the epidermis.",
+    "management": "Arrange biopsy and specialist cancer assessment; do not continue repeated empirical treatment instead.",
+    "disposition": "Urgent dermatology referral for biopsy; refer to the appropriate cancer service if confirmed."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hidradenitis Suppurativa",
+    "features": "Recurrent painful deep nodules or abscesses in axillae, groin or beneath breasts.",
+    "discriminator": "Tunnels, scarring or double-headed comedones.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Recurrent typical lesions at characteristic sites.",
+    "management": "Reduce friction, provide pain relief and arrange stage-directed treatment; drainage alone does not prevent recurrence.",
+    "disposition": "GP review within 1–2 weeks; refer to dermatology for recurrent, scarring or extensive disease."
+   },
+   {
+    "tier": "rare",
+    "condition": "Pemphigus Vegetans",
+    "features": "Eroded, moist plaques that develop vegetating or papillomatous surfaces in folds.",
+    "discriminator": "May have oral erosions or blisters outside the folds.",
+    "tests": "Skin biopsy for histology and direct immunofluorescence.",
+    "expected": "Suprabasal acantholysis and intercellular epidermal immunoglobulin deposition.",
+    "management": "Arrange specialist-directed immunosuppressive treatment and wound care.",
+    "disposition": "Urgent dermatology referral; ED if extensive erosions or systemically unwell."
+   },
+   {
+    "tier": "rare",
+    "condition": "Granuloma Gluteale Infantum",
+    "features": "Persistent red-purple nodules in the napkin area of an infant.",
+    "discriminator": "Nodules arise in the setting of chronic napkin irritation.",
+    "tests": "Usually clinical; biopsy if the diagnosis is uncertain.",
+    "expected": "Inflammatory dermal changes on biopsy when performed.",
+    "management": "Frequent nappy changes, gentle cleansing and barrier protection; address associated infection if present.",
+    "disposition": "GP review in 1–2 weeks; paediatric dermatology referral if persistent or uncertain."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Necrotising Fasciitis (Fournier's Gangrene)",
+    "features": "Rapidly progressive genital or perineal pain and swelling, possibly with systemic toxicity.",
+    "discriminator": "Pain out of proportion, skin duskiness, bullae or crepitus; early skin changes may be subtle.",
+    "tests": "Clinical emergency; hospital blood tests and imaging must not delay surgical assessment.",
+    "expected": "Findings may include systemic toxicity and tissue gas, but absence of gas does not exclude disease.",
+    "management": "Call 000; urgent surgical assessment, resuscitation, intravenous antibiotics and debridement in hospital.",
+    "disposition": "Immediate ED transfer by ambulance."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cellulitis",
+    "features": "Spreading, warm, tender erythema and swelling, sometimes with fever.",
+    "discriminator": "Expanding poorly demarcated inflammation beyond the initial skin break.",
+    "tests": "Usually clinical; culture purulent discharge if present.",
+    "expected": "A bacterial pathogen may grow from purulent material; a negative swab does not exclude cellulitis.",
+    "management": "Start systemic antibiotics according to local Australian guidance, severity and allergy history; mark the edge.",
+    "disposition": "Same-day assessment; ED for systemic illness, rapid progression or suspected deep infection; otherwise review within 24–48 hours."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "clotrimazole",
+    "dose": "1% cream",
+    "route": "topical",
+    "frequency": "twice daily",
+    "duration": "2 weeks",
+    "adverse": "Local stinging or irritation.",
+    "contraindications": "Hypersensitivity.",
+    "monitoring": "Review clinical response; consider testing if not improving.",
+    "source": "Therapeutic Guidelines: Dermatology; Australian Medicines Handbook"
+   },
+   {
+    "drug": "terbinafine",
+    "dose": "1% cream",
+    "route": "topical",
+    "frequency": "daily or twice daily",
+    "duration": "1–2 weeks",
+    "adverse": "Local redness, itching or dryness.",
+    "contraindications": "Hypersensitivity.",
+    "monitoring": "Check response and treat concurrent tinea pedis.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "clindamycin",
+    "dose": "1% lotion or gel",
+    "route": "topical",
+    "frequency": "twice daily",
+    "duration": "7 days",
+    "adverse": "Local irritation or dryness; diarrhoea is uncommon but important.",
+    "contraindications": "Hypersensitivity or history of antibiotic-associated colitis.",
+    "monitoring": "Review response; stop and assess significant diarrhoea.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "hydrocortisone",
+    "dose": "1% cream",
+    "route": "topical",
+    "frequency": "twice daily",
+    "duration": "Up to 7 days in folds",
+    "adverse": "Skin thinning and striae with prolonged use.",
+    "contraindications": "Hypersensitivity; avoid use alone on untreated skin infection.",
+    "monitoring": "Review response and avoid prolonged use in folds.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "ketoconazole",
+    "dose": "2% cream",
+    "route": "topical",
+    "frequency": "twice daily",
+    "duration": "2–4 weeks",
+    "adverse": "Local irritation.",
+    "contraindications": "Hypersensitivity.",
+    "monitoring": "Review clinical response.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for rapidly spreading rash with severe illness, faintness, rigors, severe pain out of proportion, skin duskiness, bullae or crepitus.",
+    "Call 000 for breathing difficulty or collapse after a topical product."
+   ],
+   "amber": [
+    "Seek same-day assessment for spreading warmth, swelling, increasing pain, pus or fever.",
+    "Arrange prompt review for a persistent unilateral genital or perianal patch, bleeding, or failure to improve with appropriate treatment."
+   ],
+   "green": [
+    "Gently wash and dry folds, reduce friction and use prescribed treatment for the advised course.",
+    "Review in 1–2 weeks if not improving; avoid prolonged or strong steroid creams in folds."
+   ]
+  },
+  "pearls": [
+   "Satellite pustules favour Candida; an active scaly border favours tinea.",
+   "A negative Wood's lamp examination does not exclude erythrasma, particularly after washing.",
+   "Nystatin treats Candida but not dermatophyte tinea.",
+   "Examine feet for a reservoir of recurrent groin tinea.",
+   "Methylprednisolone aceponate and mometasone are different medicines; neither should be substituted for the other."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Granuloma Gluteale Infantum, Candidal Intertrigo, Simple Intertrigo",
+    "clue": "Examine the napkin area for satellite pustules or persistent red-purple nodules."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Hidradenitis Suppurativa",
+    "clue": "Ask about recurrent painful axillary or groin nodules, drainage and scars."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Extramammary Paget's Disease, Simple Intertrigo",
+    "clue": "Biopsy a persistent unilateral genital or perianal eczematous plaque; assess moisture and continence."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Candidal Intertrigo, Simple Intertrigo",
+    "clue": "Inspect moist inframammary and abdominal folds; check medicine suitability before systemic antifungals."
+   }
+  ]
+ }
 }

@@ -248,18 +248,18 @@
  ],
  "drugs": [
   {
-   "drug": "Amoxicillin + Clavulanate (Augmentin Duo Forte)",
+   "drug": "Amoxicillin + Clavulanate (amoxicillin-clavulanate Duo Forte)",
    "class": "Penicillin + Beta-lactamase inhibitor",
    "indication": "First-line prophylaxis for human bites (covers Eikenella and anaerobes)",
    "dose": "875/125 mg (one tablet) BD or 500/125 mg TDS for 5 days.",
    "sideEffects": "Diarrhoea (common), candidiasis, rash.",
-   "contraindications": "Penicillin/cephalosporin anaphylaxis, history of Augmentin-induced cholestasis.",
+   "contraindications": "Penicillin/cephalosporin anaphylaxis, history of amoxicillin-clavulanate-induced cholestasis.",
    "interactions": "Warfarin (may increase INR), Methotrexate.",
    "monitoring": "Resolution of redness/swelling.",
    "pbs": "PBS General"
   },
   {
-   "drug": "Metronidazole (Flagyl)",
+   "drug": "Metronidazole (metronidazole)",
    "class": "Nitroimidazole",
    "indication": "Anaerobic coverage in penicillin-allergic patients",
    "dose": "400mg PO BD for 5 days.",
@@ -347,6 +347,38 @@
   {
    "group": "Domestic Violence",
    "advice": "Human bites are a red flag for assault; offer social work referral and document carefully for legal purposes."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess urgently for deep injury and infection, and consider non-accidental injury in the context of the history and developmental stage. Follow local child protection reporting requirements when indicated."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess for assault and hand injuries from punching another person's teeth. Explain confidentiality and its limits, and assess the young person's capacity to consent."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Fragile skin, comorbidities and anticoagulant use may increase the risk of significant injury or complications. Assess bleeding, wound depth and hand function carefully."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care and ask whether the patient would like an Aboriginal health worker or Aboriginal Community Controlled Health Service involved. Discuss follow-up arrangements that are practical for the patient."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter rather than relying on family members, particularly when asking about assault. Review tetanus and hepatitis B vaccination history, which may be uncertain."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange timely transport or specialist advice for suspected deep hand injury or spreading infection. If HIV post-exposure prophylaxis is indicated, start it as soon as possible and within 72 hours rather than delaying for transfer."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use the person's preferred communication method and provide accessible information to support consent. Consider whether the bite occurred in a setting of abuse or neglect, and offer a private opportunity to disclose concerns."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and ask sensitively about the circumstances of the bite, including possible partner violence, without making assumptions about relationships or sexual practices. Assess blood-borne virus exposure based on the incident rather than identity."
   }
  ],
  "patientEducation": [
@@ -614,5 +646,373 @@
    "ask": "Have you had any recent sexual contact with this person, or do you know their health status regarding blood-borne viruses like HIV or Hepatitis? This helps us decide if you need preventative medication.",
    "why": "Determines the necessity for HIV Post-Exposure Prophylaxis (PEP), which must be started within 72 hours."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Uncomplicated human bite wound",
+   "clue": "Urgently assess depth and infection; consider whether the history fits the infant's developmental stage and follow child-protection requirements.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Tendon rupture, Septic arthritis",
+   "clue": "Ask privately about a knuckle striking teeth and examine the hand through flexion and extension.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Healthcare work",
+   "ddx": "Hepatitis B, hepatitis C or HIV transmission",
+   "clue": "Assess whether blood was involved, check documented hepatitis B immunity and use the workplace exposure pathway.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Did the teeth break the skin, and where is the wound?",
+    "answers": [
+     {
+      "answer": "Skin broken on the hand, face, genitalia or foot",
+      "pointsTo": "High-risk human bite",
+      "why": "Site and depth affect the need for antibiotics and surgical assessment."
+     },
+     {
+      "answer": "Skin intact",
+      "pointsTo": "Unbroken-skin bite injury",
+      "why": "Wound infection and blood-borne virus transmission are unlikely without a portal of entry."
+     }
+    ]
+   },
+   {
+    "q": "Did your knuckle strike another person's teeth?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible tendon or joint injury",
+      "why": "A small clenched-fist wound can penetrate the joint or extensor tendon."
+     }
+    ]
+   },
+   {
+    "q": "Was blood present in the other person's mouth?",
+    "answers": [
+     {
+      "answer": "Yes or uncertain",
+      "pointsTo": "Blood-borne virus exposure assessment",
+      "why": "Blood exposure, source status and timing determine whether urgent prophylaxis is needed."
+     },
+     {
+      "answer": "No blood and saliva only",
+      "pointsTo": "Low HIV transmission risk",
+      "why": "Saliva without blood is not considered an HIV transmission risk."
+     }
+    ]
+   },
+   {
+    "q": "Is pain increasing, or are redness, swelling or fever developing?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Bite wound infection",
+      "why": "Progressive local or systemic symptoms need prompt assessment and treatment."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Timing",
+    "q": "When did the bite happen, and have symptoms changed since then?",
+    "why": "Determines wound infection risk and time remaining for exposure prophylaxis."
+   },
+   {
+    "area": "Mechanism",
+    "q": "Did someone bite you directly, or did your clenched hand strike their teeth?",
+    "why": "A clenched-fist injury can conceal joint or tendon penetration."
+   },
+   {
+    "area": "Location and depth",
+    "q": "Where were you bitten, did the skin break, and was there deep or persistent bleeding?",
+    "why": "Identifies high-risk sites and possible deep injury."
+   },
+   {
+    "area": "Pain",
+    "q": "How severe is the pain, and is it increasing or much worse than the wound looks?",
+    "why": "Disproportionate or rapidly worsening pain raises concern for deep infection."
+   },
+   {
+    "area": "Infection",
+    "q": "Have you noticed spreading redness, warmth, swelling, pus, red streaks or an unpleasant smell?",
+    "why": "Identifies an established wound infection."
+   },
+   {
+    "area": "Systemic symptoms",
+    "q": "Have you had fever, chills, dizziness, confusion or felt very unwell?",
+    "why": "Screens for systemic infection or sepsis."
+   },
+   {
+    "area": "Function",
+    "q": "Can you fully bend and straighten the affected fingers or joint, and do you have numbness or weakness?",
+    "why": "Screens for tendon, joint and nerve injury."
+   },
+   {
+    "area": "Foreign body",
+    "q": "Did the person lose or chip a tooth, or could a fragment have remained in the wound?",
+    "why": "A retained tooth fragment can cause persistent infection."
+   },
+   {
+    "area": "First aid",
+    "q": "What have you used to clean or dress the wound, and have you taken any antibiotics?",
+    "why": "Guides further wound care and interpretation of cultures."
+   },
+   {
+    "area": "Blood exposure",
+    "q": "Was there blood in the person's mouth or your wound, and is their HIV, hepatitis B or hepatitis C status known?",
+    "why": "Assesses the nature of BBV exposure without relying on identity or assumptions."
+   },
+   {
+    "area": "Vaccination",
+    "q": "Have you completed tetanus and hepatitis B vaccinations, and when were your last doses?",
+    "why": "Determines whether tetanus or hepatitis B post-exposure measures are needed."
+   },
+   {
+    "area": "Host factors and medicines",
+    "q": "Do you have diabetes, immune suppression or liver disease, take anticoagulants, or have antibiotic allergies?",
+    "why": "Affects infection risk, bleeding and treatment choice."
+   },
+   {
+    "area": "Safety and context",
+    "q": "Can you tell me what happened, and do you feel safe from further harm?",
+    "why": "Identifies assault, family violence and immediate protection needs."
+   },
+   {
+    "area": "Work and practical follow-up",
+    "q": "Did this happen at work, and can you return for a wound check within 24–48 hours?",
+    "why": "Supports occupational reporting and a safe follow-up plan."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Wound swab for microscopy and culture",
+    "why": "For an infected wound with discharge; not routinely useful for a fresh uninfected bite.",
+    "positive": "Growth of oral or skin organisms from purulent discharge.",
+    "changes": "Helps tailor treatment alongside the clinical response."
+   },
+   {
+    "test": "Plain X-ray of affected area",
+    "why": "For suspected fracture, tooth fragment, bone involvement or penetrating hand injury.",
+    "positive": "Radiopaque tooth fragment or fracture; later bone destruction may suggest osteomyelitis.",
+    "changes": "Supports urgent surgical assessment or foreign-body removal; a normal film does not exclude joint penetration."
+   },
+   {
+    "test": "Full blood count, C-reactive protein and blood cultures",
+    "why": "When systemic or deep infection is suspected; obtain blood cultures before antibiotics if feasible without delaying treatment.",
+    "positive": "Raised inflammatory markers or blood cultures growing a causative organism.",
+    "changes": "Supports escalation and targeted treatment; normal markers do not exclude serious infection."
+   },
+   {
+    "test": "Baseline HIV, hepatitis B and hepatitis C serology",
+    "why": "After a relevant blood exposure, to establish recipient status; assess source testing with consent.",
+    "positive": "HBsAg, HIV or HCV marker positivity indicates existing infection requiring interpretation; anti-HBs can document immunity.",
+    "changes": "Guides HBV prophylaxis and follow-up testing. Baseline positivity does not establish transmission from this bite."
+   },
+   {
+    "test": "Joint aspiration",
+    "why": "For suspected septic arthritis, arranged urgently by the treating hospital team.",
+    "positive": "Inflammatory synovial fluid with organisms on Gram stain or culture.",
+    "changes": "Guides antibiotics and operative management; do not delay urgent treatment for a result."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Uncomplicated human bite wound",
+    "features": "Paired dental impressions or a skin-breaking wound after a witnessed bite, without progressive redness or loss of function.",
+    "discriminator": "The wound pattern and history fit human teeth.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Recognisable bite wound without signs of established infection.",
+    "management": "Irrigate thoroughly, assess depth and tetanus status; for a high-risk skin-breaking bite give amoxicillin + clavulanate 500/125 mg orally three times daily for 5 days if suitable.",
+    "disposition": "GP wound review in 24–48 hours; urgent assessment if deep injury is suspected."
+   },
+   {
+    "tier": "common",
+    "condition": "Animal bite",
+    "features": "Punctures or tearing after a dog or cat bite.",
+    "discriminator": "Animal exposure and tooth pattern differ from a human bite.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Wound pattern consistent with the reported animal.",
+    "management": "Irrigate, assess depth and tetanus protection; use animal-bite-specific antibiotic guidance when indicated.",
+    "disposition": "Review within 24–48 hours for a high-risk wound; ED for deep injury or systemic illness."
+   },
+   {
+    "tier": "common",
+    "condition": "Staphylococcal cellulitis of non-bite origin",
+    "features": "Expanding warm, tender erythema arising from a break in the skin, sometimes with pus.",
+    "discriminator": "No credible bite exposure or dental impression; a purulent focus may be present.",
+    "tests": "Swab purulent discharge if present.",
+    "expected": "Culture may grow Staphylococcus aureus.",
+    "management": "Treat with an appropriate anti-staphylococcal antibiotic and drain an abscess if present.",
+    "disposition": "GP review within 24–48 hours; ED for systemic illness or rapid progression."
+   },
+   {
+    "tier": "common",
+    "condition": "Simple skin laceration of non-bite origin",
+    "features": "A linear wound after a cut or blunt injury.",
+    "discriminator": "The mechanism and wound shape lack a tooth impression.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "A wound consistent with the reported non-bite mechanism.",
+    "management": "Irrigate, assess depth and tetanus status, and close when appropriate.",
+    "disposition": "GP wound review if concerns develop; urgent referral for deep structure injury."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Tendon rupture",
+    "features": "Loss of active finger extension or flexion after a bite over a tendon.",
+    "discriminator": "Movement is impaired against resistance despite a potentially small skin wound.",
+    "tests": "Focused tendon examination through the full range of motion.",
+    "expected": "Loss or weakness of the movement produced by the injured tendon.",
+    "management": "Protect and splint the hand; arrange surgical assessment.",
+    "disposition": "Same-day ED or hand surgery assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Septic arthritis",
+    "features": "Painful swollen joint with markedly restricted active and passive movement after a penetrating bite.",
+    "discriminator": "Joint-centred pain and a wound over the joint, particularly after a clenched-fist injury.",
+    "tests": "Urgent joint aspiration for microscopy and culture.",
+    "expected": "Inflammatory synovial fluid; culture may identify oral flora.",
+    "management": "Urgent hospital antibiotics and surgical washout as directed by the treating team.",
+    "disposition": "Immediate ED and surgical assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Osteomyelitis",
+    "features": "Persistent focal bone pain, delayed healing or discharge after a deep bite.",
+    "discriminator": "Focal bony tenderness or a wound that probes to bone.",
+    "tests": "X-ray; MRI if suspicion persists or early disease is possible.",
+    "expected": "MRI may show bone marrow inflammation; later X-ray may show bony destruction.",
+    "management": "Arrange bone and infection specialist assessment for cultures, debridement and targeted antibiotics.",
+    "disposition": "Urgent hospital assessment, particularly with systemic illness or deep hand infection."
+   },
+   {
+    "tier": "rare",
+    "condition": "Eikenella corrodens endocarditis",
+    "features": "Persistent fever after a bite, potentially with a new murmur or embolic signs.",
+    "discriminator": "Bloodstream infection with Eikenella and evidence of cardiac valve infection.",
+    "tests": "Multiple blood cultures and echocardiography.",
+    "expected": "Blood cultures may grow Eikenella corrodens; echocardiography may show a vegetation.",
+    "management": "Hospital-based intravenous antibiotics guided by cultures and infectious diseases advice.",
+    "disposition": "Immediate ED assessment if suspected."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Necrotising fasciitis",
+    "features": "Rapidly progressive severe pain, swelling, skin changes or systemic toxicity.",
+    "discriminator": "Pain out of proportion or progression beyond the visible skin findings; crepitus may be absent.",
+    "tests": "Urgent surgical assessment; imaging must not delay surgery.",
+    "expected": "Operative exploration may reveal necrotic fascia and poorly viable tissue.",
+    "management": "Immediate resuscitation, broad-spectrum intravenous antibiotics and surgical debridement.",
+    "disposition": "Emergency transfer to ED; call 000 if severely unwell."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Tetanus",
+    "features": "Jaw stiffness, painful muscle spasms or rigidity after a wound, especially with incomplete vaccination.",
+    "discriminator": "Trismus and stimulus-triggered generalised spasms.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Compatible rigidity and spasms; routine tests do not exclude tetanus.",
+    "management": "Urgent hospital care with wound management, tetanus immunoglobulin and vaccination as directed by specialists.",
+    "disposition": "Call 000 for suspected tetanus."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hepatitis B, hepatitis C or HIV transmission",
+    "features": "Relevant blood exposure through a skin-breaking bite; early infection may have no symptoms.",
+    "discriminator": "Blood in the biter's mouth or another direct blood exposure, interpreted with source and recipient status.",
+    "tests": "Baseline recipient serology and consented source testing when available; follow-up testing according to exposure guidance.",
+    "expected": "Source HBsAg positivity indicates HBV exposure risk; subsequent new recipient infection markers may indicate transmission.",
+    "management": "Assess urgently for HBV vaccine and immunoglobulin. If HIV PEP is indicated, start as soon as possible and within 72 hours. There is no recommended HCV PEP.",
+    "disposition": "Same-day ED or sexual health/infectious diseases consultation for a significant exposure; arrange individualised testing follow-up."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Retained tooth fragment",
+    "features": "Persistent focal pain, discharge or failure to heal after a bite.",
+    "discriminator": "Possible chipped tooth and a focal foreign-body sensation or persistent wound sinus.",
+    "tests": "Plain X-ray of the wound.",
+    "expected": "A radiopaque fragment may be visible.",
+    "management": "Arrange removal and wound exploration when indicated.",
+    "disposition": "Urgent surgical or hand assessment for a deep fragment; prompt GP review for a superficial wound."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Amoxicillin + clavulanate",
+    "dose": "500/125 mg",
+    "route": "Oral",
+    "frequency": "Three times daily",
+    "duration": "5 days for high-risk bite prophylaxis",
+    "adverse": "Diarrhoea, nausea, rash",
+    "contraindications": "Serious penicillin hypersensitivity; previous amoxicillin-clavulanate-associated cholestatic jaundice",
+    "monitoring": "Allergy, wound appearance and INR if taking warfarin",
+    "source": "Therapeutic Guidelines: Antibiotic; Australian Medicines Handbook"
+   },
+   {
+    "drug": "Paracetamol",
+    "dose": "1 g",
+    "route": "Oral",
+    "frequency": "Up to four times daily as needed",
+    "duration": "Short term",
+    "adverse": "Liver injury in overdose",
+    "contraindications": "Hypersensitivity; seek advice in severe hepatic impairment",
+    "monitoring": "Pain relief and total daily paracetamol from all products; adult maximum 4 g daily",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe illness, confusion, collapse, uncontrolled bleeding, breathing difficulty or rapidly progressive severe pain.",
+    "Go immediately to ED for rapidly spreading swelling or redness, new numbness, inability to move a finger, or a painful swollen joint.",
+    "Seek immediate ED or specialist advice for a significant blood exposure if HIV PEP may be needed; do not wait for source test results."
+   ],
+   "amber": [
+    "Arrange prompt review for increasing pain, pus, fever or redness, even if already taking antibiotics.",
+    "Attend the planned wound review within 24–48 hours, or sooner if symptoms worsen."
+   ],
+   "green": [
+    "Keep the dressing clean and dry, elevate an injured limb, and take prescribed treatment as directed.",
+    "Confirm tetanus and hepatitis B protection and attend any individually advised blood-test follow-up."
+   ]
+  },
+  "pearls": [
+   "Examine a wound over a knuckle with the hand both open and clenched; a small wound may track into a joint.",
+   "Fresh uninfected bites do not routinely need a wound swab.",
+   "Blood-free saliva is not an HIV transmission risk; assess the actual exposure rather than the person's identity.",
+   "Use the Australian Immunisation Handbook wound and hepatitis B exposure algorithms rather than assuming every bite needs a booster or immunoglobulin.",
+   "Document the wound and circumstances with consent, offer private discussion of safety, and follow applicable reporting requirements."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Uncomplicated human bite wound",
+    "clue": "Urgently assess depth and infection; consider whether the history fits the infant's developmental stage and follow child-protection requirements."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Tendon rupture, Septic arthritis",
+    "clue": "Ask privately about a knuckle striking teeth and examine the hand through flexion and extension."
+   },
+   {
+    "variant": "Healthcare work",
+    "ddx": "Hepatitis B, hepatitis C or HIV transmission",
+    "clue": "Assess whether blood was involved, check documented hepatitis B immunity and use the workplace exposure pathway."
+   }
+  ]
+ }
 }

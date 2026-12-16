@@ -249,7 +249,7 @@
  ],
  "drugs": [
   {
-   "drug": "Cetirizine (Zyrtec)",
+   "drug": "Cetirizine (cetirizine)",
    "class": "Non-sedating antihistamine",
    "indication": "Pruritus in drug eruptions",
    "dose": "10mg PO daily.",
@@ -260,7 +260,7 @@
    "pbs": "Over the counter"
   },
   {
-   "drug": "Mometasone 0.1% (Elocon)",
+   "drug": "Mometasone 0.1% (mometasone)",
    "class": "Potent topical corticosteroid",
    "indication": "Inflammatory drug rash",
    "dose": "Apply thin layer to affected area daily.",
@@ -294,6 +294,38 @@
   {
    "group": "Pregnancy",
    "advice": "Standard antihistamines (Cetirizine/Loratadine) generally safe. Avoid high-potency steroids on large areas."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess urgently if the infant is unwell or has blistering, mucosal involvement or a non-blanching rash. Fever of 38°C or higher in an infant under 3 months requires urgent assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Consider viral exanthems as well as medication reactions, and ask privately about prescribed, over-the-counter and recreational substances. Involve the adolescent in decisions and assess their capacity to consent."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Review all medicines, including recent additions and intermittent medicines, because polypharmacy can make the cause difficult to identify. Consider kidney and liver function when selecting and dosing treatment."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care and, if the patient wishes, involve an Aboriginal and Torres Strait Islander health worker. Discuss medicine access and follow-up arrangements without making assumptions about the patient."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer an accredited interpreter and ask about medicines, traditional remedies and products obtained overseas. Explain and document the suspected reaction in the patient's preferred language where possible."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Assess access to urgent care and arrange early transfer if there are signs of a severe reaction, such as blistering, mucosal involvement, breathing difficulty or a rapidly worsening rash. For stable patients, plan accessible review and clear escalation instructions."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use the patient's preferred communication method and make the skin examination accessible, seeking consent before involving a support person. Check whether assistance is needed to stop the suspected medicine, use treatment or arrange follow-up."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Take a confidential, non-judgemental medication history, including gender-affirming medicines or HIV prevention and treatment when relevant, without assumptions. Ask permission before examining sensitive areas and explain why the examination is needed."
   }
  ],
  "patientEducation": [
@@ -484,5 +516,427 @@
    "ask": "\"Are you taking any herbal supplements or vitamins?\"",
    "reason": "St John's Wort can cause photosensitivity mimicking a drug rash."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Viral exanthem, SJS/TEN",
+   "clue": "Fever of 38°C or higher under 3 months, blistering or an unwell infant requires urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Viral exanthem, Exanthematous drug eruption",
+   "clue": "Ask whether viral symptoms preceded the medicine; a rash during antibiotics is not automatically a drug allergy.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Exanthematous drug eruption, DRESS syndrome",
+   "clue": "Review all recent and intermittent medicines and check renal function when systemic reaction is suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Specific ethnic groups with relevant Asian ancestry",
+   "ddx": "SJS/TEN",
+   "clue": "HLA-B*1502 is associated with carbamazepine-related SJS/TEN; assess screening eligibility before starting carbamazepine, not as a substitute for acute assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Exanthematous drug eruption, Fixed drug eruption",
+   "clue": "Ask about medicines and traditional products obtained overseas; use an accredited interpreter when needed.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When did the rash start relative to each new medicine, and have you taken it before?",
+    "answers": [
+     {
+      "answer": "5–14 days after starting a medicine, with a widespread itchy eruption",
+      "pointsTo": "Exanthematous drug eruption",
+      "why": "The timing and morphology are typical; prior exposure can shorten the interval."
+     },
+     {
+      "answer": "2–8 weeks after starting a medicine, with fever or facial swelling",
+      "pointsTo": "DRESS syndrome",
+      "why": "Delayed onset with systemic features suggests a severe reaction."
+     },
+     {
+      "answer": "Minutes to hours after a dose, with transient wheals",
+      "pointsTo": "Urticaria",
+      "why": "Immediate wheals may be drug-associated; assess for anaphylaxis."
+     }
+    ]
+   },
+   {
+    "q": "Is the skin painful, blistering or peeling, or are the eyes, mouth or genitals sore?",
+    "answers": [
+     {
+      "answer": "Painful skin with blisters, detachment or mucosal erosions",
+      "pointsTo": "SJS/TEN",
+      "why": "These are severe cutaneous adverse reaction warning signs requiring emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is there throat tightness, tongue swelling, breathing difficulty, collapse or dizziness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Anaphylaxis",
+      "why": "Airway, breathing or circulatory compromise after exposure requires immediate treatment."
+     }
+    ]
+   },
+   {
+    "q": "Does the rash recur in exactly the same place after a medicine?",
+    "answers": [
+     {
+      "answer": "Yes, leaving a dark mark",
+      "pointsTo": "Fixed drug eruption",
+      "why": "Recurrence at an identical site is characteristic."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Timeline",
+    "q": "When did the rash first appear, and how quickly has it spread or changed?",
+    "why": "Establishes progression and urgency."
+   },
+   {
+    "area": "Medicine exposure",
+    "q": "What prescription medicines have you started, stopped, restarted or changed in the past two months, and on what dates?",
+    "why": "Identifies plausible drugs and latency."
+   },
+   {
+    "area": "Other products",
+    "q": "Have you used any over-the-counter medicines, supplements, herbal products, medicines obtained overseas or recreational drugs?",
+    "why": "These exposures can also cause eruptions."
+   },
+   {
+    "area": "Previous exposure",
+    "q": "Have you taken any suspected medicine before, and did you develop a rash or other reaction?",
+    "why": "Re-exposure can change the timing and severity."
+   },
+   {
+    "area": "Morphology",
+    "q": "Did the rash begin as flat spots, raised wheals, target-shaped spots, pustules or blisters? Does each spot stay in one place?",
+    "why": "Lesion type and duration distinguish reaction patterns."
+   },
+   {
+    "area": "Distribution",
+    "q": "Where did the rash start, where has it spread, and is it confined to where a product was applied or to sun-exposed skin?",
+    "why": "Distribution can identify contact or photosensitive eruptions."
+   },
+   {
+    "area": "Symptoms",
+    "q": "Is the skin itchy, burning or painful, and is it tender to touch?",
+    "why": "Skin pain is a warning sign for SJS/TEN."
+   },
+   {
+    "area": "Mucosa",
+    "q": "Are your eyes red or painful, your mouth sore, or do you have genital soreness or pain passing urine?",
+    "why": "Mucosal involvement can signal a severe reaction."
+   },
+   {
+    "area": "Anaphylaxis",
+    "q": "Have you had lip or tongue swelling, throat tightness, wheeze, difficulty breathing, dizziness or collapse?",
+    "why": "Identifies immediate airway, breathing or circulatory compromise."
+   },
+   {
+    "area": "Systemic features",
+    "q": "Have you had fever, facial swelling, swollen glands, joint pain, dark urine, jaundice or reduced urine output?",
+    "why": "Suggests systemic drug reaction or organ involvement."
+   },
+   {
+    "area": "Infection",
+    "q": "Before the rash, did you have a sore throat, cough, runny nose, cold sore or other infection?",
+    "why": "Viral exanthem and herpes-associated erythema multiforme can mimic drug eruptions."
+   },
+   {
+    "area": "Site recurrence",
+    "q": "Has a similar patch appeared in exactly the same place before, and did it leave a dark mark?",
+    "why": "Suggests fixed drug eruption."
+   },
+   {
+    "area": "Risk and impact",
+    "q": "Do you have HIV, lupus, kidney disease or a previous severe drug reaction, and is the rash affecting sleep, eating or daily activities?",
+    "why": "Identifies relevant risk factors and functional impact."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Clinical examination and consented photographs",
+    "why": "Document morphology, distribution, mucosa and progression.",
+    "positive": "Painful dusky lesions, blisters, detachment or mucosal erosions raise concern for SJS/TEN.",
+    "changes": "Arrange immediate ED transfer for suspected severe cutaneous reaction; do not delay for tests."
+   },
+   {
+    "test": "FBC with differential",
+    "why": "Assess suspected DRESS or systemic illness.",
+    "positive": "Eosinophilia or atypical lymphocytes may support DRESS; neutrophilia may occur in AGEP.",
+    "changes": "Supports urgent assessment and follow-up but a normal result does not exclude early DRESS."
+   },
+   {
+    "test": "Liver function tests, creatinine and electrolytes",
+    "why": "Assess organ involvement in suspected DRESS or vasculitis.",
+    "positive": "Raised transaminases or creatinine suggest hepatic or renal involvement.",
+    "changes": "Abnormal results prompt urgent hospital assessment and serial monitoring."
+   },
+   {
+    "test": "Urinalysis",
+    "why": "Assess suspected vasculitis or systemic involvement.",
+    "positive": "Blood or protein may indicate renal involvement.",
+    "changes": "Arrange urgent assessment of renal function and specialist input."
+   },
+   {
+    "test": "Skin biopsy",
+    "why": "Specialist-directed assessment when SJS/TEN, vasculitis or cutaneous lupus is suspected.",
+    "positive": "Epidermal necrosis supports SJS/TEN; leukocytoclastic vasculitis supports small-vessel vasculitis.",
+    "changes": "Helps distinguish diagnoses; urgent transfer must not wait for biopsy."
+   },
+   {
+    "test": "Chest X-ray",
+    "why": "Consider for respiratory symptoms or suspected pulmonary involvement in DRESS.",
+    "positive": "New infiltrates may indicate pneumonitis, although they are not specific.",
+    "changes": "Guides hospital evaluation for pulmonary involvement and alternative causes."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Exanthematous drug eruption",
+    "features": "Symmetrical itchy pink macules and papules, usually beginning on the trunk.",
+    "discriminator": "Often begins 5–14 days after a new drug; no skin pain, mucosal erosions or systemic illness in an uncomplicated eruption.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Characteristic morphology and drug timeline.",
+    "management": "Stop the suspected drug and arrange a safe alternative if needed; use emollient and consider cetirizine 10 mg orally daily for itch in adults.",
+    "disposition": "GP review in 24–48 hours to confirm improvement and reassess for red flags."
+   },
+   {
+    "tier": "common",
+    "condition": "Urticaria",
+    "features": "Itchy raised wheals that move or resolve, with individual lesions usually lasting less than 24 hours.",
+    "discriminator": "May appear within minutes to hours of exposure.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Transient blanching wheals.",
+    "management": "Stop the suspected drug; cetirizine 10 mg orally daily in adults. Assess immediately for anaphylaxis.",
+    "disposition": "GP review within 24–48 hours; emergency response if airway, breathing or circulation symptoms develop."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Fixed drug eruption",
+    "features": "One or more sharply defined dusky red or purple patches, sometimes blistered, leaving pigmentation.",
+    "discriminator": "Recurs at the same site after the causative drug.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Recurrent lesion at the same site with a compatible drug history.",
+    "management": "Stop and avoid the suspected drug; use a topical corticosteroid for local inflammation.",
+    "disposition": "GP review within one week; dermatology referral if uncertain, extensive or blistering."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "AGEP",
+    "features": "Numerous small non-follicular sterile pustules on red skin, often with fever.",
+    "discriminator": "Usually develops rapidly, often within 48 hours of a drug exposure.",
+    "tests": "FBC; specialist-directed skin biopsy if needed.",
+    "expected": "Neutrophilia and subcorneal or intraepidermal pustules on biopsy.",
+    "management": "Stop the suspected drug; supportive skin care and fluids, with specialist assessment.",
+    "disposition": "Same-day ED or urgent dermatology assessment, especially if widespread, febrile or systemically unwell."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Erythema multiforme",
+    "features": "Acral target lesions with distinct colour zones, sometimes with oral erosions.",
+    "discriminator": "Often follows herpes simplex infection; typical target lesions favour this diagnosis.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Typical fixed target lesions, often on the hands and feet.",
+    "management": "Treat symptoms with emollient; consider topical corticosteroid for inflamed skin and treat a confirmed trigger as appropriate.",
+    "disposition": "GP review within 48 hours; same-day ED assessment for extensive mucosal disease, poor intake or diagnostic uncertainty with SJS/TEN."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Serum sickness",
+    "features": "Fever, urticarial or other rash and arthralgia after drug exposure.",
+    "discriminator": "Typically occurs 1–2 weeks after exposure; serum sickness-like reactions can follow antibiotics.",
+    "tests": "Urinalysis, creatinine and complement when systemic disease or true serum sickness is suspected.",
+    "expected": "Proteinuria or raised creatinine may indicate renal involvement; low complement may occur in true serum sickness.",
+    "management": "Stop the suspected drug; cetirizine 10 mg orally daily in adults for itch and provide analgesia as appropriate.",
+    "disposition": "Same-day assessment if febrile or systemically unwell; ED for renal involvement or instability."
+   },
+   {
+    "tier": "rare",
+    "condition": "Drug-induced vasculitis",
+    "features": "Palpable non-blanching purpura, particularly on the lower legs.",
+    "discriminator": "Purpura may be accompanied by haematuria or proteinuria from systemic involvement.",
+    "tests": "Urinalysis, FBC, creatinine and specialist-directed skin biopsy.",
+    "expected": "Biopsy may show leukocytoclastic vasculitis; urine blood or protein suggests renal involvement.",
+    "management": "Stop the suspected drug; manage organ involvement with specialist input.",
+    "disposition": "Same-day assessment for widespread purpura or systemic features; ED for renal involvement or significant illness."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "SJS/TEN",
+    "features": "Painful dusky skin, blisters or epidermal detachment with mucosal erosions.",
+    "discriminator": "Skin pain and involvement of eyes, mouth or genitals after a high-risk drug are major clues.",
+    "tests": "Clinical assessment; hospital skin biopsy and blood tests.",
+    "expected": "Epidermal necrosis on biopsy supports the diagnosis.",
+    "management": "Stop the suspected drug immediately; hospital supportive care, fluid management and urgent dermatology and burns or intensive-care input.",
+    "disposition": "Immediate ED transfer; call 000 for rapidly progressive detachment or an unstable patient."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "DRESS syndrome",
+    "features": "Widespread eruption with fever, facial oedema, lymphadenopathy and possible organ injury.",
+    "discriminator": "Often begins 2–8 weeks after starting the culprit drug.",
+    "tests": "FBC with differential, liver function tests, creatinine and urinalysis.",
+    "expected": "Eosinophilia or atypical lymphocytes and raised transaminases or creatinine may occur; early tests can be normal.",
+    "management": "Stop the suspected drug; hospital specialists direct systemic treatment and serial organ monitoring.",
+    "disposition": "Same-day ED assessment; ongoing blood-test follow-up under specialist direction."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anaphylaxis",
+    "features": "Acute airway, breathing or circulatory compromise after exposure, with or without hives.",
+    "discriminator": "Tongue swelling, stridor, wheeze, persistent dizziness or collapse suggests anaphylaxis.",
+    "tests": "Clinical diagnosis – no routine investigations required before treatment.",
+    "expected": "Compatible acute symptoms and signs; skin changes can be absent.",
+    "management": "Give adrenaline 0.01 mg/kg intramuscularly into the outer mid-thigh, maximum 0.5 mg; repeat after 5 minutes if needed. Lay flat, call 000 and follow the ASCIA acute management guideline.",
+    "disposition": "Immediate ambulance transfer to ED for observation and further treatment; arrange allergy specialist follow-up."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Viral exanthem",
+    "features": "Widespread maculopapular rash with viral symptoms such as coryza or sore throat.",
+    "discriminator": "The infectious prodrome may precede both the medicine and rash; EBV can be associated with a rash during aminopenicillin treatment.",
+    "tests": "Usually clinical; EBV testing if clinically indicated.",
+    "expected": "Compatible viral syndrome; EBV testing may support recent infection when appropriately timed.",
+    "management": "Supportive care with fluids and symptom relief; reassess the need for the suspected medicine.",
+    "disposition": "GP review within 24–48 hours if diagnosis is uncertain; urgent assessment if systemically unwell."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Pityriasis rosea",
+    "features": "Oval scaly patches on the trunk, often following a larger herald patch.",
+    "discriminator": "Lesions commonly follow skin cleavage lines in a Christmas-tree distribution.",
+    "tests": "Clinical diagnosis – no routine investigations required when typical.",
+    "expected": "Herald patch and characteristic distribution.",
+    "management": "Reassure; use emollient and a topical corticosteroid if itchy.",
+    "disposition": "GP review in 2–4 weeks if not improving or the diagnosis is uncertain."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Contact dermatitis",
+    "features": "Itchy or burning erythema, sometimes with vesicles or scaling.",
+    "discriminator": "Confined to or most prominent at sites of contact with a topical product.",
+    "tests": "Clinical diagnosis – no routine investigations required; patch testing for persistent suspected allergic contact dermatitis.",
+    "expected": "Patch testing may reproduce a reaction to the responsible contact allergen.",
+    "management": "Avoid the suspected contact product; use emollient and a suitable topical corticosteroid.",
+    "disposition": "GP review in 1–2 weeks; refer to dermatology for persistent or recurrent dermatitis."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Drug-induced subacute cutaneous lupus erythematosus",
+    "features": "Photosensitive annular or scaly plaques on sun-exposed skin.",
+    "discriminator": "A compatible drug exposure, including a proton-pump inhibitor, with a photodistributed rash.",
+    "tests": "Anti-Ro/SSA antibodies and specialist-directed skin biopsy.",
+    "expected": "Anti-Ro/SSA may be positive; biopsy may show interface dermatitis.",
+    "management": "Stop the suspected drug when safe, arrange an alternative if needed, and use sun protection and topical corticosteroid.",
+    "disposition": "Dermatology referral; GP review within 1–2 weeks or sooner if systemic features develop."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Cetirizine",
+    "dose": "10 mg in adults",
+    "route": "Oral",
+    "frequency": "Once daily",
+    "duration": "Short term while symptomatic",
+    "adverse": "Drowsiness, dry mouth",
+    "contraindications": "Hypersensitivity; dose adjustment is needed in renal impairment.",
+    "monitoring": "Sedation and symptom response",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Mometasone",
+    "dose": "0.1% cream, thin layer",
+    "route": "Topical",
+    "frequency": "Once daily",
+    "duration": "Short course",
+    "adverse": "Skin atrophy with prolonged use",
+    "contraindications": "Untreated skin infection; avoid routine use on face, genitals and skin folds.",
+    "monitoring": "Improvement and skin irritation",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Adrenaline",
+    "dose": "0.01 mg/kg of 1 mg/mL solution, maximum 0.5 mg",
+    "route": "Intramuscular, outer mid-thigh",
+    "frequency": "Repeat after 5 minutes if anaphylaxis persists",
+    "duration": "Emergency treatment",
+    "adverse": "Tremor, palpitations, anxiety",
+    "contraindications": "No absolute contraindication in anaphylaxis.",
+    "monitoring": "Airway, breathing, circulation and response; call 000.",
+    "source": "ASCIA Guidelines: Acute management of anaphylaxis"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for breathing difficulty, throat or tongue swelling, collapse, or suspected anaphylaxis; give intramuscular adrenaline if available.",
+    "Go immediately to ED for painful skin, blisters or peeling, mucosal erosions, or a rapidly worsening rash with systemic illness.",
+    "Same-day emergency assessment is needed for fever with facial swelling, swollen glands, jaundice or reduced urine output."
+   ],
+   "amber": [
+    "Arrange review within 24–48 hours for a stable suspected drug eruption; return sooner for spreading rash, fever or new symptoms.",
+    "Seek same-day advice for non-blanching spots, joint pain or new urinary symptoms."
+   ],
+   "green": [
+    "For a mild stable eruption, use bland emollient, take a dated photograph and attend the planned review.",
+    "Do not restart a suspected culprit without clinician advice. Keep the packaging or a photograph of it to help identify the drug."
+   ]
+  },
+  "pearls": [
+   "Build a timeline of all prescribed, intermittent and non-prescription exposures; the most recently started drug is not always the culprit.",
+   "Stop the suspected drug promptly, but arrange urgent advice and a safe alternative when it is essential; do not delay emergency transfer.",
+   "Normal blood tests early in the course do not exclude DRESS, and normal blood pressure or absence of wheeze does not exclude anaphylaxis.",
+   "Document the suspected drug, dose, timing, morphology and severity as an unconfirmed or confirmed reaction; update the allergy record and report suspected serious reactions to the TGA.",
+   "Do not rechallenge a suspected severe cutaneous adverse reaction. Allergy or dermatology specialists can assess uncertain culprits and cross-reactivity."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Viral exanthem, SJS/TEN",
+    "clue": "Fever of 38°C or higher under 3 months, blistering or an unwell infant requires urgent assessment."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Viral exanthem, Exanthematous drug eruption",
+    "clue": "Ask whether viral symptoms preceded the medicine; a rash during antibiotics is not automatically a drug allergy."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Exanthematous drug eruption, DRESS syndrome",
+    "clue": "Review all recent and intermittent medicines and check renal function when systemic reaction is suspected."
+   },
+   {
+    "variant": "Specific ethnic groups with relevant Asian ancestry",
+    "ddx": "SJS/TEN",
+    "clue": "HLA-B*1502 is associated with carbamazepine-related SJS/TEN; assess screening eligibility before starting carbamazepine, not as a substitute for acute assessment."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Exanthematous drug eruption, Fixed drug eruption",
+    "clue": "Ask about medicines and traditional products obtained overseas; use an accredited interpreter when needed."
+   }
+  ]
+ }
 }

@@ -261,7 +261,7 @@
  ],
  "drugs": [
   {
-   "drug": "Methylphenidate (Ritalin/Concerta)",
+   "drug": "Methylphenidate (methylphenidate/methylphenidate)",
    "class": "CNS Stimulant",
    "indication": "ADHD (Specialist initiated)",
    "dose": "5-10mg IR BD/TDS or 18-54mg XR daily.",
@@ -272,7 +272,7 @@
    "pbs": "PBS Authority (Specialist)"
   },
   {
-   "drug": "Lisdexamfetamine (Vyvanse)",
+   "drug": "Lisdexamfetamine (lisdexamfetamine)",
    "class": "CNS Stimulant (Prodrug)",
    "indication": "ADHD (Specialist initiated)",
    "dose": "20mg to 70mg daily.",
@@ -283,7 +283,7 @@
    "pbs": "PBS Authority (Specialist)"
   },
   {
-   "drug": "Guanfacine (Intuniv)",
+   "drug": "Guanfacine (guanfacine)",
    "class": "Alpha-2 agonist",
    "indication": "ADHD (non-stimulant)",
    "dose": "1mg to 4mg daily.",
@@ -294,7 +294,7 @@
    "pbs": "PBS Authority (Specialist)"
   },
   {
-   "drug": "Melatonin (Circadin)",
+   "drug": "Melatonin (melatonin MR)",
    "class": "Hormone",
    "indication": "Sleep disturbance in ASD/ADHD",
    "dose": "1mg to 6mg 30-60 mins before bed.",
@@ -327,7 +327,7 @@
    "pbs": "PBS Authority (ASD)"
   },
   {
-   "drug": "Fluoxetine (Lovan)",
+   "drug": "Fluoxetine (fluoxetine)",
    "class": "SSRI",
    "indication": "Co-morbid anxiety or depression in children >8",
    "dose": "10mg to 20mg daily.",
@@ -356,6 +356,30 @@
   {
    "group": "Foster Care / OOHC",
    "advice": "High risk of trauma-related behaviors mimicking ADHD (Complex PTSD). Focus on attachment-based interventions."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Use age-appropriate developmental surveillance, correcting for prematurity where relevant, and assess hearing and vision when concerns arise. Refer early for assessment and intervention rather than waiting for a diagnosis."
+  },
+  {
+   "group": "Children",
+   "advice": "Ask about the child's strengths and difficulties across home and school, and consider hearing, vision, sleep and learning needs. With family consent, work with the school on reasonable adjustments and support; these need not wait for a diagnosis."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Include the young person in decisions and offer confidential time to discuss learning, wellbeing and their goals. Plan school adjustments and transitions to further education, work or adult services with their involvement."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Discuss telehealth, visiting specialists and local school or community supports when assessment and therapy are difficult to access. Help families plan around travel, connectivity and waiting times."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and ask the child and family what adjustments they need at home, school and appointments. Coordinate with education and disability services with appropriate consent, while recognising the child's own preferences."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Avoid attributing developmental concerns to a child's gender identity or sexuality, and ask about safety and inclusion at school. Respect confidentiality and discuss with the young person what information can be shared with family or school."
   }
  ],
  "patientEducation": [
@@ -564,5 +588,382 @@
    "ask": "\"Tell me about their sleep - do they snore or stop breathing?\"",
    "reason": "OSA mimics ADHD symptoms (hyperactivity/poor focus)."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Intellectual Disability / Global Developmental Delay, Rett Syndrome",
+   "clue": "Use age-appropriate developmental surveillance and corrected age when relevant; loss of acquired skills needs urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Girls",
+   "ddx": "Rett Syndrome",
+   "clue": "Loss of purposeful hand skills with repetitive hand movements warrants urgent paediatric assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Aboriginal and Torres Strait Islander children",
+   "ddx": "Chronic Serous Otitis Media (Glue Ear)",
+   "clue": "Prioritise culturally safe ear and hearing assessment, with local Aboriginal health worker support where available.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which skills are difficult, and have any previously established skills been lost?",
+    "answers": [
+     {
+      "answer": "Loss of established language, motor or social skills",
+      "pointsTo": "Developmental regression",
+      "why": "Regression requires prompt medical assessment for neurological or other causes."
+     },
+     {
+      "answer": "Persistent difficulty in several developmental domains without loss of skills",
+      "pointsTo": "Intellectual Disability / Global Developmental Delay",
+      "why": "Broad developmental needs warrant assessment and early support."
+     }
+    ]
+   },
+   {
+    "q": "Are difficulties present both at home and at school?",
+    "answers": [
+     {
+      "answer": "Inattention or impulsivity causes impairment in both settings",
+      "pointsTo": "ADHD (Inattentive or Combined type)",
+      "why": "Symptoms across settings support assessment for ADHD."
+     },
+     {
+      "answer": "Difficulty is mainly with reading or mathematics",
+      "pointsTo": "Specific Learning Disorder (Dyslexia, Dyscalculia)",
+      "why": "A selective academic difficulty calls for educational assessment."
+     }
+    ]
+   },
+   {
+    "q": "Does your child snore or have pauses in breathing during sleep?",
+    "answers": [
+     {
+      "answer": "Habitual snoring with witnessed breathing pauses",
+      "pointsTo": "Obstructive Sleep Apnoea (impacting focus/behavior)",
+      "why": "Sleep-disordered breathing can affect daytime attention and behaviour."
+     }
+    ]
+   },
+   {
+    "q": "Are there brief staring episodes during which your child cannot respond?",
+    "answers": [
+     {
+      "answer": "Abrupt, repeated unresponsive spells followed by immediate recovery",
+      "pointsTo": "Absence Epilepsy",
+      "why": "Brief seizures can be mistaken for inattention."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Age-appropriate audiology and tympanometry",
+    "why": "Assess hearing when language, attention or communication is a concern.",
+    "positive": "Hearing thresholds are elevated; a flat tympanogram supports middle-ear effusion.",
+    "changes": "Arrange hearing and middle-ear management alongside developmental support."
+   },
+   {
+    "test": "Age-appropriate vision assessment",
+    "why": "Visual difficulty can limit reading, classroom participation and development.",
+    "positive": "Reduced visual acuity or an abnormal age-appropriate vision screen.",
+    "changes": "Refer for optometry or ophthalmology assessment as indicated."
+   },
+   {
+    "test": "PEDS or ASQ-3; M-CHAT-R/F when age-appropriate",
+    "why": "Structure developmental surveillance and identify children needing further assessment.",
+    "positive": "A concerning developmental screen or positive autism screen.",
+    "changes": "Refer for assessment and intervention; screening alone does not establish a diagnosis."
+   },
+   {
+    "test": "Full blood count and ferritin when clinically indicated",
+    "why": "Look for iron deficiency in a child with dietary risk, pallor or fatigue.",
+    "positive": "Low ferritin, with or without microcytic anaemia.",
+    "changes": "Treat confirmed deficiency and investigate its cause."
+   },
+   {
+    "test": "TSH and free T4 when clinically indicated",
+    "why": "Assess possible hypothyroidism when growth slowing, constipation or fatigue accompanies developmental concerns.",
+    "positive": "Elevated TSH with low free T4 suggests primary hypothyroidism.",
+    "changes": "Arrange paediatric assessment and treatment."
+   },
+   {
+    "test": "Chromosomal microarray and fragile X testing",
+    "why": "Consider with a paediatrician for unexplained global developmental delay or intellectual disability.",
+    "positive": "A pathogenic copy-number variant or FMR1 expansion.",
+    "changes": "Offer genetics referral and condition-specific counselling; a negative result does not exclude a genetic cause."
+   },
+   {
+    "test": "EEG",
+    "why": "Assess recurrent stereotyped unresponsive spells suspicious for absence seizures.",
+    "positive": "Generalised 3-Hz spike-and-wave discharges, often provoked by hyperventilation.",
+    "changes": "Supports urgent paediatric or neurology assessment and seizure-specific treatment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Specific Learning Disorder (Dyslexia, Dyscalculia)",
+    "features": "Persistent difficulty acquiring reading, spelling or number skills despite appropriate instruction.",
+    "discriminator": "Academic skills are disproportionately affected compared with other abilities.",
+    "tests": "Educational assessment and standardised achievement testing.",
+    "expected": "Marked weakness in the affected academic skill for age and educational opportunity.",
+    "management": "Arrange explicit, targeted teaching and classroom adjustments.",
+    "disposition": "Refer for educational or psychology assessment; GP review in 4–6 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "ADHD (Inattentive or Combined type)",
+    "features": "Developmentally excessive inattention and/or hyperactivity-impulsivity causing functional impairment.",
+    "discriminator": "Persistent symptoms occur in more than one setting and began during childhood.",
+    "tests": "Clinical developmental assessment with parent and teacher rating scales.",
+    "expected": "Consistent symptom and impairment reports across settings; scales alone are not diagnostic.",
+    "management": "Provide parent and school supports; a qualified prescriber may consider methylphenidate immediate-release 5 mg orally in the morning and at lunchtime for an eligible child aged 6 years or older, with individual titration.",
+    "disposition": "Refer to a clinician experienced in ADHD diagnosis and prescribing; GP review in 4 weeks while supports are arranged."
+   },
+   {
+    "tier": "common",
+    "condition": "Developmental Language Disorder (DLD)",
+    "features": "Persistent difficulty understanding or using language that interferes with communication or learning.",
+    "discriminator": "Language difficulties persist across meaningful contexts and are not explained solely by limited exposure to English.",
+    "tests": "Speech pathology language assessment and audiology.",
+    "expected": "Language skills are below age expectations on assessment; hearing assessment helps identify coexisting hearing loss.",
+    "management": "Start speech-language therapy and use clear, accessible instructions and visual supports.",
+    "disposition": "Refer to speech pathology and audiology; GP review in 4–6 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Autism Spectrum Disorder (ASD)",
+    "features": "Persistent social communication differences with restricted or repetitive patterns of behaviour, interests or sensory responses.",
+    "discriminator": "The developmental pattern includes both social communication differences and restricted or repetitive features.",
+    "tests": "Comprehensive developmental assessment; M-CHAT-R/F may support screening at its validated ages.",
+    "expected": "Assessment identifies the characteristic developmental pattern and functional support needs.",
+    "management": "Offer communication and environmental supports tailored to the child; begin useful supports without waiting for diagnosis.",
+    "disposition": "Refer for an autism diagnostic assessment and relevant allied health; GP review in 4–6 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Intellectual Disability / Global Developmental Delay",
+    "features": "Significant difficulties across developmental domains or in intellectual and adaptive functioning.",
+    "discriminator": "Global developmental delay describes broad delay in a young child; intellectual disability assessment includes adaptive functioning.",
+    "tests": "Developmental and adaptive functioning assessment; consider chromosomal microarray and fragile X testing with a paediatrician.",
+    "expected": "Significant multi-domain delays or impaired intellectual and adaptive functioning; genetic testing may identify a pathogenic variant.",
+    "management": "Arrange early therapies and practical supports for communication, learning and daily living.",
+    "disposition": "Refer to a paediatrician and allied health; review in 4–6 weeks. Expedite if skills are being lost."
+   },
+   {
+    "tier": "common",
+    "condition": "Anxiety / School Refusal",
+    "features": "Distress about school, avoidance and physical symptoms such as abdominal pain around attendance.",
+    "discriminator": "Symptoms cluster around feared situations or separation and may ease away from the trigger.",
+    "tests": "Clinical assessment of anxiety, school context and safety.",
+    "expected": "A consistent relationship between anxiety, avoidance and functional impairment.",
+    "management": "Offer age-appropriate psychological therapy, a gradual return plan and school accommodations.",
+    "disposition": "Refer to a psychologist; GP review in 1–2 weeks, sooner if safety concerns emerge."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Developmental Coordination Disorder (Dyspraxia)",
+    "features": "Difficulty learning and performing coordinated motor skills, affecting dressing, handwriting or play.",
+    "discriminator": "Motor coordination is substantially below that expected for age and opportunity to practise.",
+    "tests": "Occupational therapy or physiotherapy motor assessment and neurological examination.",
+    "expected": "Standardised motor performance is below age expectations and affects daily activities.",
+    "management": "Use task-specific occupational therapy or physiotherapy and adapt school activities.",
+    "disposition": "Refer to allied health and consider paediatric assessment; GP review in 4–6 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Obstructive Sleep Apnoea (impacting focus/behavior)",
+    "features": "Habitual snoring, restless sleep or witnessed breathing pauses with daytime behavioural or attention difficulties.",
+    "discriminator": "Breathing-related symptoms occur during sleep.",
+    "tests": "Sleep history and examination; paediatric sleep study when indicated.",
+    "expected": "Polysomnography shows obstructive respiratory events during sleep.",
+    "management": "Address contributing nasal obstruction and arrange assessment for adenotonsillar or other airway treatment.",
+    "disposition": "Refer to paediatric sleep or ENT services; expedite for significant witnessed apnoea or daytime impairment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Rett Syndrome",
+    "features": "Usually affects girls, with loss of acquired hand and communication skills after a period of early development.",
+    "discriminator": "Loss of purposeful hand use with repetitive hand movements is particularly suggestive.",
+    "tests": "Paediatric neurology assessment and MECP2 genetic testing.",
+    "expected": "A pathogenic MECP2 variant is found in many children with classic Rett syndrome.",
+    "management": "Coordinate multidisciplinary communication, mobility, feeding and seizure support according to need.",
+    "disposition": "Urgent paediatric or paediatric neurology referral for regression."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Absence Epilepsy",
+    "features": "Frequent brief, abrupt staring spells with impaired awareness and immediate return to activity.",
+    "discriminator": "The child cannot respond during a stereotyped spell; episodes may be provoked by hyperventilation.",
+    "tests": "EEG with hyperventilation when appropriate.",
+    "expected": "Generalised 3-Hz spike-and-wave discharges, potentially with a clinical absence.",
+    "management": "Arrange seizure assessment, advise supervision around water and document or video spells if safe.",
+    "disposition": "Prompt paediatric or neurology referral; ED for a prolonged seizure, injury or incomplete recovery."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Non-accidental Injury",
+    "features": "Injury, disclosure or behavioural change in a context raising concern for abuse or neglect.",
+    "discriminator": "An injury inconsistent with the explanation or developmental ability, or a child's disclosure, raises concern; absence of injury does not exclude abuse.",
+    "tests": "Clinical safeguarding assessment and documentation; injury-specific investigations guided by the examining clinician and local protocol.",
+    "expected": "Findings may include injuries inconsistent with the history; examination can also be normal.",
+    "management": "Ensure immediate safety, document the child's words and findings, and contact child protection according to jurisdictional requirements.",
+    "disposition": "Same-day ED or child protection assessment if immediate safety or injury concerns; call 000 for immediate danger."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Chronic Serous Otitis Media (Glue Ear)",
+    "features": "Reduced hearing, inconsistent response to speech and language or classroom difficulties.",
+    "discriminator": "Middle-ear effusion with conductive hearing difficulty can be mistaken for inattention.",
+    "tests": "Otoscopy, tympanometry and age-appropriate hearing assessment.",
+    "expected": "Middle-ear effusion and a flat tympanogram, with possible conductive hearing loss.",
+    "management": "Arrange hearing support and manage persistent effusion according to hearing impact and local guidance.",
+    "disposition": "Refer to audiology; consider ENT referral for persistent effusion or significant hearing impact. Review results within 4–6 weeks."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "methylphenidate",
+    "dose": "Immediate-release 5 mg per dose initially for an eligible child aged 6 years or older; titrate individually",
+    "route": "oral",
+    "frequency": "morning and lunchtime",
+    "duration": "Individualised; reassess benefit and adverse effects",
+    "adverse": "Reduced appetite, insomnia, headache and increased heart rate",
+    "contraindications": "Significant cardiac disease, glaucoma, severe hypertension or concurrent monoamine oxidase inhibitor use",
+    "monitoring": "Baseline and follow-up appetite, sleep, height, weight, blood pressure, pulse and functional response",
+    "source": "Australian Medicines Handbook Children's Dosing Companion; check current state prescribing authority and product information."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for an ongoing prolonged seizure, severe altered consciousness, or immediate danger to the child or others.",
+    "Seek emergency assessment for a seizure with injury or incomplete recovery, or an acute severe neurological change.",
+    "If abuse is suspected and the child is not safe, arrange immediate protection and emergency assessment."
+   ],
+   "amber": [
+    "Arrange urgent medical review for loss of established skills, new recurrent unresponsive spells, or new hearing or vision loss.",
+    "Seek prompt review for worsening sleep-related breathing pauses, escalating aggression or significant school avoidance.",
+    "Assess urgently for suicidal thoughts or self-injury; use emergency services if there is immediate danger."
+   ],
+   "green": [
+    "Review in 4–6 weeks to check referrals, school adjustments, family wellbeing and progress.",
+    "Start practical communication and learning supports while assessments are pending; return earlier if concerns increase."
+   ]
+  },
+  "pearls": [
+   "Ask the child and family about strengths, priorities and the practical impact of difficulties, not just diagnostic labels.",
+   "A developmental screen flags the need for assessment; it does not diagnose autism, ADHD or intellectual disability.",
+   "School reasonable adjustments and helpful therapies need not wait for a diagnosis.",
+   "With consent, obtain school observations and coordinate an individual learning plan; NCCD documentation concerns functional impact and adjustments.",
+   "An NDIS early childhood partner can discuss early connections and eligibility; support or access is not automatic and requirements depend on age and circumstances.",
+   "Use an accredited interpreter where needed and assess communication in the child's languages.",
+   "Sources: RACGP preventive activities guidance; Australian ADHD Professionals Association guideline; NDIS early childhood approach; state or territory child protection guidance."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Intellectual Disability / Global Developmental Delay, Rett Syndrome",
+    "clue": "Use age-appropriate developmental surveillance and corrected age when relevant; loss of acquired skills needs urgent assessment."
+   },
+   {
+    "variant": "Girls",
+    "ddx": "Rett Syndrome",
+    "clue": "Loss of purposeful hand skills with repetitive hand movements warrants urgent paediatric assessment."
+   },
+   {
+    "variant": "Aboriginal and Torres Strait Islander children",
+    "ddx": "Chronic Serous Otitis Media (Glue Ear)",
+    "clue": "Prioritise culturally safe ear and hearing assessment, with local Aboriginal health worker support where available."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did you first notice a difference, and has it stayed the same, improved or become more noticeable?",
+    "why": "Establishes the developmental trajectory."
+   },
+   {
+    "area": "Regression",
+    "q": "Has your child lost words, hand skills, mobility, social engagement or any other skill they previously used?",
+    "why": "Loss of skills warrants urgent assessment."
+   },
+   {
+    "area": "Early development",
+    "q": "When did your child first sit, walk, point, use words and combine words? Were there prematurity or birth complications?",
+    "why": "Identifies affected domains and relevant early risks."
+   },
+   {
+    "area": "Communication",
+    "q": "How does your child express needs and understand instructions in each language used at home?",
+    "why": "Distinguishes communication needs from limited exposure to one language."
+   },
+   {
+    "area": "Social communication",
+    "q": "How does your child share enjoyment, communicate with others and take part in play or friendships?",
+    "why": "Explores the child's social communication pattern and strengths."
+   },
+   {
+    "area": "Learning",
+    "q": "Which tasks are hardest at school—reading, writing, numbers, understanding instructions or completing work—and what has already helped?",
+    "why": "Identifies specific learning needs and effective adjustments."
+   },
+   {
+    "area": "Attention and behaviour",
+    "q": "What do inattention, activity or impulsivity look like at home and school, and when are they less noticeable?",
+    "why": "Assesses pattern, setting and functional impact."
+   },
+   {
+    "area": "Routine and sensory experience",
+    "q": "Are changes to routines, noise, clothing or other sensory experiences particularly difficult or helpful?",
+    "why": "Identifies triggers and individual environmental supports."
+   },
+   {
+    "area": "Hearing and vision",
+    "q": "Does your child miss speech, ask for repetition, sit close to screens or struggle to see the board? Have hearing and vision been checked?",
+    "why": "Identifies sensory barriers to communication and learning."
+   },
+   {
+    "area": "Sleep",
+    "q": "What is bedtime like, and do they snore, breathe noisily or pause breathing during sleep?",
+    "why": "Screens for sleep problems and obstructive sleep apnoea."
+   },
+   {
+    "area": "Neurological symptoms",
+    "q": "Are there brief staring spells when they cannot respond, unusual movements, seizures, headaches or changes in walking?",
+    "why": "Identifies possible seizures or neurological disease."
+   },
+   {
+    "area": "Daily function",
+    "q": "What support is needed for dressing, eating, toileting, getting ready and participating in play?",
+    "why": "Defines adaptive needs and goals for home and school."
+   },
+   {
+    "area": "Emotional wellbeing and safety",
+    "q": "Is your child anxious, avoiding school, being bullied, hurting themselves or at risk of hurting someone else?",
+    "why": "Identifies distress and immediate safety needs."
+   },
+   {
+    "area": "Family and exposures",
+    "q": "Are there relevant family developmental conditions, hearing problems, dietary restrictions, known lead exposure or prenatal alcohol exposure?",
+    "why": "Guides targeted assessment rather than routine broad testing."
+   },
+   {
+    "area": "Family priorities and support",
+    "q": "What matters most to your child and family, what support is already in place, and how are carers coping?",
+    "why": "Makes the plan achievable and identifies carer support needs."
+   }
+  ]
+ }
 }

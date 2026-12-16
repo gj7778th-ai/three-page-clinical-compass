@@ -73,7 +73,7 @@
    {
     "letter": "U",
     "label": "Usage of meds",
-    "question": "Do you use NSAIDs (e.g. Nurofen), aspirin, or antacids?"
+    "question": "Do you use NSAIDs (e.g. ibuprofen), aspirin, or antacids?"
    },
    {
     "letter": "X",
@@ -241,7 +241,7 @@
  ],
  "drugs": [
   {
-   "drug": "Esomeprazole (Nexium)",
+   "drug": "Esomeprazole (esomeprazole)",
    "class": "Proton Pump Inhibitor (PPI)",
    "indication": "GORD, PUD, H. pylori eradication",
    "dose": "20-40mg PO daily (30-60 mins before food).",
@@ -252,7 +252,7 @@
    "pbs": "PBS General / Restricted"
   },
   {
-   "drug": "Pantoprazole (Somac)",
+   "drug": "Pantoprazole (pantoprazole)",
    "class": "Proton Pump Inhibitor (PPI)",
    "indication": "GORD",
    "dose": "20-40mg PO daily.",
@@ -274,7 +274,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Liquid Antacid (Mylanta)",
+   "drug": "Liquid Antacid (antacid)",
    "class": "Antacid / Surface agent",
    "indication": "Breakthrough reflux symptoms",
    "dose": "10-20mL PO PRN (max 4 times daily).",
@@ -285,7 +285,7 @@
    "pbs": "OTC"
   },
   {
-   "drug": "Sodium Alginate (Gaviscon)",
+   "drug": "Sodium Alginate (alginate-antacid)",
    "class": "Alginate",
    "indication": "Post-prandial reflux",
    "dose": "10-20mL PO after meals and before bed.",
@@ -296,7 +296,7 @@
    "pbs": "OTC"
   },
   {
-   "drug": "Metoclopramide (Maxolon)",
+   "drug": "Metoclopramide (metoclopramide)",
    "class": "Dopamine antagonist (Prokinetic)",
    "indication": "Gastroparesis-related reflux",
    "dose": "10mg PO TDS (max 5 days).",
@@ -336,6 +336,30 @@
   {
    "group": "Paediatrics",
    "advice": "Regurgitation is normal in infants ('happy spitters'). Refer if poor growth or excessive irritability (suspected GORD)."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess dysphagia or food impaction for possible eosinophilic oesophagitis; food impaction requires urgent assessment. Offer confidential consultation and assess capacity to consent."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care and involve an Aboriginal and Torres Strait Islander health worker if the patient wishes. Agree on reflux management that fits the patient’s food choices, circumstances and access to medicines."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter rather than relying on family to explain symptoms, treatment and red flags. If dyspepsia or ulcer symptoms are also present, consider Helicobacter pylori testing as appropriate; testing is not routine for isolated reflux."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Plan follow-up and medicine access around travel and local services, using telehealth where suitable. Arrange urgent local assessment or transfer for vomiting blood or food stuck in the oesophagus."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use the person’s preferred communication supports and involve a supporter with their consent. Assess swallowing difficulties carefully, as they may indicate aspiration risk or an oesophageal obstruction rather than uncomplicated reflux."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Avoid assumptions about anatomy or pregnancy potential when discussing reflux treatment. For patients who could become pregnant, discuss pregnancy possibility and medicine choices in an affirming way."
   }
  ],
  "patientEducation": [
@@ -427,9 +451,14 @@
    {
     "sign": "Conjunctival pallor",
     "suggests": "Chronic GI blood loss / Anaemia",
-    "sn": "Sn 15%",
-    "sp": "Sp 99%",
-    "lr": "LR+ 15"
+    "lr": "LR+ 4.49; LR− 0.61",
+    "legacyAccuracy": {
+     "sn": "Sn 15%",
+     "sp": "Sp 99%",
+     "lr": "LR+ 15"
+    },
+    "source": "https://pubmed.ncbi.nlm.nih.gov/9051559/",
+    "context": "Severe anaemia, Hb ≤90 g/L, adult inpatients (Sheth, 1997)"
    },
    {
     "sign": "Right upper quadrant tenderness",
@@ -587,8 +616,417 @@
   },
   {
    "topic": "NSAID Use",
-   "ask": "Are you taking any over-the-counter anti-inflammatories for aches or pains, like Nurofen or Voltaren? These can thin the protective lining of your stomach.",
+   "ask": "Are you taking any over-the-counter anti-inflammatories for aches or pains, like ibuprofen or diclofenac? These can thin the protective lining of your stomach.",
    "rationale": "NSAIDs are a major cause of PUD and gastritis; discontinuation may be curative."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the symptoms start, how often do they occur, and are they changing or getting progressively worse?",
+    "why": "Distinguishes intermittent symptoms from progressive disease."
+   },
+   {
+    "area": "Character and location",
+    "q": "Where is the discomfort, and is it burning, pressure, sharp pain or sour fluid coming into your mouth?",
+    "why": "Characterises reflux and potential mimics."
+   },
+   {
+    "area": "Meals and posture",
+    "q": "Does it occur after meals, when bending or lying down, or wake you at night?",
+    "why": "Meal- and posture-related symptoms support reflux."
+   },
+   {
+    "area": "Cardiac features",
+    "q": "Does it occur with exertion or spread to your arm, jaw or back? Do you sweat, feel breathless or nauseated?",
+    "why": "Identifies possible cardiac ischaemia."
+   },
+   {
+    "area": "Swallowing",
+    "q": "Do solids or liquids stick, is swallowing painful, or has food become stuck? Can you swallow your saliva?",
+    "why": "Identifies obstruction or oesophageal inflammation."
+   },
+   {
+    "area": "Bleeding",
+    "q": "Have you vomited blood or coffee-ground material, passed black tarry stools, or felt faint?",
+    "why": "Screens for gastrointestinal bleeding and compromise."
+   },
+   {
+    "area": "Systemic and obstructive symptoms",
+    "q": "Have you lost weight without trying, lost your appetite or had persistent vomiting?",
+    "why": "Identifies alarm features."
+   },
+   {
+    "area": "Abdominal pain",
+    "q": "Do you have upper abdominal pain? Where is it, how long does it last, and does it spread to your back or right shoulder?",
+    "why": "Helps assess ulcer and biliary patterns."
+   },
+   {
+    "area": "Associated symptoms",
+    "q": "Have you had fever, diarrhoea, persistent cough, hoarseness, wheeze or choking at night?",
+    "why": "Identifies associated symptoms and alternative causes."
+   },
+   {
+    "area": "Triggers and exposures",
+    "q": "Do particular foods, large meals, alcohol, smoking or vaping make symptoms worse?",
+    "why": "Supports individualised trigger reduction."
+   },
+   {
+    "area": "Medicines",
+    "q": "What prescribed, over-the-counter and complementary medicines do you take, including aspirin, anti-inflammatories and bisphosphonates?",
+    "why": "Identifies ulcer risk and medicine-related oesophageal injury."
+   },
+   {
+    "area": "Previous treatment",
+    "q": "What have you tried, including antacids or acid suppression, and how and when did you take it?",
+    "why": "Assesses response, adherence and PPI timing."
+   },
+   {
+    "area": "Relevant history",
+    "q": "Have you had an ulcer, H. pylori treatment, gastroscopy or abdominal surgery? Is there a family history of upper gastrointestinal cancer?",
+    "why": "Informs investigation and antibiotic selection."
+   },
+   {
+    "area": "Impact and context",
+    "q": "How do symptoms affect eating, sleep and daily life? Is pregnancy possible, or are you currently pregnant?",
+    "why": "Guides treatment goals and medicine selection."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Is there burning behind the breastbone or sour fluid coming up after meals or on lying down?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Gastro-oesophageal reflux disease",
+      "why": "Typical heartburn and regurgitation support a clinical diagnosis when alarm features are absent."
+     }
+    ]
+   },
+   {
+    "q": "Is discomfort exertional or associated with sweating, breathlessness or radiation?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Acute coronary syndrome",
+      "why": "Cardiac ischaemia can be mistaken for indigestion."
+     }
+    ]
+   },
+   {
+    "q": "Does food stick or is swallowing painful?",
+    "answers": [
+     {
+      "answer": "Progressive difficulty",
+      "pointsTo": "Oesophageal obstruction or motility disorder",
+      "why": "Requires prompt assessment and investigation."
+     },
+     {
+      "answer": "Food is stuck now or saliva cannot be swallowed",
+      "pointsTo": "Oesophageal food bolus obstruction",
+      "why": "Requires emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Where is the main abdominal pain and how long does it last?",
+    "answers": [
+     {
+      "answer": "Recurrent epigastric discomfort",
+      "pointsTo": "Dyspepsia or peptic ulcer disease",
+      "why": "Consider NSAID exposure and H. pylori testing when indicated."
+     },
+     {
+      "answer": "Discrete episodes of right upper abdominal pain",
+      "pointsTo": "Biliary colic",
+      "why": "The location and episodic pattern suggest gallstones."
+     }
+    ]
+   },
+   {
+    "q": "Have you vomited blood, passed black tarry stool or fainted?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible gastrointestinal bleeding",
+      "why": "Requires emergency assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "ECG and serial troponins in an emergency setting",
+    "why": "Assess suspected cardiac ischaemia.",
+    "positive": "Ischaemic ECG changes or a dynamic troponin rise or fall supports acute cardiac injury.",
+    "changes": "Emergency cardiac assessment; a single normal ECG or troponin does not exclude acute coronary syndrome."
+   },
+   {
+    "test": "Urea breath test or H. pylori stool antigen",
+    "why": "Detect active infection when indicated, such as with dyspepsia or peptic ulcer disease; not routinely for isolated typical reflux.",
+    "positive": "A positive test indicates current H. pylori infection.",
+    "changes": "Offer guideline-directed eradication and confirm clearance. Withhold PPIs for 2 weeks and antibiotics and bismuth for 4 weeks before testing; test for cure at least 4 weeks after treatment."
+   },
+   {
+    "test": "Full blood count and ferritin",
+    "why": "Assess suspected anaemia or iron deficiency.",
+    "positive": "Anaemia or low ferritin may indicate chronic blood loss but does not identify its source.",
+    "changes": "Investigate the cause, including endoscopy as clinically indicated."
+   },
+   {
+    "test": "Gastroscopy with biopsy when indicated",
+    "why": "Assess alarm features, suspected complications or persistent symptoms despite appropriate treatment.",
+    "positive": "May identify erosive oesophagitis, ulceration, obstruction or suspicious lesions; biopsy can establish specific diagnoses.",
+    "changes": "Direct treatment and referral to the finding. A normal gastroscopy does not exclude GORD."
+   },
+   {
+    "test": "Upper abdominal ultrasound and liver tests",
+    "why": "Investigate a biliary pain pattern or suspected gallbladder disease.",
+    "positive": "Gallstones, gallbladder inflammation or biliary dilatation support biliary pathology.",
+    "changes": "Guide surgical or hospital referral according to the clinical picture."
+   },
+   {
+    "test": "Ambulatory oesophageal reflux monitoring and manometry",
+    "why": "Specialist assessment for selected persistent symptoms, suspected motility disease or before reflux surgery.",
+    "positive": "Abnormal acid exposure supports pathological reflux; abnormal motility on manometry supports a motility disorder.",
+    "changes": "Guide further treatment or surgical suitability; the specialist determines testing conditions."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Gastro-oesophageal reflux disease",
+    "features": "Retrosternal burning or sour regurgitation after meals or lying down.",
+    "discriminator": "Typical symptoms without alarm features support a clinical diagnosis.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Typical heartburn or regurgitation; gastroscopy may be normal if performed.",
+    "management": "Individualise trigger reduction; esomeprazole 20 mg orally daily for 4–8 weeks, then step down if appropriate.",
+    "disposition": "GP review in 4–8 weeks; refer to gastroenterology for persistent symptoms despite appropriate treatment."
+   },
+   {
+    "tier": "common",
+    "condition": "Functional dyspepsia",
+    "features": "Recurrent epigastric pain or burning, post-meal fullness or early satiety.",
+    "discriminator": "Bothersome upper abdominal symptoms without an explanatory structural cause.",
+    "tests": "Consider H. pylori testing and gastroscopy according to risk and symptoms.",
+    "expected": "No explanatory structural lesion on gastroscopy if performed.",
+    "management": "Address symptom impact; consider esomeprazole 20 mg orally daily for 4–8 weeks.",
+    "disposition": "GP review in 4–8 weeks; gastroenterology referral if persistent or uncertain."
+   },
+   {
+    "tier": "common",
+    "condition": "H. pylori-associated gastritis",
+    "features": "May cause epigastric discomfort, although infection can be asymptomatic.",
+    "discriminator": "Active H. pylori infection supports this cause of gastritis.",
+    "tests": "Urea breath test or stool H. pylori antigen; gastric biopsy if gastroscopy is indicated.",
+    "expected": "Positive active-infection test or H. pylori-associated inflammation on biopsy.",
+    "management": "Offer eradication using current Australian guidance, taking account of allergy and prior antibiotic exposure; confirm cure.",
+    "disposition": "GP review after treatment; test for cure at least 4 weeks after treatment with appropriate medicine-free intervals."
+   },
+   {
+    "tier": "common",
+    "condition": "Peptic ulcer disease",
+    "features": "Epigastric pain, sometimes with nausea or bleeding.",
+    "discriminator": "NSAID exposure or H. pylori increases likelihood; symptom timing alone is unreliable.",
+    "tests": "Gastroscopy when indicated; H. pylori testing; full blood count if bleeding is suspected.",
+    "expected": "Gastric or duodenal mucosal ulcer on gastroscopy; H. pylori testing may be positive.",
+    "management": "Stop NSAIDs where safe, provide PPI treatment and eradicate H. pylori if present; biopsy and follow-up of gastric ulcers as directed by the endoscopist.",
+    "disposition": "Prompt gastroenterology assessment when indicated; ED for bleeding or sudden severe pain."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Biliary colic",
+    "features": "Discrete episodes of steady right upper quadrant or epigastric pain, sometimes radiating to the back.",
+    "discriminator": "Pain episodes rather than predominant sour regurgitation.",
+    "tests": "Upper abdominal ultrasound and liver tests.",
+    "expected": "Gallstones on ultrasound, usually without gallbladder inflammatory changes.",
+    "management": "Provide analgesia and discuss elective gallbladder surgery when symptomatic.",
+    "disposition": "GP review after imaging and non-urgent surgical referral; urgent reassessment for fever or persistent pain."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Acute cholecystitis",
+    "features": "Persistent right upper quadrant pain, tenderness and sometimes fever.",
+    "discriminator": "Persistent pain and inflammatory features rather than a resolved discrete episode.",
+    "tests": "Full blood count, inflammatory markers, liver tests and upper abdominal ultrasound.",
+    "expected": "Gallstones with gallbladder wall thickening or pericholecystic fluid; inflammatory markers may be elevated.",
+    "management": "Hospital assessment for analgesia, fluids, antibiotics when indicated and surgical management.",
+    "disposition": "Same-day ED assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Oesophageal spasm",
+    "features": "Intermittent chest pain and dysphagia, sometimes triggered by swallowing.",
+    "discriminator": "Episodic swallowing-related pain or dysphagia suggests a motility disorder.",
+    "tests": "Gastroscopy and specialist high-resolution oesophageal manometry.",
+    "expected": "Premature or spastic oesophageal contractions on manometry.",
+    "management": "Specialist-directed treatment according to the manometry findings.",
+    "disposition": "Refer to gastroenterology; ED if food is stuck or saliva cannot be swallowed."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Eosinophilic oesophagitis",
+    "features": "Dysphagia or recurrent food impaction, sometimes with atopy.",
+    "discriminator": "Food sticking or impaction is a prominent clue.",
+    "tests": "Gastroscopy with oesophageal biopsies, including if mucosa appears normal.",
+    "expected": "Oesophageal biopsy showing eosinophilic inflammation.",
+    "management": "Gastroenterology-directed dietary and anti-inflammatory treatment.",
+    "disposition": "Prompt gastroenterology referral; ED for current food impaction or inability to swallow saliva."
+   },
+   {
+    "tier": "rare",
+    "condition": "Achalasia",
+    "features": "Progressive dysphagia to solids and liquids, regurgitation and possible weight loss.",
+    "discriminator": "Difficulty with both liquids and solids suggests a motility disorder.",
+    "tests": "Gastroscopy and specialist oesophageal manometry; barium study may assist.",
+    "expected": "Impaired lower oesophageal sphincter relaxation and absent normal peristalsis on manometry.",
+    "management": "Gastroenterology-directed definitive treatment, such as dilation or myotomy.",
+    "disposition": "Prompt gastroenterology referral; ED if unable to swallow fluids or saliva."
+   },
+   {
+    "tier": "rare",
+    "condition": "Zollinger–Ellison syndrome",
+    "features": "Recurrent or multiple peptic ulcers, sometimes accompanied by diarrhoea.",
+    "discriminator": "Unusual or refractory ulcer disease raises suspicion.",
+    "tests": "Specialist-directed fasting gastrin testing and imaging, accounting for PPI effects.",
+    "expected": "Inappropriately elevated gastrin in the presence of gastric acid hypersecretion.",
+    "management": "Specialist-directed acid suppression and assessment of the underlying gastrinoma.",
+    "disposition": "Refer to gastroenterology or endocrinology."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute coronary syndrome",
+    "features": "Chest or epigastric discomfort, potentially with dyspnoea, nausea or sweating.",
+    "discriminator": "Exertional or pressure-like symptoms and autonomic features raise concern, but presentations can be atypical.",
+    "tests": "Emergency ECG and serial troponins.",
+    "expected": "Ischaemic ECG changes or a dynamic troponin rise or fall; initial tests can be normal.",
+    "management": "Call 000 for suspected acute symptoms and arrange emergency cardiac care.",
+    "disposition": "Immediate ambulance transfer to ED."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Oesophageal or gastric malignancy",
+    "features": "Progressive dysphagia, unexplained weight loss, persistent vomiting or iron deficiency anaemia.",
+    "discriminator": "Progressive alarm features warrant investigation regardless of response to acid suppression.",
+    "tests": "Prompt gastroscopy with biopsy of suspicious lesions.",
+    "expected": "Malignancy on histology from a suspicious lesion.",
+    "management": "Arrange urgent specialist assessment and staging if confirmed.",
+    "disposition": "Urgent gastroenterology referral; ED if unable to swallow or acutely unwell."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Perforated peptic ulcer",
+    "features": "Sudden severe abdominal pain with guarding or systemic compromise.",
+    "discriminator": "Abrupt severe pain with peritonism.",
+    "tests": "Emergency assessment and imaging, usually CT as directed by the hospital team.",
+    "expected": "Free intraperitoneal air or evidence of perforation on imaging.",
+    "management": "Call 000; emergency resuscitation and surgical assessment.",
+    "disposition": "Immediate ambulance transfer to ED."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medication-induced oesophagitis",
+    "features": "Acute retrosternal pain, painful swallowing or dysphagia after an irritating tablet.",
+    "discriminator": "Temporal relationship to a medicine such as a bisphosphonate.",
+    "tests": "Clinical diagnosis – no routine investigations required; gastroscopy if severe, persistent or concerning.",
+    "expected": "If gastroscopy is performed, focal oesophageal ulceration may be seen.",
+    "management": "Review and, where safe, stop or change the implicated medicine; discuss taking tablets with water while upright.",
+    "disposition": "GP review within days if not improving; prompt assessment for severe dysphagia or inability to maintain fluids."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Oesophageal candidiasis",
+    "features": "Painful swallowing or dysphagia, particularly with immunosuppression; oral thrush may be present.",
+    "discriminator": "Odynophagia in an immunocompromised patient raises suspicion.",
+    "tests": "Gastroscopy with sampling when indicated.",
+    "expected": "Adherent white oesophageal plaques with Candida on sampling.",
+    "management": "Treat with systemic antifungal therapy guided by clinical context and current Australian guidance.",
+    "disposition": "Prompt GP or specialist review; ED if unable to swallow fluids or systemically unwell."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "esomeprazole",
+    "dose": "20 mg",
+    "route": "oral",
+    "frequency": "once daily before food",
+    "duration": "Initial trial of 4–8 weeks for uncomplicated GORD",
+    "adverse": "Headache, nausea and diarrhoea; rare acute interstitial nephritis.",
+    "contraindications": "Hypersensitivity; check clinically important interactions, including clopidogrel.",
+    "monitoring": "Review response and ongoing indication; use the lowest effective dose when step-down is appropriate.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines: Gastrointestinal"
+   },
+   {
+    "drug": "sodium alginate",
+    "route": "oral",
+    "frequency": "As needed, according to product instructions",
+    "adverse": "Bloating; adverse effects depend on formulation.",
+    "contraindications": "Check formulation ingredients and sodium content, particularly with renal disease or sodium restriction.",
+    "monitoring": "Review persistent or frequent use and check separation from interacting medicines.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for current chest or epigastric discomfort suspicious for a heart attack, especially with breathlessness, sweating or fainting.",
+    "Call 000 for vomiting blood, black tarry stools with illness or fainting, or sudden severe abdominal pain.",
+    "Go to an emergency department if food is stuck or you cannot swallow saliva."
+   ],
+   "amber": [
+    "Arrange prompt medical review for new or progressive difficulty or pain with swallowing, unexplained weight loss, persistent vomiting or suspected anaemia.",
+    "Seek earlier review for worsening, persistent or changing symptoms, or symptoms not responding to treatment."
+   ],
+   "green": [
+    "For uncomplicated symptoms, agree on trigger reduction and review after the initial 4–8 week treatment trial.",
+    "After H. pylori treatment, arrange a test of cure with the required medicine-free intervals.",
+    "Review ongoing PPI need; do not stop prescribed antiplatelet or anti-inflammatory medicines without discussing the indication and risks with a clinician."
+   ]
+  },
+  "pearls": [
+   "A hiatus hernia alone does not confirm GORD, and a normal gastroscopy does not exclude it.",
+   "H. pylori testing is not routine for isolated typical reflux; it is relevant to dyspepsia and peptic ulcer disease.",
+   "Choose an H. pylori regimen using current Australian guidance, previous antibiotic exposure and allergy history; do not assume metronidazole can simply replace amoxicillin.",
+   "Do not delay assessment of alarm features for an empirical PPI trial.",
+   "Step-down may not be appropriate for a continuing indication such as severe erosive oesophagitis; review the indication before deprescribing.",
+   "Cough and hoarseness are not specific for reflux."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Child or adolescent",
+   "ddx": "Eosinophilic Oesophagitis (EoE)",
+   "clue": "Atopy, dysphagia or food bolus obstruction warrants assessment and consideration of gastroscopy with oesophageal biopsies.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy",
+   "ddx": "Gastro-oesophageal reflux disease (GORD)",
+   "clue": "Reflux is common during pregnancy; assess severity and trial lifestyle measures first.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman",
+   "ddx": "Ischaemic Heart Disease / ACS",
+   "clue": "Do not dismiss new epigastric discomfort as reflux when associated with exertion, breathlessness or sweating; obtain an ECG and troponin if ACS is suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Oesophageal / Gastric Malignancy, Ischaemic Heart Disease / ACS",
+   "clue": "New symptoms with dysphagia, weight loss or anaemia warrant urgent gastroscopy; consider ECG and troponin if ACS is suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant from a region with high gastric cancer incidence",
+   "ddx": "H. pylori infection, Oesophageal / Gastric Malignancy",
+   "clue": "Ask about country of origin and family history; consider H. pylori stool antigen or urea breath testing, and gastroscopy if alarm features are present.",
+   "kind": "age-sex"
   }
  ]
 }

@@ -245,7 +245,7 @@
  ],
  "drugs": [
   {
-   "drug": "Naproxen (Naprosyn)",
+   "drug": "Naproxen (naproxen)",
    "class": "NSAID",
    "indication": "Acute inflammatory phase of tendinopathy",
    "dose": "250-500mg PO BD with food.",
@@ -256,7 +256,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Paracetamol (Panadol)",
+   "drug": "Paracetamol (paracetamol)",
    "class": "Analgesic",
    "indication": "Mild to moderate musculoskeletal pain",
    "dose": "1g PO QID PRN.",
@@ -267,7 +267,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Celecoxib (Celebrex)",
+   "drug": "Celecoxib (celecoxib)",
    "class": "COX-2 Inhibitor",
    "indication": "Chronic groin pain / Osteoarthritis",
    "dose": "100-200mg PO daily.",
@@ -278,7 +278,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Meloxicam (Mobic)",
+   "drug": "Meloxicam (meloxicam)",
    "class": "NSAID",
    "indication": "Musculoskeletal pain",
    "dose": "7.5-15mg PO daily.",
@@ -289,7 +289,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Diclofenac Gel (Voltaren Emulgel)",
+   "drug": "Diclofenac Gel (diclofenac Emulgel)",
    "class": "Topical NSAID",
    "indication": "Superficial adductor tenderness",
    "dose": "Apply TDS-QID to affected area.",
@@ -300,7 +300,7 @@
    "pbs": "Over the counter"
   },
   {
-   "drug": "Amitriptyline (Endep)",
+   "drug": "Amitriptyline (amitriptyline)",
    "class": "TCA",
    "indication": "Chronic neuropathic groin pain",
    "dose": "10-25mg PO nocte (off-label).",
@@ -339,6 +339,30 @@
   {
    "group": "Elderly",
    "advice": "Hip osteoarthritis is a more likely cause than athletic tendinopathy."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "During pregnancy or after birth, consider pelvic girdle pain, including pain at the pubic symphysis, as well as hip and tendon causes. Consider activity modification and pelvic health physiotherapy; investigate severe pain or inability to bear weight promptly."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer a culturally safe discussion and obtain consent before examining the groin; ask about preferences for a clinician or chaperone. An Aboriginal and Torres Strait Islander health worker may help support access and follow-up if the patient wishes."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter when needed to clarify the pain and explain any groin examination; do not rely on family members to interpret sensitive details. Ask about access to imaging and physiotherapy when planning follow-up."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Plan access to examination, imaging and physiotherapy, using telehealth for follow-up where appropriate. Arrange urgent in-person assessment or transfer for inability to bear weight, fever with a painful hip, or suspected fracture."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask how the pain affects the person’s usual mobility and adapt gait assessment and examination to their needs. Provide accessible communication and examination facilities, and obtain consent directly from the person wherever possible."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask sensitively about relevant anatomy and symptoms rather than making assumptions based on gender identity. Explain why a genital or groin examination may be needed, obtain consent and offer a chaperone."
   }
  ],
  "patientEducation": [
@@ -534,5 +558,423 @@
    "ask": "\"Do you use any performance-enhancing supplements or steroids?\"",
    "reason": "Rapid muscle growth can outpace tendon strength, increasing rupture risk."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Adolescent",
+   "ddx": "Slipped Capital Femoral Epiphysis",
+   "clue": "A limp or referred knee pain with reduced hip internal rotation requires non-weight-bearing and urgent hip imaging and orthopaedic assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Osteoarthritis of the hip",
+   "clue": "Consider osteoarthritis with progressive stiffness and reduced internal rotation; hip X-ray can support assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Pubic-related groin pain",
+   "clue": "Ask about symphyseal pain with walking, turning in bed or single-leg loading; assess severe pain or inability to bear weight promptly.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Endurance running",
+   "ddx": "Femoral Neck Stress Fracture",
+   "clue": "Ask about recent load increases, previous bone stress injury, nutrition and menstrual changes where relevant; urgent MRI may be needed despite a normal X-ray.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is the pain reproduced at the inner thigh when you squeeze your knees together?",
+    "answers": [
+     {
+      "answer": "Yes, with focal adductor tenderness",
+      "pointsTo": "Adductor-related groin pain",
+      "why": "The location and resisted-adduction pain match the Doha clinical entity."
+     }
+    ]
+   },
+   {
+    "q": "Has deep groin pain progressed from running to walking or rest?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Femoral neck stress fracture",
+      "why": "Progressive weight-bearing pain in a runner warrants urgent exclusion of bone stress injury."
+     }
+    ]
+   },
+   {
+    "q": "Is there a groin lump, particularly when standing or coughing?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Inguinal hernia",
+      "why": "A cough-associated bulge suggests a true hernia rather than inguinal-related pain alone."
+     },
+     {
+      "answer": "The lump is painful and cannot be reduced, especially with vomiting",
+      "pointsTo": "Strangulated inguinal hernia",
+      "why": "Bowel compromise is possible and requires emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is there catching or locking deep in the hip, or pain with sitting and hip flexion?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Acetabular labral tear or femoroacetabular impingement",
+      "why": "Mechanical symptoms suggest intra-articular pathology but do not establish a specific diagnosis."
+     }
+    ]
+   },
+   {
+    "q": "Is there back pain, altered sensation or pain radiating into the thigh?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Lumbar radiculopathy or obturator nerve entrapment",
+      "why": "Neurological symptoms suggest referred or neuropathic pain; examine the lumbar spine and neurological function."
+     }
+    ]
+   },
+   {
+    "q": "Are there urinary symptoms, abdominal pain or flank pain?",
+    "answers": [
+     {
+      "answer": "Dysuria and frequency",
+      "pointsTo": "Urinary tract infection",
+      "why": "These symptoms warrant urine testing rather than assuming a sports injury."
+     },
+     {
+      "answer": "Colicky flank pain radiating to the groin",
+      "pointsTo": "Ureteric colic",
+      "why": "The radiation and colicky character suggest a ureteric stone."
+     },
+     {
+      "answer": "Progressive right lower abdominal pain",
+      "pointsTo": "Appendicitis",
+      "why": "Abdominal pathology can present as groin-region pain and needs urgent assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is the pain mainly over the outer hip, particularly when lying on that side?",
+    "answers": [
+     {
+      "answer": "Yes, with focal lateral tenderness",
+      "pointsTo": "Greater trochanteric pain syndrome",
+      "why": "Lateral tenderness and side-lying pain are more characteristic than deep groin pain."
+     }
+    ]
+   },
+   {
+    "q": "Are there persistent night pain, unexplained weight loss or a history of cancer?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Pelvic malignancy or metastases",
+      "why": "These features warrant prompt assessment and imaging guided by examination."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Hip and pelvis X-ray, including an appropriate lateral hip view",
+    "why": "Assess suspected bony or hip-joint pathology; not routinely required for a clear Doha clinical diagnosis.",
+    "positive": "Fracture line, slipped epiphysis, hip osteoarthritis or femoroacetabular morphology.",
+    "changes": "Fracture or slipped epiphysis requires urgent orthopaedic assessment. A normal early X-ray does not exclude femoral neck stress fracture."
+   },
+   {
+    "test": "Urgent MRI hip",
+    "why": "Suspected femoral neck stress injury despite normal or inconclusive X-ray, or suspected early avascular necrosis.",
+    "positive": "Femoral neck marrow oedema with or without a fracture line, or femoral head changes of osteonecrosis.",
+    "changes": "Keep non-weight-bearing while a stress fracture is investigated; fracture findings guide urgent orthopaedic management."
+   },
+   {
+    "test": "MRI hip or MR arthrogram",
+    "why": "Consider for persistent mechanical hip symptoms when the result will guide specialist management.",
+    "positive": "Labral tear corresponding to the symptomatic hip.",
+    "changes": "May guide sports medicine or orthopaedic referral; tears can also be incidental."
+   },
+   {
+    "test": "Dynamic groin ultrasound",
+    "why": "An equivocal examination for a suspected groin hernia.",
+    "positive": "A hernia sac protruding with standing or Valsalva.",
+    "changes": "Supports surgical referral; do not delay emergency assessment of a painful irreducible lump for imaging."
+   },
+   {
+    "test": "Full blood count, C-reactive protein, blood cultures and hip aspiration",
+    "why": "Suspected septic arthritis, arranged urgently in hospital.",
+    "positive": "Raised inflammatory markers, positive blood cultures or organisms on synovial fluid microscopy or culture.",
+    "changes": "Urgent orthopaedic assessment, joint drainage and antimicrobial treatment; normal blood markers alone do not exclude infection."
+   },
+   {
+    "test": "Urinalysis and urine culture",
+    "why": "Groin discomfort with urinary symptoms.",
+    "positive": "Leucocytes and nitrites or a positive urine culture; haematuria may occur with a ureteric stone.",
+    "changes": "Guides assessment and treatment of urinary infection or further stone investigation according to the clinical presentation."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Adductor-related groin pain",
+    "features": "Medial groin pain with running or change of direction and tenderness over the adductors.",
+    "discriminator": "Palpable adductor tenderness and familiar pain on resisted adduction.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Familiar adductor pain reproduced with resisted adduction.",
+    "management": "Reduce provoking load and start progressive adductor and hip strengthening with physiotherapy; paracetamol 1 g orally up to four times daily if needed for a suitable adult.",
+    "disposition": "GP review in 2 weeks; reassess if not progressing by 6 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Iliopsoas-related groin pain",
+    "features": "Anterior hip or groin pain during running, especially with hip flexion.",
+    "discriminator": "Iliopsoas tenderness with familiar pain on resisted hip flexion or hip-flexor stretching.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Familiar anterior groin pain on resisted flexion or stretching.",
+    "management": "Modify running load and use progressive hip-flexor and pelvic strengthening; consider sports medicine assessment for persistent suspected iliopsoas bursitis.",
+    "disposition": "GP or physiotherapy review in 2 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Inguinal-related groin pain",
+    "features": "Pain in the inguinal canal, often provoked by abdominal loading or Valsalva.",
+    "discriminator": "Inguinal canal tenderness without a palpable inguinal hernia.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Familiar inguinal pain on examination, sometimes increased by resisted abdominal work or coughing.",
+    "management": "Modify provoking activity and commence progressive abdominal, hip and adductor rehabilitation.",
+    "disposition": "Review in 2 weeks; refer to sports medicine if persistent or the diagnosis is uncertain."
+   },
+   {
+    "tier": "common",
+    "condition": "Pubic-related groin pain",
+    "features": "Pain centred over the pubic symphysis during running or loading.",
+    "discriminator": "Focal tenderness of the pubic symphysis and immediately adjacent bone.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Familiar pain reproduced by palpation of the symphysis.",
+    "management": "Reduce painful loading and begin graded pelvic and hip strengthening with physiotherapy.",
+    "disposition": "Review in 2 weeks; reconsider the diagnosis and imaging if not improving."
+   },
+   {
+    "tier": "common",
+    "condition": "Femoroacetabular impingement",
+    "features": "Deep anterior hip pain with flexion, sitting or running; hip internal rotation may be limited.",
+    "discriminator": "Familiar pain with hip flexion and internal rotation, in the context of compatible symptoms and imaging.",
+    "tests": "Hip and pelvis X-ray.",
+    "expected": "Cam or pincer morphology; these findings can also occur without symptoms.",
+    "management": "Modify provocative activities and undertake hip-strengthening and movement-based physiotherapy.",
+    "disposition": "Review in 6 weeks; refer to sports medicine or orthopaedics for persistent functional limitation."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Acetabular labral tear",
+    "features": "Deep groin pain with catching, clicking or locking.",
+    "discriminator": "Mechanical hip symptoms; examination manoeuvres alone do not confirm a tear.",
+    "tests": "MRI hip or MR arthrogram if persistent symptoms warrant specialist assessment.",
+    "expected": "Labral tear correlating with symptoms and examination; incidental tears occur.",
+    "management": "Modify provocative activity and start hip rehabilitation; consider specialist treatment if symptoms persist.",
+    "disposition": "Review in 6 weeks; refer to sports medicine or orthopaedics for persistent mechanical symptoms."
+   },
+   {
+    "tier": "rare",
+    "condition": "Avascular necrosis of the femoral head",
+    "features": "Progressive deep hip or groin pain, initially with weight-bearing; risk factors include substantial alcohol exposure and systemic corticosteroid use.",
+    "discriminator": "Risk factors and progressive hip pain despite an initially normal X-ray.",
+    "tests": "Hip X-ray; MRI if suspicion remains after a normal or inconclusive X-ray.",
+    "expected": "MRI shows femoral head osteonecrosis; later X-ray may show collapse.",
+    "management": "Avoid impact loading and arrange specialist assessment to guide treatment.",
+    "disposition": "Prompt sports medicine or orthopaedic referral; expedite if weight-bearing is deteriorating."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Femoral neck stress fracture",
+    "features": "Deep groin pain developing with running and progressing to walking or rest pain.",
+    "discriminator": "Progressive weight-bearing pain after increased training, particularly with low energy availability or previous bone stress injury.",
+    "tests": "Hip X-ray followed by urgent MRI if suspected, even when the X-ray is normal.",
+    "expected": "MRI shows femoral neck marrow oedema with or without a fracture line.",
+    "management": "Stop running and keep non-weight-bearing with crutches; paracetamol 1 g orally up to four times daily if needed for a suitable adult.",
+    "disposition": "Urgent same-day assessment and MRI pathway; ED if unable to arrange urgent assessment or unable to mobilise safely. Urgent orthopaedic review if confirmed."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Septic arthritis of the hip",
+    "features": "Severe hip or groin pain, markedly painful movement, inability to bear weight and sometimes fever.",
+    "discriminator": "An acutely painful hip with restricted passive movement and systemic illness; fever may be absent.",
+    "tests": "Urgent hospital blood cultures, inflammatory markers and hip aspiration.",
+    "expected": "Inflammatory synovial fluid and potentially organisms on microscopy or culture.",
+    "management": "Urgent hospital assessment for joint aspiration, antimicrobial treatment and possible drainage.",
+    "disposition": "Immediate ED transfer; call 000 if severely unwell or unable to transfer safely."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Slipped capital femoral epiphysis",
+    "features": "Adolescent limp with groin, thigh or referred knee pain and reduced hip internal rotation.",
+    "discriminator": "Obligatory external rotation with hip flexion or inability to bear weight in an adolescent.",
+    "tests": "Urgent pelvis and hip X-ray with an appropriate lateral view.",
+    "expected": "Displacement of the proximal femoral epiphysis.",
+    "management": "Keep non-weight-bearing and arrange urgent orthopaedic assessment.",
+    "disposition": "Immediate ED assessment; imaging must not delay transfer in an unstable slip."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Inguinal hernia",
+    "features": "Groin bulge that may appear with standing, coughing or straining.",
+    "discriminator": "A palpable bulge; severe tenderness, irreducibility or vomiting suggests incarceration or strangulation.",
+    "tests": "Clinical examination standing and with cough; dynamic ultrasound if examination is equivocal.",
+    "expected": "Groin bulge with cough or hernia protrusion on ultrasound.",
+    "management": "Avoid strenuous loading while symptomatic; do not delay emergency surgical assessment for imaging if strangulation is suspected.",
+    "disposition": "Immediate ED for a painful irreducible lump or associated vomiting; otherwise refer to general surgery for symptomatic hernia."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Lumbar radiculopathy",
+    "features": "Groin or anterior thigh pain associated with back pain, sensory change or weakness.",
+    "discriminator": "Neurological findings in a compatible distribution or symptoms reproduced by lumbar movement.",
+    "tests": "Clinical diagnosis – no routine investigations required in the absence of red flags.",
+    "expected": "Compatible neurological or lumbar examination findings.",
+    "management": "Maintain tolerable activity and arrange targeted physiotherapy; investigate persistent or progressive neurological deficits.",
+    "disposition": "GP review in 1–2 weeks; immediate ED assessment for new bladder or bowel dysfunction, saddle numbness or rapidly progressive weakness."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "paracetamol",
+    "dose": "1 g; maximum 4 g in 24 hours for a suitable adult",
+    "route": "oral",
+    "frequency": "up to four times daily as needed",
+    "duration": "short term; review ongoing need",
+    "adverse": "Liver injury in overdose.",
+    "contraindications": "Hypersensitivity; seek advice or use an adjusted regimen in significant liver disease, low body weight or other risk factors for toxicity.",
+    "monitoring": "Check total paracetamol from all products and response to treatment.",
+    "source": "Australian Medicines Handbook: paracetamol"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Attend ED immediately for inability to bear weight, severe pain with a hot or immobile hip, fever or rigors, or a painful irreducible groin lump, especially with vomiting.",
+    "Seek emergency assessment for a cool, pale or pulseless leg, new saddle numbness, bladder or bowel dysfunction, or rapidly progressive leg weakness.",
+    "Call 000 if severely unwell, there is vascular compromise, or safe transport is not possible."
+   ],
+   "amber": [
+    "Stop running and seek urgent same-day assessment for progressive deep groin pain with walking, rest or at night; remain non-weight-bearing if femoral neck stress fracture is suspected.",
+    "Seek prompt review for unexplained weight loss, persistent night pain, worsening symptoms, a new lump or failure to improve."
+   ],
+   "green": [
+    "For a confirmed uncomplicated soft-tissue cause, use a graded rehabilitation plan and review in about 2 weeks.",
+    "Increase running gradually only if symptoms settle after exercise and function is improving; the 24-hour response is a guide, not permission to run through worsening pain."
+   ]
+  },
+  "pearls": [
+   "Doha entities are clinical categories and can coexist; examine the hip joint as well as the adductor, iliopsoas, inguinal and pubic regions.",
+   "A normal early X-ray does not exclude a femoral neck stress fracture; do not wait 6 weeks for MRI when suspicion is high.",
+   "FADIR pain and imaging abnormalities are not specific for symptomatic femoroacetabular impingement or a labral tear.",
+   "Avoid impact exercise and weight-bearing when fracture is suspected; routine cross-training advice does not apply until it is excluded."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Adolescent",
+    "ddx": "Slipped Capital Femoral Epiphysis",
+    "clue": "A limp or referred knee pain with reduced hip internal rotation requires non-weight-bearing and urgent hip imaging and orthopaedic assessment."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Osteoarthritis of the hip",
+    "clue": "Consider osteoarthritis with progressive stiffness and reduced internal rotation; hip X-ray can support assessment."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Pubic-related groin pain",
+    "clue": "Ask about symphyseal pain with walking, turning in bed or single-leg loading; assess severe pain or inability to bear weight promptly."
+   },
+   {
+    "variant": "Endurance running",
+    "ddx": "Femoral Neck Stress Fracture",
+    "clue": "Ask about recent load increases, previous bone stress injury, nutrition and menstrual changes where relevant; urgent MRI may be needed despite a normal X-ray."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "Did the pain begin suddenly during a sprint or gradually over several runs, and is it getting progressively worse?",
+    "why": "Distinguishes acute injury from progressive overload or bone stress."
+   },
+   {
+    "area": "Site and radiation",
+    "q": "Point to the worst pain: is it at the inner thigh, pubic bone, inguinal canal, deep hip crease or outer hip, and does it travel anywhere?",
+    "why": "Localisation helps identify the affected structure or referred pain."
+   },
+   {
+    "area": "Running pattern",
+    "q": "Does pain start early and warm up, worsen with distance, or persist when walking or resting?",
+    "why": "Progression to ordinary weight-bearing or rest raises concern for bone stress injury."
+   },
+   {
+    "area": "Training exposure",
+    "q": "What changed recently in weekly distance, intensity, hills, speed work, terrain or other sport?",
+    "why": "A recent load change can precipitate soft-tissue or bone stress injury."
+   },
+   {
+    "area": "Specific provocation",
+    "q": "Is your familiar pain reproduced by squeezing your knees, lifting the knee, stretching the hip flexor, coughing or doing a sit-up?",
+    "why": "Helps direct examination towards the Doha entities."
+   },
+   {
+    "area": "Hip mechanical symptoms",
+    "q": "Do you feel deep catching, painful clicking, locking or restricted movement, particularly when sitting or flexing the hip?",
+    "why": "Suggests possible intra-articular hip pathology."
+   },
+   {
+    "area": "Hernia",
+    "q": "Have you noticed a groin bulge when standing or coughing, and can it be gently reduced when lying down?",
+    "why": "Identifies a possible hernia and a potentially urgent irreducible lump."
+   },
+   {
+    "area": "Infection and systemic symptoms",
+    "q": "Have you had fever, rigors, unexplained weight loss, persistent night pain or a recent infection?",
+    "why": "Screens for infection or malignancy rather than uncomplicated overload."
+   },
+   {
+    "area": "Mobility and impact",
+    "q": "Can you bear weight and walk normally, and how has the pain affected sleep, work and your usual running?",
+    "why": "Determines urgency, functional impact and rehabilitation goals."
+   },
+   {
+    "area": "Bone health and energy availability",
+    "q": "Have you had a previous stress fracture, restricted food intake, recent weight change, or, if relevant, irregular or absent periods?",
+    "why": "Identifies risk factors for bone stress injury and low energy availability."
+   },
+   {
+    "area": "Back and neurological symptoms",
+    "q": "Do you have back pain, numbness, tingling or weakness, or any change in bladder or bowel function?",
+    "why": "Assesses referred pain and neurological red flags."
+   },
+   {
+    "area": "Abdominal, urinary and genital symptoms",
+    "q": "Any abdominal or flank pain, nausea, dysuria, blood in the urine, or genital pain or swelling?",
+    "why": "Looks for abdominal, urinary or genital causes masquerading as sports injury."
+   },
+   {
+    "area": "Prior history and exposures",
+    "q": "Have you previously injured the groin or hip, had pelvic surgery, used systemic corticosteroids, or had substantial alcohol exposure?",
+    "why": "Previous injury affects recurrence risk; corticosteroids and alcohol can increase osteonecrosis risk."
+   },
+   {
+    "area": "Reproductive context",
+    "q": "If relevant, are you pregnant or recently postpartum, and is pain centred on the pubic bone when turning in bed or standing on one leg?",
+    "why": "Pelvic girdle and symphyseal pain may be more likely in this context."
+   }
+  ]
+ }
 }

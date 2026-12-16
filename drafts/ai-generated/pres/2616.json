@@ -1,0 +1,548 @@
+{
+ "id": "2616",
+ "number": 2616,
+ "title": "Prescribing via eScript SMS and email",
+ "shortTitle": "Prescribing via eScript SMS and email",
+ "subtitle": "@Telehealth Consultations — P1638. Electronic prescriptions (tokens) generated via conformant clinical software uploaded to the national Prescription Delivery Service (PDS - e.g., eRx Script Exchange / MediSecure). Current clarification: MediSecure is no longer an operating prescription exchange; verify the current service and software arrangements.",
+ "objectives": [
+  "Electronic prescriptions (tokens) generated via conformant clinical software uploaded to the national Prescription Delivery Service (PDS - e.g., eRx Script Exchange / MediSecure).",
+  "Sent directly to the patient via SMS or email as an encrypted cryptographic QR barcode token. Clarification: the token is a secure reference to the prescription, but ordinary SMS or email is not necessarily end-to-end encrypted.",
+  "Confirm identity, consent, clinical appropriateness, prescribing authority and jurisdictional requirements before issuing a prescription.",
+  "Manage privacy, transmission failures, repeats, lost tokens and continuity of care safely."
+ ],
+ "triage": {
+  "abcde": [
+   {
+    "letter": "1",
+    "label": "Clinical urgency",
+    "detail": "Determine why the medicine is needed, when the last dose was taken and whether delay risks harm. This is a prescribing workflow assessment, not a substitute for assessment of acute symptoms."
+   },
+   {
+    "letter": "2",
+    "label": "Identity, capacity and consent",
+    "detail": "Confirm at least two identifiers, location and contact details; assess decision-making capacity for the prescription and obtain consent for telehealth and the chosen delivery channel."
+   },
+   {
+    "letter": "3",
+    "label": "Statutory and prescribing checks",
+    "detail": "Confirm registration, prescribing authority, applicable state or territory law, monitored-medicine checks, permits and PBS criteria where relevant."
+   },
+   {
+    "letter": "4",
+    "label": "Privacy and access",
+    "detail": "Ask whether the patient can receive and use a token privately, or needs an authorised support person, interpreter, alternative channel or paper prescription."
+   }
+  ],
+  "call000": [
+   "Call 000 now for collapse, severe breathing difficulty, suspected stroke, severe chest pain or another immediately life-threatening problem.",
+   "If immediate risk of suicide or serious harm is disclosed, remain engaged, establish the patient's location and arrange emergency assistance; do not rely on issuing an eScript."
+  ]
+ },
+ "history": {
+  "mnemonic": "SOCRATES first for any relevant symptom; then prescribing reconciliation, discriminators and systems review",
+  "items": [
+   {
+    "letter": "S",
+    "label": "Site",
+    "question": "If you have a symptom prompting this prescription, where is it?"
+   },
+   {
+    "letter": "O",
+    "label": "Onset",
+    "question": "When did it begin, and was onset sudden or gradual?"
+   },
+   {
+    "letter": "C",
+    "label": "Character",
+    "question": "What does it feel like, and is it similar to your usual symptoms?"
+   },
+   {
+    "letter": "R",
+    "label": "Radiation",
+    "question": "Does the symptom or pain spread anywhere?"
+   },
+   {
+    "letter": "A",
+    "label": "Associations",
+    "question": "What other symptoms or functional changes have occurred?"
+   },
+   {
+    "letter": "T",
+    "label": "Time course",
+    "question": "Is it constant, recurring, improving or worsening? When was the last dose of your medicine?"
+   },
+   {
+    "letter": "E",
+    "label": "Exacerbating and relieving factors",
+    "question": "What makes it better or worse, and what has treatment done?"
+   },
+   {
+    "letter": "S",
+    "label": "Severity",
+    "question": "How severe is it, what can you no longer do, and are there urgent symptoms?"
+   },
+   {
+    "letter": "P",
+    "label": "Prescribing reconciliation",
+    "question": "What medicine, strength, formulation, dose and directions are you actually taking? Check the container or medication list, remaining supply, benefit, adherence, allergies, adverse effects and previous prescriber."
+   },
+   {
+    "letter": "D",
+    "label": "Discriminators",
+    "question": "Is this a stable repeat, a new or changed medicine, a lost token, a failed transmission, an early supply request or a request for a monitored medicine? What evidence supports the request?"
+   },
+   {
+    "letter": "R",
+    "label": "Systems review and context",
+    "question": "Review symptoms and organ-system risks relevant to the medicine and indication, pregnancy or breastfeeding where relevant, renal or hepatic disease, other medicines, alcohol and other drugs, supports and ability to use the token."
+   }
+  ]
+ },
+ "riskFactors": [
+  {
+   "group": "Clinical",
+   "detail": "Uncertain diagnosis, recent deterioration, new adverse effects, polypharmacy, multiple prescribers, impaired renal or hepatic function, pregnancy or interruption of an essential medicine."
+  },
+  {
+   "group": "Statutory",
+   "detail": "Monitored medicines, controlled drugs, jurisdictional permit requirements, uncertain identity, early repeat requests or prescribing outside the clinician's competence."
+  },
+  {
+   "group": "Digital and privacy",
+   "detail": "Incorrect or shared phone or email, compromised device, inaccessible token, impersonation, limited digital literacy or coercive control."
+  },
+  {
+   "group": "Continuity",
+   "detail": "No access to the usual record, unclear dispensing history, multiple pharmacies, discharge medication changes or an overdue monitoring test."
+  }
+ ],
+ "examination": [
+  {
+   "area": "Telehealth suitability",
+   "detail": "Assess appearance, communication and function where observable; video does not replace examination when vital signs, physical findings or procedures are needed."
+  },
+  {
+   "area": "Targeted examination",
+   "detail": "Arrange timely in-person assessment and relevant observations when required to diagnose, adjust treatment or safely continue the medicine."
+  },
+  {
+   "area": "Mental state and capacity",
+   "detail": "If concern arises, assess understanding, reasoning, communication, mental state and immediate safety; use an interpreter or support person with consent."
+  }
+ ],
+ "investigations": [
+  {
+   "test": "Medication and dispensing reconciliation",
+   "detail": "Check the clinical record, patient-held list, pharmacy or other prescriber with consent, and jurisdictional real-time prescription monitoring where required. A monitoring record does not replace clinical assessment."
+  },
+  {
+   "test": "Medicine-specific monitoring",
+   "detail": "Check tests and observations appropriate to the actual medicine and indication, such as renal function, electrolytes, blood pressure or INR; use the laboratory's reference ranges and the patient's agreed treatment target."
+  },
+  {
+   "test": "Pregnancy testing",
+   "detail": "Offer when clinically indicated and with consent before prescribing a medicine with relevant pregnancy risks; a negative result does not replace contraception or pregnancy counselling where needed."
+  },
+  {
+   "test": "Digital workflow",
+   "detail": "Confirm the prescription was successfully generated and the token sent to the verified destination; absence of a received message does not itself prove no prescription exists."
+  }
+ ],
+ "riskTool": {
+  "name": "Structured prescribing and token-delivery check; not a validated score",
+  "columns": [
+   "Domain",
+   "Proceed when",
+   "Escalate or defer when"
+  ],
+  "rows": [
+   [
+    "Clinical assessment",
+    "Indication, dose, response and monitoring are known",
+    "Diagnosis, current dose or safety is uncertain"
+   ],
+   [
+    "Identity and delivery",
+    "Identity and private destination are confirmed",
+    "Identity is unverified or the destination is unsafe"
+   ],
+   [
+    "Legal requirements",
+    "Authority, monitored-medicine checks and any permits are satisfied",
+    "Prescribing authority or jurisdictional requirements are unclear"
+   ],
+   [
+    "Continuity",
+    "Adequate supply and follow-up are arranged",
+    "Missed treatment may cause withdrawal or rapid deterioration"
+   ]
+  ],
+  "actions": [
+   {
+    "band": "Requirements met",
+    "action": "Issue the prescription using conformant software and document the assessment, destination and follow-up."
+   },
+   {
+    "band": "Information missing",
+    "action": "Obtain records, monitoring or examination before prescribing when safe; arrange a time-bound alternative if interruption could harm."
+   },
+   {
+    "band": "Immediate clinical risk",
+    "action": "Arrange emergency assessment rather than treating token delivery as the solution."
+   }
+  ]
+ },
+ "pathway": [
+  "Confirm patient identity, current location, callback number, consent and the reason for the request.",
+  "Assess the indication, current medicine and supply, allergies, interactions, response and monitoring; arrange examination when needed.",
+  "Check applicable prescribing authority, jurisdictional monitored-medicine requirements, permits and PBS eligibility.",
+  "Agree on a secure and accessible delivery method; verify the phone number or email by reading it back without assuming it is private.",
+  "Generate the legal electronic prescription in conformant software and transmit the token through the supported workflow; confirm receipt.",
+  "Explain that the token can be presented to a pharmacy, that repeats generate a new token after dispensing, and how to obtain help if delivery fails.",
+  "Document the clinical decision, consent, verified destination, prescription details, checks, advice and follow-up."
+ ],
+ "differentials": {
+  "common": [
+   "Stable repeat prescription or continuation of established treatment",
+   "Incorrect phone number or email address, message delay, spam filtering or inaccessible device",
+   "Request for a new medicine or changed dose requiring clinical assessment"
+  ],
+  "lessCommon": [
+   "Lost or deleted token, previously dispensed token, duplicate request or repeat-token confusion",
+   "Medication discrepancy after hospital discharge or a change of prescriber",
+   "Limited digital access, communication barrier, impaired capacity or unsafe shared device"
+  ],
+  "rare": [
+   "Impersonation, forged request, diversion or coercion",
+   "Prescription exchange or software outage, technical failure or information-security incident",
+   "Unexpected clinically significant withdrawal or toxicity following a prescribing or dispensing error"
+  ],
+  "masquerades": [
+   "A request for an electronic repeat may conceal an uncontrolled condition, adverse effect, misunderstanding of the dose or a need for urgent review."
+  ],
+  "notToBeMissed": [
+   "Time-critical interruption of an essential medicine, serious adverse reaction, immediate mental-health risk, identity fraud or unlawful prescribing."
+  ]
+ },
+ "conditionMgmt": [
+  {
+   "condition": "Stable established medicine",
+   "medicines": "Continue only after confirming the specific generic medicine, formulation, dose, indication, supply and monitoring; issue an electronic or paper prescription as appropriate.",
+   "sideEffects": "Ask about medicine-specific adverse effects and document the patient's response.",
+   "contraindications": "Check patient-specific contraindications, allergies, pregnancy considerations and prescribing authority.",
+   "monitoring": "Arrange medicine-specific tests and review; document the responsible clinician and date."
+  },
+  {
+   "condition": "Uncertain or high-risk request",
+   "medicines": "Do not automatically issue or duplicate a prescription. Verify records and dispensing; make an individualised plan for safe continuity.",
+   "sideEffects": "Assess toxicity, adverse effects and withdrawal risk.",
+   "contraindications": "Do not prescribe if the necessary clinical or legal requirements are not met.",
+   "monitoring": "Arrange timely contact with the usual prescriber or pharmacy and document escalation."
+  }
+ ],
+ "chronicPrevention": [
+  "Reconcile medicines after hospital discharge and at clinically appropriate intervals.",
+  "Agree on a repeat-prescribing and monitoring plan before supplies run low.",
+  "Use a single nominated pharmacy where practical, with patient choice preserved, and consider a medicine list or dose administration aid when appropriate."
+ ],
+ "drugs": [
+  {
+   "drug": "No medicine is specific to token delivery",
+   "class": "Not applicable",
+   "indication": "An eScript is a prescription-delivery method, not a medicine or an indication for treatment.",
+   "dose": "Adult and child: no universal dose; prescribe the individual medicine and formulation using a current authoritative source. Pregnancy and IV use depend on that medicine and clinical indication.",
+   "sideEffects": "No drug adverse effect is attributable to the token itself; assess the prescribed medicine separately.",
+   "contraindications": "Do not issue without an appropriate indication, adequate assessment and legal authority.",
+   "interactions": "Perform medicine-specific interaction checks, including non-prescription products.",
+   "monitoring": "Individualise clinical and laboratory monitoring to the medicine and patient.",
+   "pbs": "PBS subsidy depends on the medicine, indication, formulation and current restrictions; electronic format alone does not establish eligibility."
+  }
+ ],
+ "interactionAlerts": [
+  "An electronic prescription does not prevent duplicate therapy, interactions, allergy errors or inappropriate dosing; reconcile the complete medicine list.",
+  "Check the current AMH or Therapeutic Guidelines for the particular medicine, including renal function, pregnancy and other interacting medicines."
+ ],
+ "specialPopulations": [
+  {
+   "group": "Children and adolescents",
+   "advice": "Confirm identity, weight where dosing requires it, consent and capacity appropriate to age and circumstances; discuss confidentiality limits and the safe recipient of the token."
+  },
+  {
+   "group": "Older people and people with disability",
+   "advice": "Check vision, dexterity, cognition, accessibility and support needs; involve an authorised carer with consent and offer paper or another supported option if needed."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Confirm pregnancy or breastfeeding status when relevant and check the specific medicine's risks and monitoring; do not infer safety from prior use."
+  },
+  {
+   "group": "People experiencing family violence",
+   "advice": "Ask privately, with permission, whether the phone, email and pharmacy are safe; a shared device or account may expose sensitive information."
+  },
+  {
+   "group": "Remote or cross-jurisdictional patients",
+   "advice": "Confirm the patient's location, pharmacy access and applicable prescribing and dispensing requirements; make a contingency plan for connectivity failure."
+  }
+ ],
+ "patientEducation": [
+  "The SMS or email token is a key to an electronic prescription, not the medicine itself. Present it to a participating pharmacy.",
+  "Treat the token like a prescription: anyone with access may be able to present it for dispensing. Do not post or forward it unless you intend the recipient to use it.",
+  "After a prescription with repeats is dispensed, the pharmacy generally sends a new token for the remaining repeats; keep the latest token.",
+  "An Active Script List may be an alternative for eligible patients who register and consent; discuss access with the pharmacy.",
+  "Use teach-back: ask the patient to explain how they will access the token, obtain the medicine and seek help if it does not arrive."
+ ],
+ "followUp": [
+  "Confirm token receipt during the consultation or arrange contact the same day if it has not arrived.",
+  "Review clinical response and required monitoring at an interval appropriate to the medicine; document the date and responsible clinician.",
+  "If a token is lost or may have been exposed, contact the prescriber or pharmacy promptly to verify its status before any replacement."
+ ],
+ "referral": [
+  {
+   "specialist": "Usual prescriber or treating specialist",
+   "when": "Uncertain treatment plan, high-risk medicine, complex monitoring or authority requirements."
+  },
+  {
+   "specialist": "Community pharmacist",
+   "when": "Token access or dispensing difficulty, reconciliation, adherence support or discussion of an Active Script List."
+  },
+  {
+   "specialist": "Emergency department",
+   "when": "Suspected severe adverse reaction, dangerous withdrawal, acute deterioration or immediate safety concern."
+  },
+  {
+   "specialist": "Practice privacy officer or software support",
+   "when": "Suspected misdirected token, privacy breach, exchange outage or unresolved technical failure."
+  }
+ ],
+ "takeHome": [
+  "The clinical and legal standards for prescribing are the same regardless of whether a token or paper prescription is used.",
+  "Verify identity and destination, assess the medicine and indication, and check relevant state or territory requirements before issuing.",
+  "A token is a sensitive bearer credential; SMS and email channels are not inherently end-to-end encrypted.",
+  "Confirm delivery, explain repeat tokens and document a plan for failure or lost access."
+ ],
+ "safetyNet": [
+  "Call 000 immediately for collapse, severe breathing difficulty, suspected stroke, severe chest pain or immediate risk of serious harm.",
+  "Contact the practice or pharmacy the same day if the token has not arrived, was sent to the wrong destination, or was lost or exposed.",
+  "Seek clinical advice within 24 hours if a medicine is running out, a dose has been missed and interruption may be harmful, or a new adverse effect develops; seek urgent care sooner for severe symptoms.",
+  "If the patient cannot obtain an essential medicine today, arrange a same-day clinician or pharmacist review rather than waiting for a routine appointment."
+ ],
+ "references": [
+  "Australian Digital Health Agency: Electronic prescriptions",
+  "Medical Board of Australia: Telehealth consultations with patients",
+  "Medical Board of Australia: Good medical practice: a code of conduct for doctors in Australia",
+  "RACGP: Guidelines for preventive activities in general practice",
+  "RACGP: Prescribing drugs of dependence in general practice",
+  "Australian Medicines Handbook",
+  "Therapeutic Guidelines",
+  "Australian Immunisation Handbook",
+  "Victorian Department of Health: SafeScript",
+  "Queensland Health: QScript",
+  "SA Health: ScriptCheckSA",
+  "MBS Online: Medicare Benefits Schedule",
+  "Pharmaceutical Benefits Scheme: Schedule of Pharmaceutical Benefits",
+  "Office of the Australian Information Commissioner: Notifiable Data Breaches scheme",
+  "BMJ Best Practice",
+  "Geeky Medics",
+  "FPnotebook"
+ ],
+ "presentation": "Prescribing via eScript SMS and email",
+ "discriminators": [
+  {
+   "cause": "Stable repeat versus clinical deterioration",
+   "question": "Is the medicine unchanged and working, or are symptoms worsening or adverse effects occurring?",
+   "positive": "A change in symptoms, dose or tolerability requires a clinical reassessment.",
+   "followUp": "Review the record, consider examination and arrange monitoring or urgent care as appropriate."
+  },
+  {
+   "cause": "Transmission failure versus previously dispensed token",
+   "question": "Did the message arrive, and has the pharmacy already dispensed the prescription?",
+   "positive": "An old or already dispensed token may not provide the next supply.",
+   "followUp": "Check the latest repeat token and dispensing status with the patient or pharmacy before reissuing."
+  },
+  {
+   "cause": "Ordinary repeat versus monitored-medicine request",
+   "question": "Which medicine, strength and quantity are requested, and when was it last dispensed?",
+   "positive": "A monitored medicine or unexplained early request needs additional clinical and statutory checks.",
+   "followUp": "Consult the relevant monitoring system and usual prescriber, and verify any permit requirements."
+  },
+  {
+   "cause": "Delivery preference versus privacy risk",
+   "question": "Is this phone number or email private and accessible only to people you trust?",
+   "positive": "A shared or unsafe account may expose the token.",
+   "followUp": "Agree on a safer supported channel or paper prescription."
+  }
+ ],
+ "positiveFindings": {
+  "exam": [
+   {
+    "sign": "Clinical deterioration observed or reported",
+    "suggests": "A repeat-prescription workflow is insufficient without further assessment.",
+    "sn": "Not applicable",
+    "sp": "Not applicable",
+    "lr": "Not applicable"
+   }
+  ],
+  "ecg": [
+   {
+    "sign": "ECG is not routinely required for token transmission",
+    "suggests": "Order only for the individual medicine or clinical indication.",
+    "sn": "Not applicable",
+    "sp": "Not applicable",
+    "lr": "Not applicable"
+   }
+  ],
+  "bloods": [
+   {
+    "test": "Medicine-specific monitoring",
+    "result": "Outside the individual therapeutic target or laboratory reference range",
+    "suggests": "Review the medicine, clinical context and urgency; token format does not alter the interpretation."
+   }
+  ],
+  "imaging": [
+   {
+    "modality": "Imaging",
+    "finding": "Not routinely indicated for token transmission",
+    "suggests": "Use only when clinically indicated.",
+    "sn": "Not applicable",
+    "sp": "Not applicable",
+    "lr": "Not applicable"
+   }
+  ]
+ },
+ "ecgPatterns": [
+  "No ECG pattern is diagnostic of an electronic-prescription delivery problem."
+ ],
+ "homeRemedies": [
+  "Keep an up-to-date medicine list and request routine repeats before supply runs low; do not change prescribed doses without advice."
+ ],
+ "homeCare": [
+  "Store the latest token securely and bring it or a suitable printed copy to a participating pharmacy.",
+  "Contact the pharmacy or prescriber if access is lost; do not assume a second prescription is needed."
+ ],
+ "procedures": [
+  {
+   "procedure": "Electronic prescription generation",
+   "indication": "A clinically appropriate and legally valid prescription after identity, consent, medicine and delivery checks."
+  },
+  {
+   "procedure": "Token cancellation and replacement",
+   "indication": "Lost, misdirected or compromised token when verification shows action is needed; use the conformant software workflow and coordinate with the pharmacy."
+  }
+ ],
+ "gpDomains": {
+  "healthChecks": [
+   "Offer an age- and eligibility-appropriate health assessment, including Aboriginal and Torres Strait Islander health assessment item 715 where eligible.",
+   "Review functional status, medicines, supports, access barriers and preventive needs during suitable health assessments."
+  ],
+  "carePlan": [
+   "Consider a GP chronic condition management plan or review using items 965 or 967 when eligible; check current MBS rules and transitional arrangements.",
+   "Consider an appropriate mental health treatment plan when clinically indicated and eligibility requirements are met."
+  ],
+  "immunisations": [
+   "Check Australian Immunisation Register history and offer age-, risk- and pregnancy-appropriate vaccines under the current National Immunisation Program and Australian Immunisation Handbook."
+  ],
+  "screening": [
+   "Offer cervical screening every 5 years to eligible people with a cervix aged 25–74, and bowel screening every 2 years for eligible people aged 45–74; people aged 45–49 can request a first kit.",
+   "Discuss BreastScreen eligibility and the target age group of 50–74, and offer other screening according to age, risk and the current RACGP Red Book."
+  ],
+  "gpAids": [
+   "Use the current AMH, Therapeutic Guidelines, PBS Schedule, MBS Online and jurisdictional real-time prescription monitoring system.",
+   "Use an up-to-date medicine list, pharmacy reconciliation and teach-back to reduce prescribing and token-use errors."
+  ],
+  "populationHealth": [
+   "Ask about cultural safety, interpreter needs, disability access, housing, digital access and affordability; tailor the delivery method without assuming access to a private device."
+  ],
+  "depressionScreening": [
+   "Ask about mood and safety when indicated; use a validated instrument to support, not replace, clinical assessment.",
+   "Ask sensitive questions privately with permission and explain confidentiality and its limits."
+  ],
+  "notes": [
+   "Telehealth service eligibility, clinical suitability and prescription legality are separate questions; check current MBS and jurisdictional rules."
+  ]
+ },
+ "masquerades": [
+  {
+   "masquerade": "Routine repeat request",
+   "clue": "May conceal deteriorating disease, an adverse effect, dose misunderstanding or an interrupted essential medicine."
+  },
+  {
+   "masquerade": "Lost token",
+   "clue": "May actually be a dispensed token, an incorrectly delivered message or a missing repeat token; verify before replacement."
+  }
+ ],
+ "notToBeMissed": [
+  {
+   "condition": "Unsafe interruption or withdrawal",
+   "why": "Some medicines cannot safely be stopped abruptly.",
+   "ruleOut": "Identify the medicine, last dose, remaining supply and consequences of delay; arrange same-day advice if clinically necessary."
+  },
+  {
+   "condition": "Serious adverse effect or clinical deterioration",
+   "why": "Automatically renewing a medicine can delay diagnosis or perpetuate harm.",
+   "ruleOut": "Assess symptoms and medicine-specific red flags; arrange urgent examination or emergency care when indicated."
+  },
+  {
+   "condition": "Misdirected or compromised token",
+   "why": "A recipient may be able to present the token, and the message may disclose sensitive information.",
+   "ruleOut": "Verify destination and prescription status; follow practice privacy and incident procedures, including breach assessment."
+  },
+  {
+   "condition": "Unlawful controlled or monitored medicine prescribing",
+   "why": "Legal checks and prescribing authorities vary by jurisdiction and medicine.",
+   "ruleOut": "Check the current relevant state or territory requirements, monitoring system and permits before prescribing."
+  }
+ ],
+ "drugSexHistory": [
+  {
+   "topic": "Complete medicine and substance history",
+   "ask": "With permission, ask about prescribed medicines, pharmacy purchases, supplements, alcohol and other drugs, including recent changes or withdrawal.",
+   "management": "Reconcile interactions, dependence and adverse effects; check relevant monitoring and make a non-judgemental safety plan."
+  },
+  {
+   "topic": "Pregnancy, breastfeeding and sexual health",
+   "ask": "Privately and with permission, ask about pregnancy possibility, breastfeeding and relevant contraception or sexual health when they affect safe prescribing; explain confidentiality limits.",
+   "management": "Choose and monitor treatment according to the individual medicine and circumstances."
+  }
+ ],
+ "openingQuestions": [
+  {
+   "patientSays": "Can you send my script by text?",
+   "ask": "Which medicine and strength do you need, what is it for, how are you taking it, and how much do you have left?",
+   "pointsTo": "Establishes the indication, urgency and whether this is a stable repeat or a new clinical decision."
+  },
+  {
+   "patientSays": "The eScript did not arrive.",
+   "ask": "Which number or email should receive it, is that account private, and have you checked messages or spam? Has the pharmacy already dispensed it?",
+   "pointsTo": "Separates a delivery problem from an already used or misdirected token."
+  },
+  {
+   "patientSays": "I need my medicine today.",
+   "ask": "When was your last dose, what happens if you miss it, and have you had any new symptoms or side effects?",
+   "pointsTo": "Identifies interruption, withdrawal or deterioration requiring same-day assessment."
+  }
+ ],
+ "closingQuestions": [
+  "Can you tell me how you will present the token and what you will do if it does not arrive?",
+  "Is the phone or email we have agreed on private and safe for you?",
+  "When is your next medicine review or monitoring test, and who will arrange it?"
+ ],
+ "systemsReview": [
+  "Review symptoms relevant to the indication and medicine, including adverse effects, functional change and signs of deterioration; ask about pregnancy, renal or hepatic disease and mental health when relevant."
+ ],
+ "recoveredNotes": [
+  "Mandatory check of state Real-Time Prescription Monitoring (RTPM) registries (SafeScript, QScript, ScriptCheckSA) prior to issuing eScripts for monitored medicines. Clarification: requirements, medicines covered and exceptions vary by jurisdiction and apply to prescribing rather than only eScripts.",
+  "Prescribing Schedule 8 medications (opioids, stimulants, benzodiazepines) via telehealth to unknown patients without an established clinical relationship is strictly frowned upon by the Medical Board of Australia and may breach state Poisons and Therapeutic Goods regulations. Clarification: scheduling varies by individual medicine; not all opioids or benzodiazepines are Schedule 8. Apply current Medical Board guidance and jurisdictional law.",
+  "Never email unencrypted plain-text PDF prescriptions to patients or pharmacies (violates privacy and prescription security legislation). Clarification: do not substitute an ordinary PDF for a valid electronic prescription; privacy and legal requirements depend on the prescription type and jurisdiction. Use an approved workflow and assess transmission security."
+ ],
+ "reviewPoints": [
+  "Check the current prescription exchange and software workflow; MediSecure is no longer operating.",
+  "Verify medicine-specific adult and child doses, pregnancy advice, interactions and monitoring in current AMH or Therapeutic Guidelines.",
+  "Check current jurisdictional monitored-medicine rules, exemptions and permit requirements.",
+  "Confirm current PBS restrictions and MBS telehealth and GPCCMP items 965/967 eligibility.",
+  "Check current token replacement, cancellation, repeat and privacy-incident procedures."
+ ],
+ "review": "AI-drafted, unreviewed",
+ "aiDrafted": [
+  "*"
+ ]
+}

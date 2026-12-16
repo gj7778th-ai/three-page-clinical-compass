@@ -277,7 +277,7 @@
  ],
  "drugs": [
   {
-   "drug": "Pregabalin (Lyrica)",
+   "drug": "Pregabalin (pregabalin)",
    "class": "Gabapentinoid",
    "indication": "Neuropathic pain",
    "dose": "25-75mg BD initially, max 600mg/day.",
@@ -288,7 +288,7 @@
    "pbs": "PBS Authority (Streamlined)"
   },
   {
-   "drug": "Amitriptyline (Endep)",
+   "drug": "Amitriptyline (amitriptyline)",
    "class": "TCA",
    "indication": "Neuropathic pain, sleep, migraine prophylaxis",
    "dose": "10-25mg nocte; max 75mg for pain.",
@@ -299,7 +299,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Duloxetine (Cymbalta)",
+   "drug": "Duloxetine (duloxetine)",
    "class": "SNRI",
    "indication": "Fibromyalgia, neuropathic pain, MDD",
    "dose": "30mg to 60mg daily.",
@@ -310,7 +310,7 @@
    "pbs": "PBS Authority (Streamlined)"
   },
   {
-   "drug": "Buprenorphine patch (Norspan)",
+   "drug": "Buprenorphine patch (buprenorphine patch)",
    "class": "Partial Opioid Agonist",
    "indication": "Chronic moderate-severe pain",
    "dose": "5mcg/hr to 20mcg/hr patch (changed 7-daily).",
@@ -321,7 +321,7 @@
    "pbs": "PBS Authority (Streamlined)"
   },
   {
-   "drug": "Celecoxib (Celebrex)",
+   "drug": "Celecoxib (celecoxib)",
    "class": "COX-2 Inhibitor",
    "indication": "Inflammatory pain, OA/RA flare",
    "dose": "100-200mg daily or BD.",
@@ -332,7 +332,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Oxycodone (Endone)",
+   "drug": "Oxycodone (oxycodone)",
    "class": "Opioid Agonist",
    "indication": "Short term acute severe pain only",
    "dose": "2.5-5mg PO (avoid PRN in chronic pain).",
@@ -343,7 +343,7 @@
    "pbs": "PBS General (Strict limits)"
   },
   {
-   "drug": "Laxative: Macrogol (Movicol)",
+   "drug": "Laxative: Macrogol (macrogol)",
    "class": "Osmotic Laxative",
    "indication": "Opioid-induced constipation",
    "dose": "1-2 sachets daily.",
@@ -377,6 +377,30 @@
   {
    "group": "Aboriginal & Torres Strait Islander",
    "advice": "Consider cultural safety in pain expression; utilize MBS 715 and involve Aboriginal Health Workers."
+  },
+  {
+   "group": "Children",
+   "advice": "Use an age-appropriate pain scale and involve caregivers while seeking the child’s assent where possible. Review weight-based dosing and urgently assess severe pain with systemic illness or a new neurological deficit."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer time alone to discuss pain, function, mental health and treatment use, and involve the adolescent in decisions according to their capacity to consent. Explain confidentiality and its limits."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use an accredited healthcare interpreter rather than relying on family to assess pain, explain treatment options and obtain consent. Ask about previous treatments and beliefs about pain without making assumptions based on cultural background."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider telehealth pain-specialist support and local access to medicines, allied health and follow-up. Arrange urgent transfer when red flags are present, accounting for transport delays."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and pain-assessment tools, and ask about changes from the person’s usual function or behaviour. Support the person to participate in consent and decisions; involve carers with permission and do not assume that a non-verbal person is pain-free."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and ask about identity, relationships and treatments only where relevant to assessment or care. Avoid attributing pain to gender-affirming treatment or psychological distress without a clinical assessment."
   }
  ],
  "patientEducation": [
@@ -480,9 +504,15 @@
    {
     "sign": "Positive Straight Leg Raise <45 deg",
     "suggests": "Radiculopathy",
-    "sn": "Sn 91%",
-    "sp": "Sp 26%",
-    "lr": "LR- 0.35"
+    "legacyAccuracy": {
+     "sn": "Sn 91%",
+     "sp": "Sp 26%",
+     "lr": "LR- 0.35"
+    },
+    "sn": "Sn 92%",
+    "sp": "Sp 28%",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/20166095/",
+    "context": "Lumbar disc herniation in surgical populations (van der Windt, Cochrane 2010)"
    },
    {
     "sign": "Focal bony tenderness",
@@ -621,5 +651,411 @@
    "ask": "\"Chronic pain and medications can affect your sex life. Have you noticed any changes in desire or function?\"",
    "reason": "Long-term opioids cause hypogonadism (low testosterone/libido)."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Injecting drug use",
+   "ddx": "Spinal epidural abscess",
+   "clue": "New severe spinal pain warrants urgent assessment, even without fever.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Occult malignancy / bony metastases, Osteoarthritis flare",
+   "clue": "A new focal or progressive pain pattern requires assessment rather than attribution to established arthritis.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "How has the pain changed as your opioid dose has changed?",
+    "answers": [
+     {
+      "answer": "More widespread or painful to light touch after dose increases",
+      "pointsTo": "Opioid-induced hyperalgesia",
+      "why": "Suggestive but not diagnostic; reassess for other causes."
+     },
+     {
+      "answer": "Same pain distribution, with diminishing benefit over time",
+      "pointsTo": "Pharmacological tolerance",
+      "why": "Tolerance can develop without opioid use disorder."
+     }
+    ]
+   },
+   {
+    "q": "Is there burning, electric pain or numbness?",
+    "answers": [
+     {
+      "answer": "Burning in both feet, worse at night",
+      "pointsTo": "Peripheral neuropathic pain",
+      "why": "A stocking distribution suggests peripheral neuropathy, including diabetes-related neuropathy."
+     }
+    ]
+   },
+   {
+    "q": "Have you developed difficulty passing urine, saddle numbness or new leg weakness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Cauda equina syndrome",
+      "why": "Requires emergency assessment and urgent MRI."
+     }
+    ]
+   },
+   {
+    "q": "Has pain left you thinking about ending your life?",
+    "answers": [
+     {
+      "answer": "Yes, with intent or a plan",
+      "pointsTo": "Suicide risk",
+      "why": "Immediate safety assessment and emergency help are needed."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did this worsening start, and was it sudden or gradual? Is it constant or intermittent?",
+    "why": "Distinguishes a new acute problem from a chronic fluctuation."
+   },
+   {
+    "area": "Character and distribution",
+    "q": "Where is the pain now, where does it travel, and is it aching, burning, electric or sharp?",
+    "why": "Identifies a changed pain pattern or neuropathic features."
+   },
+   {
+    "area": "Triggers and relief",
+    "q": "What movements, positions, touch or activities worsen or relieve it?",
+    "why": "Helps distinguish mechanical, inflammatory and sensitised pain."
+   },
+   {
+    "area": "Severity and impact",
+    "q": "How does today's pain compare with your usual pain, and what can you no longer do?",
+    "why": "Measures change and establishes meaningful functional goals."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Any new leg weakness, saddle numbness, difficulty passing urine, or loss of bladder or bowel control?",
+    "why": "Screens for cauda equina syndrome."
+   },
+   {
+    "area": "Infection and malignancy",
+    "q": "Any fever, unexplained weight loss, new constant night pain, cancer history, recent spinal procedure or injecting drug use?",
+    "why": "Identifies risk of spinal infection or malignancy."
+   },
+   {
+    "area": "Medication response",
+    "q": "What medicines and doses are you actually taking, including patches and over-the-counter products, and what benefit or side effects do you notice?",
+    "why": "Identifies ineffective treatment, duplicate dosing and toxicity."
+   },
+   {
+    "area": "Opioid course",
+    "q": "Did pain change after an opioid dose increase or decrease? Do doses wear off early or cause withdrawal symptoms?",
+    "why": "Explores tolerance, possible hyperalgesia and withdrawal."
+   },
+   {
+    "area": "Opioid safety and use",
+    "q": "Have you taken more than intended, found it difficult to cut down, or continued despite harm? Any alcohol, benzodiazepines or other sedatives?",
+    "why": "Assesses opioid use disorder and overdose risk without assuming misuse."
+   },
+   {
+    "area": "Mood and suicide",
+    "q": "How are your mood and anxiety? Have you thought about ending your life, and if so, do you have a plan or access to means?",
+    "why": "Assesses distress and immediate suicide risk."
+   },
+   {
+    "area": "Sleep and supports",
+    "q": "How are you sleeping, and do you snore, stop breathing in sleep, or feel unusually sleepy? Who can support you?",
+    "why": "Identifies sleep-related breathing risk and practical supports."
+   },
+   {
+    "area": "Prior treatment and goals",
+    "q": "Which movement, psychological or other treatments have you tried, and what activity would you most like to regain?",
+    "why": "Guides a negotiated multimodal plan."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Targeted neurological and musculoskeletal examination",
+    "why": "A changed distribution or function may indicate a new cause.",
+    "positive": "New focal weakness or sensory loss; joint-specific swelling or restricted movement.",
+    "changes": "New neurological deficits require urgent assessment; joint findings guide targeted testing."
+   },
+   {
+    "test": "MRI of the relevant spine",
+    "why": "Urgent imaging when cauda equina syndrome, spinal infection or cord compression is suspected.",
+    "positive": "Cauda equina or cord compression, epidural collection, or suspicious vertebral lesion.",
+    "changes": "Emergency specialist assessment; do not delay ED transfer to arrange outpatient imaging."
+   },
+   {
+    "test": "Full blood count, CRP and ESR",
+    "why": "Targeted assessment when infection, inflammation or malignancy is suspected.",
+    "positive": "Raised inflammatory markers or unexplained anaemia.",
+    "changes": "Supports further assessment but normal results do not exclude serious disease."
+   },
+   {
+    "test": "Renal function, electrolytes and liver function",
+    "why": "Assess medication safety and clearance when clinically indicated.",
+    "positive": "Reduced eGFR or abnormal liver enzymes.",
+    "changes": "Adjust or avoid relevant medicines and investigate abnormalities."
+   },
+   {
+    "test": "HbA1c",
+    "why": "Investigate possible diabetes in a compatible peripheral neuropathy.",
+    "positive": "HbA1c in the diagnostic diabetes range, confirmed as appropriate.",
+    "changes": "Initiate diabetes assessment and management alongside neuropathy care."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Investigate diffuse pain with fatigue and cold intolerance.",
+    "positive": "Raised TSH with low free T4 in primary hypothyroidism.",
+    "changes": "Treat confirmed hypothyroidism and reassess symptoms."
+   },
+   {
+    "test": "25-hydroxyvitamin D, calcium, phosphate and alkaline phosphatase",
+    "why": "Consider when proximal weakness or diffuse bone pain suggests osteomalacia.",
+    "positive": "Low vitamin D with a compatible biochemical pattern, such as raised alkaline phosphatase.",
+    "changes": "Treat deficiency and investigate the cause; vitamin D alone does not establish osteomalacia."
+   },
+   {
+    "test": "Urine drug testing",
+    "why": "Consider with informed discussion when the result will inform safe prescribing.",
+    "positive": "An unexpected detected substance or absence of a drug detectable by the selected assay.",
+    "changes": "Discuss non-judgementally and confirm unexpected results; immunoassays do not detect every opioid and cannot diagnose opioid use disorder."
+   },
+   {
+    "test": "State or territory real-time prescription monitoring",
+    "why": "Review monitored dispensing and prescribing when relevant and as required locally.",
+    "positive": "Overlapping prescriptions or other unexpected monitored medicines.",
+    "changes": "Discuss with the patient and coordinate safer prescribing; legal checking requirements vary by jurisdiction and medicine."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Opioid-induced hyperalgesia",
+    "features": "Pain becomes more diffuse or touch-sensitive during opioid treatment.",
+    "discriminator": "Worsening after dose escalation raises suspicion but is not diagnostic.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Broader pain distribution or allodynia may be present.",
+    "management": "Review opioid benefit and harms; negotiate an individualised gradual taper rather than abrupt cessation.",
+    "disposition": "GP review within 1–2 weeks during changes; refer to a multidisciplinary pain service."
+   },
+   {
+    "tier": "common",
+    "condition": "Pharmacological tolerance",
+    "features": "Previously effective opioid has progressively less effect on the same pain.",
+    "discriminator": "Diminishing response without necessarily developing diffuse new pain; tolerance alone is not addiction.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Reduced benefit at a stable dose over time.",
+    "management": "Review function and adverse effects; optimise non-opioid treatment rather than automatically escalating the opioid.",
+    "disposition": "GP review within 1–2 weeks; pain specialist if unable to establish a safe effective plan."
+   },
+   {
+    "tier": "common",
+    "condition": "Osteoarthritis flare",
+    "features": "Joint-specific pain with use, brief morning stiffness and reduced movement.",
+    "discriminator": "Bony enlargement or crepitus in the affected joint; excess weight can increase knee load.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Typical mechanical joint findings; imaging only if the diagnosis is uncertain or management would change.",
+    "management": "Paced strengthening and weight management where appropriate; consider topical diclofenac for an accessible joint.",
+    "disposition": "GP review in 2–4 weeks; refer for persistent functional limitation."
+   },
+   {
+    "tier": "common",
+    "condition": "Central sensitisation / fibromyalgia",
+    "features": "Widespread pain with fatigue, unrefreshing sleep and cognitive symptoms.",
+    "discriminator": "Persistent widespread symptoms without a focal structural explanation; allodynia is not specific.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Widespread pain and associated symptoms on clinical assessment.",
+    "management": "Explain pain sensitisation; offer paced activity, sleep support and psychological pain skills.",
+    "disposition": "GP review in 2–4 weeks; multidisciplinary pain service if persistent disability."
+   },
+   {
+    "tier": "common",
+    "condition": "Depression or anxiety",
+    "features": "Persistent low mood, loss of interest or excessive worry alongside pain.",
+    "discriminator": "Mood symptoms and impairment persist beyond a transient response to a pain flare.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Clinical assessment supports a depressive or anxiety disorder; screening scores alone are not diagnostic.",
+    "management": "Offer psychological treatment and a shared mental health plan; assess suicide risk directly.",
+    "disposition": "GP review within 1–2 weeks; immediate emergency assessment for intent or plan to self-harm."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Peripheral neuropathic pain progression",
+    "features": "Burning, electric or shooting pain with altered sensation.",
+    "discriminator": "Distal symmetric numbness and burning feet suggest peripheral neuropathy, including diabetes-related neuropathy.",
+    "tests": "Neurological examination and targeted HbA1c",
+    "expected": "Distal sensory loss or allodynia; HbA1c may show diabetes.",
+    "management": "Treat the cause; consider amitriptyline 10 mg orally at night, starting cautiously.",
+    "disposition": "GP review in 1–2 weeks after starting medication; refer to neurology for progressive or atypical deficits."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Vitamin D deficiency / osteomalacia",
+    "features": "Diffuse bone pain and proximal muscle weakness.",
+    "discriminator": "Difficulty rising from a chair with risk factors for vitamin D deficiency.",
+    "tests": "25-hydroxyvitamin D, calcium, phosphate and alkaline phosphatase",
+    "expected": "Low vitamin D with a compatible biochemical pattern, potentially including raised alkaline phosphatase.",
+    "management": "Replace vitamin D and address calcium intake and the cause of deficiency; dosing depends on severity.",
+    "disposition": "GP review within 2–4 weeks; refer to endocrinology for uncertainty or failure to improve."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Inflammatory arthropathy",
+    "features": "Joint swelling, warmth and prolonged morning stiffness.",
+    "discriminator": "Persistent swollen small joints suggest rheumatoid arthritis; episodic acute monoarthritis may suggest gout.",
+    "tests": "Examination, CRP and condition-directed tests; aspirate an acutely swollen joint when indicated.",
+    "expected": "Synovitis; monosodium urate crystals support gout.",
+    "management": "Treat according to the established diagnosis; do not assume an acutely swollen joint is gout without assessing for infection.",
+    "disposition": "Refer persistent suspected inflammatory arthritis promptly to rheumatology; same-day ED assessment if septic arthritis is suspected."
+   },
+   {
+    "tier": "rare",
+    "condition": "Complex regional pain syndrome",
+    "features": "Persistent regional pain after injury with sensory, temperature, colour or swelling changes.",
+    "discriminator": "Regional pain disproportionate to the inciting event with autonomic or motor changes.",
+    "tests": "Clinical diagnosis using Budapest criteria",
+    "expected": "Symptoms and observed signs in the required sensory, vasomotor, sudomotor or motor categories.",
+    "management": "Begin gentle functional rehabilitation and desensitisation; avoid immobilisation where possible.",
+    "disposition": "Refer promptly to a multidisciplinary pain service; GP review within 1–2 weeks."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cauda equina syndrome",
+    "features": "New urinary retention, saddle sensory change or progressive leg weakness.",
+    "discriminator": "New bladder dysfunction or saddle numbness with compatible spinal symptoms.",
+    "tests": "Urgent MRI of the relevant spine",
+    "expected": "Compression of cauda equina nerve roots.",
+    "management": "Arrange immediate ED transfer for imaging and spinal surgical assessment; do not wait for outpatient tests.",
+    "disposition": "Emergency department immediately; call 000 if safe transport is not available."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Spinal epidural abscess",
+    "features": "New severe spinal pain, sometimes with fever or neurological deficit.",
+    "discriminator": "Recent spinal procedure, injecting drug use or bacteraemia increases suspicion; fever may be absent.",
+    "tests": "Urgent MRI spine and blood cultures in hospital",
+    "expected": "Epidural collection on MRI; blood cultures may identify a pathogen.",
+    "management": "Immediate hospital assessment for antibiotics and possible surgical drainage.",
+    "disposition": "Emergency department immediately."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Occult malignancy / bony metastases",
+    "features": "Progressive focal bone pain, sometimes at rest or at night.",
+    "discriminator": "Known cancer, unexplained weight loss or focal spinal tenderness increases concern.",
+    "tests": "Targeted imaging; urgent MRI if spinal cord compression is suspected",
+    "expected": "Suspicious bone lesion or spinal cord compression.",
+    "management": "Arrange urgent cancer assessment; suspected cord compression requires emergency hospital management.",
+    "disposition": "ED immediately for new neurological symptoms; otherwise urgent specialist assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Opioid use disorder",
+    "features": "Impaired control over opioid use, continued use despite harm, or significant disruption of life.",
+    "discriminator": "Tolerance or physical withdrawal alone during appropriate prescribed treatment does not establish the diagnosis.",
+    "tests": "Clinical assessment using DSM-5 criteria",
+    "expected": "A pattern meeting diagnostic criteria; urine testing alone cannot establish the diagnosis.",
+    "management": "Discuss treatment without stigma, offer take-home naloxone and arrange assessment for opioid agonist treatment.",
+    "disposition": "Prompt drug and alcohol service referral and GP review within 1 week; ED for overdose or serious withdrawal complications."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypothyroidism",
+    "features": "Diffuse aches with fatigue, constipation and cold intolerance.",
+    "discriminator": "Systemic symptoms precede or accompany the diffuse pain.",
+    "tests": "TSH and free T4",
+    "expected": "Raised TSH and low free T4 in primary hypothyroidism.",
+    "management": "Treat confirmed hypothyroidism with levothyroxine; individualise the starting dose.",
+    "disposition": "GP review after results and repeat thyroid function after treatment initiation."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Alcohol use disorder",
+    "features": "Pain may coexist with heavy alcohol use, withdrawal or alcohol-related neuropathy.",
+    "discriminator": "Morning tremor or autonomic symptoms after reducing intake; distal sensory loss suggests neuropathy.",
+    "tests": "Clinical assessment of alcohol use and withdrawal risk",
+    "expected": "Impaired control or withdrawal symptoms on assessment; blood tests alone cannot diagnose the disorder.",
+    "management": "Offer a supported alcohol treatment plan and assess need for medically supervised withdrawal.",
+    "disposition": "Prompt GP or drug and alcohol review; ED for confusion, seizures or severe withdrawal."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Amitriptyline",
+    "dose": "10 mg",
+    "route": "Oral",
+    "frequency": "At night",
+    "duration": "Review after 1–2 weeks; continue only if benefit outweighs harm.",
+    "adverse": "Sedation, dry mouth, constipation and postural hypotension.",
+    "contraindications": "Recent myocardial infarction or significant cardiac conduction disease; use caution with glaucoma and urinary retention.",
+    "monitoring": "Sedation, falls, mood and anticholinergic effects; consider ECG when cardiac risk is present.",
+    "source": "Australian Medicines Handbook: amitriptyline and neuropathic pain."
+   },
+   {
+    "drug": "Diclofenac",
+    "route": "Topical",
+    "frequency": "According to the selected product instructions.",
+    "duration": "Short trial; reassess benefit.",
+    "adverse": "Local irritation; systemic NSAID effects are possible.",
+    "contraindications": "NSAID hypersensitivity or application to broken skin.",
+    "monitoring": "Skin reaction and clinical response.",
+    "source": "Australian Medicines Handbook: topical NSAIDs."
+   },
+   {
+    "drug": "Naloxone",
+    "route": "Intranasal or intramuscular, according to available product.",
+    "frequency": "For suspected opioid overdose; repeat according to product instructions and emergency dispatcher advice.",
+    "duration": "Emergency use only.",
+    "adverse": "May precipitate acute opioid withdrawal.",
+    "contraindications": "Do not withhold in suspected life-threatening opioid overdose.",
+    "monitoring": "Call 000; monitor breathing and responsiveness because opioid toxicity can recur.",
+    "source": "Australian Department of Health, Disability and Ageing: Take Home Naloxone program."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for slow or absent breathing, inability to wake, or suspected opioid overdose; give naloxone if available.",
+    "Attend ED immediately for new urinary retention, saddle numbness, rapidly progressive weakness, or suspected spinal infection.",
+    "Call 000 for suicidal intent or a plan, sudden chest pain or severe breathlessness."
+   ],
+   "amber": [
+    "Seek same-day assessment for fever with new severe spinal pain, a new hot swollen joint, or rapidly worsening pain.",
+    "Contact the GP promptly for increasing sedation, medication adverse effects, withdrawal symptoms or loss of function."
+   ],
+   "green": [
+    "Agree on one or two meaningful activity goals and review pain, function and medicine harms within 1–2 weeks during treatment changes.",
+    "Do not stop long-term opioids abruptly; use a shared, individualised taper when indicated.",
+    "Avoid combining opioids with alcohol or sedatives unless specifically directed; discuss take-home naloxone."
+   ]
+  },
+  "pearls": [
+   "Allodynia and worsening pain after opioid escalation suggest but do not prove opioid-induced hyperalgesia.",
+   "Tolerance and physical dependence are distinct from opioid use disorder.",
+   "Check jurisdiction-specific prescription monitoring requirements; unexpected results warrant discussion, not automatic dismissal.",
+   "Use an agreed treatment plan and functional goals rather than a punitive pain contract.",
+   "Use NSW Health's Pain Management Network and multidisciplinary rehabilitation resources to support self-management."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Injecting drug use",
+    "ddx": "Spinal epidural abscess",
+    "clue": "New severe spinal pain warrants urgent assessment, even without fever."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Occult malignancy / bony metastases, Osteoarthritis flare",
+    "clue": "A new focal or progressive pain pattern requires assessment rather than attribution to established arthritis."
+   }
+  ]
+ }
 }

@@ -269,7 +269,7 @@
  ],
  "drugs": [
   {
-   "drug": "Metoclopramide (Maxolon)",
+   "drug": "Metoclopramide (metoclopramide)",
    "class": "Dopamine antagonist",
    "indication": "Nausea/Vomiting",
    "dose": "10mg PO TDS PRN",
@@ -280,7 +280,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Ondansetron (Zofran)",
+   "drug": "Ondansetron (ondansetron)",
    "class": "5HT3 antagonist",
    "indication": "Chemotherapy-induced nausea",
    "dose": "4mg to 8mg PO BD",
@@ -302,7 +302,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Macrogol 3350 (Movicol)",
+   "drug": "Macrogol 3350 (macrogol)",
    "class": "Osmotic laxative",
    "indication": "Opioid-induced constipation",
    "dose": "1-2 sachets PO daily.",
@@ -324,7 +324,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Pregabalin (Lyrica)",
+   "drug": "Pregabalin (pregabalin)",
    "class": "Gabapentinoid",
    "indication": "Neuropathic cancer pain",
    "dose": "25mg - 75mg PO BD, titrate slowly.",
@@ -335,7 +335,7 @@
    "pbs": "PBS (Authority for Neuropathic Pain)"
   },
   {
-   "drug": "Enoxaparin (Clexane)",
+   "drug": "Enoxaparin (enoxaparin)",
    "class": "LMWH",
    "indication": "VTE prophylaxis/treatment in cancer",
    "dose": "1.5mg/kg SC daily for treatment.",
@@ -368,6 +368,30 @@
   {
    "group": "Pregnancy",
    "advice": "Multidisciplinary management essential; chemotherapy is usually avoided in the 1st trimester."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Coordinate care with a paediatric oncology centre, including feeding, growth and developmental support. Parents or guardians usually provide consent; fever or illness during treatment requires urgent assessment."
+  },
+  {
+   "group": "Children",
+   "advice": "Coordinate with the paediatric oncology team, family, school and local services. Seek the child’s assent where developmentally appropriate and involve parents or guardians in consent."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer adolescent and young adult cancer services, psychosocial support and fertility preservation counselling before treatment where possible. Assess the young person’s capacity to consent and plan transitions between paediatric and adult services."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified healthcare interpreter to discuss the diagnosis, treatment and consent, rather than relying on family members. Check Medicare eligibility and help navigate referral, transport and financial support options."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and reasonable adjustments, and coordinate with disability support providers where the person agrees. Support the person to make and communicate their own decisions, including through their preferred communication method."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person’s affirmed name and pronouns, and include their chosen support people with consent. Discuss fertility, sexual health and relevant cancer screening based on organs present and treatment history."
   }
  ],
  "patientEducation": [
@@ -630,5 +654,378 @@
    "ask": "\"What are you using to prevent pregnancy during treatment?\"",
    "reason": "Chemotherapy is teratogenic; LARC preferred over OCP (if VTE risk high)."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Constipation, Chemotherapy-induced peripheral neuropathy",
+   "clue": "Review constipating medicines, gait, falls and ability to manage treatment at home.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When was your last cancer treatment, and have you had a fever or felt suddenly unwell?",
+    "answers": [
+     {
+      "answer": "Temperature 38°C or higher, or acutely unwell after treatment",
+      "pointsTo": "Febrile neutropenia",
+      "why": "Infection during treatment can deteriorate rapidly even before neutropenia is confirmed."
+     }
+    ]
+   },
+   {
+    "q": "Have you developed new back pain, leg weakness, numbness or bladder changes?",
+    "answers": [
+     {
+      "answer": "New progressive back pain with weakness or bladder symptoms",
+      "pointsTo": "Malignant spinal cord compression",
+      "why": "Possible cord compression requires emergency assessment and MRI."
+     }
+    ]
+   },
+   {
+    "q": "Have you noticed facial or neck swelling, particularly with breathlessness?",
+    "answers": [
+     {
+      "answer": "Facial swelling with distended neck veins",
+      "pointsTo": "Superior vena cava syndrome",
+      "why": "Thoracic malignancy can obstruct venous drainage."
+     }
+    ]
+   },
+   {
+    "q": "Have you had sudden breathlessness, chest pain or a swollen painful leg?",
+    "answers": [
+     {
+      "answer": "Sudden breathlessness or pleuritic chest pain",
+      "pointsTo": "Venous thromboembolism / pulmonary embolism",
+      "why": "Active cancer and its treatment increase thrombosis risk."
+     }
+    ]
+   },
+   {
+    "q": "Have you developed diarrhoea or abdominal pain since immunotherapy?",
+    "answers": [
+     {
+      "answer": "New diarrhoea after a checkpoint inhibitor",
+      "pointsTo": "Immune-related colitis",
+      "why": "Immune toxicity can occur during treatment or after it ends."
+     }
+    ]
+   },
+   {
+    "q": "Have you become unusually thirsty, constipated or confused?",
+    "answers": [
+     {
+      "answer": "Thirst and constipation with new confusion",
+      "pointsTo": "Hypercalcaemia of malignancy",
+      "why": "Hypercalcaemia can cause dehydration and altered mental state."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Diagnosis",
+    "q": "What cancer type and stage have you been told you have, and do you have the pathology and imaging reports?",
+    "why": "Confirms the diagnosis and disease extent."
+   },
+   {
+    "area": "Treatment intent",
+    "q": "What have you been told the treatment is intended to achieve, and what matters most to you?",
+    "why": "Aligns coordination and decisions with the person's goals."
+   },
+   {
+    "area": "Treatment exposure",
+    "q": "What surgery, radiotherapy, chemotherapy, immunotherapy or other treatment have you had, and when was the last dose?",
+    "why": "Dates exposures and identifies likely toxicities."
+   },
+   {
+    "area": "Team and handover",
+    "q": "Who are your oncologist, cancer nurse and other team members, and who should receive updates with your permission?",
+    "why": "Establishes contacts and communication responsibilities."
+   },
+   {
+    "area": "Symptoms and function",
+    "q": "What symptoms are troubling you most, when did they start, and how do they affect walking, self-care, work and sleep?",
+    "why": "Identifies functional change and priorities."
+   },
+   {
+    "area": "Infection",
+    "q": "Have you had a temperature of 38°C or higher, chills, a new cough, urinary symptoms, or redness or pain around a line?",
+    "why": "Screens for infection during potentially immunosuppressive treatment."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Is there new or worsening back pain, leg weakness, numbness, difficulty walking, or a change in bladder or bowel control?",
+    "why": "Identifies possible spinal cord compression."
+   },
+   {
+    "area": "Breathing and thrombosis",
+    "q": "Have you had sudden breathlessness, chest pain, coughing blood, or new swelling or pain in one leg?",
+    "why": "Screens for pulmonary embolism or DVT."
+   },
+   {
+    "area": "Head and neck swelling",
+    "q": "Have your face, neck or arms become swollen, or is breathing or swallowing difficult, particularly when lying down?",
+    "why": "Screens for superior vena cava obstruction."
+   },
+   {
+    "area": "Bowel, nutrition and hydration",
+    "q": "Have you had vomiting, diarrhoea or constipation, and how much have you been eating, drinking and losing weight?",
+    "why": "Identifies treatment toxicity, dehydration and nutritional risk."
+   },
+   {
+    "area": "Medicines",
+    "q": "Which prescribed, over-the-counter and complementary medicines are you taking, including steroids, pain medicines and anticoagulants?",
+    "why": "Supports reconciliation and detection of interactions and adverse effects."
+   },
+   {
+    "area": "Distress and safety",
+    "q": "How are you and those close to you coping, and have you felt hopeless or had thoughts of harming yourself?",
+    "why": "Identifies distress and immediate safety needs."
+   },
+   {
+    "area": "Fertility and sexual health",
+    "q": "Has treatment affected sexual function, contraception or plans for children, and have you discussed fertility preservation?",
+    "why": "Identifies time-sensitive reproductive and sexual health needs."
+   },
+   {
+    "area": "Practical support",
+    "q": "Are transport, travel, work, costs, language or caring responsibilities making appointments or treatment difficult?",
+    "why": "Enables tailored navigation and support."
+   },
+   {
+    "area": "Surveillance and monitoring",
+    "q": "What blood tests, scans and follow-up appointments are planned, who will check the results, and do you have an emergency contact number?",
+    "why": "Closes monitoring and communication gaps."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Pathology and oncology treatment records",
+    "why": "Verify cancer type, stage, treatment intent and responsible team.",
+    "positive": "Histology confirms the cancer; staging and treatment documents define extent and plan.",
+    "changes": "Guides referrals, monitoring and shared-care responsibilities."
+   },
+   {
+    "test": "FBC",
+    "why": "Assess suspected treatment-related cytopenias or infection.",
+    "positive": "Low neutrophils or haemoglobin.",
+    "changes": "Supports urgent infection management or investigation of anaemia; do not delay emergency care for results."
+   },
+   {
+    "test": "Electrolytes, creatinine, calcium, phosphate and urate",
+    "why": "Assess dehydration, hypercalcaemia or tumour lysis when clinically indicated.",
+    "positive": "Raised calcium, or elevated urate, potassium and phosphate with renal dysfunction.",
+    "changes": "Urgent ED management for significant abnormalities or suspected tumour lysis."
+   },
+   {
+    "test": "Blood cultures",
+    "why": "Identify infection in suspected febrile neutropenia.",
+    "positive": "Growth of a causative organism.",
+    "changes": "Guides antibiotic tailoring; collection must not delay prompt antibiotics."
+   },
+   {
+    "test": "MRI spine",
+    "why": "Assess suspected malignant spinal cord compression.",
+    "positive": "Epidural tumour compressing the cord or cauda equina.",
+    "changes": "Directs urgent specialist decompression or radiotherapy."
+   },
+   {
+    "test": "CT pulmonary angiography or venous ultrasound",
+    "why": "Investigate suspected pulmonary embolism or DVT as appropriate.",
+    "positive": "Pulmonary arterial filling defect or non-compressible thrombosed vein.",
+    "changes": "Supports anticoagulation after assessment of bleeding risk."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Assess fatigue or other symptoms after thyroid-directed radiotherapy or checkpoint inhibitors.",
+    "positive": "Raised TSH with low free T4 in primary hypothyroidism.",
+    "changes": "Supports thyroid replacement; low free T4 with non-raised TSH requires assessment for central endocrine toxicity."
+   },
+   {
+    "test": "Stool testing",
+    "why": "Investigate new diarrhoea during or after checkpoint inhibitor therapy.",
+    "positive": "Immune-related colitis may have no infectious pathogen detected; inflammatory findings may be present.",
+    "changes": "Infection testing informs treatment, but must not delay urgent assessment of severe diarrhoea."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Treatment-related fatigue",
+    "features": "Persistent exhaustion disproportionate to activity during or after treatment.",
+    "discriminator": "Reduced energy persists despite rest and interferes with daily function.",
+    "tests": "Clinical diagnosis; investigate contributing causes according to symptoms, including FBC.",
+    "expected": "Fatigue is reported with functional impairment; FBC may be normal.",
+    "management": "Pace activities, address sleep and nutrition, and offer tailored exercise when safe.",
+    "disposition": "GP review within 1–2 weeks during active symptoms; involve oncology if worsening."
+   },
+   {
+    "tier": "common",
+    "condition": "Anaemia of chronic disease or chemotherapy-induced anaemia",
+    "features": "Progressive fatigue, pallor and exertional breathlessness during active cancer or treatment.",
+    "discriminator": "Haemoglobin decline temporally related to cancer or treatment; assess for bleeding and deficiency.",
+    "tests": "FBC, indices and iron studies as indicated.",
+    "expected": "Low haemoglobin; indices and iron studies vary with cause.",
+    "management": "Treat the identified cause and discuss significant treatment-related anaemia or transfusion need with oncology.",
+    "disposition": "Urgent same-day assessment for severe symptoms, chest pain or haemodynamic compromise; otherwise GP or oncology review within days."
+   },
+   {
+    "tier": "common",
+    "condition": "Constipation",
+    "features": "Hard or infrequent stools and straining after starting opioids or ondansetron.",
+    "discriminator": "Onset follows a constipating medicine without features of obstruction.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Reduced stool frequency or difficult passage.",
+    "management": "Review constipating medicines; for an adult without suspected obstruction, macrogol 3350 1–2 sachets orally daily, adjusting to response.",
+    "disposition": "GP review within 1 week; ED for severe abdominal pain, vomiting, distension or inability to pass stool and flatus."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Chemotherapy-induced peripheral neuropathy",
+    "features": "Symmetrical tingling, numbness or burning in toes and fingers after neurotoxic chemotherapy.",
+    "discriminator": "Distal stocking-glove symptoms emerge during or after treatment and may affect balance or dexterity.",
+    "tests": "Clinical diagnosis; examination of distal sensation and gait.",
+    "expected": "Symmetrical distal sensory loss or impaired balance.",
+    "management": "Institute falls precautions and discuss treatment modification and painful neuropathy management with oncology.",
+    "disposition": "Oncology review promptly if progressive or function-limiting; GP review within 1–2 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Immune-related colitis",
+    "features": "New diarrhoea, abdominal pain or blood in stool during or after checkpoint inhibitor treatment.",
+    "discriminator": "Temporal relationship to immunotherapy, including delayed onset after treatment.",
+    "tests": "Stool pathogen testing, FBC and electrolytes; endoscopy if advised by specialist.",
+    "expected": "Infectious testing may be negative; endoscopy may show colonic inflammation.",
+    "management": "Contact oncology promptly; hold further immunotherapy pending specialist assessment and give fluids. Oncology directs corticosteroids when indicated.",
+    "disposition": "Same-day oncology advice; ED for severe diarrhoea, blood, significant pain, fever, dehydration or inability to drink."
+   },
+   {
+    "tier": "rare",
+    "condition": "Tumour lysis syndrome",
+    "features": "Acute nausea, weakness, oliguria or arrhythmia around cancer treatment, particularly with a high tumour burden.",
+    "discriminator": "Rapid metabolic and renal deterioration after treatment of a susceptible malignancy.",
+    "tests": "Urgent electrolytes, creatinine, urate, calcium, phosphate and ECG.",
+    "expected": "Elevated urate, potassium and phosphate, low calcium and possible acute kidney injury.",
+    "management": "Emergency hospital management with monitored IV fluids and specialist-directed urate lowering and electrolyte correction.",
+    "disposition": "Immediate ED transfer; call 000 if acutely unwell. Do not await GP blood results."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Febrile neutropenia",
+    "features": "Fever or acute illness during or after potentially myelosuppressive treatment.",
+    "discriminator": "Temperature 38°C or higher after treatment is an emergency even before the neutrophil count is known; a patient may also be severely infected without fever.",
+    "tests": "Urgent FBC and blood cultures in hospital.",
+    "expected": "Neutropenia may be present; cultures may identify a pathogen but can be negative.",
+    "management": "Arrange immediate ED assessment and prompt empiric antibiotics according to the local febrile-neutropenia pathway; do not delay for results.",
+    "disposition": "Immediate ED; call 000 for severe illness or unsafe transport and notify the receiving service."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Malignant spinal cord compression",
+    "features": "New progressive back pain, gait change, limb weakness or bladder dysfunction.",
+    "discriminator": "Neurological symptoms or signs with new spinal pain in a person with cancer.",
+    "tests": "Urgent MRI spine and neurological assessment.",
+    "expected": "Epidural tumour compressing the cord or cauda equina.",
+    "management": "Urgent specialist-directed corticosteroids and assessment for surgery or radiotherapy; minimise spinal movement if instability is suspected.",
+    "disposition": "Immediate ED transfer, usually by ambulance; contact the receiving oncology or spinal service."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Superior vena cava syndrome",
+    "features": "Facial, neck or arm swelling, venous distension and breathlessness.",
+    "discriminator": "Upper-body venous congestion, often worse when lying down.",
+    "tests": "Contrast CT chest when appropriate, arranged urgently.",
+    "expected": "Superior vena cava narrowing or obstruction with collateral veins.",
+    "management": "Urgent oncology assessment for treatment of the obstruction and underlying malignancy.",
+    "disposition": "Same-day emergency assessment; call 000 for airway compromise, severe breathlessness or altered consciousness."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Venous thromboembolism / pulmonary embolism",
+    "features": "Sudden breathlessness, pleuritic chest pain, haemoptysis or unilateral leg swelling.",
+    "discriminator": "Acute cardiopulmonary symptoms or a new swollen painful leg in active cancer.",
+    "tests": "CT pulmonary angiography for suspected PE or compression ultrasound for suspected DVT, as clinically appropriate.",
+    "expected": "Pulmonary arterial filling defect or venous thrombosis.",
+    "management": "Urgent assessment for anticoagulation, balancing bleeding risk, platelet count, renal function and drug interactions with the cancer team.",
+    "disposition": "Immediate ED for suspected PE or unstable symptoms; urgent same-day assessment for suspected DVT."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hypercalcaemia of malignancy",
+    "features": "Thirst, polyuria, constipation, dehydration or confusion.",
+    "discriminator": "Acute cognitive or hydration change with elevated calcium in active malignancy.",
+    "tests": "Corrected or ionised calcium, creatinine and electrolytes.",
+    "expected": "Elevated calcium, sometimes with renal impairment.",
+    "management": "Hospital-directed IV fluids and antiresorptive treatment when indicated; account for cardiac and renal function.",
+    "disposition": "Immediate ED for confusion, severe symptoms or marked calcium elevation; same-day assessment for new suspected hypercalcaemia."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypothyroidism",
+    "features": "Fatigue, cold intolerance, constipation or weight gain after neck radiotherapy or checkpoint inhibitors.",
+    "discriminator": "Persistent fatigue with thyroid-pattern symptoms or relevant treatment exposure.",
+    "tests": "TSH and free T4; assess for adrenal insufficiency if central endocrine toxicity is suspected.",
+    "expected": "Raised TSH and low free T4 in primary hypothyroidism; low free T4 with non-raised TSH suggests central disease.",
+    "management": "Start levothyroxine with an individualised dose when appropriate; assess and treat adrenal insufficiency first if suspected.",
+    "disposition": "GP or oncology review within 1–2 weeks; urgent same-day assessment for suspected adrenal crisis or severe illness."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "macrogol 3350",
+    "dose": "1–2 sachets",
+    "route": "oral",
+    "frequency": "daily, adjusted to response",
+    "duration": "While constipation risk persists; review regularly",
+    "adverse": "Bloating, abdominal discomfort, diarrhoea",
+    "contraindications": "Suspected bowel obstruction or perforation",
+    "monitoring": "Stool frequency and consistency, hydration and abdominal symptoms",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathlessness, collapse, acute confusion, new limb weakness or suspected spinal cord compression.",
+    "Go immediately to ED for temperature 38°C or higher during or after myelosuppressive treatment, or if suddenly unwell even without fever; tell staff about the cancer treatment.",
+    "Seek emergency assessment for facial or neck swelling with breathing difficulty, sudden chest pain or breathlessness, or severe abdominal pain with vomiting and distension.",
+    "Contact the oncology emergency number while arranging care if this does not delay transfer."
+   ],
+   "amber": [
+    "Contact oncology the same day for new diarrhoea after immunotherapy, a painful swollen leg, reduced urine output, or rapidly worsening symptoms.",
+    "Arrange prompt review for progressive neuropathy, reduced intake, weight loss or uncontrolled pain.",
+    "Ask who is responsible for checking every test result and what to do if an appointment or result is delayed."
+   ],
+   "green": [
+    "Book a GP review after specialist visits or treatment transitions; during active treatment review weekly to fortnightly if needed.",
+    "Keep an up-to-date treatment and medicine list, emergency contacts and a symptom diary.",
+    "Agree on an individualised survivorship and surveillance plan with the oncology team; testing intervals depend on cancer type and treatment."
+   ]
+  },
+  "pearls": [
+   "Obtain a written shared-care plan naming the responsible clinician for treatment monitoring, abnormal results and after-hours advice.",
+   "Fever after cancer treatment is an emergency; a normal or unavailable neutrophil count must not delay assessment.",
+   "Checkpoint inhibitor toxicity can occur after treatment has stopped and can affect multiple organs.",
+   "Use tumour markers and surveillance imaging only when indicated for the specific cancer and agreed specialist plan.",
+   "Offer palliative care for symptom support at any stage, including alongside treatment intended to cure.",
+   "Check current Services Australia requirements rather than relying on superseded GP chronic disease management item numbers.",
+   "Adult medicine doses require individualisation for renal function, frailty, interactions and the oncology plan."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Constipation, Chemotherapy-induced peripheral neuropathy",
+    "clue": "Review constipating medicines, gait, falls and ability to manage treatment at home."
+   }
+  ]
+ }
 }

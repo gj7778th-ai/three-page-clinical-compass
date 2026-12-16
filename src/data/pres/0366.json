@@ -184,7 +184,7 @@
    },
    {
     "band": "CD4 < 200",
-    "action": "Commence PJP prophylaxis (Bactrim). Urgent specialist review for OIs."
+    "action": "Commence PJP prophylaxis (trimethoprim-sulfamethoxazole). Urgent specialist review for OIs."
    },
    {
     "band": "Stable/Early",
@@ -230,7 +230,7 @@
   },
   {
    "condition": "PJP Prophylaxis (CD4 < 200)",
-   "medicines": "Trimethoprim/Sulfamethoxazole (Bactrim DS) 1 tab daily or 3x weekly.",
+   "medicines": "Trimethoprim/Sulfamethoxazole (trimethoprim-sulfamethoxazole DS) 1 tab daily or 3x weekly.",
    "sideEffects": "Rash, GI upset, hyperkalaemia.",
    "contraindications": "Sulfa allergy, severe renal impairment.",
    "monitoring": "FBC, UEC."
@@ -280,7 +280,7 @@
  ],
  "drugs": [
   {
-   "drug": "Bactrim DS (Trimethoprim/Sulfamethoxazole)",
+   "drug": "trimethoprim-sulfamethoxazole DS (Trimethoprim/Sulfamethoxazole)",
    "class": "Antibiotic",
    "indication": "PJP prophylaxis if CD4 < 200",
    "dose": "1 tablet daily or 3x weekly.",
@@ -381,6 +381,38 @@
   {
    "group": "MSM (Men who have sex with men)",
    "advice": "Routine STI screening 3-monthly; peer support services (e.g. ACON, Thorne Harbour Health)."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Maternal antibodies can make an infant's HIV antibody test positive without infant infection; arrange urgent paediatric HIV specialist assessment and virological testing. Specialist advice is needed promptly on prophylaxis or treatment and feeding."
+  },
+  {
+   "group": "Children",
+   "advice": "Refer promptly to a paediatric HIV specialist for confirmatory testing and treatment; antiretroviral dosing is age- and weight-dependent. Assess who can consent and support age-appropriate disclosure, confidentiality and psychosocial care."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Discuss confidentiality and assess capacity to consent, recognising that some adolescents can consent to their own care. Offer non-judgemental sexual health assessment and support with treatment, disclosure and transition to adult services."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Review renal function, cardiovascular risk, bone health and comorbidities when planning HIV treatment. Check all medicines for interactions with antiretrovirals."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and explain confidentiality rather than relying on family to interpret. Check Medicare and medication access, and involve a social worker or HIV service if cost or visa concerns are barriers."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Offer telehealth with an HIV specialist or accredited HIV prescriber and plan reliable access to pathology and medicines. Discuss confidentiality concerns in small communities and options for private communication and dispensing."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and communication aids, and support the person to make their own decisions wherever possible. Ask about practical help needed for appointments and daily treatment without assuming a carer should receive confidential information."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person's affirmed name and pronouns, and ask about partners, sexual practices and anatomy without assumptions when planning STI screening. For people using gender-affirming hormones, check potential interactions when selecting antiretroviral treatment."
   }
  ],
  "patientEducation": [
@@ -662,6 +694,429 @@
    "topic": "Chemsex",
    "ask": "Some people use substances like crystal meth or GHB to enhance their sexual experiences; is this something you have participated in?",
    "why": "High risk for further STI transmission, drug interactions with cART, and mental health crises."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What test was positive, and have you had confirmatory testing?",
+    "answers": [
+     {
+      "answer": "Reactive screening test only",
+      "pointsTo": "HIV infection remains unconfirmed",
+      "why": "A reactive screening result alone is not a confirmed diagnosis."
+     },
+     {
+      "answer": "Confirmed positive result",
+      "pointsTo": "New HIV diagnosis",
+      "why": "Arrange prompt linkage to HIV treatment and baseline assessment."
+     }
+    ]
+   },
+   {
+    "q": "Have you had a recent fever, rash, sore throat or mouth ulcers?",
+    "answers": [
+     {
+      "answer": "Yes, after a recent possible exposure",
+      "pointsTo": "Acute HIV",
+      "why": "Recent seroconversion can cause a systemic viral-like illness."
+     }
+    ]
+   },
+   {
+    "q": "Are you breathless, especially when walking, or do you have a dry cough?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Pneumocystis jirovecii pneumonia",
+      "why": "Subacute exertional dyspnoea and dry cough are concerning in advanced immunosuppression."
+     }
+    ]
+   },
+   {
+    "q": "Have you had a persistent headache, confusion, seizures or weakness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Cryptococcal meningitis or cerebral toxoplasmosis",
+      "why": "These symptoms need urgent neurological assessment."
+     }
+    ]
+   },
+   {
+    "q": "Have you had a painless genital sore or a rash on your palms or soles?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Syphilis",
+      "why": "These are characteristic features of early syphilis."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Result",
+    "q": "What were you told about the positive test, where and when was it taken, and was it a screening or confirmatory result?",
+    "why": "Establishes diagnostic certainty and obtains the laboratory report."
+   },
+   {
+    "area": "Timing",
+    "q": "When was your last negative HIV test, and have you had fever, rash, sore throat, ulcers or swollen glands since then?",
+    "why": "Helps estimate infection timing and identify possible seroconversion."
+   },
+   {
+    "area": "Systemic symptoms",
+    "q": "Have you had persistent fever, drenching night sweats, weight loss or diarrhoea, and over what period?",
+    "why": "Identifies possible advanced HIV or associated infection."
+   },
+   {
+    "area": "Respiratory symptoms",
+    "q": "Have you developed a dry cough or breathlessness, especially on exertion; how quickly is it worsening?",
+    "why": "Identifies possible pneumonia requiring urgent assessment."
+   },
+   {
+    "area": "Neurological symptoms",
+    "q": "Have you had a persistent or severe headache, neck stiffness, confusion, vision changes, seizures or weakness?",
+    "why": "Screens for serious central nervous system disease."
+   },
+   {
+    "area": "Mouth and swallowing",
+    "q": "Have you noticed white patches in your mouth, mouth ulcers, pain on swallowing or difficulty swallowing?",
+    "why": "Identifies oral or oesophageal disease associated with immunosuppression."
+   },
+   {
+    "area": "Sexual health",
+    "q": "With your permission, what kinds of sex have you had, which body sites were involved, and have you used condoms or other protection?",
+    "why": "Guides site-specific STI testing and prevention advice."
+   },
+   {
+    "area": "Partner exposure",
+    "q": "When were your most recent sexual or injecting exposures, and might any partner have been exposed within the past 72 hours?",
+    "why": "Identifies people who may need urgent PEP assessment."
+   },
+   {
+    "area": "STI symptoms",
+    "q": "Have you had genital or anal sores, discharge, painful urination, rectal pain or a rash on your palms or soles?",
+    "why": "Directs testing for concurrent STIs."
+   },
+   {
+    "area": "Injecting and substances",
+    "q": "Have you injected drugs or shared needles, syringes, spoons or other equipment; do you use substances during sex?",
+    "why": "Identifies blood-borne virus exposure, harm-reduction needs and potential interactions."
+   },
+   {
+    "area": "Prior treatment",
+    "q": "Have you ever taken HIV treatment, PrEP or PEP, and when was your last dose?",
+    "why": "Informs resistance testing and treatment selection."
+   },
+   {
+    "area": "Medical and medicine history",
+    "q": "Do you have hepatitis B or C, kidney or liver disease, allergies, or take prescription medicines, supplements or hormones?",
+    "why": "Helps select safe treatment and check interactions."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Is there any possibility you are pregnant, or are you planning pregnancy or breastfeeding?",
+    "why": "Guides urgent specialist, obstetric and infant care."
+   },
+   {
+    "area": "Mood and safety",
+    "q": "How are you coping with the result? Have you had thoughts of harming yourself, and do you have a plan or access to means?",
+    "why": "Assesses immediate psychological safety."
+   },
+   {
+    "area": "Support and practical access",
+    "q": "Who can support you, and are there concerns about confidentiality, partner violence, cost, transport, language or taking daily medicine?",
+    "why": "Supports safe disclosure and access to ongoing care."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Laboratory HIV confirmatory testing and independent second specimen",
+    "why": "Clarifies a reactive screening result and excludes specimen error.",
+    "positive": "Laboratory-confirmed HIV reactivity on the diagnostic testing algorithm, with infection supported by the second specimen.",
+    "changes": "Confirms linkage to HIV care; discuss discordant results with the laboratory and HIV specialist."
+   },
+   {
+    "test": "HIV RNA viral load and CD4 count",
+    "why": "Establishes viral baseline and degree of immunosuppression.",
+    "positive": "Detectable HIV RNA; a low CD4 count indicates increased opportunistic infection risk.",
+    "changes": "Guides urgency, prophylaxis and monitoring; HIV RNA can also clarify suspected early infection."
+   },
+   {
+    "test": "HIV genotype",
+    "why": "Detects baseline drug-resistance mutations.",
+    "positive": "Resistance-associated mutations affecting antiretroviral susceptibility.",
+    "changes": "Specialist tailors ART; do not routinely delay ART while awaiting the result."
+   },
+   {
+    "test": "Syphilis serology and site-specific gonorrhoea/chlamydia NAAT",
+    "why": "Detects concurrent STIs according to symptoms and exposure sites.",
+    "positive": "Reactive treponemal test with RPR for syphilis; organism-specific positive NAAT for gonorrhoea or chlamydia.",
+    "changes": "Treat the identified infection, arrange appropriate follow-up and offer partner notification."
+   },
+   {
+    "test": "Hepatitis A, B and C serology; HCV RNA when indicated",
+    "why": "Identifies hepatitis coinfection and vaccine susceptibility.",
+    "positive": "HBsAg indicates hepatitis B infection; detectable HCV RNA indicates current hepatitis C infection.",
+    "changes": "Select HBV-active ART when indicated, arrange hepatitis care and vaccinate susceptible patients."
+   },
+   {
+    "test": "FBC, creatinine/eGFR, liver tests, glucose or HbA1c, lipids and urinalysis",
+    "why": "Establishes comorbidity and medicine-safety baselines.",
+    "positive": "For example, reduced eGFR or proteinuria suggests kidney disease.",
+    "changes": "Influences ART selection, dosing and monitoring."
+   },
+   {
+    "test": "HLA-B*5701",
+    "why": "Assesses abacavir hypersensitivity risk if abacavir is being considered.",
+    "positive": "HLA-B*5701 detected.",
+    "changes": "Do not prescribe abacavir."
+   },
+   {
+    "test": "Serum cryptococcal antigen",
+    "why": "Consider with advanced immunosuppression or symptoms suggestive of cryptococcosis.",
+    "positive": "Cryptococcal antigen detected.",
+    "changes": "Urgent specialist assessment for disseminated infection and meningitis; ART timing may need modification."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "New HIV infection",
+    "features": "Often asymptomatic; acute infection may cause fever, rash, pharyngitis, ulcers and lymphadenopathy.",
+    "discriminator": "A reactive screening test requires laboratory confirmation; acute infection may precede a fully developed antibody response.",
+    "tests": "HIV laboratory confirmatory algorithm, independent second specimen and HIV RNA.",
+    "expected": "Confirmed HIV test pattern and usually detectable HIV RNA.",
+    "management": "Arrange rapid ART initiation with an HIV s100 prescriber; obtain baseline samples without routinely delaying treatment.",
+    "disposition": "Urgent linkage to an HIV prescriber; GP review within 7 days. Suspected cryptococcal or TB meningitis needs specialist-directed ART timing."
+   },
+   {
+    "tier": "common",
+    "condition": "Secondary syphilis",
+    "features": "Generalised rash including palms and soles, mucous patches or condylomata lata.",
+    "discriminator": "A preceding painless ulcer or characteristic palm-and-sole rash supports early syphilis.",
+    "tests": "Treponemal serology and quantitative RPR.",
+    "expected": "Reactive treponemal test and usually reactive RPR.",
+    "management": "For confirmed early syphilis, benzathine benzylpenicillin 1.8 g intramuscularly once; check allergy and stage.",
+    "disposition": "Prompt sexual health care; arrange serial RPR follow-up and partner notification."
+   },
+   {
+    "tier": "common",
+    "condition": "Chlamydia",
+    "features": "Often asymptomatic; may cause urethral or cervical discharge, dysuria or proctitis.",
+    "discriminator": "Site-specific exposure and a positive chlamydia NAAT identify the infection.",
+    "tests": "Chlamydia NAAT from exposed sites.",
+    "expected": "Chlamydia trachomatis detected.",
+    "management": "For uncomplicated infection in nonpregnant adults, doxycycline 100 mg orally twice daily for 7 days; suspected LGV requires specialist guidance.",
+    "disposition": "GP or sexual health review; notify partners and arrange retesting according to Australian STI guidelines."
+   },
+   {
+    "tier": "common",
+    "condition": "Gonorrhoea",
+    "features": "May cause purulent urethral discharge, dysuria, cervicitis or rectal symptoms; pharyngeal infection is often asymptomatic.",
+    "discriminator": "Gonococcal NAAT or culture from an exposed site identifies the organism.",
+    "tests": "Gonorrhoea NAAT and culture with susceptibility testing where feasible.",
+    "expected": "Neisseria gonorrhoeae detected; culture may identify resistance.",
+    "management": "Treat promptly using current local gonorrhoea guidance and susceptibility advice.",
+    "disposition": "Prompt GP or sexual health treatment; arrange test of cure as indicated and partner notification."
+   },
+   {
+    "tier": "common",
+    "condition": "Epstein–Barr virus infectious mononucleosis",
+    "features": "Fever, exudative pharyngitis, posterior cervical lymphadenopathy and fatigue.",
+    "discriminator": "EBV-specific serology supports acute EBV rather than another cause of mononucleosis.",
+    "tests": "FBC and EBV serology.",
+    "expected": "Atypical lymphocytes and EBV VCA IgM with absent EBNA antibodies in acute infection.",
+    "management": "Supportive care with fluids and analgesia; avoid contact sports while splenomegaly is present.",
+    "disposition": "GP review within 1–2 weeks; urgent assessment for severe abdominal pain or airway compromise."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Acute hepatitis B",
+    "features": "Fatigue, nausea, dark urine and jaundice, sometimes with right upper abdominal discomfort.",
+    "discriminator": "Acute hepatitis B markers distinguish it from other causes of hepatitis.",
+    "tests": "Liver tests, HBsAg and hepatitis B core IgM.",
+    "expected": "Raised aminotransferases, positive HBsAg and hepatitis B core IgM.",
+    "management": "Supportive care and specialist assessment; choose HIV ART active against both HIV and hepatitis B.",
+    "disposition": "Prompt HIV or liver specialist review; ED for confusion, bleeding or severe illness."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Streptococcal pharyngitis",
+    "features": "Sudden sore throat, fever, tender anterior cervical nodes and tonsillar exudate.",
+    "discriminator": "A positive throat culture supports group A streptococcal infection.",
+    "tests": "Throat swab culture when indicated.",
+    "expected": "Group A Streptococcus isolated.",
+    "management": "When antibiotics are indicated, phenoxymethylpenicillin 500 mg orally twice daily for 10 days in adults.",
+    "disposition": "GP review if not improving or worsening; ED for airway compromise or inability to swallow."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Primary cytomegalovirus infection",
+    "features": "Prolonged fever and fatigue with a mononucleosis-like illness, often with less prominent pharyngitis.",
+    "discriminator": "CMV-specific testing supports the diagnosis when EBV testing does not explain the illness.",
+    "tests": "CMV serology, interpreted in clinical context.",
+    "expected": "CMV IgM with evidence of recent infection on confirmatory serology.",
+    "management": "Supportive care for uncomplicated infection; seek specialist advice for organ-invasive disease.",
+    "disposition": "GP review within 1–2 weeks; earlier specialist assessment if seriously unwell."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Non-Hodgkin lymphoma",
+    "features": "Persistent or enlarging lymph nodes, fever, drenching night sweats or unexplained weight loss.",
+    "discriminator": "Progressive, firm or localised lymphadenopathy requires tissue diagnosis.",
+    "tests": "Lymph node biopsy and staging imaging.",
+    "expected": "Biopsy demonstrates malignant lymphoid cells.",
+    "management": "Arrange tissue diagnosis and specialist-directed lymphoma treatment alongside HIV care.",
+    "disposition": "Urgent haematology referral; ED for airway compromise or severe systemic illness."
+   },
+   {
+    "tier": "rare",
+    "condition": "Disseminated Mycobacterium avium complex infection",
+    "features": "Prolonged fever, night sweats, weight loss and diarrhoea in advanced immunosuppression.",
+    "discriminator": "Mycobacterial blood culture can establish disseminated infection.",
+    "tests": "Mycobacterial blood culture.",
+    "expected": "Mycobacterium avium complex grows from blood.",
+    "management": "Specialist-directed multidrug antimycobacterial treatment and HIV care.",
+    "disposition": "Urgent infectious diseases assessment; hospitalise if unstable."
+   },
+   {
+    "tier": "rare",
+    "condition": "Progressive multifocal leukoencephalopathy",
+    "features": "Subacute progressive focal weakness, visual disturbance, speech difficulty or cognitive change.",
+    "discriminator": "Progressive neurological deficits with characteristic white-matter lesions suggest this diagnosis.",
+    "tests": "Brain MRI and cerebrospinal fluid JC virus PCR.",
+    "expected": "Asymmetric white-matter lesions and detectable JC virus DNA in cerebrospinal fluid.",
+    "management": "Urgent specialist-directed HIV treatment and supportive neurological care.",
+    "disposition": "Urgent hospital neurological and infectious diseases assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pneumocystis jirovecii pneumonia",
+    "features": "Subacute exertional breathlessness, dry cough and fever.",
+    "discriminator": "Exertional hypoxaemia with bilateral infiltrates in advanced immunosuppression is concerning.",
+    "tests": "Pulse oximetry, chest imaging and respiratory specimen Pneumocystis PCR.",
+    "expected": "Hypoxaemia, often bilateral infiltrates, and Pneumocystis detected in a respiratory sample.",
+    "management": "Urgent hospital treatment with trimethoprim-sulfamethoxazole; corticosteroids may be indicated for significant hypoxaemia.",
+    "disposition": "ED now for breathlessness or hypoxaemia; call 000 for severe respiratory distress."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cryptococcal meningitis",
+    "features": "Persistent headache, fever, altered mental state or visual symptoms in advanced immunosuppression.",
+    "discriminator": "Meningism may be absent; positive cryptococcal antigen warrants urgent assessment.",
+    "tests": "Serum and cerebrospinal fluid cryptococcal antigen; lumbar puncture with opening pressure when safe.",
+    "expected": "Cryptococcal antigen detected, often with raised cerebrospinal fluid opening pressure.",
+    "management": "Urgent specialist antifungal induction and management of intracranial pressure; specialist determines ART timing.",
+    "disposition": "Immediate ED assessment; call 000 for confusion, seizures or severe deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cerebral toxoplasmosis",
+    "features": "Headache, fever, focal weakness or seizures in advanced immunosuppression.",
+    "discriminator": "Multiple ring-enhancing brain lesions with compatible immune status suggest cerebral toxoplasmosis.",
+    "tests": "Urgent brain MRI or CT and Toxoplasma IgG.",
+    "expected": "One or more ring-enhancing lesions; Toxoplasma IgG is often positive.",
+    "management": "Urgent specialist-directed antitoxoplasma treatment and management of seizures or cerebral oedema.",
+    "disposition": "Immediate ED assessment; call 000 for seizure, new focal deficit or altered consciousness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Systemic lupus erythematosus",
+    "features": "Fatigue, inflammatory joint pain, photosensitive rash, oral ulcers or kidney involvement.",
+    "discriminator": "A multisystem autoimmune pattern with disease-specific antibodies or renal findings suggests lupus.",
+    "tests": "ANA, anti-double-stranded DNA, complement, urinalysis and urine protein quantification.",
+    "expected": "Positive ANA with disease-specific antibodies, low complement or proteinuria in compatible disease.",
+    "management": "Arrange rheumatology-directed treatment; investigate suspected renal involvement promptly.",
+    "disposition": "Rheumatology referral; urgent hospital assessment for suspected severe renal or neurological involvement."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "trimethoprim-sulfamethoxazole",
+    "dose": "160 mg trimethoprim with 800 mg sulfamethoxazole",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "PJP prophylaxis duration guided by HIV specialist and immune recovery",
+    "adverse": "Rash, nausea, cytopenias and hyperkalaemia; severe skin reactions are rare.",
+    "contraindications": "Previous severe hypersensitivity to a component; seek specialist advice for renal impairment.",
+    "monitoring": "FBC, creatinine and potassium.",
+    "source": "ASHM HIV Management in Australasia; Australian Medicines Handbook"
+   },
+   {
+    "drug": "benzathine benzylpenicillin",
+    "dose": "1.8 g",
+    "route": "intramuscular",
+    "frequency": "once for early syphilis",
+    "duration": "Single dose; late or unknown-duration infection requires a different schedule.",
+    "adverse": "Injection-site pain; Jarisch–Herxheimer reaction.",
+    "contraindications": "Serious immediate penicillin hypersensitivity requires specialist advice.",
+    "monitoring": "Quantitative RPR follow-up and assessment for treatment response.",
+    "source": "Australian STI Management Guidelines"
+   },
+   {
+    "drug": "doxycycline",
+    "dose": "100 mg",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "7 days for uncomplicated chlamydia",
+    "adverse": "Nausea, photosensitivity and oesophageal irritation.",
+    "contraindications": "Pregnancy; hypersensitivity to tetracyclines.",
+    "monitoring": "Symptom resolution, adherence and recommended STI retesting.",
+    "source": "Australian STI Management Guidelines"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathing difficulty, a new seizure, focal neurological deficit, severe confusion or collapse.",
+    "Attend ED immediately for severe or persistent headache with fever, rapidly worsening breathlessness, or serious concern about immediate self-harm.",
+    "If a partner may have been exposed to HIV within 72 hours, arrange immediate PEP assessment through ED or a sexual health service."
+   ],
+   "amber": [
+    "Seek same-day assessment for fever, worsening cough, painful swallowing, persistent diarrhoea or new visual symptoms.",
+    "Contact the HIV service promptly for a medicine rash, missed treatment, difficulty obtaining medicines or a possible interaction."
+   ],
+   "green": [
+    "Book GP review within 7 days and confirm the HIV prescriber appointment.",
+    "Offer confidential peer support, counselling and assistance with partner notification.",
+    "Lifeline: 13 11 14."
+   ]
+  },
+  "pearls": [
+   "A reactive HIV screening test is not, by itself, a confirmed diagnosis; obtain the laboratory result and arrange confirmation.",
+   "Start ART promptly once appropriate, without routinely waiting for genotype results; suspected cryptococcal or TB meningitis requires specialist advice on timing.",
+   "Sustained viral suppression below 200 copies/mL prevents sexual HIV transmission: U=U. Continue treatment and viral-load monitoring.",
+   "Check local state or territory notification and disclosure requirements; do not assume all patients must disclose to every sexual partner.",
+   "Offer partner notification without pressure, assess safety, and discuss partner testing, PrEP or time-critical PEP.",
+   "Use an HIV interaction checker when prescribing, including for supplements, antacids and gender-affirming hormones.",
+   "A positive depression screening score alone does not establish a diagnosis or automatically require a mental health treatment plan."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Secondary Syphilis (rash, lymphadenopathy), Standard STI (Chlamydia/Gonorrhoea)",
+   "clue": "Urgent HIV specialist and maternity care; check HIV viral load and screen for syphilis and other STIs.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Men who have sex with men",
+   "ddx": "Secondary Syphilis (rash, lymphadenopathy), Standard STI (Chlamydia/Gonorrhoea)",
+   "clue": "Offer syphilis serology and chlamydia/gonorrhoea NAAT at sites of sexual exposure.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Injecting drug use",
+   "ddx": "Acute Viral Hepatitis",
+   "clue": "Test for hepatitis B and C; assess hepatitis C RNA when indicated.",
+   "kind": "age-sex"
   }
  ]
 }

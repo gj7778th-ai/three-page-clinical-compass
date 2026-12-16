@@ -211,7 +211,7 @@
    "condition": "Wound Prophylaxis",
    "medicines": "Amoxicillin + Clavulanate 875/125mg PO BD for 3-5 days.",
    "sideEffects": "Diarrhoea, nausea, rash.",
-   "contraindications": "Penicillin hypersensitivity, history of cholestatic jaundice with Augmentin.",
+   "contraindications": "Penicillin hypersensitivity, history of cholestatic jaundice with amoxicillin-clavulanate.",
    "monitoring": "Observe for rash or worsening pain."
   },
   {
@@ -244,7 +244,7 @@
  ],
  "drugs": [
   {
-   "drug": "Amoxicillin + Clavulanate (Augmentin Duo)",
+   "drug": "Amoxicillin + Clavulanate (amoxicillin-clavulanate Duo)",
    "class": "Penicillin + Beta-lactamase inhibitor",
    "indication": "First-line for dog bite prophylaxis and treatment",
    "dose": "875/125mg PO BD (Adult); 22.5+3.2mg/kg (up to 400+57mg) PO BD (Child).",
@@ -266,7 +266,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Metronidazole (Flagyl)",
+   "drug": "Metronidazole (metronidazole)",
    "class": "Nitroimidazole",
    "indication": "Anaerobic coverage for penicillin-allergic patients",
    "dose": "400mg PO BD.",
@@ -277,7 +277,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Trimethoprim + Sulfamethoxazole (Bactrim)",
+   "drug": "Trimethoprim + Sulfamethoxazole (trimethoprim-sulfamethoxazole)",
    "class": "Sulphonamide combo",
    "indication": "Alternative for children with penicillin allergy (seek ID advice)",
    "dose": "4/20 mg/kg up to 160/800mg PO BD.",
@@ -343,6 +343,30 @@
   {
    "group": "Overseas bites",
    "advice": "Evaluate for Rabies Post-Exposure Prophylaxis (PEP) immediately. Contact state public health unit."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess the young person’s capacity to consent, confidentiality needs and circumstances of the bite; involve a parent or carer with their agreement where appropriate. Consider safeguarding concerns if the history suggests deliberate injury or an unsafe home."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Assess for diabetes, vascular disease, immunosuppression and anticoagulant use, which may complicate healing or bleeding. Have a low threshold for reassessment if infection or impaired healing develops."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care, including an Aboriginal and Torres Strait Islander health worker if desired. Discuss practical access to wound review, tetanus vaccination and antibiotics without making assumptions about dog ownership or living circumstances."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter for wound care, medication and safety-netting discussions. Ask where the bite occurred; for a bite overseas in a rabies-risk area, urgently contact the state or territory public health unit about rabies post-exposure prophylaxis."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange prompt wound irrigation and assessment, and plan access to antibiotics, tetanus vaccination and a timely wound review. Seek urgent retrieval or specialist advice for deep hand wounds, suspected tendon or joint involvement, or systemic infection."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt communication and examination to the person’s needs, offer a support person if wanted, and obtain consent from the patient wherever possible. Check for reduced sensation or difficulties with wound care and arrange accessible follow-up."
   }
  ],
  "patientEducation": [
@@ -600,5 +624,478 @@
    "ask": "\"I ask this of all patients with injuries—is everything okay at home, and do you feel safe?\"",
    "why": "Dog bites are sometimes used as a cover for human-inflicted injuries or domestic violence."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Simple laceration (non-infected), Tendon injury (mallet finger, etc.)",
+   "clue": "Examine the scalp, face and neck carefully; deep or penetrating head wounds need urgent ED assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Simple laceration (non-infected), Cellulitis (delayed presentation)",
+   "clue": "Face and neck bites are important to identify; assess depth and use age- and weight-appropriate treatment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller",
+   "ddx": "Rabies (if overseas) / ABLV (if bat interaction also occurred)",
+   "clue": "Ask where and when the bite occurred and immediately consult public health about post-exposure prophylaxis.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Tendon injury (mallet finger, etc.), Septic arthritis",
+   "clue": "Assess hand and joint function early and arrange urgent transfer if deep injury is suspected.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is bleeding uncontrolled, or are you faint, confused or having trouble breathing?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Emergency transfer",
+      "why": "Haemorrhage, shock or airway injury needs immediate resuscitation."
+     },
+     {
+      "answer": "No",
+      "pointsTo": "Wound and systemic assessment",
+      "why": "Stable patients still need assessment for deep injury and infection."
+     }
+    ]
+   },
+   {
+    "q": "Can you move the affected part normally, and is there any numbness?",
+    "answers": [
+     {
+      "answer": "Weakness, loss of movement or numbness",
+      "pointsTo": "Tendon or nerve injury",
+      "why": "A small puncture can conceal damage requiring urgent repair."
+     }
+    ]
+   },
+   {
+    "q": "When did pain, redness or swelling start, and is it spreading?",
+    "answers": [
+     {
+      "answer": "Rapid onset within 24 hours",
+      "pointsTo": "Pasteurella multocida infection",
+      "why": "Rapidly developing inflammation after an animal bite is a clue."
+     },
+     {
+      "answer": "Pus or a focal painful swelling",
+      "pointsTo": "Abscess formation",
+      "why": "A collection may require drainage as well as antibiotics."
+     }
+    ]
+   },
+   {
+    "q": "Do you have fever, rigors or light-headedness, or have you had your spleen removed?",
+    "answers": [
+     {
+      "answer": "Systemic symptoms",
+      "pointsTo": "Capnocytophaga canimorsus sepsis",
+      "why": "Sepsis can progress rapidly, particularly in asplenic patients."
+     },
+     {
+      "answer": "Asplenia without systemic symptoms",
+      "pointsTo": "High-risk bite prophylaxis",
+      "why": "Antibiotic prophylaxis and early review are important."
+     }
+    ]
+   },
+   {
+    "q": "Did the bite occur overseas, or was there direct bat contact?",
+    "answers": [
+     {
+      "answer": "Overseas bite or direct bat exposure",
+      "pointsTo": "Rabies / Australian bat lyssavirus exposure",
+      "why": "Urgent public health advice may be needed for post-exposure prophylaxis."
+     },
+     {
+      "answer": "Dog bite acquired in Australia without bat exposure",
+      "pointsTo": "Routine wound assessment",
+      "why": "Australian terrestrial dogs are not considered a routine rabies exposure."
+     }
+    ]
+   },
+   {
+    "q": "Where is the bite and when was your last tetanus vaccine?",
+    "answers": [
+     {
+      "answer": "Hand, foot, face, over a joint, or a deep puncture",
+      "pointsTo": "High-risk wound",
+      "why": "Consider prophylactic antibiotics and assess for deep injury."
+     },
+     {
+      "answer": "Unknown or incomplete tetanus vaccination",
+      "pointsTo": "Tetanus prevention",
+      "why": "A bite is tetanus-prone; assess vaccine and immunoglobulin needs using the Australian Immunisation Handbook."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Timing",
+    "q": "When did the bite happen, and have pain or swelling changed since then?",
+    "why": "Establishes presentation delay and infection progression."
+   },
+   {
+    "area": "Mechanism",
+    "q": "Did the dog puncture, tear, crush or shake the affected area?",
+    "why": "Crush and puncture wounds can conceal deep damage."
+   },
+   {
+    "area": "Sites",
+    "q": "Where were you bitten, and could there be other wounds under clothing or hair?",
+    "why": "Identifies hidden injuries and high-risk sites."
+   },
+   {
+    "area": "Bleeding",
+    "q": "How much did it bleed, is it still bleeding, and do you take anticoagulants?",
+    "why": "Assesses haemorrhage and bleeding risk."
+   },
+   {
+    "area": "Function",
+    "q": "Can you move the nearby joints and fingers or toes normally, and is there numbness or tingling?",
+    "why": "Suggests tendon, nerve or joint injury."
+   },
+   {
+    "area": "Pain",
+    "q": "Is pain increasing, severe despite analgesia, or worse when the affected fingers or toes are moved?",
+    "why": "Severe progressive pain can signal deep infection or compartment syndrome."
+   },
+   {
+    "area": "Infection",
+    "q": "Have you noticed spreading redness, warmth, pus, red streaks, fever or chills?",
+    "why": "Distinguishes local infection from possible systemic illness."
+   },
+   {
+    "area": "Wound care",
+    "q": "What have you used to wash or dress the wound, and have you taken any antibiotics?",
+    "why": "Guides further irrigation and treatment."
+   },
+   {
+    "area": "Dog and circumstances",
+    "q": "Was the dog known or stray, did it appear unwell or behave unusually, and can it be identified?",
+    "why": "Provides context for animal control and, after an overseas bite, rabies risk assessment."
+   },
+   {
+    "area": "Geography and bat exposure",
+    "q": "In which country did the bite occur, and was there any direct contact with a bat?",
+    "why": "An overseas dog bite or direct bat contact may require urgent lyssavirus post-exposure prophylaxis."
+   },
+   {
+    "area": "Tetanus",
+    "q": "Have you completed your tetanus vaccine course, and when was your most recent dose?",
+    "why": "A bite is tetanus-prone and may require vaccine or immunoglobulin."
+   },
+   {
+    "area": "Host risks",
+    "q": "Do you have diabetes, immune suppression, liver disease or no functioning spleen?",
+    "why": "These can increase infection risk or severity."
+   },
+   {
+    "area": "Medicines and allergy",
+    "q": "Are you allergic to antibiotics, what happened with the reaction, and are you pregnant or breastfeeding?",
+    "why": "Determines safe antibiotic choice."
+   },
+   {
+    "area": "Alcohol",
+    "q": "How much alcohol do you usually drink, and has alcohol caused health problems for you?",
+    "why": "Alcohol use disorder is a risk factor for severe Capnocytophaga infection."
+   },
+   {
+    "area": "Impact and safety",
+    "q": "How is the injury affecting sleep, work or use of the limb, and do you feel safe where the bite occurred?",
+    "why": "Identifies functional impact, distress and safeguarding needs."
+   },
+   {
+    "area": "Follow-up access",
+    "q": "Can you return for review within a day or two, and can you manage the dressing at home?",
+    "why": "Makes the wound-care and review plan practical."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Wound swab or deep specimen for microscopy, culture and susceptibility",
+    "why": "Use for a clinically infected wound; a fresh, clean bite does not need a routine swab.",
+    "positive": "Growth of a bite-associated pathogen, such as Pasteurella multocida.",
+    "changes": "Tailor antibiotics to the organism and susceptibility; a negative result does not exclude infection."
+   },
+   {
+    "test": "Plain X-ray of the affected area",
+    "why": "If fracture, retained tooth or bone or joint penetration is suspected.",
+    "positive": "Fracture, radiopaque tooth fragment or bony injury.",
+    "changes": "Arrange appropriate foreign-body removal or urgent surgical assessment; an early normal film does not exclude osteomyelitis."
+   },
+   {
+    "test": "Ultrasound",
+    "why": "If examination leaves uncertainty about a focal collection.",
+    "positive": "Localised fluid collection consistent with an abscess.",
+    "changes": "Arrange drainage when indicated."
+   },
+   {
+    "test": "Blood cultures",
+    "why": "If febrile or septic; obtain before antibiotics if this does not delay treatment.",
+    "positive": "Growth of a pathogen, including Capnocytophaga canimorsus.",
+    "changes": "Supports targeted intravenous treatment; alert the laboratory to the dog exposure."
+   },
+   {
+    "test": "Full blood count, C-reactive protein and renal function",
+    "why": "For significant infection or suspected sepsis, and to guide treatment.",
+    "positive": "Neutrophilia or raised CRP; renal impairment may accompany severe illness.",
+    "changes": "Supports severity assessment and antibiotic dosing; normal results do not exclude early infection."
+   },
+   {
+    "test": "Joint aspiration",
+    "why": "Urgently performed by the treating specialty when septic arthritis is suspected.",
+    "positive": "Purulent inflammatory fluid or positive culture.",
+    "changes": "Guides urgent washout and antimicrobial therapy."
+   },
+   {
+    "test": "MRI of the affected bone",
+    "why": "If osteomyelitis is suspected despite an early normal X-ray.",
+    "positive": "Marrow signal changes consistent with osteomyelitis.",
+    "changes": "Supports specialist-directed sampling and prolonged treatment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Simple laceration (non-infected)",
+    "features": "Fresh superficial break in skin without spreading redness or pus.",
+    "discriminator": "Preserved distal sensation, perfusion and tendon function.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "A superficial wound without clinical infection or deep injury.",
+    "management": "Irrigate thoroughly, assess tetanus status and dress; consider amoxicillin-clavulanate 875/125 mg orally twice daily for 3–5 days in adults with a high-risk bite.",
+    "disposition": "GP review in 24 hours for a high-risk wound, otherwise within 48 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Cellulitis (delayed presentation)",
+    "features": "Expanding warmth, erythema and tenderness around the bite.",
+    "discriminator": "Diffuse spreading inflammation rather than a localised fluctuant collection.",
+    "tests": "Culture a wound specimen if discharge is present.",
+    "expected": "A bite-associated bacterial pathogen may grow; culture can be negative.",
+    "management": "For uncomplicated adult infection, amoxicillin-clavulanate 875/125 mg orally twice daily; treatment duration according to response and current guidance.",
+    "disposition": "Review within 24 hours; ED if rapidly spreading or systemically unwell."
+   },
+   {
+    "tier": "common",
+    "condition": "Abscess formation",
+    "features": "Localised painful swelling, sometimes with pus.",
+    "discriminator": "Fluctuance or a focal collection rather than diffuse erythema alone.",
+    "tests": "Ultrasound if uncertain; culture drained pus.",
+    "expected": "A localised fluid collection; culture may identify bite-associated organisms.",
+    "management": "Arrange incision and drainage when indicated; consider amoxicillin-clavulanate 875/125 mg orally twice daily in adults when antibiotics are indicated.",
+    "disposition": "Same-day procedural assessment; ED for deep hand involvement or systemic illness."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Tendon injury (mallet finger, etc.)",
+    "features": "Weakness or inability to actively flex or extend a digit after a bite.",
+    "discriminator": "Loss of isolated tendon function, including against resistance; mallet finger causes loss of active distal interphalangeal extension.",
+    "tests": "Examine isolated tendon function and consider X-ray for associated fracture.",
+    "expected": "Impaired active movement; X-ray may show an associated fracture.",
+    "management": "Irrigate, dress and immobilise; give high-risk bite prophylaxis with amoxicillin-clavulanate 875/125 mg orally twice daily for 3–5 days in adults if appropriate.",
+    "disposition": "Urgent same-day hand surgery or ED assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pasteurella multocida infection (rapid onset <24h)",
+    "features": "Rapidly developing painful erythema and swelling after an animal bite.",
+    "discriminator": "Inflammation beginning within 24 hours is suggestive.",
+    "tests": "Culture an infected wound specimen.",
+    "expected": "Pasteurella multocida may grow.",
+    "management": "Amoxicillin-clavulanate 875/125 mg orally twice daily for uncomplicated adult infection; adjust to culture and clinical response.",
+    "disposition": "Review within 24 hours; ED for systemic illness or suspected deep infection."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Septic arthritis",
+    "features": "Acutely painful, swollen joint after a bite over or near the joint.",
+    "discriminator": "Marked pain with passive as well as active joint movement.",
+    "tests": "Urgent joint aspiration for microscopy and culture; X-ray for bony injury.",
+    "expected": "Inflammatory or purulent synovial fluid, sometimes with positive culture.",
+    "management": "Urgent joint washout and intravenous antibiotics directed by the hospital team; obtain cultures first if this does not delay treatment.",
+    "disposition": "Immediate ED transfer for orthopaedic or hand surgery assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Osteomyelitis (if tooth penetrated bone)",
+    "features": "Persistent focal bone pain, a non-healing wound or recurrent discharge after a deep bite.",
+    "discriminator": "Bony tenderness at a penetration site or a persistent draining sinus.",
+    "tests": "X-ray initially; MRI if suspicion persists; obtain deep samples when feasible.",
+    "expected": "MRI marrow changes or positive bone/deep tissue culture; an early X-ray may be normal.",
+    "management": "Specialist-directed sampling, debridement when needed and prolonged targeted antibiotics.",
+    "disposition": "Urgent orthopaedic and infectious diseases assessment; ED if acutely unwell."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Capnocytophaga canimorsus sepsis (especially in asplenic patients)",
+    "features": "Fever, rigors, rapidly progressive systemic illness or shock after dog exposure; the wound may appear minor.",
+    "discriminator": "Asplenia or alcohol use disorder increases risk of severe infection.",
+    "tests": "Blood cultures, full blood count, CRP and renal function; tell the laboratory about dog exposure.",
+    "expected": "Blood culture may grow Capnocytophaga canimorsus; inflammatory markers or organ dysfunction may be present.",
+    "management": "Immediate sepsis resuscitation and empiric intravenous antibiotics in hospital; tailor to cultures and specialist advice.",
+    "disposition": "Call 000 for shock or rapidly deteriorating illness; immediate ED transfer."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Rabies (if overseas) / ABLV (if bat interaction also occurred)",
+    "features": "Overseas mammalian bite in a rabies-risk setting, or direct bat bite, scratch or mucosal exposure; symptoms can include hydrophobia and progressive neurological illness.",
+    "discriminator": "An Australian dog bite without bat exposure is not a routine rabies exposure; direct bat exposure is a separate risk.",
+    "tests": "Exposure risk assessment with public health; do not wait for animal or patient test results before indicated prophylaxis.",
+    "expected": "A relevant overseas or bat exposure identifies possible risk; clinical rabies testing is specialist-directed.",
+    "management": "Wash immediately with soap and running water for at least 15 minutes; urgently arrange rabies vaccine and immunoglobulin when indicated according to exposure and vaccination history.",
+    "disposition": "Contact the state or territory public health unit immediately; arrange urgent ED assessment for prophylaxis or neurological symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Tetanus",
+    "features": "Trismus, painful muscle spasms or rigidity after a tetanus-prone wound.",
+    "discriminator": "Jaw stiffness and stimulus-triggered generalised spasms.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Characteristic rigidity or spasms; normal tests do not exclude tetanus.",
+    "management": "Urgent hospital management with tetanus immunoglobulin, wound care, spasm control and vaccination as directed by specialists.",
+    "disposition": "Immediate ED transfer; call 000 for spasms, respiratory difficulty or instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Compartment syndrome (crush injuries to forearm/leg)",
+    "features": "Progressive severe pain and tense swelling after a crush injury.",
+    "discriminator": "Pain out of proportion and pain on passive stretch; pulses can remain present.",
+    "tests": "Clinical assessment; compartment pressure measurement if the diagnosis is uncertain.",
+    "expected": "Tense compartment with severe stretch pain; pressure measurement may support the diagnosis.",
+    "management": "Remove constricting dressings and arrange immediate surgical assessment for fasciotomy; do not delay for imaging.",
+    "disposition": "Immediate ED transfer and surgical review."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Diabetes mellitus",
+    "features": "Delayed wound healing or recurrent infection, sometimes with thirst, polyuria or reduced sensation.",
+    "discriminator": "Previously unrecognised hyperglycaemia may contribute to poor healing.",
+    "tests": "HbA1c or blood glucose according to clinical circumstances.",
+    "expected": "Elevated glucose or HbA1c meeting diagnostic criteria on appropriate confirmation.",
+    "management": "Treat the bite and arrange diabetes assessment and management; use an individualised plan if diabetes is confirmed.",
+    "disposition": "GP review within 24–48 hours for the wound and timely follow-up of abnormal glucose results."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "875/125 mg",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "3–5 days for adult high-risk bite prophylaxis; established infection requires an individually assessed course",
+    "adverse": "Diarrhoea, nausea, rash",
+    "contraindications": "Serious penicillin hypersensitivity or previous amoxicillin-clavulanate-associated cholestatic jaundice",
+    "monitoring": "Review wound response and allergy; adjust for renal impairment and monitor INR if taking warfarin.",
+    "source": "Therapeutic Guidelines: bites and stings; Australian Medicines Handbook"
+   },
+   {
+    "drug": "doxycycline",
+    "dose": "100 mg",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "For an alternative regimen, confirm duration and companion drug in current guidance.",
+    "adverse": "Photosensitivity, oesophagitis, nausea",
+    "contraindications": "Pregnancy; generally avoid in children under 8 years",
+    "monitoring": "Review tolerance and wound response; separate from iron and antacids.",
+    "source": "Therapeutic Guidelines: bites and stings; Australian Medicines Handbook"
+   },
+   {
+    "drug": "metronidazole",
+    "dose": "400 mg",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "When used with an appropriate companion antibiotic, confirm duration in current guidance.",
+    "adverse": "Nausea, metallic taste",
+    "contraindications": "Metronidazole hypersensitivity",
+    "monitoring": "Review tolerance and monitor INR if taking warfarin.",
+    "source": "Therapeutic Guidelines: bites and stings; Australian Medicines Handbook"
+   },
+   {
+    "drug": "diphtheria-tetanus-acellular pertussis vaccine",
+    "dose": "0.5 mL",
+    "route": "intramuscular",
+    "frequency": "once when indicated",
+    "duration": "Single dose; complete a primary course if required.",
+    "adverse": "Injection-site pain, fever",
+    "contraindications": "Anaphylaxis after a previous dose or to a vaccine component",
+    "monitoring": "Observe after vaccination; assess separately whether tetanus immunoglobulin is required.",
+    "source": "Australian Immunisation Handbook: tetanus"
+   },
+   {
+    "drug": "paracetamol",
+    "dose": "1 g",
+    "route": "oral",
+    "frequency": "up to four times daily as needed",
+    "duration": "Short term",
+    "adverse": "Hepatotoxicity in overdose",
+    "contraindications": "Hypersensitivity; seek advice for significant liver disease or low body weight",
+    "monitoring": "Maximum 4 g in 24 hours for an appropriate adult; include all combination products.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for uncontrolled bleeding, collapse, confusion, breathing difficulty or rapidly worsening systemic illness.",
+    "Go immediately to ED for severe progressive pain, a tense swollen limb, loss of movement or sensation, a cold hand or foot, or a very painful swollen joint.",
+    "Seek immediate ED care for fever with rigors, rapidly spreading redness, or new jaw stiffness or muscle spasms."
+   ],
+   "amber": [
+    "Arrange same-day assessment for pus, increasing redness or swelling, or worsening pain.",
+    "Contact public health immediately after a potentially rabies-risk overseas bite or direct bat exposure; do not wait for symptoms.",
+    "Review high-risk bites, including hand bites and bites in asplenic patients, within 24 hours."
+   ],
+   "green": [
+    "Wash the wound, keep the dressing clean, elevate an injured limb and take prescribed antibiotics as directed.",
+    "Review uncomplicated wounds within 48 hours, or sooner if symptoms worsen.",
+    "Confirm tetanus vaccination and immunoglobulin requirements against the Australian Immunisation Handbook."
+   ]
+  },
+  "pearls": [
+   "Irrigation and assessment of deep structures are essential even when the skin opening is small.",
+   "Avoid routine primary closure of punctures and most hand bites; seek appropriate advice for complex facial wounds.",
+   "A dog bite is tetanus-prone: immunoglobulin need depends on vaccination history as well as wound type.",
+   "Asplenia and alcohol use disorder increase the risk of severe Capnocytophaga infection.",
+   "Ask about distress after the attack; anxiety does not exclude a physical injury. Body habitus, including obesity, can make wound-depth assessment difficult.",
+   "For significant penicillin allergy, pregnancy or a child, confirm an alternative regimen and dose in current Australian guidance or seek infectious diseases advice.",
+   "Document distal neurovascular and tendon examination before and after treatment."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Simple laceration (non-infected), Tendon injury (mallet finger, etc.)",
+    "clue": "Examine the scalp, face and neck carefully; deep or penetrating head wounds need urgent ED assessment."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Simple laceration (non-infected), Cellulitis (delayed presentation)",
+    "clue": "Face and neck bites are important to identify; assess depth and use age- and weight-appropriate treatment."
+   },
+   {
+    "variant": "Returned traveller",
+    "ddx": "Rabies (if overseas) / ABLV (if bat interaction also occurred)",
+    "clue": "Ask where and when the bite occurred and immediately consult public health about post-exposure prophylaxis."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Tendon injury (mallet finger, etc.), Septic arthritis",
+    "clue": "Assess hand and joint function early and arrange urgent transfer if deep injury is suspected."
+   }
+  ]
+ }
 }

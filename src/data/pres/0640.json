@@ -270,7 +270,7 @@
  ],
  "drugs": [
   {
-   "drug": "Rivaroxaban (Xarelto)",
+   "drug": "Rivaroxaban (rivaroxaban)",
    "class": "DOAC (Factor Xa Inhibitor)",
    "indication": "VTE treatment and prophylaxis",
    "dose": "Treatment: 15mg BD (21 days) then 20mg daily with food.",
@@ -281,7 +281,7 @@
    "pbs": "PBS Authority (Streamlined)"
   },
   {
-   "drug": "Apixaban (Eliquis)",
+   "drug": "Apixaban (apixaban)",
    "class": "DOAC (Factor Xa Inhibitor)",
    "indication": "VTE treatment and prophylaxis",
    "dose": "Treatment: 10mg BD (7 days) then 5mg BD.",
@@ -292,7 +292,7 @@
    "pbs": "PBS Authority (Streamlined)"
   },
   {
-   "drug": "Enoxaparin (Clexane)",
+   "drug": "Enoxaparin (enoxaparin)",
    "class": "LMWH",
    "indication": "Initial VTE treatment or travel prophylaxis",
    "dose": "Prophylaxis: 40mg SC daily. Treatment: 1.5mg/kg SC daily.",
@@ -314,7 +314,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Warfarin (Coumadin)",
+   "drug": "Warfarin (warfarin)",
    "class": "Vitamin K Antagonist",
    "indication": "VTE treatment if DOACs contraindicated",
    "dose": "Initial 5mg daily, titrate to INR 2.0-3.0.",
@@ -336,7 +336,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Cephalexin (Keflex)",
+   "drug": "Cephalexin (cefalexin)",
    "class": "Cephalosporin",
    "indication": "If differential diagnosis is Cellulitis",
    "dose": "500mg PO QID for 5-7 days.",
@@ -369,6 +369,38 @@
   {
    "group": "Obesity",
    "advice": "Standard DOAC doses are generally safe up to 120kg/BMI 40. Beyond this, monitor levels or use LMWH/Warfarin."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Venous thrombosis is rare and may be associated with a central line, congenital heart disease or acute illness rather than travel alone. Assess urgently and involve a paediatric specialist; symptoms may be nonspecific."
+  },
+  {
+   "group": "Children",
+   "advice": "A clot is uncommon in children; assess for factors such as a central line, recent illness or surgery, and a family history of thrombosis. Arrange urgent paediatric assessment and specialist guidance on imaging and treatment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Ask confidentially about oestrogen-containing contraception, pregnancy possibility, smoking and other clotting risks. Include the adolescent in consent and decisions, with parental involvement appropriate to their capacity and circumstances."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe, non-judgemental care and, where available and desired, involve an Aboriginal and Torres Strait Islander health worker. Discuss practical barriers to urgent imaging, treatment and follow-up."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified healthcare interpreter to explain the suspected diagnosis, urgent investigations and treatment choices; do not rely on family members to interpret. Ask about previous clots and medicines without assuming access to past medical records."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange timely access to imaging and specialist advice, considering transfer if pulmonary embolism is suspected or the patient is unstable. If imaging will be delayed, discuss interim anticoagulation with an appropriate clinician after assessing bleeding risk."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about the person's usual mobility and communication needs, as reduced mobility may contribute to clot risk and symptoms may be difficult to report. Provide accessible information and supported decision-making, and check that imaging and follow-up are accessible."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask respectfully and confidentially about medicines, including oestrogen therapy, and pregnancy possibility where relevant, without making assumptions about anatomy or relationships. Discuss any hormone-related clot risk and treatment decisions with the patient."
   }
  ],
  "patientEducation": [
@@ -456,9 +488,14 @@
    {
     "sign": "Calf circumference difference >3cm",
     "suggests": "DVT",
-    "sn": "Sn 48%",
-    "sp": "Sp 85%",
-    "lr": "LR+ 2.1"
+    "legacyAccuracy": {
+     "sn": "Sn 48%",
+     "sp": "Sp 85%",
+     "lr": "LR+ 2.1"
+    },
+    "lr": "LR+ 1.8; LR− 0.57",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/16027455/",
+    "context": "Deep vein thrombosis, difference in calf diameter (Goodacre, 2005)"
    },
    {
     "sign": "Tachycardia and Hypoxia",
@@ -644,6 +681,382 @@
    "topic": "Anabolic Steroids",
    "ask": "Are you using any performance-enhancing medications or steroids? These can thicken the blood and increase clot risk.",
    "why": "Causes polycythaemia/erythrocytosis which is a prothrombotic state."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the swelling or pain start relative to the flight, and is it getting worse?",
+    "why": "Establishes timing and progression."
+   },
+   {
+    "area": "Distribution",
+    "q": "Is one leg or both affected, and does swelling involve the foot, calf, thigh or whole leg?",
+    "why": "Distinguishes focal from systemic patterns and identifies extensive swelling."
+   },
+   {
+    "area": "Pain",
+    "q": "Where is the pain, how severe is it, and was its onset sudden?",
+    "why": "Localises pathology and identifies severe or rapidly developing symptoms."
+   },
+   {
+    "area": "Pulmonary symptoms",
+    "q": "Have you developed breathlessness, pain on breathing, cough or coughing up blood?",
+    "why": "Identifies possible pulmonary embolism."
+   },
+   {
+    "area": "Circulatory symptoms",
+    "q": "Have you fainted, felt close to fainting, or noticed a racing heart?",
+    "why": "Identifies possible haemodynamic compromise."
+   },
+   {
+    "area": "Limb danger signs",
+    "q": "Has the leg become severely painful, blue, cold, numb or weak?",
+    "why": "Identifies threatened limb or extensive thrombosis."
+   },
+   {
+    "area": "Flight exposure",
+    "q": "How long were the flights and stopovers, and how much were you able to walk or move?",
+    "why": "Assesses duration of travel-related immobility."
+   },
+   {
+    "area": "Previous thrombosis",
+    "q": "Have you had a DVT or pulmonary embolism before, or has a close relative had one?",
+    "why": "Identifies recurrence risk and relevant family history."
+   },
+   {
+    "area": "Recent provoking factors",
+    "q": "Have you had surgery, a hospital admission, an injury, a plaster cast or prolonged bed rest recently?",
+    "why": "Identifies additional VTE risk factors."
+   },
+   {
+    "area": "Cancer and pelvic symptoms",
+    "q": "Do you have cancer or treatment for cancer, unexplained weight loss, pelvic symptoms or new whole-leg swelling?",
+    "why": "Identifies malignancy and possible pelvic venous obstruction."
+   },
+   {
+    "area": "Hormones and pregnancy",
+    "q": "Could you be pregnant or recently postpartum, or do you use oestrogen-containing contraception or hormone therapy?",
+    "why": "Assesses VTE risk and anticoagulant suitability."
+   },
+   {
+    "area": "Medicines and bleeding",
+    "q": "What prescribed, over-the-counter and herbal medicines do you take, including anticoagulants, NSAIDs or amlodipine? Have you had recent bleeding?",
+    "why": "Identifies drug-related oedema, interactions and bleeding risk."
+   },
+   {
+    "area": "Local alternatives",
+    "q": "Did pain begin with lifting luggage or another injury, or is there fever, a skin break, knee swelling or a tender superficial cord?",
+    "why": "Looks for local causes of leg symptoms."
+   },
+   {
+    "area": "Impact and access",
+    "q": "Can you walk and manage at home, and can you reach imaging, emergency care and follow-up promptly?",
+    "why": "Assesses function and a safe investigation plan."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Is there new breathlessness, pleuritic chest pain, haemoptysis or fainting?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible pulmonary embolism",
+      "why": "Arrange urgent ED assessment; call 000 for severe symptoms, syncope or instability."
+     }
+    ]
+   },
+   {
+    "q": "Is one leg newly swollen or tender along the deep veins?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible DVT",
+      "why": "Assess DVT probability and arrange timely testing; symptoms alone cannot confirm it."
+     }
+    ]
+   },
+   {
+    "q": "Is the leg markedly swollen, blue or severely painful, or is it cold or numb?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible phlegmasia or acute limb ischaemia",
+      "why": "Call 000 for immediate ED and vascular assessment."
+     }
+    ]
+   },
+   {
+    "q": "Did calf pain start suddenly during exertion or lifting?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Calf strain or tear",
+      "why": "A focal injury mechanism supports muscle injury but does not independently exclude DVT."
+     }
+    ]
+   },
+   {
+    "q": "Is swelling bilateral, painless and worse after sitting?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Dependent or medication-related oedema",
+      "why": "Review the time course, medicines and other causes before attributing swelling to the flight."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "DVT Wells score",
+    "why": "Stratifies clinical probability in an appropriate adult with suspected lower-limb DVT.",
+    "positive": "A score of 2 or more makes DVT likely in the two-level pathway.",
+    "changes": "Arrange urgent compression ultrasound; a likely score is not a diagnosis."
+   },
+   {
+    "test": "High-sensitivity D-dimer",
+    "why": "Helps exclude DVT or PE when clinical probability is appropriately low.",
+    "positive": "Above the laboratory's validated threshold; age adjustment requires the correct assay units and local protocol.",
+    "changes": "A positive result requires imaging; a negative result does not exclude VTE when pre-test probability is high."
+   },
+   {
+    "test": "Compression venous ultrasound",
+    "why": "Investigates suspected leg DVT.",
+    "positive": "A deep vein segment fails to compress, with thrombus seen.",
+    "changes": "Confirmed DVT prompts anticoagulation assessment; after a negative proximal scan, follow the local pathway for repeat imaging if indicated."
+   },
+   {
+    "test": "CT pulmonary angiography",
+    "why": "Investigates suspected PE when imaging is indicated.",
+    "positive": "A pulmonary arterial intraluminal filling defect.",
+    "changes": "Confirms PE and guides hospital risk assessment and treatment; consider ventilation–perfusion scanning when appropriate."
+   },
+   {
+    "test": "FBC, creatinine/eGFR, liver function and coagulation tests",
+    "why": "Establishes baseline bleeding risk and anticoagulant suitability.",
+    "positive": "Anaemia, thrombocytopenia, renal impairment or abnormal liver function.",
+    "changes": "Abnormalities may alter treatment or require specialist input; normal results do not exclude VTE."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Dependent travel-related oedema",
+    "features": "Bilateral ankle swelling after prolonged sitting, often improving with elevation.",
+    "discriminator": "Symmetrical dependent swelling without focal calf tenderness.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Swelling improves with mobilisation and elevation.",
+    "management": "Elevate legs and mobilise; consider properly fitted compression if suitable.",
+    "disposition": "GP review in 24–48 hours if not resolving; reassess earlier if unilateral pain or breathlessness develops."
+   },
+   {
+    "tier": "common",
+    "condition": "Cellulitis",
+    "features": "Unilateral expanding warmth, erythema and tenderness, sometimes with fever or a skin entry point.",
+    "discriminator": "Inflamed skin with a portal of entry supports infection.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Tender, warm erythema of the affected skin.",
+    "management": "For uncomplicated non-purulent cellulitis, consider cefalexin 500 mg orally four times daily for 5 days, subject to allergy and local guidance.",
+    "disposition": "GP review within 48 hours; ED for systemic illness or rapid progression."
+   },
+   {
+    "tier": "common",
+    "condition": "Calf muscle strain or tear",
+    "features": "Sudden focal calf pain during exertion, sometimes followed by bruising.",
+    "discriminator": "Pain is reproduced by calf muscle contraction or stretch after a specific injury.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Focal muscle tenderness and pain with resisted plantar flexion.",
+    "management": "Relative rest, ice and gradual return to activity as tolerated.",
+    "disposition": "GP review within 1 week if not improving; earlier review for worsening swelling or pain."
+   },
+   {
+    "tier": "common",
+    "condition": "Ruptured Baker's cyst",
+    "features": "Posterior knee pain followed by acute calf swelling, sometimes with ankle bruising.",
+    "discriminator": "Known knee swelling or a crescent of bruising below the ankle.",
+    "tests": "Musculoskeletal ultrasound",
+    "expected": "Popliteal cyst with fluid tracking into the calf.",
+    "management": "Rest, elevation and analgesia as appropriate; address underlying knee disease.",
+    "disposition": "GP review within 1 week; urgent reassessment if symptoms progress."
+   },
+   {
+    "tier": "common",
+    "condition": "Chronic venous insufficiency",
+    "features": "Longstanding dependent swelling and heaviness with varicose veins or gaiter-area pigmentation.",
+    "discriminator": "Chronic venous skin changes and swelling that worsens through the day.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Dependent oedema with characteristic venous skin changes.",
+    "management": "Leg elevation, walking and compression when arterial supply is adequate.",
+    "disposition": "GP review within 2–4 weeks; refer for persistent ulceration or significant venous disease."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Superficial thrombophlebitis",
+    "features": "Localised linear redness and tenderness over a superficial vein.",
+    "discriminator": "A palpable tender, cord-like superficial vein.",
+    "tests": "Duplex venous ultrasound",
+    "expected": "Thrombus in a superficial vein, with its extent and proximity to the deep venous junction identified.",
+    "management": "Mobilise and provide analgesia; consider anticoagulation according to thrombus extent and junction proximity.",
+    "disposition": "Arrange prompt ultrasound and GP review; urgent specialist or ED assessment if extensive or near a deep venous junction."
+   },
+   {
+    "tier": "rare",
+    "condition": "Pelvic mass causing venous compression",
+    "features": "Progressive whole-leg swelling, sometimes with pelvic symptoms or weight loss.",
+    "discriminator": "Persistent proximal or whole-leg swelling suggests iliac venous obstruction.",
+    "tests": "Pelvic imaging, usually CT or MRI as directed by the assessing service",
+    "expected": "A pelvic mass compressing the iliac vein.",
+    "management": "Investigate the cause and treat confirmed thrombosis or compression with specialist input.",
+    "disposition": "Urgent specialist assessment; ED if rapidly progressive swelling or suspected acute DVT."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Deep vein thrombosis",
+    "features": "New unilateral leg swelling, deep venous tenderness or pitting oedema.",
+    "discriminator": "Calf circumference more than 3 cm greater than the other side supports DVT but is not diagnostic.",
+    "tests": "Clinical probability assessment, D-dimer when appropriate and compression ultrasound",
+    "expected": "Ultrasound shows a non-compressible deep vein containing thrombus.",
+    "management": "If confirmed and suitable, apixaban 10 mg orally twice daily for 7 days, then 5 mg twice daily; assess bleeding risk, renal function and interactions.",
+    "disposition": "Arrange same-day imaging where possible; discuss interim anticoagulation if imaging is delayed. Review within 48–72 hours and reassess treatment duration around 3 months."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pulmonary embolism",
+    "features": "New breathlessness, pleuritic chest pain, haemoptysis or syncope.",
+    "discriminator": "Acute respiratory or circulatory symptoms after a period of immobility.",
+    "tests": "PE probability assessment and CT pulmonary angiography when indicated",
+    "expected": "Pulmonary arterial filling defect on CT pulmonary angiography.",
+    "management": "Urgent hospital assessment and anticoagulation when appropriate; unstable PE requires emergency specialist management.",
+    "disposition": "ED now; call 000 for severe breathlessness, syncope or haemodynamic instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Phlegmasia cerulea dolens",
+    "features": "Massive painful leg swelling with cyanosis, potentially progressing to ischaemia.",
+    "discriminator": "A blue, tense, severely swollen limb; pulses can initially remain present.",
+    "tests": "Urgent venous duplex ultrasound",
+    "expected": "Extensive proximal venous thrombosis.",
+    "management": "Emergency anticoagulation and limb-salvage assessment by vascular specialists.",
+    "disposition": "Call 000 for immediate ED and vascular surgical assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Necrotising fasciitis",
+    "features": "Rapidly progressive severe soft-tissue pain, swelling and systemic illness; skin changes may initially be subtle.",
+    "discriminator": "Pain out of proportion or progression despite treatment.",
+    "tests": "Urgent surgical assessment; operative exploration when suspected",
+    "expected": "Necrotic fascia and tissue at exploration.",
+    "management": "Immediate surgical debridement and hospital intravenous antibiotics; do not delay surgery for imaging.",
+    "disposition": "Call 000 for immediate ED and surgical assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medication-induced oedema",
+    "features": "Gradual bilateral ankle swelling after starting or increasing a medicine such as amlodipine.",
+    "discriminator": "Temporal relationship to the medicine, often with dependent swelling.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Bilateral oedema associated with the medicine's use and improving after an appropriate change.",
+    "management": "Review the suspected medicine and consider dose reduction or an alternative with the prescriber.",
+    "disposition": "GP review within 1–2 weeks; reassess sooner for unilateral pain, breathlessness or progression."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "apixaban",
+    "dose": "10 mg twice daily for 7 days, then 5 mg twice daily",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "Initial treatment generally at least 3 months; individualise duration",
+    "adverse": "Bleeding, bruising, anaemia",
+    "contraindications": "Active major bleeding; avoid in pregnancy; assess severe renal or hepatic impairment and interacting medicines",
+    "monitoring": "Baseline FBC, renal and liver function; review bleeding, adherence and interactions within 48–72 hours",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "rivaroxaban",
+    "dose": "15 mg twice daily for 21 days, then 20 mg once daily with food",
+    "route": "oral",
+    "frequency": "Twice daily initially, then once daily",
+    "duration": "Initial treatment generally at least 3 months; individualise duration",
+    "adverse": "Bleeding, bruising, anaemia",
+    "contraindications": "Active major bleeding; avoid in pregnancy; assess severe renal or hepatic impairment and interacting medicines",
+    "monitoring": "Baseline FBC, renal and liver function; review bleeding, adherence and interactions within 48–72 hours",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "cefalexin",
+    "dose": "500 mg",
+    "route": "oral",
+    "frequency": "four times daily",
+    "duration": "5 days for uncomplicated non-purulent cellulitis, subject to clinical review",
+    "adverse": "Diarrhoea, nausea, rash",
+    "contraindications": "Serious immediate hypersensitivity to cefalexin; assess other beta-lactam allergy",
+    "monitoring": "Review spread, pain, fever and tolerance within 48 hours; adjust for renal impairment when appropriate",
+    "source": "Therapeutic Guidelines; Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe or sudden breathlessness, chest pain with collapse or fainting, or haemodynamic instability.",
+    "Call 000 for a rapidly swollen, blue, cold, numb or severely painful leg.",
+    "Seek emergency care for major bleeding, head injury while anticoagulated, or rapidly spreading infection with severe pain or systemic illness."
+   ],
+   "amber": [
+    "Arrange urgent same-day assessment for new unilateral leg swelling or pain, worsening swelling, or haemoptysis.",
+    "If imaging is delayed, contact the treating clinician the same day for a plan; do not simply wait without follow-up.",
+    "Seek prompt review for minor persistent bleeding, missed anticoagulant doses or treatment adverse effects."
+   ],
+   "green": [
+    "If symptoms settle and VTE has been appropriately excluded, mobilise and elevate the legs as needed.",
+    "Attend the planned review and seek reassessment if symptoms recur or do not improve."
+   ]
+  },
+  "pearls": [
+   "A positive D-dimer is not diagnostic of VTE; use a validated threshold in the context of clinical probability.",
+   "Normal oxygen saturation or a normal ECG does not exclude pulmonary embolism.",
+   "A negative proximal ultrasound may require repeat imaging according to the probability and local pathway; a negative whole-leg scan has a different follow-up pathway.",
+   "Pregnancy requires a separate diagnostic and treatment pathway; seek urgent obstetric or specialist advice and avoid direct oral anticoagulants.",
+   "Future travel prevention is individualised: encourage mobility and consider fitted compression for higher-risk travellers. Do not routinely use aspirin or a single-dose direct oral anticoagulant for travel prophylaxis.",
+   "Compression after DVT can help symptoms but is not routinely required for a fixed 6–12 months solely to prevent post-thrombotic syndrome."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Deep Vein Thrombosis (DVT), Pulmonary Embolism (PE)",
+   "clue": "Pregnancy and the postpartum period increase VTE risk. For suspected DVT, arrange urgent compression ultrasonography; do not rely on the standard Wells score.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman using oestrogen-containing contraception",
+   "ddx": "Deep Vein Thrombosis (DVT), Pulmonary Embolism (PE)",
+   "clue": "Ask about oestrogen use when assessing VTE risk; chest pain, breathlessness or syncope requires emergency assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Deep Vein Thrombosis (DVT), Chronic Venous Insufficiency, Congestive Heart Failure, Pelvic Malignancy",
+   "clue": "Unilateral swelling warrants DVT assessment; bilateral swelling with breathlessness or raised JVP suggests heart failure.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Sport or strenuous activity",
+   "ddx": "Musculoskeletal strain / Calf tear, Ruptured Baker's cyst",
+   "clue": "Sudden calf pain during activity suggests a tear, but assess for DVT if swelling or clot risk factors are present.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Injecting drug use",
+   "ddx": "Deep Vein Thrombosis (DVT), Cellulitis, Necrotising Fasciitis",
+   "clue": "Ask about injection sites; fever, spreading redness or pain out of proportion requires urgent assessment.",
+   "kind": "age-sex"
   }
  ]
 }

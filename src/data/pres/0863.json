@@ -257,7 +257,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Bactrim (TMP/SMX)",
+   "drug": "trimethoprim-sulfamethoxazole (TMP/SMX)",
    "class": "Sulfonamide/Antifolate",
    "indication": "Suspected MRSA infection",
    "dose": "160/800mg PO BD",
@@ -303,7 +303,7 @@
  ],
  "interactionAlerts": [
   "Flucloxacillin + Warfarin: May decrease INR (monitor closely).",
-  "Bactrim + Methotrexate: Risk of haematological toxicity.",
+  "trimethoprim-sulfamethoxazole + Methotrexate: Risk of haematological toxicity.",
   "Clindamycin: High risk of C. diff; advise patient to report diarrhoea immediately.",
   "NSAIDs + Post-op anticoagulants: Increased risk of haematoma."
  ],
@@ -319,6 +319,42 @@
   {
    "group": "Smokers",
    "advice": "Reduced tissue oxygenation impairs healing. Strongly encourage cessation."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess a red or painful surgical wound urgently, as infection can progress quickly and signs may be subtle. A temperature of 38°C or higher in an infant under 3 months requires urgent hospital assessment."
+  },
+  {
+   "group": "Children",
+   "advice": "Assess for spreading redness, discharge and increasing pain, including pain limiting movement near the wound. Involve a parent or guardian in consent and seek the child’s assent where appropriate."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer private discussion and assess the adolescent’s capacity to consent, particularly for wounds in sensitive areas. Ask about barriers to wound care and follow-up."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Consider pregnancy or breastfeeding when selecting antibiotics and analgesia, and check medicine safety for the individual patient. Do not delay treatment of a suspected serious wound infection."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care and, if the patient wishes, involve an Aboriginal and Torres Strait Islander health worker or practitioner. Discuss practical access to dressings, medicines and follow-up without making assumptions about the patient’s circumstances."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter for wound assessment, consent and treatment instructions rather than relying on family members. Check understanding of red flags and how to access follow-up care."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider early discussion with the surgical team and, with consent, secure sharing of wound photographs. Arrange a clear plan for dressings, review and urgent transfer if systemic illness or rapidly spreading infection develops."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and allow extra time for examination; involve a support person if the patient wishes. Reduced sensation or difficulty communicating pain may make wound deterioration less obvious."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask permission before examining sensitive surgical sites and use the patient’s preferred terms. If the wound follows gender-affirming surgery, discuss concerns with the treating surgical team with the patient’s consent and protect their privacy."
   }
  ],
  "patientEducation": [
@@ -572,5 +608,406 @@
    "ask": "\"Do you use any drugs by injection?\"",
    "reason": "Increases risk of atypical or resistant organisms and endocarditis seeding to wound."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Superficial SSI, Sepsis",
+   "clue": "Signs may be subtle; an infant under 3 months with temperature of 38°C or higher needs urgent hospital assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Sepsis, Deep SSI",
+   "clue": "Fever may be absent; new confusion or functional deterioration warrants urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Superficial SSI, Deep SSI, Organ space infection",
+   "clue": "After caesarean or other pelvic surgery, ask about pelvic pain and systemic symptoms and involve the treating obstetric team; check medicine safety without delaying urgent care.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is the pain rapidly worsening or much worse than the wound looks?",
+    "answers": [
+     {
+      "answer": "Yes, especially with spreading redness or discoloured skin",
+      "pointsTo": "Necrotising fasciitis",
+      "why": "Rapid progression and disproportionate pain are warning signs requiring immediate surgical assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is the wound leaking pus or clear fluid?",
+    "answers": [
+     {
+      "answer": "Pus",
+      "pointsTo": "Superficial SSI",
+      "why": "Purulent drainage supports infection; assess depth as well."
+     },
+     {
+      "answer": "Clear or straw-coloured fluid",
+      "pointsTo": "Seroma",
+      "why": "Sterile fluid can collect in the operative space."
+     }
+    ]
+   },
+   {
+    "q": "Has the wound opened, and can tissue be seen protruding?",
+    "answers": [
+     {
+      "answer": "The wound is gaping",
+      "pointsTo": "Wound dehiscence",
+      "why": "Separation may extend to the fascia and needs surgical assessment."
+     },
+     {
+      "answer": "Tissue or bowel is protruding",
+      "pointsTo": "Evisceration",
+      "why": "This is a surgical emergency."
+     }
+    ]
+   },
+   {
+    "q": "Is the area itchy and the same shape as the dressing?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Contact dermatitis",
+      "why": "A dressing-shaped itchy eruption suggests a contact reaction."
+     }
+    ]
+   },
+   {
+    "q": "Was mesh, a joint prosthesis or another implant inserted?",
+    "answers": [
+     {
+      "answer": "Yes, with new wound drainage or deep pain",
+      "pointsTo": "Prosthetic implant infection",
+      "why": "Implant infection may need surgical source control and prolonged targeted antibiotics."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Operation",
+    "q": "What operation did you have, when was it done, and was mesh, a prosthesis or other implant inserted?",
+    "why": "Establishes the operative space, timing and implant-related risks."
+   },
+   {
+    "area": "Course",
+    "q": "When did the redness or pain begin, and has it spread or worsened over hours or days?",
+    "why": "Rapid progression may indicate a serious infection."
+   },
+   {
+    "area": "Pain",
+    "q": "Where is the pain, how severe is it, and is it much worse than expected or spreading beyond the wound?",
+    "why": "Disproportionate or spreading pain is concerning for necrotising infection."
+   },
+   {
+    "area": "Discharge",
+    "q": "Is there any discharge, and is it clear, bloody, cloudy or foul-smelling? How much is there?",
+    "why": "Characterises possible seroma, bleeding or infection."
+   },
+   {
+    "area": "Opening",
+    "q": "Has the wound gaped, or can you see deeper tissue or anything protruding?",
+    "why": "Screens for dehiscence and evisceration."
+   },
+   {
+    "area": "Systemic symptoms",
+    "q": "Have you had fever, shivering, breathlessness, dizziness, confusion or a marked sense of being unwell?",
+    "why": "Identifies possible sepsis or shock."
+   },
+   {
+    "area": "Collection or bleeding",
+    "q": "Has a lump, tight swelling or bruising developed, and is it getting larger?",
+    "why": "Suggests a postoperative collection or expanding haematoma."
+   },
+   {
+    "area": "Skin reaction",
+    "q": "Is the area itchy or blistered, and does it match the tape, dressing or antiseptic application?",
+    "why": "Helps distinguish contact dermatitis from infection."
+   },
+   {
+    "area": "Deep or organ symptoms",
+    "q": "Do you have deep pain, abdominal pain, vomiting, urinary symptoms or other symptoms related to the operation?",
+    "why": "May point to a deep or organ-space complication."
+   },
+   {
+    "area": "Drains",
+    "q": "Do you have a drain, and has its output changed in amount, colour or smell?",
+    "why": "A change may indicate bleeding, infection or another operative complication."
+   },
+   {
+    "area": "Exposures and treatment",
+    "q": "What dressings, antiseptics or antibiotics have you used, and did symptoms change after starting them?",
+    "why": "Identifies contact triggers and prior antimicrobial exposure."
+   },
+   {
+    "area": "Risks and medicines",
+    "q": "Do you have diabetes, immune suppression or inflammatory bowel disease, or take steroids, anticoagulants or other immune-suppressing medicines?",
+    "why": "Changes the risks of infection, bleeding and inflammatory wound disease."
+   },
+   {
+    "area": "Function and access",
+    "q": "Is pain or the wound limiting movement or daily care, and can you contact your surgeon and return for review?",
+    "why": "Assesses impact and whether the follow-up plan is practical."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Wound specimen for microscopy, culture and susceptibility",
+    "why": "Sample purulent discharge after cleaning; deep tissue or aspirate is preferred when obtained during surgical source control.",
+    "positive": "A plausible pathogen grows with reported susceptibilities.",
+    "changes": "Helps narrow or change antibiotics; a superficial swab alone does not establish deep infection."
+   },
+   {
+    "test": "FBC, CRP, electrolytes, creatinine and blood glucose",
+    "why": "Assess inflammatory response, organ function and factors affecting treatment when infection is suspected.",
+    "positive": "Raised inflammatory markers, kidney dysfunction or hyperglycaemia may be present.",
+    "changes": "Guides severity assessment, treatment and monitoring; normal results do not exclude serious infection."
+   },
+   {
+    "test": "Blood cultures",
+    "why": "Obtain when sepsis or bacteraemia is suspected, ideally before antibiotics if this does not delay treatment.",
+    "positive": "Growth of a bloodstream pathogen.",
+    "changes": "Directs antimicrobial treatment and investigation for a source."
+   },
+   {
+    "test": "Wound ultrasound",
+    "why": "Assess an uncertain localised collection.",
+    "positive": "A fluid collection, sometimes with internal echoes.",
+    "changes": "Helps plan aspiration or drainage; imaging alone may not distinguish sterile from infected fluid."
+   },
+   {
+    "test": "CT of the operative region",
+    "why": "Assess suspected deep or organ-space infection after urgent surgical discussion.",
+    "positive": "A deep collection or other operative-space abnormality.",
+    "changes": "Helps plan source control; do not delay emergency surgery for imaging when necrotising infection is suspected."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Superficial SSI",
+    "features": "Increasing incisional pain, warmth, redness or purulent drainage involving skin and subcutaneous tissue.",
+    "discriminator": "Pus is more persuasive than mild redness alone; assess for deeper involvement.",
+    "tests": "Purulent wound specimen for culture and susceptibility.",
+    "expected": "Growth of a compatible pathogen; culture can be negative.",
+    "management": "Discuss wound opening or drainage with the surgical team if needed. For a mild non-MRSA infection with surrounding cellulitis, flucloxacillin 500 mg orally four times daily for 5–7 days when appropriate; tailor to cultures and operative site.",
+    "disposition": "GP review within 48 hours; earlier surgical review if worsening, deep involvement or an implant is suspected."
+   },
+   {
+    "tier": "common",
+    "condition": "Seroma",
+    "features": "Soft or fluctuant postoperative swelling, sometimes with clear straw-coloured drainage.",
+    "discriminator": "Often minimally tender without spreading erythema or systemic illness.",
+    "tests": "Ultrasound if the extent or diagnosis is uncertain.",
+    "expected": "Fluid collection at the operative site.",
+    "management": "Observe a small uncomplicated collection; discuss aspiration or drainage with the surgeon if large, symptomatic or threatening the wound.",
+    "disposition": "GP or surgical review within a few days; sooner for increasing pain, redness or fever."
+   },
+   {
+    "tier": "common",
+    "condition": "Haematoma",
+    "features": "Early postoperative swelling, bruising, pressure or bloody drainage.",
+    "discriminator": "Firm or tense discoloured swelling, particularly after bleeding or anticoagulant exposure.",
+    "tests": "FBC and ultrasound if significant or uncertain; coagulation testing as appropriate to anticoagulant use.",
+    "expected": "A collection compatible with blood; haemoglobin may fall with significant bleeding.",
+    "management": "Assess size and haemodynamic status; discuss anticoagulant management and possible evacuation with the surgical team.",
+    "disposition": "Same-day surgical review if expanding or tense; ED for haemodynamic instability or uncontrolled bleeding. Otherwise arrange GP or surgical review within 48 hours."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Deep SSI",
+    "features": "Increasing deep incisional pain, wound separation or deep purulent drainage, sometimes with fever.",
+    "discriminator": "Involves fascia or muscle rather than only skin and subcutaneous tissue.",
+    "tests": "Deep tissue or aspirate culture during surgical assessment; imaging if required.",
+    "expected": "Deep purulence or collection; tissue culture may identify a pathogen.",
+    "management": "Urgent surgical source control and empiric antibiotics directed by the surgical team and local guidance.",
+    "disposition": "Same-day surgical assessment; ED if systemically unwell or timely surgical review is unavailable."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Wound dehiscence",
+    "features": "Separation or gaping of the incision, sometimes after a sudden increase in drainage.",
+    "discriminator": "Determine whether separation is superficial or fascia may be involved; do not probe deeply in primary care.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Visible separation of wound edges; depth may require surgical assessment.",
+    "management": "Cover with a sterile dressing, minimise strain and contact the operating team; do not close an unassessed wound.",
+    "disposition": "Same-day surgical assessment if deep or uncertain; ED immediately if evisceration is suspected."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Organ space infection",
+    "features": "Deep operative-region pain, fever or organ-specific symptoms after surgery; the skin incision can look relatively normal.",
+    "discriminator": "Symptoms arise from the operated anatomical space rather than just the incision.",
+    "tests": "CT of the relevant operative region and cultures as directed by the surgical team.",
+    "expected": "An organ-space collection or other evidence of infection; aspirate may grow a pathogen.",
+    "management": "Urgent surgical assessment for drainage or other source control and appropriate empiric antibiotics.",
+    "disposition": "Same-day ED or surgical assessment; ambulance if seriously unwell."
+   },
+   {
+    "tier": "rare",
+    "condition": "Gas gangrene",
+    "features": "Rapidly progressive severe pain and swelling with skin discolouration, systemic toxicity and sometimes crepitus.",
+    "discriminator": "Myonecrosis and gas can develop rapidly; crepitus may be absent early.",
+    "tests": "Urgent operative assessment and deep tissue culture; do not delay surgery for imaging.",
+    "expected": "Necrotic muscle at surgery; tissue culture may identify clostridia.",
+    "management": "Emergency surgical debridement and immediate intravenous antibiotics under hospital guidance.",
+    "disposition": "Call 000 for immediate ED transfer and surgical management."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Necrotising fasciitis",
+    "features": "Rapidly worsening severe pain, spreading swelling or erythema, with possible dusky skin, bullae or systemic toxicity.",
+    "discriminator": "Pain out of proportion or progression beyond the visible wound is concerning; early skin findings can be subtle.",
+    "tests": "Immediate surgical assessment; operative exploration is definitive. Do not delay for imaging or biopsy.",
+    "expected": "Necrotic fascia and tissue at exploration.",
+    "management": "Immediate surgical debridement, resuscitation and broad intravenous antibiotics under hospital guidance.",
+    "disposition": "Call 000 for immediate ED transfer."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis",
+    "features": "Suspected infection with acute deterioration, confusion, hypotension, tachypnoea or other signs of organ dysfunction.",
+    "discriminator": "A normal temperature or low qSOFA score does not exclude sepsis.",
+    "tests": "Blood cultures, lactate, FBC and organ-function tests in emergency care; do not delay antibiotics.",
+    "expected": "Cultures may grow a pathogen; lactate or organ-function tests may be abnormal.",
+    "management": "Immediate resuscitation, prompt intravenous antibiotics and source control according to the hospital sepsis pathway.",
+    "disposition": "Call 000 for suspected sepsis with acute deterioration or shock."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Evisceration",
+    "features": "Wound opening with protrusion of internal tissue or bowel.",
+    "discriminator": "Visible protruding tissue through a postoperative wound is a surgical emergency.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Visible protrusion of internal tissue.",
+    "management": "Do not push tissue back. Cover with sterile saline-moistened dressings and minimise movement while awaiting ambulance transfer.",
+    "disposition": "Call 000 for immediate ED and surgical assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Prosthetic implant infection",
+    "features": "Persistent or new wound drainage, deep pain or a sinus near mesh or a prosthesis; fever may be absent.",
+    "discriminator": "A prosthesis or mesh is present in the operative field.",
+    "tests": "Surgical assessment with deep tissue or aspirate cultures; imaging as directed by the surgical team.",
+    "expected": "Deep specimens may grow a pathogen or imaging may show a collection around the implant.",
+    "management": "Discuss promptly with the operating surgeon; deep sampling and surgical source control may be needed, followed by targeted antibiotics.",
+    "disposition": "Same-day surgical discussion; ED if systemically unwell or rapidly worsening."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Suture reaction",
+    "features": "Small localised red bumps or minor discharge at individual stitch exit points.",
+    "discriminator": "Changes are centred on a suture rather than spreading across the wound.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Local inflammation centred on visible suture material.",
+    "management": "Discuss removal of exposed or retained suture with the surgical team if appropriate; keep the area clean.",
+    "disposition": "GP or surgical review within a few days; sooner if redness spreads or purulent drainage develops."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Contact dermatitis",
+    "features": "Itching, erythema and sometimes vesicles after a dressing, adhesive or antiseptic.",
+    "discriminator": "The eruption follows the contact area and itch predominates.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Eczematous changes in the distribution of the contact material.",
+    "management": "Remove the suspected trigger and use an alternative dressing; consider a topical corticosteroid on affected intact skin, avoiding the open wound.",
+    "disposition": "GP review within a few days; earlier if spreading pain, pus or systemic symptoms develop."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Pyoderma gangrenosum",
+    "features": "Rapidly painful postoperative ulceration with an undermined violaceous edge, sometimes associated with inflammatory bowel disease or inflammatory arthritis.",
+    "discriminator": "Ulceration may worsen after surgical trauma or debridement; infection can coexist.",
+    "tests": "Urgent dermatology assessment; biopsy and cultures may be used to exclude infection and other causes.",
+    "expected": "Biopsy may show neutrophilic inflammation but is not specific.",
+    "management": "Avoid further debridement until specialist assessment when clinically safe; dermatology directs immunosuppressive treatment after assessment for infection.",
+    "disposition": "Urgent same-day dermatology and surgical discussion; ED if rapidly progressive or systemically unwell."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Fat necrosis",
+    "features": "Firm postoperative lump or oily yellow drainage from injured subcutaneous fat.",
+    "discriminator": "Can mimic a collection or purulence, particularly after surgery involving substantial fat tissue.",
+    "tests": "Ultrasound if the diagnosis or presence of a collection is uncertain; surgical assessment if drainage is present.",
+    "expected": "Changes compatible with fat necrosis or a non-specific postoperative collection.",
+    "management": "Protect the wound and discuss persistent drainage or an uncertain mass with the surgical team; do not assume yellow drainage is sterile.",
+    "disposition": "Surgical or GP review within a few days; sooner for increasing pain, redness or fever."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "flucloxacillin",
+    "dose": "500 mg",
+    "route": "oral",
+    "frequency": "four times daily",
+    "duration": "5–7 days",
+    "adverse": "Nausea, diarrhoea, rash; rare cholestatic hepatitis.",
+    "contraindications": "Penicillin hypersensitivity or previous flucloxacillin-associated hepatitis.",
+    "monitoring": "Review the wound within 48 hours and adjust to culture results and clinical response.",
+    "source": "Existing sheet; check current Therapeutic Guidelines and local antimicrobial guidance."
+   },
+   {
+    "drug": "paracetamol",
+    "dose": "1 g",
+    "route": "oral",
+    "frequency": "up to four times daily",
+    "duration": "Short term as needed",
+    "adverse": "Liver injury with overdose.",
+    "contraindications": "Hypersensitivity; use requires caution with liver disease or low body weight.",
+    "monitoring": "Keep total adult dose at or below 4 g in 24 hours; use an individualised lower dose where appropriate.",
+    "source": "Australian Medicines Handbook."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, new confusion, severe breathlessness, shock, rapidly progressive severe pain or discoloured skin, uncontrolled bleeding, or tissue protruding from the wound.",
+    "Do not delay emergency transfer while awaiting tests or imaging."
+   ],
+   "amber": [
+    "Seek same-day surgical or ED assessment for increasing deep pain, spreading redness, new pus, a rapidly enlarging swelling, wound opening or fever.",
+    "Contact the surgical team promptly for new drainage or pain around an implant."
+   ],
+   "green": [
+    "Follow the surgical dressing instructions and wash hands before and after wound care.",
+    "Attend the arranged review, usually within 48 hours for a treated superficial infection; seek earlier help if deterioration occurs."
+   ]
+  },
+  "pearls": [
+   "Mild postoperative redness alone does not establish an SSI; assess trajectory, drainage, depth and systemic state.",
+   "A low qSOFA score or normal inflammatory markers cannot rule out sepsis or necrotising infection.",
+   "Drainage and surgical source control may be needed; antibiotics alone do not reliably treat a deep collection.",
+   "Antibiotic choice depends on the operative site, likely organisms, allergy, culture results and local guidance; flucloxacillin is not suitable for every SSI."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Superficial SSI, Sepsis",
+    "clue": "Signs may be subtle; an infant under 3 months with temperature of 38°C or higher needs urgent hospital assessment."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Sepsis, Deep SSI",
+    "clue": "Fever may be absent; new confusion or functional deterioration warrants urgent assessment."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Superficial SSI, Deep SSI, Organ space infection",
+    "clue": "After caesarean or other pelvic surgery, ask about pelvic pain and systemic symptoms and involve the treating obstetric team; check medicine safety without delaying urgent care."
+   }
+  ]
+ }
 }

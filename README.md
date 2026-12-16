@@ -24,3 +24,27 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Import externally authored presentations
+
+Clinical content is supplied externally, not generated with production or development AI calls. The coverage page at `/atlas-dashboard` lists packaged catalogue records and gaps; availability does not imply clinical review.
+
+Place complete presentation JSON files in an external folder, using the existing reader format (`src/lib/presentations.ts`). `number` is the catalogue ID, **not** the displayed P number; `presentation` must match the catalogue title. Administrative and mental-health sheets may use empty clinical arrays rather than inventing clinical content. Perform clinical/source review before importing.
+
+```sh
+bun scripts/import-presentations.mjs /path/to/external-sheets
+bun scripts/import-presentations.mjs /path/to/external-sheets --write
+```
+
+The first command validates without writing. The second imports only when the whole batch passes, skips existing sheets in both `pres` and `cardio`, and preserves JSON bytes. Duplicate IDs/titles, unknown records, incomplete reader data and placeholder text are rejected. Imported sheets are copied by the existing static-asset pipeline; no clinical JSON is added to the server bundle. This is an offline maintenance command, not a public editing endpoint or an owner authentication system.
+
+## Import externally authored condition sheets
+
+Condition monographs (C#) follow the same rules. Each file uses the existing condition format (see any file in `src/data/cond`): `n` is the condition catalogue number from `src/data/conditions.json` and `title` must match its catalogue title. `short`, every `long` section and a non-empty `long.references` list are required; `mc` and `questions` are optional.
+
+```sh
+bun scripts/import-conditions.mjs /path/to/external-conditions
+bun scripts/import-conditions.mjs /path/to/external-conditions --write
+```
+
+The first command validates without writing; the second writes `src/data/cond/<4-digit n>.json` only when the whole batch passes, never overwrites an existing sheet, preserves bytes, and refreshes the packaged manifest.

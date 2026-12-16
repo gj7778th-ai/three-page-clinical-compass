@@ -53,22 +53,22 @@
    {
     "letter": "M",
     "label": "Medications",
-    "question": "What medications are you currently taking? Include prescriptions, OTC, and supplements."
+    "detail": "What medications are you currently taking? Include prescriptions, OTC, and supplements."
    },
    {
     "letter": "E",
     "label": "Effectiveness",
-    "question": "How well do you feel your medications are working? Any side effects?"
+    "detail": "How well do you feel your medications are working? Any side effects?"
    },
    {
     "letter": "D",
     "label": "Dosage",
-    "question": "Are you taking your medications as prescribed? Any missed doses?"
+    "detail": "Are you taking your medications as prescribed? Any missed doses?"
    },
    {
     "letter": "S",
     "label": "Support",
-    "question": "Do you have someone to help you manage your medications?"
+    "detail": "Do you have someone to help you manage your medications?"
    }
   ]
  },
@@ -212,7 +212,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Metformin (Diabex)",
+   "drug": "Metformin (metformin)",
    "class": "Biguanide",
    "indication": "Type 2 Diabetes",
    "dose": "500mg daily, increase to 2g daily.",
@@ -232,7 +232,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Sertraline (Zoloft)",
+   "drug": "Sertraline (sertraline)",
    "class": "SSRI",
    "indication": "Depression",
    "dose": "50-200mg daily.",
@@ -242,7 +242,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Gabapentin (Neurontin)",
+   "drug": "Gabapentin (gabapentin)",
    "class": "Anticonvulsant",
    "indication": "Neuropathic pain",
    "dose": "300-1800mg daily in divided doses.",
@@ -268,6 +268,38 @@
   {
    "group": "Indigenous Australians",
    "advice": "Higher prevalence of chronic diseases; tailor medication management accordingly."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Review medicines with the parent or guardian and relevant paediatric specialists, accounting for changing weight and development. Agree on monitoring and follow-up before reducing medicines used for ongoing conditions."
+  },
+  {
+   "group": "Children",
+   "advice": "Include the child and their parent or guardian in an age-appropriate review, checking current weight-based doses and the continuing need for each medicine. Coordinate changes with treating specialists and the family."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer confidential discussion and assess the young person's capacity to participate in decisions, while involving parents or carers as appropriate. Ask about adherence, treatment burden and transition from paediatric to adult care."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer a culturally safe review that respects the person's priorities and includes family or an Aboriginal and Torres Strait Islander health worker if they wish. Discuss practical barriers to obtaining medicines and arranging follow-up without making assumptions about the person."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and use translated information where available. Ask about medicines obtained overseas, traditional remedies and any difficulties understanding or accessing the regimen."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider local pharmacy supply, travel and specialist access when planning changes. Arrange feasible monitoring and follow-up, including telehealth or local health services where appropriate."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and offer supported decision-making, involving a chosen supporter or carer with the person's consent. Check whether packaging, administration or monitoring adds to treatment burden; do not assume lack of decision-making capacity."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Provide a confidential, non-judgemental review and ask about all relevant medicines, including any hormone therapy, without assuming the person's needs. Coordinate changes with their treating clinician and avoid stopping gender-affirming treatment solely because it contributes to the medicine count."
   }
  ],
  "patientEducation": [
@@ -493,5 +525,362 @@
   "model": "gpt-4o-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Polypharmacy-related adverse effects, Medication-induced cognitive impairment, Renal Impairment",
+   "clue": "Ask about falls and recent cognitive change; compare renal function with baseline and review sedating and anticholinergic medicines.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Polypharmacy-related adverse effects, Chronic disease exacerbation due to inappropriate medication",
+   "clue": "Check pregnancy status and medicine-specific pregnancy or breastfeeding risks; coordinate changes promptly without abruptly stopping essential treatment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Drug-drug interactions, Medication non-adherence",
+   "clue": "Ask about medicines obtained overseas and traditional remedies; offer a professional interpreter and reconcile products and doses.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which medicines or activities are most burdensome, and what would you most like to change?",
+    "answers": [
+     {
+      "answer": "Too many doses or monitoring appointments",
+      "pointsTo": "Treatment burden",
+      "why": "The schedule may be simplified without necessarily stopping a beneficial medicine."
+     },
+     {
+      "answer": "A particular medicine seems to cause symptoms",
+      "pointsTo": "Polypharmacy-related adverse effects",
+      "why": "The timing and effect of a supervised change can help assess causality."
+     }
+    ]
+   },
+   {
+    "q": "Have you missed, altered or stopped any doses?",
+    "answers": [
+     {
+      "answer": "Yes, because the regimen is difficult to manage",
+      "pointsTo": "Medication non-adherence",
+      "why": "Practical barriers can guide a plan that fits the patient’s routine."
+     },
+     {
+      "answer": "Yes, and the underlying condition has worsened",
+      "pointsTo": "Chronic disease exacerbation due to inappropriate medication",
+      "why": "A missed or ineffective treatment may contribute to loss of disease control."
+     }
+    ]
+   },
+   {
+    "q": "Did a new symptom begin after a medicine was started or its dose changed?",
+    "answers": [
+     {
+      "answer": "Yes, after another medicine was added",
+      "pointsTo": "Drug-drug interactions",
+      "why": "The combination and timing may identify a clinically important interaction."
+     },
+     {
+      "answer": "Confusion or drowsiness followed a sedating medicine",
+      "pointsTo": "Medication-induced cognitive impairment",
+      "why": "A reversible medicine effect may resemble cognitive decline."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Medication reconciliation using the patient’s medicines, dispensing records and other prescriber lists",
+    "why": "Identify what is actually taken, including non-prescription products, indications and recent changes.",
+    "positive": "A duplicate, discontinued medicine still taken, undocumented product or dose discrepancy.",
+    "changes": "Clarify discrepancies with the patient and prescribers before agreeing on changes."
+   },
+   {
+    "test": "Seated and standing blood pressure and pulse when dizziness or falls are reported",
+    "why": "Assess a possible cardiovascular medicine effect.",
+    "positive": "A symptomatic postural blood pressure fall or bradycardia.",
+    "changes": "Review relevant medicines and assess urgency according to symptoms and observations."
+   },
+   {
+    "test": "Creatinine, eGFR and electrolytes when renal risk or relevant medicines are present",
+    "why": "Detect renal impairment or electrolyte disturbance and guide medicine dosing.",
+    "positive": "Creatinine increased from baseline, reduced eGFR or abnormal potassium.",
+    "changes": "Review nephrotoxic and renally cleared medicines; arrange urgent assessment for significant acute abnormalities."
+   },
+   {
+    "test": "Full blood count when bleeding or anaemia is suspected",
+    "why": "Assess the impact of possible gastrointestinal blood loss.",
+    "positive": "Low haemoglobin or a fall from baseline.",
+    "changes": "Assess bleeding urgency and arrange investigation of the source."
+   },
+   {
+    "test": "Targeted cognitive assessment when a persistent change is reported",
+    "why": "Document the pattern and severity while investigating possible medicine effects and other causes.",
+    "positive": "Impaired performance compared with expected function or previous assessment.",
+    "changes": "Review sedating and anticholinergic medicines and investigate persistent impairment; a score alone does not establish its cause."
+   },
+   {
+    "test": "Condition-specific measures such as blood pressure, glucose or HbA1c",
+    "why": "Establish control before and after changing treatment.",
+    "positive": "A reading outside the patient’s agreed target or a deterioration from baseline.",
+    "changes": "Reassess the implicated treatment and follow-up plan rather than deprescribing solely by medicine count."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Polypharmacy-related adverse effects",
+    "features": "Dizziness, sedation or falls beginning after a medicine or dose increase.",
+    "discriminator": "The symptom follows exposure to a medicine with a plausible adverse effect.",
+    "tests": "Clinical assessment including observations and a medication timeline.",
+    "expected": "A plausible temporal relationship; postural symptoms may coincide with a blood pressure fall.",
+    "management": "Agree on a trial dose reduction, substitution or withdrawal of the suspected medicine where safe; taper medicines that cause withdrawal.",
+    "disposition": "GP review within 1–2 weeks after a change, earlier for worsening symptoms."
+   },
+   {
+    "tier": "common",
+    "condition": "Medication non-adherence",
+    "features": "Missed or altered doses associated with cost, complex schedules, swallowing difficulty or unwanted effects.",
+    "discriminator": "The patient’s account or dispensing history differs from the intended regimen.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A specific mismatch between prescribed and actual use.",
+    "management": "Ask without judgement, simplify the agreed regimen and consider a dose administration aid or pharmacist support.",
+    "disposition": "GP or pharmacist review within 1–2 weeks to check whether the plan is workable."
+   },
+   {
+    "tier": "common",
+    "condition": "Drug-drug interactions",
+    "features": "A new adverse effect after a second medicine or supplement is added.",
+    "discriminator": "A known interacting combination with a matching time course, such as increased bleeding risk with an SSRI and an NSAID.",
+    "tests": "Medication reconciliation and interaction assessment; targeted tests according to the suspected effect.",
+    "expected": "A clinically relevant combination and a plausible associated symptom or abnormal result.",
+    "management": "Review necessity and alternatives for the interacting products; avoid or adjust the combination with the relevant prescribers.",
+    "disposition": "GP review within days; same-day assessment if significant symptoms or bleeding."
+   },
+   {
+    "tier": "common",
+    "condition": "Chronic disease exacerbation due to inappropriate medication",
+    "features": "Return of disease-specific symptoms after an effective treatment is missed, reduced or stopped.",
+    "discriminator": "Deterioration follows a change in treatment for the affected condition.",
+    "tests": "Disease-specific assessment, such as blood pressure or glucose measurement.",
+    "expected": "Worsening from the patient’s baseline or outside their agreed target.",
+    "management": "Assess the exacerbation and restore or adjust indicated treatment with the patient and relevant prescriber.",
+    "disposition": "GP review within days; ED for severe symptoms or unstable observations."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Gastrointestinal complications from polypharmacy",
+    "features": "Melaena, haematemesis or anaemia in a patient taking a medicine associated with gastrointestinal bleeding.",
+    "discriminator": "Black tarry stool or vomiting blood suggests gastrointestinal haemorrhage.",
+    "tests": "Full blood count and clinical assessment; endoscopy according to urgency and specialist advice.",
+    "expected": "Low or falling haemoglobin may be present; endoscopy may identify a bleeding lesion.",
+    "management": "Stop an implicated NSAID and assess bleeding severity; arrange emergency resuscitation and hospital management for active or significant bleeding.",
+    "disposition": "ED immediately for haematemesis, melaena with symptoms, syncope or instability; otherwise urgent same-day assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Serotonin syndrome from multiple serotonergic agents",
+    "features": "Agitation, sweating, tremor and diarrhoea after a serotonergic medicine is added or increased.",
+    "discriminator": "Inducible or spontaneous clonus and hyperreflexia, particularly with hyperthermia.",
+    "tests": "Clinical diagnosis; temperature, observations and targeted blood tests assess severity and complications.",
+    "expected": "Clonus and hyperreflexia; creatine kinase or creatinine may rise in severe illness.",
+    "management": "Stop serotonergic agents, provide supportive care and arrange urgent hospital treatment.",
+    "disposition": "Emergency transfer to ED; call 000 for hyperthermia, marked agitation or instability."
+   },
+   {
+    "tier": "rare",
+    "condition": "Neuroleptic malignant syndrome from antipsychotic polypharmacy",
+    "features": "Fever, altered mental state and generalised rigidity after dopamine-blocking treatment.",
+    "discriminator": "Severe sustained rigidity with autonomic instability after exposure to an antipsychotic.",
+    "tests": "Clinical assessment, creatine kinase, renal function and electrolytes.",
+    "expected": "Markedly raised creatine kinase is common; renal impairment or electrolyte abnormalities may occur.",
+    "management": "Stop the suspected dopamine-blocking medicine and arrange urgent hospital supportive and specialist care.",
+    "disposition": "Call 000 for emergency transfer to ED."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Severe allergic reactions",
+    "features": "Rapid onset of breathing difficulty, persistent dizziness or collapse after a medicine; skin changes may be absent.",
+    "discriminator": "Airway, breathing or circulatory compromise after exposure suggests anaphylaxis.",
+    "tests": "Clinical diagnosis – no routine investigations required before treatment.",
+    "expected": "Acute airway, breathing or circulatory compromise, with or without skin features.",
+    "management": "Stop exposure, call 000, lay the patient flat unless breathing requires sitting, and give intramuscular adrenaline immediately; repeat after 5 minutes if needed.",
+    "disposition": "Ambulance transfer to ED even if symptoms improve; arrange allergy follow-up."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Severe Drug Interaction",
+    "features": "Marked sedation, slow breathing or unresponsiveness after combined opioid and benzodiazepine exposure.",
+    "discriminator": "Respiratory depression in the setting of combined central nervous system depressants.",
+    "tests": "Immediate respiratory rate, oxygen saturation and conscious-state assessment.",
+    "expected": "Reduced respiratory rate and level of consciousness; oxygen saturation may be low.",
+    "management": "Call 000, support airway and breathing, and administer naloxone if available and opioid toxicity is suspected.",
+    "disposition": "Emergency ambulance transfer to ED, including after response to naloxone."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Renal Impairment",
+    "features": "Reduced urine output, dehydration or illness after nephrotoxic treatment; may be asymptomatic.",
+    "discriminator": "Creatinine rises from baseline in a patient exposed to a plausible renal insult, such as an NSAID during dehydration.",
+    "tests": "Creatinine, eGFR, electrolytes and urinalysis.",
+    "expected": "A rise in creatinine from baseline, sometimes with hyperkalaemia.",
+    "management": "Stop an implicated NSAID, assess volume status and review renally cleared medicines; manage acute kidney injury and potassium abnormalities according to severity.",
+    "disposition": "Same-day assessment for suspected acute kidney injury; ED for significant oliguria, severe hyperkalaemia or systemic illness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medication-induced cognitive impairment",
+    "features": "New forgetfulness, slowed thinking or daytime drowsiness after a sedating or anticholinergic medicine.",
+    "discriminator": "Change follows medicine initiation or escalation and may improve after a supervised reduction.",
+    "tests": "Medication timeline and targeted cognitive assessment.",
+    "expected": "Impaired attention or cognition with a plausible temporal relationship to medicine exposure.",
+    "management": "Review and, where safe, gradually reduce the suspected medicine; investigate other causes if impairment persists.",
+    "disposition": "GP review within 1–2 weeks; same-day assessment for acute confusion."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Depression",
+    "features": "Persistent low mood or loss of interest, sleep disturbance and reduced motivation affecting medicine use.",
+    "discriminator": "Low mood or anhedonia persists beyond the immediate timing of a suspected medicine effect.",
+    "tests": "Clinical mental health and suicide risk assessment.",
+    "expected": "Persistent depressive symptoms with functional impact.",
+    "management": "Agree on psychological and social supports and review existing treatment; taper antidepressants when stopping rather than abruptly discontinuing them.",
+    "disposition": "GP review within 1–2 weeks; urgent mental health assessment for suicidal intent or inability to remain safe."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "adrenaline",
+    "dose": "0.5 mg of 1 mg/mL solution for an adult; paediatric dose is weight-dependent",
+    "route": "intramuscular, into outer mid-thigh",
+    "frequency": "Repeat after 5 minutes if anaphylaxis persists",
+    "duration": "Emergency treatment pending ambulance and hospital assessment",
+    "adverse": "Transient palpitations, tremor and anxiety",
+    "contraindications": "No absolute contraindication in anaphylaxis",
+    "monitoring": "Airway, breathing, circulation and response; do not delay treatment",
+    "source": "ASCIA acute management of anaphylaxis guidelines"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for breathing difficulty, collapse, severe allergic symptoms, markedly reduced consciousness or suspected overdose.",
+    "Seek emergency care for vomiting blood, significant black tarry stools, severe rigidity with fever, or clonus with fever and agitation."
+   ],
+   "amber": [
+    "Seek same-day assessment for acute confusion, fainting, markedly reduced urine output, worsening dizziness or suspected significant medicine harm.",
+    "Contact the GP promptly if symptoms recur or withdrawal effects develop after a medicine change."
+   ],
+   "green": [
+    "Keep an updated list of medicines and the agreed change and monitoring plan.",
+    "Do not stop long-term medicines abruptly without an agreed plan; attend the scheduled review."
+   ]
+  },
+  "pearls": [
+   "Medicine count alone is not a reason to stop treatment: match each medicine to its indication, benefit, harm and the patient’s goals.",
+   "Reconcile prescription, non-prescription, complementary and overseas medicines, including what is actually taken.",
+   "Change one medicine at a time where practical, document the taper and monitoring plan, and communicate it to the pharmacy and other prescribers.",
+   "Consider a pharmacist home medicines review when eligible and useful; check for beneficial treatments that have been omitted as well as medicines that may be stopped.",
+   "Metformin management around iodinated contrast depends on kidney function, acute kidney injury and the procedure; follow current local radiology guidance rather than routinely withholding it for every scan."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Polypharmacy-related adverse effects, Medication-induced cognitive impairment, Renal Impairment",
+    "clue": "Ask about falls and recent cognitive change; compare renal function with baseline and review sedating and anticholinergic medicines."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Polypharmacy-related adverse effects, Chronic disease exacerbation due to inappropriate medication",
+    "clue": "Check pregnancy status and medicine-specific pregnancy or breastfeeding risks; coordinate changes promptly without abruptly stopping essential treatment."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Drug-drug interactions, Medication non-adherence",
+    "clue": "Ask about medicines obtained overseas and traditional remedies; offer a professional interpreter and reconcile products and doses."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Goals",
+    "q": "What feels most burdensome about your treatment, and what would you most like to change?",
+    "why": "Sets a shared goal for the review."
+   },
+   {
+    "area": "Complete list",
+    "q": "Can you show me every prescription, pharmacy, vitamin, herbal or overseas product you take, including occasional medicines?",
+    "why": "Identifies the actual regimen and potential interactions."
+   },
+   {
+    "area": "Indications",
+    "q": "What do you understand each medicine is for, and which ones seem to help?",
+    "why": "Identifies uncertain indications and perceived benefits."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did the treatment burden or any troublesome symptoms begin, and has it changed over time?",
+    "why": "Links problems to treatment changes or illness progression."
+   },
+   {
+    "area": "Character",
+    "q": "What exactly happens when you feel unwell—for example dizziness, sleepiness, nausea or difficulty thinking?",
+    "why": "Characterises a possible medicine effect."
+   },
+   {
+    "area": "Timing and triggers",
+    "q": "Do symptoms follow a dose, standing up, a new medicine or an increase in dose?",
+    "why": "Helps identify a plausible cause and modifiable trigger."
+   },
+   {
+    "area": "Actual use",
+    "q": "Walk me through yesterday’s doses. Have you missed, changed or stopped anything, and what made that happen?",
+    "why": "Reveals discrepancies and practical barriers without blame."
+   },
+   {
+    "area": "Prescribers and supply",
+    "q": "Which doctors, clinics and pharmacies supply your medicines, and have there been recent hospital or specialist changes?",
+    "why": "Supports reconciliation and coordination."
+   },
+   {
+    "area": "Serious symptoms",
+    "q": "Have you had fainting, trouble breathing, facial or throat swelling, vomiting blood or black tarry stools?",
+    "why": "Identifies potentially urgent adverse effects."
+   },
+   {
+    "area": "Neurological and autonomic symptoms",
+    "q": "Have you developed new confusion, marked drowsiness, fever, sweating, shaking, muscle stiffness or jerking?",
+    "why": "Screens for serious toxicity and medication-related cognitive change."
+   },
+   {
+    "area": "Disease control",
+    "q": "Have symptoms of the conditions being treated returned or worsened since any dose was missed or changed?",
+    "why": "Detects loss of benefit or withdrawal."
+   },
+   {
+    "area": "Daily impact and support",
+    "q": "How do dosing, swallowing, packaging, costs and appointments affect your day, and who helps if you want support?",
+    "why": "Identifies practical ways to reduce burden."
+   },
+   {
+    "area": "Exposures",
+    "q": "How much alcohol do you drink, and do you use recreational drugs or medicines borrowed from someone else?",
+    "why": "Identifies exposures that can increase sedation or interact with treatment."
+   },
+   {
+    "area": "Previous changes and preferences",
+    "q": "Have you tried reducing a medicine before; what happened, and are there medicines you particularly want to keep or change?",
+    "why": "Guides a feasible, individualised deprescribing plan."
+   }
+  ]
  }
 }

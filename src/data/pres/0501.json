@@ -330,7 +330,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Codeine/Paracetamol (Panadeine Forte)",
+   "drug": "Codeine/Paracetamol (paracetamol-codeine)",
    "class": "Opioid Combination",
    "indication": "Severe acute pain (short term only)",
    "dose": "500/30mg 1-2 tabs PO QID PRN.",
@@ -374,6 +374,30 @@
   {
    "group": "Apprentices / Young Workers",
    "advice": "Often lack safety training. High risk of traumatic injury. Focus on education and preventing recurrence."
+  },
+  {
+   "group": "Children",
+   "advice": "For children injured while working, including on family farms, assess for growth-plate injury and safeguarding concerns. Obtain consent appropriate to the child’s capacity and follow state or territory reporting requirements."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess injury severity and growth-plate involvement, and discuss workplace safety and restrictions on hazardous duties. Consider the adolescent’s capacity to consent and offer confidential discussion where appropriate."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Consider pregnancy-related workplace risks and arrange suitable duty modifications; assess abdominal trauma or reduced fetal movements urgently. Review analgesic safety for pregnancy or breastfeeding, avoiding NSAIDs from 20 weeks of pregnancy unless specifically advised."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange urgent transfer when serious injury is suspected, recognising longer retrieval times. Use telehealth and local rehabilitation services where available, and help the patient navigate the relevant workers’ compensation scheme."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Assess the injury against the person’s usual function and provide accessible communication and examination. Discuss reasonable workplace adjustments and rehabilitation goals with the patient, sharing information with the employer only with appropriate consent."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Consider workplace harassment or discrimination when assessing a psychological injury, and use the patient’s affirmed name and pronouns. Protect confidentiality when communicating with employers or insurers, including information about sexuality or gender identity."
   }
  ],
  "patientEducation": [
@@ -467,9 +491,15 @@
    {
     "sign": "Positive Straight Leg Raise (SLR) <45 deg",
     "suggests": "Nerve root compression / Radiculopathy",
+    "legacyAccuracy": {
+     "sn": "Sn 92%",
+     "sp": "Sp 28%",
+     "lr": "LR- 0.2"
+    },
     "sn": "Sn 92%",
     "sp": "Sp 28%",
-    "lr": "LR- 0.2"
+    "source": "https://pubmed.ncbi.nlm.nih.gov/20166095/",
+    "context": "Lumbar disc herniation in surgical populations (van der Windt, Cochrane 2010)"
    },
    {
     "sign": "Phalen's / Tinel's sign",
@@ -632,6 +662,387 @@
    "topic": "Self-Medication",
    "ask": "'Are you using any other substances to help cope with the stress or pain of this injury?'",
    "why": "Identifies maladaptive coping strategies that hinder rehabilitation and return-to-work."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Incident",
+    "q": "When and where did the injury occur, and what were you doing immediately beforehand?",
+    "why": "Establishes the timeline and work context."
+   },
+   {
+    "area": "Mechanism",
+    "q": "Was there a fall, lift, twist, impact, crush, wound or exposure? What force and body position were involved?",
+    "why": "Guides examination and identifies serious injury mechanisms."
+   },
+   {
+    "area": "Onset and course",
+    "q": "Did symptoms begin immediately or develop over time? Are they improving, stable or worsening?",
+    "why": "Distinguishes acute injury from cumulative or progressive problems."
+   },
+   {
+    "area": "Symptoms",
+    "q": "Where are the symptoms, what do they feel like, and do they spread or cause numbness or weakness?",
+    "why": "Helps localise tissue and nerve involvement."
+   },
+   {
+    "area": "Triggers",
+    "q": "Which movements or tasks aggravate symptoms, and what relieves them? Do symptoms change on days away from work?",
+    "why": "Identifies functional triggers and possible work association."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Have you developed leg weakness, numbness around the saddle area, difficulty passing urine or loss of bladder or bowel control?",
+    "why": "Screens for possible cauda equina syndrome."
+   },
+   {
+    "area": "Other urgent features",
+    "q": "Was there loss of consciousness, severe bleeding, deformity, inability to bear weight, chest tightness or breathing difficulty?",
+    "why": "Identifies injuries requiring urgent assessment."
+   },
+   {
+    "area": "Exposure",
+    "q": "Were chemicals, dust, fumes, vibration, noise or blood involved? What substance, duration and protective equipment were involved?",
+    "why": "Identifies exposure-specific assessment and first aid needs."
+   },
+   {
+    "area": "Work demands",
+    "q": "What are your usual duties, hours, lifting requirements, repetitive tasks and safety-critical activities?",
+    "why": "Informs a practical capacity assessment."
+   },
+   {
+    "area": "Function",
+    "q": "What can you currently manage at work and home, and which tasks or hours are not yet safe?",
+    "why": "Supports individualised suitable duties."
+   },
+   {
+    "area": "Previous health",
+    "q": "Have you previously had symptoms or injuries in this area, relevant medical conditions or treatment?",
+    "why": "Establishes baseline function and alternative contributors."
+   },
+   {
+    "area": "Treatment and substances",
+    "q": "What medicines, first aid or other treatments have you tried? Are alcohol or other substances being used to cope?",
+    "why": "Identifies treatment response, interactions and safety risks."
+   },
+   {
+    "area": "Psychological wellbeing",
+    "q": "How has the injury or workplace situation affected sleep, mood and safety? Have you had thoughts of harming yourself?",
+    "why": "Identifies distress and immediate risk."
+   },
+   {
+    "area": "Return to work and communication",
+    "q": "What are your recovery goals and concerns about returning? What suitable duties are available, and whom may we contact with your consent?",
+    "why": "Plans safe rehabilitation and respects confidentiality."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Did back pain start with lifting, and is there pain below the knee or progressive weakness?",
+    "answers": [
+     {
+      "answer": "Local back pain without neurological symptoms",
+      "pointsTo": "Non-specific low back pain",
+      "why": "Mechanical pain without a characteristic nerve-root pattern is common."
+     },
+     {
+      "answer": "Radiating leg pain with dermatomal sensory change or weakness",
+      "pointsTo": "Lumbar disc herniation with radiculopathy",
+      "why": "A concordant nerve-root pattern supports radiculopathy."
+     }
+    ]
+   },
+   {
+    "q": "Is there new saddle numbness, urinary retention or loss of bowel or bladder control?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible cauda equina syndrome",
+      "why": "Requires immediate emergency assessment and urgent MRI."
+     }
+    ]
+   },
+   {
+    "q": "Is breathlessness or wheeze worse at work and better away from exposure?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Occupational asthma",
+      "why": "A work-related pattern warrants objective testing and exposure assessment."
+     }
+    ]
+   },
+   {
+    "q": "After the injury, has pain become disproportionate with colour, temperature or sweating changes?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Complex regional pain syndrome",
+      "why": "Regional pain with autonomic and sensory changes warrants early assessment."
+     }
+    ]
+   },
+   {
+    "q": "Has low mood or loss of interest persisted beyond the immediate work situation?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Depression",
+      "why": "A depressive episode can coexist with injury and affect function."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Plain X-ray of the injured region",
+    "why": "Focal bony tenderness, deformity or inability to bear weight raises suspicion of fracture.",
+    "positive": "A fracture line, cortical disruption or displacement.",
+    "changes": "Immobilise and arrange urgent fracture-specific care."
+   },
+   {
+    "test": "Urgent lumbar MRI",
+    "why": "Suspected cauda equina syndrome requires emergency imaging.",
+    "positive": "Compression of cauda equina nerve roots.",
+    "changes": "Urgent spinal surgical assessment; do not delay ED transfer to arrange outpatient imaging."
+   },
+   {
+    "test": "Lumbar MRI",
+    "why": "Consider for progressive neurological deficit or persistent radiculopathy when specialist intervention is being considered.",
+    "positive": "Disc herniation compressing a nerve root concordant with symptoms.",
+    "changes": "Guides spinal specialist assessment and treatment."
+   },
+   {
+    "test": "Nerve conduction studies",
+    "why": "Useful for uncertain, severe or persistent suspected carpal tunnel syndrome, particularly before surgery.",
+    "positive": "Median nerve slowing across the wrist.",
+    "changes": "Supports diagnosis and helps plan referral."
+   },
+   {
+    "test": "Serial peak expiratory flow at and away from work",
+    "why": "Helps establish whether variable airflow limitation relates to workplace exposure.",
+    "positive": "Repeated lower readings during work periods with improvement away from work.",
+    "changes": "Supports specialist investigation and exposure control; a normal record does not alone exclude occupational asthma."
+   },
+   {
+    "test": "Patch testing",
+    "why": "Consider when allergic contact dermatitis is suspected or dermatitis persists.",
+    "positive": "Delayed eczematous reaction to a relevant allergen.",
+    "changes": "Guides allergen avoidance and workplace modifications."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Non-specific low back pain",
+    "features": "Local lumbar pain after lifting or twisting, aggravated by movement.",
+    "discriminator": "No characteristic nerve-root deficit or serious-pathology features.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Imaging is not routinely needed in uncomplicated presentations.",
+    "management": "Encourage gradual activity and modified lifting; avoid prolonged bed rest.",
+    "disposition": "GP review in 1–2 weeks; reassess sooner if worsening."
+   },
+   {
+    "tier": "common",
+    "condition": "Rotator cuff tendinopathy",
+    "features": "Lateral shoulder pain with overhead activity and resisted abduction.",
+    "discriminator": "Active movement is painful but passive movement is relatively preserved.",
+    "tests": "Clinical diagnosis – no routine investigations required initially.",
+    "expected": "Pain reproduced with relevant rotator cuff loading.",
+    "management": "Modify overhead duties and begin progressive shoulder rehabilitation.",
+    "disposition": "GP or physiotherapy review in 2–4 weeks; earlier assessment for marked weakness after trauma."
+   },
+   {
+    "tier": "common",
+    "condition": "Carpal tunnel syndrome",
+    "features": "Nocturnal thumb, index and middle finger tingling, sometimes with grip difficulty.",
+    "discriminator": "Median-nerve distribution, typically sparing the little finger.",
+    "tests": "Clinical diagnosis; nerve conduction studies if uncertain, severe or before surgery.",
+    "expected": "Median nerve conduction slowing across the wrist when tested.",
+    "management": "Neutral-position night wrist splint and modification of aggravating wrist tasks.",
+    "disposition": "GP review in 4–6 weeks; refer to hand surgery promptly for thenar weakness or persistent sensory loss."
+   },
+   {
+    "tier": "common",
+    "condition": "Ankle sprain",
+    "features": "Ankle pain and swelling after an inversion injury, commonly over lateral ligaments.",
+    "discriminator": "Ligament tenderness after twisting; assess bony tenderness and weight bearing for possible fracture.",
+    "tests": "Clinical diagnosis; ankle X-ray when indicated by examination and ankle imaging rules.",
+    "expected": "No fracture on X-ray in an isolated sprain.",
+    "management": "Support, early protected weight bearing and progressive balance and strengthening exercises.",
+    "disposition": "GP or physiotherapy review within 1–2 weeks; urgent assessment if unable to bear weight or deformity is present."
+   },
+   {
+    "tier": "common",
+    "condition": "Occupational contact dermatitis",
+    "features": "Itchy or painful hand eczema associated with wet work, gloves or workplace chemicals.",
+    "discriminator": "Distribution corresponds to contact and may improve away from the exposure.",
+    "tests": "Usually clinical; patch testing if allergic contact dermatitis is suspected.",
+    "expected": "Relevant delayed allergen reaction on patch testing in allergic disease.",
+    "management": "Reduce irritant or allergen exposure, use suitable protective gloves and frequent moisturiser; consider topical corticosteroid for inflammation.",
+    "disposition": "GP review in 2–4 weeks; refer to dermatology for persistent or suspected allergic disease."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Lumbar disc herniation with radiculopathy",
+    "features": "Back pain with radiating leg pain, possible dermatomal sensory change or myotomal weakness.",
+    "discriminator": "Leg symptoms and neurological findings follow a nerve-root pattern.",
+    "tests": "Clinical neurological examination; MRI for progressive deficit or persistent symptoms when intervention is contemplated.",
+    "expected": "MRI may show a disc herniation compressing the clinically corresponding root.",
+    "management": "Maintain tolerable activity, modify duties and offer rehabilitation; avoid routine pregabalin for sciatica.",
+    "disposition": "Review within 1–2 weeks; urgent specialist or ED assessment for progressive weakness, and immediate ED for cauda equina symptoms."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Occupational asthma",
+    "features": "Wheeze, cough or chest tightness associated with workplace exposure.",
+    "discriminator": "Symptoms or peak flow repeatedly worsen at work and improve away.",
+    "tests": "Spirometry with bronchodilator response and serial peak flow at and away from work.",
+    "expected": "Variable airflow obstruction or a reproducible work-related peak-flow pattern.",
+    "management": "Treat asthma according to current guidelines and reduce exposure while the cause is investigated.",
+    "disposition": "Arrange early respiratory or occupational physician assessment; ED for severe or worsening breathlessness."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Work-related adjustment disorder",
+    "features": "Emotional or behavioural symptoms following an identifiable workplace stressor, impairing function.",
+    "discriminator": "Symptoms arise in relation to the stressor and require assessment against other mental health diagnoses.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A clinically significant stress-related response with functional impairment.",
+    "management": "Provide supportive care, address workplace safety and offer psychological therapy.",
+    "disposition": "GP review within 1–2 weeks; urgent mental health assessment if suicide risk is identified."
+   },
+   {
+    "tier": "rare",
+    "condition": "Complex regional pain syndrome",
+    "features": "Continuing disproportionate regional pain after injury with sensory, temperature, colour or swelling changes.",
+    "discriminator": "Regional abnormalities extend beyond a single nerve distribution; assess using Budapest criteria and exclude more likely causes.",
+    "tests": "Clinical diagnosis – no routine investigations required to confirm it.",
+    "expected": "Symptoms and examination signs across the relevant Budapest categories.",
+    "management": "Begin gentle functional rehabilitation and desensitisation; avoid immobilisation where possible.",
+    "disposition": "Early referral to a pain specialist and experienced rehabilitation clinician; GP review within 1–2 weeks."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cauda equina syndrome",
+    "features": "New urinary retention or incontinence, saddle sensory disturbance or progressive bilateral leg symptoms.",
+    "discriminator": "Bladder, bowel or saddle symptoms accompanying neurological symptoms warrant immediate assessment.",
+    "tests": "Emergency lumbar MRI.",
+    "expected": "Compression of cauda equina nerve roots.",
+    "management": "Arrange immediate ED transfer for imaging and spinal surgical assessment.",
+    "disposition": "Immediate ED; call 000 if safe transport or mobility is in doubt."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute fracture",
+    "features": "Traumatic focal bony pain, swelling, deformity or inability to use or bear weight on the limb.",
+    "discriminator": "Focal bony tenderness or deformity after trauma; assess distal circulation and nerve function.",
+    "tests": "X-ray of the injured region.",
+    "expected": "Fracture line, cortical disruption or displacement.",
+    "management": "Immobilise, assess distal neurovascular status and provide appropriate analgesia; cover open wounds.",
+    "disposition": "Urgent ED for open fracture, deformity, neurovascular compromise or suspected major fracture; otherwise same-day fracture assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Depression",
+    "features": "Persistent low mood or loss of interest with sleep, energy or concentration changes and reduced function.",
+    "discriminator": "Symptoms extend beyond pain episodes or a specific workplace encounter and meet clinical criteria for a depressive episode.",
+    "tests": "Clinical diagnosis – no routine investigations required; a questionnaire may support assessment but does not establish diagnosis.",
+    "expected": "A sustained depressive symptom pattern with associated impairment.",
+    "management": "Assess suicide risk, offer psychological treatment and address coexisting pain and workplace factors.",
+    "disposition": "GP review within 1–2 weeks; immediate emergency assessment for imminent suicide risk."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "paracetamol",
+    "dose": "500 mg–1 g; maximum 4 g in 24 hours for an adult",
+    "route": "oral",
+    "frequency": "every 4–6 hours as needed",
+    "duration": "short term; review benefit",
+    "adverse": "Liver injury in overdose.",
+    "contraindications": "Hypersensitivity; seek advice or reduce dose where liver disease, low body weight or malnutrition increases risk.",
+    "monitoring": "Check total paracetamol from all products and functional benefit.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "ibuprofen",
+    "dose": "400 mg",
+    "route": "oral",
+    "frequency": "up to three times daily with food",
+    "duration": "shortest effective course",
+    "adverse": "Gastrointestinal bleeding, kidney injury and fluid retention.",
+    "contraindications": "Active peptic ulcer, NSAID hypersensitivity, severe kidney impairment or severe heart failure; avoid from 20 weeks of pregnancy unless specifically advised.",
+    "monitoring": "Assess gastrointestinal symptoms, blood pressure and kidney risk; review use with ACE inhibitors and diuretics.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe uncontrolled bleeding, major crush injury, serious breathing difficulty or major trauma.",
+    "Attend ED immediately for new saddle numbness, urinary retention or loss of bowel or bladder control with back or leg symptoms.",
+    "Seek immediate emergency help for imminent suicide risk."
+   ],
+   "amber": [
+    "Seek prompt assessment for progressive weakness, increasing wound redness or fever, or worsening pain or swelling.",
+    "Contact the GP promptly if proposed duties are unsafe or symptoms are worsening at work."
+   ],
+   "green": [
+    "Where safe, maintain activity and follow an agreed graded return-to-work plan.",
+    "Keep the planned review to reassess function, treatment and work capacity."
+   ]
+  },
+  "pearls": [
+   "Certify specific functional capacity, restrictions and review date using the relevant state, territory or Commonwealth scheme; compensation decisions are made under the applicable scheme.",
+   "Discuss workplace communication and obtain appropriate consent before sharing clinical information.",
+   "Normal anal tone or perianal sensation does not rule out cauda equina syndrome.",
+   "Waddell signs do not establish malingering or exclude genuine pathology.",
+   "Return to work should be safe and individualised; unsafe exposure or unsuitable duties may need to stop while risks are addressed.",
+   "Existing sheet items also warrant assessment when suggested by the presentation, including lateral epicondylitis, knee ligament injury, PTSD, vibration-related Raynaud phenomenon, noise-induced hearing loss and occupational cancer."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Heavy lifting or manual handling",
+   "ddx": "Lumbar strain / non-specific low back pain, Herniated nucleus pulposus with radiculopathy",
+   "clue": "Ask about lifting mechanism, radiating leg pain and neurological symptoms; assess for cauda equina red flags.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Repetitive hand or arm work",
+   "ddx": "Lateral epicondylitis (Tennis elbow), Carpal tunnel syndrome (repetitive tasks), Rotator cuff tendinopathy / impingement",
+   "clue": "Localise pain or numbness and relate symptoms to specific tasks.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Use of vibrating tools",
+   "ddx": "Secondary Raynaud's (Hand-arm vibration syndrome)",
+   "clue": "Ask about vibration exposure and cold-triggered finger colour changes or numbness.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Wet work or frequent chemical exposure",
+   "ddx": "Occupational dermatitis",
+   "clue": "Examine affected skin and ask whether symptoms improve away from work.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Work involving inhaled dusts, fumes or sensitising agents",
+   "ddx": "Occupational asthma",
+   "clue": "Ask about symptom timing at and away from work; arrange spirometry.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Worker exposed to a traumatic accident",
+   "ddx": "Post-traumatic stress disorder (witnessing accident), Work-related stress disorder / Adjustment disorder",
+   "clue": "Ask about intrusive memories, avoidance and functional impact; assess immediate safety.",
+   "kind": "age-sex"
   }
  ]
 }

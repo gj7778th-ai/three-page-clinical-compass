@@ -333,7 +333,7 @@
  ],
  "interactionAlerts": [
   "Flucloxacillin + Warfarin -> May decrease INR; monitor closely.",
-  "Bactrim + ACE inhibitors -> Increased risk of hyperkalaemia.",
+  "trimethoprim-sulfamethoxazole + ACE inhibitors -> Increased risk of hyperkalaemia.",
   "Clindamycin + Erythromycin -> Antagonistic effect; do not combine.",
   "Doxycycline + Dairy/Calcium -> Reduced antibiotic absorption."
  ],
@@ -344,7 +344,7 @@
   },
   {
    "group": "Aboriginal & Torres Strait Islander",
-   "advice": "High prevalence of MRSA in some communities; consider Bactrim or Clindamycin as first-line if local resistance is high."
+   "advice": "High prevalence of MRSA in some communities; consider trimethoprim-sulfamethoxazole or Clindamycin as first-line if local resistance is high."
   },
   {
    "group": "Diabetes Mellitus",
@@ -353,6 +353,38 @@
   {
    "group": "IV Drug Users",
    "advice": "High risk of MRSA and deep-seated infections/endocarditis; check for heart murmurs."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess a suspected boil in a neonate urgently on the same day. An infant under 3 months with a temperature of 38°C or higher, or any infant who appears unwell, needs urgent hospital assessment."
+  },
+  {
+   "group": "Children",
+   "advice": "A fluctuant abscess may need drainage with age-appropriate analgesia or procedural support. If antibiotics are indicated, use weight-based dosing and follow local guidance."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Recurrent painful boils in the axillae or groin may indicate hidradenitis suppurativa. Offer confidential assessment and involve the adolescent in consent for examination and treatment."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Fever may be absent despite significant infection, particularly in frail or immunosuppressed patients. Consider renal function, medicines and ability to manage wound care when planning treatment and follow-up."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter for assessment, consent and wound-care instructions; do not rely on family members to interpret sensitive discussions. Ask about barriers to accessing dressings, medicines and follow-up."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange timely drainage or transfer if needed, and make a practical plan for wound review and dressing supplies. Advise urgent reassessment for fever, rapidly spreading redness or deterioration."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and seek the person's consent directly, with their chosen support person involved if they wish. Consider mobility, sensation and available assistance when planning wound care and follow-up."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask permission before examining sensitive areas and avoid assumptions about anatomy or sexual practices. For anogenital lesions, consider sexually transmitted infections alongside a boil and offer appropriate testing."
   }
  ],
  "patientEducation": [
@@ -573,5 +605,436 @@
    "ask": "\"Do you use anabolic steroids or other gym supplements?\"",
    "reason": "Anabolic steroids can cause severe cystic acne/boils and increase MRSA risk through sharing vials."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Furuncle / Carbuncle",
+   "clue": "A neonatal boil needs same-day assessment; fever at or above 38°C in an infant under 3 months requires urgent hospital assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Hidradenitis Suppurativa, Acne Conglobata",
+   "clue": "Look for recurrent fold lesions and scarring, or comedones with widespread deep acne nodules.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Farming or animal handling",
+   "ddx": "Orf, Cutaneous Anthrax",
+   "clue": "Ask about sheep, goats, livestock, hides and animal products; a painless black eschar requires urgent assessment and public health advice.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Gardening or plant-handling activity",
+   "ddx": "Sporotrichosis",
+   "clue": "Ask about thorn injury and examine for nodules tracking up the limb.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Injecting drug use",
+   "ddx": "Furuncle / Carbuncle",
+   "clue": "Ask about injection sites and equipment; assess for deep infection and systemic illness, and culture pus when indicated.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is the lump throbbing, and does it have a soft centre or drain pus?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Furuncle / Carbuncle",
+      "why": "Fluctuance or pus suggests a drainable collection."
+     }
+    ]
+   },
+   {
+    "q": "Was there a lump at this site before it became painful?",
+    "answers": [
+     {
+      "answer": "Yes, with a central pore",
+      "pointsTo": "Infected Sebaceous Cyst",
+      "why": "A longstanding lump with a punctum suggests an epidermoid cyst."
+     }
+    ]
+   },
+   {
+    "q": "Do similar lumps recur in the armpits or groin, leaving scars or tunnels?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Hidradenitis Suppurativa",
+      "why": "Recurrent lesions in skin folds with scarring are characteristic."
+     }
+    ]
+   },
+   {
+    "q": "Have you handled sheep or goats, or had a thorn injury?",
+    "answers": [
+     {
+      "answer": "Sheep or goat contact",
+      "pointsTo": "Orf",
+      "why": "Orf follows contact with infected animals or material."
+     },
+     {
+      "answer": "Thorn injury followed by nodules spreading up a limb",
+      "pointsTo": "Sporotrichosis",
+      "why": "Lymphatic spread after plant inoculation is suggestive."
+     }
+    ]
+   },
+   {
+    "q": "Is pain rapidly worsening or much worse than the skin appearance suggests?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Necrotising Fasciitis",
+      "why": "Severe disproportionate pain may precede obvious skin necrosis."
+     }
+    ]
+   },
+   {
+    "q": "Is the lump between the buttocks near the tailbone, with recurrent discharge?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Pilonidal disease",
+      "why": "Midline natal-cleft pits and recurrent drainage suggest pilonidal disease."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Pus microscopy, culture and susceptibility",
+    "why": "For recurrent, severe or treatment-resistant infection; collect pus at drainage when available.",
+    "positive": "Staphylococcus aureus or another pathogen grows, with susceptibility results.",
+    "changes": "Directs antibiotic choice, including treatment for MRSA when indicated."
+   },
+   {
+    "test": "Skin and soft-tissue ultrasound",
+    "why": "When examination cannot distinguish a collection from cellulitis or induration.",
+    "positive": "A localised fluid collection is seen.",
+    "changes": "Supports drainage and helps assess depth or proximity to important structures."
+   },
+   {
+    "test": "HbA1c",
+    "why": "Consider with recurrent furunculosis or symptoms of diabetes.",
+    "positive": "HbA1c is in the diabetes range; confirm according to diagnostic guidance when required.",
+    "changes": "Prompts diabetes assessment and management."
+   },
+   {
+    "test": "Nasal and other site swabs for S. aureus carriage",
+    "why": "Consider in recurrent infection when planning a targeted decolonisation strategy.",
+    "positive": "S. aureus is cultured from a sampled carriage site.",
+    "changes": "May inform decolonisation and infection-control planning; a negative nasal swab does not exclude carriage elsewhere."
+   },
+   {
+    "test": "Blood cultures and blood tests",
+    "why": "For systemic illness or suspected bacteraemia, preferably before antibiotics if this does not delay treatment.",
+    "positive": "Blood cultures grow a pathogen; inflammatory markers or blood count may be abnormal.",
+    "changes": "Positive cultures require urgent assessment and organism-directed treatment; normal inflammatory markers do not exclude serious infection."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Furuncle / Carbuncle",
+    "features": "Tender follicular nodule or pus collection; a carbuncle has interconnected draining openings.",
+    "discriminator": "Fluctuance and purulent drainage from a hair-bearing site.",
+    "tests": "Clinical diagnosis; culture pus if recurrent, severe or not responding.",
+    "expected": "Purulent collection; culture may grow S. aureus.",
+    "management": "Warm compresses for a small lesion; drain a fluctuant collection when safe. Add antibiotics for systemic illness, spreading cellulitis or other risk factors; an adult option is flucloxacillin 500 mg orally four times daily for 5–7 days when appropriate.",
+    "disposition": "GP review in 24–48 hours after drainage or sooner if worsening; urgent ED assessment for sepsis or a high-risk deep or facial collection."
+   },
+   {
+    "tier": "common",
+    "condition": "Infected Sebaceous Cyst",
+    "features": "Previously slow-growing subcutaneous lump, sometimes with a central punctum and cheesy contents.",
+    "discriminator": "A persistent lump predates the acute inflammation.",
+    "tests": "Clinical diagnosis – no routine investigations required; culture purulent drainage if severe or recurrent.",
+    "expected": "Central punctum or expressed keratin; culture may identify a bacterial pathogen if infected.",
+    "management": "Drain if fluctuant and clinically indicated; antibiotics only when bacterial infection or spreading cellulitis is present. Consider complete excision after inflammation settles.",
+    "disposition": "GP review in 24–48 hours if acutely inflamed or drained; routine procedural or surgical referral for recurrent cyst."
+   },
+   {
+    "tier": "common",
+    "condition": "Hidradenitis Suppurativa",
+    "features": "Recurrent painful nodules or abscesses in axillae, groin or under breasts, with tunnels and scarring.",
+    "discriminator": "Repeated lesions in characteristic skin folds rather than isolated random boils.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Typical distribution with recurrent nodules, sinus tracts or scars.",
+    "management": "Reduce friction and support smoking cessation if relevant; arrange stage-directed treatment. Drainage may relieve an acute tense abscess but does not prevent recurrence.",
+    "disposition": "GP review within 1–2 weeks; dermatology referral for recurrent, scarring or extensive disease."
+   },
+   {
+    "tier": "common",
+    "condition": "Insect bite with secondary infection",
+    "features": "Itchy papule after a bite, followed by increasing tenderness, warmth or purulent crust.",
+    "discriminator": "A bite or punctum and initial itch precede signs of bacterial infection.",
+    "tests": "Clinical diagnosis – no routine investigations required; culture pus if severe or not responding.",
+    "expected": "Local inflammatory lesion; purulent material may grow a bacterial pathogen.",
+    "management": "Clean and cover; avoid scratching. Drain a developed abscess if appropriate; use an antibiotic for spreading bacterial cellulitis, such as adult flucloxacillin 500 mg orally four times daily for 5–7 days when suitable.",
+    "disposition": "GP review in 24–48 hours if infected; urgent assessment for rapid spread or systemic illness."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Acne Conglobata",
+    "features": "Severe inflammatory acne with multiple deep nodules, draining sinus tracts and scarring, often on the trunk.",
+    "discriminator": "Coexisting comedones and widespread interconnected acne nodules.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Severe nodulocystic acne with comedones and scars.",
+    "management": "Avoid squeezing; arrange specialist-directed systemic acne treatment, including consideration of isotretinoin.",
+    "disposition": "Prompt dermatology referral because of scarring; GP review while awaiting assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Orf",
+    "features": "Usually a solitary evolving nodule on a hand after contact with sheep or goats.",
+    "discriminator": "Animal exposure and characteristic lesion evolution; usually self-limited.",
+    "tests": "Clinical diagnosis when exposure and appearance are typical; viral PCR can be considered if uncertain.",
+    "expected": "Orf virus detected on lesion PCR if tested.",
+    "management": "Clean and cover the lesion; provide analgesia. Antibiotics only for secondary bacterial infection.",
+    "disposition": "GP review if worsening, uncertain diagnosis or not healing; dermatology or infectious diseases advice for immunocompromised patients or atypical lesions."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Ecthyma",
+    "features": "Thick adherent crust over a punched-out ulcer, commonly on the lower limbs.",
+    "discriminator": "Ulceration beneath the crust rather than a fluctuant deep collection.",
+    "tests": "Clinical diagnosis; swab beneath the crust for culture when extensive or not responding.",
+    "expected": "Culture may grow Streptococcus pyogenes or S. aureus.",
+    "management": "Gently cleanse and remove loose crust; treat with an appropriate oral antibiotic, such as adult flucloxacillin 500 mg orally four times daily for 5–7 days when suitable.",
+    "disposition": "GP review in 48 hours if extensive or treated with antibiotics; earlier if spreading or systemically unwell."
+   },
+   {
+    "tier": "rare",
+    "condition": "Sporotrichosis",
+    "features": "Nodule after plant or soil inoculation, followed by nodules tracking along lymphatics.",
+    "discriminator": "Ascending chain of nodules after a thorn or similar injury.",
+    "tests": "Fungal culture of tissue or aspirate.",
+    "expected": "Sporothrix species grows from the specimen.",
+    "management": "Arrange specialist-directed antifungal treatment, commonly itraconazole, after assessment and confirmation.",
+    "disposition": "Prompt dermatology or infectious diseases referral; urgent assessment if immunocompromised or disseminated disease is suspected."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cutaneous Anthrax",
+    "features": "Painless papule progressing to a black eschar with prominent surrounding oedema.",
+    "discriminator": "Painless black eschar after exposure to potentially infected animals, hides or animal products.",
+    "tests": "Urgent lesion sampling for anthrax PCR and culture in consultation with the laboratory and public health unit.",
+    "expected": "Bacillus anthracis detected by PCR or culture.",
+    "management": "Do not cut or squeeze the lesion; arrange urgent assessment and organism-directed antibiotics with infectious diseases and public health advice.",
+    "disposition": "Urgent ED referral; notify the local public health unit promptly and alert the receiving laboratory."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Necrotising Fasciitis",
+    "features": "Rapid progression, severe pain, systemic toxicity, and sometimes dusky skin, bullae or crepitus.",
+    "discriminator": "Pain out of proportion or deterioration beyond the visible skin findings.",
+    "tests": "Urgent surgical assessment; blood cultures and imaging may support assessment but must not delay surgery.",
+    "expected": "Operative findings of necrotic fascia; cultures may identify the pathogen.",
+    "management": "Immediate resuscitation, urgent surgical exploration and debridement, and broad-spectrum intravenous antibiotics under hospital guidance.",
+    "disposition": "Call 000 for emergency transfer to ED with immediate surgical involvement."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cavernous Sinus Thrombosis",
+    "features": "Facial infection with severe headache, fever, periorbital swelling, proptosis or ophthalmoplegia.",
+    "discriminator": "Cranial nerve or eye movement abnormality accompanying a facial infection.",
+    "tests": "Urgent contrast CT or MR venography and blood cultures in hospital.",
+    "expected": "Cavernous sinus filling defect or thrombosis; blood culture may identify the pathogen.",
+    "management": "Urgent hospital-directed intravenous antibiotics and specialist assessment.",
+    "disposition": "Call 000 for emergency transfer to ED."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Pyoderma Gangrenosum",
+    "features": "Painful, rapidly enlarging ulcer with an undermined violaceous edge; may follow minor trauma and be associated with inflammatory bowel disease or arthritis.",
+    "discriminator": "Ulcer worsens after trauma or debridement and does not behave like a simple abscess.",
+    "tests": "Dermatology assessment with biopsy and cultures to help exclude infection and other causes.",
+    "expected": "Biopsy may show neutrophilic inflammation; findings are not specific.",
+    "management": "Avoid unnecessary debridement because of pathergy; arrange specialist-directed immunosuppression after assessment for infection.",
+    "disposition": "Urgent dermatology referral; ED assessment for rapid progression, severe pain or systemic illness."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "flucloxacillin",
+    "dose": "500 mg",
+    "route": "oral",
+    "frequency": "four times daily",
+    "duration": "5–7 days",
+    "adverse": "Nausea, diarrhoea, rash; rare cholestatic hepatitis.",
+    "contraindications": "Serious penicillin hypersensitivity.",
+    "monitoring": "Review clinical response in 24–48 hours; check interactions and monitor INR if taking warfarin.",
+    "source": "Existing sheet: Therapeutic Guidelines: Antibiotic; Australian Medicines Handbook."
+   },
+   {
+    "drug": "trimethoprim/sulfamethoxazole",
+    "dose": "160 mg/800 mg",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "5–7 days",
+    "adverse": "Nausea, rash, hyperkalaemia; rare severe skin reactions.",
+    "contraindications": "Sulfonamide hypersensitivity; seek specialist advice in pregnancy, significant renal impairment or for young infants.",
+    "monitoring": "Review culture and response; consider renal function and potassium monitoring, particularly with kidney disease or interacting medicines. Check INR if taking warfarin.",
+    "source": "Existing sheet: Therapeutic Guidelines: Antibiotic; Australian Medicines Handbook."
+   },
+   {
+    "drug": "mupirocin",
+    "dose": "2% nasal ointment, small amount to each nostril",
+    "route": "intranasal",
+    "frequency": "twice daily",
+    "duration": "5 days",
+    "adverse": "Local irritation or stinging.",
+    "contraindications": "Hypersensitivity.",
+    "monitoring": "Consider only as part of a planned recurrent S. aureus decolonisation strategy; review recurrence and adherence.",
+    "source": "Existing sheet: Therapeutic Guidelines: Antibiotic; Australian Medicines Handbook."
+   },
+   {
+    "drug": "chlorhexidine",
+    "dose": "4% body wash",
+    "route": "topical",
+    "frequency": "daily",
+    "duration": "5 days",
+    "adverse": "Dry skin, dermatitis; rare serious hypersensitivity.",
+    "contraindications": "Chlorhexidine hypersensitivity; avoid eyes and ears.",
+    "monitoring": "Check skin tolerance and follow product directions as part of a planned decolonisation strategy.",
+    "source": "Existing sheet: Therapeutic Guidelines: Antibiotic; Australian Medicines Handbook."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, confusion, breathing or airway difficulty, or rapidly worsening severe illness.",
+    "Immediate ED assessment for pain out of proportion, rapidly spreading or dusky skin, or suspected necrotising infection.",
+    "Emergency assessment for a facial infection with eye swelling, double vision, impaired eye movement or severe headache.",
+    "An infant under 3 months with temperature of 38°C or higher, or any unwell infant, needs urgent hospital assessment."
+   ],
+   "amber": [
+    "Seek same-day review for fever or rigors, spreading redness, red streaks, worsening pain, or a boil on the face or hand.",
+    "Return within 24–48 hours after drainage, or earlier if the dressing rapidly soaks, pain worsens or drainage stops while swelling increases.",
+    "If not improving within 48 hours of antibiotics, reassess for a collection, resistant organism or alternative diagnosis."
+   ],
+   "green": [
+    "Do not squeeze or puncture the lesion. Use warm compresses, cover draining skin and wash hands after dressing changes.",
+    "Avoid sharing towels and razors; arrange review for recurrent lesions or a lump that persists after inflammation settles."
+   ]
+  },
+  "pearls": [
+   "Drainage is the main treatment for a suitable fluctuant abscess; an uncomplicated drained abscess does not automatically need antibiotics.",
+   "Antibiotic decisions depend on systemic illness, cellulitis, host risk, site and adequacy of drainage, not size alone.",
+   "Pus from a collection is preferable to a superficial skin swab for culture when obtainable.",
+   "Recurrent boils warrant assessment for diabetes, skin disease and other risk factors; decolonisation is a planned strategy, not an automatic response to a fixed episode count.",
+   "A recurrent draining lump in the natal cleft with midline pits suggests pilonidal disease.",
+   "Ask about skin picking when lesions are accessible excoriations; obesity and diabetes can predispose to infection but do not themselves establish the cause of a lump.",
+   "Drug doses shown are adult doses; use weight-based paediatric guidance and check allergy, pregnancy, renal function, local resistance and current Australian guidance."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Furuncle / Carbuncle",
+    "clue": "A neonatal boil needs same-day assessment; fever at or above 38°C in an infant under 3 months requires urgent hospital assessment."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Hidradenitis Suppurativa, Acne Conglobata",
+    "clue": "Look for recurrent fold lesions and scarring, or comedones with widespread deep acne nodules."
+   },
+   {
+    "variant": "Farming or animal handling",
+    "ddx": "Orf, Cutaneous Anthrax",
+    "clue": "Ask about sheep, goats, livestock, hides and animal products; a painless black eschar requires urgent assessment and public health advice."
+   },
+   {
+    "variant": "Gardening or plant-handling activity",
+    "ddx": "Sporotrichosis",
+    "clue": "Ask about thorn injury and examine for nodules tracking up the limb."
+   },
+   {
+    "variant": "Injecting drug use",
+    "ddx": "Furuncle / Carbuncle",
+    "clue": "Ask about injection sites and equipment; assess for deep infection and systemic illness, and culture pus when indicated."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the lump appear, and how quickly has it grown or changed?",
+    "why": "Rapid progression raises concern for severe infection."
+   },
+   {
+    "area": "Pain and character",
+    "q": "Is it itchy, tender or throbbing, and is the pain much worse than its appearance suggests?",
+    "why": "Initial itch suggests a bite; disproportionate pain is a necrotising infection warning."
+   },
+   {
+    "area": "Drainage",
+    "q": "Has it developed a soft centre, multiple openings or discharged pus, blood or cheesy material?",
+    "why": "Helps distinguish a drainable collection, carbuncle and cyst."
+   },
+   {
+    "area": "Previous lump",
+    "q": "Was there a small lump or central pore at the site before it became inflamed?",
+    "why": "A pre-existing punctum suggests an epidermoid cyst."
+   },
+   {
+    "area": "Recurrence and distribution",
+    "q": "Have similar lumps occurred before, especially in the armpits, groin, under breasts or natal cleft, and did they leave scars or tunnels?",
+    "why": "Suggests hidradenitis suppurativa or pilonidal disease."
+   },
+   {
+    "area": "Spread",
+    "q": "Is redness spreading beyond the lump, or have you noticed red streaks or swollen glands?",
+    "why": "Identifies spreading infection or lymphangitis."
+   },
+   {
+    "area": "Systemic symptoms",
+    "q": "Have you had fever, shaking chills, weakness, dizziness, confusion or felt very unwell?",
+    "why": "Screens for systemic infection and sepsis."
+   },
+   {
+    "area": "Facial and eye symptoms",
+    "q": "If the lesion is on your face, have you developed headache, eye swelling, double vision or difficulty moving an eye?",
+    "why": "Screens for orbital or intracranial complications."
+   },
+   {
+    "area": "Exposure and injury",
+    "q": "Was there a bite, shaving cut, penetrating injury, thorn prick, soil exposure or contact with sheep, goats, livestock or animal hides?",
+    "why": "Identifies inoculation and zoonotic causes."
+   },
+   {
+    "area": "Injection and medicines",
+    "q": "Do you inject drugs or anabolic steroids, and was the lump at an injection site? Do you take steroids or other medicines that suppress immunity?",
+    "why": "Identifies injection-related and immunosuppression-associated infection risks."
+   },
+   {
+    "area": "Medical risks",
+    "q": "Do you have diabetes, frequent infections, excessive thirst or another condition affecting immunity?",
+    "why": "Recurrent infection may reveal an underlying predisposition."
+   },
+   {
+    "area": "Contacts and previous organisms",
+    "q": "Have household members or close sporting contacts had boils, or have you previously had MRSA or antibiotics for similar lesions?",
+    "why": "Helps assess transmission and resistance risk."
+   },
+   {
+    "area": "Atypical ulceration",
+    "q": "Has the area become an ulcer with a purple edge, worsened after a procedure, or occurred alongside inflammatory bowel disease or arthritis?",
+    "why": "Raises suspicion of pyoderma gangrenosum."
+   },
+   {
+    "area": "Impact and access",
+    "q": "Is the lump affecting walking, sleep or work, and can you manage dressings and return for review?",
+    "why": "Guides analgesia, wound care and a safe follow-up plan."
+   }
+  ]
+ }
 }

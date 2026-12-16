@@ -292,7 +292,7 @@
  ],
  "drugs": [
   {
-   "drug": "Donepezil (Aricept)",
+   "drug": "Donepezil (donepezil)",
    "class": "Cholinesterase Inhibitor",
    "indication": "Mild to moderate Alzheimer's disease",
    "dose": "5mg at night for 4 weeks, then 10mg.",
@@ -303,7 +303,7 @@
    "pbs": "PBS Authority (Initial Specialist)"
   },
   {
-   "drug": "Sertraline (Zoloft)",
+   "drug": "Sertraline (sertraline)",
    "class": "SSRI",
    "indication": "Depression / Anxiety in elderly",
    "dose": "25mg-50mg daily.",
@@ -325,7 +325,7 @@
    "pbs": "General (Non-PBS mostly)"
   },
   {
-   "drug": "Melatonin (Circadin)",
+   "drug": "Melatonin (melatonin MR)",
    "class": "Melatonin Receptor Agonist",
    "indication": "Insomnia (>55 years)",
    "dose": "2mg at night (MR).",
@@ -347,7 +347,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Macrogol (Movicol)",
+   "drug": "Macrogol (macrogol)",
    "class": "Osmotic Laxative",
    "indication": "Chronic constipation",
    "dose": "1-2 sachets daily.",
@@ -358,7 +358,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Mirabegron (Betmiga)",
+   "drug": "Mirabegron (mirabegron)",
    "class": "Beta-3 Adrenoceptor Agonist",
    "indication": "Overactive bladder",
    "dose": "25mg-50mg daily.",
@@ -391,6 +391,26 @@
   {
    "group": "Living Alone",
    "advice": "Requires higher priority for Personal Alarm Systems and daily welfare checks via Red Cross/Council."
+  },
+  {
+   "group": "Children",
+   "advice": "Independent living is not developmentally expected. Assess age-appropriate functioning and support needs with the child and caregivers; consider developmental or disability services where indicated."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess practical skills, decision-making and support needs in the context of development and transition to adulthood. Involve the adolescent in decisions and assess their capacity to consent to the assessment."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Occupational therapy home assessments and support services may be harder to access. Explore local outreach or telehealth options and account for transport and service availability in the living plan."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Do not assume disability means a person lacks decision-making capacity. Assess function with usual aids and supports in place, use accessible communication, and offer supported decision-making and occupational therapy assessment."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and ask whom the person wants involved, including chosen family. Obtain consent before sharing information about their identity or circumstances with services."
   }
  ],
  "patientEducation": [
@@ -649,5 +669,374 @@
    "ask": "\"Do you feel safe with the people who are helping you at home?\"",
    "reason": "Screening for physical or financial abuse by family or carers."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Sarcopenia / Frailty syndrome, Cognitive impairment / Early Dementia, Subdural Haematoma",
+   "clue": "Compare function with baseline; ask about minor head strikes and anticoagulants when decline follows a fall.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When did you last manage safely at home, and how quickly have things changed?",
+    "answers": [
+     {
+      "answer": "Change over hours to days, fluctuating through the day",
+      "pointsTo": "Delirium",
+      "why": "Acute fluctuating inattention requires urgent assessment."
+     },
+     {
+      "answer": "Progressive change over months or years",
+      "pointsTo": "Cognitive impairment / Early Dementia",
+      "why": "A gradual decline affecting instrumental tasks warrants cognitive assessment."
+     }
+    ]
+   },
+   {
+    "q": "Which tasks are difficult, and what happens when you try them with your usual aids?",
+    "answers": [
+     {
+      "answer": "Pain and stiffness make dressing or walking difficult",
+      "pointsTo": "Osteoarthritis limiting mobility",
+      "why": "Mechanical joint symptoms can restrict physical tasks despite intact decision-making."
+     },
+     {
+      "answer": "Bills, medicines and appointments are increasingly missed",
+      "pointsTo": "Cognitive impairment / Early Dementia",
+      "why": "Loss of previously mastered instrumental skills suggests cognitive impairment."
+     }
+    ]
+   },
+   {
+    "q": "Have you fallen or noticed a change in the way you walk?",
+    "answers": [
+     {
+      "answer": "Short, shuffling, magnetic steps with urinary urgency and cognitive change",
+      "pointsTo": "Normal Pressure Hydrocephalus",
+      "why": "The gait pattern and associated symptoms warrant investigation."
+     },
+     {
+      "answer": "Head injury followed by worsening headache, confusion or weakness",
+      "pointsTo": "Subdural Haematoma",
+      "why": "A delayed presentation can follow a seemingly minor head injury."
+     }
+    ]
+   },
+   {
+    "q": "When we speak privately, do you feel safe with the people helping you?",
+    "answers": [
+     {
+      "answer": "Someone controls my money, threatens me or withholds care",
+      "pointsTo": "Elder Abuse",
+      "why": "Coercion or neglect can directly compromise safety and autonomy."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "What prompted the assessment, when were you last managing as usual, and was the change sudden or gradual?",
+    "why": "Distinguishes acute illness from progressive or longstanding limitations."
+   },
+   {
+    "area": "Basic activities",
+    "q": "Can you bathe, dress, use the toilet, transfer and eat safely, and what help or equipment do you use?",
+    "why": "Identifies specific ADL support needs without equating disability with incapacity."
+   },
+   {
+    "area": "Instrumental activities",
+    "q": "How do you shop, prepare meals, use the phone, pay bills, arrange transport and manage appointments?",
+    "why": "Identifies instrumental task failures and existing strategies."
+   },
+   {
+    "area": "Medicines",
+    "q": "Show me how you take your medicines, including over-the-counter sleep aids, and tell me about missed, repeated or recently changed doses.",
+    "why": "Detects medication errors and potentially reversible drug effects."
+   },
+   {
+    "area": "Cognition and attention",
+    "q": "Have you or someone you trust noticed missed bills, getting lost, repeated questions, or fluctuating alertness and attention?",
+    "why": "Separates progressive cognitive difficulty from possible delirium."
+   },
+   {
+    "area": "Mobility and falls",
+    "q": "Have you fallen or nearly fallen, had a head strike, felt dizzy on standing, or changed how you walk?",
+    "why": "Identifies injury, postural symptoms and gait-related hazards."
+   },
+   {
+    "area": "Pain and breathlessness",
+    "q": "Which activities are limited by joint or persistent pain, weakness or breathlessness, and how far can you walk compared with before?",
+    "why": "Identifies physical drivers of reduced function."
+   },
+   {
+    "area": "Mood and sleep",
+    "q": "Have low mood, loss of interest, grief, poor sleep or thoughts of harming yourself affected your daily routine?",
+    "why": "Identifies depression and urgent mental health risk."
+   },
+   {
+    "area": "Nutrition",
+    "q": "What have you eaten and drunk in the past day, can you obtain and prepare food, and have you lost weight unintentionally?",
+    "why": "Assesses intake, access and possible malnutrition."
+   },
+   {
+    "area": "Continence",
+    "q": "Have urgency, leakage, constipation or difficulty reaching the toilet changed recently?",
+    "why": "Identifies symptoms and practical barriers affecting independence."
+   },
+   {
+    "area": "Sensory function",
+    "q": "Can you read medicine labels, see steps and hear the doorbell or telephone with your usual glasses or hearing aids?",
+    "why": "Links correctable sensory limitations to home safety."
+   },
+   {
+    "area": "Home and supports",
+    "q": "Who lives with or visits you, who can help in an emergency, and are stairs, lighting or the bathroom difficult to manage?",
+    "why": "Identifies environmental hazards and gaps in support."
+   },
+   {
+    "area": "Safety and abuse",
+    "q": "In private: do you feel safe, and has anyone pressured you about money, housing or care, or stopped you getting what you need?",
+    "why": "Provides an opportunity to disclose abuse or neglect."
+   },
+   {
+    "area": "Alcohol and other substances",
+    "q": "How much alcohol do you drink on a usual day, and do you use any other substances to sleep, cope or manage pain?",
+    "why": "Identifies exposure that may contribute to falls and cognitive impairment."
+   },
+   {
+    "area": "Goals and decisions",
+    "q": "What matters most about where and how you live, what help would you accept, and whom would you like involved in decisions?",
+    "why": "Supports a task-specific, person-led assessment and consent to sharing information."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Observed ADLs and IADLs, with OT home assessment",
+    "why": "Assess performance using usual aids and supports rather than relying on diagnosis alone.",
+    "positive": "Observed missed medicine doses, unsafe transfers or inability to prepare food.",
+    "changes": "Tailors equipment, support and an immediate safety plan; does not by itself establish incapacity."
+   },
+   {
+    "test": "GPCOG or another appropriate cognitive screen, with collateral history by consent",
+    "why": "Assess reported cognitive change; use an interpreter and a suitable tool such as RUDAS when appropriate.",
+    "positive": "Impaired performance with corroborated decline from previous function.",
+    "changes": "Prompts fuller cognitive assessment; a screen alone does not diagnose dementia or determine legal capacity."
+   },
+   {
+    "test": "Attention assessment including CAM when acute change is suspected",
+    "why": "Identify possible delirium.",
+    "positive": "Acute fluctuating change and inattention with disorganised thinking or altered consciousness.",
+    "changes": "Arrange urgent medical assessment and investigate the cause."
+   },
+   {
+    "test": "Timed Up and Go, gait and lying/standing blood pressure",
+    "why": "Assess mobility, balance and postural symptoms.",
+    "positive": "Unsteady or slow transfer and gait, or a symptomatic postural blood pressure drop.",
+    "changes": "Guides falls prevention, medication review and physiotherapy."
+   },
+   {
+    "test": "FBC, electrolytes, renal function, glucose, calcium, TSH and vitamin B12",
+    "why": "Investigate possible contributors to fatigue, cognitive or functional decline according to clinical findings.",
+    "positive": "Anaemia, electrolyte or glucose abnormality, elevated TSH with low free T4, or low B12.",
+    "changes": "Directs cause-specific treatment and urgency."
+   },
+   {
+    "test": "Urine testing when urinary symptoms or other clinical evidence suggest infection",
+    "why": "Assess suspected urinary infection, not asymptomatic bacteriuria alone.",
+    "positive": "Compatible symptoms with pyuria and significant growth of a urinary pathogen.",
+    "changes": "Supports targeted treatment; a positive urine test alone does not establish the cause of confusion."
+   },
+   {
+    "test": "CT brain when indicated by focal signs, head injury or concerning cognitive or gait features",
+    "why": "Look for structural causes such as subdural bleeding or hydrocephalus.",
+    "positive": "Subdural collection or ventriculomegaly disproportionate to atrophy.",
+    "changes": "Urgent ED assessment for suspected subdural haematoma; specialist assessment for possible normal pressure hydrocephalus."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Cognitive impairment / Early Dementia",
+    "features": "Progressive difficulty with previously familiar bills, medicines or navigation.",
+    "discriminator": "Collateral history confirms decline interfering with daily function.",
+    "tests": "Cognitive screen and functional assessment; targeted blood tests; brain imaging when indicated.",
+    "expected": "Impaired cognition with loss of function; imaging may show relevant structural or vascular changes but is not diagnostic alone.",
+    "management": "Use reminders and tailored supports; consider donepezil for confirmed Alzheimer disease after specialist recommendation.",
+    "disposition": "GP review within 2–4 weeks; refer to a geriatrician or memory service for diagnostic uncertainty."
+   },
+   {
+    "tier": "common",
+    "condition": "Osteoarthritis limiting mobility",
+    "features": "Activity-related joint pain and brief stiffness limiting transfers or walking.",
+    "discriminator": "Localised joint-line tenderness, crepitus and restricted movement.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Characteristic joint symptoms and examination findings.",
+    "management": "Individualised strengthening, weight management if appropriate, mobility aids and topical analgesia when suitable.",
+    "disposition": "GP and physiotherapy review within 2–4 weeks; consider orthopaedic referral for severe persistent disability."
+   },
+   {
+    "tier": "common",
+    "condition": "Sensory impairment (untreated cataracts or hearing loss)",
+    "features": "Difficulty reading labels, seeing steps or following conversation.",
+    "discriminator": "Difficulty persists or improves depending on use and adequacy of visual or hearing aids.",
+    "tests": "Visual acuity and hearing assessment.",
+    "expected": "Reduced acuity or hearing on testing.",
+    "management": "Optimise lighting and communication; arrange glasses, hearing aids or cataract treatment as appropriate.",
+    "disposition": "Refer to optometry or audiology; ophthalmology for function-limiting cataract; GP review within 2–4 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Sarcopenia / Frailty syndrome",
+    "features": "Unintentional weight loss, weakness, exhaustion and slower walking.",
+    "discriminator": "Reduced strength and functional reserve across several activities.",
+    "tests": "Weight trend, gait speed and strength or frailty assessment.",
+    "expected": "Documented weight loss, slow gait or reduced grip strength.",
+    "management": "Progressive resistance and balance exercise, nutrition support and review of contributing medicines.",
+    "disposition": "Refer to physiotherapy and dietetics; GP review within 2–4 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Alcohol-related cognitive impairment",
+    "features": "Cognitive or gait difficulties associated with sustained heavy alcohol exposure.",
+    "discriminator": "Collateral history identifies substantial use and functional deterioration.",
+    "tests": "Alcohol history, cognitive assessment, FBC and liver function tests.",
+    "expected": "Cognitive impairment; macrocytosis or abnormal liver tests may support alcohol-related harm but are not diagnostic.",
+    "management": "Offer alcohol treatment and nutrition assessment; avoid abrupt unsupported cessation if dependent.",
+    "disposition": "GP review within 1–2 weeks and addiction service referral; urgent assessment for withdrawal, confusion or ataxia."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "COPD causing functional breathlessness",
+    "features": "Chronic exertional breathlessness with cough or sputum limiting household tasks.",
+    "discriminator": "Persistent airflow obstruction in a person with compatible exposure and symptoms.",
+    "tests": "Post-bronchodilator spirometry when stable.",
+    "expected": "Persistent obstructive pattern on spirometry.",
+    "management": "Support smoking cessation, optimise inhaler technique and offer pulmonary rehabilitation.",
+    "disposition": "GP review within 2–4 weeks; ED for severe breathlessness or acute deterioration."
+   },
+   {
+    "tier": "rare",
+    "condition": "Normal Pressure Hydrocephalus",
+    "features": "Progressive gait disturbance, urinary urgency or incontinence and cognitive decline.",
+    "discriminator": "Broad-based, short-stepped magnetic gait often precedes other symptoms.",
+    "tests": "CT or MRI brain; specialist assessment for further testing.",
+    "expected": "Ventriculomegaly disproportionate to cortical atrophy.",
+    "management": "Arrange specialist evaluation of suitability for further testing and possible shunting.",
+    "disposition": "Refer to neurology or geriatrics; GP review within 2–4 weeks."
+   },
+   {
+    "tier": "rare",
+    "condition": "Vitamin B12 deficiency (subacute combined degeneration)",
+    "features": "Progressive gait imbalance, paraesthesia and impaired position sense.",
+    "discriminator": "Posterior column sensory loss with possible pyramidal signs.",
+    "tests": "Serum B12 and FBC; further testing if results are equivocal.",
+    "expected": "Low B12; macrocytic anaemia may be present but its absence does not exclude neurological deficiency.",
+    "management": "Replace B12 promptly and investigate the cause; specialist input for neurological involvement.",
+    "disposition": "Prompt GP assessment; urgent neurology or hospital assessment for rapidly progressive weakness or inability to walk."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Elder Abuse",
+    "features": "Fear of a carer, unexplained injuries, missing money or unmet care needs.",
+    "discriminator": "Disclosure of coercion, assault or withholding of essentials in a private conversation.",
+    "tests": "Clinical assessment – no routine investigations required; document history and examination sensitively.",
+    "expected": "Disclosure or findings concerning for abuse or neglect.",
+    "management": "Speak privately, assess immediate danger, document objectively and develop a safety plan with the person; seek local safeguarding advice.",
+    "disposition": "Call 000 for immediate danger; otherwise arrange urgent social work or local elder-abuse service support, respecting consent and applicable law."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Delirium",
+    "features": "Acute or fluctuating change in attention and awareness, often with functional deterioration.",
+    "discriminator": "Inattention with an acute change from baseline.",
+    "tests": "CAM and urgent assessment for precipitants.",
+    "expected": "Acute fluctuating inattention with disorganised thinking or altered consciousness.",
+    "management": "Provide supervision, address immediate physiological problems and identify and treat the underlying cause.",
+    "disposition": "Same-day urgent assessment; ED or call 000 if severely unwell, unsafe or unable to access urgent care."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Subdural Haematoma",
+    "features": "Headache, confusion, gait deterioration or focal weakness after head injury, sometimes delayed.",
+    "discriminator": "Recent fall or head strike, especially with anticoagulant use.",
+    "tests": "Urgent CT brain.",
+    "expected": "Subdural blood collection.",
+    "management": "Urgent hospital assessment and neurosurgical consultation; address anticoagulation in hospital if relevant.",
+    "disposition": "ED immediately; call 000 for acute neurological symptoms, reduced consciousness or unsafe transport."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Depression (pseudodementia or lack of motivation)",
+    "features": "Persistent low mood or loss of interest with reduced activity, concentration or self-care.",
+    "discriminator": "Mood symptoms and loss of pleasure accompany the functional change; depression and dementia can coexist.",
+    "tests": "Clinical mood and suicide-risk assessment; GDS-15 may support screening.",
+    "expected": "Depressive symptoms causing distress or functional impairment.",
+    "management": "Offer psychological treatment and social support; consider sertraline when indicated.",
+    "disposition": "GP review within 1–2 weeks after treatment initiation; immediate crisis or ED assessment for imminent suicide risk."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "donepezil",
+    "dose": "5 mg initially; may increase to 10 mg after 4 weeks if tolerated",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Ongoing if beneficial and tolerated, with review",
+    "adverse": "Nausea, diarrhoea, bradycardia, sleep disturbance and weight loss",
+    "contraindications": "Use caution with conduction disease, bradycardia or drugs that slow heart rate",
+    "monitoring": "Pulse, weight, adverse effects, cognition and function",
+    "source": "Australian Medicines Handbook Aged Care Companion"
+   },
+   {
+    "drug": "sertraline",
+    "dose": "25 mg initially; may increase to 50 mg according to response and tolerability",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Individualise and review response",
+    "adverse": "Nausea, hyponatraemia, bleeding and increased falls risk",
+    "contraindications": "Concurrent monoamine oxidase inhibitor use",
+    "monitoring": "Mood, suicidality, falls and serum sodium after initiation, especially in higher-risk patients",
+    "source": "Australian Medicines Handbook Aged Care Companion"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for suspected stroke, severe acute confusion, serious head injury, immediate danger or inability to reach emergency care safely.",
+    "Attend ED urgently for new focal weakness, worsening headache or confusion after a head injury, or sudden inability to walk or meet essential needs.",
+    "Arrange immediate crisis or ED assessment for imminent suicide risk."
+   ],
+   "amber": [
+    "Seek same-day assessment for new fluctuating confusion, a fall with possible injury, rapidly worsening mobility or loss of essential support.",
+    "Contact the GP promptly for repeated missed medicines, poor intake, wandering or unsafe use of appliances."
+   ],
+   "green": [
+    "Agree on a practical interim plan for meals, medicines, transfers and emergency contact.",
+    "Arrange OT, allied health and aged-care or disability supports as appropriate; review progress with the GP within 2–4 weeks."
+   ]
+  },
+  "pearls": [
+   "Decision-making capacity is specific to the decision and time; support communication and assess understanding, retention, use or weighing of information and communication of a choice.",
+   "A person may make an unwise choice and still have capacity. Cognitive scores, ADL scores and living alone do not establish incapacity.",
+   "Normal ageing may slow task performance without causing unsafe loss of function; compare with the person's baseline and usual supports.",
+   "Persistent pain and heart failure can also limit independent function; assess the specific symptoms and examine for their causes.",
+   "Hypothyroidism and anaemia can mimic frailty or cognitive decline. A positive urine test alone does not prove UTI is the cause of confusion.",
+   "With consent, obtain collateral history and refer to My Aged Care for an assessment of eligible supports; use disability services when appropriate."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Sarcopenia / Frailty syndrome, Cognitive impairment / Early Dementia, Subdural Haematoma",
+    "clue": "Compare function with baseline; ask about minor head strikes and anticoagulants when decline follows a fall."
+   }
+  ]
+ }
 }

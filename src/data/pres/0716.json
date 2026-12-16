@@ -207,7 +207,7 @@
  "conditionMgmt": [
   {
    "condition": "Heat Exhaustion",
-   "medicines": "Oral Rehydration Solution (e.g., Hydralyte/Gastrolyte) 500-1000mL over 1 hour.",
+   "medicines": "Oral Rehydration Solution (e.g., Hydralyte/oral rehydration solution) 500-1000mL over 1 hour.",
    "sideEffects": "Nausea if drunk too rapidly.",
    "contraindications": "Impaired consciousness (risk of aspiration).",
    "monitoring": "Temperature and HR every 15-30 min until stable."
@@ -343,6 +343,34 @@
   {
    "group": "Athletes",
    "advice": "Risk of exertional hyponatraemia if drinking excess plain water. Advise electrolyte replacement."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Infants accompanying a caregiver in hot conditions can become dehydrated or overheated quickly. Poor feeding, fewer wet nappies or unusual lethargy warrant prompt assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Young or inexperienced workers may need gradual heat acclimatisation, supervision and encouragement to report symptoms early. Assess the adolescent’s capacity to consent and involve a parent or guardian when appropriate."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Pregnant workers may need adjustments to limit heat exposure and dehydration; assess abdominal pain, bleeding or reduced fetal movements urgently. Breastfeeding workers should have access to water, cooling breaks and time to express or feed."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care and, with permission, involve an Aboriginal and Torres Strait Islander Health Worker or Practitioner. Discuss practical access to cooling, water and follow-up, particularly for people working or living in remote communities."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter rather than relying on an employer or family member to explain symptoms and safety advice. Discuss access to water, breaks and shade privately, recognising that some workers may feel unable to report unsafe conditions."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Plan for delayed retrieval and limited access to cooling or fluids. If heat stroke is suspected, call 000, begin rapid cooling with cold water and fanning, and arrange urgent transfer."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Assess whether mobility, sensory or communication needs affect the person’s ability to recognise heat illness, access water or move to a cool place. Tailor the cooling and workplace safety plan with the person and any support workers they choose to involve."
   }
  ],
  "patientEducation": [
@@ -601,5 +629,416 @@
    "ask": "\"Do you use any supplements or performance-enhancing drugs for your training or work?\"",
    "why": "Steroids and thermogenic 'fat burners' increase basal metabolic rate and core temperature."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Heat stroke, Dehydration",
+   "clue": "During a heatwave, check mental state, hydration, medicines and access to cooling; chronic illness increases vulnerability.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Infant",
+   "ddx": "Dehydration, Heat stroke",
+   "clue": "Poor feeding, fewer wet nappies or unusual lethargy after heat exposure warrants prompt assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Endurance sport or strenuous outdoor work",
+   "ddx": "Heat stroke, Exertional hyponatraemia, Exertional rhabdomyolysis",
+   "clue": "Ask about workload, water intake and muscle pain; check core temperature where feasible, sodium, creatinine and creatine kinase when indicated.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Has anyone noticed confusion, clumsiness or a seizure?",
+    "answers": [
+     {
+      "answer": "Yes, after working in heat",
+      "pointsTo": "Heat stroke",
+      "why": "Central nervous system dysfunction after heat exposure is an emergency, even if the measured temperature is below 40°C."
+     },
+     {
+      "answer": "Confusion or seizure after drinking large volumes of water",
+      "pointsTo": "Exertional hyponatraemia",
+      "why": "Excess hypotonic fluid can cause cerebral oedema."
+     }
+    ]
+   },
+   {
+    "q": "Are the muscles unusually painful or is the urine tea-coloured?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Exertional rhabdomyolysis",
+      "why": "Muscle breakdown can cause myoglobinuria and acute kidney injury."
+     }
+    ]
+   },
+   {
+    "q": "Was there a recent medicine change, stimulant use or anaesthetic?",
+    "answers": [
+     {
+      "answer": "Serotonergic medicine or stimulant, with clonus",
+      "pointsTo": "Serotonin syndrome",
+      "why": "Clonus and hyperreflexia are characteristic neuromuscular findings."
+     },
+     {
+      "answer": "Recent antipsychotic change, with rigidity",
+      "pointsTo": "Neuroleptic malignant syndrome",
+      "why": "Dopamine blockade can cause rigidity, hyperthermia and autonomic instability."
+     },
+     {
+      "answer": "Recent triggering general anaesthetic",
+      "pointsTo": "Malignant hyperthermia",
+      "why": "Volatile anaesthetics or suxamethonium can trigger a hypermetabolic crisis."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Exposure",
+    "q": "When did symptoms start, how long were you working, and what were the temperature, humidity and sun exposure?",
+    "why": "Establishes heat load and timing."
+   },
+   {
+    "area": "Workload",
+    "q": "How strenuous was the work, what protective clothing were you wearing, and did you have cooling breaks?",
+    "why": "Exertion and impermeable clothing increase heat storage."
+   },
+   {
+    "area": "Acclimatisation",
+    "q": "Was this your first shift in the heat or had the workload recently increased?",
+    "why": "Incomplete acclimatisation increases risk."
+   },
+   {
+    "area": "Symptoms",
+    "q": "What came first: headache, nausea, weakness, dizziness, cramps or feverishness, and are symptoms improving after cooling?",
+    "why": "Characterises the course and response to rest."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Have you been confused, unusually irritable, unsteady, very sleepy or had a seizure? Can a coworker describe what happened?",
+    "why": "Witnessed neurological change may identify heat stroke."
+   },
+   {
+    "area": "Syncope and cardiac symptoms",
+    "q": "Did you faint while standing or after stopping work, and did you have chest pain, palpitations or breathlessness?",
+    "why": "Distinguishes heat syncope from potentially serious cardiac causes."
+   },
+   {
+    "area": "Fluid intake",
+    "q": "How much plain water and electrolyte fluid did you drink, over what period, and have you been vomiting?",
+    "why": "Identifies both fluid loss and excess water intake."
+   },
+   {
+    "area": "Urine and muscle",
+    "q": "When did you last pass urine, what colour was it, and do you have severe muscle pain, weakness or swelling?",
+    "why": "Screens for kidney injury and rhabdomyolysis."
+   },
+   {
+    "area": "Infection",
+    "q": "Have you had chills, cough, painful urination, a wound or another symptom before the heat exposure?",
+    "why": "An infective focus may suggest sepsis."
+   },
+   {
+    "area": "Medicines and substances",
+    "q": "What prescribed, over-the-counter and recreational drugs or supplements have you taken or changed recently, including diuretics, antidepressants, antipsychotics and stimulants?",
+    "why": "Identifies impaired heat regulation and drug-related syndromes."
+   },
+   {
+    "area": "Anaesthetic exposure",
+    "q": "Have you recently had a general anaesthetic, or have you or a relative had a severe anaesthetic reaction?",
+    "why": "Identifies a malignant hyperthermia trigger or susceptibility."
+   },
+   {
+    "area": "Background and impact",
+    "q": "Do you have heart, kidney, thyroid or diabetes problems, and can you currently walk, drink and manage safely at home?",
+    "why": "Informs complications, alternative diagnoses and disposition."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Core temperature, preferably rectal when feasible and trained",
+    "why": "Assess suspected severe hyperthermia; oral and tympanic readings may be misleading.",
+    "positive": "Markedly elevated core temperature, often above 40°C in heat stroke.",
+    "changes": "Supports immediate cooling and emergency transfer; a lower reading after cooling does not exclude heat stroke."
+   },
+   {
+    "test": "Point-of-care blood glucose",
+    "why": "Rapidly assess a reversible cause of altered consciousness and detect marked hyperglycaemia.",
+    "positive": "Low glucose or marked hyperglycaemia.",
+    "changes": "Treat hypoglycaemia immediately; marked hyperglycaemia prompts assessment for diabetic emergency."
+   },
+   {
+    "test": "Electrolytes, urea and creatinine",
+    "why": "Assess sodium disturbance, potassium and kidney injury.",
+    "positive": "Low sodium, elevated potassium or creatinine.",
+    "changes": "Guides fluid choice and urgent hospital treatment; do not assume all patients need a fluid bolus."
+   },
+   {
+    "test": "Creatine kinase and urinalysis with microscopy",
+    "why": "Investigate severe muscle pain, weakness or dark urine.",
+    "positive": "Markedly elevated creatine kinase; dipstick blood with few or no red cells suggests myoglobin.",
+    "changes": "Supports hospital assessment for rhabdomyolysis and renal monitoring."
+   },
+   {
+    "test": "Full blood count, liver function and coagulation studies",
+    "why": "Assess complications in suspected severe heat illness or an alternative diagnosis.",
+    "positive": "Thrombocytopenia, elevated aminotransferases or prolonged coagulation times.",
+    "changes": "Suggests organ injury and need for urgent hospital care."
+   },
+   {
+    "test": "ECG",
+    "why": "Assess chest symptoms, syncope or suspected electrolyte disturbance.",
+    "positive": "Ischaemic changes, arrhythmia or peaked T waves.",
+    "changes": "Directs urgent cardiac or hyperkalaemia management."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Heat exhaustion",
+    "features": "Heavy sweating, fatigue, headache and nausea after heat exposure; mental state remains normal.",
+    "discriminator": "Symptoms improve with rest and cooling without persistent neurological dysfunction.",
+    "tests": "Clinical diagnosis – no routine investigations required in a mild case.",
+    "expected": "Normal mental state and improvement with cooling.",
+    "management": "Stop work, move to a cool place, remove excess clothing, cool and give oral rehydration solution if fully alert and able to drink.",
+    "disposition": "Observe until clinically recovered; same-day ED assessment if symptoms persist or oral fluids cannot be tolerated; GP review within 24–48 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Heat cramps",
+    "features": "Painful involuntary contractions of heavily worked muscles during or after sweating.",
+    "discriminator": "Localised spasms with an otherwise normal mental state and improving general condition.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Reproducible painful muscle spasm without systemic deterioration.",
+    "management": "Stop activity, cool, gently stretch and replace fluid and electrolytes orally; routine magnesium is not established treatment.",
+    "disposition": "GP review if cramps persist or recur; urgent ED assessment for severe weakness, swelling or dark urine."
+   },
+   {
+    "tier": "common",
+    "condition": "Dehydration",
+    "features": "Thirst, reduced urine output, dry mouth and postural dizziness after fluid losses.",
+    "discriminator": "Symptoms and urine output improve with appropriate fluid replacement.",
+    "tests": "Clinical diagnosis – no routine investigations required in a mild case; electrolytes and creatinine if significant or persistent.",
+    "expected": "If tested, creatinine or urea may be elevated with significant volume depletion.",
+    "management": "Rest in a cool place; give oral rehydration solution in small frequent amounts if alert and able to drink.",
+    "disposition": "GP review within 24–48 hours if not fully recovered; ED if unable to drink, hypotensive or passing little urine."
+   },
+   {
+    "tier": "common",
+    "condition": "Heat syncope",
+    "features": "Brief faint after prolonged standing or stopping exertion in heat, with rapid recovery lying down.",
+    "discriminator": "Typical postural trigger and prompt complete recovery without ongoing confusion.",
+    "tests": "ECG and postural blood pressure when safe.",
+    "expected": "ECG usually without an acute arrhythmia or ischaemic change; postural blood pressure may fall.",
+    "management": "Lie flat, cool and give oral fluids when fully alert.",
+    "disposition": "Same-day clinical assessment; ED for exertional syncope, chest pain, palpitations, injury or incomplete recovery; GP follow-up within 24–48 hours."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Sepsis",
+    "features": "Fever or hypothermia with systemic illness and a possible infective focus such as cough or dysuria.",
+    "discriminator": "Infective symptoms preceding heat exposure or deterioration despite cooling.",
+    "tests": "Blood cultures, full blood count and lactate in hospital, plus tests directed to the suspected focus.",
+    "expected": "Lactate may be elevated and cultures may identify a pathogen.",
+    "management": "Urgent ABC assessment and hospital treatment with prompt IV antibiotics and fluids according to the clinical situation.",
+    "disposition": "Call 000 for suspected sepsis with shock, confusion or marked physiological abnormality; otherwise urgent same-day ED assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Thyroid storm",
+    "features": "Severe hyperthermia, marked tachycardia, agitation and gastrointestinal symptoms in a patient with thyrotoxicosis.",
+    "discriminator": "Known hyperthyroidism, goitre or recent interruption of antithyroid treatment.",
+    "tests": "TSH and free T4 and T3.",
+    "expected": "Suppressed TSH with elevated thyroid hormones.",
+    "management": "Call 000, begin supportive cooling and arrange emergency endocrine-directed treatment.",
+    "disposition": "Immediate ED transfer; urgent endocrinology and intensive care assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Malignant hyperthermia",
+    "features": "Hypermetabolism, rising carbon dioxide, muscle rigidity and hyperthermia during or soon after a triggering anaesthetic.",
+    "discriminator": "Exposure to a volatile anaesthetic or suxamethonium.",
+    "tests": "Blood gas, potassium and creatine kinase.",
+    "expected": "Acidosis, elevated carbon dioxide, hyperkalaemia and rising creatine kinase.",
+    "management": "Stop triggering agents; emergency anaesthetic team administers dantrolene 2.5 mg/kg IV initially and provides active cooling and resuscitation.",
+    "disposition": "Immediate emergency and intensive care management; subsequent specialist malignant hyperthermia assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Phaeochromocytoma crisis",
+    "features": "Episodes of severe headache, sweating, palpitations and marked hypertension.",
+    "discriminator": "Paroxysmal attacks or known adrenal tumour, rather than symptoms limited to heat exposure.",
+    "tests": "Plasma free metanephrines or urinary fractionated metanephrines after acute stabilisation.",
+    "expected": "Elevated metanephrines.",
+    "management": "Avoid provoking drugs; treat a crisis in hospital with specialist-guided blood pressure control.",
+    "disposition": "ED immediately for severe hypertension or acute organ symptoms; urgent endocrinology assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Heat stroke",
+    "features": "Heat exposure with confusion, ataxia, seizure or coma and usually marked hyperthermia.",
+    "discriminator": "Central nervous system dysfunction; skin may be wet or dry and temperature may have fallen before measurement.",
+    "tests": "Core temperature if feasible, glucose, electrolytes, creatinine, creatine kinase, liver function and coagulation studies.",
+    "expected": "Core temperature often above 40°C; kidney, muscle, liver or coagulation injury may be present.",
+    "management": "Call 000, protect airway and begin immediate rapid cooling: cold-water immersion for exertional heat stroke if feasible and safely supervised, otherwise wet the skin and fan continuously. Do not delay cooling or transport for tests.",
+    "disposition": "Immediate ambulance transfer to ED; monitor airway, breathing and mental state continuously."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Exertional hyponatraemia",
+    "features": "Headache, nausea, confusion or seizure after prolonged activity and excessive fluid intake.",
+    "discriminator": "Large volumes of plain water or weight gain during exertion.",
+    "tests": "Urgent serum sodium and glucose.",
+    "expected": "Serum sodium below 135 mmol/L; severe symptoms can occur with a rapid fall.",
+    "management": "Call 000 for neurological symptoms; avoid further oral water and avoid indiscriminate isotonic fluid boluses. Symptomatic cases require specialist-guided hypertonic saline in hospital.",
+    "disposition": "Immediate ED transfer for confusion, seizure or significant symptoms; urgent assessment for suspected cases."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Serotonin syndrome",
+    "features": "Agitation, sweating, hyperthermia, tremor, hyperreflexia and clonus.",
+    "discriminator": "Recent serotonergic medicine or stimulant exposure with inducible or spontaneous clonus.",
+    "tests": "Clinical diagnosis; creatine kinase, electrolytes and creatinine assess complications.",
+    "expected": "Clonus and hyperreflexia; creatine kinase may be elevated in severe illness.",
+    "management": "Stop serotonergic agents, cool and arrange emergency supportive care; benzodiazepines may be used by the emergency team for agitation.",
+    "disposition": "Call 000 for hyperthermia, rigidity, marked agitation or altered consciousness; urgent ED and toxicology consultation."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Neuroleptic malignant syndrome",
+    "features": "Hyperthermia, generalised rigidity, altered mental state and autonomic instability.",
+    "discriminator": "Recent dopamine-blocking drug initiation or dose increase, or withdrawal of dopaminergic therapy.",
+    "tests": "Creatine kinase, electrolytes, creatinine and urine testing.",
+    "expected": "Creatine kinase is often markedly elevated; acute kidney injury may occur.",
+    "management": "Stop the suspected trigger, cool and arrange emergency supportive care and specialist treatment.",
+    "disposition": "Call 000; immediate ED transfer with toxicology and intensive care consultation."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute coronary syndrome",
+    "features": "Chest pressure, breathlessness, diaphoresis or unexplained collapse during exertion.",
+    "discriminator": "Persistent ischaemic chest symptoms or an acute ECG change.",
+    "tests": "Immediate ECG and serial troponins in hospital.",
+    "expected": "New ischaemic ECG changes and/or a dynamic troponin rise or fall.",
+    "management": "Call 000; give aspirin 300 mg orally to chew if no serious allergy, active bleeding or other contraindication.",
+    "disposition": "Immediate ambulance transfer to ED."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Exertional rhabdomyolysis",
+    "features": "Severe muscle pain, tenderness or weakness after strenuous work, sometimes with dark urine.",
+    "discriminator": "Pain or swelling out of proportion to ordinary cramps, especially with reduced or tea-coloured urine.",
+    "tests": "Creatine kinase, electrolytes, creatinine and urine dipstick with microscopy.",
+    "expected": "Markedly elevated creatine kinase; urine dipstick blood with few red cells may indicate myoglobin.",
+    "management": "Stop exertion; urgent hospital assessment and IV sodium chloride 0.9% with fluid rate guided by volume status and urine output.",
+    "disposition": "Immediate ED assessment; call 000 for collapse, severe weakness, anuria or other instability."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Diabetes mellitus",
+    "features": "Polyuria, polydipsia and weight loss, with fatigue and dehydration that may worsen in heat.",
+    "discriminator": "Marked hyperglycaemia or ketones rather than heat exposure alone.",
+    "tests": "Point-of-care glucose; blood ketones and venous blood gas if markedly unwell or diabetic ketoacidosis is suspected.",
+    "expected": "Elevated glucose; raised ketones and acidosis if diabetic ketoacidosis is present.",
+    "management": "Arrange urgent assessment for hyperglycaemic emergency; insulin and IV fluids are hospital-directed when ketoacidosis is suspected.",
+    "disposition": "Immediate ED transfer for vomiting, abdominal pain, altered consciousness or raised ketones; prompt GP review for uncomplicated hyperglycaemia."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Oral rehydration solution",
+    "dose": "For an alert adult, approximately 500–1000 mL over the first hour in small frequent sips, adjusted to thirst and clinical status.",
+    "route": "Oral",
+    "frequency": "Small frequent sips",
+    "duration": "Until fluid losses are replaced and symptoms improve",
+    "adverse": "Nausea or vomiting if taken too quickly.",
+    "contraindications": "Impaired consciousness or inability to swallow safely.",
+    "monitoring": "Symptoms, mental state, urine output and tolerance; avoid forced excess drinking.",
+    "source": "Therapeutic Guidelines; Safe Work Australia heat guidance"
+   },
+   {
+    "drug": "Sodium chloride 0.9%",
+    "route": "IV",
+    "frequency": "Titrate to clinical assessment in an emergency or hospital setting.",
+    "duration": "Individualised",
+    "adverse": "Fluid overload and hyperchloraemia.",
+    "contraindications": "Use caution with heart failure, kidney failure or suspected exertional hyponatraemia.",
+    "monitoring": "Blood pressure, respiratory status, electrolytes and urine output.",
+    "source": "Therapeutic Guidelines"
+   },
+   {
+    "drug": "Dantrolene",
+    "dose": "2.5 mg/kg initially",
+    "route": "IV",
+    "frequency": "Repeat under the malignant hyperthermia emergency protocol.",
+    "duration": "Specialist-directed",
+    "adverse": "Muscle weakness; respiratory weakness may occur.",
+    "contraindications": "No absolute contraindication should delay treatment of a suspected life-threatening malignant hyperthermia crisis.",
+    "monitoring": "Temperature, carbon dioxide, acid–base status, potassium and muscle strength.",
+    "source": "Australian and New Zealand College of Anaesthetists malignant hyperthermia resources"
+   },
+   {
+    "drug": "Aspirin",
+    "dose": "300 mg",
+    "route": "Oral, chewed",
+    "frequency": "Once for suspected acute coronary syndrome",
+    "duration": "Single initial dose",
+    "adverse": "Bleeding and hypersensitivity.",
+    "contraindications": "Serious aspirin allergy, active significant bleeding or other clinician-assessed contraindication.",
+    "monitoring": "Bleeding and clinical status during ambulance transfer.",
+    "source": "Therapeutic Guidelines: acute coronary syndromes"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for confusion, unusual behaviour, seizure, collapse, severe breathlessness, chest pain or shock.",
+    "Suspected heat stroke: begin rapid cooling immediately; do not wait for a temperature result or ambulance arrival.",
+    "Call 000 for severe muscle weakness with dark urine or anuria, or if the person cannot be safely transported."
+   ],
+   "amber": [
+    "Seek urgent same-day assessment for persistent vomiting, persistent symptoms after cooling, reduced urine output, significant muscle pain or suspected excessive water intake.",
+    "Do not return to heat exposure while symptomatic."
+   ],
+   "green": [
+    "If symptoms resolve completely, rest in a cool place, drink to replace losses without forcing excess fluid, and arrange review if symptoms recur.",
+    "Plan graduated acclimatisation, scheduled cool breaks, suitable clothing and a workplace buddy system before returning."
+   ]
+  },
+  "pearls": [
+   "Heat stroke can occur with wet skin; sweating does not exclude it.",
+   "A temperature below 40°C after cooling does not rule out heat stroke. Do not delay cooling for rectal temperature measurement.",
+   "Cold-water immersion can be appropriate for exertional heat stroke when safely supervised; otherwise use continuous water and fanning.",
+   "Antipyretics do not treat environmental hyperthermia. Routine magnesium or salt tablets are not required for uncomplicated heat cramps.",
+   "Heat illness and an alternative diagnosis can coexist; check glucose and consider ECG, sodium and kidney function when clinically indicated.",
+   "Return to strenuous work only after full recovery and clinical review when illness was significant; adjust the workplace heat plan."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Heat stroke, Dehydration",
+    "clue": "During a heatwave, check mental state, hydration, medicines and access to cooling; chronic illness increases vulnerability."
+   },
+   {
+    "variant": "Infant",
+    "ddx": "Dehydration, Heat stroke",
+    "clue": "Poor feeding, fewer wet nappies or unusual lethargy after heat exposure warrants prompt assessment."
+   },
+   {
+    "variant": "Endurance sport or strenuous outdoor work",
+    "ddx": "Heat stroke, Exertional hyponatraemia, Exertional rhabdomyolysis",
+    "clue": "Ask about workload, water intake and muscle pain; check core temperature where feasible, sodium, creatinine and creatine kinase when indicated."
+   }
+  ]
+ }
 }

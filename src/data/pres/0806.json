@@ -229,7 +229,7 @@
   },
   {
    "condition": "Mammalian Meat Allergy",
-   "medicines": "Adrenaline auto-injector (EpiPen) for emergency use.",
+   "medicines": "Adrenaline auto-injector (adrenaline autoinjector) for emergency use.",
    "sideEffects": "Tachycardia, anxiety.",
    "contraindications": "None in anaphylaxis.",
    "monitoring": "Strict avoidance of mammalian products."
@@ -324,7 +324,7 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Adrenaline (EpiPen)",
+   "drug": "Adrenaline (adrenaline autoinjector)",
    "class": "Sympathomimetic",
    "indication": "Anaphylaxis to tick bite",
    "dose": "300-500mcg IM",
@@ -356,6 +356,34 @@
   {
    "group": "Immunocompromised",
    "advice": "Higher risk for severe Rickettsial disease; monitor closely for sepsis."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Check the scalp, behind the ears and skin folds carefully. Weakness, a weak cry or breathing difficulty may indicate tick paralysis and requires urgent assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer a private, respectful examination and involve the adolescent in consent according to their capacity. Explain why checks may include the scalp, groin and other concealed areas."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Offer assistance with skin and scalp checks if vision, mobility or dexterity limits self-examination. Consider tick paralysis when new weakness or unsteadiness occurs after possible exposure."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Ask about local outdoor exposure without assuming risk, and offer culturally safe examination and care. With the patient's agreement, involve an Aboriginal health worker or local Aboriginal Community Controlled Health Service."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter when needed to explain tick checks, safe removal and signs requiring urgent care. Confirm understanding rather than relying on family members to interpret."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Discuss access to appropriate tick-freezing products and local clinical services before an exposure occurs. Call 000 for breathing difficulty, collapse or rapidly progressive weakness; do not delay while arranging transport."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt communication and the examination to the person's needs, and obtain their consent before involving a support person. Offer help checking areas they cannot easily inspect and discuss how to recognise and act on weakness or breathing changes."
   }
  ],
  "patientEducation": [
@@ -578,5 +606,442 @@
    "ask": "\"Do you spend time bushwalking or gardening in known tick areas?\"",
    "reason": "Guides advice on environmental control and repellent use."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant and child",
+   "ddx": "Tick Paralysis (Ixodes holocyclus)",
+   "clue": "Check scalp, behind ears and skin folds; new unsteadiness, weak cry or breathing difficulty requires emergency assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller",
+   "ddx": "Lyme-like illness (controversial in Australia; no Borrelia burgdorferi)",
+   "clue": "Ask where and when exposure occurred; an expanding rash after travel to a Lyme-endemic region warrants prompt assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Occupation or activity involving bushland or long grass",
+   "ddx": "Queensland Tick Typhus (Rickettsia australis), Flinders Island Spotted Fever, Local inflammatory reaction (normal response)",
+   "clue": "Record the exposure location and examine for attached ticks and an eschar.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy",
+   "ddx": "Queensland Tick Typhus (Rickettsia australis), Flinders Island Spotted Fever",
+   "clue": "Seek urgent antibiotic and obstetric advice for suspected rickettsiosis; do not delay assessment of systemic illness.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is there an attached tick, and have you tried to remove it?",
+    "answers": [
+     {
+      "answer": "Attached tick, no prior severe tick allergy",
+      "pointsTo": "Local inflammatory reaction (normal response)",
+      "why": "Safe killing and removal limits further exposure."
+     },
+     {
+      "answer": "Prior anaphylaxis to ticks",
+      "pointsTo": "Anaphylaxis",
+      "why": "Manipulation of an attached tick can trigger a severe reaction."
+     }
+    ]
+   },
+   {
+    "q": "Has walking become unsteady, or has your voice, swallowing or strength changed?",
+    "answers": [
+     {
+      "answer": "Yes, especially progressive weakness",
+      "pointsTo": "Tick Paralysis (Ixodes holocyclus)",
+      "why": "Weakness can progress to respiratory failure."
+     }
+    ]
+   },
+   {
+    "q": "Have fever, severe headache, a dark scab or swollen glands developed after exposure?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Queensland Tick Typhus (Rickettsia australis)",
+      "why": "An eschar and regional lymphadenopathy support spotted-fever rickettsiosis."
+     }
+    ]
+   },
+   {
+    "q": "Have hives, abdominal pain or collapse occurred several hours after eating mammalian meat?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Mammalian Meat Allergy (Alpha-gal)",
+      "why": "Delayed reactions after mammalian meat are characteristic."
+     }
+    ]
+   },
+   {
+    "q": "Did breathing difficulty, tongue swelling or collapse occur after the bite or attempted removal?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Anaphylaxis",
+      "why": "Airway, breathing or circulatory compromise requires immediate treatment."
+     }
+    ]
+   },
+   {
+    "q": "Was the tick exposure overseas, particularly in a Lyme-endemic region?",
+    "answers": [
+     {
+      "answer": "Yes, followed by an expanding rash or compatible illness",
+      "pointsTo": "Lyme-like illness (controversial in Australia; no Borrelia burgdorferi)",
+      "why": "Travel may support imported Lyme disease; locally acquired classical Lyme disease has not been established in Australia."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When was the tick first noticed, and how long might it have been attached?",
+    "why": "Establishes exposure timing and removal needs."
+   },
+   {
+    "area": "Exposure",
+    "q": "Where and when have you been in bushland, gardens or long grass, including overseas travel?",
+    "why": "Location and travel alter the likely tick-borne infections."
+   },
+   {
+    "area": "Tick and removal",
+    "q": "Is the tick still attached, and was it frozen, pulled, squeezed or treated with anything?",
+    "why": "Guides safe next steps and assessment of a reaction."
+   },
+   {
+    "area": "Multiple ticks",
+    "q": "Have you noticed other tiny ticks or bites, and have the scalp and skin folds been checked?",
+    "why": "Multiple larvae or a concealed tick may be missed."
+   },
+   {
+    "area": "Local features",
+    "q": "Is the site itchy, painful, increasingly red, crusted or developing a dark scab?",
+    "why": "Distinguishes local irritation, infection and an eschar."
+   },
+   {
+    "area": "Immediate allergy",
+    "q": "During or after the bite or removal, did you develop hives, tongue or throat swelling, wheeze, dizziness or collapse?",
+    "why": "Identifies possible anaphylaxis."
+   },
+   {
+    "area": "Previous reactions",
+    "q": "Have you previously had a severe reaction to a tick, and do you carry an adrenaline injector?",
+    "why": "A prior reaction changes the safety of removal."
+   },
+   {
+    "area": "Neurology",
+    "q": "Any new unsteadiness, leg weakness, facial droop, changed voice, swallowing difficulty or shortness of breath?",
+    "why": "Screens for progressive tick paralysis."
+   },
+   {
+    "area": "Systemic illness",
+    "q": "Since the exposure, have you had fever, severe headache, muscle aches, swollen glands or a new rash?",
+    "why": "Identifies possible tick-borne infection."
+   },
+   {
+    "area": "Meningism and sepsis",
+    "q": "Any neck stiffness, light sensitivity, confusion or purple spots that do not blanch?",
+    "why": "May indicate a time-critical systemic illness."
+   },
+   {
+    "area": "Meat allergy",
+    "q": "Have hives, abdominal symptoms, breathing difficulty or faintness occurred a few hours after beef, lamb, pork or other mammalian products?",
+    "why": "Screens for delayed alpha-gal allergy."
+   },
+   {
+    "area": "Mimics and contacts",
+    "q": "Is itching worse at night, are there burrows between fingers, or do household or sexual contacts also itch?",
+    "why": "Supports scabies rather than a tick bite."
+   },
+   {
+    "area": "Impact and access",
+    "q": "Are symptoms affecting walking, breathing or sleep, and can you safely reach urgent care if they worsen?",
+    "why": "Helps determine urgency and a feasible safety plan."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Full skin and scalp examination",
+    "why": "Find an attached or concealed tick, eschar or alternative skin diagnosis.",
+    "positive": "Visible attached tick or a characteristic lesion.",
+    "changes": "Guides removal and directs examination and treatment."
+   },
+   {
+    "test": "Neurological and respiratory assessment",
+    "why": "Assess suspected tick paralysis.",
+    "positive": "Progressive weakness, gait or cranial nerve abnormality, or respiratory impairment.",
+    "changes": "Immediate ambulance transfer and respiratory monitoring; a normal early examination does not exclude evolving paralysis."
+   },
+   {
+    "test": "Rickettsial PCR from eschar swab or biopsy",
+    "why": "Support early diagnosis when an appropriate lesion is present.",
+    "positive": "Rickettsial DNA detected.",
+    "changes": "Supports targeted diagnosis; do not delay empiric treatment while awaiting results."
+   },
+   {
+    "test": "Paired rickettsial serology",
+    "why": "An early sample may be negative; convalescent testing can confirm recent infection.",
+    "positive": "Fourfold or greater rise in antibody titre between appropriately timed paired samples.",
+    "changes": "Supports retrospective confirmation; does not replace early treatment."
+   },
+   {
+    "test": "FBC and liver function tests",
+    "why": "Assess systemic illness and severity in suspected rickettsiosis.",
+    "positive": "Thrombocytopenia or elevated transaminases may occur.",
+    "changes": "Abnormal results support closer assessment but are not diagnostic."
+   },
+   {
+    "test": "Alpha-gal specific IgE",
+    "why": "Investigate a compatible history of delayed mammalian meat reactions.",
+    "positive": "Detectable alpha-gal specific IgE.",
+    "changes": "Supports specialist assessment; sensitisation alone does not establish clinical allergy."
+   },
+   {
+    "test": "Borrelia testing when clinically indicated after overseas exposure",
+    "why": "Evaluate compatible illness acquired in a Lyme-endemic region.",
+    "positive": "Appropriately interpreted positive serology, or a clinically characteristic erythema migrans lesion.",
+    "changes": "Guides treatment and infectious diseases advice; early serology may be negative."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Local inflammatory reaction (normal response)",
+    "features": "Attached tick or small itchy red papule at the bite site without systemic illness.",
+    "discriminator": "Localised itch and swelling alone are common after a bite.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Visible tick or local papule.",
+    "management": "For an adult tick, use an ether-containing freezing spray as directed and leave it to detach; avoid squeezing. Cool compress; adults may use loratadine 10 mg orally daily for itch.",
+    "disposition": "Self-care if otherwise well; GP review if worsening or not settling. Previous severe tick allergy warrants medically supervised removal."
+   },
+   {
+    "tier": "common",
+    "condition": "Impetigo (secondary bacterial infection)",
+    "features": "Superficial pustules or erosions with honey-coloured crust after scratching.",
+    "discriminator": "Crusting and spreading superficial lesions suggest secondary infection.",
+    "tests": "Clinical diagnosis – no routine investigations required; swab if extensive, recurrent or treatment fails.",
+    "expected": "Swab may grow Staphylococcus aureus or Streptococcus pyogenes.",
+    "management": "Clean lesions and cover where practical; for extensive infection, cephalexin 500 mg orally four times daily for 5 days in adults when appropriate.",
+    "disposition": "GP review in 48 hours if spreading or not improving; urgent assessment for fever or rapidly spreading redness."
+   },
+   {
+    "tier": "common",
+    "condition": "Mosquito/Spider bite (different morphology)",
+    "features": "Itchy wheal or papule after insect exposure; no attached tick is found.",
+    "discriminator": "A transient wheal after a witnessed mosquito bite supports that cause; appearance alone rarely identifies a spider.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Local wheal or papule without a retained tick.",
+    "management": "Cool compress; adults may use loratadine 10 mg orally daily for itch.",
+    "disposition": "GP review if worsening or persistent; urgent assessment for severe pain or systemic symptoms."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Queensland Tick Typhus (Rickettsia australis)",
+    "features": "Fever, headache and rash after tick exposure, sometimes with an eschar and regional lymphadenopathy.",
+    "discriminator": "A black eschar with fever after exposure in an endemic area is a useful clue.",
+    "tests": "Eschar PCR if available; paired rickettsial serology; FBC and liver function tests.",
+    "expected": "Rickettsial DNA detected or a fourfold rise in paired antibody titres; early serology may be negative.",
+    "management": "Start doxycycline 100 mg orally twice daily in adults when suspected; seek local antibiotic guidance for duration and for pregnancy or children. Do not wait for test results.",
+    "disposition": "Same-day GP assessment; ED for severe systemic illness, meningism or instability. Review within 24–48 hours."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Flinders Island Spotted Fever",
+    "features": "Fever, headache and rash following tick exposure in an endemic area; an eschar may occur.",
+    "discriminator": "Compatible illness after exposure in Tasmania or other recognised endemic areas raises suspicion.",
+    "tests": "Eschar PCR if present and paired rickettsial serology.",
+    "expected": "Rickettsial DNA detected or a fourfold rise in paired antibody titres.",
+    "management": "Start doxycycline 100 mg orally twice daily in adults when suspected; seek local antibiotic guidance for duration and special populations.",
+    "disposition": "Same-day GP assessment and review within 24–48 hours; ED if severely unwell."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Mammalian Meat Allergy (Alpha-gal)",
+    "features": "Delayed urticaria, abdominal symptoms or anaphylaxis after mammalian meat or products.",
+    "discriminator": "Symptoms commonly occur several hours after eating, rather than immediately.",
+    "tests": "Alpha-gal specific IgE with an allergy-focused clinical history.",
+    "expected": "Detectable alpha-gal specific IgE in a patient with compatible reactions.",
+    "management": "Avoid implicated mammalian products pending assessment; provide an adrenaline autoinjector and action plan when indicated.",
+    "disposition": "Refer to clinical immunology/allergy; call 000 for anaphylaxis."
+   },
+   {
+    "tier": "rare",
+    "condition": "Tularaemia (rare in Australia)",
+    "features": "Fever with an ulcer at an inoculation site and prominent tender regional lymphadenopathy.",
+    "discriminator": "Ulceroglandular illness after a relevant animal or tick exposure raises suspicion.",
+    "tests": "Discuss PCR, culture and serology with infectious diseases and the laboratory before collection.",
+    "expected": "Francisella tularensis detected or supportive serology.",
+    "management": "Arrange specialist-directed antibiotics; warn the laboratory of suspected tularaemia before specimens are handled.",
+    "disposition": "Same-day infectious diseases advice; ED if systemically unwell."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Tick Paralysis (Ixodes holocyclus)",
+    "features": "Progressive unsteadiness or weakness, sometimes with facial, swallowing or respiratory involvement.",
+    "discriminator": "New progressive weakness after possible tick exposure, especially with a concealed scalp tick.",
+    "tests": "Urgent clinical neurological and respiratory assessment and full skin/scalp examination.",
+    "expected": "Progressive weakness and potentially an attached tick; absence of a found tick does not exclude the diagnosis.",
+    "management": "Call 000; support airway and breathing and urgently locate and remove attached ticks. Do not delay removal if freezing is unavailable; if necessary use fine-tipped forceps close to the skin without squeezing the body.",
+    "disposition": "Emergency ambulance transfer for respiratory monitoring and hospital management."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anaphylaxis",
+    "features": "Acute breathing difficulty, tongue or throat swelling, persistent dizziness or collapse after tick exposure, with or without skin signs.",
+    "discriminator": "Airway, breathing or circulatory compromise identifies a life-threatening systemic reaction.",
+    "tests": "Clinical diagnosis – no routine investigations required before treatment.",
+    "expected": "Clinical airway, breathing or circulatory compromise; skin findings may be absent.",
+    "management": "Lay flat, or sit with legs outstretched if breathing is difficult; give adrenaline 0.01 mg/kg intramuscularly into the outer mid-thigh, maximum 0.5 mg, and repeat every 5 minutes if needed. Call 000.",
+    "disposition": "Emergency ambulance transfer and hospital observation; subsequent clinical immunology/allergy referral."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Scabies (intense itch, burrows)",
+    "features": "Intense nocturnal itch, burrows and papules, often affecting finger webs, wrists or waist.",
+    "discriminator": "Nocturnal itch in close contacts and burrows favour scabies.",
+    "tests": "Usually clinical; dermoscopy or skin scraping if diagnosis is uncertain.",
+    "expected": "Mite, eggs or faecal material on microscopy, or a mite on dermoscopy.",
+    "management": "Permethrin 5% cream to the skin as directed, repeated after 7 days; treat close contacts simultaneously and manage clothing and bedding.",
+    "disposition": "GP review if symptoms persist or diagnosis is uncertain; use age-appropriate application advice for infants."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Lyme-like illness (controversial in Australia; no Borrelia burgdorferi)",
+    "features": "After exposure in a Lyme-endemic region overseas, an expanding erythema migrans rash or compatible neurological or joint illness may occur.",
+    "discriminator": "Overseas exposure is important: locally acquired classical Lyme disease has not been established in Australia.",
+    "tests": "Clinical assessment of an expanding rash; Borrelia serology when appropriate for the stage and exposure.",
+    "expected": "Characteristic erythema migrans or appropriately interpreted positive serology; early serology may be negative.",
+    "management": "Assess for imported Lyme disease and alternative diagnoses; obtain infectious diseases advice on appropriate antibiotics.",
+    "disposition": "Prompt GP assessment; urgent ED assessment for significant neurological or cardiac symptoms."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Ether-containing freezing spray",
+    "dose": "Apply according to product instructions to an attached adult tick",
+    "route": "Topical",
+    "frequency": "As directed",
+    "duration": "Single removal episode",
+    "adverse": "Cold injury or local irritation",
+    "contraindications": "Do not use near eyes or mucous membranes; follow product instructions.",
+    "monitoring": "Check that the tick detaches and monitor for a reaction.",
+    "source": "ASCIA tick allergy guidance"
+   },
+   {
+    "drug": "Loratadine",
+    "dose": "10 mg for adults",
+    "route": "Oral",
+    "frequency": "Once daily",
+    "duration": "While needed for itch",
+    "adverse": "Headache or drowsiness",
+    "contraindications": "Hypersensitivity",
+    "monitoring": "Symptom relief and sedation",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Doxycycline",
+    "dose": "100 mg for adults",
+    "route": "Oral",
+    "frequency": "Twice daily",
+    "adverse": "Nausea, oesophageal irritation and photosensitivity",
+    "contraindications": "Hypersensitivity; seek specialist advice in pregnancy and young children rather than delaying treatment of serious infection.",
+    "monitoring": "Clinical response; separate from iron and antacids.",
+    "source": "Therapeutic Guidelines: rickettsial infections"
+   },
+   {
+    "drug": "Cephalexin",
+    "dose": "500 mg for adults",
+    "route": "Oral",
+    "frequency": "Four times daily",
+    "duration": "5 days",
+    "adverse": "Nausea, diarrhoea or rash",
+    "contraindications": "Serious cephalexin hypersensitivity; assess other beta-lactam allergy.",
+    "monitoring": "Clinical improvement and allergy",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Permethrin",
+    "dose": "5% cream, applied as directed",
+    "route": "Topical",
+    "frequency": "One application, repeated after 7 days",
+    "duration": "Two applications",
+    "adverse": "Transient skin irritation",
+    "contraindications": "Hypersensitivity",
+    "monitoring": "Application technique, treatment of contacts and clinical response",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Adrenaline",
+    "dose": "0.01 mg/kg of 1 mg/mL solution, maximum 0.5 mg per dose",
+    "route": "Intramuscular, outer mid-thigh",
+    "frequency": "Repeat every 5 minutes if anaphylaxis persists",
+    "duration": "Until emergency care takes over",
+    "adverse": "Tremor and palpitations",
+    "contraindications": "None in anaphylaxis",
+    "monitoring": "Airway, breathing, circulation and response",
+    "source": "ASCIA acute management of anaphylaxis"
+   }
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant and child",
+    "ddx": "Tick Paralysis (Ixodes holocyclus)",
+    "clue": "Check scalp, behind ears and skin folds; new unsteadiness, weak cry or breathing difficulty requires emergency assessment."
+   },
+   {
+    "variant": "Returned traveller",
+    "ddx": "Lyme-like illness (controversial in Australia; no Borrelia burgdorferi)",
+    "clue": "Ask where and when exposure occurred; an expanding rash after travel to a Lyme-endemic region warrants prompt assessment."
+   },
+   {
+    "variant": "Occupation or activity involving bushland or long grass",
+    "ddx": "Queensland Tick Typhus (Rickettsia australis), Flinders Island Spotted Fever, Local inflammatory reaction (normal response)",
+    "clue": "Record the exposure location and examine for attached ticks and an eschar."
+   },
+   {
+    "variant": "Pregnancy",
+    "ddx": "Queensland Tick Typhus (Rickettsia australis), Flinders Island Spotted Fever",
+    "clue": "Seek urgent antibiotic and obstetric advice for suspected rickettsiosis; do not delay assessment of systemic illness."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for breathing difficulty, throat or tongue swelling, collapse, or rapidly progressive weakness or swallowing difficulty.",
+    "Call 000 for severe illness with confusion, meningism or a non-blanching purple rash."
+   ],
+   "amber": [
+    "Seek same-day assessment for fever, severe headache, a spreading rash, an eschar or swollen glands after tick exposure.",
+    "Arrange prompt review for increasing redness, pain or pus, or for delayed hives or abdominal symptoms after mammalian meat.",
+    "If you have previously had anaphylaxis to a tick and one is attached, seek medically supervised removal rather than manipulating it yourself."
+   ],
+   "green": [
+    "For an isolated mild local reaction, keep the area clean and use a cool compress; return if symptoms worsen or fail to settle.",
+    "After outdoor exposure, check the whole body including scalp and skin folds, and use protective clothing and repellent."
+   ]
+  },
+  "pearls": [
+   "Freeze an attached adult tick without squeezing when a suitable product is available; follow product directions and avoid the eyes and mucous membranes.",
+   "If paralysis is suspected, removal is urgent: do not delay it while seeking a freezing product.",
+   "Tick larvae may require a different approach from an adult tick; seek local clinical or pharmacist advice.",
+   "Do not routinely prescribe antibiotics solely to prevent infection after an uncomplicated tick bite.",
+   "Treat suspected rickettsiosis on clinical grounds rather than waiting for early serology.",
+   "Alpha-gal IgE indicates sensitisation; interpret it alongside the history.",
+   "Locally acquired classical Lyme disease has not been established in Australia; investigate compatible overseas exposure and other causes.",
+   "The evidence that freezing prevents later alpha-gal allergy is uncertain; its aim is to avoid squeezing and provoking allergen exposure."
+  ]
+ }
 }

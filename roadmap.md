@@ -1,72 +1,70 @@
-# Roadmap
+# Open tasks (newest first)
+- Book-topic run: timed out; accepted drafts loaded (MCQ 8,116, +97; other formats unchanged). Resume isolated at /tmp/book-resume; merge new drafts and checkpoint entries after completion. MCCQE excluded from this runner while its dedicated run remains active to avoid duplicate writing.
+- College-topic run: timed out; accepted drafts loaded (MCQ total 8,019, +487 across concurrent runs; other format totals unchanged). Resume isolated at /tmp/college-resume; merge new drafts and checkpoint entries after completion, never overwrite concurrent checkpoint progress.
+- Owner 15 Dec: lengthen one-line MCQ/EMQ scenarios (not sign/result-only stems) — background run, merge /tmp/unitlen/out.json into public/exam/lengthened.json.
+- Owner 15 Dec: duplicate scenario descriptions across stations/items — hide same-format copies.
+- Owner 15 Dec: review all pathway chapters for inaccuracies and step numbering.
+- Accuracy figures still unverified: psoas sign and McBurney point (Wagner 1996 abstract gives no figures; pallor and Murphy done)
+- Exam answer explanations: waiting on workspace credit
+- Live payments: waiting on the owner connecting a live Stripe account
+- Subscription tiers: owner said leave the current two plans for now (13 Dec); four-tier version on hold
+- Owner 14 Dec: colour-coded differentials box (common / rare / very rare / not-to-miss / masquerades) with features, tests, treatment; full medicine details as earlier sheets.
+- Owner 14 Dec: rewrite short CCE/OSCE case narratives and attach real exam material (needs AI credit).
+- Template rewrite (add-only): run5 added 454 validated updates; run6 added 12 more; resumed run7 added 8 (original fields preserved, served bytes match, 11 tests passed). Remaining 22: 21 generation errors and 1 held for too few differential rows. Increased output allowance did not resolve the errors; do not repeat the same retry approach. Completed sheets must not be rewritten.
+- History: add detailed topic-specific history questions (with why) into the history section of each sheet (owner 13 Dec 2026).
+- KFP: put the full-length cases into the KFP practice bank so no case shows a one-line stem (owner 13 Dec 2026).
+- [ ] Step 11 Clinical Decision Matrix (5 coloured groups × 5 columns, owner upload 14 Dec) — needs AI writing credit for per-row columns; background sheet run stopped (exit 3).
 
-## Running
-- [ ] Write remaining Part 1 presentations — 950 of 2021 done, two writers running
-- [ ] Write remaining Part 2 conditions — 437 of 4658 done, writer running
-- [ ] Diagnostic numbers (Sn/Sp/LR) on exam signs and imaging — backfill running on presentation sheets and condition pages; still to do: signs atlas and radiology guide
+## Open (14 Dec 2026)
+- Done 14 Dec: owner genetics chapter (12 Dec upload) in full at /guide/genetics-gp-chapter, tables rebuilt, every word kept; consultation/Step 11 uploads kept word for word in docs/.
+- Done 14 Dec: imaging pathways guide, bulk picture uploader on /owner, sheet picture spaces limited to Examination/Investigations + owner plate, 13 open-licence dislocation X-rays.
+- Build new presentations (owner 14 Dec) — needs AI writing credit for new sheets.
+- Still open: eye signs 045–049 (no pictures supplied), college topic gap questions.
+- Pull open-licence (public domain / CC-BY) pictures to illustrate sheets, guides and exam material, with source and licence noted.
+- Dislocation pictures (shoulder, knee, hip, ankle) and exam look-alikes from open-licence sources — Wikimedia rate-limited the sandbox on 14 Dec; retry.
+- Done 14 Dec: shingles/HZO pictures in atlas + 3 picture MCQs and a KFP; step bands taller/bold; station checklists as bullet points.
+- Add eye signs 045–049 to Signs; Candidate/Examiner views for CCE, StAMPS, CBD, PESCI.
+- Step colour bands, coloured headings; picture-space consolidation; bulk uploader; college topic gap fill; imaging pathways guide.
+- Step 11 matrix, full-text sheet run, exam explanations — need AI writing credit.
+- Owner 14 Dec: internal error report on /guide/clinical-picture-atlas — investigate.
+- Owner 14 Dec: every page needs a 'Back to chapter' button (not 'Back to Book').
+- Owner 14 Dec: real patient photos with visible eyes need black eye bars (Atlas and plates).
+- Owner 14 Dec: no more credit-using writing until owner says; recover lost batch-3 sheets at no cost.
+- Open-licence pictures for sheets and articles, scaled down to fit (owner 15 Dec)
+- Show one sample sheet with an open-licence picture before writing more sheets (owner 15 Dec)
+- Step 11 five groups on every clinical sheet (built from existing data, no credit) — done 15 Dec
 
-## Open
-- [x] Reorder sheets into logical consultation sequence (triage → history → exam/tests → ddx/treatment → drugs → prevention/close)
-- [ ] Build skipped presentations chapter by chapter — Cardiovascular (19), Respiratory (7), Digestive (19) done; next Central Nervous System onward
-- [x] Evidence-base column on treatments; positive findings beside each investigation; ABCDE always visible on page 1
-- [ ] System posters for remaining 12 systems (neuro, peripheral nerve, MSK, endocrine, eyes, ENT, skin, urogenital, women's, paediatric, older person, mental state) + new sign pictures (needs image credits OK)
-- [ ] Poster link + sign strip on presentation sheets
-- [ ] Fit CARPA / WBM / Medicines Book / RCH / FPnotebook material into sheets
-- [x] 30 consultation domains checklist at end of every presentation + guide page
-- [x] Driving fitness and Centrelink/NDIS guides
-- [x] Symptoms panel with search + A–Z list with chapters
-- [ ] Conditions writer (first-step + variant ddx) starts automatically after presentations
-- [x] P-numbers shown on the sheet pages themselves (header badge shows P# plus the Australian guideline sources)
-- [ ] More picture examples (fractures, more biopsies/microbiology) and attach pictures to individual sheets
-- [ ] Show the user a real MEDCOMPEND sheet and rebuild Part 2 condition pages to match its exact layout/wording
-- [ ] Do not stretch sheets: let short content sit on a shorter page with blank space rather than filling the page
-- [ ] Payment towards completion — waiting on the user to say what it is for (top up credits to finish the build, or charge readers to access the app)
 
-## Done
-- [x] Cardiovascular 39–55 data (refs: RACGP, AFP, Australian guidelines)
-- [x] Page 4 (discriminators, findings, ECG, home care) on 27–55
-- [x] Printable PDFs for every cardiovascular presentation
-- [x] Chapter structure (user's chapter list) + full catalogue on home page
-- [x] GP domains (health checks, care plans, immunisation, screening, GP aids) on sheets
-- [x] Topics from uploaded textbooks added to chapters (762 added)
-- [x] Mouth & Throat chapter
-- [x] Dilemmas in General Practice chapter (medicolegal, ethics, capacity)
-- [x] Genetics: skills chapter + Genetic & Metabolic Diseases system
-- [x] Full pathology guide, radiology findings guide and FPS guide pages with pictures
-- [x] Reorder book: Part 1 presentations, Part 2 conditions, Part 3 skills/tools, Part 4 procedures, Part 5 adolescent health & gender dysphoria
-- [x] Clinical Guides Library from uploaded guides
-- [x] Front page: removed sheets-ready count; separate presentation and condition search
-- [x] Telehealth chapter in Part 1; Paediatrics in conditions + paediatric presentations
-- [x] Sports Medicine, Cannabis Medicine, Functional & Integrative Medicine chapters + guides
-- [x] Addiction Medicine chapter (presentations + conditions)
-- [x] Teleconsultation chapter in Part 3 + full guide page
-- [x] Domains of Australian General Practice chapter in Part 3 + full guide page (RACGP five domains + Aboriginal & Torres Strait Islander Health and Rural Health units)
-- [x] Population health + depression screening on relevant sheets only (chronic disease, drug/alcohol use, older people, domestic violence, mental health, sexual health, pregnancy, immunisation cohorts, occupational exposure, Aboriginal & Torres Strait Islander patients)
-- [x] Masquerades + not-to-be-missed blocks on every presentation
-- [x] Drugs & sexual activity sensitive-history block where clinically relevant
-- [x] Men's Health: fatigue, low testosterone, anabolic steroids, testicular pain, large scrotum, retrograde ejaculation, penile fracture, phimosis, paraphimosis, genital ulcers, scrotal lumps/spots, penile ulcer/cancer, foreskin scarring, Peyronie's, hypospadias
-- [x] Physical Signs Atlas (20 pictures) linked from the front page
-- [x] Initial discriminating questions (GP Atlas style: sick/not-sick first 60-120 s, patient words -> clinical questions, closing questions) on every presentation
-- [ ] Complete unwritten presentations, then remaining conditions
-- [x] Diagnostic Panels by Presentation (386, telehealth companion) page in Part 3
-- [x] No triage/ABCDE/discriminating questions on admin, chat, complaint, ethics, work and insurance topics
-- [x] Presentations index: show positive exam findings + meaning per symptom
-- [ ] Write the remaining ~1,017 presentation sheets (in progress, background)
-- [ ] Write the remaining ~4,220 condition sheets (in progress, background)
-- [ ] Refresh index exam findings once new sheets exist
-- [x] Pair each history question / exam step with its positive finding on sheets
-- [x] Step 1 unwell/well tabs; merged GP domains panel
-- [x] 'Looks unwell' tab always red
-- [x] Complete history page (1b) with discriminating questions inside
-- [ ] Fix plates too tall/narrow and clipped rows; 10-point safety check on one line
-- [ ] Treatment row for every differential; all drugs listed together; surgical procedure details
+- OSCE/CCE naming: replace ISCE/VCE wording (done 15 Dec)
 
-- [ ] Standard treatment rows: list ALL drug options per condition (acute, preventive, second-line), e.g. migraine
-- [ ] Detailed history like the CVS poster (question groups + inferences); pack sections tightly to cut pages per sheet
-- [ ] Complete drug option lists per condition (e.g. iron deficiency: ferrous sulphate, Maltofer, IV ferric carboxymaltose)
-- Step numbering, colour-coded causes (green/orange/red), drugs+doses green, classes blue
-- [ ] Write missing presentations one by one in catalogue order (writer /tmp/w/write3.py)
-- Conditions: ON HOLD – user request (do not start condition writer)
-- [x] GP Atlas title page with Presentations/Conditions tabs, Preview, Subscribe (subscribe is placeholder, no payments)
-- [x] Phase 1 batch pipeline: manual GitHub workflow (max 5), draft PR on separate branch, /atlas-dashboard progress page
-- [ ] Real 5-sheet OpenAI test — run from GitHub Actions page (needs user's OPENAI_API_KEY secret in GitHub)
+- AMC unusual, AMC common, CCFP 105, PLAB, MCCQE, NZREX topics in MCQ/EMQ/KFP/OSCE/CCE (plan 15 Dec)
+
+- Medical statistics chapter (Evidence-Based Medicine) + MCQs/EMQs from the uploaded "Crash Course: Medical Research, Audit and Teaching" PDF (project uploads) — on hold until owner asks
+
+## Source books for exam items (on hold until owner asks; files in project uploads)
+Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only, reworded in own words with named patients, no sources shown, no copied stems/options, original stations never replaced, same quality gates.
+- Modbury_ED_Clinical_Guidelines_July_2010.pdf
+- AMC_Clinical_Exam_Stations_List_387_Practice_Stations-3.pdf
+- 478944555-Handbook-of-Multiple-Choice-Questions.pdf
+- dokumen.pub_crash-course-medical-research-audit-and-teaching-…-2.pdf
+- dokumen.pub_crash-course-1000-sbas-and-emqs-for-medical-finals-2.pdf
+- clinical-medicine-3nbsped-9780198812968-0198812965_compress-4.pdf
+- oxford-assess-and-progress-clinical-specialties-4nbsped-…_compress_1-3.pdf
+- oxford-assess-and-progress-clinical-surgery-9780199696420_compress-3.pdf
+- Patient-group variant rows (age, sex, ethnicity, migrant/traveller, occupation/activity) on clinical sheets — writing in background
+
+## Book-based exam items (owner 15 Dec 2026)
+- Crash Course SBAs/EMQs, Crash Course research, Oxford Assess (specialties, surgery): new narratives and names, shuffled options, matched to AMC / GMC (PLAB) / MCCQE (nac) topics — in progress
+- [x] Owner/editor search for flagged MCQs, EMQs, KFPs (/exam-review)
+- [ ] PRIORITY: finish 22 remaining presentation updates and 22 missing presentations (missing-sheet drafts still running at /tmp/presentation-resume). Seven existing drafts fail import validation and remain excluded; the missing-sheet run skips them to avoid repeat charges. Run7's 8 validated updates are merged; save missing-sheet drafts after completion. Exam-writing runs remain paused while presentations take priority.
+- 15 Dec: 9 of 22 updated in parts (P1829, P1832, P2039, P2042, P2046, P2057, P2141, P244, P1675). 12 blocked by the writer’s content filter (assault/abuse topics), P2369 held for too few differential rows; owner chose to keep the 12 original (keepOriginal.ts).
+- 15 Dec: 12 failed sheets keep original body + new top; failed top falls back to original (SafeTop).
+
+## Exam Studio quality upgrade (owner 15 Dec 2026)
+- [x] Batch 1: exam profiles, verified timings, tag-only bank membership, full-item dedup, six-format review flags and 1,846 unique repaired items (+ EMQ-00655 follow-up), with change log and tests.
+- [x] Follow-up: 251 unique items improved (207 authored MCQ note sets restored, selection limits aligned to written KFP answers, remaining index wording stripped; four also had first-batch repairs); 2,094 unique items changed across the logged batches. Scratch rebuild preserved all 8,572 shared MCQ keys and choice sets.
+- [x] Verified RACGP AKT (150 items/240 minutes) and RCGP AKT (160/160) from official pages; CCE, SCA and StAMPS timing/domain mapping checked on screen as owner. FACRRM MCQ length remains unverified.
+- [x] Player now distinguishes CCE discussion/encounter, maps SCA to three practice-feedback domains, expands structured observable-behaviour guides and conceals marking in candidate mode. Original source station text is unchanged.
+- [x] Third batch (15 Dec): all 81 structural flags cleared (0 broken in six formats). 23 MCQ choice sets evened + 2 Exam Bank MCQs restored/explained (manual-fixes.json), 10 original EMQ sets given stage sentences (overlay), 22 StAMPS instruction lines and 42 reading-time sentences removed, 24 original StAMPS rows given three viva questions (overlay). Full-length original KFP cases (kfp-original-rewrite.json, deleted by an earlier import) restored; importer now keeps it. All wording authored at development time, pending expert review.
+- [ ] Apply difficulty targets only after items are calibrated; current levels remain bank labels, not an official blueprint.
+- [x] Owner 15 Dec: focused responsive redesign of the home page and shared navigation (clear hierarchy, teal/navy accents, consistent cards, prominent existing search, links to clinical sheets, Exam Studio, GP aids; keyboard focus and mobile menu; no invented statistics; routes, content and permissions unchanged; do not publish).
