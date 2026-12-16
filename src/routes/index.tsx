@@ -38,7 +38,7 @@ function Title() {
             <div className="mt-2 text-sm opacity-80">{conditions.length.toLocaleString()} conditions by speciality and body system</div>
           </Link>
         </div>
-        <Link to="/book" className="mt-6 text-sm underline text-muted-foreground">Full contents, skills & procedures</Link>
+        <Link to="/exam-studio" className="mt-6 w-full rounded-xl border-2 border-primary bg-secondary p-6 text-left transition hover:shadow-md">\n          <div className="text-sm font-semibold uppercase tracking-widest text-primary">Part 3 · Exam preparation</div>\n          <div className="mt-1 font-display text-2xl font-bold">GP Atlas Exam Studio</div>\n          <div className="mt-2 text-sm text-muted-foreground">Browse linked CCE, KFP and MCQ case drafts. Clinical review and interactive marking are still in development.</div>\n        </Link>\n        <Link to="/book" className="mt-6 text-sm underline text-muted-foreground">Full contents, skills & procedures</Link>
       </main>
       <footer className="border-t p-4 text-center text-sm text-muted-foreground">A service by Vita Clinical Education. All rights reserved. © 2026</footer>
     </div>
