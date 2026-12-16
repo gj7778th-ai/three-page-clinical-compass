@@ -122,6 +122,17 @@ for (const c of [...cases.values()].sort((a, b) => a.num.localeCompare(b.num))) 
     review: "AI-drafted, unreviewed", minutes: 30 });
 }
 
+// Preserve separately authored simulation cases outside the legacy 001–170 range.
+if (fs.existsSync(OUT)) {
+  for (const name of fs.readdirSync(OUT).filter(n => /^CBD-\d{3}\.json$/.test(n)).sort()) {
+    const num = Number(name.slice(4, 7));
+    if (num <= 170 || out.some(row => row.num === num)) continue;
+    const row = JSON.parse(fs.readFileSync(path.join(OUT, name), "utf8"));
+    if (row.id + ".json" !== name || row.num !== num || !Array.isArray(row.tasks) || !row.tasks.length)
+      throw new Error("Invalid supplemental CBD file " + name);
+    out.push(row);
+  }
+}
 const missing = Array.from({ length: 170 }, (_, i) => String(i + 1).padStart(3, "0")).filter((n) => !out.some((o) => o.num === Number(n)));
 console.log(`cases: ${out.length}, duplicates ignored: ${dupes.length}, missing: ${missing.join(",") || "none"}`);
 if (errors.length) { console.log("errors:\n" + errors.join("\n")); process.exit(1); }
@@ -129,6 +140,6 @@ if (!write) { console.log("dry run; pass --write"); process.exit(0); }
 fs.mkdirSync(OUT, { recursive: true });
 let created = 0;
 for (const o of out) { const p = path.join(OUT, `${o.id}.json`); if (fs.existsSync(p)) continue; fs.writeFileSync(p, JSON.stringify(o), { flag: "wx" }); created++; }
-const idx = out.map((o) => ({ id: o.id, num: o.num, area: o.area, title: o.title, tasks: o.tasks.length }));
+const idx = out.map((o) => ({ id: o.id, num: o.num, area: o.area, title: o.title, tasks: o.tasks.length, qs: o.tasks.map(t => t.q) }));
 fs.writeFileSync(path.join(OUT, "index.json"), JSON.stringify({ count: idx.length, missing, items: idx }));
 console.log(`created ${created} case files`);
