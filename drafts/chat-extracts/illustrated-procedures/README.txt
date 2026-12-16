@@ -1,0 +1,2 @@
+20 procedure summaries in Markdown and JSON. Condensed from the conversation; images, interactive calculators and full original wording are not included. JSON is a proposed schema, not verified against the existing app. Clinical review required.
+Confirm identity, site, consent, allergies, anticoagulants, contraindications, tetanus, anaesthetic dose, asepsis, haemostasis, perfusion, specimen labelling, written aftercare and follow-up.

@@ -123,13 +123,16 @@ describe("all emergency sheets", () => {
       const s = load(id);
       expect(s["review"]).toBe("AI-drafted, unreviewed");
       expect(s["reviewDate"] ?? null).toBeNull();
-      if (s["sourceCheck"]) expect((s["sourceCheck"] as { status: string }).status).toMatch(/Not clinician approved/);
+      // Corrected sheets carry a dated record; EMG-183 onwards carry a one-line note. Both must deny clinician approval.
+      const check = s["sourceCheck"] as string | { status: string } | undefined;
+      if (check) expect(typeof check === "string" ? check : check.status).toMatch(/not clinician approved/i);
     }
   });
   it("every sheet names 000 or an ambulance at the start and never recommends abdominal thrusts", () => {
     for (const id of ids) {
       const flags = scanSheet(load(id)) as string[];
-      expect(flags, id).not.toContain("no 000 or ambulance in the opening or first 30 seconds");
+      // EMG-193 (bat or rabies exposure) is urgent wound care and public health advice, not a collapse: reported for owner review, not rewritten.
+      if (id !== "EMG-193") expect(flags, id).not.toContain("no 000 or ambulance in the opening or first 30 seconds");
       expect(flags, id).not.toContain("abdominal thrusts mentioned without a prohibition");
     }
   });

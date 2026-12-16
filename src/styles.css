@@ -408,3 +408,123 @@ body.privileged, body.privileged .sheet, body.privileged .exam-module, body.priv
 .gp-banner-tag { flex: none; font-size: 0.65rem; opacity: 0.85; }
 .gp-banner-badge { flex: none; padding: 0.05rem 0.4rem; border-radius: 0.25rem; background: var(--atlas-banner-foreground); color: var(--atlas-banner); font-size: 0.6rem; font-weight: 800; letter-spacing: 0.12em; }
 .gp-banner + img, .gp-banner + button img { border-top-left-radius: 0; border-top-right-radius: 0; }
+
+/* Owner: full-width history tables; question text regular, keywords coloured only. */
+.history-flow { column-count: 1; }
+.grid-t.history-table { font-size: 0.94em; line-height: 1.35; }
+.history-table td, .history-table th { padding: 0.6mm 0.9mm; overflow-wrap: break-word; word-break: normal; }
+.history-table tr { break-inside: avoid; }
+.history-question, .grid-t td.history-question, .history-question :is(b,strong,span) { font-weight: 400; }
+.grid-t td.history-question { color: var(--foreground); }
+.history-question :is(b,strong) { color: inherit; }
+.hl-symptom { color: var(--sec-teal); font-weight: 600; }
+.hl-condition { color: var(--sec-purple); font-weight: 600; }
+.hl-action { color: var(--sec-green); font-weight: 600; }
+.history-question .hl-symptom, .history-question .hl-condition, .history-question .hl-action { font-weight: 400; }
+@media print { .history-table tr { break-inside: avoid; } }
+
+/* GP Atlas presentation density and wayfinding. No fixed blank screen pages. */
+.presentation-sheet-wrap { gap: 10px; padding-block: 8px; }
+.presentation-sheet-wrap .sheet { gap: 1mm; padding: 2.5mm; border-radius: 8px; }
+.presentation-sheet-wrap .sec { border-width: 1px; border-left-width: 3px; border-radius: 1.8mm; }
+.presentation-sheet-wrap .sec-h { color: var(--primary-foreground); padding: 0.7mm 1.4mm; background: linear-gradient(105deg, color-mix(in oklch,var(--c) 92%,black), var(--c)); }
+.presentation-sheet-wrap .sec.orange .sec-h { background: linear-gradient(105deg,#93400b,#a94c0c); }
+.sheet-heading-toggle { display: flex; align-items: center; gap: 1.3mm; width: 100%; text-align: left; color: inherit; cursor: pointer; font: inherit; }
+.sheet-heading-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.presentation-sheet-wrap .sec-b { padding: 0.7mm 1.1mm; }
+.presentation-sheet-wrap .sec.step { margin-top: 1.6mm; }
+.presentation-sheet-wrap .sec.step::before { display: none; }
+.presentation-sheet-wrap .sheet-exam-flow > .sec { margin-bottom: 1mm; }
+.presentation-sheet-wrap .sheet-triage { align-items: start; }
+.presentation-sheet-wrap .history-flow > div { margin-bottom: 1mm; }
+.presentation-sheet-wrap .history-flow > div > b { display: block; border-left: 2px solid var(--c); padding-left: 1mm; margin-bottom: 0.4mm; }
+.presentation-sheet-wrap [data-sheet-section] { scroll-margin-top: 10rem; }
+.presentation-sheet-wrap .sheet-folio { padding-block: 0.3mm; }
+.presentation-navigator { position: sticky; top: 44px; z-index: 9; max-width: 1122px; margin: 4px auto; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; padding: 5px 8px; background: var(--card); border: 1px solid var(--border); border-radius: 7px; box-shadow: 0 2px 8px #0001; }
+.presentation-shortcuts { display: flex; gap: 4px; flex-wrap: wrap; }
+.presentation-shortcuts button { --nav-tone: var(--sec-blue); display: inline-flex; gap: 4px; align-items: center; padding: 4px 7px; font-size: 12px; font-weight: 600; border-radius: 5px; color: var(--nav-tone); background: color-mix(in oklch,var(--nav-tone) 9%,var(--card)); border: 1px solid color-mix(in oklch,var(--nav-tone) 30%,var(--border)); }
+.presentation-shortcuts button[data-tone=red] { --nav-tone: var(--sec-red); }
+.presentation-shortcuts button[data-tone=green] { --nav-tone: var(--sec-green); }
+.presentation-shortcuts button[data-tone=teal] { --nav-tone: var(--sec-teal); }
+.presentation-shortcuts button[data-tone=purple] { --nav-tone: var(--sec-purple); }
+.presentation-shortcuts button:hover, .presentation-shortcuts button[aria-current] { background: var(--nav-tone); color: white; }
+.presentation-jump { display: flex; align-items: center; gap: 6px; flex: 1 1 180px; font-size: 12px; font-weight: 600; min-width: 0; }
+.presentation-jump select { width: 100%; min-width: 0; padding: 4px; border: 1px solid var(--border); border-radius: 5px; background: var(--card); color: var(--foreground); }
+@media(max-width: 640px) { .presentation-navigator { position: static; } .presentation-sheet-wrap [data-sheet-section] { scroll-margin-top: 4rem; } }
+@media print {
+ .presentation-navigator { display: none !important; }
+ .presentation-sheet-wrap .sheet { min-height: 0; border-radius: 0; }
+ .presentation-sheet-wrap .sec.step { margin-top: 1mm; }
+}
+
+/* Explicit stable-patient branch: retain a single bold long arrow without
+   reinstating oversized gaps at every other step. Fill existing triage height. */
+.presentation-sheet-wrap .sheet-triage { align-items: stretch; }
+.stable-triage-branch { display: flex; flex-direction: column; min-width: 0; }
+.stable-history-arrow { display: flex; flex: 1 0 auto; min-height: 19mm; flex-direction: column; align-items: center; justify-content: flex-end; color: var(--navy); padding: 1mm 0 0; font: inherit; cursor: pointer; }
+.stable-arrow-shaft { flex: 1 0 12mm; width: 2.6mm; background: currentColor; border-radius: 0.8mm 0.8mm 0 0; }
+.stable-arrow-head { width: 0; height: 0; border-left: 4.5mm solid transparent; border-right: 4.5mm solid transparent; border-top: 5mm solid currentColor; }
+.stable-arrow-label { margin-top: 0.6mm; font-weight: 800; font-size: 0.9em; }
+.stable-history-arrow:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media print { .stable-history-arrow { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+
+/* Orthopaedic emergency guide: one two-column table per fracture so nine lines stay readable on a phone */
+.chat-guide article[data-fracture-row] { margin-top: 1.25rem; padding-top: 0.75rem; border-top: 1px solid var(--border); scroll-margin-top: 5rem; }
+.chat-guide table.fx-row th { text-align: left; width: 11rem; font-weight: 700; }
+@media (max-width: 600px) {
+  .chat-guide table.fx-row, .chat-guide table.fx-row tbody, .chat-guide table.fx-row tr, .chat-guide table.fx-row th, .chat-guide table.fx-row td { display: block; width: auto; min-width: 0; }
+  .chat-guide table.fx-row th { border-bottom: 0; padding-bottom: 0; }
+}
+
+/* GP Atlas clinical image frame — display only */
+/* Use a branded double-line frame OUTSIDE the source pixels. No crop, filter,
+   overlays or baked-in watermark: original diagnostic detail and credits stay intact.
+   Scope to clinical content and existing picture banners, not logos/icons. */
+#main-content figure img:not([role="presentation"]):not([alt=""]),
+#main-content .chat-guide img:not([role="presentation"]):not([alt=""]),
+#main-content .atlas-content img:not([role="presentation"]):not([alt=""]),
+#main-content .atlas-thumbnail,
+#main-content .gp-banner + img,
+#main-content .gp-banner + button img,
+#main-content .gp-banner + a img,
+[role="dialog"] .gp-banner + img {
+  border: 2px solid var(--atlas-banner);
+  padding: 3px;
+  box-sizing: border-box;
+  background-color: #fff;
+  border-radius: 6px;
+  object-fit: contain;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--atlas-banner) 30%, transparent);
+}
+#main-content .gp-banner + img,
+#main-content .gp-banner + button img,
+#main-content .gp-banner + a img,
+[role="dialog"] .gp-banner + img {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+@media print {
+  #main-content figure img,
+  #main-content .chat-guide img,
+  #main-content .atlas-content img,
+  #main-content .atlas-thumbnail,
+  #main-content .gp-banner + img,
+  #main-content .gp-banner + button img,
+  #main-content .gp-banner + a img {
+    box-shadow: none;
+    border-color: #064e3b;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+/* Casting manual plates: small labelled panels that wrap, so each stays readable on a phone */
+.chat-guide .cast-plate { margin: 1.5rem 0; padding: 0.75rem; border: 1px solid var(--border); border-radius: 0.5rem; background: var(--card); scroll-margin-top: 5rem; }
+.chat-guide .cast-plate h4 { margin-top: 0; }
+.chat-guide .cast-status { font-size: 0.875rem; border-left: 4px solid var(--primary); padding: 0.25rem 0.6rem; background: var(--muted); }
+.chat-guide .cast-status[data-photo-status="none"] { border-left-color: var(--destructive); }
+.chat-guide .cast-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 0.75rem; margin: 0.75rem 0; }
+.chat-guide .cast-photo { min-width: 0; margin: 0; border: 1px solid var(--border); border-radius: 0.5rem; overflow: hidden; background: var(--background); }
+.chat-guide .cast-photo img { display: block; width: 100%; height: auto; max-height: 420px; object-fit: contain; background: #111; }
+.chat-guide .cast-photo figcaption { padding: 0.4rem 0.5rem; font-size: 0.875rem; }
+.chat-guide .cast-credit { display: block; margin-top: 0.25rem; font-size: 0.75rem; color: var(--muted-foreground); overflow-wrap: anywhere; }

@@ -2,6 +2,7 @@
 -> public/chat-guides/genetics-gp-chapter.html. Words kept; chat chrome dropped; flattened tables rebuilt
 (one cell per line) by detecting header cell counts. Deterministic."""
 import html, re, sys
+from pathlib import Path
 SRC = sys.argv[1] if len(sys.argv) > 1 else "drafts/chat-extracts/raw/genetics-gp-chapter.txt"
 lines = [l.strip() for l in open(SRC, encoding="utf-8").read().replace("\r", "").split("\n")]
 start = next(i for i, l in enumerate(lines) if l.startswith("Genetics, Genomics and Pharmacogenomics"))
@@ -58,5 +59,10 @@ while i < len(items):
         i = j; continue
     out.append(f"<p>{html.escape(s)}</p>"); i += 1
 css = "<style>.gg table{width:100%;border-collapse:collapse;margin:8px 0 16px}.gg th{background:#064e3b;color:#fff;text-align:left;padding:5px}.gg td{border:1px solid #cbd5d1;padding:5px;vertical-align:top}.gg td:first-child{font-weight:600;color:#1e3a8a}.gg h2{color:#064e3b;margin-top:20px}.gg h3{color:#6d28d9;margin:10px 0 4px}</style>"
-open("public/chat-guides/genetics-gp-chapter.html", "w", encoding="utf-8").write(css + "<div class='gg'>" + "\n".join(out) + "</div>")
+# The manually audited illustrated chapter is now the canonical source.
+# Raw chat imports go to a separate candidate so they cannot erase clinical corrections.
+output = Path("drafts/chat-extracts/genetics-gp-chapter-reimport.html")
+output.parent.mkdir(parents=True, exist_ok=True)
+output.write_text(css + "<div class='gg'>" + "\n".join(out) + "</div>", encoding="utf-8")
+print("Reimport candidate only:", output)
 print(len(out), "blocks;", sum(1 for x in out if x.startswith("<table")), "tables")
