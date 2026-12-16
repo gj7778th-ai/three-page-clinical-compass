@@ -135,6 +135,186 @@ const DISLOCATION_IMAGES = [
   }
 ] as const;
 
+
+const WRIST_HAND_INJURIES = [
+  [
+    "Colles fracture",
+    "Dorsally displaced/angulated distal radius, typically after FOOSH.",
+    "Assess median nerve; padded below-elbow backslab if stable, sugar-tong if rotation control needed. Displacement, unstable alignment or neurovascular change → urgent ED/orthopaedics; stable patterns fracture review within 3–7 days, usually 3–6 weeks immobilisation according to healing."
+  ],
+  [
+    "Smith fracture",
+    "Volar displacement/angulation of distal radius; reverse Colles.",
+    "Splint without forceful positioning; urgent fracture service assessment for displaced/unstable patterns; definitive position and duration per specialist."
+  ],
+  [
+    "Barton fracture (volar or dorsal)",
+    "Intra-articular radial rim fracture with radiocarpal subluxation/dislocation.",
+    "Padded splint, urgent same-day orthopaedics; CT for operative planning as directed."
+  ],
+  [
+    "Chauffeur fracture / radial styloid",
+    "Intra-articular radial styloid fracture; check associated carpal ligament injury.",
+    "Wrist backslab; prompt hand/orthopaedic review; displaced or associated instability → same day."
+  ],
+  [
+    "Die-punch fracture",
+    "Impacted lunate facet of distal radius; articular depression may be subtle.",
+    "Wrist splint, prompt orthopaedic assessment; CT as indicated, especially articular incongruity."
+  ],
+  [
+    "Galeazzi fracture-dislocation",
+    "Radial shaft fracture with distal radioulnar joint (DRUJ) disruption.",
+    "Image entire forearm including wrist and elbow; long-arm splint limiting rotation, urgent same-day orthopaedics."
+  ],
+  [
+    "Scaphoid (distal pole, waist, proximal pole)",
+    "Snuffbox or scaphoid tubercle tenderness; initial radiograph may be negative.",
+    "Dedicated views; immobilise wrist despite negative initial films if suspicious; early MRI/CT or repeat assessment/imaging within 7–14 days. Proximal pole, displaced or unstable → prompt specialist; perilunate injury/open fracture → immediate ED. Duration depends on site and union."
+  ],
+  [
+    "Triquetral, hook of hamate and other carpal fractures",
+    "Dorsal ulnar pain or hypothenar tenderness; occult fractures possible.",
+    "Wrist splint; CT/MRI if persistent focal suspicion. Displacement, nerve symptoms or instability → urgent review; otherwise early fracture clinic."
+  ],
+  [
+    "Ulnar styloid fracture / DRUJ injury",
+    "Assess DRUJ congruity and stability; base fractures may involve TFCC attachment.",
+    "Treat associated radius injury; isolated stable tip injury often conservative. Instability or displaced associated injury → urgent hand service."
+  ],
+  [
+    "Paediatric torus, greenstick, complete metaphyseal",
+    "Buckle = stable compression without cortical breach on opposite side; greenstick = incomplete cortical break with bending.",
+    "True buckle: removable wrist splint 3 weeks, generally no routine follow-up per RCH pathway. Greenstick/complete: immobilise and fracture clinic within 7 days; duration and acceptable alignment depend on age/pattern."
+  ],
+  [
+    "Salter–Harris distal radius",
+    "Growth plate injury; type I may be radiographically occult.",
+    "Undisplaced I/II: below-elbow backslab or removable splint 4 weeks and fracture clinic within 5 days per RCH. Displaced or III/IV → orthopaedics; avoid late manipulation ≥5 days."
+  ],
+  [
+    "Perilunate / lunate dislocation",
+    "Carpal malalignment on lateral film; check median nerve.",
+    "Emergency hand/orthopaedic assessment and reduction in equipped setting, not routine GP cast."
+  ],
+  [
+    "TFCC tear (triangular fibrocartilage complex)",
+    "Ulnar wrist pain with grip, rotation or axial load, foveal tenderness; assess DRUJ stability compared with other side.",
+    "Plain wrist X-rays first to exclude fracture and evaluate ulnar variance; MRI if indicated. Stable DRUJ: relative rest, wrist splint ~4 weeks and review; avoid provocative loading. Acute DRUJ instability, locking or associated fracture → urgent hand assessment; persistent pain despite conservative care → hand specialist. Rotation-limiting splint may be needed with specialist direction."
+  ],
+  [
+    "Jersey finger (FDP avulsion)",
+    "Forced extension of flexed DIP, often ring finger; absent active DIP flexion when PIP held extended, volar tenderness.",
+    "Remove rings; check neurovascular status; AP/lateral/oblique finger films may be normal. Protect with POSI splint per local hand protocol, elevate, analgesia. Same-day contact/referral to hand surgeon regardless of X-ray; early repair often needed within days (some within 7–10 days). Ultrasound/MRI only if helpful, do not delay referral. Do not treat as mallet finger or simple sprain."
+  ],
+  [
+    "Mallet finger / central slip injury (comparison)",
+    "Mallet: loss of active DIP extension. Central slip: loss of PIP extension, possible positive Elson test.",
+    "Mallet: continuous DIP extension splint for suitable closed stable injuries; central slip: PIP extension splint and hand follow-up. Open, unstable or displaced articular injuries → urgent specialist."
+  ]
+] as const;
+const WRIST_RADIOGRAPHS = [
+  {
+    "title": "Colles fracture",
+    "caption": "AP and lateral left wrist radiographs with arrows.",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Collesfracture.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Collesfracture.jpg",
+    "author": "Lucien Monfils; arrows added by Doc James",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "title": "Smith fracture",
+    "caption": "Left wrist radiographs showing volar distal radius displacement.",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/4/45/Smith2019Frac.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Smith2019Frac.jpg",
+    "author": "James Heilman, MD",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "title": "Volar Barton fracture",
+    "caption": "Lateral right wrist film showing palmar rim fracture.",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Radiograph_of_Barton%27s_fracture.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Radiograph_of_Barton%27s_fracture.jpg",
+    "author": "Mikael Häggström, MD",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "title": "Scaphoid fracture",
+    "caption": "Follow-up AP radiograph at 12 days, arrow indicates fracture lucency.",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Scaphoid_fracture_with_a_radiolucent_line_after_12_days.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Scaphoid_fracture_with_a_radiolucent_line_after_12_days.jpg",
+    "author": "Mohamed Jarraya, Daichi Hayashi, Frank W. Roemer, Michel D. Crema, Luis Diaz, Jane Conlin, Monica D. Marra, Nabil Jomaah and Ali Guermazi",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  {
+    "title": "Galeazzi fracture-dislocation",
+    "caption": "Two views of radial shaft fracture and disrupted distal radioulnar articulation.",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/8/81/Galeazzi_Fracture_of_Distal_Radius.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Galeazzi_Fracture_of_Distal_Radius.jpg",
+    "author": "Th. Zimmermann; edited version by Andrewmeyerson",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+] as const;
+const WRIST_REFERENCES = [
+  [
+    "NSW ECI – Colles fracture",
+    "https://aci.health.nsw.gov.au/networks/eci/clinical/tools/colles-fracture"
+  ],
+  [
+    "NSW ECI – Smith fracture",
+    "https://aci.health.nsw.gov.au/networks/eci/clinical/tools/smiths-fracture"
+  ],
+  [
+    "NSW ECI – scaphoid fracture",
+    "https://aci.health.nsw.gov.au/networks/eci/clinical/tools/scaphoid-fracture"
+  ],
+  [
+    "RCH – paediatric distal radial physeal injuries",
+    "https://www.rch.org.au/clinicalguide/guideline_index/fractures/distal_radial_physeal_fractures_emergency_department_setting/"
+  ],
+  [
+    "RCH – paediatric distal radius metaphyseal fractures",
+    "https://www.rch.org.au/clinicalguide/guideline_index/fractures/distal_radius_and_or_ulna_metaphyseal_fractures_emergency_department_setting/"
+  ],
+  [
+    "TFCC examination and management – primary care review with clinical examination figures",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11126282/"
+  ],
+  [
+    "DRUJ/TFCC imaging consensus",
+    "https://pubmed.ncbi.nlm.nih.gov/37191922/"
+  ],
+  [
+    "LITFL – jersey finger, actual case radiographs and POSI splint video",
+    "https://litfl.com/jersey-finger/"
+  ],
+  [
+    "Merck – FDP avulsion",
+    "https://www.merckmanuals.com/professional/injuries-poisoning/sports-injury/flexor-digitorum-profundus-fdp-avulsion"
+  ],
+  [
+    "Jersey finger ultrasound (figure 17)",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8678645/"
+  ],
+  [
+    "RACGP – basic fracture management",
+    "https://ajgp.racgp.org.au/issues/november-2025/professional-basic-fracture-management-in-general-practice"
+  ],
+  [
+    "Queensland orthopaedic referral criteria",
+    "https://www.health.qld.gov.au/cpc/orthopaedics"
+  ],
+  [
+    "QAS upper-limb plaster cutting and moulding",
+    "https://www.ambulance.qld.gov.au/__data/assets/pdf_file/0029/219296/CPP_Orthopaedic-splinting-Upper-limb-casting.pdf"
+  ]
+] as const;
+
 function Emergencies() {
   const presentations = emergencyItems();
   const { q = "", cat = "" } = Route.useSearch();
@@ -168,7 +348,7 @@ function Emergencies() {
       </aside>
 
       <nav aria-label="Emergency chapter sections" className="no-print mt-4 flex flex-wrap gap-2 text-sm font-semibold">
-        {[["#resus-shortcuts", "Resuscitation"], ["#emergency-finder", "Find a sheet"], ["#emergency-categories", "Categories"], ["#core-modules", "Core modules"], ["#dislocation-gallery", "Dislocation images"], ["#emergency-resources", "Retrieval & toxicology"], ["#emergency-catalogue", "Full catalogue"]].map(([h, t]) => <a key={h} href={h} className={`rounded-full border bg-card px-3 py-1.5 text-primary hover:bg-secondary ${FOCUS}`}>{t}</a>)}
+        {[["#resus-shortcuts", "Resuscitation"], ["#emergency-finder", "Find a sheet"], ["#emergency-categories", "Categories"], ["#core-modules", "Core modules"], ["#dislocation-gallery", "Dislocation images"], ["#wrist-hand-injuries", "Wrist and hand injuries"], ["#emergency-resources", "Retrieval & toxicology"], ["#emergency-catalogue", "Full catalogue"]].map(([h, t]) => <a key={h} href={h} className={`rounded-full border bg-card px-3 py-1.5 text-primary hover:bg-secondary ${FOCUS}`}>{t}</a>)}
       </nav>
 
       <section id="resus-shortcuts" aria-labelledby="resus-h" className="mt-5 scroll-mt-24 rounded-lg border-2 border-sec-red p-3 sm:p-4">
@@ -225,6 +405,18 @@ function Emergencies() {
           </figure>)}
         </div>
         <p className="mt-4 text-sm"><b>Further case images (external reference):</b> <a className="underline" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2925850/" target="_blank" rel="noreferrer">TMJ dislocation</a> · <a className="underline" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11017046/" target="_blank" rel="noreferrer">Subtalar dislocation</a> · <a className="underline" href="https://commons.wikimedia.org/wiki/Category:X-rays_of_luxations" target="_blank" rel="noreferrer">More radiographs</a>. These external collections have not been imported.</p>
+      </section>
+
+      <section id="wrist-hand-injuries" aria-labelledby="wrist-hand-h" className="mt-8 scroll-mt-24 rounded-lg border bg-card p-4">
+        <h2 id="wrist-hand-h" className={H2}>Wrist fracture variants, TFCC injury and jersey finger</h2>
+        <p className="mt-2 text-sm text-muted-foreground">AI-drafted educational guide, not clinician approved. Distinguish adult and paediatric protocols. Remove rings, assess skin, radial/ulnar perfusion and median/ulnar/radial nerve function before and after splinting; document tendon function. Open fractures, threatened skin, ischaemia, progressive neurological deficit or suspected compartment syndrome require emergency transfer. Normal pulses do not exclude compartment syndrome. Use noncircumferential initial immobilisation for swelling and follow product/local guidance for POP and fibreglass thickness; no universal layer count. Never force reduction or delay transfer for imaging. Rigid cast removal by trained staff after fracture-specific reassessment; avoid fixed removal dates for unstable injuries.</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">{WRIST_HAND_INJURIES.map(([name,features,management]) => <article key={name} className="rounded-md border bg-background p-3"><h3 className="font-bold text-primary">{name}</h3><p className="mt-2 text-sm"><b>Recognition:</b> {features}</p><p className="mt-2 text-sm"><b>Initial management and referral:</b> {management}</p></article>)}</div>
+        <h3 className="mt-5 font-bold">Ulnar variance and radiographic checklist</h3>
+        <p className="mt-1 text-sm">On a standard neutral PA wrist film, positive ulnar variance means the ulna projects farther distally than the radial reference surface; negative variance is the opposite. Position affects measurement. Positive variance may accompany radius shortening or ulnocarpal impaction but does not establish a TFCC tear. Assess radial height, inclination, volar/dorsal tilt, articular step and gap, DRUJ congruity, Gilula arcs and lateral carpal alignment. Use dedicated scaphoid views when indicated; CT for complex articular fractures, MRI for occult fracture or ligament/TFCC injury as appropriate.</p>
+        <h3 className="mt-5 font-bold">Real radiographs</h3>
+        <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{WRIST_RADIOGRAPHS.map(im => <figure key={im.src} className="overflow-hidden rounded-lg border bg-background p-3"><a href={im.src} target="_blank" rel="noreferrer" className={FOCUS}><img src={im.src} alt={im.title} loading="lazy" referrerPolicy="no-referrer" className="h-60 w-full rounded border bg-neutral-900 object-contain" /></a><figcaption className="mt-2 space-y-1 text-sm"><p className="font-semibold">{im.title}</p><p>{im.caption}</p><p className="text-xs text-muted-foreground">{im.author} · <a className="underline" href={im.licenseUrl} target="_blank" rel="noreferrer">{im.license}</a> · <a className="underline" href={im.source} target="_blank" rel="noreferrer">Original source / image fallback</a>. Displayed unchanged.</p></figcaption></figure>)}</div>
+        <h3 className="mt-5 font-bold">Clinical references and further real case images</h3><p className="mt-1 text-sm">TFCC examination photographs and jersey finger radiographs/ultrasound are linked at the source, not reproduced pending figure-specific reuse permission.</p>
+        <ul className="mt-2 space-y-1 text-sm">{WRIST_REFERENCES.map(([label,url]) => <li key={url}><a href={url} target="_blank" rel="noreferrer" className="text-primary underline">{label}</a></li>)}</ul>
       </section>
 
       <section id="emergency-catalogue" aria-labelledby="cat-h" className="mt-8 scroll-mt-24">
