@@ -26,6 +26,11 @@ jobs:
         with:
           name: cbd-pesci-review-queue
           path: ${{ runner.temp }}/cbd-pesci-review-queue.json
+      - run: node scripts/export-osce-review-queue.mjs > "$RUNNER_TEMP/osce-review-queue.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: osce-review-queue
+          path: ${{ runner.temp }}/osce-review-queue.json
       - run: node scripts/audit-exam-integrity.mjs
       - run: bun run test
       - run: bun run build
