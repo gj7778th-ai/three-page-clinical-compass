@@ -3,7 +3,7 @@ import { namePatients } from "./patientNames";
 export type CbdTask = { q: string; prompt: string; material: string[]; model: string; points: string[] };
 export type CbdCase = {
   id: string; num: number; area: string; title: string; context: string; patient: string; complaint: string;
-  tasks: CbdTask[]; fail_gate: string; summary: string; review: string; minutes: number;
+  tasks: CbdTask[]; fail_gate: string; summary: string; review: string; minutes: number; references?: string[];
 };
 export type CbdIndexItem = { id: string; num: number; area: string; title: string; tasks: number; qs?: string[] };
 export type CbdIndex = { count: number; missing: string[]; items: CbdIndexItem[] };
