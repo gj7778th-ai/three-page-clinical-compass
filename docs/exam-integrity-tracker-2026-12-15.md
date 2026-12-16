@@ -200,3 +200,10 @@ Clinical references are recorded in the case overlays. Reviewed source material 
 - [x] Inventory, audit, tests and build passed in [run 124](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49705441552).
 - [x] Add an OSCE review queue grouped by target level, with flags for missing expansions, references and generic marking. Publish it as a CI artifact.
 - [ ] Review remaining cases and validate clinical recommendations and examination level with physicians.
+
+## Batch 18 continuation
+
+- [x] Add specific marking and clinical references for STAMPS-015 through 024.
+- [x] Cover hyperkalaemia, dehydration, respiratory failure, withdrawal, torsion, septic arthritis, family violence, postpartum psychosis, paediatric DKA and limb ischaemia.
+- [x] Extend structural checks. Independent physician review remains pending.
+- [ ] Confirm inventory, audit, tests and build for this batch.
