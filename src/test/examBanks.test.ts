@@ -34,9 +34,11 @@ describe("exam banks", () => {
     }
   });
   it("lists parts from the profiles", () => {
-    expect(bankById("plab2")!.parts!.map((p) => p.label)).toEqual(["PLAB 1", "PLAB 2"]);
-    expect(bankById("mccqe")!.formats).toEqual(["mcq"]);
-    expect(bankById("nzrex")!.formats).toEqual(["osce", "mcq"]);
+    expect(bankById("plab2")!.parts!.map((p) => p.label)).toEqual(["PLAB 1", "PLAB 2", "EMQ practice"]);
+    expect(bankById("mccqe")!.formats).toEqual(["mcq", "emq"]);
+    expect(bankById("nzrex")!.formats).toEqual(["osce", "mcq", "emq"]);
+    expect(banksForFormat("emq")).toHaveLength(EXAM_BANKS.length);
+    expect(profileById("nac-mcq-practice")!.status).toBe("supplemental");
     expect(profileById("nzrex-knowledge")!.status).toBe("supplemental");
     expect(bankById("fracgp")!.parts!.map((p) => p.format)).toEqual(["mcq", "emq", "kfp", "cce"]);
     expect(bankById("mrcgp")!.parts!.map((p) => p.format)).toEqual(["mcq", "emq", "cce"]);
