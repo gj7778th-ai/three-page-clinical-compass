@@ -31,18 +31,19 @@ for (const bank of ["cbd", "pesci"]) {
   report[bank] = { indexed: ids.size, reviewedChecked: checked };
 }
 const stamps = JSON.parse(readFileSync(join(root, "stamps-original-rewrite.json"), "utf8"));
-for (const id of ["STAMPS-B45-045", "STAMPS-165"]) {
+for (const id of ["STAMPS-B45-045", "STAMPS-165", "STAMPS-010", "STAMPS-011", "STAMPS-012", "STAMPS-013", "STAMPS-014"]) {
   const item = stamps[id];
   if (!item || item.tasks?.length !== 3 || item.marking?.length !== 9) {
     failures.push(`${id}: missing StAMPS tasks or marking`);
     continue;
   }
+  if (!id.includes("B45") && id !== "STAMPS-165" && (!item.references?.length || !item.modelAnswer?.trim() || !item.reviewNote?.includes("review"))) failures.push(`${id}: missing clinical review metadata`);
   for (const group of ["Task 1", "Task 2", "Task 3"]) {
     const points = item.marking.filter(p => p.group === group);
     if (points.length !== 3 || points.some(p => !p.criterion?.trim() || !p.detail?.trim() || p.marks !== 1)) failures.push(`${id}: invalid ${group}`);
   }
 }
-report.stamps = { authoredRubricsChecked: 2 };
+report.stamps = { authoredRubricsChecked: 7 };
 const kfp = JSON.parse(readFileSync(join(root, "kfp-003.json"), "utf8")).items.find(x => x.sid === "KFP-00501");
 if (!kfp || !Array.isArray(kfp.selection_groups)) failures.push("KFP-00501: missing stage groups");
 else {
