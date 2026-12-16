@@ -1,6 +1,6 @@
 import { clearSaved, loadSaved, saveNow } from "@/lib/answerAutosave";
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { DictateButton } from "@/components/studio/DictateButton";
 import { CASE_BANKS, CBD_CATEGORIES, CBD_CRITERIA, suggestRatings, cbdBand, cbdScore, loadCbdCase, recordCbd, type CaseBank, type CbdCase } from "@/lib/cbd";
@@ -23,6 +23,13 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
   const [ratings, setRatings] = useState<number[]>([0, 0, 0, 0, 0]);
   const [failHit, setFailHit] = useState(false);
   const [examiner, setExaminer] = useState(false);
+  const taskHeading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (stage !== "tasks") return;
+    const heading = taskHeading.current;
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView({ block: "start" });
+  }, [stage, step]);
   useEffect(() => {
     let active = true;
     setC(null); setErr(false); setStage("intro"); setStep(0); setAnswers([]);
@@ -93,9 +100,9 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
       {stage === "tasks" && (() => { const t = c.tasks[step]!; return (
         <>
           <details className="mt-4 rounded-lg border bg-card p-3"><summary className="cursor-pointer text-sm font-semibold">Case information</summary><div className="mt-2">{caseInfo}</div></details>
-          <div className="mt-3 flex flex-wrap gap-1" role="tablist">{c.tasks.map((_, i) => <button key={i} role="tab" aria-selected={i === step} onClick={() => setStep(i)} className={`rounded-md px-3 py-1 text-sm font-semibold ${i === step ? "bg-primary text-primary-foreground" : "border bg-card"}`}>Task {i + 1}{answers[i] ? " ✓" : ""}</button>)}</div>
+          <nav className="mt-3 flex flex-wrap gap-1" aria-label="Case tasks">{c.tasks.map((_, i) => <button key={i} aria-current={i === step ? "step" : undefined} onClick={() => setStep(i)} className={`rounded-md px-3 py-1 text-sm font-semibold ${i === step ? "bg-primary text-primary-foreground" : "border bg-card"}`}>Task {i + 1}{answers[i] ? " ✓" : ""}</button>)}</nav>
           <section className="sec blue mt-3 p-4">
-            <h2 className="font-bold">Task {step + 1} of {c.tasks.length}</h2>
+            <h2 ref={taskHeading} tabIndex={-1} className="scroll-mt-20 font-bold">Task {step + 1} of {c.tasks.length}</h2>
             <p className="mt-1 text-sm">{t.q}</p>
             <label className="mt-3 block text-sm font-semibold" htmlFor={`ans-${step}`}>Your answer</label>
             <textarea id={`ans-${step}`} value={answers[step] ?? ""} onChange={(e) => setAnswers((a) => a.map((v, i) => (i === step ? e.target.value : v)))} rows={8} className="mt-1 w-full rounded border bg-card p-2 text-sm" placeholder="Type or dictate your answer as you would say it to the examiner…" />
