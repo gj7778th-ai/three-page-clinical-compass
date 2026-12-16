@@ -68,15 +68,15 @@ export function adminWorkbook(title: string, section = ""): { group: string; ste
 
 const KEYQ_RULES: [RegExp, string][] = [
   [/suicid|mood|depress|anxi|psych|mental|halluc|mania|stress|panic/i, "Mental health"],
-  [/baby|infant|child|toddler|elderly|frail|confus|delirium|fall/i, "Paediatric / geriatric"],
-  [/chest|palpit|heart|faint|syncope|bp|blood pressure|ankle swell/i, "Cardiovascular / emergency"],
+  [/baby|infant|child|toddler|elderly|frail|confus|delirium|\bfall(?:s|ing)?\b/i, "Paediatric / geriatric"],
+  [/chest|palpit|\bheart\b|faint|syncope|\bbp\b|blood pressure|ankle swell/i, "Cardiovascular / emergency"],
   [/breath|cough|wheez|sputum|asthma|lung/i, "Respiratory"],
-  [/abdo|vomit|nause|stool|bowel|diarr|constip|swallow|jaundice|stomach|rectal|liver/i, "Gastrointestinal"],
-  [/head|dizz|vertigo|vision|eye|ear|hear|numb|weak|seiz|tremor|speech|memory|smell|taste/i, "Neurology / senses"],
-  [/back|neck|joint|knee|hip|shoulder|muscle|bone|ankle|wrist|foot|hand|limb|sprain/i, "Musculoskeletal"],
+  [/abdo|vomit|nause|stool|bowel|diarr|constip|swallow|jaundice|stomach|rectal|liver|gastrointestin|dyspep|indigestion|heartburn|reflux|flatulen|bloat|\bwind\b/i, "Gastrointestinal"],
+  [/\bhead\w*|dizz|vertigo|vision|\beye\w*|\bears?\b|\bear(?:ache|wax|pain|discharge|infection|blockage)\b|\bhear(?:ing|s|d)?\b|numb|weak|seiz|tremor|speech|memory|smell|taste/i, "Neurology / senses"],
+  [/\bback\b|\bneck\b|\bjoints?\b|knee|\bhips?\b|shoulder|muscle|bone|ankle|wrist|\b(?:foot|feet)\b|\bhands?\b|limb|sprain/i, "Musculoskeletal"],
   [/testic|scrot|penis|penile|vulv|vagin|genital|groin lump/i, "Genitourinary / reproductive"],
-  [/rash|skin|itch|mole|lump|spot|blister|hair|nail|wound|ulcer/i, "Dermatology"],
-  [/urin|pee|bladder|kidney|testic|penis|vagin|period|pregnan|pelvic|sti|discharge|breast|erect/i, "Genitourinary / reproductive"],
+  [/\brashes?\b|(?<!fore)\bskins?\b|\bitch\w*|\bmoles?\b|\blumps?\b|\bspots?\b|\bblisters?\b|\bhair\w*|\bnail\w*|\bwounds?\b|\bulcers?\b/i, "Dermatology"],
+  [/\burin\w*|\bpee(?:ing|d)?\b|bladder|kidney|testic|penis|vagin|\bperiods?\b|pregnan|pelvic|\bstis?\b|\bstds?\b|discharge|breast|\berect\w*/i, "Genitourinary / reproductive"],
 ];
 /** Key system-level discriminating questions: question, possible positive answer, importance. */
 const CHAPTER_KEYQ: [RegExp, string][] = [
@@ -88,7 +88,7 @@ const CHAPTER_KEYQ: [RegExp, string][] = [
   [/nervous|eyes|ears, nose/i, "Neurology / senses"],
   [/musculoskeletal|sports/i, "Musculoskeletal"],
   [/^skin|parasites/i, "Dermatology"],
-  [/urogenital|men's health|women's health|gynaecology|sti/i, "Genitourinary / reproductive"],
+  [/urogenital|men's health|women's health|gynaecology|\bstis?\b|\bstds?\b/i, "Genitourinary / reproductive"],
 ];
 /** Chapter name first, then title keywords (genital words outrank skin words). */
 export function keyQuestions(title: string, category = "", chapter = ""): [string, string, string][] {

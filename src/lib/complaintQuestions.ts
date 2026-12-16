@@ -21,19 +21,19 @@ export const ADAPTIVE: [string, string][] = [
 const REQUEST = /\b(request|wants?|asking for|would like)\b.*\b(test|blood|scan|x-?ray|imaging|mri|ct|ultrasound|referral|letter|script|repeat)\b|\b(certificate|cert|centrelink|workcover|insurance|form|report|letter|referral|clearance|medicolegal|court|ndis|disability support|fitness to|licen[cs]e|pre-employment|assessment for (?!delayed))\b/i;
 const RULES: [Archetype, RegExp][] = [
   ["foreignBody", /foreign body|something (stuck|in my)|swallowed|inhaled|splinter/i],
-  ["toxin", /overdos|poison|ingest|took too many|\bbite|\bstings?\b|stung|\btoxic/i],
-  ["eye", /\beye|vision|sight|blurr|double vision|floaters/i],
+  ["toxin", /overdos|poison|ingest|took too many|\bbites?\b|\bstings?\b|\bstung\b|\btoxic/i],
+  ["eye", /\beye\w*|\bvision\b|\bsight\b|blurr|double vision|floaters/i],
   ["bleeding", /bleed|blood in|haematuria|haemopt|bruis|nosebleed|vomiting blood|heavy period/i],
   ["discharge", /discharge|leak|weep|ear (is )?running/i],
-  ["rash", /rash|itch|spots|(?<!fore)skin|blister|hives|erythem|lichen|keratos|eczema|psoria/i],
+  ["rash", /\brashes?\b|\bitch\w*|\bspots?\b|(?<!fore)\bskin\b|\bblisters?\b|\bhives\b|erythem|lichen|keratos|eczema|psoria/i],
   ["pain", /pain|\baches?\b|aching|\bsore\b|hurt|headache|cramp|tender/i],
-  ["lump", /lump|swelling|bump|mass|node|gland/i],
+  ["lump", /lump|swelling|bump|\bmass\b|node|gland/i],
   ["collapse", /collaps|faint|blackout|syncop|passed out|seizure|\bfits?\b/i],
   ["dizziness", /dizz|vertigo|light-?headed|spinning|off balance/i],
   ["neuro", /weak|numb|tingl|tremor|speech|memory|confus|paralys|droop/i],
-  ["cardioResp", /palpit|breath|cough|wheez|chest tight/i],
+  ["cardioResp", /palpit|breath|cough|wheez|chest tight|\bstridor\b/i],
   ["fever", /fever|temperature|hot and cold|sweats/i],
-  ["sexual", /sexual|sti\b|std|penile|vaginal|erect|libido|contracep/i],
+  ["sexual", /sexual|\bstis?\b|\bstds?\b|penile|vaginal|erect|libido|contracep/i],
   ["mental", /anxi|depress|low mood|stress|sleep|panic|voices|suicid|self-?harm|\beating\b|grief|alcohol|drug use|gambl/i],
   ["genetic", /genetic|family history of|inherit|carrier/i],
   ["chronicReview", /review|diabetes|blood pressure|asthma|copd|cholesterol|thyroid|check-?up|management of|ongoing/i],
@@ -42,7 +42,7 @@ const CHILD = /\b(child|baby|infant|toddler|son|daughter|teen|teenager|kid)\b/i;
 const CHRONIC = /chronic|ongoing|for (months|years)|long-?term|recurrent|keeps|always|review|persistent|diabetes|blood pressure|weight|tired|fatigue|memory|tremor|eczema|psoria/i;
 
 const CHAPTER_ARCH: [RegExp, Archetype][] = [
-  [/dilemma|non-clinical|domestic violence/i, "request"], [/psychiatr|\bmental|addiction/i, "mental"], [/^eyes/i, "eye"], [/sti|sexual/i, "sexual"], [/bites|toxic/i, "toxin"], [/genetic/i, "genetic"],
+  [/dilemma|non-clinical|domestic violence/i, "request"], [/psychiatr|\bmental|addiction/i, "mental"], [/^eyes/i, "eye"], [/\bstis?\b|\bstds?\b|sexual/i, "sexual"], [/\bbites?\b|\bstings?\b|toxic/i, "toxin"], [/genetic/i, "genetic"],
 ];
 export function archetypeFor(title: string, request = false, chapter = ""): Archetype {
   if (/skin cancer|melanoma/i.test(title)) return "chronicReview";
@@ -54,6 +54,7 @@ export function archetypeFor(title: string, request = false, chapter = ""): Arch
   if (/skin cancer|melanoma/i.test(title) || /\bulcer|dressing|delayed healing/i.test(title)) return "chronicReview";
   if (/\bbite\b/i.test(title) && /wound/i.test(title)) return "general";
   if (/allerg|anaphyla|reaction to|swollen (lips|tongue|face)/i.test(title)) return "allergy";
+  if (/\b(?:bites?|stings?|stung)\b/i.test(title)) return "toxin";
   if (/(?<!non-)\b(injur|fell\b|a fall|trauma|accident|fractur|sprain|dislocat|knocked)/i.test(title)) return "trauma";
   if (/pain|\baches?\b|aching|\bsore\b|hurt|headache/i.test(title)) return "pain";
   const byChapter = CHAPTER_ARCH.find(([r]) => r.test(chapter))?.[1];

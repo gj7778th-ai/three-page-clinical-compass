@@ -59,3 +59,23 @@ describe("flagged sheets fit their topic", () => {
     expect(af2("Doctor, I am very itchy during pregnancy (obstetric cholestasis)", false, "Gynaecology & Obstetrics")).toBe("general");
   });
 });
+
+describe("history routing never matches short words inside longer words", () => {
+  it("does not read sti inside Digestive System or Bites & Stings", () => {
+    expect(af2("I have heartburn", false, "Digestive System")).not.toBe("sexual");
+    expect(af2("I have indigestion", false, "Digestive System")).not.toBe("sexual");
+    expect(af2("I have been bitten by a dog", false, "Bites & Stings")).toBe("toxin");
+    expect(af2("I have a painful bee sting", false, "Bites & Stings")).toBe("toxin");
+  });
+  it("does not read itch inside high-pitched", () => {
+    expect(af2("I have noisy high-pitched inspiratory breathing", false, "Respiratory")).toBe("cardioResp");
+    expect(af2("My child has stridor", false, "Respiratory")).toBe("cardioResp");
+  });
+  it("still recognises complete STI, STD, itch and sting terms", () => {
+    expect(af2("I need an STI test")).toBe("sexual");
+    expect(af2("I have had STIs before")).toBe("sexual");
+    expect(af2("I need STD screening")).toBe("sexual");
+    expect(af2("I have itchy skin")).toBe("rash");
+    expect(af2("I have a bee sting")).toBe("toxin");
+  });
+});
