@@ -19,6 +19,7 @@ describe("reviewed original KFP overlays", () => {
     for (const [id, patch] of Object.entries(patches)) {
       expect(ids.has(id), id).toBe(true);
       expect(patch.scenario.length).toBeGreaterThan(40);
+      if (!patch.options) continue; // Scenario-only overlays retain the original answer key.
       expect(patch.references.length).toBeGreaterThan(0);
       expect(patch.option_by_option_v4).toHaveLength(patch.options.length);
       expect(new Set(patch.correctIndices).size).toBe(patch.correctIndices.length);
