@@ -1,5 +1,5 @@
 /** Schematic ECG rhythm strips (lead II style) – normal vs abnormal patterns for teaching illustrations. */
-type Beat = { p?: number; pr?: number; q?: number; r?: number; s?: number; st?: number; t?: number; qrsW?: number; delta?: boolean; prd?: number };
+type Beat = { p?: number; pr?: number; q?: number; r?: number; s?: number; st?: number; t?: number; qrsW?: number; delta?: boolean; delay?: number; prd?: number };
 
 export const ECG_PATTERNS: Record<string, { label: string; note: string }> = {
   normal: { label: "Normal sinus rhythm", note: "P before every QRS, PR 120–200 ms, narrow QRS, isoelectric ST, upright T" },
@@ -43,16 +43,16 @@ const W = 200, H = 50, BASE = 32;
 
 function beatPath(x: number, b: Beat): string {
   const { p = 4, pr = 14, q = 2, r = 22, s = 6, st = 0, t = 6, qrsW = 6, delta, prd = 0 } = b;
-  let d = `L${x},${BASE}`;
+  let d = p ? `L${x},${BASE}` : "";
   if (p) d += ` Q${x + 4},${BASE - p * 2} ${x + 8},${BASE}`;
-  else d += ` L${x + 8},${BASE}`;
+
   const qx = x + pr;
   if (prd) d += ` L${x + 9},${BASE + prd} L${qx - 1},${BASE + prd}`;
   d += ` L${qx},${BASE}`;
   if (delta) d += ` Q${qx + qrsW * 0.6},${BASE - r * 0.3} ${qx + qrsW * 0.8},${BASE - r}`;
   else d += ` L${qx + 1},${BASE + q} L${qx + qrsW / 2},${BASE - r}`;
   d += ` L${qx + qrsW},${BASE + s} L${qx + qrsW + 2},${BASE - st}`;
-  d += ` L${qx + qrsW + 6},${BASE - st} Q${qx + qrsW + 11},${BASE - st - t * 2} ${qx + qrsW + 16},${BASE}`;
+  d += ` L${qx + qrsW + 6 + (b.delay ?? 0)},${BASE - st} Q${qx + qrsW + 11 + (b.delay ?? 0)},${BASE - st - t * 2} ${qx + qrsW + 16 + (b.delay ?? 0)},${BASE}`;
   return d;
 }
 
@@ -64,13 +64,13 @@ function strip(kind: string): string {
     case "stdep": beats([5, 70, 135], { st: -4, t: -3 }); break;
     case "pericarditis": beats([5, 70, 135], { st: 2, t: 5, p: 3, prd: 1.5 }); break;
     case "af": {
-      const xs = [3, 38, 60, 104, 128, 170];
+      const xs = [3, 42, 72, 109, 140, 169];
       d = `M0,${BASE}`;
       let cx = 0;
       xs.forEach((x) => {
-        while (cx < x + 6) { cx += 3; d += ` L${cx},${BASE + (cx % 6 ? -1.3 : 1.3)}`; }
+        while (cx + 3 < x + 6) { cx += 3; d += ` L${cx},${BASE + (cx % 6 ? -1.3 : 1.3)}`; }
         d += " " + beatPath(x - 2, { p: 0, pr: 8 });
-        cx = x + 26;
+        cx = x + 28;
       });
       break;
     }
@@ -87,6 +87,7 @@ function strip(kind: string): string {
     }
     case "brady": beats([10, 120], {}); break;
     case "chb": {
+      d += ` L${W},${BASE}`;
       [6, 46, 86, 126, 166].forEach((x) => (d += ` M${x},${BASE} Q${x + 4},${BASE - 8} ${x + 8},${BASE}`));
       [30, 130].forEach((x) => (d += ` M${x},${BASE} L${x + 4},${BASE - 20} L${x + 12},${BASE + 8} L${x + 16},${BASE} Q${x + 24},${BASE - 10} ${x + 32},${BASE}`));
       break;
@@ -104,18 +105,18 @@ function strip(kind: string): string {
     case "torsades": for (let x = 0; x < W; x += 8) { const a = 6 + 14 * Math.abs(Math.sin(x / 30)); d += ` L${x + 4},${BASE - a} L${x + 8},${BASE + a * 0.6}`; } break;
     case "vf": for (let x = 0; x < W; x += 5) d += ` L${x + 2.5},${BASE - 4 - ((x * 7) % 9)} L${x + 5},${BASE + 3 + ((x * 3) % 6)}`; break;
     case "asystole": for (let x = 0; x < W; x += 20) d += ` L${x + 10},${BASE - 0.6} L${x + 20},${BASE + 0.4}`; break;
-    case "paced": [5, 70, 135].forEach((x) => (d += ` L${x},${BASE} L${x},${BASE - 26} L${x + 0.5},${BASE} ` + beatPath(x - 14 + 1, { p: 0, pr: 15, qrsW: 14, r: 18, t: -4 }))); break;
+    case "paced": [5, 70, 135].forEach((x) => (d += ` L${x},${BASE} L${x},${BASE - 26} L${x + 0.5},${BASE} ` + beatPath(x - 13, { p: 0, pr: 15, qrsW: 14, r: 18, t: -4 }))); break;
     case "brugada": beats([5, 70, 135], { st: 8, t: -4, s: 0, qrsW: 8 }); break;
     case "wellens": beats([5, 70, 135], { t: -7 }); break;
     case "dewinter": beats([5, 70, 135], { st: -4, t: 12 }); break;
-    case "longqt": beats([5, 80, 155], { st: 0, t: 5, qrsW: 6 }); break;
+    case "longqt": beats([3, 73, 143], { delay: 16, t: 5 }); break;
     case "hypok": beats([5, 70, 135], { st: -2, t: 1 }); break;
     case "digoxin": beats([5, 70, 135], { st: -5, t: 1 }); break;
     case "osborn": beats([10, 120], { st: 5, t: 3 }); break;
     case "ectopic": beats([5, 55], {}); d += ` L95,${BASE} Q100,${BASE - 26} 106,${BASE + 10} Q114,${BASE + 14} 122,${BASE}`; beats([160], {}); break;
     case "junctional": beats([10, 110], { p: 0, pr: 4 }); break;
     case "rvh": beats([5, 70, 135], { r: 26, s: 2, t: -4 }); break;
-    case "hypoca": beats([5, 80, 155], { st: 0, t: 4 }); break;
+    case "hypoca": beats([3, 73, 143], { delay: 16, t: 4 }); break;
     default: beats([5, 70, 135], {});
   }
   return d + ` L${W},${BASE}`;
@@ -126,10 +127,10 @@ export function EcgStrip({ kind, caption = true }: { kind: string; caption?: boo
   const abnormal = kind !== "normal";
   return (
     <figure className="rounded-[1.5mm] border p-[0.6mm]">
-      <svg role="img" aria-label={`${info.label} — schematic teaching strip, not a calibrated ECG`} viewBox={`0 0 ${W} ${H}`} className="ecg-grid block h-auto w-full" preserveAspectRatio="none">
+      <svg role="img" aria-label={`${info.label} — schematic teaching strip, not a calibrated ECG`} viewBox={`0 0 ${W} ${H}`} className="ecg-grid block h-auto w-full" preserveAspectRatio="xMidYMid meet">
         <path d={strip(kind)} fill="none" stroke={abnormal ? "var(--sec-red)" : "var(--sec-green)"} strokeWidth="1.2" strokeLinejoin="round" />
       </svg>
-      {caption && <figcaption className="leading-tight"><b className={abnormal ? "text-sec-red" : "text-sec-green"}>{info.label}:</b> {info.note}</figcaption>}
+      {caption && <figcaption className="leading-tight"><b className={abnormal ? "text-sec-red" : "text-sec-green"}>{info.label}:</b> {info.note} <small>Uncalibrated teaching schematic.</small></figcaption>}
     </figure>
   );
 }
