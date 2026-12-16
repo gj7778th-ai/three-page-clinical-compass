@@ -1,0 +1,58 @@
+name: GP Atlas 24h agents (safe validation only)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gp-atlas-24h-safe
+  cancel-in-progress: false
+jobs:
+  clinical-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate JSON chapters (no paid calls, no writes)
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          counts = {}
+          for kind in ('pres','cond'):
+              paths = sorted(pathlib.Path('src/data',kind).glob('*.json'))
+              for p in paths:
+                  d = json.loads(p.read_text(encoding='utf-8'))
+                  assert isinstance(d,dict) and isinstance(d.get('title'),str) and d['title'].strip(), p
+              counts[kind] = len(paths)
+          print('Validated JSON and nonempty titles:',counts)
+          PY
+  exam-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Validate current Exam Studio (no paid calls, no writes)
+        run: |
+          npm ci
+          npm test -- --run
+  budget-preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify paid automation remains disabled
+        run: |
+          python scripts/atlas/budget_guard.py
