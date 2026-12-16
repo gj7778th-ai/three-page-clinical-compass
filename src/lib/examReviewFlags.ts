@@ -48,6 +48,9 @@ export function statedSelectCount(task: unknown): number | null {
   if (!picks.length) return null;
   const stages = new Set([...text.matchAll(/\bstage\s+([ABC])\b/gi)].map((m) => m[1]!.toUpperCase()));
   if (picks.length === 1 && stages.size > 1 && /for each stage/i.test(text)) return value(picks[0]![1]!) * stages.size;
+  // Explicit lettered stages can each require a separate set of selections.
+  const lettered = [...text.matchAll(/\b(?:for\s+)?stage\s+([ABC])\s*[:,]?\s*(?:select|choose|pick|give)\s+(?:up to\s+|exactly\s+)?(\d+|one|two|three|four|five|six|seven|eight)\b/gi)];
+  if (lettered.length > 1 && new Set(lettered.map(m => m[1]!.toUpperCase())).size === lettered.length && lettered.length === picks.length) return lettered.reduce((n, m) => n + value(m[2]!), 0);
   const several = picks.length > 1 && (/\b(?:(?:question|stage|decision)\s*\d|Q\d)\b/i.test(text) || /\binitial\b[\s\S]*\bafter\b/i.test(text) || /for each (?:question|stage|decision)/i.test(text));
   return several ? picks.reduce((n, m) => n + value(m[1]!), 0) : value(picks[0]![1]!);
 }

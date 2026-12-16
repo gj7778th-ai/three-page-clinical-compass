@@ -16,6 +16,9 @@ describe("exam review flags", () => {
   it("checks KFP indices and the stated number to select", () => {
     const o = Array.from({ length: 8 }, (_, i) => `Choice ${i}`);
     expect(statedSelectCount("Select up to 3 management steps.")).toBe(3);
+    expect(statedSelectCount("For stage A select up to two actions from A–F. For stage B select up to two actions from G–L. Selecting more than two in a stage scores zero for that stage.")).toBe(4);
+    expect(statedSelectCount("For stage A select one action. For stage B select three actions.")).toBe(4);
+    expect(codes("kfp", { scenario: long, task: "For stage A select two actions. For stage B select two actions.", options: o, correct_indices: [0, 1] })).toContain("count-mismatch");
     expect(statedSelectCount("Select one option for each stage, in stage order. Give two selections in total.")).toBe(2);
     expect(statedSelectCount("For each stage, select up to 2 actions. Select from options 1–6 for stage A and options 7–12 for stage B.")).toBe(4);
     expect(statedSelectCount("Use the options for all three decisions. Select one option for each question.")).toBe(3);
