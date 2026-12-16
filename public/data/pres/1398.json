@@ -313,6 +313,26 @@
   {
    "group": "People experiencing family violence",
    "advice": "Review contact details, safe communication methods, and whether disclosure of record content could place the patient at risk."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "A parent or guardian will usually request correction on the infant’s behalf. Check their authority and consider any safety or confidentiality concerns before sharing or changing the record."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Correct inaccurate pregnancy, birth or breastfeeding information promptly when it could affect clinical decisions. Discuss confidentiality before involving a partner or other family member."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Offer a secure remote way to request and confirm corrections where possible, without requiring travel. Check whether inaccurate information has also been shared with other services involved in the patient’s care."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible communication and supported decision-making as needed, and do not assume a person lacks capacity. Confirm the patient’s wishes before involving a carer or representative."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient’s affirmed name and pronouns and correct inaccurate demographic information. Discuss how clinically relevant anatomy or history can be recorded respectfully while protecting confidentiality."
   }
  ],
  "patientEducation": [
@@ -657,5 +677,190 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify",
+    "ask": "Which entry is inaccurate or incomplete, and what outcome does the patient want?"
+   },
+   {
+    "step": "Verify",
+    "ask": "Who is requesting the change, and what authority do they have if acting for the patient?"
+   },
+   {
+    "step": "Resolve",
+    "ask": "Can the issue be corrected or clarified with an auditable amendment, or does it need formal review?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "Which record and specific entry are you concerned about, and where did you see it?",
+    "why": "Identifies the information and record custodian."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did you first notice the problem, and has it appeared elsewhere since?",
+    "why": "Establishes chronology and possible propagation."
+   },
+   {
+    "area": "Character",
+    "q": "What is inaccurate, incomplete or misleading, and what would you like it to say?",
+    "why": "Defines the requested correction."
+   },
+   {
+    "area": "Evidence",
+    "q": "Do you have documents or other information that support your account?",
+    "why": "Helps establish the basis for an amendment."
+   },
+   {
+    "area": "Source",
+    "q": "Who made the entry, and do you know whether it came from another service or document?",
+    "why": "Identifies the author and any external custodian."
+   },
+   {
+    "area": "Disagreement",
+    "q": "Is the concern about a factual detail, omitted context, or an opinion you disagree with?",
+    "why": "Guides the correction or annotation pathway."
+   },
+   {
+    "area": "Impact",
+    "q": "Has the entry affected your care, access to services, insurance, employment or another matter?",
+    "why": "Identifies consequences and urgency."
+   },
+   {
+    "area": "Disclosure",
+    "q": "Do you know who has received the information, and would you like a correction communicated to them?",
+    "why": "Identifies possible follow-up with recipients."
+   },
+   {
+    "area": "Authority",
+    "q": "Are you asking for your own record, or on someone else's behalf? What authority do you have to act?",
+    "why": "Protects privacy and establishes authority."
+   },
+   {
+    "area": "Privacy and safety",
+    "q": "Does the entry involve another person, or could discussing or sharing it put anyone at risk?",
+    "why": "Identifies confidentiality and safety concerns."
+   },
+   {
+    "area": "Pressure",
+    "q": "Is anyone asking or pressuring you to seek this change? Would you prefer to talk privately?",
+    "why": "Supports an independent request and safe discussion."
+   },
+   {
+    "area": "Communication needs",
+    "q": "Would an interpreter, accessible format or support person help you make this request?",
+    "why": "Supports participation without assuming incapacity."
+   },
+   {
+    "area": "Follow-up",
+    "q": "Is there a deadline, and what is the safest way to contact you about the outcome?",
+    "why": "Supports timely and confidential follow-up."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Verifiable error or omission",
+    "need": "Accurate current information and a reliable history of the change.",
+    "solution": "Use the practice's auditable correction process; identify the author, date, reason and source."
+   },
+   {
+    "issue": "Disputed opinion",
+    "need": "Fair representation without rewriting the historical assessment.",
+    "solution": "Record the patient's account and disagreement clearly; follow the formal correction process where applicable."
+   },
+   {
+    "issue": "Wrong record or external source",
+    "need": "Containment and coordination with the responsible custodian.",
+    "solution": "Escalate to the records or privacy officer and correct linked records through authorised processes."
+   },
+   {
+    "issue": "Third-party pressure or sensitive information",
+    "need": "Privacy, appropriate authority and safe communication.",
+    "solution": "Speak privately where safe, verify authority and seek privacy advice before disclosure."
+   },
+   {
+    "issue": "Request to falsify or conceal",
+    "need": "Record integrity and professional boundaries.",
+    "solution": "Decline falsification, document the request objectively and seek medical defence advice."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Maintain accurate records",
+    "detail": "Keep clear, accurate and contemporaneous records; make corrections transparently and preserve the audit trail.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Consider correction requests",
+    "detail": "Where Australian Privacy Principle 13 applies, take reasonable steps to correct personal information when required under that principle.",
+    "source": "Office of the Australian Information Commissioner, Australian Privacy Principle 13"
+   },
+   {
+    "duty": "Communicate a refusal",
+    "detail": "If correction is refused under APP 13, provide written reasons and complaint mechanisms as required; associate a statement of the requested correction with the information if requested.",
+    "source": "Office of the Australian Information Commissioner, Australian Privacy Principle 13"
+   },
+   {
+    "duty": "Consider notifying recipients",
+    "detail": "If requested after an APP 13 correction, take reasonable steps to notify relevant prior recipients unless impracticable or unlawful.",
+    "source": "Office of the Australian Information Commissioner, Australian Privacy Principle 13"
+   },
+   {
+    "duty": "Apply the correct framework",
+    "detail": "Check the record custodian and applicable Commonwealth, state or territory privacy and health-record laws; separate systems may have different processes.",
+    "source": "Office of the Australian Information Commissioner, Australian Privacy Principles; applicable state or territory law"
+   }
+  ],
+  "sampleWording": [
+   "I will check the entry and explain how we can correct it or add your account while keeping a transparent record.",
+   "You disagree with this assessment. With your permission, I can document your account and explain the formal correction process.",
+   "I cannot change the record to state something I believe is untrue. I can explain the decision and how to seek review."
+  ],
+  "documents": [
+   "The specific entry and relevant source documents",
+   "Written correction request and supporting information, if available",
+   "Evidence of identity or authority where needed",
+   "Dated correction, addendum or associated statement",
+   "Written outcome, reasons and review or complaint information where applicable"
+  ],
+  "actions": [
+   {
+    "action": "Clarify the request, identity, authority, urgency and safe contact method.",
+    "who": "GP or authorised practice staff",
+    "when": "At the initial request"
+   },
+   {
+    "action": "Review the entry and supporting information; use the authorised auditable correction process.",
+    "who": "Responsible clinician or record custodian",
+    "when": "Promptly"
+   },
+   {
+    "action": "Escalate disputed, legally sensitive, cross-service or privacy-related requests.",
+    "who": "GP and practice manager or privacy officer; medical defence organisation if needed",
+    "when": "When uncertainty or risk is identified"
+   },
+   {
+    "action": "Communicate the outcome and consider notification of prior recipients when requested.",
+    "who": "Record custodian or privacy officer",
+    "when": "After the decision, within the applicable requirements"
+   },
+   {
+    "action": "Offer the practice complaint pathway and relevant external review options if unresolved.",
+    "who": "Practice manager or privacy officer",
+    "when": "If the patient remains dissatisfied"
+   }
+  ],
+  "switchToClinical": [
+   "If an inaccurate record creates an immediate risk to current care, alert the responsible clinical team urgently while continuing the correction process.",
+   "If immediate danger, coercion or abuse is disclosed, prioritise safety and follow the relevant urgent response and reporting pathways."
+  ]
  }
 }

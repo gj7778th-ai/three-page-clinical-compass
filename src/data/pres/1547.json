@@ -745,5 +745,559 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "specialPopulations": [
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess urgently because some infections can progress rapidly and age may affect eligibility for vaccination or preventive treatment. Fever of 38°C or higher in an infant under 3 months needs urgent medical assessment."
+  },
+  {
+   "group": "Children",
+   "advice": "Check the child’s age, vaccination history and exposure details against outbreak-specific advice; preventive treatment may be age- or weight-dependent. Assess a seriously unwell child urgently, and involve a parent or guardian in consent as appropriate."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer a confidential discussion about exposure, including sexual or social contacts where relevant. Assess the young person’s capacity to consent and explain any limits to confidentiality."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Ask about pregnancy and breastfeeding promptly, as some infections can affect the fetus or newborn and options for testing or prevention may differ. Check the specific vaccine or medicine before use; breastfeeding should not be stopped automatically."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Consider frailty, chronic conditions and immune suppression when assessing risk and urgency, as symptoms may be less typical. Check vaccination history, kidney function and medicine interactions if preventive treatment is indicated."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care and, if the patient wishes, involve an Aboriginal and Torres Strait Islander health worker or community-controlled health service. Discuss confidentiality and practical barriers to testing, vaccination or follow-up without making assumptions about individual risk."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter and explain confidentiality, testing and public health follow-up in the patient’s preferred language. Check vaccination records where available without assuming immunity or exposure based on country of origin, and discuss any access or cost concerns."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Contact the local public health unit promptly for outbreak-specific advice and arrange timely testing or preventive treatment, including telehealth or local collection where suitable. Account for travel, transport and medicine availability, and do not delay urgent assessment."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and communication support, and make a practical plan for testing, treatment and any recommended isolation. Support the person to make their own decisions wherever possible and involve a substitute decision-maker only when required."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and ask only relevant, non-judgemental questions about contacts or exposures without assuming sexual practices or partners. Explain confidentiality and how any contact tracing will be handled."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Measles, Invasive meningococcal disease",
+   "clue": "Check age and maternal or infant immunity urgently; fever of 38°C or higher in an infant under 3 months needs urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Measles, Hepatitis A, HIV",
+   "clue": "Measles-mumps-rubella vaccine is contraindicated during pregnancy; urgently assess immunoglobulin and other exposure-specific PEP.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Influenza, COVID-19",
+   "clue": "Higher risk of severe disease may change early antiviral eligibility; check renal function and interactions.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller",
+   "ddx": "Rabies or Australian bat lyssavirus, Hepatitis A",
+   "clue": "Ask where and when an animal bite or contaminated food exposure occurred; arrange urgent rabies risk assessment after a potentially rabid mammal exposure.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Healthcare work",
+   "ddx": "Hepatitis B, HIV",
+   "clue": "A needlestick or mucosal blood splash requires immediate first aid and occupational PEP assessment.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What was the outbreak notice, exposure date and nature of contact?",
+    "answers": [
+     {
+      "answer": "Shared indoor air with a measles case and no documented immunity",
+      "pointsTo": "Measles",
+      "why": "Airborne exposure in a susceptible person may require time-critical prevention."
+     },
+     {
+      "answer": "Household contact or direct exchange of oral secretions with an invasive meningococcal case",
+      "pointsTo": "Invasive meningococcal disease",
+      "why": "Defined close contacts need urgent prophylaxis, even when well."
+     },
+     {
+      "answer": "Shared meal or untreated water followed by clustered diarrhoea",
+      "pointsTo": "Foodborne or waterborne gastroenteritis",
+      "why": "A shared source and compatible symptoms support an enteric outbreak."
+     },
+     {
+      "answer": "Blood, sexual fluid or needlestick exposure within 72 hours",
+      "pointsTo": "HIV, Hepatitis B",
+      "why": "Exposure-specific PEP assessment is urgent; baseline tests do not exclude a new infection."
+     },
+     {
+      "answer": "Bat bite or scratch, or bite by a potentially rabid animal overseas",
+      "pointsTo": "Rabies or Australian bat lyssavirus",
+      "why": "Wound care and specialist PEP assessment are urgent before symptoms develop."
+     }
+    ]
+   },
+   {
+    "q": "What symptoms have started, and when?",
+    "answers": [
+     {
+      "answer": "Fever, cough, coryza and conjunctivitis followed by rash",
+      "pointsTo": "Measles",
+      "why": "The characteristic prodrome and rash require isolation and targeted testing."
+     },
+     {
+      "answer": "Fever with severe headache, neck stiffness or rapidly spreading purple rash",
+      "pointsTo": "Invasive meningococcal disease",
+      "why": "Possible invasive infection needs emergency treatment without waiting for tests."
+     },
+     {
+      "answer": "Headache or dizziness in several people in the same enclosed space",
+      "pointsTo": "Carbon monoxide poisoning",
+      "why": "A shared environmental source may mimic an infectious outbreak."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Respiratory PCR for influenza or SARS-CoV-2",
+    "why": "For compatible symptoms or when directed by the outbreak team.",
+    "positive": "Pathogen RNA detected.",
+    "changes": "Guides infection-control advice and, for eligible patients, early antiviral treatment."
+   },
+   {
+    "test": "Measles PCR and serology",
+    "why": "For suspected measles; arrange specimens and timing with the public health unit and laboratory.",
+    "positive": "Measles RNA detected or compatible measles-specific serology.",
+    "changes": "Supports case confirmation, isolation and contact tracing; a negative early result may need review."
+   },
+   {
+    "test": "Blood cultures and meningococcal PCR",
+    "why": "For suspected invasive meningococcal disease, if specimens can be collected without delaying antibiotics.",
+    "positive": "Neisseria meningitidis isolated or its DNA detected.",
+    "changes": "Confirms the cause and informs public health management; negative results do not exclude disease."
+   },
+   {
+    "test": "Stool PCR or culture",
+    "why": "For significant diarrhoeal illness or an outbreak investigation when requested.",
+    "positive": "An enteric pathogen is detected.",
+    "changes": "Can guide organism-specific treatment, exclusion and source investigation."
+   },
+   {
+    "test": "Hepatitis A IgM and liver function tests",
+    "why": "For compatible hepatitis after a relevant exposure.",
+    "positive": "Hepatitis A IgM detected, usually with elevated ALT.",
+    "changes": "Supports diagnosis and public health contact assessment."
+   },
+   {
+    "test": "Hepatitis B serology: HBsAg, anti-HBs and anti-HBc as indicated",
+    "why": "Establish baseline infection or susceptibility after a significant exposure.",
+    "positive": "HBsAg indicates infection; absent anti-HBs in a susceptible person indicates lack of documented protection.",
+    "changes": "Guides vaccination, immunoglobulin and follow-up; do not delay indicated PEP for results."
+   },
+   {
+    "test": "HIV antigen/antibody test, renal function and hepatitis serology",
+    "why": "Baseline assessment after a significant blood or sexual exposure.",
+    "positive": "Reactive HIV screening requires confirmatory testing; reduced eGFR may affect regimen choice.",
+    "changes": "Establishes baseline and guides PEP selection and follow-up; an immediate negative HIV test does not exclude the new exposure."
+   },
+   {
+    "test": "Venous or arterial carboxyhaemoglobin",
+    "why": "For suspected carbon monoxide exposure, with the sampling time and prior oxygen documented.",
+    "positive": "Elevated carboxyhaemoglobin supports exposure.",
+    "changes": "Supports diagnosis and exposure investigation; a low result after oxygen or delay does not exclude poisoning."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Influenza",
+    "features": "Abrupt fever, myalgia, headache and dry cough during a respiratory outbreak.",
+    "discriminator": "Sudden systemic symptoms and a linked influenza case support the diagnosis.",
+    "tests": "Respiratory influenza PCR when indicated.",
+    "expected": "Influenza RNA detected.",
+    "management": "For eligible adults with early illness, oseltamivir 75 mg orally twice daily for 5 days; adjust for renal function. Contact prophylaxis is guided by public health.",
+    "disposition": "Same-day review if high-risk or deteriorating; ED for respiratory distress. Follow outbreak exclusion advice."
+   },
+   {
+    "tier": "common",
+    "condition": "COVID-19",
+    "features": "Sore throat, cough, fever or new loss of smell or taste after a linked exposure.",
+    "discriminator": "A positive SARS-CoV-2 test identifies the cause; symptoms alone are not specific.",
+    "tests": "SARS-CoV-2 PCR or antigen test according to clinical and outbreak advice.",
+    "expected": "SARS-CoV-2 detected.",
+    "management": "For eligible high-risk adults, consider nirmatrelvir 300 mg plus ritonavir 100 mg orally twice daily for 5 days within the treatment window; check renal function and interactions first.",
+    "disposition": "Arrange prompt review for antiviral eligibility; ED for severe breathlessness or hypoxia. Follow current local outbreak advice."
+   },
+   {
+    "tier": "common",
+    "condition": "Foodborne or waterborne gastroenteritis",
+    "features": "Vomiting, diarrhoea and abdominal cramps in people who shared a meal or water source.",
+    "discriminator": "A linked cluster and shared exposure support a common source.",
+    "tests": "Stool PCR or culture if clinically indicated or requested by public health.",
+    "expected": "A relevant enteric pathogen detected.",
+    "management": "Give oral rehydration solution; avoid preparing food for others while symptomatic and follow organism-specific exclusion advice.",
+    "disposition": "GP review within 24 hours for persistent vomiting, bloody stool or dehydration; ED for severe dehydration or inability to drink. Notify the public health unit of a suspected outbreak."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Measles",
+    "features": "Fever, cough, coryza and conjunctivitis followed by a spreading maculopapular rash.",
+    "discriminator": "Compatible illness after airborne exposure in a person without documented immunity.",
+    "tests": "Measles PCR and serology arranged with the laboratory and public health unit.",
+    "expected": "Measles RNA detected or compatible measles-specific serology.",
+    "management": "Isolate suspected cases and notify the public health unit urgently. For eligible susceptible contacts, measles-mumps-rubella vaccine 0.5 mL IM within 72 hours; assess immunoglobulin within 6 days when indicated.",
+    "disposition": "Same-day public health assessment; call ahead before attending healthcare. ED for severe illness, with advance infection-control notification."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hepatitis A",
+    "features": "Malaise, nausea, dark urine and jaundice after a linked food or close-contact exposure.",
+    "discriminator": "Acute hepatitis with hepatitis A IgM after a compatible exposure.",
+    "tests": "Hepatitis A IgM and liver function tests.",
+    "expected": "Hepatitis A IgM detected with elevated ALT.",
+    "management": "Supportive care; notify public health urgently for contact assessment and hepatitis A vaccine or immunoglobulin when indicated.",
+    "disposition": "Same-day GP assessment for jaundice; ED for confusion, bleeding or inability to maintain hydration. Follow public health exclusion advice."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hepatitis B",
+    "features": "Often asymptomatic initially after a percutaneous, blood or sexual exposure; acute infection can cause fatigue, dark urine and jaundice.",
+    "discriminator": "A significant exposure in a person without documented protective immunity warrants urgent PEP assessment.",
+    "tests": "Baseline HBsAg, anti-HBs and anti-HBc as indicated; repeat serology as advised.",
+    "expected": "HBsAg indicates infection; a susceptible profile supports PEP eligibility.",
+    "management": "Give hepatitis B vaccine promptly and hepatitis B immunoglobulin when indicated, according to source and immune status; do not delay indicated PEP for serology.",
+    "disposition": "Same-day GP, occupational health or sexual health review; arrange vaccine completion and serological follow-up."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "HIV",
+    "features": "Exposure may be asymptomatic; early infection can cause fever, rash, sore throat and lymphadenopathy.",
+    "discriminator": "A significant sexual, blood or needlestick exposure within 72 hours requires urgent PEP assessment.",
+    "tests": "Baseline HIV antigen/antibody test, renal function and hepatitis serology; repeat HIV testing per PEP guidance.",
+    "expected": "Reactive HIV screening requires confirmation; an immediate negative test does not exclude infection from the recent exposure.",
+    "management": "Start indicated PEP as soon as possible and within 72 hours: tenofovir disoproxil 300 mg plus emtricitabine 200 mg and dolutegravir 50 mg orally once daily for 28 days, with regimen review as needed.",
+    "disposition": "Immediate sexual health, HIV service or ED assessment if PEP cannot be started promptly in general practice; arrange adherence and test follow-up."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Bacterial bite-wound infection",
+    "features": "Increasing pain, erythema, swelling or purulent discharge at a bite site.",
+    "discriminator": "Local progression around a bite or puncture supports bacterial wound infection.",
+    "tests": "Wound swab for culture if purulent or infected.",
+    "expected": "Growth of a compatible wound pathogen.",
+    "management": "Irrigate and assess depth; for selected adults give amoxicillin 875 mg plus clavulanic acid 125 mg orally twice daily, with duration guided by wound severity and local guidance.",
+    "disposition": "Review within 24–48 hours; urgent ED or surgical review for deep infection, rapidly spreading inflammation or systemic illness."
+   },
+   {
+    "tier": "rare",
+    "condition": "Tetanus",
+    "features": "Trismus, painful muscle stiffness or spasms after a contaminated wound.",
+    "discriminator": "Generalised spasms and jaw stiffness with a wound and incomplete immunisation are characteristic.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Characteristic clinical features; laboratory testing does not reliably exclude tetanus.",
+    "management": "Urgent hospital management with wound care, supportive treatment and specialist-directed immunoglobulin and antibiotics. Assess tetanus vaccination and immunoglobulin promptly after a tetanus-prone wound.",
+    "disposition": "ED immediately for suspected tetanus; same-day wound prophylaxis assessment before symptoms develop."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Invasive meningococcal disease",
+    "features": "Rapidly progressive fever, severe headache, neck stiffness, altered consciousness or petechial/purpuric rash.",
+    "discriminator": "A non-blanching rash with systemic illness is particularly concerning, but rash may be absent.",
+    "tests": "Blood cultures and meningococcal PCR if collection will not delay treatment.",
+    "expected": "Neisseria meningitidis isolated or DNA detected.",
+    "management": "Arrange emergency transfer and give immediate parenteral antibiotics according to local guidance if indicated; notify public health. Eligible adult close contacts may receive ciprofloxacin 500 mg orally once when locally appropriate.",
+    "disposition": "Call 000 for suspected invasive disease. Public health should arrange urgent close-contact prophylaxis without waiting for contact tests."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Rabies or Australian bat lyssavirus",
+    "features": "Usually no immediate symptoms after exposure; later disease may cause progressive neurological symptoms.",
+    "discriminator": "Bat bite, scratch or saliva on broken skin or mucosa in Australia, or a potentially rabid mammal exposure overseas.",
+    "tests": "Clinical exposure assessment; do not wait for animal or patient testing before indicated PEP.",
+    "expected": "A credible exposure establishes the need for urgent risk assessment; no routine test excludes incubating infection.",
+    "management": "Wash the wound with soap and running water for at least 15 minutes; seek urgent public health advice for rabies vaccine and, when indicated, rabies immunoglobulin.",
+    "disposition": "Immediate public health and ED assessment if PEP cannot be arranged promptly; arrange vaccine-series follow-up."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Carbon monoxide poisoning",
+    "features": "Headache, dizziness, nausea or confusion affecting several people in an enclosed space with a combustion source.",
+    "discriminator": "Symptoms improve away from the site or cluster around a heater, generator or vehicle exhaust.",
+    "tests": "Venous or arterial carboxyhaemoglobin, documenting oxygen and time since exposure.",
+    "expected": "Elevated carboxyhaemoglobin supports exposure; a low level after oxygen or delay does not exclude it.",
+    "management": "Move to fresh air without re-entering the hazard; administer high-flow oxygen in emergency care and contact emergency services about the source.",
+    "disposition": "Call 000 for collapse, confusion, chest pain or significant exposure; urgent ED assessment for symptomatic exposed people."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Measles-mumps-rubella vaccine",
+    "dose": "0.5 mL",
+    "route": "IM",
+    "frequency": "Once for eligible susceptible contacts within 72 hours of exposure",
+    "duration": "Single PEP dose",
+    "adverse": "Injection-site pain, fever, rash",
+    "contraindications": "Pregnancy, severe immunocompromise or anaphylaxis to a previous dose or component",
+    "monitoring": "Public health follow-up, symptom surveillance and further vaccination as indicated",
+    "source": "Australian Immunisation Handbook"
+   },
+   {
+    "drug": "Normal human immunoglobulin",
+    "route": "IM or IV according to product and indication",
+    "frequency": "Once when indicated, within 6 days of measles exposure",
+    "adverse": "Local discomfort or hypersensitivity",
+    "contraindications": "Assess prior severe immunoglobulin reaction with specialist advice",
+    "monitoring": "Public health follow-up; check timing of subsequent live vaccines",
+    "source": "Australian Immunisation Handbook"
+   },
+   {
+    "drug": "Ciprofloxacin",
+    "dose": "500 mg",
+    "route": "Oral",
+    "frequency": "Once for eligible adult meningococcal close contacts",
+    "duration": "Single dose",
+    "adverse": "Nausea, diarrhoea, tendon injury, QT prolongation",
+    "contraindications": "Hypersensitivity or relevant interacting medicines; seek advice in pregnancy",
+    "monitoring": "Check public health advice, local susceptibility and interactions",
+    "source": "CDNA meningococcal disease guidance"
+   },
+   {
+    "drug": "Hepatitis B vaccine",
+    "route": "IM",
+    "frequency": "As soon as possible after an eligible exposure, then complete the product-specific schedule",
+    "adverse": "Local pain, fever",
+    "contraindications": "Anaphylaxis to a previous dose or component",
+    "monitoring": "Document doses and arrange serology when indicated",
+    "source": "Australian Immunisation Handbook"
+   },
+   {
+    "drug": "Hepatitis B immunoglobulin",
+    "route": "IM",
+    "frequency": "As soon as possible after exposure when indicated",
+    "adverse": "Local pain, rare hypersensitivity",
+    "contraindications": "Previous severe immunoglobulin reaction requires specialist assessment",
+    "monitoring": "Follow-up hepatitis B serology and vaccine-series completion",
+    "source": "Australian Immunisation Handbook"
+   },
+   {
+    "drug": "Tenofovir disoproxil + emtricitabine",
+    "dose": "300 mg + 200 mg",
+    "route": "Oral",
+    "frequency": "Once daily with dolutegravir for HIV PEP",
+    "duration": "28 days",
+    "adverse": "Nausea, headache, renal toxicity",
+    "contraindications": "Hypersensitivity; renal impairment may require an alternative regimen",
+    "monitoring": "Baseline renal function, hepatitis and HIV testing; adherence and follow-up HIV testing",
+    "source": "ASHM HIV Post-Exposure Prophylaxis Guidelines"
+   },
+   {
+    "drug": "Dolutegravir",
+    "dose": "50 mg",
+    "route": "Oral",
+    "frequency": "Once daily with tenofovir disoproxil and emtricitabine for HIV PEP",
+    "duration": "28 days",
+    "adverse": "Insomnia, headache, gastrointestinal upset",
+    "contraindications": "Check clinically significant interactions, including rifampicin and certain anticonvulsants",
+    "monitoring": "Interactions, adherence and adverse effects",
+    "source": "ASHM HIV Post-Exposure Prophylaxis Guidelines"
+   },
+   {
+    "drug": "Oseltamivir",
+    "dose": "75 mg for adult treatment",
+    "route": "Oral",
+    "frequency": "Twice daily",
+    "duration": "5 days",
+    "adverse": "Nausea, vomiting, headache",
+    "contraindications": "Hypersensitivity; adjust dose in renal impairment",
+    "monitoring": "Clinical response and renal function when relevant",
+    "source": "Therapeutic Guidelines; Australian Medicines Handbook"
+   },
+   {
+    "drug": "Nirmatrelvir + ritonavir",
+    "dose": "300 mg + 100 mg for adults with suitable renal function",
+    "route": "Oral",
+    "frequency": "Twice daily",
+    "duration": "5 days",
+    "adverse": "Altered taste, diarrhoea, nausea",
+    "contraindications": "Important drug interactions and severe hepatic impairment; renal impairment changes suitability or dosing",
+    "monitoring": "Full interaction review, renal and hepatic function, clinical progression",
+    "source": "Australian product information; Therapeutic Guidelines"
+   },
+   {
+    "drug": "Rabies immunoglobulin",
+    "dose": "20 IU/kg",
+    "route": "Infiltrate into and around wounds where anatomically feasible",
+    "frequency": "Once, when indicated with rabies vaccine",
+    "duration": "Single dose",
+    "adverse": "Local pain, rare hypersensitivity",
+    "contraindications": "Seek specialist advice for a previous severe immunoglobulin reaction; do not withhold indicated PEP solely because of pregnancy",
+    "monitoring": "Public health review and completion of the vaccine schedule",
+    "source": "Australian Immunisation Handbook"
+   },
+   {
+    "drug": "Rabies vaccine",
+    "route": "IM",
+    "frequency": "According to the Australian Immunisation Handbook post-exposure schedule",
+    "adverse": "Injection-site pain, fever, headache",
+    "contraindications": "Seek specialist advice for a previous severe reaction; pregnancy is not a reason to delay indicated PEP",
+    "monitoring": "Completion of the schedule; specialist advice for prior vaccination or immunocompromise",
+    "source": "Australian Immunisation Handbook"
+   },
+   {
+    "drug": "Amoxicillin + clavulanic acid",
+    "dose": "875 mg + 125 mg in adults",
+    "route": "Oral",
+    "frequency": "Twice daily when indicated for a bite wound",
+    "duration": "According to wound severity and local guidance",
+    "adverse": "Diarrhoea, rash, cholestatic hepatitis",
+    "contraindications": "Immediate penicillin allergy or previous associated cholestatic jaundice",
+    "monitoring": "Wound response, allergy and INR if taking warfarin",
+    "source": "Therapeutic Guidelines; Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathing difficulty, collapse, confusion, seizure, shock, or fever with a rapidly spreading non-blanching rash.",
+    "For suspected carbon monoxide poisoning, leave the source immediately; do not re-enter. Call 000 for significant exposure or severe symptoms.",
+    "Suspected meningococcal disease needs emergency treatment; do not wait for a rash or test result."
+   ],
+   "amber": [
+    "Seek immediate PEP assessment after a significant HIV exposure within 72 hours, a bat or potentially rabid animal exposure, or a significant hepatitis B exposure.",
+    "Contact the public health unit promptly after measles exposure, especially if pregnant, immunocompromised or an infant; preventive treatment is time-sensitive.",
+    "Seek same-day review for jaundice, bloody diarrhoea, persistent vomiting, reduced urine or a worsening bite wound.",
+    "If measles is suspected, isolate and telephone the healthcare service before attending."
+   ],
+   "green": [
+    "If well and no urgent PEP is indicated, follow the public health unit's testing, symptom-monitoring and exclusion instructions.",
+    "Record exposure and symptom dates, check vaccination records and arrange the recommended follow-up.",
+    "Use oral rehydration solution for mild vomiting or diarrhoea and avoid preparing food for others while symptomatic."
+   ]
+  },
+  "pearls": [
+   "Identify the actual exposure and outbreak agent before choosing tests or prophylaxis; a negative test immediately after exposure rarely rules out incubating infection.",
+   "Contact the local public health unit for outbreak-specific contact definitions, notification, prophylaxis and exclusion advice.",
+   "A well exposed person may need urgent PEP; emergency ambulance transport is reserved for severe illness or another immediate emergency.",
+   "The existing sheet's measles immunoglobulin dose should not be used without checking the current Australian Immunisation Handbook, product and route."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Measles, Invasive meningococcal disease",
+    "clue": "Check age and maternal or infant immunity urgently; fever of 38°C or higher in an infant under 3 months needs urgent assessment."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Measles, Hepatitis A, HIV",
+    "clue": "Measles-mumps-rubella vaccine is contraindicated during pregnancy; urgently assess immunoglobulin and other exposure-specific PEP."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Influenza, COVID-19",
+    "clue": "Higher risk of severe disease may change early antiviral eligibility; check renal function and interactions."
+   },
+   {
+    "variant": "Returned traveller",
+    "ddx": "Rabies or Australian bat lyssavirus, Hepatitis A",
+    "clue": "Ask where and when an animal bite or contaminated food exposure occurred; arrange urgent rabies risk assessment after a potentially rabid mammal exposure."
+   },
+   {
+    "variant": "Healthcare work",
+    "ddx": "Hepatitis B, HIV",
+    "clue": "A needlestick or mucosal blood splash requires immediate first aid and occupational PEP assessment."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Outbreak context",
+    "q": "What did the outbreak notice say, which organism or hazard is suspected, and who issued the advice?",
+    "why": "Identifies the likely agent and current public health instructions."
+   },
+   {
+    "area": "Timing",
+    "q": "When did the first and last exposures occur, and when did any symptoms begin?",
+    "why": "Establishes incubation and time-critical PEP windows."
+   },
+   {
+    "area": "Contact",
+    "q": "How close and prolonged was contact, and was there shared air, kissing or direct contact with secretions?",
+    "why": "Assesses respiratory and meningococcal exposure risk."
+   },
+   {
+    "area": "Protection",
+    "q": "What ventilation, masks, protective equipment or hand hygiene were used during the exposure?",
+    "why": "Helps assess exposure intensity without assuming protection was complete."
+   },
+   {
+    "area": "Respiratory symptoms",
+    "q": "Have fever, cough, sore throat, runny nose, conjunctivitis, breathlessness or loss of smell developed?",
+    "why": "Distinguishes respiratory illness and measles prodrome from asymptomatic exposure."
+   },
+   {
+    "area": "Rash and neurological symptoms",
+    "q": "Is there a rash, severe headache, neck stiffness, light sensitivity, confusion or unusual drowsiness?",
+    "why": "Identifies possible invasive meningococcal disease or measles."
+   },
+   {
+    "area": "Gastrointestinal symptoms",
+    "q": "Have you had vomiting, diarrhoea, abdominal pain or blood in the stool, and can you drink and pass urine normally?",
+    "why": "Assesses enteric illness, bleeding and dehydration."
+   },
+   {
+    "area": "Food and water",
+    "q": "What food, drinks or untreated water did you consume, and are others who shared them unwell?",
+    "why": "Identifies a common source and supports outbreak investigation."
+   },
+   {
+    "area": "Hepatitis symptoms",
+    "q": "Have you noticed dark urine, pale stools, jaundice, nausea or marked fatigue?",
+    "why": "Identifies possible acute hepatitis."
+   },
+   {
+    "area": "Blood and sexual exposure",
+    "q": "Was there a needlestick, blood splash to eyes or broken skin, condomless sex or shared injecting equipment, and what is known about the source?",
+    "why": "Defines HIV and hepatitis B PEP need without assuming risk from identity."
+   },
+   {
+    "area": "Animal or wound exposure",
+    "q": "Was there a bat contact, animal bite or scratch, where did it happen, and was the wound washed?",
+    "why": "Determines urgent lyssavirus, wound infection and tetanus assessment."
+   },
+   {
+    "area": "Environmental exposure",
+    "q": "Were others affected in the same enclosed space, and were heaters, generators, smoke or chemicals present?",
+    "why": "Detects a shared non-infectious hazard such as carbon monoxide."
+   },
+   {
+    "area": "Host and immunity",
+    "q": "Are you pregnant, immunocompromised or asplenic, and what documented vaccinations or prior infections do you have?",
+    "why": "Changes the severity risk and choice of vaccine or immunoglobulin."
+   },
+   {
+    "area": "Medicines and impact",
+    "q": "What medicines and allergies do you have, and do work, caring duties or transport affect your ability to isolate or attend urgently?",
+    "why": "Identifies treatment interactions and practical barriers to safe follow-up."
+   }
+  ]
  }
 }

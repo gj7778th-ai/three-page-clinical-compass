@@ -380,6 +380,30 @@
   {
    "group": "Aboriginal and Torres Strait Islander patients",
    "advice": "Offer culturally safe, person-centred care and Aboriginal health worker involvement if desired; address access to dental and specialist services."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess feeding, hydration, fever and possible trauma or oral infection. Arrange urgent assessment for fever in an infant under 3 months or if oral intake is poor or dehydration is suspected."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Consider aphthous ulcers and trauma from teeth, braces or piercings. Offer confidential time to discuss relevant exposures and examine any ulcer that persists beyond 2 weeks."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and ask without assumptions about tobacco, betel nut or other exposures relevant to oral cancer risk. Explain the examination and referral process in the person's preferred language."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider telehealth and a clinical photograph with consent to support assessment, while arranging in-person examination when needed. Plan timely access to dental or specialist review for an ulcer persisting beyond 2 weeks or with suspicious features."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and allow extra time for a supported oral examination and consent; do not assume the person lacks decision-making capacity. Consider difficulties with oral hygiene, dental access or unnoticed trauma as contributing factors."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask permission to take a relevant sexual history without assuming partners or practices, and consider herpes or syphilis testing when clinically indicated. Explain confidentiality and obtain consent before examination or testing."
   }
  ],
  "patientEducation": [
@@ -697,6 +721,414 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Herpes simplex virus infection, Traumatic ulcer",
+   "clue": "Ask about fever, gingivitis, bites and feeding; assess hydration and ability to drink.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Traumatic ulcer, Recurrent aphthous stomatitis",
+   "clue": "Check for contact from braces or teeth and ask whether previous ulcers fully healed.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Traumatic ulcer, Oral tongue squamous cell carcinoma",
+   "clue": "Inspect denture contact and examine any persistent or indurated lesion promptly.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Chemotherapy or immunosuppression",
+   "ddx": "Febrile neutropenia, Herpes simplex virus infection",
+   "clue": "Fever requires immediate ED assessment; do not wait for a routine FBC.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When did the ulcer appear, and has it healed completely between episodes?",
+    "answers": [
+     {
+      "answer": "Recurrent painful ulcers that completely heal",
+      "pointsTo": "Recurrent aphthous stomatitis",
+      "why": "A relapsing, fully healing pattern supports aphthous disease."
+     },
+     {
+      "answer": "One ulcer has persisted for more than 2 weeks",
+      "pointsTo": "Oral tongue squamous cell carcinoma",
+      "why": "A persistent ulcer needs prompt specialist assessment and usually biopsy."
+     }
+    ]
+   },
+   {
+    "q": "Did a bite, burn, sharp tooth or denture contact the same site?",
+    "answers": [
+     {
+      "answer": "Yes, with progressive healing after the cause was removed",
+      "pointsTo": "Traumatic ulcer",
+      "why": "A matching contact point and subsequent healing support trauma."
+     }
+    ]
+   },
+   {
+    "q": "Were there blisters, fever or widespread sore gums before the ulcers?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Herpes simplex virus infection",
+      "why": "Vesicles followed by erosions, with gingivitis, suggest primary oral herpes."
+     }
+    ]
+   },
+   {
+    "q": "Are you taking methotrexate or receiving chemotherapy, and do you have fever?",
+    "answers": [
+     {
+      "answer": "Methotrexate with new painful mouth ulcers",
+      "pointsTo": "Methotrexate toxicity",
+      "why": "Mucositis can precede severe marrow suppression."
+     },
+     {
+      "answer": "Chemotherapy or immunosuppression with fever",
+      "pointsTo": "Febrile neutropenia",
+      "why": "Serious infection can progress rapidly; emergency assessment must not await a routine blood result."
+     }
+    ]
+   },
+   {
+    "q": "Is there rapidly increasing tongue or floor-of-mouth swelling, or difficulty swallowing saliva?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Deep oral infection including Ludwig angina",
+      "why": "Rapid swelling can threaten the airway."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Clinical examination and documented review",
+    "why": "Typical traumatic and aphthous ulcers are usually diagnosed clinically.",
+    "positive": "A matching traumatic contact point with healing, or recurrent shallow aphthous ulcers with complete healing between episodes.",
+    "changes": "Remove a traumatic cause and review within 1–2 weeks; refer if healing is incomplete by 2 weeks or the lesion is suspicious."
+   },
+   {
+    "test": "Specialist biopsy",
+    "why": "A persistent or suspicious ulcer cannot be reliably classified by appearance alone.",
+    "positive": "Histology showing invasive squamous cell carcinoma.",
+    "changes": "Enables cancer staging and treatment; do not delay referral for routine tests."
+   },
+   {
+    "test": "FBC and ferritin",
+    "why": "Recurrent or atypical ulceration may accompany deficiency or marrow suppression.",
+    "positive": "Low neutrophils suggest neutropenia; ferritin below 30 micrograms/L generally supports iron deficiency, although inflammation can raise ferritin.",
+    "changes": "Fever in a patient at risk of neutropenia requires immediate ED assessment; confirmed deficiency warrants treatment and investigation of its cause."
+   },
+   {
+    "test": "Lesion herpes simplex virus PCR",
+    "why": "A fresh lesion can be swabbed when confirming herpes would change management.",
+    "positive": "Herpes simplex virus DNA detected.",
+    "changes": "Supports targeted antiviral treatment when clinically indicated."
+   },
+   {
+    "test": "Syphilis serology and lesion PCR where available",
+    "why": "A compatible ulcer and relevant exposure warrant confidential, consent-based testing.",
+    "positive": "Reactive serology interpreted with treatment history, or Treponema pallidum DNA detected from the lesion.",
+    "changes": "Arrange stage-appropriate treatment, partner management and follow-up; early serology can be negative and may need repeating."
+   },
+   {
+    "test": "Renal function, liver tests and FBC",
+    "why": "New mucositis in a person taking methotrexate may indicate toxicity.",
+    "positive": "Cytopenias, impaired renal function or abnormal liver tests support possible toxicity.",
+    "changes": "Withhold further methotrexate and arrange urgent assessment; do not await routine results if the patient is systemically unwell."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Traumatic ulcer",
+    "features": "Painful ulcer at a bite, burn or contact point from a sharp tooth or appliance.",
+    "discriminator": "The site matches the injury and the lesion progressively heals after the cause is removed.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A corresponding local injury is visible and the ulcer heals after correction.",
+    "management": "Remove the source; arrange dental adjustment. For pain, paracetamol 500 mg–1 g orally every 4–6 hours as needed in adults, maximum 4 g daily.",
+    "disposition": "GP review within 1–2 weeks to confirm healing; prompt specialist assessment if suspicious or incompletely healed by 2 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Recurrent aphthous stomatitis",
+    "features": "Recurrent painful shallow ulcers with a pale base and red margin.",
+    "discriminator": "Previous episodes completely heal between attacks.",
+    "tests": "Clinical diagnosis – no routine investigations required for typical disease.",
+    "expected": "A characteristic recurrent pattern without persistent induration.",
+    "management": "For an established aphthous ulcer, apply triamcinolone acetonide 0.1% oral paste 2–3 times daily, typically for up to 7 days before review; avoid if infection or malignancy is suspected.",
+    "disposition": "Review within 1–2 weeks; refer to oral medicine for severe, recurrent or atypical disease."
+   },
+   {
+    "tier": "common",
+    "condition": "Herpes simplex virus infection",
+    "features": "Painful vesicles progressing to erosions; primary infection can cause fever and inflamed gums.",
+    "discriminator": "A vesicular prodrome and gingivostomatitis favour herpes.",
+    "tests": "Lesion herpes simplex virus PCR if confirmation changes management.",
+    "expected": "Herpes simplex virus DNA detected from a fresh lesion.",
+    "management": "Maintain fluids and provide analgesia. For selected significant early primary infection in adults, consider aciclovir 200 mg orally five times daily for 5 days; check renal function and current guidance.",
+    "disposition": "Review promptly if intake is reduced; ED for inability to drink, severe disease or significant immunocompromise."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Iron deficiency",
+    "features": "Recurrent oral soreness or ulceration with possible fatigue, pallor or glossitis.",
+    "discriminator": "Low iron stores with symptoms or signs of deficiency.",
+    "tests": "FBC and ferritin.",
+    "expected": "Ferritin below 30 micrograms/L generally supports iron deficiency; haemoglobin may be low.",
+    "management": "Treat confirmed deficiency and investigate the cause, including blood loss or malabsorption.",
+    "disposition": "GP review of results and treatment within 1 week; refer according to the identified cause."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Syphilis",
+    "features": "A tongue chancre can be painless, with regional lymphadenopathy after relevant exposure.",
+    "discriminator": "A compatible lesion and oral sexual exposure raise suspicion; an early test can be negative.",
+    "tests": "Syphilis serology and lesion PCR where available.",
+    "expected": "Reactive serology or Treponema pallidum DNA detected; interpret serology with prior treatment history.",
+    "management": "Arrange stage-appropriate benzathine benzylpenicillin treatment, partner notification and follow-up with sexual health guidance.",
+    "disposition": "Prompt GP or sexual health review; urgent specialist advice in pregnancy, neurological symptoms or diagnostic uncertainty."
+   },
+   {
+    "tier": "rare",
+    "condition": "Behçet disease",
+    "features": "Recurrent oral ulcers with recurrent genital ulcers or eye inflammation.",
+    "discriminator": "The combination of recurrent oral and genital ulceration with ocular symptoms is particularly suggestive.",
+    "tests": "Clinical assessment; no single diagnostic test confirms Behçet disease.",
+    "expected": "A compatible recurrent multisystem pattern after assessment for alternatives.",
+    "management": "Provide oral ulcer symptom relief and arrange specialist-directed treatment.",
+    "disposition": "Refer to rheumatology or oral medicine; same-day ophthalmology assessment for a painful red eye or visual change."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Oral tongue squamous cell carcinoma",
+    "features": "Persistent ulcer, often on the lateral or ventral tongue, sometimes with bleeding, referred ear pain or a neck lump.",
+    "discriminator": "Induration, fixation or a rolled edge is concerning; the lesion may be painless.",
+    "tests": "Prompt specialist assessment and tissue biopsy.",
+    "expected": "Histology showing invasive squamous cell carcinoma.",
+    "management": "Provide analgesia and arrange biopsy; do not repeatedly treat empirically or wait for blood tests before referral.",
+    "disposition": "Prompt referral to oral and maxillofacial surgery, ENT or oral medicine; track the appointment and biopsy result."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Deep oral infection including Ludwig angina",
+    "features": "Rapidly progressive floor-of-mouth or tongue swelling, severe pain, drooling or altered voice.",
+    "discriminator": "Raised tongue or floor-of-mouth swelling with difficulty handling saliva signals potential airway compromise.",
+    "tests": "Immediate airway and clinical assessment; imaging is hospital-directed and must not delay airway management.",
+    "expected": "Clinical evidence of spreading floor-of-mouth infection; imaging may show deep-space infection.",
+    "management": "Do not delay transfer for oral examination or imaging; hospital treatment includes airway management, antibiotics and drainage when indicated.",
+    "disposition": "Call 000 for threatened airway or rapidly progressive swelling; emergency hospital assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Febrile neutropenia",
+    "features": "Fever and oral ulceration in a person receiving chemotherapy or with suspected marrow suppression.",
+    "discriminator": "Fever in an at-risk patient requires emergency care even before the neutrophil count is known.",
+    "tests": "Urgent FBC and infection assessment in ED.",
+    "expected": "Low neutrophil count in a febrile patient.",
+    "management": "Arrange immediate hospital assessment and prompt hospital-directed empiric antibiotics; do not wait for a routine FBC result.",
+    "disposition": "ED immediately using the treating oncology service's emergency pathway."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Stevens–Johnson syndrome or toxic epidermal necrolysis",
+    "features": "Painful oral erosions with blistering or skin detachment and systemic illness, often after a new medicine.",
+    "discriminator": "Mucosal erosions accompanied by widespread blistering or detaching skin.",
+    "tests": "Urgent clinical assessment; hospital-directed skin biopsy may support diagnosis.",
+    "expected": "Compatible mucocutaneous findings, with epidermal necrosis on biopsy when performed.",
+    "management": "Stop the suspected causative medicine and arrange emergency hospital treatment.",
+    "disposition": "Immediate ED assessment; call 000 if severely unwell or rapidly deteriorating."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Methotrexate toxicity",
+    "features": "New painful mucositis or ulcers, sometimes with bruising, fever or illness in a person taking methotrexate.",
+    "discriminator": "A dosing error, interacting medicine or renal impairment increases concern for toxicity.",
+    "tests": "Urgent FBC, renal function and liver tests.",
+    "expected": "Cytopenias, renal impairment or abnormal liver tests may support toxicity.",
+    "management": "Withhold further methotrexate and seek urgent specialist advice; hospital rescue treatment may be needed.",
+    "disposition": "Same-day urgent assessment; ED immediately for fever, significant mucositis, bleeding or systemic illness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Geographic tongue",
+    "features": "Smooth depapillated red patches with a pale border, sometimes causing burning.",
+    "discriminator": "Patches migrate over time rather than remaining as a fixed ulcer.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Migrating depapillated patches with characteristic borders.",
+    "management": "Reassure and avoid foods that reliably cause irritation.",
+    "disposition": "GP review if the pattern is atypical or symptoms persist; refer a fixed or suspicious lesion."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "Adults: 500 mg–1 g as needed; maximum 4 g in 24 hours.",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "While needed, with review if pain persists",
+    "adverse": "Overdose can cause severe liver injury.",
+    "contraindications": "Hypersensitivity; seek dose advice in significant liver disease, low body weight or malnutrition.",
+    "monitoring": "Pain, oral intake and total daily dose; check for duplicate products. Monitor INR with prolonged regular use in a person taking warfarin.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Triamcinolone acetonide",
+    "dose": "Apply a small amount of 0.1% oral paste to the dried ulcer.",
+    "route": "Oral mucosal",
+    "frequency": "2–3 times daily",
+    "duration": "Typically up to 7 days before review",
+    "adverse": "Local irritation or oral candidiasis.",
+    "contraindications": "Untreated oral infection, hypersensitivity or suspected malignancy without appropriate assessment.",
+    "monitoring": "Healing, candidiasis and duration; refer an ulcer that remains unhealed beyond 2 weeks.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines, Oral and Dental"
+   },
+   {
+    "drug": "Aciclovir",
+    "dose": "Adults: 200 mg; check renal adjustment and current local guidance.",
+    "route": "Oral",
+    "frequency": "Five times daily",
+    "duration": "5 days for selected early significant primary oral herpes infection",
+    "adverse": "Nausea, headache and rash; renal toxicity is more likely with dehydration or renal impairment.",
+    "contraindications": "Hypersensitivity; adjust for renal impairment.",
+    "monitoring": "Hydration, oral intake and renal function when indicated.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines, Oral and Dental"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for breathing difficulty, noisy breathing, rapidly increasing tongue or neck swelling, or inability to swallow saliva.",
+    "Attend ED immediately for fever during chemotherapy or immunosuppression, widespread blistering with mucosal erosions, severe illness, or inability to drink with dehydration.",
+    "Seek immediate ED care for bleeding, fever or systemic illness with suspected methotrexate toxicity."
+   ],
+   "amber": [
+    "Return within 24 hours for worsening pain or swelling, new fever, bleeding or declining oral intake.",
+    "Arrange prompt specialist assessment if the ulcer is suspicious or has not completely healed by 2 weeks; contact the practice if the appointment or result is delayed.",
+    "Seek same-day eye assessment for a painful red eye or visual change."
+   ],
+   "green": [
+    "Keep the planned review within 1–2 weeks and confirm complete healing.",
+    "Maintain fluids, use a soft toothbrush and avoid foods or products that irritate the lesion."
+   ]
+  },
+  "pearls": [
+   "A painless tongue ulcer can be malignant.",
+   "Inspect and document both lateral borders, the ventral tongue, floor of mouth and cervical nodes.",
+   "A matching sharp tooth does not exclude cancer if the ulcer fails to heal after correction.",
+   "Do not delay referral of a suspicious ulcer while awaiting blood tests."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Herpes simplex virus infection, Traumatic ulcer",
+    "clue": "Ask about fever, gingivitis, bites and feeding; assess hydration and ability to drink."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Traumatic ulcer, Recurrent aphthous stomatitis",
+    "clue": "Check for contact from braces or teeth and ask whether previous ulcers fully healed."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Traumatic ulcer, Oral tongue squamous cell carcinoma",
+    "clue": "Inspect denture contact and examine any persistent or indurated lesion promptly."
+   },
+   {
+    "variant": "Chemotherapy or immunosuppression",
+    "ddx": "Febrile neutropenia, Herpes simplex virus infection",
+    "clue": "Fever requires immediate ED assessment; do not wait for a routine FBC."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did you first notice the ulcer, and has it been continuously present or is it shrinking?",
+    "why": "Duration and healing determine the need for referral."
+   },
+   {
+    "area": "Site and number",
+    "q": "Where exactly is it on the tongue, and are there other sores in the mouth?",
+    "why": "Site and distribution help distinguish local trauma from broader mucosal disease."
+   },
+   {
+    "area": "Character",
+    "q": "Is it painful or painless, and have you noticed a lump, bleeding, or a red or white patch around it?",
+    "why": "A persistent firm or bleeding lesion may be malignant, even without pain."
+   },
+   {
+    "area": "Trauma",
+    "q": "Did you bite or burn your tongue, have dental treatment, or notice a sharp tooth or denture rubbing the same spot?",
+    "why": "Identifies a correctable local cause."
+   },
+   {
+    "area": "Recurrence",
+    "q": "Have you had similar ulcers before, how long did they last, and did they heal completely between episodes?",
+    "why": "A fully healing recurrent pattern supports aphthous disease."
+   },
+   {
+    "area": "Infective clues",
+    "q": "Did small blisters, fever or sore and swollen gums appear before the ulcers?",
+    "why": "A vesicular prodrome and gingivostomatitis suggest herpes."
+   },
+   {
+    "area": "Airway and swallowing",
+    "q": "Is your tongue or neck swelling, has your voice changed, or are you having trouble breathing or swallowing saliva?",
+    "why": "Identifies possible airway compromise requiring emergency transfer."
+   },
+   {
+    "area": "Impact",
+    "q": "How severe is the pain, and can you eat, drink, speak and sleep normally?",
+    "why": "Assesses hydration and need for symptom relief or urgent care."
+   },
+   {
+    "area": "Cancer-associated symptoms",
+    "q": "Has the ulcer grown or bled, or have you noticed a neck lump, ear pain, difficulty swallowing or unplanned weight loss?",
+    "why": "These features increase concern for oral cancer."
+   },
+   {
+    "area": "Systemic symptoms",
+    "q": "Have you had genital ulcers, a painful red eye, diarrhoea, abdominal pain or joint symptoms?",
+    "why": "Looks for inflammatory disease and urgent ocular involvement."
+   },
+   {
+    "area": "Medicines and immune status",
+    "q": "Do you take methotrexate, nicorandil or other medicines, receive chemotherapy, or take medicines that suppress immunity? Have doses or medicines recently changed?",
+    "why": "Identifies medicine toxicity and risk of serious infection."
+   },
+   {
+    "area": "Fever and bleeding",
+    "q": "Have you had fever, unusual bruising, bleeding or marked fatigue?",
+    "why": "May indicate infection or marrow suppression."
+   },
+   {
+    "area": "Exposures",
+    "q": "Do you use tobacco, alcohol, betel quid or areca nut, and is there any relevant travel or tuberculosis exposure?",
+    "why": "Explores cancer and uncommon infection risks without assuming exposure."
+   },
+   {
+    "area": "Sexual health",
+    "q": "With your permission, have there been oral sexual contacts or other exposures that could be relevant, or any genital sores or rash?",
+    "why": "Guides confidential testing for syphilis and other infections."
+   },
+   {
+    "area": "Treatments and concerns",
+    "q": "What have you tried, has anything helped or irritated it, and what concerns you most?",
+    "why": "Identifies irritants, treatment response and the patient's priorities."
+   }
+  ]
+ }
 }

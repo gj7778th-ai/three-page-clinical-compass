@@ -1,10 +1,11 @@
+import { namePatients } from "./patientNames";
 // FACRRM-style CBD cases (Exam Studio). Static JSON in public/exam-studio/cbd, written only by scripts/import-cbd.mjs.
 export type CbdTask = { q: string; prompt: string; material: string[]; model: string; points: string[] };
 export type CbdCase = {
   id: string; num: number; area: string; title: string; context: string; patient: string; complaint: string;
   tasks: CbdTask[]; fail_gate: string; summary: string; review: string; minutes: number;
 };
-export type CbdIndexItem = { id: string; num: number; area: string; title: string; tasks: number };
+export type CbdIndexItem = { id: string; num: number; area: string; title: string; tasks: number; qs?: string[] };
 export type CbdIndex = { count: number; missing: string[]; items: CbdIndexItem[] };
 
 export const CBD_CATEGORIES = [
@@ -31,7 +32,7 @@ export async function loadCbdCase(id: string, bank: CaseBank = "cbd"): Promise<C
   if (!CASE_BANKS[bank].re.test(id)) throw new Error("Bad case id");
   const r = await fetch(`/exam-studio/${CASE_BANKS[bank].dir}/${id}.json`);
   if (!r.ok) throw new Error("Case unavailable");
-  return r.json() as Promise<CbdCase>;
+  return namePatients((await r.json()) as CbdCase, id);
 }
 
 const STOP = new Set(["about", "after", "where", "which", "their", "there", "these", "those", "would", "should", "with", "from", "into", "than", "that", "this", "only", "every", "under", "while", "within", "immediate", "immediately", "patient"]);

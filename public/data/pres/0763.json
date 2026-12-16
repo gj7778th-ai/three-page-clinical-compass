@@ -347,6 +347,30 @@
   {
    "group": "Elderly",
    "advice": "Caution with NSAIDs and opioids; higher risk of cardiovascular stress from autonomic symptoms."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Infants may present with unexplained distress, sweating or feeding difficulty rather than a clear bite history. Arrange urgent assessment if envenomation is suspected, particularly if systemic symptoms are present."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess consent capacity and involve parents or carers as appropriate, while offering a confidential history. Explain first aid and when to seek urgent help directly to the adolescent."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care and, with the patient’s agreement, involve an Aboriginal health worker or local Aboriginal Community Controlled Health Service. Discuss practical barriers to observation, transfer and follow-up."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a professional interpreter to obtain the bite history and explain first aid, warning signs and transfer plans. Avoid relying on family members to interpret."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Plan early retrieval if funnel-web spider envenomation is suspected or systemic symptoms develop. Use pressure immobilisation for suspected funnel-web or mouse spider bites, but not for redback bites; contact the Poisons Information Centre on 13 11 26 for advice."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt communication and examination to the person’s needs; a person with impaired sensation or communication may not report a bite or worsening pain. Offer supported decision-making and involve a carer with the patient’s consent."
   }
  ],
  "patientEducation": [
@@ -575,5 +599,405 @@
    "ask": "How much alcohol do you drink in a typical week? I ask because it can affect how your body responds to stings and some medications I might prescribe.",
    "why": "Chronic alcohol use increases risk of cellulitis and complicates management of autonomic instability in envenomation."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Redback spider envenomation, Funnel-web spider envenomation",
+   "clue": "Unexplained distress, sweating or feeding difficulty may be the presenting clue; arrange urgent assessment for suspected systemic envenomation.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Funnel-web spider envenomation, Redback spider envenomation",
+   "clue": "Systemic envenomation may evolve rapidly; use a low threshold for emergency assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller",
+   "ddx": "Cutaneous leishmaniasis",
+   "clue": "A persistent ulcer after travel in an endemic region warrants lesion sampling and infectious diseases advice.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Farming or animal-product handling",
+   "ddx": "Cutaneous anthrax",
+   "clue": "A painless black eschar with prominent oedema after animal exposure requires urgent assessment and public health notification.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Injecting drug use",
+   "ddx": "Bacterial skin abscess, Cellulitis",
+   "clue": "Inspect injection sites for a fluctuant collection or spreading inflammation.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Was a spider seen biting you, and is there a safe photograph?",
+    "answers": [
+     {
+      "answer": "Spider seen biting; photograph available",
+      "pointsTo": "Spider envenomation",
+      "why": "Identification can guide first aid, but appearance alone does not establish envenomation."
+     },
+     {
+      "answer": "No bite witnessed; lesion appeared later",
+      "pointsTo": "Bacterial skin abscess",
+      "why": "An unwitnessed bite is not evidence that a spider caused the lesion."
+     }
+    ]
+   },
+   {
+    "q": "Are you sweating generally, salivating or twitching?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Funnel-web spider envenomation",
+      "why": "This is a rapidly progressive envenomation pattern requiring emergency transfer."
+     }
+    ]
+   },
+   {
+    "q": "Is pain spreading from the bite, with sweating around the site?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Redback spider envenomation",
+      "why": "Radiating pain and local sweating support latrodectism."
+     }
+    ]
+   },
+   {
+    "q": "Did a painful lump or spreading redness develop over hours to days?",
+    "answers": [
+     {
+      "answer": "Yes, especially with pus",
+      "pointsTo": "Bacterial skin abscess",
+      "why": "A fluctuant purulent lesion suggests infection rather than a witnessed spider bite."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset",
+    "q": "Exactly when did the bite or skin change occur, and how has it changed since?",
+    "why": "Rapid envenomation and delayed infection have different time courses."
+   },
+   {
+    "area": "Witness",
+    "q": "Did you see or feel a spider bite, or was the lesion noticed later?",
+    "why": "Distinguishes a witnessed bite from an unexplained skin lesion."
+   },
+   {
+    "area": "Identification",
+    "q": "Where in Australia were you, and is there a safe photograph of the spider?",
+    "why": "Location and identification help assess funnel-web or redback risk."
+   },
+   {
+    "area": "Exposure",
+    "q": "Were you gardening, handling wood or outdoor furniture, putting on shoes, or reaching into a dark space?",
+    "why": "Identifies plausible spider exposure."
+   },
+   {
+    "area": "Site and first aid",
+    "q": "Where was the bite, and what first aid or medicines have already been used?",
+    "why": "Guides examination, analgesia and whether a pressure bandage is in place."
+   },
+   {
+    "area": "Pain",
+    "q": "Was pain immediate or delayed, how severe is it, and is it spreading up the limb or into the trunk?",
+    "why": "Progressive radiating pain suggests redback envenomation."
+   },
+   {
+    "area": "Local findings",
+    "q": "Is there sweating, itch, swelling, blistering, pus or a developing ulcer at the site?",
+    "why": "Helps distinguish envenomation, allergic skin reactions and infection."
+   },
+   {
+    "area": "Systemic symptoms",
+    "q": "Have you had generalised sweating, salivation, vomiting, muscle twitching or weakness?",
+    "why": "Identifies possible systemic envenomation."
+   },
+   {
+    "area": "Airway and circulation",
+    "q": "Any breathing difficulty, throat tightness, tongue swelling, faintness or collapse?",
+    "why": "Detects possible anaphylaxis or severe envenomation."
+   },
+   {
+    "area": "Infection",
+    "q": "Is redness spreading, is pain rapidly worsening, or have you had fever or chills?",
+    "why": "Identifies cellulitis or a rapidly progressive soft-tissue infection."
+   },
+   {
+    "area": "Atypical exposures",
+    "q": "Any recent overseas travel, animal-product handling, gardening injury, or contact with contaminated soil or plants?",
+    "why": "May suggest leishmaniasis, anthrax or sporotrichosis."
+   },
+   {
+    "area": "Injection exposure",
+    "q": "Have you injected any medicines or other substances near the site?",
+    "why": "Injection-associated abscess may be mistaken for a bite."
+   },
+   {
+    "area": "Host factors",
+    "q": "Do you have diabetes, immune suppression or pregnancy, and is the pain or illness affecting feeding, sleep or mobility?",
+    "why": "Guides infection assessment, treatment choices and disposition."
+   },
+   {
+    "area": "Tetanus",
+    "q": "When was your last tetanus-containing vaccine, and have you completed a primary course?",
+    "why": "Wound prophylaxis depends on wound type and vaccination history."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Clinical examination and serial observations",
+    "why": "Spider envenomation is primarily a clinical diagnosis; monitor progression without delaying transfer.",
+    "positive": "Local sweating and radiating pain support redback envenomation; generalised sweating, salivation and fasciculations support funnel-web-like envenomation.",
+    "changes": "Systemic findings or a suspected funnel-web or mouse spider bite require urgent ED assessment."
+   },
+   {
+    "test": "ECG in systemic illness",
+    "why": "Assess cardiac rhythm and rate in a significantly unwell patient.",
+    "positive": "Sinus tachycardia or arrhythmia.",
+    "changes": "Supports monitoring and treatment of physiological complications; does not identify the spider."
+   },
+   {
+    "test": "Full blood count, electrolytes, creatinine and creatine kinase in severe or prolonged illness",
+    "why": "Assess complications, including prolonged muscle activity or systemic infection.",
+    "positive": "Elevated creatine kinase or impaired renal function indicates possible muscle injury or renal complication.",
+    "changes": "Guides hospital monitoring and supportive treatment."
+   },
+   {
+    "test": "Pus culture from an abscess",
+    "why": "Identify the causative organism when pus is available, particularly with recurrent or severe infection.",
+    "positive": "Staphylococcus aureus, including methicillin-resistant strains.",
+    "changes": "Allows antibiotic treatment to be adjusted to susceptibility."
+   },
+   {
+    "test": "Tetanus vaccination history",
+    "why": "Determine wound prophylaxis needs.",
+    "positive": "Incomplete, unknown or insufficiently recent vaccination for the wound type.",
+    "changes": "Give vaccine and, when indicated, tetanus immunoglobulin according to the Australian Immunisation Handbook."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "White-tail spider bite",
+    "features": "Local pain, a small red mark and mild swelling after a witnessed bite.",
+    "discriminator": "Usually a self-limited local reaction; an ulcer should prompt assessment for another cause.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Local reaction without progressive systemic features.",
+    "management": "Clean with soap and water; apply a cold pack wrapped in cloth. Paracetamol 1 g orally every 4–6 hours as needed in adults, maximum 4 g/day. Check tetanus status.",
+    "disposition": "Home if well and the diagnosis is secure; GP review in 24–48 hours if worsening or not improving."
+   },
+   {
+    "tier": "common",
+    "condition": "Other insect sting",
+    "features": "Immediate sharp pain with local erythema and swelling after a bee, wasp or ant sting.",
+    "discriminator": "A witnessed sting or retained bee stinger supports the diagnosis.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Localised swelling at the sting site.",
+    "management": "Remove a visible stinger promptly, wash and apply a cold pack; paracetamol 1 g orally every 4–6 hours as needed in adults, maximum 4 g/day.",
+    "disposition": "Home if symptoms remain local; review in 24–48 hours if worsening."
+   },
+   {
+    "tier": "common",
+    "condition": "Cellulitis",
+    "features": "Expanding warmth, tenderness and erythema developing over hours to days.",
+    "discriminator": "Diffuse spreading inflammation without a drainable collection favours cellulitis.",
+    "tests": "Clinical diagnosis – no routine investigations required for uncomplicated cellulitis.",
+    "expected": "Warm, tender spreading erythema.",
+    "management": "For uncomplicated non-purulent cellulitis, flucloxacillin 500 mg orally four times daily for 5–7 days if appropriate; mark the border and assess for an entry site.",
+    "disposition": "GP review within 48 hours; ED sooner for systemic illness or rapid progression."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Redback spider envenomation",
+    "features": "Increasing local pain spreading proximally, sometimes with nausea or sweating.",
+    "discriminator": "Sweating confined to or prominent around the bite is suggestive, but its absence does not exclude envenomation.",
+    "tests": "Clinical diagnosis – no routine investigations required for mild envenomation.",
+    "expected": "Progressive regional pain, sometimes with local diaphoresis.",
+    "management": "Apply a cold pack, not pressure immobilisation; paracetamol 1 g orally every 4–6 hours as needed in adults, maximum 4 g/day. Discuss severe cases and antivenom with the Poisons Information Centre.",
+    "disposition": "ED for severe or uncontrolled pain or systemic features; otherwise arrange reassessment if symptoms progress."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Mouse spider envenomation",
+    "features": "A painful bite from a suspected mouse spider; severe systemic envenomation is rare.",
+    "discriminator": "A mouse spider can cause a funnel-web-like syndrome.",
+    "tests": "Clinical diagnosis – no routine investigations required before transfer.",
+    "expected": "If severe: sweating, salivation, fasciculations or respiratory compromise.",
+    "management": "Apply pressure immobilisation to a bitten limb, keep still, call 000 and consult the Poisons Information Centre; antivenom decisions are made in hospital.",
+    "disposition": "Emergency ambulance transfer to ED."
+   },
+   {
+    "tier": "rare",
+    "condition": "Sporotrichosis",
+    "features": "A slowly developing nodule or ulcer after a plant or soil injury, sometimes with nodules tracking along lymphatics.",
+    "discriminator": "Ascending nodules after a thorn injury are characteristic.",
+    "tests": "Fungal culture of lesion tissue or aspirate.",
+    "expected": "Growth of Sporothrix species.",
+    "management": "Discuss antifungal treatment, commonly itraconazole, with infectious diseases; check interactions and liver risk.",
+    "disposition": "Refer to infectious diseases or dermatology; arrange GP review while awaiting results."
+   },
+   {
+    "tier": "rare",
+    "condition": "Cutaneous anthrax",
+    "features": "Painless papule progressing to a vesicle and black eschar with marked surrounding oedema.",
+    "discriminator": "Exposure to infected livestock or animal products supports suspicion.",
+    "tests": "Lesion swab or tissue for anthrax testing after notifying the laboratory and public health unit.",
+    "expected": "Bacillus anthracis detected by culture or molecular testing.",
+    "management": "Urgent specialist-directed antibiotics; avoid manipulating the lesion and follow public health advice.",
+    "disposition": "Urgent ED and infectious diseases assessment; contact the public health unit."
+   },
+   {
+    "tier": "rare",
+    "condition": "Cutaneous leishmaniasis",
+    "features": "Persistent papule or ulcer developing weeks to months after exposure in an endemic region.",
+    "discriminator": "Travel or residence in an endemic area with a non-healing ulcer.",
+    "tests": "Lesion sampling for Leishmania PCR or microscopy, arranged with the laboratory.",
+    "expected": "Leishmania DNA or amastigotes detected.",
+    "management": "Species- and site-directed treatment with infectious diseases or tropical medicine advice.",
+    "disposition": "Refer to infectious diseases or tropical medicine; earlier assessment for mucosal symptoms or extensive lesions."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Funnel-web spider envenomation",
+    "features": "Painful bite followed by sweating, salivation, muscle fasciculations and potentially respiratory or cardiovascular compromise.",
+    "discriminator": "Rapid generalised autonomic and neuromuscular symptoms after a suspected bite.",
+    "tests": "Clinical diagnosis – no routine investigations required before emergency treatment.",
+    "expected": "Generalised sweating, salivation and fasciculations may develop rapidly.",
+    "management": "Apply pressure immobilisation to a bitten limb, keep the patient still and call 000. Do not remove the bandage until in a setting equipped for resuscitation; hospital clinicians administer antivenom when indicated.",
+    "disposition": "Immediate ambulance transfer to ED, even if initially asymptomatic."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Necrotising fasciitis",
+    "features": "Rapidly progressive severe pain, swelling and systemic illness; later blistering or skin discoloration may occur.",
+    "discriminator": "Pain out of proportion to early skin findings and rapid progression are concerning.",
+    "tests": "Urgent clinical and surgical assessment; blood cultures and imaging only if they do not delay surgery.",
+    "expected": "Operative findings may show necrotic fascia; no blood test reliably excludes the diagnosis.",
+    "management": "Immediate surgical assessment, resuscitation and hospital-directed intravenous broad-spectrum antibiotics; urgent operative debridement.",
+    "disposition": "Call 000 for immediate ED transfer and surgical review."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anaphylaxis",
+    "features": "Acute airway or breathing difficulty, hypotension or collapse after a sting or bite; skin signs may be absent.",
+    "discriminator": "Airway, breathing or circulatory compromise after an exposure.",
+    "tests": "Clinical diagnosis – no routine investigations required before treatment.",
+    "expected": "Acute respiratory or circulatory compromise, with or without urticaria.",
+    "management": "Lay flat if tolerated; give adrenaline 1 mg/mL intramuscularly into the outer mid-thigh at 0.01 mg/kg, maximum 0.5 mg, and repeat after 5 minutes if symptoms persist. Call 000.",
+    "disposition": "Immediate ambulance transfer to ED for monitoring after adrenaline."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Bacterial skin abscess",
+    "features": "A tender fluctuant nodule with pus, sometimes incorrectly attributed to an unwitnessed spider bite.",
+    "discriminator": "A purulent collection favours abscess; methicillin-resistant Staphylococcus aureus is a possible cause.",
+    "tests": "Examination for a drainable collection; culture pus when available.",
+    "expected": "Pus on drainage; culture may grow Staphylococcus aureus, including resistant strains.",
+    "management": "Incision and drainage when indicated; antibiotics depend on severity, host factors and susceptibility.",
+    "disposition": "GP or procedural review within 24–48 hours; ED for systemic illness, rapidly spreading infection or a high-risk site."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "1 g; maximum 4 g in 24 hours in adults",
+    "route": "oral",
+    "frequency": "every 4–6 hours as needed",
+    "duration": "short term",
+    "adverse": "Rare rash; overdose can cause liver injury.",
+    "contraindications": "Hypersensitivity; use caution with liver disease or low body weight.",
+    "monitoring": "Total dose from all products; pain response.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Flucloxacillin",
+    "dose": "500 mg",
+    "route": "oral",
+    "frequency": "four times daily",
+    "duration": "5–7 days",
+    "adverse": "Rash, diarrhoea; rarely cholestatic liver injury.",
+    "contraindications": "Penicillin hypersensitivity.",
+    "monitoring": "Clinical response and adverse effects; review within 48 hours.",
+    "source": "Therapeutic Guidelines: Antibiotic"
+   },
+   {
+    "drug": "Adrenaline",
+    "dose": "0.01 mg/kg of 1 mg/mL solution, maximum 0.5 mg",
+    "route": "intramuscular",
+    "frequency": "Immediately; repeat after 5 minutes if symptoms persist.",
+    "duration": "Emergency treatment",
+    "adverse": "Palpitations, tremor, anxiety.",
+    "contraindications": "No absolute contraindication in anaphylaxis.",
+    "monitoring": "Airway, breathing, circulation and response; arrange emergency transfer.",
+    "source": "ASCIA acute management of anaphylaxis guidelines"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for a suspected funnel-web or mouse spider bite, even if initially well; apply pressure immobilisation to a bitten limb and keep still.",
+    "Call 000 for breathing difficulty, throat or tongue swelling, collapse, generalised sweating, salivation, muscle twitching or rapidly progressive severe illness.",
+    "Seek emergency assessment for rapidly worsening pain, spreading skin discoloration or severe pain out of proportion to the visible lesion."
+   ],
+   "amber": [
+    "Attend ED for severe or uncontrolled redback-like pain or systemic symptoms.",
+    "Seek prompt GP review for spreading redness, fever, pus, worsening pain or a non-healing ulcer.",
+    "For an unidentified spider or uncertain first aid, call the Poisons Information Centre on 13 11 26; do not assume every unknown bite is low risk."
+   ],
+   "green": [
+    "For a clearly minor local reaction, clean the site and use a wrapped cold pack; do not cut or squeeze it.",
+    "Check tetanus vaccination status and arrange wound prophylaxis when indicated.",
+    "Take a photograph only if safe; do not attempt to catch the spider."
+   ]
+  },
+  "pearls": [
+   "Pressure immobilisation is for suspected funnel-web or mouse spider bites; use a cold pack, not pressure immobilisation, for redback bites.",
+   "A pressure bandage can delay symptom onset: do not use a symptom-free interval while it is applied to exclude funnel-web envenomation.",
+   "White-tail bites are not an established cause of necrotic ulcers; investigate ulcers and purulent lesions rather than attributing them to an unseen spider.",
+   "Itchy wheals suggest local urticaria; a patterned itchy eruption after plant or chemical contact suggests contact dermatitis.",
+   "In a febrile child with widespread tender erythema and superficial skin peeling, consider staphylococcal scalded skin syndrome and arrange urgent paediatric assessment.",
+   "Diabetes, injection-related skin injury and skin-fold friction can explain lesions attributed to bites; anxiety may coexist but should not replace assessment for envenomation.",
+   "Tetanus prophylaxis depends on wound type, primary vaccination history and time since the last dose; a booster is not automatically required for every bite."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Redback spider envenomation, Funnel-web spider envenomation",
+    "clue": "Unexplained distress, sweating or feeding difficulty may be the presenting clue; arrange urgent assessment for suspected systemic envenomation."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Funnel-web spider envenomation, Redback spider envenomation",
+    "clue": "Systemic envenomation may evolve rapidly; use a low threshold for emergency assessment."
+   },
+   {
+    "variant": "Returned traveller",
+    "ddx": "Cutaneous leishmaniasis",
+    "clue": "A persistent ulcer after travel in an endemic region warrants lesion sampling and infectious diseases advice."
+   },
+   {
+    "variant": "Farming or animal-product handling",
+    "ddx": "Cutaneous anthrax",
+    "clue": "A painless black eschar with prominent oedema after animal exposure requires urgent assessment and public health notification."
+   },
+   {
+    "variant": "Injecting drug use",
+    "ddx": "Bacterial skin abscess, Cellulitis",
+    "clue": "Inspect injection sites for a fluctuant collection or spreading inflammation."
+   }
+  ]
+ }
 }

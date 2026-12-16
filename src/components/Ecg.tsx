@@ -126,7 +126,7 @@ export function EcgStrip({ kind, caption = true }: { kind: string; caption?: boo
   const abnormal = kind !== "normal";
   return (
     <figure className="rounded-[1.5mm] border p-[0.6mm]">
-      <svg viewBox={`0 0 ${W} ${H}`} className="ecg-grid block h-auto w-full" preserveAspectRatio="none">
+      <svg role="img" aria-label={`${info.label} — schematic teaching strip, not a calibrated ECG`} viewBox={`0 0 ${W} ${H}`} className="ecg-grid block h-auto w-full" preserveAspectRatio="none">
         <path d={strip(kind)} fill="none" stroke={abnormal ? "var(--sec-red)" : "var(--sec-green)"} strokeWidth="1.2" strokeLinejoin="round" />
       </svg>
       {caption && <figcaption className="leading-tight"><b className={abnormal ? "text-sec-red" : "text-sec-green"}>{info.label}:</b> {info.note}</figcaption>}

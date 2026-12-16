@@ -377,6 +377,26 @@
   {
    "group": "Pregnancy",
    "advice": "Psychiatric crises in pregnancy require urgent specialist referral. Weigh medication risks against maternal safety."
+  },
+  {
+   "group": "Children",
+   "advice": "Assess the child’s understanding, intent, injuries and immediate safety using developmentally appropriate communication. Involve a parent or carer where safe, and consider safeguarding concerns."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use an accredited independent interpreter rather than family members when discussing the attempt and safety. Ask sensitively about isolation, trauma and barriers to accessing care."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange urgent local emergency assessment and transfer if needed; call 000 for immediate danger or serious injury. Telehealth may support specialist assessment but should not delay physical care."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use the person’s preferred communication method and provide accessible information and supported decision-making. Do not attribute distress or self-harm solely to the disability; ask about abuse, isolation and unmet support needs."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person’s name and pronouns and ask sensitively about discrimination, rejection or bullying without assuming these caused the attempt. Discuss confidentiality before involving family or other supports."
   }
  ],
  "patientEducation": [
@@ -705,6 +725,428 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Anxiety disorder; depression; situational stress; sleep disorder; polypharmacy; frailty-related causes · Less common: Bipolar disorder; substance-induced disorder; thyroid disease; atypical infection; multimorbidity",
    "clue": "Must not miss: Suicide risk; psychosis with unsafe behaviour; delirium; encephalitis; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Child or adolescent",
+   "ddx": "Non-suicidal self-injury, Major depressive episode with suicidal ideation, Adjustment disorder",
+   "clue": "Use developmentally appropriate questions; ask privately about bullying and safety, and involve a parent or carer when safe.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Major depressive episode with suicidal ideation, Psychotic disorder",
+   "clue": "Ask about pregnancy or recent birth and new psychotic symptoms; urgent specialist assessment is needed for suspected postpartum psychosis.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Delirium, Major depressive episode with suicidal ideation",
+   "clue": "A sudden change in attention or cognition warrants urgent assessment for delirium and its medical cause.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Occupation or activity: injecting drug use",
+   "ddx": "Alcohol and substance use disorders, Acute poisoning",
+   "clue": "Ask about recent substances and co-ingestants; respiratory depression requires emergency treatment.",
+   "kind": "age-sex"
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What did you do, when, and what substances or injuries were involved?",
+    "answers": [
+     {
+      "answer": "Overdose, uncertain ingestion, or ligature injury",
+      "pointsTo": "Acute poisoning or serious injury",
+      "why": "Initially mild symptoms do not exclude delayed toxicity or airway injury."
+     }
+    ]
+   },
+   {
+    "q": "What did you hope would happen, and do you want to die now?",
+    "answers": [
+     {
+      "answer": "Current intent or a prepared plan",
+      "pointsTo": "Active suicidal intent",
+      "why": "Requires immediate safety measures and urgent assessment."
+     },
+     {
+      "answer": "Wanted relief without intent to die",
+      "pointsTo": "Non-suicidal self-injury",
+      "why": "Clarifies intent at the time but does not exclude future suicide risk."
+     }
+    ]
+   },
+   {
+    "q": "Have you had persistent low mood or lost interest in things?",
+    "answers": [
+     {
+      "answer": "Most days for at least two weeks",
+      "pointsTo": "Major depressive episode",
+      "why": "Persistent symptoms support a depressive episode rather than transient distress."
+     }
+    ]
+   },
+   {
+    "q": "Have you had periods of unusually high energy with little need for sleep?",
+    "answers": [
+     {
+      "answer": "Yes, with racing thoughts or impulsive behaviour",
+      "pointsTo": "Bipolar disorder",
+      "why": "Suggests mania or hypomania and affects treatment choice."
+     }
+    ]
+   },
+   {
+    "q": "Are voices telling you to harm yourself, or do you feel threatened by someone others cannot see?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Psychotic disorder",
+      "why": "Command hallucinations or delusions require urgent assessment of ability and intent to act."
+     }
+    ]
+   },
+   {
+    "q": "Did alcohol, drugs or a recent medicine change precede this?",
+    "answers": [
+     {
+      "answer": "Intoxication or a recent corticosteroid or other medicine change",
+      "pointsTo": "Alcohol and substance use disorder; medication-related mood or behavioural change",
+      "why": "Intoxication may impair judgement; medicines can contribute to mood or mental-state changes."
+     }
+    ]
+   },
+   {
+    "q": "Do you feel safe at home and in your relationships?",
+    "answers": [
+     {
+      "answer": "Someone is threatening or hurting me",
+      "pointsTo": "Family and domestic violence",
+      "why": "The person may need a private safety assessment and a safe alternative place to go."
+     }
+    ]
+   },
+   {
+    "q": "Have fatigue, weight change, cold intolerance or heavy bleeding accompanied your low mood?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Hypothyroidism or iron deficiency anaemia",
+      "why": "Physical illness can contribute to depressive symptoms and warrants targeted testing."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "12-lead ECG",
+    "why": "Assess suspected overdose for cardiotoxicity.",
+    "positive": "QRS widening or QTc prolongation.",
+    "changes": "Urgent ED monitoring and toxicology-directed treatment."
+   },
+   {
+    "test": "Serum paracetamol concentration",
+    "why": "Check suspected or uncertain overdose even if initially asymptomatic.",
+    "positive": "A timed concentration above the treatment line for an appropriate single acute ingestion.",
+    "changes": "Hospital acetylcysteine according to the Australian protocol; do not delay transfer while waiting for the four-hour sample."
+   },
+   {
+    "test": "Salicylate concentration and blood gas",
+    "why": "If salicylate ingestion is suspected or the ingestion is unclear.",
+    "positive": "Elevated salicylate concentration, often with respiratory alkalosis or metabolic acidosis.",
+    "changes": "Urgent toxicology-guided treatment and serial measurements."
+   },
+   {
+    "test": "Glucose, electrolytes, renal function and liver tests",
+    "why": "Assess altered mental state, dehydration and potential poisoning-related organ injury.",
+    "positive": "Hypoglycaemia, electrolyte or creatinine abnormality, or raised aminotransferases.",
+    "changes": "Correct abnormalities and guide hospital monitoring and treatment."
+   },
+   {
+    "test": "Pregnancy test",
+    "why": "Offer when pregnancy is possible and the result could affect investigation or treatment.",
+    "positive": "Positive pregnancy test.",
+    "changes": "Include obstetric advice without delaying emergency care."
+   },
+   {
+    "test": "Targeted full blood count, ferritin and thyroid function",
+    "why": "Investigate fatigue or depressive symptoms when clinical clues suggest anaemia or thyroid disease.",
+    "positive": "Low haemoglobin with low ferritin, or raised TSH with low free T4.",
+    "changes": "Treat the identified condition and investigate its cause alongside mental health care."
+   },
+   {
+    "test": "Urine drug screen",
+    "why": "Not routine; consider only if the result will change management and after discussing limitations.",
+    "positive": "A detected drug class, subject to cross-reactivity and detection-window limitations.",
+    "changes": "Interpret in clinical context; a negative result does not exclude poisoning."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Non-suicidal self-injury",
+    "features": "Self-inflicted injury intended to relieve distress or numbness without intent to die.",
+    "discriminator": "Ask separately about intent during the act and current suicidal thoughts; motives can change.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Reported injury without suicidal intent at the time.",
+    "management": "Treat injuries, collaboratively plan for urges and offer psychological therapy suited to the person's needs.",
+    "disposition": "Psychosocial assessment and safety plan; if safe for community care, GP review within 24–48 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Major depressive episode with suicidal ideation",
+    "features": "Persistent low mood or loss of interest, with sleep, appetite, energy or concentration changes.",
+    "discriminator": "Symptoms persist most days for at least two weeks and impair functioning.",
+    "tests": "Clinical assessment; targeted thyroid function and full blood count if indicated.",
+    "expected": "Depressive symptoms and functional impairment; targeted blood tests may identify contributing illness.",
+    "management": "Offer psychological treatment; consider sertraline 50 mg orally daily after assessment, including screening for past mania, and limit supply when overdose risk is present.",
+    "disposition": "Urgent mental health assessment for current suicidal intent; otherwise GP review within 24–48 hours after the attempt."
+   },
+   {
+    "tier": "common",
+    "condition": "Borderline personality disorder",
+    "features": "Longstanding affective instability, relationship difficulties and recurrent self-injury.",
+    "discriminator": "A persistent pattern across contexts, not a diagnosis based on one act of self-harm.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Longstanding pattern established by a comprehensive assessment.",
+    "management": "Validate distress, develop a collaborative safety plan and offer structured therapy such as dialectical behaviour therapy.",
+    "disposition": "Arrange mental health follow-up; GP review within 24–48 hours after the attempt if community care is safe."
+   },
+   {
+    "tier": "common",
+    "condition": "Adjustment disorder",
+    "features": "Emotional or behavioural distress following an identifiable stressor, with impaired functioning.",
+    "discriminator": "Symptoms are temporally linked to the stressor and do not better meet criteria for another disorder.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "A clinically significant stress-related response.",
+    "management": "Provide supportive problem-solving, address the stressor where possible and offer psychological therapy.",
+    "disposition": "GP review within 24–48 hours after the attempt if safe; earlier crisis assessment if safety deteriorates."
+   },
+   {
+    "tier": "common",
+    "condition": "Alcohol and substance use disorders",
+    "features": "Recurrent harmful use, impaired control or withdrawal; intoxication may precede self-harm.",
+    "discriminator": "Ask about substance, quantity, timing, dependence and prior withdrawal.",
+    "tests": "Clinical assessment; blood alcohol or targeted toxicology when it will guide acute care.",
+    "expected": "History of impaired control or harm; testing may identify recent exposure.",
+    "management": "Treat intoxication or withdrawal medically, offer alcohol and other drug support, and reassess mental state when able to participate.",
+    "disposition": "ED for significant intoxication, withdrawal or suspected poisoning; otherwise arrange addiction support and GP review within 24–48 hours."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Bipolar disorder",
+    "features": "Depression with past or current episodes of elevated or irritable mood and increased energy.",
+    "discriminator": "Reduced need for sleep, racing thoughts and increased activity suggest mania or hypomania; mixed symptoms may coexist with depression.",
+    "tests": "Clinical assessment – no routine investigation confirms the diagnosis.",
+    "expected": "A characteristic episodic history, ideally corroborated with consent.",
+    "management": "Arrange specialist assessment; avoid starting antidepressant monotherapy when mania or bipolar disorder is suspected.",
+    "disposition": "Urgent crisis or ED assessment for mania, psychosis or unsafe behaviour; otherwise prompt psychiatric review."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Post-traumatic stress disorder",
+    "features": "Intrusive trauma memories, avoidance, hyperarousal or dissociation after trauma.",
+    "discriminator": "Symptoms are linked to a traumatic event and may be triggered by reminders.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "A compatible trauma and symptom history with functional impact.",
+    "management": "Use a trauma-informed approach, establish safety and offer trauma-focused psychological treatment when appropriate.",
+    "disposition": "Arrange psychological or mental health referral; GP review within 24–48 hours after the attempt if safe."
+   },
+   {
+    "tier": "rare",
+    "condition": "Autoerotic asphyxiation",
+    "features": "Accidental asphyxial injury associated with sexual activity.",
+    "discriminator": "A non-judgemental history of circumstances may indicate unintended injury; do not assume absence of suicidal intent.",
+    "tests": "Clinical assessment of airway, breathing and neurological status.",
+    "expected": "Possible neck marks, voice change, breathing difficulty or altered consciousness; examination can initially be normal.",
+    "management": "Support airway and breathing and arrange emergency medical assessment after asphyxial injury.",
+    "disposition": "ED urgently, including when initially asymptomatic after neck compression."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute poisoning",
+    "features": "Reported or possible ingestion; early examination may be normal, including after paracetamol ingestion.",
+    "discriminator": "Identify substance, formulation, amount, timing and co-ingestants; packaging may help.",
+    "tests": "ECG and timed serum paracetamol; other tests guided by the suspected agent.",
+    "expected": "A potentially toxic concentration or agent-specific ECG or laboratory abnormality; early tests may be normal.",
+    "management": "Call 000 for potentially toxic ingestion; contact the Poisons Information Centre on 13 11 26. Hospital acetylcysteine for paracetamol poisoning as indicated by protocol.",
+    "disposition": "Urgent ED assessment; do not wait for symptoms or a four-hour blood sample before transfer."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Active suicidal intent",
+    "features": "Current wish or intent to die, especially with a specific plan, preparation or available means.",
+    "discriminator": "Ask directly about current intent, plan, access, ability to stay safe and recent actions.",
+    "tests": "Clinical assessment – no routine investigation establishes or excludes intent.",
+    "expected": "The person describes current intent, preparation or inability to maintain safety.",
+    "management": "Stay with the person, reduce access to means where safe and arrange urgent mental health assessment.",
+    "disposition": "Call 000 for imminent danger or inability to maintain safety; ED or urgent crisis team assessment. Apply local mental health law only when its criteria are met."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Psychotic disorder",
+    "features": "Hallucinations, delusions or disorganised thinking associated with impaired reality testing.",
+    "discriminator": "Ask what voices say, whether they command self-harm and whether the person feels able to resist.",
+    "tests": "Mental state examination and targeted medical assessment.",
+    "expected": "Hallucinations, delusions or disorganisation elicited on assessment.",
+    "management": "Provide a calm, low-stimulation environment and urgent psychiatric assessment; treat agitation only with appropriate monitoring and expertise.",
+    "disposition": "ED or crisis team urgently when commands, distress or behaviour create an immediate safety concern."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Delirium",
+    "features": "Acute, fluctuating confusion and inattention, sometimes with agitation or accidental injury.",
+    "discriminator": "A rapid change from baseline attention or awareness suggests an underlying medical cause.",
+    "tests": "4AT and targeted examination, glucose, blood tests and infection assessment.",
+    "expected": "Impaired attention or acute fluctuating cognition; investigations may identify a precipitant.",
+    "management": "Treat the underlying cause, support orientation and ensure a safe environment.",
+    "disposition": "Urgent ED assessment for new delirium."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "sertraline",
+    "dose": "50 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Individualise and review response; do not stop abruptly.",
+    "adverse": "Nausea, insomnia, sexual dysfunction, initial agitation and hyponatraemia.",
+    "contraindications": "Concurrent monoamine oxidase inhibitor use; avoid antidepressant monotherapy in suspected bipolar disorder.",
+    "monitoring": "Review mood, agitation and suicidal thoughts closely after initiation; check sodium when clinically indicated.",
+    "source": "Therapeutic Guidelines: Psychotropic; Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for imminent risk of repeat self-harm, serious injury, breathing difficulty, altered consciousness or a potentially toxic ingestion.",
+    "Do not leave a person at imminent risk alone while arranging emergency help; use the least restrictive safe approach.",
+    "ED assessment is urgent after neck compression, even if there are no initial symptoms."
+   ],
+   "amber": [
+    "If suicidal thoughts intensify, a plan develops, intoxication recurs or the safety plan cannot be followed, contact the local crisis team urgently or attend ED.",
+    "Lifeline: 13 11 14; Suicide Call Back Service: 1300 659 467.",
+    "For suspected poisoning, call the Poisons Information Centre: 13 11 26."
+   ],
+   "green": [
+    "Agree on warning signs, coping steps, reachable contacts and safer storage or removal of means, with the person's consent where possible.",
+    "Book GP review within 24–48 hours after the attempt or discharge if community care is safe, with further frequent reviews as needed.",
+    "Involve a trusted support person where safe and appropriate, and provide a written safety plan."
+   ]
+  },
+  "pearls": [
+   "Assess and treat physical harm first, alongside a compassionate psychosocial assessment.",
+   "Do not use SAD PERSONS or any risk score to predict suicide or determine discharge, admission or involuntary treatment. Document needs, current safety, supports and the clinical rationale.",
+   "Absence of stated suicidal intent does not make self-injury medically or psychologically low risk.",
+   "Involuntary assessment or treatment depends on the relevant Australian jurisdiction's legal criteria, not a risk score alone.",
+   "Consider chronic pain, medication-related mood changes, hypothyroidism, anaemia, domestic violence and uncommon substance toxicity when supported by the history; investigate each specifically.",
+   "Question the supplied sensitivity, specificity and likelihood-ratio figures for examination findings: do not use unverified figures to rule out injury or toxicity.",
+   "Ask privately about abuse and immediate safety; use an accredited interpreter when needed."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child or adolescent",
+    "ddx": "Non-suicidal self-injury, Major depressive episode with suicidal ideation, Adjustment disorder",
+    "clue": "Use developmentally appropriate questions; ask privately about bullying and safety, and involve a parent or carer when safe."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Major depressive episode with suicidal ideation, Psychotic disorder",
+    "clue": "Ask about pregnancy or recent birth and new psychotic symptoms; urgent specialist assessment is needed for suspected postpartum psychosis."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Delirium, Major depressive episode with suicidal ideation",
+    "clue": "A sudden change in attention or cognition warrants urgent assessment for delirium and its medical cause."
+   },
+   {
+    "variant": "Occupation or activity: injecting drug use",
+    "ddx": "Alcohol and substance use disorders, Acute poisoning",
+    "clue": "Ask about recent substances and co-ingestants; respiratory depression requires emergency treatment."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Immediate event",
+    "q": "Can you tell me what happened, including what you did and when?",
+    "why": "Establishes method and time-critical treatment windows."
+   },
+   {
+    "area": "Ingestion",
+    "q": "Did you take tablets, alcohol, drugs or chemicals? What were they, how much, and at what time?",
+    "why": "Identifies potentially delayed or lethal toxicity."
+   },
+   {
+    "area": "Injury",
+    "q": "Were there cuts, burns, a fall, or pressure around your neck? Do you have pain, voice change, difficulty swallowing or breathing?",
+    "why": "Identifies injuries requiring urgent examination and transfer."
+   },
+   {
+    "area": "Intent",
+    "q": "At the time, what did you hope would happen? Did you want to die, or were you trying to manage distress?",
+    "why": "Clarifies intent without assuming a single motive."
+   },
+   {
+    "area": "Current safety",
+    "q": "Are you thinking about ending your life now? Do you intend to act?",
+    "why": "Identifies immediate danger."
+   },
+   {
+    "area": "Plan and means",
+    "q": "Have you made a plan or preparations, and can you currently access the means?",
+    "why": "Guides immediate safety measures."
+   },
+   {
+    "area": "Discovery and help",
+    "q": "Did you expect anyone to find you, take steps to avoid being found, or seek help afterwards?",
+    "why": "Clarifies circumstances and planning without relying on one feature alone."
+   },
+   {
+    "area": "Course and previous episodes",
+    "q": "Have you harmed yourself or attempted suicide before? What happened afterwards and what helped?",
+    "why": "Identifies recurrence, prior care and useful supports."
+   },
+   {
+    "area": "Triggers and context",
+    "q": "What was happening in the hours, days or weeks before this, including relationship, housing, financial or legal stress?",
+    "why": "Identifies precipitating pressures and practical needs."
+   },
+   {
+    "area": "Mood and functioning",
+    "q": "Over the past few weeks, how have your mood, interest, sleep, appetite and ability to manage daily activities changed?",
+    "why": "Assesses depressive symptoms and their impact."
+   },
+   {
+    "area": "Mania and psychosis",
+    "q": "Have you had unusually high energy with little need for sleep, or heard voices telling you to harm yourself?",
+    "why": "Identifies possible mania or psychosis requiring urgent assessment."
+   },
+   {
+    "area": "Trauma and safety",
+    "q": "Do you feel safe at home and in your relationships? Has anyone threatened, hurt or controlled you?",
+    "why": "Identifies abuse and whether involving others is safe."
+   },
+   {
+    "area": "Substances and medicines",
+    "q": "What alcohol, drugs and prescribed medicines do you use, and have there been recent changes or withdrawal symptoms?",
+    "why": "Assesses intoxication, dependence and medication-related changes."
+   },
+   {
+    "area": "Supports and preferences",
+    "q": "Who can support you safely now, what has helped you get through urges, and what help would you accept?",
+    "why": "Builds a practical, collaborative safety plan."
+   },
+   {
+    "area": "Physical and life-stage factors",
+    "q": "Are you living with severe pain or physical illness, or is pregnancy or a recent birth relevant?",
+    "why": "Identifies contributors and conditions requiring tailored assessment."
+   }
+  ]
+ }
 }

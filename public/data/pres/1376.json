@@ -441,6 +441,26 @@
   {
    "group": "Aboriginal and Torres Strait Islander patients",
    "advice": "Offer culturally safe communication, include Aboriginal health workers or liaison staff if wanted, and ensure the patient can speak privately if family pressure is present."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "A parent or guardian usually makes the decision, but their authority is subject to the child's best interests and state or territory law. If withdrawal would place the infant at serious risk, seek urgent senior and legal or child protection advice."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Do not assume impaired capacity because of age; assess capacity for this decision if there is a reason for concern. Offer a private discussion to identify any pressure from family or carers."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Discuss alternatives and the practical consequences of withdrawal, including travel, accommodation and access to follow-up, without pressuring the patient to proceed. Offer telehealth or local follow-up where appropriate."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information, communication aids and extra time as needed to support the patient's own decision. Involve a substitute decision-maker only if required under relevant law."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient's affirmed name and pronouns, and ask privately whether concerns about discrimination or disclosure contributed to their decision. Maintain confidentiality and offer an inclusive alternative service if appropriate."
   }
  ],
  "homeRemedies": [
@@ -601,5 +621,173 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify the request",
+    "ask": "Do you want to cancel the procedure, postpone it, withdraw consent for part of it, or discuss it further?"
+   },
+   {
+    "step": "Establish timing",
+    "ask": "Where is the procedure booked, when is it due, and has it started?"
+   },
+   {
+    "step": "Support the decision",
+    "ask": "What information, communication support or private discussion would help you decide?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Decision",
+    "q": "Which procedure or parts of the proposed care do you no longer agree to?",
+    "why": "Defines the scope of withdrawal."
+   },
+   {
+    "area": "Timing",
+    "q": "When is it booked, where is it taking place, and has preparation or the procedure begun?",
+    "why": "Identifies who needs urgent notification."
+   },
+   {
+    "area": "Course",
+    "q": "When did you decide to withdraw consent, and what has changed since you agreed?",
+    "why": "Clarifies the request and its context."
+   },
+   {
+    "area": "Understanding",
+    "q": "What is your understanding of the procedure's purpose and what it involves?",
+    "why": "Identifies information gaps."
+   },
+   {
+    "area": "Consequences",
+    "q": "What have you been told about the benefits, risks, alternatives and consequences of delaying or declining?",
+    "why": "Guides an informed discussion."
+   },
+   {
+    "area": "Concerns",
+    "q": "Are there particular aspects, prior experiences, cultural concerns or expectations influencing your decision?",
+    "why": "Identifies needs without challenging the choice."
+   },
+   {
+    "area": "Voluntariness",
+    "q": "Do you feel under pressure from anyone to proceed or withdraw? Would you prefer to talk privately?",
+    "why": "Supports a free decision."
+   },
+   {
+    "area": "Communication",
+    "q": "Would an accredited interpreter, accessible information, communication aid or extra time help?",
+    "why": "Supports participation and understanding."
+   },
+   {
+    "area": "Support",
+    "q": "Would you like a trusted person or Aboriginal or Torres Strait Islander liaison worker involved, or would you prefer to decide privately?",
+    "why": "Respects the patient's preferred support."
+   },
+   {
+    "area": "Practical impact",
+    "q": "Are cost, travel, work, caring responsibilities or other arrangements affecting your decision or follow-up?",
+    "why": "Identifies practical barriers."
+   },
+   {
+    "area": "Prior arrangements",
+    "q": "Have you received pre-procedure instructions or made arrangements that now need clarification with the procedural team?",
+    "why": "Identifies handover needs after cancellation."
+   },
+   {
+    "area": "Next steps",
+    "q": "Would you like the treating clinician to explain alternatives, arrange a second opinion, or discuss follow-up?",
+    "why": "Plans care according to the patient's wishes."
+   },
+   {
+    "area": "Communication",
+    "q": "Who have you already told, and may we contact the procedural team now to communicate your decision?",
+    "why": "Avoids a missed or duplicated handover."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Withdrawal may not reach the procedural team",
+    "need": "Prompt, clear communication and acknowledgement.",
+    "solution": "With the patient's involvement, contact the treating team and booking service; document who received the message."
+   },
+   {
+    "issue": "The patient may be uncertain or pressured",
+    "need": "A private, accessible and non-coercive discussion.",
+    "solution": "Offer an interpreter, chosen support person, more information or a second opinion; do not assume uncertainty means consent."
+   },
+   {
+    "issue": "Capacity or legal authority is unclear",
+    "need": "Decision-specific support and appropriate legal guidance.",
+    "solution": "Defer a non-urgent procedure while concerns are resolved; seek senior advice and apply relevant state or territory law."
+   },
+   {
+    "issue": "The procedure has begun",
+    "need": "Immediate communication to the procedural team.",
+    "solution": "Ask the team to pause and respond safely; urgent safety measures and legal obligations depend on the circumstances."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Respect withdrawal",
+    "detail": "A patient with capacity may withdraw consent; a signed form does not oblige them to proceed.",
+    "source": "Australian Commission on Safety and Quality in Health Care, informed consent guidance"
+   },
+   {
+    "duty": "Support informed, voluntary decisions",
+    "detail": "Explain relevant options and consequences without pressure, and provide communication support.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Document and communicate",
+    "detail": "Record the decision, discussion, relevant capacity concerns, agreed plan and communications with the treating team.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Apply the correct decision-making framework",
+    "detail": "If capacity or authority is in doubt, seek advice under applicable state or territory law; do not assume a family member can override a capable patient's decision.",
+    "source": "Australian Commission on Safety and Quality in Health Care, informed consent guidance"
+   }
+  ],
+  "sampleWording": [
+   "You can change your mind. Would you like me to help tell the procedural team?",
+   "We can discuss what delaying or declining may mean and what other options are available, without requiring you to proceed."
+  ],
+  "documents": [
+   "Record of the patient's withdrawal and its scope",
+   "Relevant consent and booking records",
+   "Written confirmation of cancellation or postponement and follow-up plan"
+  ],
+  "actions": [
+   {
+    "action": "Confirm the patient's decision and communication needs.",
+    "who": "GP and patient",
+    "when": "Now"
+   },
+   {
+    "action": "Notify the procedural team and obtain acknowledgement; request an immediate pause if the procedure is underway.",
+    "who": "GP or patient, with the treating team",
+    "when": "Immediately"
+   },
+   {
+    "action": "Discuss consequences, alternatives and follow-up; offer a second opinion if wanted.",
+    "who": "Treating clinician and patient",
+    "when": "As soon as practicable"
+   },
+   {
+    "action": "Document the discussion, notification and agreed plan.",
+    "who": "GP",
+    "when": "Promptly"
+   }
+  ],
+  "switchToClinical": [
+   "The procedure has started or an immediate procedural safety concern is identified: involve the treating team urgently.",
+   "The patient is at immediate risk of serious harm or cannot be kept safe: seek urgent assistance.",
+   "A new concern about decision-making capacity requires clinical assessment."
+  ]
  }
 }

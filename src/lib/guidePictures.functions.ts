@@ -21,5 +21,27 @@ export const getAttachedGuidePictures = createServerFn({ method: 'GET' })
     });
     const { readAttachedGuidePictures } = await import('./guidePictures.server');
     const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
-    return readAttachedGuidePictures(reader, supabaseAdmin, data.guide);
+    void reader; // server reads selected public columns only, with the admin client
+    return readAttachedGuidePictures(supabaseAdmin, supabaseAdmin, data.guide);
+  });
+/** Public: which pictures on a page were hidden or replaced by the owner/editors (no private data). */
+export const getPictureOverrides = createServerFn({ method: 'GET' })
+  .inputValidator((input: unknown) => z.object({ page: z.string().min(1).max(300).regex(/^\/[^\s]*$/) }).parse(input))
+  .handler(async ({ data }) => {
+    const url = process.env['SUPABASE_URL'];
+    const key = process.env['SUPABASE_PUBLISHABLE_KEY'] ?? process.env['SUPABASE_ANON_KEY'];
+    if (!url || !key) throw new Error('Picture changes unavailable');
+    const reader = createClient<Database>(url, key, {
+      auth: { persistSession: false, autoRefreshToken: false },
+      global: { fetch: (input, init) => {
+        const headers = new Headers(init?.headers);
+        if (key.startsWith('sb_') && headers.get('Authorization') === `Bearer ${key}`) headers.delete('Authorization');
+        headers.set('apikey', key);
+        return fetch(input, { ...init, headers });
+      } },
+    });
+    const { readPictureOverrides } = await import('./guidePictures.server');
+    const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+    void reader;
+    return readPictureOverrides(supabaseAdmin, supabaseAdmin, data.page);
   });

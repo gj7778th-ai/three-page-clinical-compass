@@ -359,6 +359,30 @@
   {
    "group": "Elderly",
    "advice": "Pre-existing cardiac disease increases risk of fatal pulmonary oedema/infarction from catecholamine surge."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Infants can deteriorate rapidly after funnel-web envenomation; distress, sweating or unexplained autonomic signs warrant urgent assessment. When indicated, antivenom is given at the full initial dose, not reduced for body weight."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess the adolescent's capacity to consent in line with local law, but do not delay life-saving treatment while seeking a parent or guardian."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer an Aboriginal or Torres Strait Islander health worker or liaison officer where available, and ask about the patient's communication and family support preferences. Do not delay emergency treatment or transfer."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a professional interpreter to establish the bite history and explain treatment and transfer. Start emergency care without waiting for an interpreter."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Call 000, apply pressure immobilisation to a bitten limb and keep the patient still. Arrange urgent retrieval and contact the Poisons Information Centre on 13 11 26 for advice, including access to antivenom."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use the person's preferred communication method and, with their agreement, involve a support person to help identify changes from baseline. Sweating, distress or behavioural changes may be important signs when pain cannot be verbally reported."
   }
  ],
  "patientEducation": [
@@ -607,5 +631,411 @@
    "ask": "How much alcohol do you usually drink? This helps me understand if your current symptoms might be complicated by withdrawal or dehydration.",
    "why": "Withdrawal (DTs) mimics autonomic hyperactivity; dehydration worsens renal impact of venom."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Funnel-web envenomation, Mouse spider bite",
+   "clue": "Children can deteriorate rapidly; call 000 and apply pressure immobilisation. Antivenom dosing is not reduced solely for body weight.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Funnel-web envenomation, Mouse spider bite, Snake bite",
+   "clue": "Arrange urgent retrieval and contact 13 11 26 early about antivenom access; keep the patient and bitten limb still.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Gardening, farming or handling woodpiles",
+   "ddx": "Funnel-web envenomation, Mouse spider bite, Organophosphate poisoning",
+   "clue": "Ask about both spider exposure and pesticide handling; protect staff from chemical contamination if poisoning is suspected.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When and where did the bite occur, and what did the spider look like?",
+    "answers": [
+     {
+      "answer": "Large dark spider in an Australian funnel-web habitat",
+      "pointsTo": "Funnel-web envenomation",
+      "why": "A plausible exposure warrants emergency first aid even before systemic symptoms."
+     },
+     {
+      "answer": "Small dark spider with a red dorsal stripe",
+      "pointsTo": "Redback spider bite",
+      "why": "The description supports redback exposure but does not establish identification."
+     }
+    ]
+   },
+   {
+    "q": "Have sweating, saliva or muscle twitching developed since the bite?",
+    "answers": [
+     {
+      "answer": "Generalised sweating, excess saliva or tongue twitching",
+      "pointsTo": "Funnel-web envenomation",
+      "why": "Autonomic and neuromuscular findings suggest systemic envenomation."
+     },
+     {
+      "answer": "Pain progressing over hours with sweating around the bite",
+      "pointsTo": "Redback spider bite",
+      "why": "Progressive regional pain and localised sweating are characteristic."
+     }
+    ]
+   },
+   {
+    "q": "Was there possible contact with pesticides or a snake?",
+    "answers": [
+     {
+      "answer": "Recent pesticide exposure with secretions and weakness",
+      "pointsTo": "Organophosphate poisoning",
+      "why": "Cholinergic poisoning can resemble spider envenomation."
+     },
+     {
+      "answer": "Possible snake bite",
+      "pointsTo": "Snake bite",
+      "why": "Snake envenomation requires its own investigations and antivenom pathway."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Exposure",
+    "q": "Where and at what time did the suspected bite happen?",
+    "why": "Establishes exposure setting and time since bite."
+   },
+   {
+    "area": "Identification",
+    "q": "Did you see the spider bite you, and what did it look like? Is a photo available without approaching it?",
+    "why": "Assesses certainty and possible species without risking another bite."
+   },
+   {
+    "area": "Circumstances",
+    "q": "Were you gardening, moving timber, handling shoes or cleaning a pool filter?",
+    "why": "Identifies plausible funnel-web or mouse spider exposure."
+   },
+   {
+    "area": "Bite site",
+    "q": "Where were you bitten, and was there immediate pain or bleeding?",
+    "why": "Locates the injury and documents its initial character."
+   },
+   {
+    "area": "Course",
+    "q": "How quickly did the pain and sweating start, and are they spreading or worsening?",
+    "why": "Helps assess progression and the envenomation pattern."
+   },
+   {
+    "area": "First aid",
+    "q": "Has a pressure bandage and splint been applied, and has the limb been moved?",
+    "why": "Guides immediate immobilisation and handover."
+   },
+   {
+    "area": "Autonomic symptoms",
+    "q": "Is the sweating only around the bite or generalised? Have you noticed excess saliva or tears?",
+    "why": "Generalised autonomic signs raise concern for systemic envenomation."
+   },
+   {
+    "area": "Neuromuscular symptoms",
+    "q": "Have you noticed twitching around your mouth, tongue or elsewhere, or any weakness?",
+    "why": "Identifies neuromuscular excitation or a possible alternative toxidrome."
+   },
+   {
+    "area": "Breathing and circulation",
+    "q": "Are you short of breath, coughing, faint, or experiencing chest pain or palpitations?",
+    "why": "Identifies respiratory compromise, shock or cardiac complications."
+   },
+   {
+    "area": "Other symptoms",
+    "q": "Have you had vomiting, abdominal cramps, headache or difficulty thinking clearly?",
+    "why": "Assesses systemic illness and deterioration."
+   },
+   {
+    "area": "Alternative exposures",
+    "q": "Could you have been exposed to a snake, pesticide, stimulant or new medicine today?",
+    "why": "Identifies alternative or concurrent causes requiring different treatment."
+   },
+   {
+    "area": "Treatment risks",
+    "q": "Have you had antivenom before, a serious allergic reaction, or medicines for this bite?",
+    "why": "Informs emergency treatment and monitoring without delaying antivenom."
+   },
+   {
+    "area": "Relevant background",
+    "q": "Do you have heart or lung disease, or are you pregnant?",
+    "why": "Informs resuscitation and hospital handover."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Serial observations and clinical examination",
+    "why": "Detect progression of suspected envenomation.",
+    "positive": "Generalised sweating, salivation, fasciculations, hypoxia or circulatory instability.",
+    "changes": "Escalate resuscitation and urgently discuss antivenom; do not wait for laboratory results."
+   },
+   {
+    "test": "12-lead ECG",
+    "why": "Assess cardiac effects or an alternative cardiac diagnosis.",
+    "positive": "Tachyarrhythmia or ischaemic ST-segment changes.",
+    "changes": "Continuous monitoring and urgent hospital cardiac assessment."
+   },
+   {
+    "test": "Bedside glucose",
+    "why": "Assess altered consciousness or severe systemic illness.",
+    "positive": "Abnormal glucose, including hyperglycaemia.",
+    "changes": "Treat clinically significant abnormalities and assess alternative causes."
+   },
+   {
+    "test": "Chest X-ray in hospital",
+    "why": "Assess suspected pulmonary oedema.",
+    "positive": "Bilateral pulmonary opacities consistent with oedema.",
+    "changes": "Supports respiratory escalation; do not delay treatment while awaiting imaging."
+   },
+   {
+    "test": "Serial troponin and ECG in hospital",
+    "why": "Assess suspected myocardial injury when symptoms or ECG are concerning.",
+    "positive": "Dynamic troponin rise or fall with evidence of ischaemia.",
+    "changes": "Urgent acute coronary syndrome assessment and management."
+   },
+   {
+    "test": "Coagulation studies, blood count and renal function in hospital when snake bite is possible",
+    "why": "Assess for snake venom-induced coagulopathy and organ injury.",
+    "positive": "Prolonged clotting times, low fibrinogen or thrombocytopenia, depending on species.",
+    "changes": "Urgent toxicology-guided snakebite treatment; normal early results do not exclude envenomation."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "mustNotMiss",
+    "condition": "Funnel-web envenomation",
+    "features": "Immediate bite pain followed by generalised sweating, salivation and muscle fasciculations; severe cases develop pulmonary oedema or collapse.",
+    "discriminator": "Rapid autonomic and neuromuscular symptoms after a plausible large dark spider bite.",
+    "tests": "Clinical diagnosis; serial observations and ECG.",
+    "expected": "Generalised autonomic signs and fasciculations; ECG may show tachycardia.",
+    "management": "Call 000; keep still and apply pressure immobilisation to a bitten limb. Give oxygen if hypoxic. Systemic envenomation requires urgent funnel-web spider antivenom, initially 2 vials IV with expert advice.",
+    "disposition": "Immediate ambulance transfer to an antivenom-capable ED; call Poisons Information Centre on 13 11 26."
+   },
+   {
+    "tier": "common",
+    "condition": "Redback spider bite",
+    "features": "Pain increases over hours and may spread regionally; sweating may occur around the bite.",
+    "discriminator": "Progressive pain and local sweating after a witnessed redback bite.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Typical bite history with progressive regional pain and sometimes local sweating.",
+    "management": "Apply a cold pack and provide analgesia; discuss antivenom with a toxicologist for severe persistent systemic symptoms. Do not remove a pressure bandage outside hospital if funnel-web bite remains possible.",
+    "disposition": "ED for severe pain or systemic symptoms; otherwise GP review if pain is not improving or the wound worsens."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Mouse spider bite",
+    "features": "A large dark, robust spider bite can cause severe local pain and occasionally systemic neurotoxic envenomation.",
+    "discriminator": "Witnessed mouse spider exposure; appearance alone may not reliably exclude a funnel-web.",
+    "tests": "Clinical diagnosis; serial observations for systemic signs.",
+    "expected": "Local pain; significant envenomation may cause sweating, salivation and fasciculations.",
+    "management": "Keep still, apply pressure immobilisation to the bitten limb and call 000. Discuss funnel-web spider antivenom with a toxicologist if systemic envenomation develops.",
+    "disposition": "Immediate ambulance transfer to an antivenom-capable ED."
+   },
+   {
+    "tier": "common",
+    "condition": "Anxiety / hyperventilation",
+    "features": "Rapid breathing, light-headedness and bilateral hand or perioral tingling during acute distress.",
+    "discriminator": "Symptoms occur with hyperventilation and improve as breathing settles; this does not exclude envenomation.",
+    "tests": "Clinical assessment including vital signs and glucose when indicated.",
+    "expected": "Rapid breathing with otherwise reassuring observations after assessment.",
+    "management": "Provide reassurance and supported slow breathing; do not use a paper bag.",
+    "disposition": "If funnel-web bite is plausible, emergency transfer remains necessary; otherwise GP review if symptoms persist."
+   },
+   {
+    "tier": "common",
+    "condition": "Costochondritis",
+    "features": "Focal anterior chest pain reproduced by palpation or upper-body movement.",
+    "discriminator": "Localised reproducible chest-wall tenderness.",
+    "tests": "Clinical diagnosis – no routine investigations required when the presentation is typical and serious causes have been assessed.",
+    "expected": "Reproducible tenderness over a costochondral junction.",
+    "management": "Activity modification and simple analgesia as appropriate.",
+    "disposition": "GP review if not improving; ED for concerning chest pain or instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Organophosphate poisoning",
+    "features": "Salivation, lacrimation, bronchorrhoea, diarrhoea, miosis and muscle weakness after pesticide exposure.",
+    "discriminator": "Cholinergic secretions and respiratory symptoms with a credible chemical exposure.",
+    "tests": "Clinical diagnosis; cholinesterase testing where available must not delay treatment.",
+    "expected": "Depressed cholinesterase activity supports exposure.",
+    "management": "Call 000; avoid secondary contamination, remove contaminated clothing and decontaminate safely. Urgent atropine and oxime treatment under toxicology guidance.",
+    "disposition": "Immediate ED transfer with pre-notification and toxicology consultation."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Phaeochromocytoma",
+    "features": "Recurrent episodes of headache, palpitations and sweating, often with marked hypertension.",
+    "discriminator": "Paroxysmal episodes predating the suspected bite.",
+    "tests": "Plasma free metanephrines or urinary fractionated metanephrines after acute illness.",
+    "expected": "Elevated metanephrines; acute illness can cause false positives.",
+    "management": "Urgent hospital management for hypertensive emergency; specialist-directed alpha blockade after diagnosis.",
+    "disposition": "ED for severe hypertension with acute symptoms; endocrinology referral for suspected tumour."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Snake bite",
+    "features": "Possible puncture wound with evolving neurotoxicity, bleeding, myalgia or collapse; local signs may be minimal.",
+    "discriminator": "Witnessed or plausible snake exposure with coagulopathy, paralysis or myotoxicity.",
+    "tests": "Serial coagulation studies, blood count, renal function and CK in hospital.",
+    "expected": "Depending on species, prolonged clotting times, low fibrinogen or elevated CK; early tests may be normal.",
+    "management": "Call 000, keep still and apply pressure immobilisation to the bitten limb. Hospital antivenom is guided by the clinical syndrome and toxicology advice.",
+    "disposition": "Immediate ambulance transfer to ED; contact Poisons Information Centre on 13 11 26."
+   },
+   {
+    "tier": "rare",
+    "condition": "Strychnine poisoning",
+    "features": "Painful generalised spasms triggered by stimuli with preserved awareness between episodes.",
+    "discriminator": "Recurrent stimulus-sensitive extensor spasms after possible toxin exposure.",
+    "tests": "Clinical diagnosis; toxicology testing may support confirmation but must not delay care.",
+    "expected": "Characteristic stimulus-triggered spasms; toxin may be detected on specialist testing.",
+    "management": "Minimise stimulation, protect the airway and give benzodiazepines under emergency and toxicology guidance.",
+    "disposition": "Immediate ED transfer with ICU and toxicology involvement."
+   },
+   {
+    "tier": "rare",
+    "condition": "Tetanus",
+    "features": "Trismus, muscle rigidity and painful spasms developing days to weeks after a wound.",
+    "discriminator": "Lockjaw and stimulus-induced spasms with an incubation period after injury.",
+    "tests": "Clinical diagnosis – no routine investigation confirms or excludes tetanus.",
+    "expected": "Trismus and generalised rigidity or spasms.",
+    "management": "Urgent airway support, wound care, tetanus immunoglobulin, antibiotics and vaccination under specialist guidance.",
+    "disposition": "Immediate ED transfer and ICU consultation."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute myocardial infarction",
+    "features": "Persistent central chest pressure, sometimes with radiation, nausea or sweating.",
+    "discriminator": "Ischaemic symptoms with dynamic ECG or troponin changes.",
+    "tests": "Serial ECG and troponin.",
+    "expected": "Ischaemic ECG changes and a rise or fall in troponin.",
+    "management": "Call 000 and start acute coronary syndrome care; aspirin 300 mg orally, chewed, if not contraindicated.",
+    "disposition": "Immediate ambulance transfer to ED with cardiac capability."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Drug side effects or toxicity",
+    "features": "Stimulant toxicity can cause agitation, sweating and tachycardia; serotonin toxicity can cause clonus and hyperreflexia.",
+    "discriminator": "Recent exposure or dose change with a matching toxidrome, particularly inducible clonus.",
+    "tests": "Clinical assessment, temperature and ECG.",
+    "expected": "Hyperthermia or tachycardia; clonus and hyperreflexia suggest serotonin toxicity.",
+    "management": "Stop the suspected agent, manage agitation and hyperthermia, and seek toxicology advice.",
+    "disposition": "ED urgently for hyperthermia, clonus, chest pain or instability."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Spinal / mechanical dysfunction",
+    "features": "Limb pain may follow a dermatomal distribution and be provoked by spinal movement.",
+    "discriminator": "Radicular pain with compatible sensory or neurological findings rather than a witnessed bite.",
+    "tests": "Clinical neurological examination; MRI if serious neurological compromise is suspected.",
+    "expected": "Dermatomal sensory change or weakness; MRI may show corresponding nerve root compression.",
+    "management": "Activity modification and appropriate analgesia; urgent assessment for progressive neurological deficit.",
+    "disposition": "GP review within 1–2 weeks if uncomplicated; ED immediately for cauda equina symptoms or progressive weakness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Gastro-oesophageal reflux",
+    "features": "Retrosternal burning or regurgitation, often after meals or when lying down.",
+    "discriminator": "Recurrent postprandial burning with acid regurgitation.",
+    "tests": "Clinical diagnosis – no routine investigations required for typical uncomplicated symptoms after serious chest-pain causes are assessed.",
+    "expected": "Typical reflux symptoms without alarm features.",
+    "management": "Avoid individual triggers and consider a proton pump inhibitor.",
+    "disposition": "GP review if persistent; ED for concerning chest pain, haematemesis or collapse."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Funnel-web spider antivenom",
+    "dose": "2 vials initially for systemic envenomation; further dosing with toxicology advice",
+    "route": "IV",
+    "frequency": "Initial dose; reassess response",
+    "duration": "Acute hospital treatment",
+    "adverse": "Anaphylaxis and delayed serum sickness",
+    "contraindications": "No absolute contraindication when needed for life-threatening envenomation",
+    "monitoring": "Continuous airway, breathing, circulation and neurological observations; be ready to treat anaphylaxis",
+    "source": "Australian funnel-web spider antivenom product information; Poisons Information Centre 13 11 26"
+   },
+   {
+    "drug": "Morphine",
+    "dose": "2.5–5 mg, titrated cautiously in adults",
+    "route": "IV",
+    "frequency": "Repeat according to response and local protocol",
+    "duration": "Acute severe pain",
+    "adverse": "Sedation, respiratory depression, nausea and hypotension",
+    "contraindications": "Significant respiratory depression or hypotension without specialist airway and circulatory support",
+    "monitoring": "Respiratory rate, oxygen saturation, blood pressure and sedation",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Adrenaline",
+    "dose": "0.5 mg of 1 mg/mL solution for an adult with anaphylaxis",
+    "route": "IM into outer mid-thigh",
+    "frequency": "Repeat after 5 minutes if anaphylaxis persists",
+    "duration": "Acute anaphylaxis",
+    "adverse": "Tremor and tachycardia",
+    "contraindications": "No absolute contraindication in anaphylaxis",
+    "monitoring": "Airway, breathing, blood pressure and heart rate",
+    "source": "Australian Immunisation Handbook: anaphylaxis management"
+   },
+   {
+    "drug": "Aspirin",
+    "dose": "300 mg chewed for suspected acute coronary syndrome",
+    "route": "Oral",
+    "frequency": "Once",
+    "duration": "Initial emergency treatment",
+    "adverse": "Bleeding and hypersensitivity",
+    "contraindications": "Aspirin allergy or active significant bleeding",
+    "monitoring": "Bleeding and clinical status",
+    "source": "Australian acute coronary syndrome guidance"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Suspected funnel-web or mouse spider bite: call 000, keep still and apply pressure immobilisation to a bitten limb; do not wait for symptoms.",
+    "Generalised sweating, excess saliva, twitching, breathing difficulty, chest pain, collapse or confusion requires immediate emergency care.",
+    "Do not remove the pressure bandage until in an antivenom-capable hospital with staff ready to monitor and treat deterioration."
+   ],
+   "amber": [
+    "After antivenom, seek prompt medical review for fever, rash or joint pain over the following days to weeks; call 000 for breathing difficulty or collapse.",
+    "Seek review for increasing bite-site redness, swelling, warmth or pus."
+   ],
+   "green": [
+    "After hospital assessment, follow the discharge plan and arrange GP review if symptoms or wound concerns persist.",
+    "Learn pressure immobilisation and keep suitable bandages available for future suspected funnel-web or snake bites."
+   ]
+  },
+  "pearls": [
+   "Call 000 and the Poisons Information Centre on 13 11 26; treatment and retrieval must not wait for species identification or tests.",
+   "A suspected funnel-web bite is managed initially with pressure immobilisation, even if the patient is asymptomatic.",
+   "Redback bites generally use a cold pack rather than pressure immobilisation, but retain an existing bandage until hospital assessment if funnel-web exposure is possible.",
+   "Clinical progression, not a laboratory venom test, determines treatment of funnel-web envenomation.",
+   "Do not rely on fang-mark spacing or tongue fasciculations alone to identify or exclude envenomation."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Funnel-web envenomation, Mouse spider bite",
+    "clue": "Children can deteriorate rapidly; call 000 and apply pressure immobilisation. Antivenom dosing is not reduced solely for body weight."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Funnel-web envenomation, Mouse spider bite, Snake bite",
+    "clue": "Arrange urgent retrieval and contact 13 11 26 early about antivenom access; keep the patient and bitten limb still."
+   },
+   {
+    "variant": "Gardening, farming or handling woodpiles",
+    "ddx": "Funnel-web envenomation, Mouse spider bite, Organophosphate poisoning",
+    "clue": "Ask about both spider exposure and pesticide handling; protect staff from chemical contamination if poisoning is suspected."
+   }
+  ]
+ }
 }

@@ -367,6 +367,30 @@
   {
    "group": "Renters and people in insecure housing",
    "advice": "Ask about safety and affordability without assuming the patient can move; offer a factual letter and referral to local tenancy or housing services."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess feeding, breathing and exposure to dampness or smoke; respiratory symptoms can have many causes. Urgently assess poor feeding or breathing difficulty, and arrange emergency care for severe breathing difficulty."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Ask privately about breathing symptoms, sleep and school impact, and whether they can safely raise housing concerns with a parent or carer. Discuss confidentiality and obtain consent before sharing information with others."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Ask about housing conditions without assuming overcrowding or other circumstances. Offer support from an Aboriginal Community Controlled Health Service and, with permission, help connect the patient with housing or repair services."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter when discussing symptoms, housing concerns and options for repairs. With the patient's permission, provide a factual letter and help connect them with local tenancy or settlement services."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Ask about access to assessment, temporary accommodation and qualified repair or remediation services. Consider telehealth and local council or housing services where distance limits access."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask whether safety or discrimination concerns make it difficult to report dampness or seek repairs. With permission, help connect the patient with an LGBTIQ+-inclusive tenancy or housing service."
   }
  ],
  "patientEducation": [
@@ -674,6 +698,394 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Carbon monoxide poisoning, Pulmonary embolism, Asthma or asthma exacerbation",
+   "clue": "Suspected carbon monoxide exposure needs immediate removal and ED assessment because of fetal risk; assess acute breathlessness for pulmonary embolism.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Pneumonia, Chronic obstructive pulmonary disease exacerbation",
+   "clue": "New confusion, hypoxia or a change from baseline breathing warrants prompt assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Occupation or activity",
+   "ddx": "Asthma or asthma exacerbation, Hypersensitivity pneumonitis",
+   "clue": "Ask whether symptoms vary with work, leave or specific dust and organic-material exposures; consider serial peak flow with specialist guidance.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Do several occupants have headache, dizziness or nausea, especially when a heater is running?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Carbon monoxide poisoning",
+      "why": "A shared illness associated with combustion is an emergency; leave immediately and call 000."
+     },
+     {
+      "answer": "No",
+      "pointsTo": "Other clinical and environmental causes",
+      "why": "Carbon monoxide exposure remains possible in an individual patient."
+     }
+    ]
+   },
+   {
+    "q": "Are there recurrent wheeze, chest tightness or night-time symptoms?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Asthma or asthma exacerbation",
+      "why": "Variable respiratory symptoms warrant severity assessment and objective testing when stable."
+     }
+    ]
+   },
+   {
+    "q": "Are sneezing, nasal itching and watery eyes prominent?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Allergic rhinitis",
+      "why": "Itching and recurrent symptoms favour allergy; the specific trigger still needs assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is there fever, new cough or pleuritic pain?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Pneumonia",
+      "why": "Infection needs assessment rather than attribution to mould."
+     }
+    ]
+   },
+   {
+    "q": "Is breathlessness sudden, or accompanied by pleuritic chest pain, haemoptysis or a swollen leg?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Pulmonary embolism",
+      "why": "Urgent assessment is needed, particularly with hypoxia or instability."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Concern",
+    "q": "What have you noticed in the home, and what worries you most about its effect on health?",
+    "why": "Establishes the patient's priorities without assuming causation."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did symptoms start, and did they follow a move, leak, flood, renovation or change in heating?",
+    "why": "Links the clinical timeline to possible exposures."
+   },
+   {
+    "area": "Symptom character",
+    "q": "Do you have itchy or irritated eyes or nose, sneezing, cough, wheeze, breathlessness, headache or a rash?",
+    "why": "Distinguishes allergic, irritant, respiratory and neurological patterns."
+   },
+   {
+    "area": "Location and timing",
+    "q": "Are symptoms worse in particular rooms, overnight, after rain or while an appliance runs, and do they improve away?",
+    "why": "Identifies an exposure pattern without proving its cause."
+   },
+   {
+    "area": "Shared symptoms",
+    "q": "Are other occupants or pets unwell, and do they have headache, nausea, dizziness or confusion?",
+    "why": "A shared acute illness raises concern for carbon monoxide or another hazard."
+   },
+   {
+    "area": "Combustion hazards",
+    "q": "Are unflued gas heaters, gas cookers, wood heaters or generators used, and have appliances been serviced?",
+    "why": "Identifies potential combustion exposure."
+   },
+   {
+    "area": "Respiratory red flags",
+    "q": "Can you speak and walk normally? Is there sudden breathlessness, chest pain, haemoptysis or fainting?",
+    "why": "Identifies severe respiratory or cardiovascular illness."
+   },
+   {
+    "area": "Infection and immune risk",
+    "q": "Have you had fever, productive cough or weight loss, and are you taking medicines that suppress your immune system?",
+    "why": "Identifies infection and risk of invasive fungal disease."
+   },
+   {
+    "area": "Building moisture",
+    "q": "Where are the leaks, condensation, water stains, visible mould or musty smells, and has the area been flooded?",
+    "why": "Guides moisture assessment and remediation."
+   },
+   {
+    "area": "Other exposures",
+    "q": "Have smoke, vaping, dust, pets, pollen, fragrances, cleaning products, renovations or workplace exposures coincided with symptoms?",
+    "why": "Identifies alternative or additional triggers."
+   },
+   {
+    "area": "Existing disease and treatment",
+    "q": "Do you have asthma, COPD, hay fever or eczema? What medicines do you use, and how often do you need a reliever?",
+    "why": "Assesses susceptibility and disease control."
+   },
+   {
+    "area": "Impact",
+    "q": "How are symptoms affecting sleep, school, work and daily activities, and have you needed urgent care?",
+    "why": "Assesses severity and functional impact."
+   },
+   {
+    "area": "Housing options",
+    "q": "Can you safely avoid the affected area, who can arrange repairs, and are cost or tenancy concerns making this difficult?",
+    "why": "Makes the safety and remediation plan achievable."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "If relevant, could you be pregnant, particularly if a combustion exposure is suspected?",
+    "why": "Possible fetal risk changes urgency and treatment planning."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Spirometry with bronchodilator response",
+    "why": "Assess suspected asthma or COPD when clinically stable.",
+    "positive": "An adult FEV1 increase of at least 12% and 200 mL supports variable airflow limitation.",
+    "changes": "Supports asthma treatment; a normal result does not exclude asthma."
+   },
+   {
+    "test": "Twice-daily peak expiratory flow diary",
+    "why": "Assess variable airflow and timing when asthma remains uncertain.",
+    "positive": "Reproducible variation, including deterioration during a suspected exposure period.",
+    "changes": "Supports further asthma assessment; does not prove mould causation."
+   },
+   {
+    "test": "Specific IgE or skin-prick testing",
+    "why": "Use when an immediate allergy history suggests a result would change management.",
+    "positive": "Sensitisation to a clinically relevant allergen.",
+    "changes": "May guide allergen advice; does not prove that household mould caused symptoms."
+   },
+   {
+    "test": "Venous or arterial co-oximetry in ED",
+    "why": "Assess suspected carbon monoxide exposure.",
+    "positive": "Carboxyhaemoglobin above the laboratory reference range, interpreted with smoking and elapsed time.",
+    "changes": "Supports exposure assessment and emergency management; a normal delayed result does not exclude prior exposure."
+   },
+   {
+    "test": "Chest X-ray",
+    "why": "Consider for fever, focal chest signs, hypoxia or persistent unexplained respiratory symptoms.",
+    "positive": "A new focal infiltrate supports pneumonia in a compatible clinical context.",
+    "changes": "Directs infection treatment or further investigation."
+   },
+   {
+    "test": "Building moisture assessment",
+    "why": "Identify water entry, condensation and damaged materials.",
+    "positive": "A visible leak, water staining, damp materials or recurrent condensation.",
+    "changes": "Directs repair and remediation; routine mould air sampling and urine mycotoxin tests do not diagnose mould-related illness."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Allergic rhinitis",
+    "features": "Recurrent sneezing, nasal itch and watery rhinorrhoea, often with itchy eyes.",
+    "discriminator": "Itch and a reproducible dust, pet or pollen pattern favour allergy.",
+    "tests": "Clinical diagnosis – no routine investigations required; targeted specific IgE if it will change management.",
+    "expected": "If tested, allergen-specific IgE may demonstrate sensitisation, not causation.",
+    "management": "Reduce relevant exposures where practical; for adults consider cetirizine 10 mg orally once daily.",
+    "disposition": "GP review in 2–4 weeks; consider allergy referral for persistent symptoms or diagnostic uncertainty."
+   },
+   {
+    "tier": "common",
+    "condition": "Asthma or asthma exacerbation",
+    "features": "Variable wheeze, chest tightness, cough or breathlessness, often worse at night.",
+    "discriminator": "Recurrent variable symptoms and response to bronchodilator support asthma; a normal examination does not exclude it.",
+    "tests": "Spirometry with bronchodilator response when stable; peak flow diary if needed.",
+    "expected": "An adult FEV1 rise of at least 12% and 200 mL supports variable airflow limitation.",
+    "management": "Use an individualised inhaled corticosteroid-containing plan. For a severe attack, give salbutamol 100 micrograms per puff, 4 separate puffs via spacer, 4 breaths after each puff; repeat after 4 minutes if not improving while arranging emergency help.",
+    "disposition": "Call 000 for severe breathlessness, inability to speak normally or deterioration; otherwise review active symptoms promptly and reassess control."
+   },
+   {
+    "tier": "common",
+    "condition": "Irritant rhinitis or conjunctivitis",
+    "features": "Nasal or eye burning, watering or irritation after smoke, dust, fragrance or cleaning sprays.",
+    "discriminator": "Symptoms follow an irritant exposure and itch or a seasonal pattern may be absent.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Symptoms and exposure history are compatible; allergy testing is not routinely needed.",
+    "management": "Avoid the identified irritant and ventilate if safe; consider saline nasal irrigation for nasal symptoms.",
+    "disposition": "GP review in 2–4 weeks or sooner if worsening; urgent assessment for significant breathing difficulty."
+   },
+   {
+    "tier": "common",
+    "condition": "Irritant contact dermatitis",
+    "features": "Dry, red, sore or fissured skin at sites contacting cleaning products or wet materials.",
+    "discriminator": "The distribution matches direct contact with the irritant.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A compatible contact distribution and exposure history.",
+    "management": "Avoid the irritant, use protective gloves appropriate to the task and apply a bland emollient frequently.",
+    "disposition": "GP review in 2–4 weeks; consider dermatology referral if persistent or the diagnosis is uncertain."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Chronic obstructive pulmonary disease exacerbation",
+    "features": "Increased baseline breathlessness, cough or sputum in a person with COPD.",
+    "discriminator": "A sustained change from the patient's usual symptoms, particularly with smoking or other inhalational exposure history.",
+    "tests": "Assess observations and oxygenation during the episode; spirometry when stable.",
+    "expected": "Persistent airflow obstruction on post-bronchodilator spirometry supports COPD.",
+    "management": "Follow the patient's COPD action plan, optimise inhaled bronchodilator treatment and assess for infection.",
+    "disposition": "Same-day assessment for worsening symptoms; ED or 000 for severe distress, confusion or marked hypoxia."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pneumonia",
+    "features": "New cough, fever, breathlessness or pleuritic pain; focal crackles may be present.",
+    "discriminator": "Acute systemic illness with focal chest signs favours infection.",
+    "tests": "Chest X-ray when indicated.",
+    "expected": "A new focal infiltrate in a compatible clinical context.",
+    "management": "Assess severity and treat confirmed or clinically suspected bacterial pneumonia with guideline-directed antibiotics; support hydration.",
+    "disposition": "Same-day clinical assessment; ED for hypoxia, confusion, severe illness or inability to take oral treatment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Hypersensitivity pneumonitis",
+    "features": "Recurrent or persistent cough and breathlessness, sometimes with fever after a substantial relevant exposure.",
+    "discriminator": "A compatible exposure plus recurrent respiratory illness or inspiratory crackles raises suspicion.",
+    "tests": "Oxygenation assessment and specialist-directed high-resolution CT and other testing.",
+    "expected": "CT may show ground-glass change and a mosaic attenuation pattern; findings require clinical interpretation.",
+    "management": "Avoid the suspected exposure safely and arrange specialist assessment; treatment depends on severity and diagnostic evaluation.",
+    "disposition": "Prompt respiratory referral; ED for hypoxia or significant respiratory distress."
+   },
+   {
+    "tier": "rare",
+    "condition": "Allergic bronchopulmonary aspergillosis",
+    "features": "Poorly controlled asthma with recurrent wheeze, cough or mucus plugs.",
+    "discriminator": "Asthma or cystic fibrosis with recurrent exacerbations and evidence of Aspergillus sensitisation raises suspicion.",
+    "tests": "Specialist-directed Aspergillus-specific IgE, total IgE and chest imaging.",
+    "expected": "Aspergillus sensitisation with elevated total IgE and compatible imaging supports the diagnosis.",
+    "management": "Optimise asthma treatment and arrange specialist-directed treatment after diagnostic assessment.",
+    "disposition": "Prompt respiratory or allergy referral; ED for a severe asthma attack."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Carbon monoxide poisoning",
+    "features": "Headache, dizziness, nausea, confusion or collapse, potentially affecting several occupants.",
+    "discriminator": "Symptoms during combustion appliance use or improvement away from the building are concerning.",
+    "tests": "Urgent ED venous or arterial co-oximetry.",
+    "expected": "Raised carboxyhaemoglobin supports exposure; a normal delayed result does not exclude it. Ordinary pulse oximetry may be falsely reassuring.",
+    "management": "Leave immediately, call 000 from outside and give oxygen through trained personnel; do not re-enter until cleared.",
+    "disposition": "Emergency ambulance and ED assessment; assess other exposed occupants."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pulmonary embolism",
+    "features": "Sudden breathlessness, pleuritic chest pain, haemoptysis or syncope; a leg may be swollen.",
+    "discriminator": "Abrupt symptoms or venous thromboembolism risk factors should not be attributed to mould.",
+    "tests": "Urgent clinical assessment with risk-directed D-dimer or CT pulmonary angiography.",
+    "expected": "A pulmonary arterial filling defect on CT pulmonary angiography confirms embolism.",
+    "management": "Arrange urgent hospital assessment; anticoagulation is guided by clinical assessment and bleeding risk.",
+    "disposition": "ED urgently; call 000 for severe breathlessness, collapse or instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Invasive aspergillosis",
+    "features": "Fever, new cough, breathlessness or pleuritic pain in a severely immunocompromised patient.",
+    "discriminator": "Profound immunosuppression with a compatible illness warrants urgent assessment regardless of household mould testing.",
+    "tests": "Urgent specialist-directed chest CT and fungal investigations.",
+    "expected": "Compatible pulmonary lesions and supportive fungal microbiology or antigen testing may establish the diagnosis.",
+    "management": "Avoid contaminated areas and arrange urgent specialist assessment and antifungal treatment as directed.",
+    "disposition": "Same-day ED or treating specialist assessment; call 000 if severely unwell."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Migraine",
+    "features": "Recurrent headache, often with nausea or sensitivity to light and sound.",
+    "discriminator": "A characteristic recurrent pattern without a consistent shared exposure may indicate migraine rather than mould-related illness.",
+    "tests": "Clinical diagnosis – no routine investigations required when the history and examination are typical.",
+    "expected": "A typical recurrent headache pattern with no concerning examination findings.",
+    "management": "For an adult, consider paracetamol 1 g orally at onset, with appropriate dose limits and contraindication checks.",
+    "disposition": "GP review within 2–4 weeks if recurrent; urgent assessment for sudden severe headache, focal neurological symptoms or confusion."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Salbutamol",
+    "dose": "100 micrograms per puff; 4 separate puffs for asthma first aid, with 4 breaths after each puff",
+    "route": "Inhaled via spacer",
+    "frequency": "Repeat after 4 minutes if not improving while arranging emergency help",
+    "duration": "Acute first aid; further treatment according to emergency or individual asthma plan",
+    "adverse": "Tremor, palpitations and tachycardia; high doses can cause hypokalaemia.",
+    "contraindications": "Hypersensitivity; use caution with significant tachyarrhythmia.",
+    "monitoring": "Breathing, response and heart rate; potassium with repeated high-dose treatment.",
+    "source": "National Asthma Council Australia, Australian Asthma Handbook: asthma first aid"
+   },
+   {
+    "drug": "Cetirizine",
+    "dose": "Adult: 10 mg",
+    "route": "Oral",
+    "frequency": "Once daily",
+    "duration": "While symptoms require treatment; review response",
+    "adverse": "Drowsiness, dry mouth and headache.",
+    "contraindications": "Hypersensitivity; dose adjustment may be needed in renal impairment.",
+    "monitoring": "Symptom response and sedation; renal function when relevant.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Paracetamol",
+    "dose": "Adult: 1 g; maximum 4 g in 24 hours",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short-term as needed",
+    "adverse": "Overdose can cause serious liver injury.",
+    "contraindications": "Hypersensitivity; check other medicines for paracetamol and assess whether a lower dose is needed with liver disease or low body weight.",
+    "monitoring": "Total daily dose and headache frequency.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathlessness, inability to speak normally, collapse, confusion, chest pain or suspected anaphylaxis.",
+    "If carbon monoxide poisoning or a gas leak is suspected, leave immediately, call 000 from outside and do not re-enter until cleared.",
+    "Sudden severe headache, focal neurological symptoms or severe respiratory deterioration require emergency assessment."
+   ],
+   "amber": [
+    "Seek same-day assessment for worsening wheeze, fever, new breathlessness or several occupants becoming unwell.",
+    "If immunocompromised, seek urgent same-day assessment for fever, new cough or breathlessness.",
+    "Seek prompt help if dampness is extensive, recurrent, flood-contaminated or cannot be safely avoided."
+   ],
+   "green": [
+    "For mild symptoms, arrange moisture repair and review symptoms and remediation within 2–4 weeks.",
+    "Return sooner if symptoms worsen; reassess the diagnosis if symptoms persist after remediation or occur away from home."
+   ]
+  },
+  "pearls": [
+   "Treat the clinical condition and fix the moisture source; an exposure pattern alone does not establish causation.",
+   "Routine mould air sampling, species identification and urine mycotoxin testing do not diagnose mould-related illness.",
+   "Do not mix bleach with ammonia, acids or other cleaning products.",
+   "Document patient-reported housing conditions separately from observed findings; offer a factual housing letter with consent.",
+   "People with significant asthma or immunosuppression should not perform mould remediation."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Carbon monoxide poisoning, Pulmonary embolism, Asthma or asthma exacerbation",
+    "clue": "Suspected carbon monoxide exposure needs immediate removal and ED assessment because of fetal risk; assess acute breathlessness for pulmonary embolism."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Pneumonia, Chronic obstructive pulmonary disease exacerbation",
+    "clue": "New confusion, hypoxia or a change from baseline breathing warrants prompt assessment."
+   },
+   {
+    "variant": "Occupation or activity",
+    "ddx": "Asthma or asthma exacerbation, Hypersensitivity pneumonitis",
+    "clue": "Ask whether symptoms vary with work, leave or specific dust and organic-material exposures; consider serial peak flow with specialist guidance."
+   }
+  ]
+ }
 }

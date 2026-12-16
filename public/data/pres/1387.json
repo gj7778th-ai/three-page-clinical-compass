@@ -836,5 +836,174 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
- }
+ },
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Establish privacy",
+    "ask": "Can we speak privately for part of the appointment, and is this a safe place to talk?"
+   },
+   {
+    "step": "Explain confidentiality",
+    "ask": "Would you like me to explain how your information is kept private and when it might need to be shared?"
+   },
+   {
+    "step": "Clarify the request",
+    "ask": "What would you like help with today, and what matters most to you about keeping it confidential?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What prompted you to seek care now, and what would you like to happen today?",
+    "why": "Clarifies the agenda and timing."
+   },
+   {
+    "area": "Urgency",
+    "q": "Is there a recent event or deadline you are worried about, and when did it happen?",
+    "why": "Identifies time-sensitive needs."
+   },
+   {
+    "area": "Age and location",
+    "q": "How old are you, and which state or territory are you receiving care in?",
+    "why": "Helps check applicable consent and reporting rules."
+   },
+   {
+    "area": "Privacy concerns",
+    "q": "Who are you concerned might find out, and what do you think could happen if they did?",
+    "why": "Identifies confidentiality and safety risks."
+   },
+   {
+    "area": "Communication",
+    "q": "Is it safe to call, text, email or leave a message, and what details can we include?",
+    "why": "Prevents unintended disclosure."
+   },
+   {
+    "area": "Records and billing",
+    "q": "Could someone else access your health records, online accounts, mail or Medicare information?",
+    "why": "Identifies practical privacy risks."
+   },
+   {
+    "area": "Decision-making",
+    "q": "What do you understand about the care you are requesting, its benefits, risks and alternatives, including doing nothing?",
+    "why": "Supports an assessment of decision-specific understanding."
+   },
+   {
+    "area": "Support needs",
+    "q": "Would information in a different language or format, an independent interpreter, or more time help you decide?",
+    "why": "Supports accessible decision-making."
+   },
+   {
+    "area": "Choice and pressure",
+    "q": "Is this your own choice, or is anyone pressuring you about sex, care or what to say today?",
+    "why": "Identifies coercion."
+   },
+   {
+    "area": "Safety",
+    "q": "Has anyone threatened, forced or controlled you, and do you feel safe going home?",
+    "why": "Identifies safeguarding needs."
+   },
+   {
+    "area": "Support person",
+    "q": "Is there anyone you trust whom you would like involved, or anyone you do not want contacted?",
+    "why": "Respects preferences while exploring support."
+   },
+   {
+    "area": "Access",
+    "q": "Are cost, transport, appointment times or privacy making it hard to get the care you want?",
+    "why": "Identifies practical barriers."
+   },
+   {
+    "area": "Follow-up",
+    "q": "What would make follow-up safe and manageable, and what would you like in a private written plan?",
+    "why": "Makes ongoing care workable."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Confidentiality is not absolute",
+    "need": "Explain limits before sensitive discussion without promising secrecy.",
+    "solution": "Discuss possible legal disclosure and serious safety concerns; involve the young person in any necessary sharing where safe."
+   },
+   {
+    "issue": "Consent and capacity",
+    "need": "Determine whether the young person can make this particular decision.",
+    "solution": "Use accessible information and teach-back; assess understanding, weighing and communication of the choice. Seek senior advice if uncertain."
+   },
+   {
+    "issue": "Unintended disclosure",
+    "need": "Protect information across communication, records and billing.",
+    "solution": "Agree on safe contact methods and check local record, portal and Medicare arrangements; do not guarantee complete invisibility."
+   },
+   {
+    "issue": "Coercion or exploitation",
+    "need": "Provide a private, non-judgemental opportunity to disclose.",
+    "solution": "Develop a safety plan with the young person and seek safeguarding advice; check local reporting obligations."
+   },
+   {
+    "issue": "Access to confidential care",
+    "need": "Address cost, transport and follow-up barriers.",
+    "solution": "Discuss youth-friendly and sexual health services and check Medicare options with Services Australia."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Obtain valid consent",
+    "detail": "Assess capacity for the specific decision, support understanding and document the discussion. Seek advice if capacity or applicable law is uncertain.",
+    "source": "Royal Children's Hospital clinical guidance on adolescent care"
+   },
+   {
+    "duty": "Protect confidential information",
+    "detail": "Limit access and disclosure to what is appropriate or legally required, and document the reason for any disclosure.",
+    "source": "RACGP guidance on privacy and managing health information in general practice"
+   },
+   {
+    "duty": "Consider safeguarding and reporting",
+    "detail": "Check current state or territory requirements and the clinician's role; do not assume all underage sexual activity automatically requires a report.",
+    "source": "Australian Institute of Family Studies: Mandatory reporting of child abuse and neglect"
+   },
+   {
+    "duty": "Respond to immediate danger",
+    "detail": "Prioritise safety, involve emergency or specialist services as appropriate, and share necessary information in accordance with applicable law.",
+    "source": "RACGP: Abuse and violence—working with our patients in general practice"
+   }
+  ],
+  "sampleWording": [
+   "Most of what we discuss stays private. There are limits, including some situations where the law requires information to be shared. I will explain these and, where safe, talk with you before sharing.",
+   "You can choose whether to involve someone you trust. I would like to understand what feels safe for you.",
+   "Can you tell me in your own words what you understand about the choices we have discussed?"
+  ],
+  "documents": [
+   "Private contact and communication preferences",
+   "Decision-specific consent and capacity discussion",
+   "Safeguarding concerns, advice sought and any required disclosure",
+   "Agreed safety and follow-up plan"
+  ],
+  "actions": [
+   {
+    "action": "Offer private time, explain confidentiality and confirm safe contact details.",
+    "who": "GP and young person",
+    "when": "At the start of the consultation"
+   },
+   {
+    "action": "Check capacity and applicable local consent or reporting requirements; seek senior or safeguarding advice if uncertain.",
+    "who": "GP",
+    "when": "Before decisions or disclosure"
+   },
+   {
+    "action": "Agree on access arrangements and a confidential follow-up plan.",
+    "who": "GP and young person",
+    "when": "Before leaving"
+   }
+  ],
+  "switchToClinical": [
+   "Recent sexual assault or a recent exposure requiring time-sensitive care: arrange prompt clinical assessment and offer specialist sexual assault support.",
+   "Severe pain, heavy bleeding, collapse or other immediate medical danger: arrange emergency assessment.",
+   "Immediate danger from coercion, violence or exploitation: prioritise safety and contact emergency or specialist services as appropriate."
+  ]
+ },
+ "aiDrafted": [
+  "template"
+ ]
 }

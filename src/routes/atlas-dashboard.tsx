@@ -41,7 +41,7 @@ function Dashboard() {
     <main className="mx-auto max-w-5xl p-4 space-y-6">
       <div className="flex items-baseline justify-between gap-2 flex-wrap">
         <h1 className="text-2xl font-bold">Sheet coverage</h1>
-        <Button asChild variant="ghost"><Link to="/"><ArrowLeft />Home</Link></Button>
+        <Button asChild variant="ghost"><Link to="/atlas"><ArrowLeft />Home</Link></Button>
       </div>
       <div className="flex gap-2" role="group" aria-label="Sheet type">
         {(["presentations", "conditions"] as const).map((value) => <Button key={value} aria-pressed={kind === value} variant={kind === value ? "default" : "outline"} onClick={() => { setKind(value); reset(); }}>{value === "presentations" ? "Presentations" : "Conditions"}</Button>)}

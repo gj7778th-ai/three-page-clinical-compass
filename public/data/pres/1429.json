@@ -350,6 +350,26 @@
   {
    "group": "Culturally and linguistically diverse families",
    "advice": "Use a professional interpreter; avoid using children to interpret when the decision concerns them or may be contentious."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "The child cannot express a treatment preference, so assess the proposed treatment against the infant’s best interests and involve both parents where practicable. Escalate promptly if disagreement risks delaying urgent care."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "If the proposed treatment affects breastfeeding, discuss feeding options and the infant’s nutritional needs with the breastfeeding parent. Respect their consent for decisions about their own body."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer involvement of an Aboriginal and Torres Strait Islander health worker and, where needed, an interpreter. Ask the family whom they would like involved in discussions, while checking who has legal decision-making authority."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Offer telehealth or telephone participation when a parent, specialist or support person cannot attend in person. Arrange timely escalation and transfer if disagreement could delay urgent treatment."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use each family’s preferred names and terms, and do not assume parental authority from gender, biology or family structure. Check legal parentage and any relevant orders when decision-making authority is unclear."
   }
  ],
  "patientEducation": [
@@ -515,5 +535,198 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify the request",
+    "ask": "What decision is needed, by when, and what help does each person want from the GP?"
+   },
+   {
+    "step": "Establish authority",
+    "ask": "Who has authority for this decision, and are there orders or guardianship documents to check?"
+   },
+   {
+    "step": "Hear the child",
+    "ask": "How can the child participate privately and in a way that suits their maturity and communication needs?"
+   },
+   {
+    "step": "Plan safely",
+    "ask": "Is joint communication safe, and what advice or escalation is needed before a decision?"
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Disputed consent authority",
+    "need": "Clarify the effect of relevant orders and applicable law.",
+    "solution": "Obtain documents and seek legal advice if uncertain; do not assume both parents must always agree."
+   },
+   {
+    "issue": "Different concerns or preferences",
+    "need": "Give each person an opportunity to explain their position.",
+    "solution": "Offer separate discussions, balanced information and a structured follow-up."
+   },
+   {
+    "issue": "Child's participation",
+    "need": "Hear the child's views and consider their decision-making capacity for this decision.",
+    "solution": "Arrange an age-appropriate conversation and seek advice about the legal effect of the child's consent or refusal."
+   },
+   {
+    "issue": "Possible coercion or family violence",
+    "need": "Protect the child and caregivers from unsafe communication.",
+    "solution": "Speak separately when safe, agree on contact arrangements and follow local safeguarding procedures."
+   },
+   {
+    "issue": "Delay may harm the child",
+    "need": "Establish a safe decision timeframe.",
+    "solution": "Arrange prompt senior and legal advice; escalate urgently if delay could cause serious harm."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Obtain valid consent",
+    "detail": "Check authority, provide relevant information and support voluntary decision-making. The effect of disagreement depends on the decision and applicable law.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Consider parenting orders",
+    "detail": "Review the actual orders and any provisions about major long-term decisions; seek legal advice when their effect is unclear.",
+    "source": "Family Law Act 1975 (Cth)"
+   },
+   {
+    "duty": "Protect privacy",
+    "detail": "Check the child's confidentiality interests, applicable law and any restrictions before sharing information with either parent.",
+    "source": "Office of the Australian Information Commissioner, Australian Privacy Principles"
+   },
+   {
+    "duty": "Respond to child safety concerns",
+    "detail": "Follow applicable state or territory reporting requirements and local child protection procedures.",
+    "source": "Relevant state or territory child protection legislation"
+   },
+   {
+    "duty": "Document decisions",
+    "detail": "Record participants, authority checked, each person's views, advice sought, safety arrangements and the follow-up plan.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   }
+  ],
+  "sampleWording": [
+   "I would like to understand each person's concerns and hear your child's views in a way that feels safe.",
+   "We need to check any relevant orders and the law before deciding who can consent.",
+   "If we cannot resolve this promptly, I will seek advice and agree a clear follow-up time with you."
+  ],
+  "documents": [
+   "Current parenting or other court orders, including any later variations",
+   "Guardianship or child protection orders, if applicable",
+   "Relevant specialist recommendations and previous decision records",
+   "Written summary of concerns, advice sought and agreed next steps"
+  ],
+  "actions": [
+   {
+    "action": "Clarify the decision, each person's concerns and the timeframe for a response.",
+    "who": "GP and family",
+    "when": "At the initial discussion"
+   },
+   {
+    "action": "Obtain and review relevant orders; seek medical defence or legal advice if authority remains unclear.",
+    "who": "GP and caregivers",
+    "when": "Promptly, before a non-urgent decision"
+   },
+   {
+    "action": "Offer the child an age-appropriate opportunity to express their views and arrange an interpreter or support person if needed.",
+    "who": "GP",
+    "when": "Before the decision, where practicable"
+   },
+   {
+    "action": "Agree on safe contact methods and whether separate discussions are needed.",
+    "who": "GP and each affected person",
+    "when": "Before sharing information or arranging a joint meeting"
+   },
+   {
+    "action": "Seek senior, specialist, legal or child protection advice as relevant; record the advice and arrange a definite review.",
+    "who": "GP",
+    "when": "Promptly; urgently if delay may cause serious harm"
+   }
+  ],
+  "switchToClinical": [
+   "If the child may be seriously harmed by delay, arrange urgent clinical review rather than waiting for the dispute to be resolved.",
+   "For immediate danger or a life-threatening emergency, call 000."
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What is the proposed treatment, and what decision are you asking the GP to help with today?",
+    "why": "Defines the request."
+   },
+   {
+    "area": "Timing",
+    "q": "When was the treatment proposed, when is a decision needed, and what have you been told about delay?",
+    "why": "Establishes the timeframe."
+   },
+   {
+    "area": "Course of disagreement",
+    "q": "When did the disagreement begin, and have either person's views changed after earlier discussions?",
+    "why": "Identifies progress and unresolved concerns."
+   },
+   {
+    "area": "Each parent's position",
+    "q": "What does each parent want, and what are their main reasons for agreeing or objecting?",
+    "why": "Separates the competing concerns."
+   },
+   {
+    "area": "Information needs",
+    "q": "What have you each been told about the expected benefits, risks, alternatives and consequences of waiting, and what remains unclear?",
+    "why": "Identifies information gaps."
+   },
+   {
+    "area": "Decision authority",
+    "q": "Who are the child's legal parents or guardians, and who usually makes major decisions for them?",
+    "why": "Identifies people whose authority needs checking."
+   },
+   {
+    "area": "Orders and restrictions",
+    "q": "Are there current parenting, guardianship or other orders about decisions, contact or information sharing, and can you provide copies?",
+    "why": "Helps establish applicable restrictions."
+   },
+   {
+    "area": "Child's views",
+    "q": "What has your child said about the proposal, and how would they prefer to be involved in the discussion?",
+    "why": "Supports the child's participation."
+   },
+   {
+    "area": "Communication needs",
+    "q": "Does your child or either caregiver need an interpreter, communication aid or support person to take part?",
+    "why": "Makes participation accessible."
+   },
+   {
+    "area": "Safety",
+    "q": "Is anyone afraid of the other person, being pressured, or concerned that contact about this decision could make them or the child unsafe?",
+    "why": "Identifies coercion and safety needs."
+   },
+   {
+    "area": "Privacy and contact",
+    "q": "What is a safe way to contact each person, and are there concerns about what information can be shared or with whom?",
+    "why": "Supports safe, lawful communication."
+   },
+   {
+    "area": "Impact",
+    "q": "How is the disagreement affecting your child, family communication and attendance at appointments?",
+    "why": "Identifies practical and wellbeing impacts."
+   },
+   {
+    "area": "Previous advice",
+    "q": "Which clinicians or services have already discussed the decision, and is there written advice or a previous plan?",
+    "why": "Avoids duplication and clarifies prior recommendations."
+   },
+   {
+    "area": "Next steps",
+    "q": "What would help each person move forward, and would separate discussions or a further opinion be acceptable and safe?",
+    "why": "Builds a workable follow-up plan."
+   }
+  ]
  }
 }

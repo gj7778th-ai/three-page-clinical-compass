@@ -359,6 +359,38 @@
   {
    "group": "Chronic Kidney Disease",
    "advice": "Avoid bisphosphonates if CrCl <35; use Denosumab but monitor Calcium extremely closely."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Pain may present as irritability, reduced movement or refusal to use a limb. Suspected bone or joint infection, or an unexplained fracture, requires urgent assessment; consider non-accidental injury where appropriate."
+  },
+  {
+   "group": "Children",
+   "advice": "Persistent focal pain, night pain, limp or systemic symptoms warrant assessment for infection, fracture or malignancy rather than attribution to growing pains. Fever with inability to bear weight or move a limb requires urgent assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Consider stress fractures, particularly with increased training or inadequate nutrition, as well as infection and bone tumours. Ask about activity, diet and menstrual history where relevant, and offer confidential discussion appropriate to the young person's capacity."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Consider pregnancy- and lactation-associated osteoporosis if there is severe back or hip pain, especially with suspected fracture. Imaging should not be withheld when clinically necessary; discuss the pregnancy or breastfeeding context when selecting investigations and treatment."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter rather than relying on family members. Consider vitamin D deficiency, nutritional bone disease or, where exposure is plausible, skeletal tuberculosis, based on the person's history rather than assumptions."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange timely imaging and specialist advice using local pathways or telehealth, with a clear plan for review and results. Suspected infection, pathological fracture or spinal cord compression may require urgent transfer."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt communication and examination to the person's needs, including seeking their preferred communication method and using supported decision-making. Consider fracture or low bone density in people with limited mobility, and take changes in behaviour or function seriously as possible signs of pain."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and ask only clinically relevant questions about hormone use or suppression; prolonged low sex hormone levels can affect bone density. Assess pregnancy possibility when relevant to investigations or treatment, without assumptions based on identity."
   }
  ],
  "patientEducation": [
@@ -618,6 +650,429 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Musculoskeletal strain; osteoarthritis; overuse injury; polypharmacy; frailty-related causes · Less common: Neuropathic pain; inflammatory arthritis; referred visceral pain; atypical infection; multimorbidity",
    "clue": "Must not miss: Malignancy; infection; vascular catastrophe; compartment syndrome; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Osteomyelitis, leukaemia, primary bone tumour",
+   "clue": "Persistent focal pain, limp, fever or inability to bear weight warrants prompt assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Primary bone tumour, osteomyelitis",
+   "clue": "Investigate persistent focal pain or a growing mass; ask about recent training and possible fracture.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Multiple myeloma, bone metastases, Paget's disease of bone",
+   "clue": "New focal or spinal pain requires assessment for malignancy and fragility fracture.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Injecting drug use",
+   "ddx": "Osteomyelitis, spinal cord compression",
+   "clue": "Focal bone or spinal pain, particularly with fever or neurological symptoms, needs urgent infection assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Vitamin D deficiency / osteomalacia, osteomyelitis",
+   "clue": "Ask about nutrition, sun exposure and tuberculosis exposure where relevant; offer a qualified interpreter.",
+   "kind": "age-sex"
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is the pain focal, deep and present at rest or at night?",
+    "answers": [
+     {
+      "answer": "Yes, particularly if progressive",
+      "pointsTo": "Bone metastases, primary bone tumour or osteomyelitis",
+      "why": "Persistent focal bone pain warrants imaging even without systemic symptoms."
+     }
+    ]
+   },
+   {
+    "q": "Have you developed weakness, numbness or bladder or bowel changes?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Spinal cord compression",
+      "why": "New neurological symptoms with spinal pain require emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is the ache widespread with difficulty rising from a chair or climbing stairs?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Vitamin D deficiency / osteomalacia",
+      "why": "Diffuse bone pain and proximal weakness suggest impaired mineralisation."
+     }
+    ]
+   },
+   {
+    "q": "Have you had a fever, recent infection, surgery or injecting drug use?",
+    "answers": [
+     {
+      "answer": "Yes, with focal bone pain",
+      "pointsTo": "Osteomyelitis",
+      "why": "These exposures increase concern for bone infection."
+     }
+    ]
+   },
+   {
+    "q": "Have you had cancer, recurrent infections, unusual fatigue or unexplained weight loss?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Bone metastases, multiple myeloma or leukaemia",
+      "why": "A cancer history or systemic symptoms increase concern for malignancy."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Site",
+    "q": "Which bone or bones hurt? Can you point to one spot, or is the pain widespread?",
+    "why": "Distinguishes focal lesions from diffuse metabolic or soft-tissue pain."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did it start, and is it steadily worsening, intermittent or moving between sites?",
+    "why": "Progressive focal pain raises concern for a structural lesion or infection."
+   },
+   {
+    "area": "Pain character",
+    "q": "Is the pain deep within the bone, centred on a joint, or mainly in the surrounding muscles?",
+    "why": "Helps localise the source of pain."
+   },
+   {
+    "area": "Timing",
+    "q": "Does it hurt at rest or wake you from sleep, and is it becoming more frequent?",
+    "why": "Persistent rest or night pain warrants investigation."
+   },
+   {
+    "area": "Triggers and injury",
+    "q": "Does weight-bearing or movement bring it on? Was there a fall, minor injury or recent increase in training?",
+    "why": "Assesses mechanical pain and possible fracture."
+   },
+   {
+    "area": "Function",
+    "q": "Can you walk and bear weight, climb stairs and rise from a chair? What activities has the pain stopped?",
+    "why": "Identifies fracture risk, proximal weakness and impact."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "With back or neck pain, have you noticed limb weakness, altered sensation, numbness around the saddle area or new bladder or bowel problems?",
+    "why": "Screens for cord or cauda equina compression."
+   },
+   {
+    "area": "Systemic symptoms",
+    "q": "Have you had fever, night sweats, weight loss, fatigue, unusual bruising or recurrent infections?",
+    "why": "Assesses infection and haematological or other malignancy."
+   },
+   {
+    "area": "Cancer history",
+    "q": "Have you ever had cancer, and have you noticed a new breast lump, persistent cough, urinary changes or a growing bone lump?",
+    "why": "A prior primary cancer or new focal mass guides urgent investigation."
+   },
+   {
+    "area": "Infection exposures",
+    "q": "Have you had a recent skin infection, bone surgery, bloodstream infection, indwelling line or injected drugs?",
+    "why": "Identifies routes and risk factors for osteomyelitis."
+   },
+   {
+    "area": "Bone and metabolic risks",
+    "q": "Have you had a previous low-impact fracture, kidney disease, bowel malabsorption, kidney stones or low dietary calcium or vitamin D exposure?",
+    "why": "Identifies fracture and metabolic bone disease risks."
+   },
+   {
+    "area": "Medicines and treatment",
+    "q": "Do you take corticosteroids or other medicines, and what pain treatments have you tried and with what effect?",
+    "why": "Assesses medication-related fracture risk and safe analgesia."
+   },
+   {
+    "area": "Personal and family history",
+    "q": "Have you been diagnosed with sickle cell disease or another inherited blood or metabolic disorder, or is there a relevant family history?",
+    "why": "Guides targeted investigation of inherited causes."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Plain X-ray of the symptomatic bone",
+    "why": "First imaging for persistent focal bone pain or suspected fracture.",
+    "positive": "Fracture, destructive lesion, periosteal reaction or Paget-type bone change.",
+    "changes": "Fracture or aggressive lesion prompts urgent referral; a normal film does not exclude early infection or malignancy."
+   },
+   {
+    "test": "FBC, creatinine and electrolytes, liver tests including ALP, calcium and phosphate",
+    "why": "Assess for cytopenias, renal dysfunction and metabolic or malignant bone disease.",
+    "positive": "Anaemia or other cytopenias, kidney impairment, raised ALP or abnormal calcium or phosphate.",
+    "changes": "Directs targeted myeloma, haematology, renal or metabolic assessment; severe abnormalities may require ED."
+   },
+   {
+    "test": "CRP and ESR; blood cultures if infection is suspected",
+    "why": "Support assessment of infection or inflammation; cultures help identify the organism.",
+    "positive": "Raised inflammatory markers or blood cultures growing a pathogen.",
+    "changes": "Suspected osteomyelitis requires urgent hospital assessment; normal markers do not reliably exclude it."
+   },
+   {
+    "test": "25-hydroxyvitamin D and PTH when clinically indicated",
+    "why": "Investigate suspected osteomalacia or abnormal calcium and phosphate.",
+    "positive": "Low vitamin D with secondary PTH elevation, or hypercalcaemia with inappropriately non-suppressed PTH.",
+    "changes": "Guides vitamin D replacement or investigation of primary hyperparathyroidism."
+   },
+   {
+    "test": "Serum protein electrophoresis, serum immunofixation and serum free light chains",
+    "why": "Investigate suspected multiple myeloma; add urine studies as advised by haematology.",
+    "positive": "Monoclonal protein or abnormal free light-chain pattern.",
+    "changes": "Prompt haematology referral; normal screening tests do not exclude every case."
+   },
+   {
+    "test": "MRI of the symptomatic region",
+    "why": "Assess marrow, soft tissue or spinal neural structures when suspicion remains high or X-ray is abnormal.",
+    "positive": "Marrow-replacing lesion, osteomyelitis, epidural disease or neural compression.",
+    "changes": "Urgent specialist management; suspected cord compression requires emergency MRI and treatment."
+   },
+   {
+    "test": "Radionuclide bone scan",
+    "why": "Map extent of selected metastatic lesions or Paget's disease when advised by a specialist.",
+    "positive": "Focal or multifocal increased skeletal uptake.",
+    "changes": "Helps direct staging or assessment of disease extent; it is not a reliable exclusion test for myeloma."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Osteoarthritis",
+    "features": "Joint-centred pain with use, brief stiffness and reduced movement.",
+    "discriminator": "Pain is centred on a joint rather than a focal diaphyseal bone lesion.",
+    "tests": "Clinical diagnosis – no routine investigations required; X-ray if diagnosis is uncertain.",
+    "expected": "If imaged, joint-space narrowing and osteophytes may be seen.",
+    "management": "Exercise, weight management when appropriate and individualised analgesia.",
+    "disposition": "GP review in 2–4 weeks if function remains limited."
+   },
+   {
+    "tier": "common",
+    "condition": "Vitamin D deficiency / osteomalacia",
+    "features": "Diffuse bone tenderness, proximal weakness and difficulty rising or climbing stairs.",
+    "discriminator": "Waddling gait or low-impact fractures with risk factors for impaired mineralisation.",
+    "tests": "25-hydroxyvitamin D, calcium, phosphate, ALP and PTH; X-ray if fracture suspected.",
+    "expected": "Low vitamin D; osteomalacia may have low phosphate, raised ALP and secondary PTH elevation, or Looser zones.",
+    "management": "Replace vitamin D and ensure adequate calcium intake; investigate malabsorption or other causes.",
+    "disposition": "GP review within 1–2 weeks for results; refer to endocrinology for severe, atypical or refractory disease."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Paget's disease of bone",
+    "features": "Localised bone pain, warmth, enlargement or bowing in an older adult.",
+    "discriminator": "Focal bone enlargement with raised ALP and usually normal calcium.",
+    "tests": "ALP and X-ray of the affected bone; bone scan to map extent if indicated.",
+    "expected": "Raised ALP and characteristic mixed lytic and sclerotic change with bone enlargement.",
+    "management": "Specialist-directed bisphosphonate treatment for symptomatic active disease; correct vitamin D or calcium deficiency first.",
+    "disposition": "Refer to endocrinology or a metabolic bone service; GP review results within 1–2 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hyperparathyroidism",
+    "features": "Bone pain or fragility fracture, sometimes with kidney stones or constipation.",
+    "discriminator": "Hypercalcaemia with PTH that is elevated or not appropriately suppressed.",
+    "tests": "Repeat albumin-adjusted calcium and PTH, creatinine and phosphate.",
+    "expected": "Elevated calcium with inappropriately normal or elevated PTH; phosphate may be low.",
+    "management": "Maintain hydration and assess medications; arrange specialist assessment for definitive treatment.",
+    "disposition": "Endocrinology referral; ED for severe symptoms, confusion or marked hypercalcaemia."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Renal osteodystrophy",
+    "features": "Bone pain, weakness or fractures in advanced chronic kidney disease.",
+    "discriminator": "Established advanced kidney disease with disordered calcium, phosphate or PTH.",
+    "tests": "Creatinine and eGFR, calcium, phosphate, ALP and PTH.",
+    "expected": "Reduced eGFR with abnormalities of phosphate, calcium, ALP or PTH.",
+    "management": "Nephrology-directed management of CKD-related mineral and bone disorder; avoid starting bone-active drugs without renal assessment.",
+    "disposition": "Refer to nephrology; expedite for fracture or severe biochemical abnormalities."
+   },
+   {
+    "tier": "rare",
+    "condition": "Sickle cell crisis",
+    "features": "Acute severe bone or limb pain in a person with sickle cell disease.",
+    "discriminator": "Known sickle cell disease with an acute vaso-occlusive pain episode; fever also raises concern for infection.",
+    "tests": "FBC, reticulocytes and haemolysis markers; cultures if febrile.",
+    "expected": "Anaemia with reticulocytosis and biochemical evidence of haemolysis; baseline values may vary.",
+    "management": "Prompt analgesia, hydration assessment and treatment according to the patient's haematology plan; assess for infection and acute chest syndrome.",
+    "disposition": "ED for severe pain, fever, breathlessness or inability to manage at home; involve haematology urgently."
+   },
+   {
+    "tier": "rare",
+    "condition": "Gaucher disease",
+    "features": "Bone pain or crises with splenomegaly, anaemia or thrombocytopenia.",
+    "discriminator": "Bone symptoms plus unexplained splenomegaly and cytopenias, particularly with a relevant family history.",
+    "tests": "FBC and specialist-arranged glucocerebrosidase enzyme testing and genetic testing.",
+    "expected": "Cytopenias and reduced enzyme activity with supportive genetic findings.",
+    "management": "Specialist-directed disease-specific therapy and assessment of skeletal complications.",
+    "disposition": "Refer to haematology or a metabolic genetics service."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Bone metastases",
+    "features": "Progressive focal bone pain, often at rest or at night, sometimes with a known primary cancer.",
+    "discriminator": "New focal bone pain in a person with current or previous cancer.",
+    "tests": "X-ray of the site; MRI or CT and staging imaging as directed by the cancer team.",
+    "expected": "Lytic, sclerotic or mixed lesions; MRI may show marrow replacement.",
+    "management": "Provide analgesia, protect an at-risk limb and arrange cancer-directed assessment.",
+    "disposition": "Urgent oncology referral; ED for suspected fracture, cord compression or uncontrolled pain."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Multiple myeloma",
+    "features": "Persistent back or rib pain, fatigue, recurrent infections or fragility fracture.",
+    "discriminator": "Bone pain with anaemia, kidney impairment, hypercalcaemia or a monoclonal protein.",
+    "tests": "FBC, creatinine, calcium, serum electrophoresis, immunofixation and free light chains; specialist-directed whole-body imaging.",
+    "expected": "Monoclonal protein or abnormal light chains, sometimes with anaemia, renal impairment or lytic lesions.",
+    "management": "Avoid dehydration and nephrotoxins where possible; arrange urgent haematology assessment.",
+    "disposition": "Urgent haematology referral; ED for cord compression, severe hypercalcaemia, acute kidney injury or fracture."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Osteomyelitis",
+    "features": "Focal bone pain and tenderness, sometimes with swelling, warmth or fever.",
+    "discriminator": "Focal pain with a recent bloodstream or contiguous infection, surgery or injecting drug use; fever may be absent.",
+    "tests": "CRP, ESR and blood cultures; X-ray and usually MRI; bone samples as directed by specialists.",
+    "expected": "Raised inflammatory markers, positive cultures or MRI marrow changes consistent with infection.",
+    "management": "Arrange urgent hospital assessment for cultures, imaging and specialist-directed antibiotics; do not delay antibiotics in sepsis.",
+    "disposition": "Same-day ED assessment, especially with fever, systemic illness or inability to bear weight."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Primary bone tumour",
+    "features": "Progressive focal pain or a growing mass, sometimes with night pain.",
+    "discriminator": "Persistent focal bone pain or swelling in a child or adolescent, or an aggressive lesion at any age.",
+    "tests": "X-ray of the entire affected bone; MRI and biopsy planning through a sarcoma service.",
+    "expected": "An aggressive destructive lesion, periosteal reaction or associated soft-tissue mass.",
+    "management": "Protect against fracture and refer before biopsy or attempted excision.",
+    "disposition": "Urgent referral to an orthopaedic oncology or sarcoma service; ED for suspected fracture."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Leukaemia",
+    "features": "Bone pain with fatigue, fever, bruising, pallor or lymphadenopathy.",
+    "discriminator": "Bone pain accompanied by unexplained cytopenias or circulating blasts.",
+    "tests": "Urgent FBC and blood film; bone marrow examination through haematology.",
+    "expected": "Cytopenias or blasts may be present; a normal initial FBC does not exclude leukaemia.",
+    "management": "Urgent haematology assessment; treat fever or sepsis as an emergency.",
+    "disposition": "Same-day haematology advice for concerning results or high suspicion; ED if febrile or unwell."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Spinal cord compression",
+    "features": "Progressive spinal pain with limb weakness, sensory change or bladder or bowel dysfunction.",
+    "discriminator": "New neurological symptoms with spinal pain, especially in a person with cancer.",
+    "tests": "Emergency MRI of the spine through the hospital team.",
+    "expected": "Epidural or vertebral lesion compressing the cord or cauda equina.",
+    "management": "Emergency transfer, spinal precautions as clinically indicated and immediate specialist-directed treatment.",
+    "disposition": "Call 000 or arrange immediate ED transfer; do not delay for outpatient imaging."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Fibromyalgia",
+    "features": "Widespread pain with fatigue, unrefreshing sleep and cognitive symptoms.",
+    "discriminator": "Widespread soft-tissue pain rather than a progressive focal bone lesion.",
+    "tests": "Clinical diagnosis – no routine investigations required; targeted tests if another diagnosis is suspected.",
+    "expected": "No specific diagnostic laboratory or imaging finding.",
+    "management": "Explain the diagnosis, support sleep and graded activity, and offer psychological pain-management strategies.",
+    "disposition": "GP review in 2–4 weeks; reassess if focal or systemic red flags develop."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypothyroidism",
+    "features": "Diffuse muscle aching or weakness with fatigue, cold intolerance or constipation.",
+    "discriminator": "Generalised symptoms of thyroid dysfunction rather than a discrete bony lesion.",
+    "tests": "TSH and free T4.",
+    "expected": "Elevated TSH with low free T4 in primary overt hypothyroidism.",
+    "management": "Confirm the diagnosis and start individualised thyroid hormone replacement when indicated.",
+    "disposition": "GP review of results within 1–2 weeks; seek endocrine advice for complex cases."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "cholecalciferol",
+    "dose": "1000 international units",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Individualise; more intensive replacement may be needed for severe deficiency.",
+    "adverse": "Hypercalcaemia with excessive dosing.",
+    "contraindications": "Hypercalcaemia or vitamin D toxicity.",
+    "monitoring": "Calcium and 25-hydroxyvitamin D, particularly after replacement or if toxicity risk.",
+    "source": "Therapeutic Guidelines: Bone and Metabolism"
+   },
+   {
+    "drug": "zoledronic acid",
+    "dose": "5 mg",
+    "route": "intravenous",
+    "frequency": "once",
+    "duration": "Single infusion for symptomatic Paget's disease, specialist directed.",
+    "adverse": "Acute-phase reaction, hypocalcaemia, renal impairment and rare osteonecrosis of the jaw.",
+    "contraindications": "Hypocalcaemia, severe renal impairment and pregnancy.",
+    "monitoring": "Check renal function, calcium and vitamin D before treatment; follow ALP and clinical response.",
+    "source": "Australian Medicines Handbook: Bisphosphonates"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for new limb weakness, saddle numbness or bladder or bowel dysfunction with spinal pain.",
+    "Attend ED immediately for suspected fracture, inability to bear weight, severe illness with fever, confusion or uncontrolled pain."
+   ],
+   "amber": [
+    "Seek urgent review for progressive focal pain, a new lump, persistent night pain, unexplained weight loss or fever.",
+    "A normal X-ray does not exclude early malignancy or bone infection; return if symptoms persist or worsen."
+   ],
+   "green": [
+    "Arrange review of investigations within 1 week, or sooner if results or symptoms are concerning.",
+    "Use gentle activity and protect a painful bone from impact while fracture risk is being assessed."
+   ]
+  },
+  "pearls": [
+   "Localise pain to bone, joint or soft tissue before selecting investigations.",
+   "A normal X-ray or ALP does not exclude myeloma, metastasis or early osteomyelitis.",
+   "Bone scans can be insensitive for myeloma; use specialist-directed imaging.",
+   "Do not biopsy a suspected primary bone tumour outside a planned sarcoma pathway."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Osteomyelitis, leukaemia, primary bone tumour",
+    "clue": "Persistent focal pain, limp, fever or inability to bear weight warrants prompt assessment."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Primary bone tumour, osteomyelitis",
+    "clue": "Investigate persistent focal pain or a growing mass; ask about recent training and possible fracture."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Multiple myeloma, bone metastases, Paget's disease of bone",
+    "clue": "New focal or spinal pain requires assessment for malignancy and fragility fracture."
+   },
+   {
+    "variant": "Injecting drug use",
+    "ddx": "Osteomyelitis, spinal cord compression",
+    "clue": "Focal bone or spinal pain, particularly with fever or neurological symptoms, needs urgent infection assessment."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Vitamin D deficiency / osteomalacia, osteomyelitis",
+    "clue": "Ask about nutrition, sun exposure and tuberculosis exposure where relevant; offer a qualified interpreter."
+   }
+  ]
+ }
 }

@@ -1,0 +1,192 @@
+import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useRouterState } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { supabase } from "@/integrations/supabase/client";
+import { getPictureOverrides } from "@/lib/guidePictures.functions";
+import { useIsOwner, useIsOwnerOnly } from "@/lib/owner";
+import { imageKey, svgKey, isPictureSize, uploadProblem } from "@/lib/pictureKeys";
+import { PictureForm } from "./PictureEditor";
+import { DrawCanvas } from "./DrawCanvas";
+
+type Ov = { key: string; action: "hide" | "replace"; caption: string | null; url: string | null };
+type El = HTMLElement | SVGSVGElement;
+type Pic = { el: El; key: string; src: string | null };
+type Mode = "edit" | "upload" | "draw" | "build" | null;
+
+const SKIP = "nav,header,[data-picture-tools],[data-no-picture-tools],button,a[role=button]";
+/** The key a picture had before any replacement, so changes stay attached to the original. */
+function keyOf(el: Element): string | null {
+  const saved = (el as El).dataset["picKey"]; if (saved) return saved;
+  if (el instanceof HTMLImageElement) return el.currentSrc || el.src ? imageKey(el.getAttribute("src") ?? el.src) : null;
+  if (el instanceof SVGSVGElement) return svgKey(el.outerHTML);
+  return null;
+}
+function pictures(): El[] {
+  const out: El[] = [];
+  document.querySelectorAll<El>("main img, main svg, article img, article svg, .guide-html img, .guide-html svg, img[data-pic-key]").forEach((el) => {
+    if (el.closest(SKIP) || (el instanceof SVGSVGElement && el.parentElement?.closest("svg"))) return;
+    if (el instanceof SVGSVGElement && !(el.classList.contains("diagram") || el.closest("figure") || el.getBoundingClientRect().width >= 160)) return;
+    if (!out.includes(el)) out.push(el);
+  });
+  return out;
+}
+
+/** Owner/editor tools on every picture (edit, upload, draw, build by Lovable, delete) plus applying saved changes for all readers. */
+export function PictureTools() {
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  const editor = useIsOwner(); const owner = useIsOwnerOnly();
+  const fetchOv = useServerFn(getPictureOverrides);
+  const qc = useQueryClient();
+  const ovKey = useMemo(() => ["picture-overrides", path], [path]);
+  const ov = useQuery({ queryKey: ovKey, queryFn: () => fetchOv({ data: { page: path } }) as Promise<Ov[]>, staleTime: 300_000 });
+  const [hover, setHover] = useState<Pic | null>(null);
+  const [rect, setRect] = useState<DOMRect | null>(null);
+  const [active, setActive] = useState<Pic | null>(null);
+  const [mode, setMode] = useState<Mode>(null);
+  const [tick, setTick] = useState(0);
+
+  // Re-apply when the page content changes (pages load their text after the first render).
+  useEffect(() => {
+    let t: ReturnType<typeof setTimeout> | undefined;
+    const mo = new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => setTick((n) => n + 1), 250); });
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => { mo.disconnect(); clearTimeout(t); };
+  }, []);
+
+  useEffect(() => {
+    const list = ov.data ?? []; if (!list.length) return;
+    for (const el of pictures()) {
+      const key = keyOf(el); const o = key ? list.find((x) => x.key === key) : undefined; if (!o || !key) continue;
+      el.dataset["picKey"] = key;
+      if (o.action === "hide") { el.dataset["picHidden"] = "1"; el.style.display = editor ? "" : "none"; el.style.opacity = editor ? "0.3" : ""; continue; }
+      if (o.url) {
+        if (el instanceof HTMLImageElement) { if (el.getAttribute("src") !== o.url) { el.dataset["origSrc"] ??= el.getAttribute("src") ?? ""; el.removeAttribute("srcset"); el.src = o.url; } }
+        else if (!el.nextElementSibling?.matches?.(`img[data-pic-key="${CSS.escape(key)}"]`)) {
+          const img = document.createElement("img"); img.src = o.url; img.alt = o.caption ?? "Picture"; img.dataset["picKey"] = key; img.className = "h-auto max-w-full"; el.style.display = "none"; el.after(img);
+        }
+      }
+      const cap = el.closest("figure")?.querySelector("figcaption"); if (o.caption && cap && cap.textContent !== o.caption) cap.textContent = o.caption;
+    }
+  }, [ov.data, tick, editor]);
+
+  // Floating toolbar for owner/editors.
+  useEffect(() => {
+    if (!editor) return;
+    const over = (e: MouseEvent) => {
+      const t = e.target as Element | null; if (!t || t.closest("[data-picture-tools]")) return;
+      let top = t.closest("img,svg") as El | null;
+      while (top instanceof SVGElement && top.parentElement?.closest("svg")) top = top.parentElement.closest("svg");
+      if (!top || !pictures().includes(top)) return;
+      const r = top.getBoundingClientRect(); if (!isPictureSize(r.width, r.height)) return;
+      const key = keyOf(top); if (!key) return;
+      setHover({ el: top, key, src: top instanceof HTMLImageElement ? top.src : null }); setRect(r);
+    };
+    const reflow = () => setRect((r) => (hover ? hover.el.getBoundingClientRect() : r));
+    document.addEventListener("mouseover", over); window.addEventListener("scroll", reflow, true);
+    return () => { document.removeEventListener("mouseover", over); window.removeEventListener("scroll", reflow, true); };
+  }, [editor, hover]);
+
+  const current = active ? (ov.data ?? []).find((o) => o.key === active.key) : undefined;
+  const upsert = useMutation({
+    mutationFn: async (row: { action: "hide" | "replace"; object_path?: string | null; caption?: string | null; key: string }) => {
+      const { data: u } = await supabase.auth.getUser();
+      const { error } = await supabase.from("picture_overrides").upsert({ page_path: path, picture_key: row.key, action: row.action, object_path: row.object_path ?? null, caption: row.caption ?? null, updated_by: u.user?.id ?? "", updated_at: new Date().toISOString() }, { onConflict: "page_path,picture_key" });
+      if (error) throw error;
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ovKey }),
+  });
+  const restore = useMutation({
+    mutationFn: async (key: string) => { const { error } = await supabase.from("picture_overrides").delete().eq("page_path", path).eq("picture_key", key); if (error) throw error; },
+    onSuccess: (_d, key) => {
+      for (const el of pictures()) if (el.dataset["picKey"] === key) {
+        if (el instanceof HTMLImageElement && el.dataset["origSrc"] !== undefined) { el.src = el.dataset["origSrc"]; delete el.dataset["origSrc"]; }
+        else if (el instanceof HTMLImageElement && !el.dataset["origSrc"] && el.previousElementSibling instanceof SVGSVGElement) { el.previousElementSibling.style.display = ""; el.remove(); }
+        el.style.display = ""; el.style.opacity = ""; delete el.dataset["picHidden"];
+      }
+      qc.invalidateQueries({ queryKey: ovKey });
+    },
+  });
+  const uploadBlob = async (blob: Blob, ext: string) => {
+    const path2 = `teaching/${crypto.randomUUID()}.${ext}`;
+    const { error } = await supabase.storage.from("guide-pictures").upload(path2, blob, { contentType: blob.type || "image/png" });
+    if (error) throw error; return path2;
+  };
+  const replaceWith = useMutation({
+    mutationFn: async ({ blob, ext }: { blob: Blob; ext: string }) => {
+      if (!active) return; const p = await uploadBlob(blob, ext);
+      await upsert.mutateAsync({ key: active.key, action: "replace", object_path: p, caption: current?.caption ?? null });
+    },
+    onSuccess: () => setMode(null),
+  });
+
+  if (!editor) return null;
+  const open = (m: Mode) => { if (hover) { setActive(hover); setMode(m); } };
+  const btn = "rounded bg-white/95 px-1.5 py-0.5 text-xs font-semibold text-slate-900 shadow hover:bg-white";
+  const isHidden = hover ? (ov.data ?? []).some((o) => o.key === hover.key && o.action === "hide") : false;
+  const isChanged = hover ? (ov.data ?? []).some((o) => o.key === hover.key) : false;
+  return createPortal(<>
+    {hover && rect && !mode && (
+      <div data-picture-tools className="no-print fixed z-[60] flex flex-wrap gap-1 rounded-md bg-slate-900/80 p-1" style={{ top: Math.max(4, rect.top + 4), left: Math.max(4, rect.left + 4), maxWidth: Math.max(180, rect.width - 8) }}
+        onMouseLeave={(e) => { if (!hover.el.contains(e.relatedTarget as Node)) setHover(null); }}>
+        <button type="button" className={btn} onClick={() => open("edit")}>✎ Edit</button>
+        <button type="button" className={btn} onClick={() => open("upload")}>⬆ Upload</button>
+        <button type="button" className={btn} onClick={() => open("draw")}>✏️ Draw</button>
+        <button type="button" className={btn} onClick={() => open("build")}>✨ Build by Lovable</button>
+        {owner && !isHidden && <button type="button" className={`${btn} text-primary`} onClick={() => { if (confirm("Delete this picture for readers? You can restore it later.")) upsert.mutate({ key: hover.key, action: "hide" }); }}>🗑 Delete</button>}
+        {isChanged && (owner || !isHidden) && <button type="button" className={btn} onClick={() => { if (confirm(isHidden ? "Restore this picture?" : "Go back to the original picture?")) restore.mutate(hover.key); }}>↺ {isHidden ? "Restore" : "Original"}</button>}
+      </div>
+    )}
+    {active && mode && (
+      <div data-picture-tools role="dialog" aria-label="Picture tools" className="no-print fixed inset-0 z-[70] flex items-start justify-center overflow-auto bg-black/60 p-4" onClick={() => setMode(null)}>
+        <div className="w-full max-w-4xl rounded-lg bg-background p-4 shadow-xl" onClick={(e) => e.stopPropagation()}>
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <h2 className="font-display text-lg font-bold">{mode === "edit" ? "Edit picture" : mode === "upload" ? "Upload a new picture" : mode === "draw" ? "Draw or label the picture" : "Build by Lovable"}</h2>
+            <button type="button" aria-label="Close" className="text-2xl" onClick={() => setMode(null)}>×</button>
+          </div>
+          {mode === "edit" && <EditPanel url={active.src ?? `${path}#${active.key}`} page={path} onDraw={() => setMode("draw")} />}
+          {mode === "upload" && <UploadPanel busy={replaceWith.isPending} onFile={(f) => replaceWith.mutate({ blob: f, ext: f.type === "image/png" ? "png" : f.type === "image/webp" ? "webp" : "jpg" })} />}
+          {mode === "draw" && <DrawCanvas busy={replaceWith.isPending} onClose={() => setMode(null)} onSave={(b) => replaceWith.mutate({ blob: b, ext: "png" })}
+            background={active.el instanceof HTMLImageElement ? active.el.src : `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(active.el))}`} />}
+          {mode === "build" && <BuildPanel url={active.src ?? `${path}#${active.key}`} page={path} onDone={() => setMode(null)} />}
+          {(upsert.error || replaceWith.error) && <p role="alert" className="mt-2 text-sm text-destructive">Could not save the picture. Please try again.</p>}
+        </div>
+      </div>
+    )}
+  </>, document.body);
+}
+
+function EditPanel({ url, page, onDraw }: { url: string; page: string; onDraw: () => void }) {
+  return (<div className="space-y-3 text-sm">
+    <p>To change the picture yourself, <button type="button" onClick={onDraw} className="font-semibold text-primary underline">draw, label or mark it up</button>, or use ⬆ Upload to swap it. Or leave instructions below for the next update.</p>
+    <PictureForm url={url} page={page} />
+  </div>);
+}
+function UploadPanel({ onFile, busy }: { onFile: (f: File) => void; busy: boolean }) {
+  const [err, setErr] = useState("");
+  return (<div className="space-y-2 text-sm">
+    <p>Choose a PNG, JPEG or WebP picture (up to 10 MB), or drag one here. It replaces this picture for all readers; ↺ Original brings the old one back.</p>
+    <label className="block cursor-pointer rounded-md border-2 border-dashed p-6 text-center" onDragOver={(e) => e.preventDefault()}
+      onDrop={(e) => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) { const p = uploadProblem(f.type, f.size); setErr(p ?? ""); if (!p) onFile(f); } }}>
+      {busy ? "Uploading…" : "Click to choose a picture, or drop it here"}
+      <input type="file" accept="image/png,image/jpeg,image/webp" className="sr-only" aria-label="Choose picture"
+        onChange={(e) => { const f = e.target.files?.[0]; if (f) { const p = uploadProblem(f.type, f.size); setErr(p ?? ""); if (!p) onFile(f); } }} />
+    </label>
+    {err && <p role="alert" className="text-destructive">{err}</p>}
+  </div>);
+}
+function BuildPanel({ url, page, onDone }: { url: string; page: string; onDone: () => void }) {
+  const [text, setText] = useState("");
+  const add = useMutation({
+    mutationFn: async () => { const { error } = await supabase.from("picture_edit_requests").insert({ picture_url: url, page_path: page, aspects: ["build-by-lovable"], instruction: text.trim() }); if (error) throw error; },
+    onSuccess: onDone,
+  });
+  return (<div className="space-y-2 text-sm">
+    <p>Describe the picture you want: what it shows, the style (for example realistic book-style painting), labels, arrows and colours. Lovable builds it at the next update; the app itself makes no AI calls. Your request is listed under Picture change requests on the owner page.</p>
+    <textarea value={text} onChange={(e) => setText(e.target.value)} rows={6} maxLength={4000} className="w-full rounded border bg-background p-2" aria-label="Picture description"
+      placeholder="e.g. Side view of the great toe nail, realistic painted style, label A lateral nail fold, B granulation tissue, dashed line for the 3 mm wedge." />
+    <button type="button" disabled={text.trim().length < 5 || add.isPending} onClick={() => add.mutate()} className="rounded bg-primary px-3 py-1 font-semibold text-primary-foreground disabled:opacity-50">Send to Lovable</button>
+    {add.isError && <p role="alert" className="text-destructive">Could not save. Please try again.</p>}
+  </div>);
+}

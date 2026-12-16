@@ -8,7 +8,7 @@ export const Route = createFileRoute("/privacy")({
 function Privacy() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-10">
-      <Link to="/" className="text-sm underline">← Home</Link>
+      <Link to="/atlas" className="text-sm underline">← Home</Link>
       <h1 className="mt-4 font-display text-4xl font-bold text-navy">Privacy policy</h1>
       <div className="mt-6 space-y-4 text-base">
         <p>GP Atlas is published by Vita Clinical Education. This policy explains what information we collect and how we use it, consistent with the Australian Privacy Principles.</p>

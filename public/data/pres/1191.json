@@ -405,6 +405,34 @@
   {
    "group": "High-Voltage Electrical Victims",
    "advice": "Surface burn % grossly underestimates massive deep skeletal muscle necrosis. High risk of rhabdomyolysis and life-threatening hyperkalemia. Target urine output at 1.5-2.0 mL/kg/h with alkalization (sodium bicarbonate IV) until urine is crystal clear of myoglobin."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Their thin skin and large surface area relative to body weight increase the risks of deep burns, hypothermia and fluid loss; cool the burn while keeping the rest of the infant warm. Seek early paediatric burns advice and assess for possible non-accidental injury when the history or pattern is concerning."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer a private conversation and explain the limits of confidentiality when assessing how the fire or explosion occurred, including possible self-harm or violence. Involve the adolescent in decisions and assess their capacity to consent, alongside applicable parental consent requirements."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer involvement of an Aboriginal and Torres Strait Islander health worker and the patient’s chosen family or support people. Discuss transfer and follow-up plans in a culturally safe way, recognising that care away from Country and family may create practical and cultural difficulties."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter to explain burn care, inhalation injury warning signs and transfer or follow-up; do not rely on children to interpret. Ask sensitively about the circumstances of the fire, recognising that previous trauma may affect the assessment."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Cool the burn under cool running water for 20 minutes while preventing hypothermia, and contact the regional burns service early for advice and retrieval planning. Smoke exposure, facial burns or breathing difficulty warrant urgent assessment and discussion of airway management before transport."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt communication and assessment to the person’s needs, and ask about their usual sensation, mobility and function because these may affect recognition of injury and rehabilitation. Obtain consent from the patient wherever possible and involve a chosen support person without assuming they are the decision-maker."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient’s name and pronouns and avoid assumptions about anatomy or relationships when assessing burns. For sensitive examinations, including genital burns, explain the reason for examination, obtain consent and offer a choice of clinician where practicable."
   }
  ],
  "patientEducation": [
@@ -744,6 +772,414 @@
   {
    "variant": "Circumferential Full-Thickness Extremity Burn with Limb Threat",
    "ruleOut": "Doppler pulse auscultation, compartment pressure manometry (>30 mmHg); rule out irreversible neurovascular ischemia via escharotomy."
+  },
+  {
+   "variant": "Infant or child",
+   "ddx": "Thermal flame / flash burn or scald burn",
+   "clue": "Thin skin and greater surface-area-to-weight ratio increase deep-burn and hypothermia risk; use an age-adjusted Lund–Browder chart and seek early paediatric burns advice.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy",
+   "ddx": "Carbon monoxide poisoning",
+   "clue": "Fetal exposure can be significant even when maternal symptoms are mild; give high-concentration oxygen and arrange urgent ED, obstetric and toxicology assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Thermal flame / flash burn or scald burn, Traumatic brain injury",
+   "clue": "Frailty, anticoagulants and comorbidities can increase risk after relatively modest burns or falls; use a lower threshold for ED assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Occupation involving electrical or chemical work",
+   "ddx": "High-voltage electrical burn, Chemical explosion / corrosive burn, including hydrofluoric acid exposure, Methemoglobinaemia following industrial chemical exposure",
+   "clue": "Identify the voltage or substance and obtain the safety data sheet; ensure scene safety and contact the Poisons Information Centre when appropriate.",
+   "kind": "age-sex"
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Was the fire in an enclosed space, and have you developed hoarseness, throat tightness or noisy breathing?",
+    "answers": [
+     {
+      "answer": "Yes, especially progressive voice change or stridor",
+      "pointsTo": "Smoke inhalation injury with airway oedema",
+      "why": "Upper-airway swelling can progress during transfer."
+     }
+    ]
+   },
+   {
+    "q": "After the smoke exposure, did you develop headache, nausea, confusion or collapse?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Carbon monoxide poisoning; systemic cyanide toxicity",
+      "why": "Both can occur after enclosed-space fires; pulse oximetry alone cannot exclude carbon monoxide poisoning."
+     }
+    ]
+   },
+   {
+    "q": "Were you close to the explosion, and are you breathless, coughing blood or having hearing trouble?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Primary blast barotrauma",
+      "why": "Overpressure can injure the lungs and ears even without visible burns."
+     }
+    ]
+   },
+   {
+    "q": "Was there contact with high-voltage electricity, a damaged power line or electrical equipment?",
+    "answers": [
+     {
+      "answer": "Yes, especially with deep muscle pain or dark urine",
+      "pointsTo": "High-voltage electrical burn",
+      "why": "Small skin injuries can conceal extensive muscle damage."
+     }
+    ]
+   },
+   {
+    "q": "Is a burn tight all the way around a limb or chest, with worsening pain, numbness or restricted breathing?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Circumferential eschar with vascular or ventilatory compromise",
+      "why": "Rigid deep burns can restrict perfusion or chest expansion."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Blood gas with co-oximetry and lactate",
+    "why": "Assess suspected smoke-related carbon monoxide exposure and metabolic acidosis.",
+    "positive": "Elevated carboxyhaemoglobin supports carbon monoxide exposure; marked lactate elevation supports possible cyanide toxicity but is not specific.",
+    "changes": "Continue high-concentration oxygen and urgent transfer; consider hydroxocobalamin for strongly suspected severe cyanide toxicity without delaying treatment for results."
+   },
+   {
+    "test": "Chest X-ray",
+    "why": "Assess respiratory symptoms after blast or smoke exposure.",
+    "positive": "Pulmonary infiltrates, pneumothorax or haemothorax.",
+    "changes": "Guides trauma management; do not delay decompression of a clinically suspected tension pneumothorax for imaging."
+   },
+   {
+    "test": "ECG and cardiac monitoring",
+    "why": "Assess high-voltage electrical injury or significant cardiac trauma.",
+    "positive": "New arrhythmia, conduction abnormality or ischaemic change.",
+    "changes": "Requires monitored emergency assessment and treatment."
+   },
+   {
+    "test": "Creatine kinase, electrolytes, creatinine and urinalysis",
+    "why": "Assess suspected electrical or crush-related muscle injury.",
+    "positive": "Raised creatine kinase, hyperkalaemia, rising creatinine or urine positive for blood with few red cells suggests rhabdomyolysis.",
+    "changes": "Guides monitored fluids and treatment of electrolyte or kidney complications."
+   },
+   {
+    "test": "Ionised calcium, magnesium and ECG",
+    "why": "Assess suspected systemic hydrofluoric acid exposure.",
+    "positive": "Low ionised calcium or magnesium, QT prolongation or arrhythmia.",
+    "changes": "Urgent specialist-directed calcium treatment and cardiac monitoring."
+   },
+   {
+    "test": "Otoscopy and audiometry",
+    "why": "Assess hearing symptoms after an explosion.",
+    "positive": "Tympanic membrane perforation or hearing deficit.",
+    "changes": "Keep the ear dry and arrange audiology or ENT follow-up; urgent ENT assessment for sudden sensorineural hearing loss."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Thermal flame / flash burn or scald burn",
+    "features": "Flame, radiant heat, hot liquid or steam causes a painful burn; blistering indicates at least partial-thickness injury.",
+    "discriminator": "Waxy, leathery, non-blanching skin with reduced sensation suggests a deeper burn.",
+    "tests": "Clinical diagnosis – no routine investigations required for an isolated minor burn; map partial- and full-thickness injury using a Lund–Browder chart.",
+    "expected": "Blistered or deeper areas are included in TBSA; isolated superficial erythema is excluded.",
+    "management": "Cool under running water for 20 minutes, including up to 3 hours after injury, while keeping the rest of the patient warm; cover loosely with clean plastic film. For an adult, paracetamol 1 g orally every 6 hours as needed, maximum 4 g daily.",
+    "disposition": "Call 000 for major burns. Consult the burns service urgently for deep burns, special sites or burns meeting local referral criteria; review a suitable minor burn within 48 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Smoke inhalation injury with airway oedema or tracheobronchial sloughing",
+    "features": "Enclosed-space smoke exposure with progressive hoarseness, throat swelling, stridor or carbonaceous sputum.",
+    "discriminator": "Progressive voice change or stridor signals possible upper-airway obstruction; soot alone does not establish its severity.",
+    "tests": "Experienced airway assessment; specialist nasendoscopy or bronchoscopy when appropriate.",
+    "expected": "Airway oedema or mucosal injury; bronchoscopic sloughing may obstruct the lower airway.",
+    "management": "Give high-concentration oxygen and arrange immediate expert airway assessment; prepare for early intubation when obstruction is evolving.",
+    "disposition": "Call 000 and arrange immediate ED and burns/airway team transfer."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Carbon monoxide poisoning",
+    "features": "Headache, nausea, confusion or collapse after smoke exposure, sometimes with little visible injury.",
+    "discriminator": "A normal conventional pulse oximeter reading does not exclude poisoning.",
+    "tests": "Blood gas with co-oximetry for carboxyhaemoglobin.",
+    "expected": "Elevated carboxyhaemoglobin supports exposure; a lower level after oxygen or elapsed time does not exclude it.",
+    "management": "Remove from exposure and give high-concentration oxygen via a non-rebreather mask; seek toxicology advice about hyperbaric oxygen when indicated.",
+    "disposition": "Immediate ED transfer; call 000 for symptoms, significant exposure or impaired consciousness."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Systemic cyanide toxicity",
+    "features": "Collapse, altered consciousness or shock after an enclosed-space fire involving smoke, particularly from synthetic materials.",
+    "discriminator": "Severe metabolic acidosis and elevated lactate out of proportion to the apparent injury raise suspicion but are not diagnostic alone.",
+    "tests": "Blood gas and lactate; collect before antidote if feasible without delaying treatment.",
+    "expected": "Marked lactic metabolic acidosis.",
+    "management": "Give high-concentration oxygen and, for strongly suspected life-threatening toxicity, hydroxocobalamin 5 g IV over 15 minutes in adults in consultation with emergency or toxicology services.",
+    "disposition": "Call 000 for immediate resuscitation and ED transfer."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Primary blast barotrauma",
+    "features": "After an explosion, breathlessness, haemoptysis, hearing loss, tinnitus or ear pain; severe overpressure can cause immediate respiratory collapse.",
+    "discriminator": "Blast lung or acoustic injury can occur without visible burns; flash-bang exposure can cause acoustic trauma.",
+    "tests": "Chest X-ray for respiratory symptoms and otoscopy for ear symptoms.",
+    "expected": "Pulmonary infiltrates or pneumothorax; tympanic membrane perforation may be present, but an intact membrane does not exclude blast lung.",
+    "management": "Give oxygen for respiratory compromise; if tension pneumothorax is clinically suspected, trained clinicians decompress immediately without awaiting imaging. Keep a perforated ear dry.",
+    "disposition": "Call 000 for respiratory symptoms or significant blast exposure; arrange audiology and ENT review for persistent hearing symptoms, urgently for sudden sensorineural loss."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Secondary and tertiary blast injury",
+    "features": "Penetrating fragments or blunt injury after displacement, structural collapse or impact.",
+    "discriminator": "A small fragment wound can conceal deep penetration; inspect the back and other concealed areas.",
+    "tests": "Trauma assessment with focused ultrasound and site-directed imaging in ED.",
+    "expected": "Free intraperitoneal fluid, fracture or retained foreign body may be demonstrated.",
+    "management": "Control major bleeding with direct pressure or a tourniquet when indicated; leave deeply embedded objects in place and immobilise suspected fractures.",
+    "disposition": "Call 000 for penetrating torso injury, major bleeding, suspected fracture or significant blunt trauma; immediate trauma-centre assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "High-voltage electrical burn",
+    "features": "Electrical contact or arc with small skin lesions, deep muscle pain, weakness or dark urine.",
+    "discriminator": "The surface burn may substantially underestimate deep muscle damage.",
+    "tests": "ECG, cardiac monitoring, creatine kinase, electrolytes, creatinine and urinalysis.",
+    "expected": "Arrhythmia, raised creatine kinase, hyperkalaemia or findings consistent with myoglobinuria may be present.",
+    "management": "Ensure the power source is isolated before contact; start monitored IV fluid resuscitation as directed by the retrieval or burns team and assess repeatedly for compartment syndrome.",
+    "disposition": "Call 000 for immediate ED transfer and burns service consultation."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Chemical explosion / corrosive burn, including hydrofluoric acid exposure",
+    "features": "Chemical splash, contaminated clothing or powder following an industrial explosion; hydrofluoric acid may cause severe pain with initially limited visible injury.",
+    "discriminator": "Identify the chemical from the container or safety data sheet without exposing rescuers.",
+    "tests": "For suspected hydrofluoric acid exposure, ECG and serum ionised calcium and magnesium.",
+    "expected": "Hypocalcaemia, hypomagnesaemia or QT prolongation may indicate systemic toxicity.",
+    "management": "Protect staff, remove contaminated clothing, brush off dry powder and irrigate with copious running water; obtain immediate poisons and burns advice for chemical-specific treatment, including calcium for hydrofluoric acid.",
+    "disposition": "Call 000 for significant exposure or suspected hydrofluoric acid; urgent ED and burns consultation. Poisons Information Centre: 13 11 26."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Blast abdomen",
+    "features": "Abdominal pain, vomiting or distension after blast overpressure, sometimes developing after an initially reassuring assessment.",
+    "discriminator": "Increasing tenderness, guarding or systemic deterioration raises concern for delayed bowel injury or perforation.",
+    "tests": "Serial abdominal examinations and ED-directed CT abdomen/pelvis when stable.",
+    "expected": "Free air, free fluid or bowel/mesenteric injury may be seen; early imaging can be unrevealing.",
+    "management": "Keep nil by mouth, provide IV access and arrange urgent surgical assessment; do not delay transfer for imaging.",
+    "disposition": "Call 000 for significant or worsening abdominal symptoms; immediate ED and surgical review."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Circumferential eschar with vascular or ventilatory compromise",
+    "features": "Deep, rigid burn encircling a limb or chest, with increasing tightness, sensory change or restricted chest expansion.",
+    "discriminator": "Deteriorating perfusion or ventilation requires urgent action; palpable pulses can persist despite evolving compartment syndrome.",
+    "tests": "Serial neurovascular and respiratory examination, including Doppler where available.",
+    "expected": "Diminishing Doppler signals or restricted chest expansion may be found; these can be late signs.",
+    "management": "Remove constricting jewellery, elevate the affected limb and seek immediate burns or surgical advice; escharotomy or fasciotomy may be required by an appropriately trained clinician.",
+    "disposition": "Call 000 for immediate ED transfer and urgent surgical/burns review."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Traumatic brain injury",
+    "features": "Head impact or blast displacement followed by headache, vomiting, amnesia, confusion or reduced consciousness.",
+    "discriminator": "Progressive neurological deficit or falling consciousness suggests potentially serious intracranial injury.",
+    "tests": "Serial neurological assessment and ED-directed CT head when indicated.",
+    "expected": "CT may show intracranial haemorrhage or contusion; concussion can have normal imaging.",
+    "management": "Protect the airway and cervical spine as indicated, prevent hypoxia and arrange trauma assessment.",
+    "disposition": "Call 000 for reduced consciousness, neurological deficit, repeated vomiting or significant head trauma; urgent ED assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Methemoglobinaemia following industrial chemical exposure",
+    "features": "Cyanosis and breathlessness after exposure to an oxidising chemical such as aniline or nitrites.",
+    "discriminator": "Low pulse oximetry that does not improve as expected with oxygen can suggest methaemoglobinaemia.",
+    "tests": "Blood gas with co-oximetry measuring methaemoglobin.",
+    "expected": "Elevated methaemoglobin level.",
+    "management": "Remove from exposure, give high-concentration oxygen and seek urgent toxicology advice about antidote treatment.",
+    "disposition": "Call 000 for immediate ED transfer and monitored assessment."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "oxygen",
+    "dose": "High concentration; non-rebreather mask at approximately 15 L/min",
+    "route": "inhaled",
+    "frequency": "continuous",
+    "duration": "Until emergency team reassessment",
+    "adverse": "Fire hazard near ignition sources",
+    "contraindications": "Do not withhold in suspected serious smoke or toxic gas exposure.",
+    "monitoring": "Airway, respiratory effort and consciousness; standard pulse oximetry may be misleading in carbon monoxide poisoning.",
+    "source": "Australian Resuscitation Council first aid guidance; local emergency protocol"
+   },
+   {
+    "drug": "paracetamol",
+    "dose": "Adult: 1 g; maximum 4 g in 24 hours",
+    "route": "oral",
+    "frequency": "every 6 hours as needed",
+    "duration": "Short term",
+    "adverse": "Liver injury in overdose",
+    "contraindications": "Hypersensitivity; adjust or seek advice in significant liver disease or low body weight.",
+    "monitoring": "Total daily dose, including combination products",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "morphine",
+    "dose": "Adult: 2.5–5 mg, titrated to effect by a clinician",
+    "route": "intravenous",
+    "frequency": "every 5–10 minutes as needed",
+    "duration": "Acute supervised treatment",
+    "adverse": "Respiratory depression, sedation, hypotension and nausea",
+    "contraindications": "Significant respiratory depression without appropriate airway support; hypersensitivity",
+    "monitoring": "Respiratory rate, sedation, oxygenation and blood pressure; resuscitation equipment available",
+    "source": "Australian Medicines Handbook; local emergency analgesia protocol"
+   },
+   {
+    "drug": "hydroxocobalamin",
+    "dose": "Adult: 5 g over 15 minutes",
+    "route": "intravenous",
+    "frequency": "once; further dosing on specialist advice",
+    "duration": "Acute antidote treatment",
+    "adverse": "Transient hypertension, red skin and urine, and interference with some laboratory assays",
+    "contraindications": "Consider previous hypersensitivity, but do not delay treatment of strongly suspected life-threatening poisoning.",
+    "monitoring": "Blood pressure, clinical response and serial lactate; obtain baseline samples first if this does not delay treatment.",
+    "source": "Local toxicology protocol; Australian poisons service"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for breathing difficulty, stridor, progressive hoarseness, confusion, collapse or chest pain after smoke or blast exposure.",
+    "Call 000 for severe bleeding, penetrating torso injury, worsening abdominal pain, or a cold, pale or increasingly numb limb.",
+    "Call 000 for significant electrical injury, suspected hydrofluoric acid exposure or a major burn."
+   ],
+   "amber": [
+    "Seek urgent same-day assessment for spreading redness, fever, increasing burn pain or a dressing that is heavily saturated.",
+    "Seek assessment for new hearing loss, tinnitus, persistent dizziness or ear discharge after a blast.",
+    "Contact the burns service if healing is not progressing or the wound has not healed by 14 days."
+   ],
+   "green": [
+    "For a minor burn, keep the dressing clean and arrange GP or burns clinic review within 48 hours.",
+    "Keep the rest of the body warm during cooling; do not apply ice, butter or toothpaste.",
+    "Return earlier if symptoms worsen or the agreed dressing plan cannot be followed."
+   ]
+  },
+  "pearls": [
+   "Call 000 and begin cABCDE for major burn or blast trauma; do not delay transfer for TBSA calculation or tests.",
+   "Cool the burn with running water for 20 minutes, including up to 3 hours after injury, while preventing hypothermia.",
+   "Exclude superficial erythema from TBSA. Fluid resuscitation thresholds and rates should follow the receiving burns service protocol; titrate to response.",
+   "Conventional pulse oximetry cannot exclude carbon monoxide poisoning. Treat suspected exposure with oxygen while arranging co-oximetry.",
+   "A normal initial chest X-ray, intact tympanic membranes or a small skin burn does not exclude significant occult blast or electrical injury.",
+   "Assess tetanus vaccination and immunoglobulin needs using the Australian Immunisation Handbook and the wound history."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant or child",
+    "ddx": "Thermal flame / flash burn or scald burn",
+    "clue": "Thin skin and greater surface-area-to-weight ratio increase deep-burn and hypothermia risk; use an age-adjusted Lund–Browder chart and seek early paediatric burns advice."
+   },
+   {
+    "variant": "Pregnancy",
+    "ddx": "Carbon monoxide poisoning",
+    "clue": "Fetal exposure can be significant even when maternal symptoms are mild; give high-concentration oxygen and arrange urgent ED, obstetric and toxicology assessment."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Thermal flame / flash burn or scald burn, Traumatic brain injury",
+    "clue": "Frailty, anticoagulants and comorbidities can increase risk after relatively modest burns or falls; use a lower threshold for ED assessment."
+   },
+   {
+    "variant": "Occupation involving electrical or chemical work",
+    "ddx": "High-voltage electrical burn, Chemical explosion / corrosive burn, including hydrofluoric acid exposure, Methemoglobinaemia following industrial chemical exposure",
+    "clue": "Identify the voltage or substance and obtain the safety data sheet; ensure scene safety and contact the Poisons Information Centre when appropriate."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Mechanism",
+    "q": "What ignited or exploded, and was the injury from flame, a flash, hot liquid, a chemical or electrical contact?",
+    "why": "Directs assessment of burn depth, hidden tissue damage and contamination."
+   },
+   {
+    "area": "Timing and course",
+    "q": "When did it happen, and have the pain, breathing or other symptoms changed since then?",
+    "why": "Guides first aid and identifies progressive injury."
+   },
+   {
+    "area": "Smoke exposure",
+    "q": "Were you inside a room, vehicle or other enclosed space, and how long were you exposed to smoke?",
+    "why": "Enclosed exposure raises concern for inhalation and toxic gas injury."
+   },
+   {
+    "area": "Airway",
+    "q": "Has your voice changed, or do you have throat tightness, painful swallowing, noisy breathing or soot in your sputum?",
+    "why": "Identifies possible evolving airway obstruction."
+   },
+   {
+    "area": "Breathing",
+    "q": "Are you short of breath, wheezing, coughing blood or experiencing chest pain?",
+    "why": "Screens for blast lung, pneumothorax and inhalation injury."
+   },
+   {
+    "area": "Toxic gas symptoms",
+    "q": "Did you develop headache, nausea, dizziness, confusion or loss of consciousness; were others affected too?",
+    "why": "Suggests carbon monoxide or other combustion-gas exposure."
+   },
+   {
+    "area": "Blast mechanics",
+    "q": "How close were you to the blast; were you thrown, struck by debris or trapped under anything?",
+    "why": "Identifies overpressure, penetrating, blunt and crush mechanisms."
+   },
+   {
+    "area": "Burn location and function",
+    "q": "Where are the burns, do any go all the way around a limb or chest, and can you move and feel your fingers and toes normally?",
+    "why": "Identifies special-site burns and threatened perfusion or ventilation."
+   },
+   {
+    "area": "Abdomen",
+    "q": "Since the explosion, have you developed abdominal pain, vomiting, bloating or increasing tenderness?",
+    "why": "Screens for potentially delayed blast bowel injury."
+   },
+   {
+    "area": "Head and hearing",
+    "q": "Did you hit your head or lose consciousness, and do you now have headache, memory gaps, tinnitus, hearing loss or vertigo?",
+    "why": "Screens for brain injury and acoustic barotrauma."
+   },
+   {
+    "area": "Electrical or chemical exposure",
+    "q": "Was electrical equipment, a power line, industrial chemical or unidentified powder involved; can the substance or voltage be identified safely?",
+    "why": "Directs decontamination, ECG and chemical-specific assessment."
+   },
+   {
+    "area": "Muscle and urine",
+    "q": "Do you have deep muscle pain, increasing limb tightness, weakness or dark brown urine?",
+    "why": "Suggests deep electrical or crush injury with rhabdomyolysis or compartment syndrome."
+   },
+   {
+    "area": "First aid",
+    "q": "What cooling, washing or dressings have already been applied, for how long, and has any cream or ice been used?",
+    "why": "Determines remaining first-aid needs and potential additional harm."
+   },
+   {
+    "area": "Medical context",
+    "q": "What medicines and medical conditions do you have, including anticoagulants, heart or kidney disease, allergies, tetanus vaccinations and any possibility of pregnancy?",
+    "why": "Changes bleeding risk, resuscitation, analgesia and fetal assessment."
+   }
+  ]
+ }
 }

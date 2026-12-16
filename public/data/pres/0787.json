@@ -351,6 +351,34 @@
   {
    "group": "Pediatrics",
    "advice": "Small children are at high risk for rapid systemic toxicity from Box Jellyfish; require urgent ED transfer."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "A sting may cause severe toxicity in a small infant; arrange urgent medical assessment and call 000 for systemic symptoms or collapse. Take particular care to avoid scalding if hot-water immersion is used."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess a mature adolescent’s capacity to consent to treatment, consistent with local law. Do not delay urgent treatment while seeking a parent or guardian."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Severe envenomation requires urgent hospital assessment, including obstetric assessment when appropriate. Do not withhold indicated antivenom because of pregnancy or breastfeeding."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer an Aboriginal and Torres Strait Islander health worker or interpreter where available, and discuss culturally safe care and transfer away from Country. Do not delay emergency treatment or retrieval."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter to explain first aid, assessment and consent, including asking what treatments have already been applied. Do not delay emergency care while arranging an interpreter."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Call 000 for severe pain, systemic symptoms or collapse, and arrange early retrieval where hospital access is delayed. Give species-appropriate first aid while awaiting help; do not delay transfer to identify the animal."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt communication and assessment to the person’s needs and involve their chosen support person if they wish. If sensation is impaired, have another person check hot-water temperature to reduce burn risk."
   }
  ],
  "patientEducation": [
@@ -619,5 +647,395 @@
    "ask": "Do you use any intravenous drugs or have any recent skin punctures we should be aware of?",
    "why": "Increases risk profile for atypical skin and soft tissue infections and informs tetanus urgency."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Box Jellyfish, Irukandji syndrome",
+   "clue": "A small child can deteriorate rapidly after a significant tropical jellyfish sting; arrange urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Stonefish/Bullrout, Irukandji syndrome, Sea Snake bite",
+   "clue": "Arrange early retrieval when severe symptoms or a high-risk bite occur; give appropriate first aid while awaiting help.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Reef walking, fishing or handling marine animals",
+   "ddx": "Stonefish/Bullrout, Stingray injury, Cone shell sting, Blue-ringed octopus bite",
+   "clue": "Ask whether the animal was stepped on or handled; the mechanism changes first aid.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Was this a puncture, a bite or a tentacle sting, and what animal was seen?",
+    "answers": [
+     {
+      "answer": "Stepped on a spiny fish",
+      "pointsTo": "Stonefish/Bullrout",
+      "why": "A puncture with immediate severe pain suggests fish envenomation."
+     },
+     {
+      "answer": "Jagged wound after stepping in shallow water",
+      "pointsTo": "Stingray injury",
+      "why": "A barb can cause deep mechanical injury as well as venom pain."
+     },
+     {
+      "answer": "Tentacles left a linear welt",
+      "pointsTo": "Blue-bottle sting; Box Jellyfish",
+      "why": "Location, markings and systemic features guide first aid."
+     }
+    ]
+   },
+   {
+    "q": "Did severe pain, sweating or vomiting begin after a seemingly minor sting?",
+    "answers": [
+     {
+      "answer": "Yes, particularly with back or chest pain",
+      "pointsTo": "Irukandji syndrome",
+      "why": "Delayed systemic symptoms can follow a minor initial sting."
+     }
+    ]
+   },
+   {
+    "q": "Is there weakness, difficulty breathing or a possible bite from an octopus, cone shell or sea snake?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Blue-ringed octopus bite; Cone shell sting; Sea Snake bite",
+      "why": "Neurotoxicity or myotoxicity can progress despite an initially small wound."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Timing",
+    "q": "When did the injury occur, and how have pain and other symptoms changed since?",
+    "why": "Identifies immediate and delayed toxicity."
+   },
+   {
+    "area": "Location",
+    "q": "Where in Australia or overseas were you injured, and was it in shallow water, on a reef or on a beach?",
+    "why": "Geography and setting inform likely animals."
+   },
+   {
+    "area": "Mechanism",
+    "q": "Did you step on something, handle an animal, or feel tentacles against your skin?",
+    "why": "Distinguishes puncture, bite and tentacle mechanisms."
+   },
+   {
+    "area": "Animal",
+    "q": "Did you see the animal or safely photograph it, and what did its size and markings look like?",
+    "why": "May help identify the animal without delaying care."
+   },
+   {
+    "area": "Wound",
+    "q": "Where is the injury, and is there a puncture, deep cut, bleeding or visible fragment?",
+    "why": "Identifies structural injury and possible retained material."
+   },
+   {
+    "area": "Pain",
+    "q": "How severe is the pain, where does it spread, and did it start immediately or after a delay?",
+    "why": "Separates severe local injury from delayed systemic pain."
+   },
+   {
+    "area": "Systemic symptoms",
+    "q": "Have you developed sweating, nausea, vomiting, headache, back or chest pain, or a sense of impending doom?",
+    "why": "Screens for Irukandji syndrome."
+   },
+   {
+    "area": "Breathing and circulation",
+    "q": "Have you had wheeze, throat or tongue swelling, faintness, collapse or chest pain?",
+    "why": "Identifies anaphylaxis or serious systemic toxicity."
+   },
+   {
+    "area": "Neurology",
+    "q": "Have you noticed tingling, drooping eyelids, trouble swallowing, weakness or dark urine?",
+    "why": "Screens for neurotoxicity or myotoxicity."
+   },
+   {
+    "area": "First aid",
+    "q": "What has already been applied, including hot water, vinegar, ice or a pressure bandage, and for how long?",
+    "why": "Checks appropriateness and risk of burns."
+   },
+   {
+    "area": "Function",
+    "q": "Can you bear weight or move the affected joint and digits normally?",
+    "why": "Detects potentially significant local tissue injury."
+   },
+   {
+    "area": "Infection",
+    "q": "Since the injury, has redness spread, swelling increased, pus appeared or fever developed?",
+    "why": "Identifies secondary infection and its progression."
+   },
+   {
+    "area": "Risks and medicines",
+    "q": "Do you have diabetes, liver disease, reduced sensation, immune suppression or relevant medicine allergies?",
+    "why": "Changes wound assessment and infection risk."
+   },
+   {
+    "area": "Prevention and access",
+    "q": "When was your last tetanus vaccine, and how quickly can you reach emergency care if symptoms worsen?",
+    "why": "Guides wound prophylaxis and disposition."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "ECG and serial troponin when systemic symptoms suggest cardiac involvement",
+    "why": "Assess for Irukandji-associated myocardial injury.",
+    "positive": "Ischaemic ECG changes, arrhythmia or elevated troponin.",
+    "changes": "Continuous monitoring, ED management and assessment for cardiomyopathy."
+   },
+   {
+    "test": "X-ray of a penetrating wound when a retained fragment or bony injury is suspected",
+    "why": "Detect radiopaque material or fracture.",
+    "positive": "Radiopaque foreign body or fracture.",
+    "changes": "Directs surgical assessment; a normal film does not exclude all fragments."
+   },
+   {
+    "test": "Ultrasound when retained material is suspected and examination or X-ray is inconclusive",
+    "why": "May detect superficial non-radiopaque material.",
+    "positive": "Echogenic focus with or without acoustic shadowing.",
+    "changes": "Helps localise material for removal or referral."
+   },
+   {
+    "test": "Creatine kinase, renal function and urine testing after suspected sea snake bite",
+    "why": "Assess for myotoxicity and kidney injury.",
+    "positive": "Elevated creatine kinase or myoglobinuria.",
+    "changes": "Hospital monitoring and toxicologist-guided treatment."
+   },
+   {
+    "test": "Deep wound specimens and blood cultures for severe marine wound infection",
+    "why": "Identify an organism while treatment and surgery proceed.",
+    "positive": "Growth of Vibrio vulnificus or another marine pathogen.",
+    "changes": "Tailors antibiotics; do not delay urgent treatment for results."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Blue-bottle sting",
+    "features": "Immediate local pain with a linear welt after tentacle contact.",
+    "discriminator": "Usually localised sting associated with a visible blue-bottle.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Characteristic linear tender welt.",
+    "management": "Rinse with seawater, remove tentacles without bare-hand contact and immerse in comfortably hot water; do not use vinegar.",
+    "disposition": "Home when pain is controlled; GP review within 48 hours if worsening."
+   },
+   {
+    "tier": "common",
+    "condition": "Stingray injury",
+    "features": "Severe pain with a puncture or jagged laceration after stepping in shallow water.",
+    "discriminator": "Barb can cause deep tissue damage and leave fragments.",
+    "tests": "X-ray when retained barb or bony injury is suspected; ultrasound if needed.",
+    "expected": "A retained fragment may be visible; normal imaging does not exclude one.",
+    "management": "Control bleeding, immerse in comfortably hot water, irrigate and assess tetanus status; do not remove a deeply embedded barb outside a controlled setting.",
+    "disposition": "ED for deep injury, uncontrolled pain or suspected retained barb; otherwise wound review in 48 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Stonefish/Bullrout",
+    "features": "Immediate exquisite pain following a spine puncture, often on the foot.",
+    "discriminator": "Pain may be disproportionate to a small puncture.",
+    "tests": "Clinical diagnosis; X-ray or ultrasound if a retained spine is suspected.",
+    "expected": "Puncture wound; imaging may show a retained fragment.",
+    "management": "Immerse in comfortably hot water, irrigate and check tetanus status. Hospital clinicians should discuss persistent severe pain and possible stonefish antivenom with Poisons Information Centre.",
+    "disposition": "Urgent ED assessment for suspected stonefish envenomation, especially severe pain or systemic symptoms."
+   },
+   {
+    "tier": "common",
+    "condition": "Sea Urchin puncture",
+    "features": "Multiple small punctures and local tenderness after contact with an urchin.",
+    "discriminator": "Multiple brittle spines may remain embedded.",
+    "tests": "X-ray or ultrasound if retained spines are suspected.",
+    "expected": "Visible retained spine fragments may be found.",
+    "management": "Irrigate, check tetanus status and arrange removal of accessible fragments; avoid blind exploration near joints or tendons.",
+    "disposition": "GP wound review in 48 hours; urgent surgical assessment for deep or joint-associated spines."
+   },
+   {
+    "tier": "common",
+    "condition": "Cellulitis",
+    "features": "Increasing warmth, tenderness and spreading erythema after a marine wound.",
+    "discriminator": "Progressive infection develops after the injury rather than immediate venom pain alone.",
+    "tests": "Clinical diagnosis; culture discharge if present.",
+    "expected": "Expanding erythema; wound culture may identify a pathogen.",
+    "management": "Irrigate and treat with antibiotics selected for severity and marine exposure using local guidance; check for retained material.",
+    "disposition": "Same-day assessment; review within 24–48 hours, or ED for systemic illness or rapid progression."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Irukandji syndrome",
+    "features": "Delayed severe back, abdominal or chest pain, sweating and vomiting after a sometimes minor sting.",
+    "discriminator": "Generalised pain and autonomic features, often with hypertension, follow a tropical jellyfish exposure.",
+    "tests": "Serial blood pressure, ECG and troponin.",
+    "expected": "Hypertension or tachycardia; ECG changes or elevated troponin if cardiac injury occurs.",
+    "management": "Call 000; give supportive care and hospital-titrated analgesia. Apply vinegar to a suspected tropical jellyfish sting if not already treated.",
+    "disposition": "Ambulance to ED for monitoring and toxicology consultation."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Box Jellyfish",
+    "features": "Immediate severe pain and extensive tentacle markings after a tropical-water sting.",
+    "discriminator": "Broad, multiple whip-like marks with possible rapid collapse.",
+    "tests": "Clinical diagnosis – do not delay resuscitation for investigations.",
+    "expected": "Characteristic tentacle marks; severe cases may have cardiovascular or respiratory compromise.",
+    "management": "Call 000, commence CPR if needed and apply vinegar to the sting. Hospital clinicians should seek urgent toxicology advice about antivenom.",
+    "disposition": "Emergency ambulance transfer to ED."
+   },
+   {
+    "tier": "rare",
+    "condition": "Cone shell sting",
+    "features": "Puncture after handling a cone shell, followed by numbness or weakness.",
+    "discriminator": "A handled cone-shaped shell with progressive neurological symptoms.",
+    "tests": "Clinical diagnosis; serial respiratory and neurological assessment.",
+    "expected": "Progressive weakness or reduced respiratory effort in severe envenomation.",
+    "management": "Call 000, apply a pressure immobilisation bandage to the limb and provide assisted ventilation if needed.",
+    "disposition": "Emergency ambulance transfer to ED for respiratory monitoring."
+   },
+   {
+    "tier": "rare",
+    "condition": "Sea Snake bite",
+    "features": "A sometimes inconspicuous bite followed by muscle pain, weakness or dark urine.",
+    "discriminator": "Marine snake exposure with delayed myotoxicity.",
+    "tests": "Serial creatine kinase, renal function and urine testing.",
+    "expected": "Rising creatine kinase or myoglobinuria may indicate muscle injury.",
+    "management": "Call 000, apply pressure immobilisation to the bitten limb and keep still; hospital antivenom decisions require toxicology advice.",
+    "disposition": "Emergency ambulance transfer to ED even if initially well."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Blue-ringed octopus bite",
+    "features": "Often painless bite followed by tingling, weakness and potentially respiratory paralysis.",
+    "discriminator": "Octopus exposure with progressive flaccid weakness despite a minor wound.",
+    "tests": "Clinical diagnosis; serial respiratory and neurological assessment.",
+    "expected": "Progressive weakness or respiratory impairment; early examination can be normal.",
+    "management": "Call 000, apply pressure immobilisation to the bitten limb and support breathing; prolonged ventilation may be required.",
+    "disposition": "Emergency ambulance transfer to ED."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anaphylaxis to marine proteins",
+    "features": "Acute breathing difficulty, tongue swelling, hypotension or collapse after exposure, sometimes with skin symptoms.",
+    "discriminator": "Airway, breathing or circulatory compromise can occur without a rash.",
+    "tests": "Clinical diagnosis – no routine investigations required before treatment.",
+    "expected": "Acute respiratory or circulatory compromise.",
+    "management": "Lay flat or position appropriately for breathing; give intramuscular adrenaline 0.5 mg to adults, repeat after 5 minutes if needed, and call 000.",
+    "disposition": "Emergency ambulance transfer to ED for observation and specialist follow-up."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Vibrio vulnificus infection",
+    "features": "Rapidly progressive pain and swelling after seawater exposure, sometimes with haemorrhagic bullae or sepsis.",
+    "discriminator": "Severe rapidly progressive marine wound infection, particularly with liver disease or immune suppression.",
+    "tests": "Blood cultures and deep wound specimens; assess lactate and organ function without delaying treatment.",
+    "expected": "Cultures may grow Vibrio vulnificus; lactate or inflammatory markers may be elevated.",
+    "management": "Immediate resuscitation, urgent surgical assessment and empiric IV antibiotics active against marine organisms guided by local protocol.",
+    "disposition": "Immediate ED transfer; urgent surgical and infectious diseases involvement."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Anxiety",
+    "features": "Fear, hyperventilation and palpitations following a frightening encounter.",
+    "discriminator": "Symptoms may improve with reassurance, but anxiety cannot be assumed while evolving toxicity remains possible.",
+    "tests": "Clinical assessment including serial vital signs when the exposure is uncertain.",
+    "expected": "No specific diagnostic test; observations may remain stable.",
+    "management": "Provide calm reassurance and breathing support after assessment for physical causes.",
+    "disposition": "Review if symptoms persist; ED if systemic symptoms, abnormal observations or diagnostic uncertainty."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Diabetes Mellitus",
+    "features": "Peripheral neuropathy may reduce awareness of a puncture and delay presentation of a foot wound.",
+    "discriminator": "Reduced protective sensation or an established diabetic foot wound.",
+    "tests": "Foot examination and capillary glucose; assess for infection and retained material as indicated.",
+    "expected": "Reduced foot sensation or elevated glucose may be present.",
+    "management": "Protect and offload the injured foot, address the wound and optimise glucose management.",
+    "disposition": "Prompt GP or diabetic-foot service review; ED for deep infection or systemic illness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Spinal/mechanical dysfunction",
+    "features": "Radiating limb pain with back movement or a dermatomal pattern.",
+    "discriminator": "Reproducible mechanical or radicular symptoms without a corresponding marine wound.",
+    "tests": "Clinical neurological and musculoskeletal examination.",
+    "expected": "Pain reproduced by movement or a compatible neurological finding.",
+    "management": "Activity modification and condition-directed conservative care after assessing for neurological red flags.",
+    "disposition": "GP review within 1–2 weeks; ED for progressive weakness, saddle numbness or bladder or bowel dysfunction."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "adrenaline",
+    "dose": "Adult: 0.5 mg of 1 mg/mL solution; child: 0.01 mg/kg, maximum 0.5 mg",
+    "route": "Intramuscular, mid-outer thigh",
+    "frequency": "Repeat after 5 minutes if needed",
+    "duration": "For acute anaphylaxis until response or emergency care",
+    "adverse": "Tremor, palpitations",
+    "contraindications": "No absolute contraindication in anaphylaxis",
+    "monitoring": "Airway, breathing, circulation and response",
+    "source": "ASCIA acute management of anaphylaxis"
+   },
+   {
+    "drug": "tetanus-containing vaccine",
+    "dose": "0.5 mL",
+    "route": "Intramuscular",
+    "frequency": "Single dose when indicated by wound and immunisation history",
+    "duration": "Once",
+    "adverse": "Local pain, swelling",
+    "contraindications": "Anaphylaxis to a previous dose or vaccine component",
+    "monitoring": "Observe after vaccination; assess whether tetanus immunoglobulin is also indicated",
+    "source": "Australian Immunisation Handbook: tetanus"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, breathing difficulty, tongue or throat swelling, chest pain, progressive weakness or severe systemic symptoms.",
+    "Call 000 for suspected box jellyfish, blue-ringed octopus, cone shell or sea snake envenomation.",
+    "Rapidly spreading wound pain or swelling, blistering, fever or confusion needs emergency assessment."
+   ],
+   "amber": [
+    "Seek same-day assessment for severe or persistent pain, a deep wound, suspected retained material or increasing redness.",
+    "After antivenom, seek assessment for delayed rash, fever or joint pain."
+   ],
+   "green": [
+    "For a minor improving wound, keep it clean and arrange review within 48 hours if symptoms are not settling.",
+    "Use hot water only as comfortably tolerated; another person should check the temperature if sensation is impaired."
+   ]
+  },
+  "pearls": [
+   "Call the Poisons Information Centre on 13 11 26 for species-specific management; do not delay resuscitation or transfer to identify the animal.",
+   "For suspected tropical box jellyfish or Irukandji stings, use vinegar; do not apply vinegar to a blue-bottle sting. Do not scrape tentacles with shaving cream.",
+   "For fish, stingray and blue-bottle pain, use comfortably hot water and avoid scalding; it must not delay resuscitation.",
+   "Antivenom decisions depend on clinical severity and expert advice, not simply the number of punctures. Monitor for hypersensitivity.",
+   "Imaging is selected for suspected retained material or structural injury; a normal image does not exclude every foreign body.",
+   "Marine wounds require tetanus assessment, but antibiotics are not automatically required for every sting.",
+   "Medication-related oedema or Raynaud symptoms can mimic later limb changes; assess the injury and medication history rather than assuming envenomation."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Box Jellyfish, Irukandji syndrome",
+    "clue": "A small child can deteriorate rapidly after a significant tropical jellyfish sting; arrange urgent assessment."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Stonefish/Bullrout, Irukandji syndrome, Sea Snake bite",
+    "clue": "Arrange early retrieval when severe symptoms or a high-risk bite occur; give appropriate first aid while awaiting help."
+   },
+   {
+    "variant": "Reef walking, fishing or handling marine animals",
+    "ddx": "Stonefish/Bullrout, Stingray injury, Cone shell sting, Blue-ringed octopus bite",
+    "clue": "Ask whether the animal was stepped on or handled; the mechanism changes first aid."
+   }
+  ]
+ }
 }

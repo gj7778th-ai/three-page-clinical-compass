@@ -505,6 +505,34 @@
   {
    "group": "Elderly Immigrants & Expats",
    "detail": "High prevalence of polypharmacy and renal vulnerability. Foreign herbal combinations mixed with newly prescribed Australian cardiovascular agents carry elevated risk of orthostatic falls, delirium, and drug-drug interactions."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Confirm the overseas medicine’s active ingredient, concentration and indication, then check the dose against the infant’s current weight. Arrange urgent paediatric review if an essential medicine such as an antiseizure medicine is unavailable or the dose is uncertain."
+  },
+  {
+   "group": "Children",
+   "advice": "Confirm the formulation and dose with the child’s parent or carer and adjust for current weight where appropriate. Check whether an Australian equivalent is suitable before changing formulations, and involve the child in decisions according to their maturity."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer confidential time to discuss the medicine, adherence and any concerns, and assess the young person’s capacity to consent. Check for interruption risks and discuss access to ongoing prescriptions as they move between paediatric and adult services."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care and, with permission, involve an Aboriginal health worker or Aboriginal community-controlled health service. Ask about practical barriers to obtaining and continuing the medicine, including cost, transport and preferred pharmacy."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Check local pharmacy availability and arrange prescriptions or telehealth follow-up early enough to avoid interruption. If the medicine is unavailable locally, coordinate a supply plan and referral, particularly for medicines that cannot be stopped abruptly."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and check whether the person can use the Australian formulation or needs an alternative, such as a liquid. Support the person’s decision-making and involve a carer or substitute decision-maker as appropriate and with consent where required."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask confidentially about medicines that may not be listed in overseas records, including gender-affirming hormones or HIV treatment or prevention. Confirm the formulation and monitoring needs, and help prevent interruption while arranging appropriate ongoing care."
   }
  ],
  "patientEducation": [
@@ -831,6 +859,409 @@
    "variant": "Pregnant Woman on Overseas Category D/X Medication",
    "clue": "Newly pregnant woman taking foreign ACE inhibitor or sodium valproate for migraine prophylaxis.",
    "action": "Perform immediate cross-taper or substitution to pregnancy-safe agent (e.g. labetalol or cessation of valproate with high-dose folate 5 mg); refer to obstetric medicine."
+  },
+  {
+   "variant": "Infant or child",
+   "ddx": "Narrow therapeutic index drug transition",
+   "clue": "Confirm current weight, liquid concentration and dose with the prescriber; seek urgent paediatric advice if an essential medicine is unavailable.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy or postpartum",
+   "ddx": "Narrow therapeutic index drug transition, Contraceptive and hormone replacement formulation discrepancies",
+   "clue": "Check pregnancy status and urgently review potentially harmful medicines; do not abruptly stop antiseizure treatment without specialist advice.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Narrow therapeutic index drug transition, Benzodiazepine or Z-drug dependency",
+   "clue": "Check renal function, falls, cognition and the complete medicine list for toxicity or withdrawal.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Infectious disease prophylaxis or antiviral treatment interruption, Unregistered or unapproved foreign medication request / suspected counterfeit",
+   "clue": "Use a professional interpreter and seek records with consent; prior treatment and exposure history, not migration alone, guide testing.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural or remote",
+   "ddx": "Rare metabolic or orphan disease therapy, Foreign biologic or biosimilar switching",
+   "clue": "Check pharmacy availability and delivery time before the next dose; coordinate early with the specialist service.",
+   "kind": "age-sex"
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What medicine are you taking, and can we inspect its original packaging and prescription?",
+    "answers": [
+     {
+      "answer": "Active ingredient, strength and formulation are verifiable",
+      "pointsTo": "Medication reconciliation",
+      "why": "An Australian equivalent may be available, but salt and release formulation also matter."
+     },
+     {
+      "answer": "Loose tablets or uncertain ingredients",
+      "pointsTo": "Unregistered or unapproved foreign medication request / suspected counterfeit",
+      "why": "Appearance alone cannot establish identity or dose."
+     }
+    ]
+   },
+   {
+    "q": "When was the last dose, and how much remains?",
+    "answers": [
+     {
+      "answer": "Essential medicine exhausted or nearly exhausted",
+      "pointsTo": "Urgent continuity assessment",
+      "why": "Interruption of some medicines can cause withdrawal or loss of disease control."
+     }
+    ]
+   },
+   {
+    "q": "Do you use insulin, warfarin, lithium, antiseizure medicines or steroids?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Narrow therapeutic index drug transition or corticosteroid dependency",
+      "why": "Dose, formulation and interruption risks need medicine-specific assessment."
+     }
+    ]
+   },
+   {
+    "q": "Are you taking any traditional preparations, supplements or medicines bought without a prescription?",
+    "answers": [
+     {
+      "answer": "Yes, with abdominal pain, anaemia or neurological symptoms",
+      "pointsTo": "Traditional or complementary medicine adulteration",
+      "why": "A targeted exposure history may suggest lead or another toxic ingredient."
+     }
+    ]
+   },
+   {
+    "q": "Are you pregnant, planning pregnancy or breastfeeding?",
+    "answers": [
+     {
+      "answer": "Pregnant or pregnancy possible while taking a potentially harmful medicine",
+      "pointsTo": "Urgent medicine-specific pregnancy review",
+      "why": "The risk of exposure must be balanced against the risk of stopping treatment."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "Which medicines do you need continued, what are they for, and what outcome are you hoping for today?",
+    "why": "Establish the request and treatment goals."
+   },
+   {
+    "area": "Identification",
+    "q": "Can you show me every box, blister pack, bottle, prescription and discharge letter, including photographs if the originals are unavailable?",
+    "why": "Verify the active ingredient and source."
+   },
+   {
+    "area": "Dose and formulation",
+    "q": "What strength, dose, route and schedule do you actually use, and is it an immediate- or modified-release product?",
+    "why": "Avoid dose and formulation errors."
+   },
+   {
+    "area": "Indication",
+    "q": "Who diagnosed the condition, when was treatment started, and what results or specialist letters do you have?",
+    "why": "Confirm the indication and obtain useful records."
+   },
+   {
+    "area": "Supply",
+    "q": "When was your last dose, how many doses remain, and have you missed or stretched doses recently?",
+    "why": "Determine urgency and interruption risk."
+   },
+   {
+    "area": "Effect and harm",
+    "q": "Has the medicine helped, and have you had adverse effects, allergies, bleeding, falls or previous withdrawal symptoms?",
+    "why": "Assess benefit, safety and prior interruption risk."
+   },
+   {
+    "area": "Other products",
+    "q": "What non-prescription medicines, injections, vitamins, traditional remedies or imported powders do you also use?",
+    "why": "Identify interactions, duplication and possible unlabelled ingredients."
+   },
+   {
+    "area": "Alcohol and sedatives",
+    "q": "Do you use alcohol, sleeping tablets, opioids or other substances with these medicines?",
+    "why": "Identify sedation, overdose and withdrawal risks without assuming misuse."
+   },
+   {
+    "area": "Monitoring",
+    "q": "What recent blood tests, drug levels, INR, blood pressure or glucose readings have you had, and when?",
+    "why": "Guide medicine-specific monitoring."
+   },
+   {
+    "area": "Reproductive health",
+    "q": "Is pregnancy possible, are you planning pregnancy, or are you breastfeeding?",
+    "why": "Some medicines and interruptions require urgent specialist review."
+   },
+   {
+    "area": "Practical access",
+    "q": "Can you afford and obtain the medicine locally, and what Medicare, reciprocal or private cover do you have?",
+    "why": "Plan feasible supply; eligibility varies."
+   },
+   {
+    "area": "Communication and support",
+    "q": "Would you prefer a professional interpreter, written translated instructions or help from someone you choose?",
+    "why": "Support informed, shared decisions."
+   },
+   {
+    "area": "Transfer of care",
+    "q": "May we contact your previous prescriber and your preferred Australian pharmacy or specialist?",
+    "why": "Verify treatment and coordinate supply."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Medication reconciliation using original packaging, records and an international medicines reference",
+    "why": "Identify the ingredient, salt, concentration and release formulation before prescribing.",
+    "positive": "A reliable match confirms these details and the documented regimen.",
+    "changes": "Enables assessment of an Australian equivalent; an uncertain match requires pharmacy or specialist help."
+   },
+   {
+    "test": "INR when taking warfarin",
+    "why": "Assess anticoagulation, particularly after interruption or a product change.",
+    "positive": "INR outside the individual therapeutic range indicates under- or over-anticoagulation.",
+    "changes": "Guide dose and repeat testing; major bleeding requires emergency care."
+   },
+   {
+    "test": "Lithium level, renal function and electrolytes when taking lithium",
+    "why": "Assess exposure and renal clearance; record the time since the last dose.",
+    "positive": "An elevated level or renal impairment increases concern for toxicity; symptoms can occur even at lower levels.",
+    "changes": "Suspected toxicity requires urgent clinical assessment and specialist advice."
+   },
+   {
+    "test": "Full blood count when metamizole exposure is accompanied by fever, sore throat or mouth ulcers",
+    "why": "Investigate possible agranulocytosis.",
+    "positive": "Marked neutropenia supports drug-associated agranulocytosis.",
+    "changes": "Stop the suspected medicine and arrange urgent hospital assessment if infection or severe neutropenia is suspected."
+   },
+   {
+    "test": "Venous blood lead concentration when a credible exposure or suggestive symptoms are present",
+    "why": "Investigate possible lead exposure from a specific suspect product, not ethnicity alone.",
+    "positive": "An elevated venous blood lead concentration demonstrates exposure but does not by itself prove the source.",
+    "changes": "Remove the suspected exposure and seek toxicology and public health advice; chelation is not automatic."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Chronic non-communicable disease equivalent switching",
+    "features": "Established hypertension, type 2 diabetes or dyslipidaemia with a documented ongoing regimen.",
+    "discriminator": "The ingredient, strength and formulation match a locally available product.",
+    "tests": "Disease-specific monitoring, such as blood pressure or HbA1c.",
+    "expected": "Elevated blood pressure or HbA1c suggests suboptimal control; a normal result does not establish that treatment is unnecessary.",
+    "management": "Continue a verified equivalent at the established dose when appropriate; do not assume doses of different drugs in the same class are interchangeable.",
+    "disposition": "GP review within 1–2 weeks after a switch; earlier if supply or disease control is uncertain."
+   },
+   {
+    "tier": "common",
+    "condition": "Psychiatric medication continuation and substitution",
+    "features": "Established antidepressant or antipsychotic regimen with documented diagnosis and response.",
+    "discriminator": "Missed doses may cause discontinuation symptoms or recurrence of the treated illness.",
+    "tests": "Clinical diagnosis – no routine investigations required; assess mental state and suicide risk.",
+    "expected": "New suicidality, psychosis or functional deterioration indicates urgent reassessment.",
+    "management": "Continue the verified regimen when safe; seek specialist advice before complex switches or cross-tapers.",
+    "disposition": "Review within 1–2 weeks; same-day mental health assessment for acute risk, or ED if immediate safety cannot be maintained."
+   },
+   {
+    "tier": "common",
+    "condition": "Unregistered or unapproved foreign medication request / suspected counterfeit",
+    "features": "An unavailable ingredient, unverifiable source or packaging inconsistent with the documented product.",
+    "discriminator": "Unregistered status alone does not establish that a product is counterfeit or unsafe.",
+    "tests": "Check the ingredient and formulation against an international reference and Australian Register of Therapeutic Goods; inspect and retain packaging details.",
+    "expected": "No matching registered product identifies an access problem; discrepancies raise concern but do not prove falsification.",
+    "management": "Do not prescribe an unidentified product. Discuss a clinically suitable registered alternative or an applicable TGA access pathway with a pharmacist or specialist.",
+    "disposition": "Review within 1–2 weeks, sooner if treatment is essential or supply is running out; report suspected falsified products to the TGA."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Schedule 8 controlled substance request, including opioid agonist treatment",
+    "features": "Request for a documented stimulant, opioid, methadone or buprenorphine regimen prescribed overseas.",
+    "discriminator": "Verify the exact drug, last dose and treatment program; a request alone does not establish diversion.",
+    "tests": "Review available records, real-time prescription monitoring where applicable, and state or territory requirements.",
+    "expected": "Verified treatment and dispensing history inform a lawful continuity plan; absent records do not prove misuse.",
+    "management": "Contact the relevant state or territory medicines authority and treating specialist or opioid treatment service; arrange a lawful, individualised bridge if appropriate.",
+    "disposition": "Same-day addiction or opioid treatment service contact if doses are missed or imminent; ED for overdose or severe withdrawal."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Narrow therapeutic index drug transition",
+    "features": "Warfarin, lithium, digoxin or an antiseizure medicine with uncertain supply, dose or formulation.",
+    "discriminator": "Warfarin requires INR monitoring; lithium requires a timed level and renal assessment; antiseizure interruption may precipitate seizures.",
+    "tests": "Medicine-specific testing: INR for warfarin; timed lithium level and renal function for lithium; antiseizure drug levels only where clinically useful.",
+    "expected": "Out-of-range INR or drug level may indicate altered exposure; interpret results with timing and clinical findings.",
+    "management": "Avoid abrupt interruption where possible; verify the regimen and arrange an individualised bridge and monitoring with the relevant specialist or pharmacist.",
+    "disposition": "Same-day review when supply is exhausted or toxicity is suspected; ED for major bleeding, seizure, significant confusion or suspected serious toxicity."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Corticosteroid dependency and adrenal crisis after withdrawal",
+    "features": "Prolonged systemic corticosteroid use or a steroid-containing compounded product followed by interruption, vomiting or acute illness.",
+    "discriminator": "Hypotension, vomiting, abdominal pain and collapse after steroid interruption suggest adrenal crisis.",
+    "tests": "Electrolytes and glucose; cortisol may be collected if feasible without delaying treatment.",
+    "expected": "Hyponatraemia, hypoglycaemia or a low cortisol can support adrenal insufficiency; normal results do not reliably exclude crisis.",
+    "management": "If crisis is suspected, call 000 and give hydrocortisone 100 mg IV or IM immediately if available and trained; do not delay for tests. Otherwise verify and continue the established steroid regimen while seeking advice.",
+    "disposition": "Suspected crisis: ambulance to ED. Stable patient at risk of interruption: same-day GP and endocrinology advice."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Traditional or complementary medicine adulteration",
+    "features": "Use of a specific unlabelled or suspect preparation with abdominal pain, anaemia, neuropathy or Cushingoid changes.",
+    "discriminator": "A relevant product exposure and compatible findings prompt targeted testing; origin or cultural practice alone does not establish contamination.",
+    "tests": "Venous blood lead if exposure is plausible; targeted renal, liver or other testing guided by the product and symptoms.",
+    "expected": "Elevated blood lead demonstrates exposure; Cushingoid features can suggest corticosteroid exposure but are not diagnostic.",
+    "management": "Stop a suspected toxic product after assessing whether it may contain a steroid that requires supervised withdrawal; seek toxicology advice.",
+    "disposition": "Same-day assessment for significant symptoms; ED for encephalopathy or severe illness. Otherwise review results within 1 week."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Contraceptive and hormone replacement formulation discrepancies",
+    "features": "An overseas contraceptive or hormone product has different active ingredients, strengths or dosing intervals from local products.",
+    "discriminator": "Missed contraceptive doses or an uncertain formulation can compromise contraception; hormone replacement is not contraception.",
+    "tests": "Pregnancy test if pregnancy is possible; blood pressure before combined hormonal contraception.",
+    "expected": "Positive pregnancy test changes the plan; elevated blood pressure may make combined hormonal contraception unsuitable.",
+    "management": "Match ingredients where appropriate, check contraindications and provide method-specific missed-dose or backup advice.",
+    "disposition": "GP or sexual health review within 1 week if contraception is uncertain; urgent review for possible pregnancy or need for emergency contraception."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Infectious disease prophylaxis or antiviral treatment interruption",
+    "features": "Established HIV, chronic hepatitis B or latent tuberculosis treatment with a regimen and supply that need verification.",
+    "discriminator": "Stopping hepatitis B antivirals can cause hepatitis flare; interrupted HIV treatment risks viral rebound.",
+    "tests": "Disease-specific viral load and liver or renal tests as advised by the treating service.",
+    "expected": "Detectable or rising viral load, or rising liver enzymes, may indicate treatment failure or hepatitis flare.",
+    "management": "Verify and maintain the established regimen where feasible; check interactions and contact the relevant infectious diseases or HIV service before changing it.",
+    "disposition": "Same-day specialist contact if treatment is interrupted or supply is imminent; ED for jaundice with confusion, bleeding or severe illness."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Benzodiazepine or Z-drug dependency",
+    "features": "Regular long-term use with dwindling supply or symptoms after missed doses.",
+    "discriminator": "Tremor, sweating, agitation or seizures after interruption support withdrawal; dependence does not itself establish misuse.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Withdrawal signs after dose reduction or cessation support the diagnosis.",
+    "management": "Avoid abrupt cessation; verify the regimen and develop an individualised, gradual taper with addiction or specialist support when needed.",
+    "disposition": "Same-day review if supply is exhausted or withdrawal is emerging; ED for seizure, delirium or severe instability."
+   },
+   {
+    "tier": "rare",
+    "condition": "Rare metabolic or orphan disease therapy",
+    "features": "A specialist-prescribed medicine for a documented rare disease, potentially unavailable through routine Australian supply.",
+    "discriminator": "The overseas diagnosis, treatment protocol and specialist contact determine the urgency and access pathway.",
+    "tests": "Disease-specific biomarkers as directed by the metabolic or genetics service.",
+    "expected": "Abnormal disease-specific markers may indicate loss of metabolic control.",
+    "management": "Contact the treating specialist and hospital pharmacy; consider an applicable TGA access pathway rather than substituting an unrelated medicine.",
+    "disposition": "Urgent specialist contact if a dose is due or supply is limited; ED for acute metabolic deterioration."
+   },
+   {
+    "tier": "rare",
+    "condition": "Foreign biologic or biosimilar switching",
+    "features": "A biologic prescribed overseas for an inflammatory or other specialist-managed disease, with a scheduled next dose.",
+    "discriminator": "Verify molecule, indication, dose interval and administration setting; biosimilar suitability is product- and indication-specific.",
+    "tests": "Disease activity and infection screening as directed by the treating specialist.",
+    "expected": "Evidence of active infection changes the timing and safety of immunosuppression.",
+    "management": "Arrange specialist and hospital pharmacy review before a product switch; do not independently prescribe an assumed equivalent.",
+    "disposition": "Contact the relevant specialist before the next dose; urgent assessment for fever or suspected serious infection."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "hydrocortisone",
+    "dose": "100 mg",
+    "route": "IV or IM",
+    "frequency": "Immediately for suspected adrenal crisis",
+    "duration": "One emergency dose before hospital management",
+    "adverse": "Hyperglycaemia; further effects depend on subsequent treatment.",
+    "contraindications": "Do not delay emergency treatment of suspected adrenal crisis for a relative contraindication.",
+    "monitoring": "Airway, circulation, glucose and electrolytes; hospital assessment.",
+    "source": "Therapeutic Guidelines: adrenal crisis management"
+   },
+   {
+    "drug": "amlodipine",
+    "dose": "5 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Ongoing if clinically indicated",
+    "adverse": "Ankle oedema, flushing, headache.",
+    "contraindications": "Severe hypotension or cardiogenic shock.",
+    "monitoring": "Blood pressure and peripheral oedema.",
+    "source": "Australian Medicines Handbook",
+    "indication": "Example adult dose for hypertension; continuation should use the verified individual regimen."
+   },
+   {
+    "drug": "metformin",
+    "dose": "500 mg",
+    "route": "oral",
+    "frequency": "once or twice daily with meals initially",
+    "duration": "Ongoing if clinically indicated",
+    "adverse": "Nausea and diarrhoea; lactic acidosis is rare.",
+    "contraindications": "Severe renal impairment, including eGFR below 30 mL/min/1.73 m², or acute metabolic acidosis.",
+    "monitoring": "Renal function, glycaemic control and vitamin B12 when indicated.",
+    "source": "Australian Medicines Handbook",
+    "indication": "Example adult starting dose for type 2 diabetes, not an automatic replacement for an unidentified medicine."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for a prolonged or repeated seizure, collapse, severe breathing difficulty, severe confusion or suspected adrenal crisis.",
+    "Attend ED urgently for major bleeding, severe withdrawal, suspected overdose or severe infection while immunosuppressed."
+   ],
+   "amber": [
+    "Seek same-day advice if an essential antiseizure medicine, steroid, anticoagulant, insulin, antiviral or opioid treatment dose has been missed or supply is about to run out.",
+    "Seek urgent assessment for fever, sore throat or mouth ulcers during or after metamizole use.",
+    "Contact the GP promptly for new rash, marked tremor, falls, vomiting or suspected medication error."
+   ],
+   "green": [
+    "Keep an updated medicine list with the active ingredient, strength, dose and purpose; use a professional interpreter when needed.",
+    "Do not double up overseas and Australian supplies. Agree which product to use and how to dispose of duplicates.",
+    "Bring packaging and monitoring results to the planned review and ask the pharmacy about availability and cost."
+   ]
+  },
+  "pearls": [
+   "Identify the active ingredient, salt, concentration and release formulation; foreign brand names alone are insufficient.",
+   "A short bridge is not automatic: verify the medicine, clinical suitability and applicable prescribing rules.",
+   "Schedule 8 authority and real-time monitoring requirements vary by jurisdiction and medicine; check current local rules.",
+   "TGA registration, authority to prescribe, and PBS or Medicare eligibility are separate questions.",
+   "The sheet's proposed medication-continuation score is not a validated decision tool; use clinical urgency and medicine-specific assessment instead.",
+   "Do not routinely order a heavy-metal panel based on country of origin or traditional medicine use alone."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant or child",
+    "ddx": "Narrow therapeutic index drug transition",
+    "clue": "Confirm current weight, liquid concentration and dose with the prescriber; seek urgent paediatric advice if an essential medicine is unavailable."
+   },
+   {
+    "variant": "Pregnancy or postpartum",
+    "ddx": "Narrow therapeutic index drug transition, Contraceptive and hormone replacement formulation discrepancies",
+    "clue": "Check pregnancy status and urgently review potentially harmful medicines; do not abruptly stop antiseizure treatment without specialist advice."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Narrow therapeutic index drug transition, Benzodiazepine or Z-drug dependency",
+    "clue": "Check renal function, falls, cognition and the complete medicine list for toxicity or withdrawal."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Infectious disease prophylaxis or antiviral treatment interruption, Unregistered or unapproved foreign medication request / suspected counterfeit",
+    "clue": "Use a professional interpreter and seek records with consent; prior treatment and exposure history, not migration alone, guide testing."
+   },
+   {
+    "variant": "Rural or remote",
+    "ddx": "Rare metabolic or orphan disease therapy, Foreign biologic or biosimilar switching",
+    "clue": "Check pharmacy availability and delivery time before the next dose; coordinate early with the specialist service."
+   }
+  ]
+ }
 }

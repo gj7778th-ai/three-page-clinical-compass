@@ -282,6 +282,22 @@
   {
    "group": "Aboriginal and Torres Strait Islander patients",
    "advice": "Offer culturally safe care and, with permission, involve an Aboriginal health worker or preferred support person."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Review the diagnosis and treatment with caregivers, including weight-based doses and the infant's response. Arrange urgent assessment for concerning signs such as lethargy, poor feeding or fever in an infant under 3 months."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Obtain records from previous services and arrange follow-up that accounts for travel, telehealth and local service availability. If urgent reassessment is needed, help coordinate transfer to an appropriate service."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Avoid attributing new symptoms to an existing disability without assessment; ask the person and, with permission, their supporters about changes from baseline. Provide accessible communication and support the person's participation in decisions about further investigation and treatment."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Avoid assumptions about anatomy, partners or exposures when reconsidering the diagnosis; ask relevant questions respectfully and privately. Do not attribute symptoms to a person's identity or gender-affirming treatment without clinical evidence."
   }
  ],
  "patientEducation": [
@@ -532,6 +548,369 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Medication error: wrong medicine, dose, duration, patient or duplicated therapy",
+   "clue": "Check current weight, prescribed concentration and administered volume; fever under 3 months or poor feeding requires urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Adverse drug reaction, adverse medicine effect or treatment intolerance",
+   "clue": "Ask about pregnancy and exposure dates; seek pregnancy-specific medicines advice before non-emergency changes.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Drug–drug interaction or prescribing cascade, Medication error: wrong medicine, dose, duration, patient or duplicated therapy",
+   "clue": "Compare all medicine containers with prescribing and dispensing records, including recent changes and kidney function.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What diagnosis were you given, and what later information made you question it?",
+    "answers": [
+     {
+      "answer": "A later result or examination finding contradicted the original diagnosis.",
+      "pointsTo": "Incorrect diagnosis or diagnostic error",
+      "why": "Review the result and what information was available at the time."
+     },
+     {
+      "answer": "A new diagnostic feature appeared only later.",
+      "pointsTo": "An initially reasonable working diagnosis revised as the illness evolved",
+      "why": "A changed diagnosis alone does not establish an error."
+     }
+    ]
+   },
+   {
+    "q": "When did the new problem start relative to treatment?",
+    "answers": [
+     {
+      "answer": "After starting or increasing the treatment.",
+      "pointsTo": "Adverse drug reaction, adverse medicine effect or treatment intolerance",
+      "why": "A plausible temporal relationship warrants assessment but does not prove causation."
+     },
+     {
+      "answer": "Before treatment and continued to worsen.",
+      "pointsTo": "Progression of the original disease mistaken for an adverse treatment effect",
+      "why": "Compare the symptoms with the original disease course."
+     }
+    ]
+   },
+   {
+    "q": "What are you actually taking, and has anything recently been stopped?",
+    "answers": [
+     {
+      "answer": "The medicine, dose or duration differs from the intended prescription.",
+      "pointsTo": "Medication error: wrong medicine, dose, duration, patient or duplicated therapy",
+      "why": "Compare the patient's use with prescribing and dispensing records."
+     },
+     {
+      "answer": "A long-term medicine was abruptly stopped.",
+      "pointsTo": "Withdrawal or rebound illness after stopping treatment",
+      "why": "The last dose and medicine determine withdrawal risk."
+     }
+    ]
+   },
+   {
+    "q": "Are you having trouble breathing, collapsing, bleeding heavily or becoming confused?",
+    "answers": [
+     {
+      "answer": "Yes.",
+      "pointsTo": "Immediate danger",
+      "why": "Arrange emergency transfer and assess for serious illness or treatment harm."
+     }
+    ]
+   },
+   {
+    "q": "What would help you feel informed and supported now?",
+    "answers": [
+     {
+      "answer": "An explanation, records, a support person or another opinion.",
+      "pointsTo": "Open disclosure and shared planning",
+      "why": "Agree on communication, follow-up and support without presuming the cause."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Patient account",
+    "q": "What were you told the diagnosis was, and what makes you think it was incorrect?",
+    "why": "Establish the concern without assuming an error."
+   },
+   {
+    "area": "Original illness",
+    "q": "When did the original symptoms begin, where were they, and how severe were they?",
+    "why": "Reconstruct the presenting problem and baseline."
+   },
+   {
+    "area": "Course",
+    "q": "How did the original symptoms change before treatment, during it and afterwards?",
+    "why": "Separate disease evolution from a possible treatment effect."
+   },
+   {
+    "area": "Diagnostic evidence",
+    "q": "What examinations, tests or referrals were arranged, and were any results outstanding or unexpected?",
+    "why": "Identify discordant evidence and results needing follow-up."
+   },
+   {
+    "area": "Exposure",
+    "q": "What medicines or procedures did you receive, including the dose, dates, intended duration and who prescribed them?",
+    "why": "Identify the actual exposure and its indication."
+   },
+   {
+    "area": "Actual medicine use",
+    "q": "What are you taking now, including over-the-counter, complementary and non-prescribed products; have any doses been changed, missed or stopped?",
+    "why": "Detect discrepancies, interactions and withdrawal risk."
+   },
+   {
+    "area": "New symptoms",
+    "q": "What new symptoms started after treatment, when did they start, and did they change when treatment changed?",
+    "why": "Assess timing and possible dechallenge without assuming causation."
+   },
+   {
+    "area": "Immediate danger",
+    "q": "Have you had breathing difficulty, swelling, collapse, chest pain, severe bleeding, new weakness or rapidly worsening confusion?",
+    "why": "Identify a need for emergency transfer."
+   },
+   {
+    "area": "Organ injury and infection",
+    "q": "Have you noticed fever, a widespread or blistering rash, jaundice, vomiting or reduced urine output?",
+    "why": "Identify possible severe drug reaction, infection or organ injury."
+   },
+   {
+    "area": "Treatment response",
+    "q": "What improvement was expected, and what happened instead?",
+    "why": "Identify persistent illness or an unexpected response."
+   },
+   {
+    "area": "Susceptibility",
+    "q": "Do you have medicine allergies, kidney or liver disease, or a possibility of pregnancy relevant to this treatment?",
+    "why": "Guide exposure assessment and safe changes."
+   },
+   {
+    "area": "Impact and support",
+    "q": "How has this affected your daily activities, work, mood and ability to obtain care or medicines?",
+    "why": "Assess harm, distress and barriers to follow-up."
+   },
+   {
+    "area": "Communication and preferences",
+    "q": "Would you like an interpreter, support person, access to records or a second opinion, and what outcome matters most to you?",
+    "why": "Support informed, patient-centred planning."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Original notes, prescribing and dispensing records, and pending results",
+    "why": "Reconstruct the timeline and compare intended treatment with actual use.",
+    "positive": "A documented discrepancy, unreviewed abnormal result or evidence inconsistent with the working diagnosis.",
+    "changes": "Correct the discrepancy, act on results and assign responsibility for follow-up; a discrepancy alone does not prove preventable error."
+   },
+   {
+    "test": "FBC, when bleeding, infection or marrow toxicity is suspected",
+    "why": "Assess a relevant treatment complication or alternative illness.",
+    "positive": "A new fall in haemoglobin, neutropenia or thrombocytopenia compared with baseline.",
+    "changes": "Assess severity and arrange urgent hospital care when clinically indicated; normal early haemoglobin does not exclude acute bleeding."
+   },
+   {
+    "test": "Electrolytes and creatinine, when renal injury or dehydration is suspected",
+    "why": "Assess kidney function after a relevant exposure or illness.",
+    "positive": "A rise in creatinine from baseline or a clinically significant electrolyte abnormality.",
+    "changes": "Review contributing medicines and hydration and escalate according to severity."
+   },
+   {
+    "test": "Liver tests, when hepatotoxic exposure or liver injury is suspected",
+    "why": "Assess possible treatment-related or alternative liver disease.",
+    "positive": "Newly elevated aminotransferases or bilirubin compared with baseline.",
+    "changes": "Review exposures, assess severity and arrange urgent advice or hospital assessment if indicated."
+   },
+   {
+    "test": "Exposure- or symptom-specific testing",
+    "why": "Investigate the revised differential rather than applying a routine panel to every patient.",
+    "positive": "For example, new ST elevation on ECG in a patient with compatible acute chest pain.",
+    "changes": "Arrange emergency management for the identified finding; a normal test does not necessarily exclude evolving disease."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "An initially reasonable working diagnosis revised as the illness evolved",
+    "features": "New signs or results emerge after an earlier assessment with incomplete or non-specific information.",
+    "discriminator": "The decisive finding was not apparent at the original assessment.",
+    "tests": "Review contemporaneous notes and subsequent condition-specific results.",
+    "expected": "A documented new finding that supports the revised diagnosis; this does not establish whether earlier care was appropriate.",
+    "management": "Explain the change and uncertainty; treat the verified condition according to current guidance.",
+    "disposition": "If stable, GP review within 1–2 weeks or sooner according to the revised diagnosis."
+   },
+   {
+    "tier": "common",
+    "condition": "Incorrect diagnosis or diagnostic error, including anchoring or premature closure",
+    "features": "Persistent discordance between the working diagnosis and documented findings or response.",
+    "discriminator": "Relevant evidence was overlooked or an alternative was not reconsidered despite contradictory information.",
+    "tests": "Review original notes, examination findings and investigations; reassess the presenting complaint.",
+    "expected": "Documented discordant or missed evidence; case review is needed before concluding that an error occurred.",
+    "management": "Reassess the differential, correct the care plan and explain established facts and uncertainty openly.",
+    "disposition": "Same-day assessment if a serious alternative is plausible; otherwise arrange a dated GP review within 1–2 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Adverse drug reaction, adverse medicine effect or treatment intolerance",
+    "features": "A recognised effect appears after starting or increasing a medicine and may improve after a safe change.",
+    "discriminator": "The timing and effect are compatible with the specific medicine; alternative causes remain possible.",
+    "tests": "Clinical assessment; test the affected organ when indicated, such as creatinine for suspected renal injury.",
+    "expected": "For suspected renal injury, a new creatinine rise from baseline; some reactions have no diagnostic test.",
+    "management": "Review the suspected medicine and arrange a safe stop, substitution or taper as appropriate; report suspected adverse reactions to the TGA when relevant.",
+    "disposition": "Same-day assessment for significant harm; otherwise GP review within 1 week or sooner if worsening."
+   },
+   {
+    "tier": "common",
+    "condition": "Medication error: wrong medicine, dose, duration, patient or duplicated therapy",
+    "features": "Actual administration differs from the intended medicine plan.",
+    "discriminator": "Packaging, dispensing or administration records identify the specific discrepancy.",
+    "tests": "Reconcile prescription, dispensing record, packaging and actual use; assess exposure-specific toxicity.",
+    "expected": "A documented mismatch or duplicate exposure; toxicity tests depend on the medicine.",
+    "management": "Prevent further incorrect exposure, assess withdrawal risk and give a written corrected plan; call 13 11 26 for suspected overdose.",
+    "disposition": "ED for serious toxicity or concerning overdose; otherwise same-day review if harm is possible and a dated GP follow-up."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Drug–drug interaction or prescribing cascade",
+    "features": "A new medicine precedes toxicity, or another medicine was added to treat an unrecognised adverse effect.",
+    "discriminator": "The actual medicine combination has a recognised interaction, or the added treatment targets the first drug's adverse effect.",
+    "tests": "Reconcile medicines and check a current interaction reference; order exposure-specific tests when indicated.",
+    "expected": "A documented interacting combination or prescribing sequence; relevant organ tests may be abnormal.",
+    "management": "Adjust the implicated medicines safely and coordinate changes with the prescriber and pharmacist.",
+    "disposition": "Same-day assessment for significant toxicity; otherwise GP or pharmacist review within 1 week."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Withdrawal or rebound illness after stopping treatment",
+    "features": "New symptoms follow missed doses, rapid reduction or cessation of a medicine associated with withdrawal or rebound.",
+    "discriminator": "The symptoms and timing fit the specific medicine and last dose.",
+    "tests": "Clinical diagnosis – no routine investigations required; test for complications or alternatives when indicated.",
+    "expected": "A compatible cessation timeline and withdrawal features.",
+    "management": "Seek medicine-specific advice on safe reinstatement or taper; do not make an unsupervised abrupt change to dependence-forming treatment.",
+    "disposition": "ED for seizures, severe confusion or instability; otherwise same-day prescriber assessment if significant withdrawal is suspected."
+   },
+   {
+    "tier": "rare",
+    "condition": "Severe delayed immune-mediated drug reaction or organ injury",
+    "features": "A delayed widespread eruption after a new medicine may be accompanied by fever, facial swelling or organ dysfunction.",
+    "discriminator": "A compatible delayed exposure and systemic features suggest a severe drug reaction.",
+    "tests": "FBC, creatinine and liver tests; specialist assessment of the eruption.",
+    "expected": "Possible eosinophilia, kidney injury or elevated liver enzymes; normal early results do not exclude a severe reaction.",
+    "management": "Stop the suspected causative medicine and seek urgent specialist advice; document the suspected reaction.",
+    "disposition": "ED urgently for widespread rash with fever, mucosal involvement, blistering or suspected organ injury."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anaphylaxis",
+    "features": "Rapid onset of breathing or circulatory compromise after a possible exposure, sometimes with skin or mucosal symptoms.",
+    "discriminator": "Acute airway, breathing or circulatory involvement; skin signs may be absent.",
+    "tests": "Clinical diagnosis – no routine investigations required before treatment.",
+    "expected": "A compatible acute clinical presentation; do not delay treatment for testing.",
+    "management": "Call 000; give adult adrenaline 500 micrograms intramuscularly into the outer mid-thigh, repeat after 5 minutes if anaphylaxis persists. Lay the patient flat and do not allow them to stand or walk; position for breathing or pregnancy as appropriate.",
+    "disposition": "Emergency ambulance transfer to ED for observation and further care."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Serious untreated original disease",
+    "features": "Persistent or worsening original symptoms with disease-specific red flags or unexplained objective abnormalities.",
+    "discriminator": "New focal findings or a previously unacted-on abnormal result point to a serious underlying disease.",
+    "tests": "Urgent tests directed by the presentation, such as ECG for concerning acute chest pain.",
+    "expected": "For example, new ST elevation on ECG may identify acute myocardial infarction; normal initial tests may not exclude evolving disease.",
+    "management": "Arrange immediate assessment and condition-specific treatment rather than attributing deterioration to treatment alone.",
+    "disposition": "Call 000 for concerning acute chest pain or other immediate danger; otherwise arrange same-day hospital or specialist assessment when a serious missed disease is suspected."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Major bleeding",
+    "features": "Heavy visible bleeding, collapse, or suspected internal bleeding after exposure to an anticoagulant or another bleeding-risk treatment.",
+    "discriminator": "Haemodynamic compromise or significant ongoing blood loss indicates immediate danger.",
+    "tests": "Urgent FBC and exposure-appropriate coagulation testing in hospital.",
+    "expected": "A fall in haemoglobin may be present, but early haemoglobin can be normal; coagulation results depend on the exposure.",
+    "management": "Call 000 for severe bleeding; apply direct pressure to an accessible bleeding site and urgently hand over the medicine and last-dose details.",
+    "disposition": "Emergency ambulance transfer to ED."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "A new illness temporally associated with treatment but not caused by it",
+    "features": "A new symptom begins during treatment but has findings characteristic of a separate disease.",
+    "discriminator": "Objective evidence supports an independent cause rather than the suspected medicine effect.",
+    "tests": "Investigate the new symptom according to its clinical differential.",
+    "expected": "A condition-specific positive finding, such as a relevant pathogen detected in an appropriately collected specimen when infection is suspected.",
+    "management": "Treat the established new illness and review, rather than automatically discontinue, the existing treatment.",
+    "disposition": "Urgency follows the new illness; if stable, arrange GP review of results within 1 week."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Progression of the original disease mistaken for an adverse treatment effect",
+    "features": "The original symptom pattern continues or worsens, sometimes despite a treatment change.",
+    "discriminator": "The course and objective findings match progression of the original disease.",
+    "tests": "Repeat condition-specific examination or investigation when indicated and compare with baseline.",
+    "expected": "A relevant worsening objective finding attributable to the original disease.",
+    "management": "Reassess disease severity and adjust its treatment using current condition-specific guidance.",
+    "disposition": "Same-day assessment for rapid deterioration or serious red flags; otherwise arrange GP review within 1 week."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Adrenaline",
+    "dose": "Adult: 500 micrograms",
+    "route": "Intramuscular, outer mid-thigh",
+    "frequency": "Repeat after 5 minutes if anaphylaxis persists",
+    "duration": "Emergency treatment pending ambulance care",
+    "adverse": "Palpitations, tremor and anxiety; serious arrhythmia is possible.",
+    "contraindications": "No absolute contraindication to intramuscular adrenaline for anaphylaxis.",
+    "monitoring": "Airway, breathing, circulation and response; do not delay administration for monitoring.",
+    "source": "ASCIA Guidelines: Acute management of anaphylaxis"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe breathing difficulty, severe bleeding, new stroke symptoms, concerning chest pain, rapidly worsening confusion or suspected anaphylaxis.",
+    "Call the Poisons Information Centre on 13 11 26 immediately for suspected overdose, even if well; do not delay an ambulance when there is immediate danger."
+   ],
+   "amber": [
+    "Seek same-day assessment for fever with immunosuppression, reduced urine output, widespread or blistering rash, significant bleeding or rapidly worsening symptoms.",
+    "Contact the prescriber within 24 hours for a new possible treatment effect or if the agreed stop or taper plan cannot be followed safely."
+   ],
+   "green": [
+    "If stable, follow the written medicine plan and attend the agreed review, generally within 1–2 weeks or sooner if clinically indicated.",
+    "Contact the practice earlier if symptoms fail to improve as expected; ensure a named clinician follows outstanding results."
+   ]
+  },
+  "pearls": [
+   "A revised diagnosis does not by itself prove a preventable error.",
+   "Apologise for harm, explain known facts and uncertainty, and document the discussion and agreed plan.",
+   "A temporal association with treatment does not establish causation.",
+   "Avoid hazardous abrupt withdrawal; coordinate medicine changes with the patient, prescriber and pharmacy.",
+   "Report relevant adverse reactions and incidents using local systems and TGA processes."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Medication error: wrong medicine, dose, duration, patient or duplicated therapy",
+    "clue": "Check current weight, prescribed concentration and administered volume; fever under 3 months or poor feeding requires urgent assessment."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Adverse drug reaction, adverse medicine effect or treatment intolerance",
+    "clue": "Ask about pregnancy and exposure dates; seek pregnancy-specific medicines advice before non-emergency changes."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Drug–drug interaction or prescribing cascade, Medication error: wrong medicine, dose, duration, patient or duplicated therapy",
+    "clue": "Compare all medicine containers with prescribing and dispensing records, including recent changes and kidney function."
+   }
+  ]
+ }
 }

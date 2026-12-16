@@ -2,6 +2,7 @@ import type { CceStation, OsceStation, RubricItem } from "./exam-types";
 import { coverage, MET } from "./stationScoring";
 
 export type WorkingTask = { key: string; label: string; task: string };
+const COVER = [/histor|\bICE\b|concern/i, /examin|investigat|test/i, /differential|reasoning|diagnos/i, /manag|safety.?net|plan|treat/i];
 const DEFAULTS = ["History & Patient Concerns (ICE)", "Examination & Investigations", "Clinical Reasoning & Differentials", "Management & Safety-Netting"];
 const isStampsItem = (item: CceStation | OsceStation) => (item.exams ?? []).some((e) => /stamps/i.test(e));
 /** CCE/OSCE: 4 or 5 tasks, half each, chosen by a stable hash of the station id (owner 2 Dec 2026). */
@@ -28,13 +29,20 @@ export function workingTasks(item: CceStation | OsceStation): WorkingTask[] {
     } else base = [];
   }
   if (stamps && base.length) return base;
-  const pad = DEFAULTS.map((label) => ({ label, task: "" }));
+  const covered = (re: RegExp) => base.some((b) => re.test(`${b.label} ${b.task}`));
+  const pad = DEFAULTS.filter((label, i) => !covered(COVER[i]!));
   while (base.length < target) {
-    const d = pad.find((p) => !base.some((b) => b.label.includes(p.label))) ?? { label: "Further management & follow-up", task: "" };
-    pad.splice(pad.indexOf(d as never), 1);
-    base.push({ key: `domain-${base.length}`, label: `${base.length + 1}. ${d.label}`, task: d.task });
+    const d = pad.shift();
+    if (d) { base.push({ key: `domain-${base.length}`, label: `${base.length + 1}. ${d}`, task: "" }); continue; }
+    // Every standard step is already asked: split the longest real task (words unchanged) instead of repeating one.
+    const parts = (t: string) => t.split(/\n+|(?<=[.?!])\s+(?=[A-Z])/).map((x) => x.trim()).filter(Boolean);
+    const i = base.reduce((bi, b, k) => (parts(b.task).length > parts(base[bi]!.task).length ? k : bi), 0);
+    const ps = parts(base[i]!.task);
+    if (ps.length < 2) { if (covered(/follow.?up/i)) break; base.push({ key: `domain-${base.length}`, label: `${base.length + 1}. Further follow-up`, task: "" }); continue; }
+    const h = Math.ceil(ps.length / 2), b0 = base[i]!;
+    base.splice(i, 1, { ...b0, task: ps.slice(0, h).join("\n") }, { key: `${b0.key}-b`, label: b0.label, task: ps.slice(h).join("\n") });
   }
-  return base;
+  return base.map((b, k) => ({ ...b, label: b.label.replace(/^(\d+\.|Task \d+)/, (m) => (m.startsWith("Task") ? `Task ${k + 1}` : `${k + 1}.`)) }));
 }
 
 /** A practice nudge only, not a clinical grading decision; final marking remains self-assessed. */

@@ -282,6 +282,22 @@
   {
    "group": "Remote or cross-jurisdictional patients",
    "advice": "Confirm the patient's location, pharmacy access and applicable prescribing and dispensing requirements; make a contingency plan for connectivity failure."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Confirm the infant’s identity, age and current weight where dosing requires it, and send the token to a parent or authorised caregiver. Check that the intended pharmacy can supply any required formulation."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Ask about the patient’s preferred communication method and whether a shared phone or email account is private. Offer support from an Aboriginal and Torres Strait Islander health worker if the patient wishes."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter to explain how to receive and use the token, and confirm the patient’s preferred language and safe contact details. Do not send the token to an interpreter or another person without the patient’s consent."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient’s affirmed name and pronouns while checking identifiers needed to match the prescription and dispensing records. Ask privately whether the nominated phone or email is safe, particularly when the medicine could disclose sensitive information."
   }
  ],
  "patientEducation": [
@@ -543,6 +559,347 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
+  "*",
+  "specialPopulations"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "Which medicine, strength and formulation are you requesting, and is this a repeat, a change or a new prescription?",
+    "why": "Distinguishes continuation from a new prescribing decision."
+   },
+   {
+    "area": "Indication and response",
+    "q": "What is the medicine for, and how well is it working for you?",
+    "why": "Confirms the indication and need for reassessment."
+   },
+   {
+    "area": "Actual use",
+    "q": "Please read the directions from the container: how much do you actually take, and have you missed or changed doses?",
+    "why": "Identifies discrepancies and adherence issues."
+   },
+   {
+    "area": "Supply and urgency",
+    "q": "When was your last dose, how much remains, and what has happened when you have missed it before?",
+    "why": "Identifies potentially harmful interruption."
+   },
+   {
+    "area": "Prescribing history",
+    "q": "Who usually prescribes it, which pharmacy dispenses it, and when was it last supplied?",
+    "why": "Supports reconciliation and review of early requests."
+   },
+   {
+    "area": "Safety",
+    "q": "Have you had any new problems or possible side effects since starting or changing it?",
+    "why": "May uncover an adverse reaction."
+   },
+   {
+    "area": "Other medicines",
+    "q": "What other prescribed medicines, pharmacy products, supplements, alcohol or other drugs are you using?",
+    "why": "Identifies interactions and duplicate treatment."
+   },
+   {
+    "area": "Allergies and risks",
+    "q": "What medicine allergies do you have, and are pregnancy, breastfeeding, kidney or liver problems relevant to this medicine?",
+    "why": "Checks patient-specific prescribing risks."
+   },
+   {
+    "area": "Monitoring",
+    "q": "When were your last relevant tests or observations, and who reviews the results?",
+    "why": "Establishes whether continuation can be monitored safely."
+   },
+   {
+    "area": "Recent transitions",
+    "q": "Have you recently left hospital or changed prescriber, dose or medicine list?",
+    "why": "Identifies transition-related discrepancies."
+   },
+   {
+    "area": "Identity and location",
+    "q": "Can we confirm your name, date of birth, current location and a callback number?",
+    "why": "Supports identity verification and emergency planning."
+   },
+   {
+    "area": "Delivery and privacy",
+    "q": "Would you prefer SMS, email or another option, and is that destination private and safe for you?",
+    "why": "Reduces misdelivery and unwanted disclosure."
+   },
+   {
+    "area": "Token problem",
+    "q": "Did a token arrive, has it been used at a pharmacy, and did you receive a newer repeat token?",
+    "why": "Distinguishes delivery failure from an already dispensed token."
+   },
+   {
+    "area": "Access and support",
+    "q": "Can you access the message and take it to a pharmacy, or would an interpreter, authorised support person or paper prescription help?",
+    "why": "Identifies practical and communication barriers."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Is the medicine unchanged and working, or has the treatment plan changed?",
+    "answers": [
+     {
+      "answer": "Unchanged and working, with monitoring current",
+      "pointsTo": "Stable repeat",
+      "why": "Continuation may be appropriate after clinical and legal checks."
+     },
+     {
+      "answer": "New medicine, changed dose or worsening control",
+      "pointsTo": "Clinical reassessment",
+      "why": "A token request does not establish that prescribing is safe."
+     }
+    ]
+   },
+   {
+    "q": "When was the last dose, and when will supply run out?",
+    "answers": [
+     {
+      "answer": "An essential medicine will be interrupted today",
+      "pointsTo": "Time-critical interruption",
+      "why": "The consequences depend on the medicine and patient."
+     }
+    ]
+   },
+   {
+    "q": "Has the pharmacy already dispensed the token?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Used token or missing repeat token",
+      "why": "The latest repeat token may be needed rather than a duplicate prescription."
+     },
+     {
+      "answer": "Unknown",
+      "pointsTo": "Status verification",
+      "why": "A missing message does not prove that no prescription exists."
+     }
+    ]
+   },
+   {
+    "q": "Is the nominated phone or email private and accessible?",
+    "answers": [
+     {
+      "answer": "No or uncertain",
+      "pointsTo": "Privacy or access barrier",
+      "why": "A token may disclose sensitive information or be presented by its recipient."
+     }
+    ]
+   },
+   {
+    "q": "Is this a monitored medicine or an unexplained early request?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Additional clinical and jurisdictional checks",
+      "why": "Monitoring, authority and permit requirements vary."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Medication and dispensing reconciliation",
+    "why": "Confirm the medicine, dose, supply and treatment plan using available records and, with consent, the pharmacy or usual prescriber.",
+    "positive": "A recorded dose, recent dispensing or discharge plan differs from the request.",
+    "changes": "Resolve the discrepancy before prescribing when safe; arrange a time-bound continuity plan."
+   },
+   {
+    "test": "Prescription and token status check",
+    "why": "Distinguish a failed delivery from an existing, dispensed or compromised prescription.",
+    "positive": "Software or pharmacy records show an active or already dispensed prescription, or a mismatched destination.",
+    "changes": "Avoid duplication; coordinate cancellation or replacement through the supported workflow if needed."
+   },
+   {
+    "test": "Jurisdictional prescription monitoring and authority check",
+    "why": "Assess monitored-medicine history and applicable legal requirements.",
+    "positive": "The monitoring record shows unexpected recent supply, or a required authority or permit is not established.",
+    "changes": "Clarify with the patient and relevant prescriber; do not prescribe until applicable requirements are satisfied."
+   },
+   {
+    "test": "Medicine-specific observations and pathology",
+    "why": "Assess safety and effectiveness for the actual medicine and indication.",
+    "positive": "A result is outside the patient's therapeutic target or the laboratory reference range.",
+    "changes": "Assess clinical urgency and adjust the treatment or monitoring plan according to the medicine."
+   },
+   {
+    "test": "Delivery verification",
+    "why": "Confirm the agreed destination and whether the patient can access the token.",
+    "positive": "The destination is incorrect, the message has not arrived, or the patient cannot access it privately.",
+    "changes": "Use an agreed alternative and investigate the existing prescription before replacement."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Stable established-medicine repeat",
+    "features": "Known indication, unchanged dose, benefit and adequate monitoring.",
+    "discriminator": "The request agrees with the current treatment record.",
+    "tests": "Reconcile the medicine, supply and required monitoring.",
+    "expected": "Record and patient-reported use agree; relevant monitoring is current.",
+    "management": "Continue the individual medicine only after clinical, interaction and legal checks; no universal dose applies.",
+    "disposition": "Issue through an agreed valid workflow; arrange the medicine-specific GP review and monitoring date."
+   },
+   {
+    "tier": "common",
+    "condition": "Token delivery failure",
+    "features": "Expected SMS or email is absent, delayed, filtered or inaccessible.",
+    "discriminator": "The prescription may exist despite non-receipt.",
+    "tests": "Read back the destination; check message filters and prescription transmission status.",
+    "expected": "An incorrect destination, delivery problem or inaccessible message is identified.",
+    "management": "Correct the delivery route using the supported workflow; verify prescription status before reissuing.",
+    "disposition": "Resolve with the practice or pharmacy the same day; escalate persistent technical failure to software support."
+   },
+   {
+    "tier": "common",
+    "condition": "New medicine or dose-change request",
+    "features": "Requested treatment or dose differs from the established plan.",
+    "discriminator": "The request requires a new clinical decision rather than automatic renewal.",
+    "tests": "Review the indication, current treatment, contraindications and medicine-specific monitoring.",
+    "expected": "A proposed treatment or dose differs from the existing record.",
+    "management": "Assess suitability and prescribe an individualised regimen only if clinically and legally appropriate.",
+    "disposition": "Arrange GP assessment before the change; urgency depends on the indication and remaining supply."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Lost, deleted or already dispensed token",
+    "features": "The patient cannot locate a usable token or presents an older token.",
+    "discriminator": "A repeat may have generated a newer token after dispensing.",
+    "tests": "Check the latest messages and confirm prescription and dispensing status with the pharmacy or software.",
+    "expected": "An existing prescription, prior dispensing or a newer repeat token is identified.",
+    "management": "Use the current token if available; coordinate cancellation and replacement if verified as necessary.",
+    "disposition": "Contact the practice or pharmacy promptly; same-day review if supply is time-critical."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Post-discharge medication discrepancy",
+    "features": "The requested medicine or dose differs from the recent discharge plan.",
+    "discriminator": "A transition of care coincided with the change.",
+    "tests": "Compare the discharge summary, patient-held medicines and dispensing record.",
+    "expected": "A specific medicine, formulation or dose differs between sources.",
+    "management": "Clarify the intended regimen with the treating team or pharmacist before updating the record and prescribing.",
+    "disposition": "GP review promptly; arrange same-day clarification if the discrepancy risks harm or interruption."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Digital access or privacy barrier",
+    "features": "The patient cannot reliably access a token or the nominated device or account is not private.",
+    "discriminator": "The barrier relates to the recipient or channel rather than the medicine.",
+    "tests": "Ask privately about device access, consent, communication and support needs.",
+    "expected": "A shared, unsafe or inaccessible destination or support need is identified.",
+    "management": "Agree on a safer accessible option, including paper or an authorised support person when appropriate.",
+    "disposition": "Arrange the alternative before supply runs out; involve the pharmacy or interpreter with consent."
+   },
+   {
+    "tier": "rare",
+    "condition": "Suspected impersonation",
+    "features": "The requester's identity or authority cannot be established, or details conflict with the record.",
+    "discriminator": "Identity inconsistencies persist after appropriate verification.",
+    "tests": "Verify identifiers and contact details using established practice procedures.",
+    "expected": "Verification fails or identifies a conflicting identity.",
+    "management": "Do not issue to an unverified requester; follow practice security and privacy procedures.",
+    "disposition": "Escalate promptly to the practice lead; contact the patient through a verified safe channel."
+   },
+   {
+    "tier": "rare",
+    "condition": "Prescription exchange or software outage",
+    "features": "Supported prescription generation or transmission fails across attempts or users.",
+    "discriminator": "The failure is confirmed by the software or exchange service rather than confined to one destination.",
+    "tests": "Check software status and provider outage information.",
+    "expected": "A service or software failure is confirmed.",
+    "management": "Use a legally valid alternative supported by the practice; do not substitute an ordinary PDF for a valid electronic prescription.",
+    "disposition": "Contact software support; arrange same-day clinical or pharmacy assistance if essential treatment is at risk."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Time-critical interruption of an essential medicine",
+    "features": "Supply is exhausted or a dose has been missed where interruption may cause withdrawal or deterioration.",
+    "discriminator": "Risk is linked to the specific medicine, last dose and patient's condition.",
+    "tests": "Confirm the medicine, last dose, remaining supply and relevant clinical status.",
+    "expected": "A clinically important interruption is imminent or has occurred.",
+    "management": "Arrange an individualised continuity plan with the prescriber and pharmacy; do not assume a duplicate prescription is safe or lawful.",
+    "disposition": "Same-day clinician or pharmacist review; ED if severe withdrawal or acute deterioration is suspected."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Serious medicine adverse reaction",
+    "features": "A new severe reaction temporally associated with a medicine.",
+    "discriminator": "Severe breathing difficulty, collapse or rapidly progressive illness indicates emergency assessment.",
+    "tests": "Urgent clinical assessment; investigations depend on the suspected reaction.",
+    "expected": "Clinical findings support a severe reaction or acute toxicity.",
+    "management": "Do not automatically renew the suspected medicine; arrange emergency assessment and provide emergency instructions.",
+    "disposition": "Call 000 for collapse, severe breathing difficulty or another immediately life-threatening problem; otherwise arrange urgent assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Unlawful monitored-medicine prescribing risk",
+    "features": "A monitored-medicine request has unresolved authority, permit or mandatory-check requirements.",
+    "discriminator": "Applicable requirements depend on the medicine and jurisdiction, not the token format.",
+    "tests": "Check current jurisdictional monitoring, authority and permit requirements.",
+    "expected": "A required check, authority or permit is missing or cannot be established.",
+    "management": "Do not prescribe until legal requirements are satisfied; coordinate a safe continuity plan.",
+    "disposition": "Contact the usual prescriber or relevant jurisdictional authority promptly; same-day clinical review if interruption may harm."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Deteriorating condition presented as a routine repeat",
+    "features": "A repeat request is accompanied by worsening control or reduced function.",
+    "discriminator": "The treatment is no longer achieving its intended clinical effect.",
+    "tests": "Targeted clinical assessment and indication-specific observations or tests.",
+    "expected": "Assessment identifies worsening findings or monitoring outside the patient's target.",
+    "management": "Reassess the diagnosis and treatment rather than automatically renewing; individualise any medicine change.",
+    "disposition": "Arrange GP review according to severity; urgent or emergency assessment for acute deterioration."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe breathing difficulty, suspected stroke, severe chest pain or immediate risk of serious harm.",
+    "Severe withdrawal, toxicity or acute deterioration requires emergency assessment rather than waiting for token delivery."
+   ],
+   "amber": [
+    "Contact the practice or pharmacy the same day if an essential medicine may run out today, or a missed dose may cause harm.",
+    "Report a lost, exposed or misdirected token promptly; verify its status before replacement.",
+    "Seek timely clinical advice for a new adverse effect, uncertain dose or worsening control."
+   ],
+   "green": [
+    "Keep the latest token private and present it to a participating pharmacy.",
+    "Request routine repeats before supply runs low and attend the agreed medicine review and monitoring."
+   ]
+  },
+  "pearls": [
+   "A token is a sensitive reference to a prescription; ordinary SMS and email are not necessarily end-to-end encrypted.",
+   "Confirm identity, consent, clinical appropriateness and jurisdictional prescribing requirements regardless of delivery format.",
+   "A missing message does not prove that no prescription exists; check status before issuing another.",
+   "MediSecure is no longer an operating prescription exchange; verify the current service and software workflow.",
+   "Sources: Australian Digital Health Agency electronic prescription guidance; Medical Board of Australia telehealth guidance; current jurisdictional prescribing and monitored-medicine rules; Australian Medicines Handbook and Therapeutic Guidelines for the individual medicine."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "adolescent",
+   "ddx": "Limited digital access, communication barrier, impaired capacity or unsafe shared device",
+   "clue": "Confirm capacity, confidentiality preferences and a safe phone number or email before sending the token.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "pregnancy/postpartum",
+   "ddx": "Stable repeat prescription or continuation of established treatment",
+   "clue": "Review medicine safety for pregnancy or breastfeeding before continuing treatment; do not abruptly stop an essential medicine without advice.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "older adult 65+",
+   "ddx": "Medication discrepancy after hospital discharge or a change of prescriber, Limited digital access, communication barrier, impaired capacity or unsafe shared device",
+   "clue": "Reconcile medicines after recent discharge and check whether the person can safely access the token.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "rural/remote",
+   "ddx": "Limited digital access, communication barrier, impaired capacity or unsafe shared device, Incorrect phone number or email address, message delay, spam filtering or inaccessible device",
+   "clue": "Check connectivity, device access and remaining medicine supply; arrange an alternative prescribing pathway if needed.",
+   "kind": "age-sex"
+  }
  ]
 }

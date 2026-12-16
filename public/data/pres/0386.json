@@ -360,6 +360,42 @@
   {
    "group": "Mental Health",
    "advice": "Consult psychiatrist before deprescribing long-term mood stabilisers or clozapine."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Clarify the caregiver's concerns and review whether the medicine is still needed, including the current weight-based dose. Discuss changes to medicines for conditions such as seizures with the treating paediatric team."
+  },
+  {
+   "group": "Children",
+   "advice": "Involve the child and parent or guardian in an age-appropriate discussion and assess the child's capacity to participate in decisions. Review the original indication and agree on monitoring for recurrence of symptoms."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer confidential discussion where appropriate and assess decision-making capacity, adherence, adverse effects and concerns about stigma. Agree on a taper and follow-up where needed, particularly for antidepressants."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Discuss the risks of both continuing and stopping treatment for the parent and baby, considering the stage of pregnancy or breastfeeding. Avoid abrupt cessation of medicines such as antiepileptics; seek specialist advice when needed."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Use a culturally safe, shared decision-making approach and ask about the person's priorities and access to medicines and follow-up. Offer involvement of an Aboriginal and Torres Strait Islander health worker or practitioner, with the person's consent."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and ask about medicines obtained overseas, traditional remedies and the person's understanding of treatment. Use teach-back to confirm the agreed stopping and monitoring plan."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider whether travel, cost or unreliable medicine supply is driving the request. Arrange a feasible taper and monitoring plan using local pharmacy, nursing or telehealth support where available."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and communication aids, and support the person to make their own decision wherever possible. Involve a chosen supporter or substitute decision-maker as appropriate, without assuming lack of capacity."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and ask privately about concerns, including stigma or access to treatment. If the medicine is gender-affirming hormone therapy or HIV treatment or prevention, discuss the individual's goals and the consequences of stopping, and arrange relevant specialist support if needed."
   }
  ],
  "patientEducation": [
@@ -629,6 +665,372 @@
   {
    "topic": "Complementary Medicines",
    "ask": "'Are you taking any herbal or natural supplements instead of this medication?' Why: Identifies potential St John's Wort interactions or dangerous substitutions."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "Which medicine do you want to stop, and what has prompted the request now?",
+    "why": "Identifies the medicine and the patient's priority."
+   },
+   {
+    "area": "Current use",
+    "q": "What dose do you actually take, when was it started, and have you already missed doses or reduced it?",
+    "why": "Establishes exposure and withdrawal risk."
+   },
+   {
+    "area": "Indication",
+    "q": "What were you told the medicine was for, and is that problem still present?",
+    "why": "Checks whether the original indication persists."
+   },
+   {
+    "area": "Symptoms",
+    "q": "Have you noticed a particular unwanted effect? When did it begin relative to starting or changing the medicine?",
+    "why": "Assesses a possible adverse drug reaction."
+   },
+   {
+    "area": "Course and triggers",
+    "q": "Does the problem occur after each dose, improve when a dose is missed, or vary with posture, meals or activity?",
+    "why": "Helps distinguish a medicine effect from another cause."
+   },
+   {
+    "area": "Withdrawal",
+    "q": "After missed doses, have you had shaking, sweating, insomnia, nausea, dizziness or electric-shock sensations?",
+    "why": "Identifies possible withdrawal and its timing."
+   },
+   {
+    "area": "Red flags",
+    "q": "Have you had a seizure, fainting, severe breathlessness, confusion, chest pain or thoughts of suicide?",
+    "why": "Identifies the need for urgent assessment."
+   },
+   {
+    "area": "Impact",
+    "q": "How do the medicine, its effects or the number of tablets affect your sleep, mobility, work, independence or sexual function?",
+    "why": "Clarifies burden and meaningful treatment goals."
+   },
+   {
+    "area": "Goals",
+    "q": "What benefits matter most to you, and what worries you about continuing or stopping?",
+    "why": "Supports an informed shared decision."
+   },
+   {
+    "area": "Access and understanding",
+    "q": "Are cost, supply, swallowing, remembering doses or understanding instructions making this medicine difficult to take?",
+    "why": "Identifies potentially remediable barriers."
+   },
+   {
+    "area": "Medication reconciliation",
+    "q": "Can we review all prescription, over-the-counter, overseas, herbal and other products you take, including who prescribes them?",
+    "why": "Identifies interactions, duplication and fragmented prescribing."
+   },
+   {
+    "area": "Substances",
+    "q": "How much alcohol do you use, and do you use any other drugs or supplements alongside this medicine?",
+    "why": "Identifies interaction and withdrawal risks."
+   },
+   {
+    "area": "Previous attempts",
+    "q": "Have you tried reducing or stopping it before? What happened, and how quickly?",
+    "why": "Guides the pace and monitoring of another attempt."
+   },
+   {
+    "area": "Support and follow-up",
+    "q": "Who helps with your medicines, and what kind of written plan, interpreter, pharmacy support or follow-up would work for you?",
+    "why": "Makes the plan accessible and feasible."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Did the problem start after a medicine was added or its dose increased?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Adverse drug reaction or prescribing cascade",
+      "why": "A temporal relationship supports, but does not prove, causation."
+     }
+    ]
+   },
+   {
+    "q": "Was the medicine started for a short-lived problem that has resolved?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Resolved original indication",
+      "why": "The medicine may no longer offer its intended benefit."
+     }
+    ]
+   },
+   {
+    "q": "Is the main concern cost, tablet burden or a preference for natural treatment?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Access barrier or treatment preference",
+      "why": "Explore alternatives, PBS access and any proposed substitute."
+     }
+    ]
+   },
+   {
+    "q": "Are instructions unclear, or have different clinicians given conflicting advice?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Health literacy barrier or fragmented care",
+      "why": "Reconcile the plan with the patient, pharmacist and prescribers."
+     }
+    ]
+   },
+   {
+    "q": "Is there a fixed belief that the medicine is being used to harm you?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible delusional belief",
+      "why": "Explore respectfully and assess mental state without assuming the belief is unfounded."
+     }
+    ]
+   },
+   {
+    "q": "Have you used alcohol, anabolic steroids or other drugs alongside the medicine?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible interaction or substance-related harm",
+      "why": "The substance may cause symptoms, interact with treatment or introduce withdrawal risk."
+     }
+    ]
+   },
+   {
+    "q": "Have you missed long-term benzodiazepine doses and developed tremor or confusion?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Benzodiazepine withdrawal",
+      "why": "Withdrawal can progress to seizures and requires prompt assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Medication reconciliation with dispensing history and prescriber records",
+    "why": "Confirm actual use, indication and recent dose changes.",
+    "positive": "A duplicate medicine, unexplained discrepancy or recent dose increase.",
+    "changes": "Clarifies what can be changed and who needs to be involved."
+   },
+   {
+    "test": "Lying and standing blood pressure",
+    "why": "Assess dizziness or falls when antihypertensive effects are suspected.",
+    "positive": "A postural fall in blood pressure with symptoms.",
+    "changes": "Supports medication and falls-risk review; consider other causes."
+   },
+   {
+    "test": "Electrolytes, creatinine and eGFR",
+    "why": "Assess renal function or electrolyte disturbance when clinically indicated.",
+    "positive": "Hyponatraemia, hyperkalaemia or an increase in creatinine.",
+    "changes": "May prompt medicine adjustment and repeat testing according to severity."
+   },
+   {
+    "test": "Full blood count and ferritin",
+    "why": "Investigate unexplained fatigue or breathlessness.",
+    "positive": "Low haemoglobin with low ferritin suggests iron deficiency anaemia.",
+    "changes": "Investigate the cause and treat iron deficiency rather than attributing symptoms solely to medicines."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Investigate compatible fatigue, constipation or cold intolerance.",
+    "positive": "Elevated TSH with low free T4 suggests primary hypothyroidism.",
+    "changes": "Treat thyroid disease rather than assuming the symptoms are a drug effect."
+   },
+   {
+    "test": "ECG",
+    "why": "Assess symptomatic bradycardia or other suspected rhythm disturbance.",
+    "positive": "Sinus bradycardia or conduction delay.",
+    "changes": "Review rate-slowing medicines and urgency according to symptoms and ECG findings."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Amlodipine-associated peripheral oedema",
+    "features": "Bilateral ankle swelling after starting or increasing amlodipine.",
+    "discriminator": "Dependent oedema without a new heart failure syndrome; consider other causes if breathlessness or asymmetry is present.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Oedema improves after dose reduction or cessation if amlodipine is responsible.",
+    "management": "Review the indication; reduce or stop amlodipine and consider an alternative antihypertensive if needed.",
+    "disposition": "GP review of oedema and blood pressure in 1–2 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Resolved acute pain",
+    "features": "Analgesic continues after the original injury or procedure has healed and pain has resolved.",
+    "discriminator": "No ongoing analgesic benefit is apparent.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Pain remains controlled after an appropriate reduction.",
+    "management": "Stop unnecessary non-opioid analgesia; taper long-term opioids individually rather than stopping abruptly.",
+    "disposition": "GP review within 1–2 weeks after a change; earlier if withdrawal or significant pain occurs."
+   },
+   {
+    "tier": "common",
+    "condition": "Medicine affordability barrier",
+    "features": "Doses are omitted or prescriptions remain unfilled because of cost.",
+    "discriminator": "The patient would otherwise consider continuing treatment.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Patient identifies cost as the barrier.",
+    "management": "Discuss PBS eligibility, a lower-cost generic where appropriate and pharmacy support before stopping an effective medicine.",
+    "disposition": "GP or pharmacist review within 2–4 weeks to confirm access."
+   },
+   {
+    "tier": "common",
+    "condition": "Treatment preference or goal mismatch",
+    "features": "The patient values fewer tablets, comfort or natural approaches more than the expected preventive benefit.",
+    "discriminator": "The request reflects informed priorities rather than a particular adverse effect.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Patient can describe their preferred outcome and concerns.",
+    "management": "Discuss absolute benefits and harms, any proposed substitutes and a written plan; retain the patient's right to decline treatment.",
+    "disposition": "GP review in 2–4 weeks after an agreed change."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Cognitive impairment affecting adherence",
+    "features": "Repeated missed or duplicated doses, difficulty managing packaging or a new inability to follow a familiar regimen.",
+    "discriminator": "Functional medication-management difficulties extend beyond disagreement with one prescription.",
+    "tests": "Cognitive and functional assessment, including GPCOG when appropriate.",
+    "expected": "Impaired performance or collateral history of declining medication-management ability.",
+    "management": "Assess reversible contributors and decision-making capacity; simplify the regimen and offer pharmacy or chosen supporter assistance.",
+    "disposition": "GP review within 2–4 weeks; refer to geriatrics or a memory service if impairment persists or diagnosis is uncertain."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Fragmented prescribing",
+    "features": "The patient receives similar or conflicting instructions from multiple prescribers.",
+    "discriminator": "Reconciliation reveals duplication or an unclear indication for a specialist-initiated medicine.",
+    "tests": "Medication reconciliation with the patient, pharmacy and relevant prescribers.",
+    "expected": "Duplicate therapy, a dose discrepancy or inconsistent documentation.",
+    "management": "Agree on one reconciled list and contact the initiating clinician before changing a high-risk specialist medicine.",
+    "disposition": "GP review within 2–4 weeks; expedite prescriber contact if an unsafe discrepancy is found."
+   },
+   {
+    "tier": "rare",
+    "condition": "Factitious disorder",
+    "features": "Apparent illness or medicine-related harm is presented in a pattern inconsistent with observed or corroborated findings.",
+    "discriminator": "Requires evidence of intentional falsification or induction of illness; inconsistency alone is insufficient.",
+    "tests": "Clinical assessment and careful review of records and collateral information with consent.",
+    "expected": "Evidence of deception concerning illness or injury in the absence of an obvious external reward.",
+    "management": "Maintain a nonjudgemental therapeutic relationship and avoid unnecessary investigations or treatment; seek psychiatric assessment.",
+    "disposition": "Refer to psychiatry; urgent assessment if immediate self-harm or induced illness is suspected."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Benzodiazepine withdrawal",
+    "features": "Insomnia, anxiety, tremor, sweating or perceptual disturbance after reduction or missed doses; seizures can occur.",
+    "discriminator": "Symptoms follow a reduction in a regularly used benzodiazepine.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Compatible withdrawal symptoms and timing after dose reduction.",
+    "management": "Do not abruptly stop long-term treatment; arrange an individualised supervised taper, slowing or pausing if withdrawal occurs.",
+    "disposition": "Same-day assessment for significant withdrawal; call 000 for seizure, severe confusion or reduced consciousness."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute decompensated heart failure",
+    "features": "Increasing breathlessness, orthopnoea, rapid weight gain or peripheral oedema after treatment interruption.",
+    "discriminator": "Pulmonary congestion and worsening exercise tolerance suggest cardiac decompensation rather than an isolated medicine concern.",
+    "tests": "Clinical assessment, ECG and chest X-ray when indicated.",
+    "expected": "Chest X-ray may show pulmonary oedema or pleural effusions; ECG may identify an arrhythmia.",
+    "management": "Arrange urgent assessment and treatment of congestion and precipitating factors; do not make an unsupported outpatient cessation plan.",
+    "disposition": "ED for breathlessness at rest, hypoxia, chest pain or haemodynamic instability; otherwise same-day assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Depression",
+    "features": "Persistent low mood or loss of interest, with sleep, appetite or concentration changes.",
+    "discriminator": "Anhedonia and a broader mood syndrome may explain fatigue attributed to a medicine.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A clinical assessment identifies depressive symptoms, impairment and any suicide risk.",
+    "management": "Discuss psychological treatment and treatment preferences; do not abruptly stop an antidepressant, and individualise any taper.",
+    "disposition": "GP review within 1–2 weeks; urgent mental health assessment for significant suicide risk or inability to remain safe."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Primary hypothyroidism",
+    "features": "Fatigue, cold intolerance, constipation and weight gain.",
+    "discriminator": "Symptoms and thyroid tests support a cause other than a presumed medicine adverse effect.",
+    "tests": "TSH and free T4.",
+    "expected": "Elevated TSH with low free T4.",
+    "management": "Treat confirmed hypothyroidism with individualised levothyroxine dosing and reassess the medicine concern.",
+    "disposition": "GP follow-up to review results and thyroid function after treatment changes."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Iron deficiency anaemia",
+    "features": "Fatigue, pallor or exertional breathlessness attributed to an existing medicine.",
+    "discriminator": "Low haemoglobin with low ferritin supports iron deficiency rather than an isolated medicine effect.",
+    "tests": "Full blood count and ferritin.",
+    "expected": "Low haemoglobin and low ferritin.",
+    "management": "Treat iron deficiency and investigate the cause, including gastrointestinal blood loss when appropriate.",
+    "disposition": "GP review of results and cause; urgent assessment for severe symptoms, active bleeding or haemodynamic instability."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "pantoprazole",
+    "dose": "20 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Individualise the step-down and review.",
+    "adverse": "Headache or gastrointestinal upset; rebound reflux can occur after reduction.",
+    "contraindications": "Hypersensitivity; do not deprescribe without reviewing indications such as Barrett's oesophagus, severe erosive oesophagitis or ongoing gastroprotection.",
+    "monitoring": "Reflux symptoms, swallowing difficulty and evidence of bleeding.",
+    "source": "Deprescribing.org proton pump inhibitor deprescribing algorithm; Australian Medicines Handbook."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for seizure, severe confusion, collapse, severe breathing difficulty or chest pain.",
+    "Seek emergency assessment for suicidal intent or inability to remain safe.",
+    "Seek emergency assessment for severe weakness, vomiting and collapse after reducing long-term corticosteroids."
+   ],
+   "amber": [
+    "Arrange same-day assessment for significant withdrawal, worsening breathlessness or rapidly returning symptoms.",
+    "Contact the GP before further dose reductions if troublesome withdrawal or relapse occurs."
+   ],
+   "green": [
+    "Use the agreed written plan; do not abruptly stop benzodiazepines, long-term opioids, antidepressants or long-term corticosteroids.",
+    "Record doses and symptoms, update the pharmacist and other prescribers, and attend the booked review."
+   ]
+  },
+  "pearls": [
+   "Reconcile actual use and confirm the indication before changing a medicine.",
+   "Prioritise one change at a time where clinically safe, with a specific monitoring and restart plan.",
+   "Withdrawal, recurrence of the original condition and a new illness can look similar; timing and characteristic symptoms help distinguish them.",
+   "A Home Medicines Review can support reconciliation and planning; check current Services Australia eligibility and claiming rules.",
+   "Review high-risk indications such as heart failure, seizure prevention and gastroprotection before stopping the associated medicine."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Medication side effect (misinterpreted as new illness), Cognitive decline leading to poor adherence, Fragmented care (specialists prescribing independently)",
+   "clue": "Review all medicines and indications; assess falls risk and cognition where indicated.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Health literacy barriers, Fragmented care (specialists prescribing independently)",
+   "clue": "Ask about medicines obtained overseas or from multiple prescribers; offer a professional interpreter if needed.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Injecting drug use",
+   "ddx": "Anabolic steroid or illicit substance interaction",
+   "clue": "Take a confidential, non-judgemental history of prescribed medicines and substance use; check for interactions before changing treatment.",
+   "kind": "age-sex"
   }
  ]
 }

@@ -338,6 +338,30 @@
   {
    "group": "First Nations Australians",
    "advice": "Connect with Aboriginal Community Controlled Health Services (ACCHS), local First Nations family violence prevention legal services, and Indigenous disability advocates."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Help parents or guardians access early childhood developmental supports and independent disability advocacy where needed. Consider child protection and legal advice if there are concerns about the infant’s safety or who can make decisions for them."
+  },
+  {
+   "group": "Children",
+   "advice": "Include the child in discussions in a developmentally appropriate way and offer accessible communication. Help families find independent disability advocacy or legal assistance, and follow state or territory child protection requirements where relevant."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer time to speak privately and explain confidentiality and its safety-related limits. Assess the young person’s capacity for the particular decision and help them access youth advocacy or legal services independently where appropriate."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "If disability-related discrimination or pressure about pregnancy, parenting or reproductive choices is raised, offer independent advocacy or legal assistance. Support informed, voluntary decisions and ask permission before involving family or carers."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Ask about phone, internet, transport and privacy barriers, and offer telephone or video appointments with disability advocates or legal services where available. Check whether local outreach or community legal services can assist."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask about preferred name and pronouns, and do not disclose gender identity, sexuality or intersex status without consent unless legally required. Offer LGBTIQ+-inclusive advocacy or legal services if the person reports discrimination or feels unsafe accessing support."
   }
  ],
  "patientEducation": [
@@ -713,5 +737,185 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Establish privacy",
+    "ask": "Would you like to speak alone or with an independent support person or interpreter?"
+   },
+   {
+    "step": "Clarify the request",
+    "ask": "What help would you like today, and what outcome matters most to you?"
+   },
+   {
+    "step": "Agree on next steps",
+    "ask": "May we contact a service together, and what is a safe way for them to reach you?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What would you like an advocate, disability service or lawyer to help you with?",
+    "why": "Identify the person's priorities."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did you first need this help, and has the situation changed since then?",
+    "why": "Establish the timeline and urgency."
+   },
+   {
+    "area": "Immediate need",
+    "q": "Is there anything you need help with today, such as safe accommodation, essential support or a deadline?",
+    "why": "Prioritise urgent practical needs."
+   },
+   {
+    "area": "Service context",
+    "q": "Which disability, aged care or other services are involved, and what support do you receive now?",
+    "why": "Identify the relevant service pathway."
+   },
+   {
+    "area": "Specific concern",
+    "q": "What has happened with the service or decision, and who has been involved?",
+    "why": "Clarify the issue without assuming abuse."
+   },
+   {
+    "area": "Previous steps",
+    "q": "Have you already asked anyone for help or made a complaint, and what happened?",
+    "why": "Avoid duplication and identify unresolved barriers."
+   },
+   {
+    "area": "Decisions and deadlines",
+    "q": "Have you received a decision, notice or court or tribunal document with a date to respond?",
+    "why": "Help arrange timely legal or advocacy support."
+   },
+   {
+    "area": "Independence and choice",
+    "q": "Who helps you make decisions, and is there anyone you do not want involved?",
+    "why": "Respect preferences and identify conflicts."
+   },
+   {
+    "area": "Safety and control",
+    "q": "Is anyone making it difficult or unsafe for you to seek help, speak privately or make your own choices?",
+    "why": "Identify gatekeeping or immediate safety needs."
+   },
+   {
+    "area": "Finances and authority",
+    "q": "Does anyone manage your money or have a formal decision-making role, and is that part of your concern?",
+    "why": "Direct the person to appropriate independent advice."
+   },
+   {
+    "area": "Impact",
+    "q": "How is this situation affecting your housing, daily support, finances or ability to participate in the community?",
+    "why": "Identify practical consequences and priorities."
+   },
+   {
+    "area": "Communication",
+    "q": "Would an interpreter, communication aid, easy-read information or a particular format help you communicate and decide?",
+    "why": "Make support accessible."
+   },
+   {
+    "area": "Access barriers",
+    "q": "Are cost, transport, internet access, waiting times or concerns about confidentiality making it hard to get help?",
+    "why": "Choose a feasible referral."
+   },
+   {
+    "area": "Contact and consent",
+    "q": "What information may we share, with whom, and how and when can they contact you safely?",
+    "why": "Support informed referral and protect privacy."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "The person wants independent disability advocacy.",
+    "need": "An advocate separate from the provider or other person involved.",
+    "solution": "Use Disability Gateway to find an appropriate disability advocacy service; distinguish advocacy from NDIS service coordination."
+   },
+   {
+    "issue": "An aged care service or decision is in dispute.",
+    "need": "Independent aged care advocacy.",
+    "solution": "Offer OPAN; check the service's scope rather than applying an automatic age cutoff."
+   },
+   {
+    "issue": "Legal rights, a formal appointment or a deadline are in question.",
+    "need": "Independent legal advice.",
+    "solution": "Offer Legal Aid or a community legal centre; ask the service about eligibility, costs and urgency."
+   },
+   {
+    "issue": "A provider complaint or safeguarding concern is raised.",
+    "need": "A safe, informed choice about reporting.",
+    "solution": "Explain relevant complaint options, including the NDIS Quality and Safeguards Commission where applicable; offer advocacy alongside the complaint."
+   },
+   {
+    "issue": "The existing sheet contains unsupported diagnostic statistics and broad legal and service claims.",
+    "need": "Reliable, current information.",
+    "solution": "Do not rely on the quoted test-performance figures or automatic reporting and referral claims; review local law and current service guidance."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Support choice and participation",
+    "detail": "Presume decision-making ability; use accessible communication and offer chosen support. Do not assume a disability or diagnosis removes decision-making ability.",
+    "source": "RACGP, Abuse and violence: Working with our patients in general practice"
+   },
+   {
+    "duty": "Protect confidentiality",
+    "detail": "Explain confidentiality and its limits; seek consent before sharing information unless an applicable law permits or requires disclosure.",
+    "source": "Privacy Act 1988 (Cth), Australian Privacy Principles; applicable state or territory law"
+   },
+   {
+    "duty": "Consider reporting obligations",
+    "detail": "Check the applicable state or territory law, role and circumstances; do not promise absolute secrecy or assume every concern requires a report.",
+    "source": "Relevant state or territory legislation"
+   },
+   {
+    "duty": "Document and refer accurately",
+    "detail": "Record the person's account, wishes, consent, agreed referral and safe contact arrangements objectively.",
+    "source": "RACGP, Abuse and violence: Working with our patients in general practice"
+   }
+  ],
+  "sampleWording": [
+   "You can decide what you would like help with and who you want involved.",
+   "An independent advocate can help you express your wishes and navigate services.",
+   "Would you like us to contact an advocate or legal service together? We can agree on what to share first.",
+   "Is it safe for a service to call, text or leave a message?"
+  ],
+  "documents": [
+   "Relevant service correspondence, plans or decision notices, if safely available.",
+   "Any court or tribunal notice and response date, if available.",
+   "Relevant appointment or authority documents, if the person wishes to share them.",
+   "A brief referral summary containing only agreed information."
+  ],
+  "actions": [
+   {
+    "action": "Agree on priorities, consent and safe contact arrangements.",
+    "who": "GP and person",
+    "when": "Today"
+   },
+   {
+    "action": "Offer a supported connection to disability advocacy, OPAN or an appropriate legal service.",
+    "who": "GP or practice team, with consent",
+    "when": "Today, especially if a deadline or essential support is at risk"
+   },
+   {
+    "action": "If there is immediate danger, help contact emergency services on 000; offer 1800RESPECT for family or sexual violence support where relevant.",
+    "who": "GP and person",
+    "when": "Immediately"
+   },
+   {
+    "action": "Check whether contact was successful and whether barriers or deadlines remain.",
+    "who": "GP or practice team",
+    "when": "At an agreed safe follow-up"
+   }
+  ],
+  "switchToClinical": [
+   "If the person raises a recent assault, injury or other urgent health concern, offer a separate clinical assessment.",
+   "If an immediate mental health crisis is disclosed, respond urgently using the appropriate clinical pathway."
+  ]
  }
 }

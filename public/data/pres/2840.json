@@ -390,6 +390,38 @@
   {
    "group": "Endurance Athletes",
    "advice": "Exercise-associated hyponatraemia (EAH) is caused by fluid overload from drinking beyond thirst. Treat symptomatic EAH immediately with 3% hypertonic saline bolus, not normal saline or dextrose."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Hyponatraemia can result from excess water, incorrectly diluted formula, gastrointestinal losses or adrenal disorders. An unwell infant with low sodium needs urgent hospital assessment; seizures or reduced responsiveness require emergency transfer."
+  },
+  {
+   "group": "Children",
+   "advice": "Consider gastroenteritis, excess hypotonic fluids and inappropriate antidiuretic hormone secretion during illness. Seizures, confusion or reduced consciousness require emergency assessment and age-appropriate specialist management."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Consider excess water intake, medications and recreational substances such as MDMA. Offer confidential time without accompanying adults to discuss fluid intake and substance use."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care, including involvement of an Aboriginal health worker or Aboriginal Community Controlled Health Service if the patient wishes. Discuss practical access to repeat blood tests and follow-up."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter to explain the result, urgency and fluid advice, rather than relying on family members. Ask about all medicines and remedies, including those obtained overseas."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange urgent transfer for neurological symptoms or significant illness, and consult the receiving hospital early. Plan how repeat sodium testing and clinical review will occur if local laboratory access is limited."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use the person's preferred communication method and support their participation in decisions and consent. Consider whether medicines, dependence on others for fluids or difficulty communicating symptoms affect assessment and follow-up."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient's affirmed name and pronouns, and ask privately about all medicines, including gender-affirming treatment. Review spironolactone, if used, alongside other medicines and possible causes rather than assuming it explains the low sodium."
   }
  ],
  "patientEducation": [
@@ -668,5 +700,461 @@
    "ask": "Do you regularly take anti-inflammatory medications like ibuprofen or acid pills like omeprazole or pantoprazole?",
    "why": "NSAIDs inhibit renal prostaglandins, enhancing ADH action; PPIs are well-documented independent triggers of SIADH."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Gastrointestinal volume depletion, Nephrogenic syndrome of inappropriate antidiuresis",
+   "clue": "Ask about formula preparation and excess water; an unwell infant needs urgent hospital assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "MDMA-induced acute hyponatraemia, Primary polydipsia",
+   "clue": "Ask confidentially about recent substances and water intake; acute neurological symptoms require 000.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Thiazide- or indapamide-induced hyponatraemia, Syndrome of inappropriate antidiuresis, Low-solute hyponatraemia",
+   "clue": "Review recent medicines, diet, cognition and falls; arrange reliable early repeat sodium testing.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Syndrome of inappropriate antidiuresis, Primary or secondary adrenal insufficiency",
+   "clue": "Interpret sodium in pregnancy context; ask about recent delivery, major haemorrhage and pituitary symptoms, and seek obstetric advice when unwell.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Endurance sport",
+   "ddx": "Primary polydipsia",
+   "clue": "Ask about drinking beyond thirst during prolonged exercise; neurological symptoms require emergency transfer.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When was the sodium measured, what was the result, and is there an earlier result?",
+    "answers": [
+     {
+      "answer": "A rapid fall or onset within 48 hours",
+      "pointsTo": "Acute hyponatraemia",
+      "why": "Rapid falls can cause cerebral oedema even when the absolute sodium is not extremely low."
+     },
+     {
+      "answer": "Stable for months",
+      "pointsTo": "Chronic hyponatraemia",
+      "why": "Correction requires particular care to avoid osmotic demyelination."
+     }
+    ]
+   },
+   {
+    "q": "Is there confusion, a seizure, reduced alertness, severe headache or repeated vomiting?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Hyponatraemic encephalopathy",
+      "why": "Call 000; do not delay transfer for investigations."
+     }
+    ]
+   },
+   {
+    "q": "Were medicines started or doses changed before the sodium fell?",
+    "answers": [
+     {
+      "answer": "Thiazide or indapamide",
+      "pointsTo": "Thiazide- or indapamide-induced hyponatraemia",
+      "why": "These impair renal water excretion."
+     },
+     {
+      "answer": "Antidepressant, carbamazepine, desmopressin or proton pump inhibitor",
+      "pointsTo": "Syndrome of inappropriate antidiuresis",
+      "why": "These medicines can impair water excretion; assess causality and alternatives."
+     }
+    ]
+   },
+   {
+    "q": "Have there been fluid losses or signs of fluid accumulation?",
+    "answers": [
+     {
+      "answer": "Diarrhoea, vomiting or postural dizziness",
+      "pointsTo": "Gastrointestinal volume depletion",
+      "why": "Volume loss stimulates water retention."
+     },
+     {
+      "answer": "Leg swelling, orthopnoea or increasing abdominal girth",
+      "pointsTo": "Hypervolaemic hyponatraemia",
+      "why": "Heart failure or cirrhosis can reduce effective arterial blood volume."
+     }
+    ]
+   },
+   {
+    "q": "How much fluid, alcohol and food have you consumed?",
+    "answers": [
+     {
+      "answer": "Large volumes of water",
+      "pointsTo": "Primary polydipsia",
+      "why": "Water intake may exceed renal excretory capacity."
+     },
+     {
+      "answer": "Mostly beer or tea with very little protein or food",
+      "pointsTo": "Low-solute hyponatraemia",
+      "why": "Low solute intake limits water excretion and creates a risk of rapid correction when nutrition improves."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Repeat serum sodium, potassium, urea and creatinine with glucose",
+    "why": "Confirm the result, assess renal function and identify hyperglycaemia or potassium abnormalities.",
+    "positive": "Sodium below 135 mmol/L; marked hyperglycaemia may account for a translocational fall.",
+    "changes": "Escalate according to symptoms, acuity and result; treat hyperglycaemia rather than assuming SIADH."
+   },
+   {
+    "test": "Paired measured serum and urine osmolality",
+    "why": "Distinguish hypotonic hyponatraemia from non-hypotonic causes and assess urine dilution.",
+    "positive": "Serum osmolality below 275 mOsm/kg indicates hypotonicity; urine osmolality above 100 mOsm/kg indicates impaired urine dilution.",
+    "changes": "A urine osmolality at or below 100 favours excess water intake or low solute; interpret in clinical context."
+   },
+   {
+    "test": "Spot urine sodium",
+    "why": "Assess renal sodium handling alongside volume status, preferably before treatment.",
+    "positive": "Urine sodium below 30 mmol/L often accompanies reduced effective arterial volume; above 30 mmol/L can occur in SIADH or renal sodium loss.",
+    "changes": "Guides the cause, but diuretics and kidney disease limit interpretation."
+   },
+   {
+    "test": "Morning cortisol and ACTH",
+    "why": "Assess for adrenal insufficiency before labelling euvolaemic hypotonic hyponatraemia as SIADH.",
+    "positive": "Low cortisol with raised ACTH suggests primary adrenal insufficiency; low cortisol with inappropriately low or normal ACTH suggests central deficiency.",
+    "changes": "Seek urgent endocrine advice and dynamic testing when appropriate; do not delay treatment of suspected adrenal crisis."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Identify severe hypothyroidism as an uncommon contributor.",
+    "positive": "High TSH with low free T4 suggests primary hypothyroidism.",
+    "changes": "Treat confirmed clinically significant hypothyroidism; mild abnormalities alone should not end the hyponatraemia work-up."
+   },
+   {
+    "test": "Direct ion-selective electrode sodium, triglycerides and serum proteins",
+    "why": "Investigate suspected laboratory pseudohyponatraemia.",
+    "positive": "Normal direct sodium with low indirect sodium and marked hypertriglyceridaemia or paraproteinaemia.",
+    "changes": "Avoid sodium correction for an analytical artefact and investigate the underlying lipid or protein disorder."
+   },
+   {
+    "test": "Chest X-ray and targeted chest CT",
+    "why": "Investigate a pulmonary cause when SIADH remains unexplained or respiratory features are present.",
+    "positive": "A pulmonary mass or infiltrate.",
+    "changes": "Arrange urgent respiratory assessment for a suspicious mass; a normal X-ray does not exclude malignancy."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Thiazide- or indapamide-induced hyponatraemia",
+    "features": "Recent initiation or dose increase, especially in an older person; falls, nausea or fatigue.",
+    "discriminator": "Temporal relationship to thiazide exposure; volume status may appear depleted or euvolaemic.",
+    "tests": "Serum electrolytes and paired serum and urine osmolality; spot urine sodium.",
+    "expected": "Low serum osmolality with inappropriately concentrated urine; urine sodium may be elevated while taking the diuretic.",
+    "management": "Withhold the suspected thiazide or indapamide; assess volume and correction risk rather than automatically restricting fluids.",
+    "disposition": "ED for severe symptoms, sodium below 120 mmol/L or rapid decline; otherwise arrange repeat sodium and GP review within 24–48 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Syndrome of inappropriate antidiuresis",
+    "features": "Euvolaemic hypotonic hyponatraemia after an implicated medicine or postoperative pain or nausea.",
+    "discriminator": "Urine remains concentrated despite low serum osmolality, after adrenal insufficiency and severe hypothyroidism are excluded.",
+    "tests": "Paired serum and urine osmolality, urine sodium, renal function, cortisol and thyroid function.",
+    "expected": "Serum osmolality below 275 mOsm/kg, urine osmolality above 100 mOsm/kg and usually urine sodium above 30 mmol/L.",
+    "management": "Address the trigger and review causative medicines; consider an individualised fluid restriction after confirming the diagnosis.",
+    "disposition": "ED for severe symptoms or marked deterioration; otherwise repeat sodium within 24–48 hours after a treatment change and seek renal or endocrine advice if persistent."
+   },
+   {
+    "tier": "common",
+    "condition": "Gastrointestinal volume depletion",
+    "features": "Vomiting or diarrhoea followed by thirst, postural dizziness and reduced urine output.",
+    "discriminator": "Recent gastrointestinal losses with clinical volume depletion.",
+    "tests": "Electrolytes, creatinine, paired osmolality and urine sodium.",
+    "expected": "Hypotonic hyponatraemia with urine sodium often below 30 mmol/L, unless interpretation is confounded by diuretics.",
+    "management": "Treat the gastrointestinal illness and replace volume with oral rehydration solution if mild and able to drink; IV sodium chloride 0.9% may be needed in hospital.",
+    "disposition": "ED for shock, inability to maintain intake or significant symptoms; otherwise GP review and sodium within 24–48 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Heart failure-associated hyponatraemia",
+    "features": "Orthopnoea, raised jugular venous pressure and bilateral oedema.",
+    "discriminator": "Congestion with impaired effective arterial circulation.",
+    "tests": "Electrolytes, creatinine, urine sodium and echocardiography when indicated.",
+    "expected": "Hypotonic hyponatraemia; urine sodium is often below 30 mmol/L without diuretics; echocardiography may show cardiac dysfunction.",
+    "management": "Treat congestion and optimise heart failure therapy; diuretic and fluid plans depend on examination and renal function.",
+    "disposition": "ED for pulmonary oedema, hypoxia or severe symptoms; otherwise review within 24–48 hours if worsening and arrange cardiology review."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Cirrhosis-associated hyponatraemia",
+    "features": "Ascites, peripheral oedema and established or suspected chronic liver disease.",
+    "discriminator": "Portal hypertensive fluid accumulation with reduced effective arterial volume.",
+    "tests": "Electrolytes, creatinine, liver function, albumin, INR and abdominal ultrasound.",
+    "expected": "Hypotonic hyponatraemia; ultrasound may show cirrhosis and ascites, and albumin may be low.",
+    "management": "Treat the liver disease and assess ascites and diuretic use; individualise fluid and diuretic management.",
+    "disposition": "ED for encephalopathy, bleeding, suspected infection or severe symptoms; otherwise prompt GP and hepatology review."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Malignancy-associated SIADH",
+    "features": "Persistent euvolaemic hyponatraemia with weight loss, cough or smoking history.",
+    "discriminator": "Small-cell lung carcinoma can produce antidiuretic hormone.",
+    "tests": "Paired serum and urine osmolality and urine sodium; chest imaging followed by tissue diagnosis when indicated.",
+    "expected": "Hypotonic serum with inappropriately concentrated urine; chest imaging may show a mass.",
+    "management": "Manage sodium safely and arrange investigation and treatment of the malignancy.",
+    "disposition": "Urgent respiratory or oncology referral for suspicious imaging; ED for severe neurological symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Primary or secondary adrenal insufficiency",
+    "features": "Fatigue, weight loss, nausea and postural hypotension; primary disease may cause hyperpigmentation and salt craving.",
+    "discriminator": "Hyperkalaemia and pigmentation favour primary adrenal insufficiency; pituitary disease or recent glucocorticoid withdrawal favours secondary disease.",
+    "tests": "Cortisol, ACTH, electrolytes and specialist-directed ACTH stimulation test.",
+    "expected": "Low cortisol; ACTH is high in primary disease and inappropriately low or normal in secondary disease.",
+    "management": "For suspected adrenal crisis, give hydrocortisone 100 mg IV or IM immediately and arrange emergency transfer; do not wait for test results.",
+    "disposition": "Call 000 for collapse, shock or suspected crisis; urgent same-day endocrine or hospital assessment for otherwise suspected adrenal insufficiency."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Severe hypothyroidism",
+    "features": "Cold intolerance, constipation, bradycardia and slowed thinking; severe disease may cause hypothermia.",
+    "discriminator": "Marked clinical hypothyroidism rather than a minor isolated TSH elevation.",
+    "tests": "TSH and free T4.",
+    "expected": "High TSH and low free T4 in primary hypothyroidism.",
+    "management": "Treat confirmed hypothyroidism with levothyroxine using an individualised starting dose; assess for adrenal insufficiency when clinically indicated.",
+    "disposition": "ED for suspected myxoedema coma or severe illness; otherwise GP review of results and treatment within days."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Low-solute hyponatraemia",
+    "features": "Heavy beer intake or predominantly tea and toast with little protein or other food.",
+    "discriminator": "Insufficient dietary solute limits the kidney's capacity to excrete water.",
+    "tests": "Serum electrolytes, paired osmolality and dietary assessment.",
+    "expected": "Hypotonic hyponatraemia; urine may be very dilute, although urine osmolality is not invariably below 100 mOsm/kg.",
+    "management": "Address nutrition and alcohol use with a monitored plan; refeeding or stopping excess water can trigger rapid sodium correction.",
+    "disposition": "Hospital assessment if sodium is markedly low, symptoms are present or close monitoring cannot be guaranteed; otherwise review sodium within 24 hours after dietary change."
+   },
+   {
+    "tier": "rare",
+    "condition": "Cerebral salt wasting",
+    "features": "Hyponatraemia and high urine output after subarachnoid haemorrhage or brain injury.",
+    "discriminator": "Renal sodium loss with true volume depletion in a patient with intracranial disease.",
+    "tests": "Serum and urine electrolytes, osmolality and monitored fluid balance.",
+    "expected": "Hypotonic hyponatraemia with high urine sodium and evidence of volume depletion.",
+    "management": "Replace sodium and volume under inpatient specialist supervision; avoid treating presumed salt wasting with unmonitored fluid restriction.",
+    "disposition": "Urgent hospital or neurosurgical assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Primary polydipsia",
+    "features": "Compulsive or excessive water drinking, sometimes associated with psychiatric illness.",
+    "discriminator": "Water intake exceeds excretory capacity with maximally diluted urine.",
+    "tests": "Paired serum and urine osmolality and fluid-intake history.",
+    "expected": "Low serum osmolality with urine osmolality usually at or below 100 mOsm/kg.",
+    "management": "Reduce excessive water intake with a supervised plan and address the behavioural or psychiatric driver; watch for rapid spontaneous correction.",
+    "disposition": "ED for neurological symptoms or substantial sodium reduction; otherwise arrange sodium review within 24 hours after intake changes."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "MDMA-induced acute hyponatraemia",
+    "features": "Recent MDMA use, prolonged dancing and excessive water intake followed by headache, confusion or seizure.",
+    "discriminator": "Acute recreational drug exposure with rapid water retention.",
+    "tests": "Urgent electrolytes, glucose, temperature, renal function and creatine kinase if hyperthermia or muscle injury is suspected.",
+    "expected": "Low sodium; hyperthermia or raised creatine kinase may coexist.",
+    "management": "Stop exertion and water loading; manage severe symptomatic hyponatraemia and hyperthermia in hospital.",
+    "disposition": "Call 000 for confusion, seizure, collapse or hyperthermia; urgent ED assessment for suspected acute symptomatic hyponatraemia."
+   },
+   {
+    "tier": "rare",
+    "condition": "Nephrogenic syndrome of inappropriate antidiuresis",
+    "features": "Recurrent unexplained hypotonic hyponatraemia, sometimes presenting in infancy or with a family history.",
+    "discriminator": "Activating vasopressin receptor variant produces inappropriate renal antidiuresis.",
+    "tests": "Paired osmolality and urine sodium; specialist-directed genetic testing.",
+    "expected": "Inappropriately concentrated urine with hypotonic serum; a pathogenic AVPR2 variant may be identified.",
+    "management": "Specialist-directed fluid and nutritional management; monitor sodium closely.",
+    "disposition": "Paediatric nephrology or endocrinology referral; urgent hospital assessment if the child is unwell."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hyperglycaemia-associated translocational hyponatraemia",
+    "features": "Marked hyperglycaemia with polyuria, thirst or diabetic ketoacidosis symptoms.",
+    "discriminator": "Glucose draws water into the extracellular space; this is not laboratory pseudohyponatraemia.",
+    "tests": "Serum glucose, electrolytes, measured osmolality and ketones when indicated.",
+    "expected": "High glucose with elevated effective tonicity and sodium that rises as glucose is corrected.",
+    "management": "Treat the hyperglycaemic emergency or diabetes as indicated; monitor sodium during glucose correction.",
+    "disposition": "ED for suspected ketoacidosis, hyperosmolar state, dehydration or altered consciousness; otherwise same-day diabetes assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Laboratory pseudohyponatraemia",
+    "features": "Unexpected low sodium with severe hypertriglyceridaemia or paraproteinaemia and no corresponding hypotonicity.",
+    "discriminator": "An indirect laboratory sodium measurement is falsely low because of a markedly increased non-water fraction.",
+    "tests": "Direct ion-selective electrode sodium, measured serum osmolality, triglycerides and serum protein studies.",
+    "expected": "Normal direct sodium and usually normal measured tonicity despite a low indirect sodium result.",
+    "management": "Do not correct the artefactual sodium; investigate and treat the lipid or protein disorder.",
+    "disposition": "GP review when confirmatory results are available; refer according to the identified disorder and urgency."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "sodium chloride 3%",
+    "dose": "150 mL",
+    "route": "IV",
+    "frequency": "Over 20 minutes; further boluses only under an emergency protocol",
+    "duration": "Emergency initial treatment",
+    "adverse": "Overcorrection, fluid overload and local irritation.",
+    "contraindications": "Not routine treatment for asymptomatic chronic hyponatraemia.",
+    "monitoring": "Hospital neurological observations and frequent serum sodium; aim for an initial rise of about 4–6 mmol/L, then prevent overcorrection.",
+    "source": "European Clinical Practice Guideline on Hyponatraemia, 2014"
+   },
+   {
+    "drug": "hydrocortisone",
+    "dose": "100 mg",
+    "route": "IV or IM",
+    "frequency": "Immediately for suspected adrenal crisis",
+    "duration": "Initial emergency dose; subsequent treatment in hospital",
+    "adverse": "Hyperglycaemia and fluid retention.",
+    "contraindications": "Do not withhold for a suspected life-threatening adrenal crisis.",
+    "monitoring": "Blood pressure, glucose, sodium, potassium and clinical response.",
+    "source": "Endocrine Society guideline: primary adrenal insufficiency"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for seizure, collapse, reduced consciousness, severe confusion, severe headache or repeated vomiting.",
+    "A new focal neurological deficit also requires emergency assessment; do not assume it is solely due to sodium.",
+    "Sodium below 120 mmol/L, a rapid fall or significant acute symptoms requires urgent hospital assessment even without seizure."
+   ],
+   "amber": [
+    "Arrange same-day assessment for worsening nausea, increasing unsteadiness, new falls or inability to maintain intake.",
+    "Sodium 125–129 mmol/L requires individualised urgent assessment; arrange hospital review if symptoms, rapid decline or reliable repeat testing is uncertain.",
+    "After stopping a causative drug or changing intake, organise a named clinician and a definite repeat sodium plan, generally within 24–48 hours."
+   ],
+   "green": [
+    "For stable, mild chronic hyponatraemia, agree on repeat sodium and review; earlier testing is needed after treatment changes.",
+    "Do not self-treat with large amounts of water, salt tablets or sports drinks.",
+    "If fluid restriction is prescribed, record all fluids and follow the agreed limit."
+   ]
+  },
+  "pearls": [
+   "Severity depends on symptoms and rate of fall as well as the sodium concentration.",
+   "Take paired serum and urine samples before treatment when feasible, but never delay emergency care.",
+   "Clinical volume assessment is imperfect; interpret urine sodium cautiously with diuretics or kidney disease.",
+   "Exclude adrenal insufficiency and severe hypothyroidism before diagnosing SIADH.",
+   "Hyperglycaemia causes translocational hyponatraemia; severe lipids or proteins can cause an indirect-measurement artefact.",
+   "Malnutrition, alcohol use, liver disease and hypokalaemia increase osmotic demyelination risk. Rapid water diuresis after reversing the cause can cause overcorrection.",
+   "Following hospital discharge, arrange GP review and repeat electrolytes within 5–7 days or sooner as specified by the treating team."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Gastrointestinal volume depletion, Nephrogenic syndrome of inappropriate antidiuresis",
+    "clue": "Ask about formula preparation and excess water; an unwell infant needs urgent hospital assessment."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "MDMA-induced acute hyponatraemia, Primary polydipsia",
+    "clue": "Ask confidentially about recent substances and water intake; acute neurological symptoms require 000."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Thiazide- or indapamide-induced hyponatraemia, Syndrome of inappropriate antidiuresis, Low-solute hyponatraemia",
+    "clue": "Review recent medicines, diet, cognition and falls; arrange reliable early repeat sodium testing."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Syndrome of inappropriate antidiuresis, Primary or secondary adrenal insufficiency",
+    "clue": "Interpret sodium in pregnancy context; ask about recent delivery, major haemorrhage and pituitary symptoms, and seek obstetric advice when unwell."
+   },
+   {
+    "variant": "Endurance sport",
+    "ddx": "Primary polydipsia",
+    "clue": "Ask about drinking beyond thirst during prolonged exercise; neurological symptoms require emergency transfer."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Result and time course",
+    "q": "What was the sodium result, when was it taken, and what were your previous sodium results?",
+    "why": "Establish severity, trend and possible acuity."
+   },
+   {
+    "area": "Symptom onset",
+    "q": "When did you first feel unwell, and did symptoms develop over hours or gradually over weeks?",
+    "why": "A rapid fall has a higher risk of cerebral oedema."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Have you had a severe headache, repeated vomiting, confusion, unusual sleepiness, seizure or collapse?",
+    "why": "Identifies possible encephalopathy requiring emergency transfer."
+   },
+   {
+    "area": "Function and falls",
+    "q": "Have you stumbled, fallen, found walking difficult or noticed changes in attention or memory?",
+    "why": "Detects neurological impact and immediate safety needs."
+   },
+   {
+    "area": "Fluid losses",
+    "q": "Have you had vomiting, diarrhoea, fever, heavy sweating or reduced urine output?",
+    "why": "Identifies possible volume depletion."
+   },
+   {
+    "area": "Fluid accumulation",
+    "q": "Have your ankles or abdomen swollen, or are you more breathless lying flat?",
+    "why": "Suggests heart failure or liver-related fluid accumulation."
+   },
+   {
+    "area": "Fluid intake",
+    "q": "How much water and other fluid do you drink in 24 hours, and has this recently increased?",
+    "why": "Identifies excess water intake and helps plan safe treatment."
+   },
+   {
+    "area": "Food and alcohol",
+    "q": "What do you usually eat in a day, and how much beer or other alcohol do you drink?",
+    "why": "Identifies low solute intake and increased overcorrection risk."
+   },
+   {
+    "area": "Medicines",
+    "q": "Have you started, stopped or changed any medicines, including indapamide, other diuretics, antidepressants, carbamazepine, desmopressin, acid medicines or anti-inflammatories?",
+    "why": "Identifies potential drug-associated hyponatraemia."
+   },
+   {
+    "area": "Adrenal and pituitary history",
+    "q": "Have you lost weight, developed darker skin or salt craving, or recently stopped steroid tablets or injections?",
+    "why": "Screens for primary or secondary adrenal insufficiency."
+   },
+   {
+    "area": "Underlying disease",
+    "q": "Do you have heart, liver, kidney, thyroid, adrenal or pituitary disease, or a history of cancer?",
+    "why": "Directs volume assessment and cause-specific testing."
+   },
+   {
+    "area": "Recent illness or procedures",
+    "q": "Have you recently had surgery, a head injury, a chest infection or intravenous fluids?",
+    "why": "Identifies postoperative antidiuresis, pulmonary triggers and intracranial disease."
+   },
+   {
+    "area": "Recreational exposure",
+    "q": "Have you used MDMA or other recreational drugs, or drunk unusually large amounts during exercise or a festival?",
+    "why": "Identifies potentially rapid-onset water intoxication."
+   },
+   {
+    "area": "Follow-up access",
+    "q": "Can you attend repeat blood tests promptly, and is someone available to help if you become more unwell?",
+    "why": "Determines whether outpatient monitoring is safe."
+   }
+  ]
+ }
 }

@@ -450,6 +450,26 @@
   {
    "group": "Pregnancy after cancer",
    "advice": "Coordinate with oncology regarding remission status, teratogenic exposures, and timing of pregnancy attempts."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Donor eggs may be relevant after premature ovarian insufficiency or gonadotoxic cancer treatment. Offer age-appropriate fertility counselling, assess consent and involve parents or guardians as appropriate."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and discuss cultural preferences around donor conception and disclosure without making assumptions. Clarify Australian clinic requirements and any implications of using an overseas donor."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Discuss travel, accommodation and time away from work for treatment and pregnancy care. Arrange telehealth counselling and local monitoring where feasible, with clear coordination with the fertility clinic."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and communication support, and assess decision-making capacity individually rather than assuming incapacity. Discuss any practical support or adjustments needed for treatment and pregnancy care."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and ask about reproductive anatomy, pregnancy plans and preferred involvement of partners rather than making assumptions. Discuss donor disclosure, parentage and clinic requirements; coordinate any changes to gender-affirming hormone treatment with the treating team."
   }
  ],
  "patientEducation": [
@@ -887,5 +907,425 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-rewrite",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Adolescent after gonadotoxic cancer treatment",
+   "ddx": "Premature ovarian insufficiency",
+   "clue": "Ask about chemotherapy or radiotherapy and pubertal or menstrual history; coordinate age-appropriate fertility and oncology care.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Age-related infertility",
+   "clue": "Discuss clinic eligibility and maternal cardiovascular and metabolic risks before considering transfer.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy after embryo transfer",
+   "ddx": "Ectopic pregnancy after assisted reproduction",
+   "clue": "Pain or bleeding requires urgent assessment with beta-hCG and ultrasound; transfer does not exclude ectopic pregnancy.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What has led you to consider donor eggs?",
+    "answers": [
+     {
+      "answer": "Periods stopped before age 40, with hot flushes",
+      "pointsTo": "Premature ovarian insufficiency",
+      "why": "Suggests loss of ovarian function rather than simply reduced egg yield."
+     },
+     {
+      "answer": "Older age or low egg yield",
+      "pointsTo": "Age-related infertility or diminished ovarian reserve",
+      "why": "Oocyte number and quality can affect treatment with own eggs."
+     },
+     {
+      "answer": "A condition I may pass on",
+      "pointsTo": "Genetic condition affecting offspring risk",
+      "why": "The inheritance pattern determines whether donor eggs reduce the risk."
+     },
+     {
+      "answer": "I want help building a family, without a known fertility problem",
+      "pointsTo": "Donor-conception family building",
+      "why": "Clarify whether donor eggs, donor sperm or another pathway meets the patient's goals."
+     }
+    ]
+   },
+   {
+    "q": "What happened in previous IVF cycles?",
+    "answers": [
+     {
+      "answer": "Few eggs or embryos developed",
+      "pointsTo": "Diminished ovarian reserve or repeated IVF failure",
+      "why": "Cycle records help identify where treatment difficulties arose."
+     },
+     {
+      "answer": "Embryos were transferred without pregnancy",
+      "pointsTo": "Repeated IVF failure",
+      "why": "Review embryo, sperm and uterine factors before attributing failure to eggs."
+     }
+    ]
+   },
+   {
+    "q": "Are you considering a known donor?",
+    "answers": [
+     {
+      "answer": "A friend or relative",
+      "pointsTo": "Known-donor counselling and legal advice",
+      "why": "Independent consent, screening, boundaries and future contact require discussion."
+     }
+    ]
+   },
+   {
+    "q": "Are you free to decide whether and when to proceed?",
+    "answers": [
+     {
+      "answer": "I feel pressured or unsafe",
+      "pointsTo": "Reproductive coercion",
+      "why": "Treatment requires voluntary, informed consent and a private safety assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FSH and oestradiol, with pregnancy test when indicated",
+    "why": "Assess suspected ovarian insufficiency in a patient with disordered or absent periods.",
+    "positive": "Elevated FSH with low oestradiol supports ovarian insufficiency in the appropriate clinical context.",
+    "changes": "Prompt fertility and endocrine review; exclude pregnancy and consider the cause."
+   },
+   {
+    "test": "AMH and antral follicle count",
+    "why": "Help estimate ovarian response to stimulation when treatment with own eggs is being considered.",
+    "positive": "Low AMH or low antral follicle count suggests a reduced response.",
+    "changes": "Inform specialist counselling; neither test alone proves sterility or egg quality."
+   },
+   {
+    "test": "Pelvic ultrasound; saline sonography or hysteroscopy if indicated",
+    "why": "Assess suspected uterine or ovarian pathology before transfer.",
+    "positive": "A cavity-distorting fibroid, polyp or intrauterine adhesions may be identified.",
+    "changes": "Refer for gynaecological assessment and possible treatment before transfer."
+   },
+   {
+    "test": "Semen analysis of the intended sperm source",
+    "why": "Assess a potential sperm contribution to infertility or fertilisation failure.",
+    "positive": "Reduced sperm concentration, motility or morphology on assessment.",
+    "changes": "Fertility specialist review, repeat testing when appropriate and discussion of sperm-related treatment."
+   },
+   {
+    "test": "Targeted genetic assessment and carrier screening",
+    "why": "Clarify a known inherited risk and reproductive compatibility of the egg donor and sperm source.",
+    "positive": "A relevant pathogenic variant or chromosome rearrangement; for recessive conditions, relevant variants in the same gene in both gamete sources.",
+    "changes": "Offer genetic counselling and discuss donor selection and reproductive options."
+   },
+   {
+    "test": "Preconception infection and immunity screen",
+    "why": "Identify infections needing treatment and vaccine-preventable risks before transfer; clinic requirements vary.",
+    "positive": "Positive infection test or absent immunity to rubella or varicella.",
+    "changes": "Treat or refer as appropriate, assess partners where indicated, and vaccinate before pregnancy according to Australian guidance."
+   },
+   {
+    "test": "Blood pressure, HbA1c and TSH when indicated",
+    "why": "Identify medical risks requiring optimisation before pregnancy.",
+    "positive": "Elevated blood pressure, HbA1c or abnormal TSH.",
+    "changes": "Review medicines and optimise disease control; involve obstetric or medical specialists when needed."
+   },
+   {
+    "test": "Serum beta-hCG and transvaginal ultrasound after transfer",
+    "why": "Confirm pregnancy and its location; urgent assessment is needed for pain or bleeding.",
+    "positive": "Positive beta-hCG without an identified intrauterine pregnancy, or an extrauterine gestational sac, raises concern for ectopic pregnancy.",
+    "changes": "Urgent gynaecological assessment; repeat testing and imaging as directed."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Premature ovarian insufficiency",
+    "features": "Oligomenorrhoea or amenorrhoea before age 40, sometimes with hot flushes; may follow gonadotoxic treatment.",
+    "discriminator": "Loss of ovarian function at a younger age.",
+    "tests": "FSH and oestradiol; pregnancy test if appropriate.",
+    "expected": "Elevated FSH with low oestradiol in the appropriate clinical context.",
+    "management": "Discuss donor eggs and specialist-directed hormone replacement when appropriate; assess cause and bone health.",
+    "disposition": "Refer to fertility specialist or endocrinologist; GP review within 2–4 weeks to coordinate results."
+   },
+   {
+    "tier": "common",
+    "condition": "Age-related infertility",
+    "features": "Difficulty conceiving at older reproductive age, sometimes with recurrent aneuploid pregnancy loss.",
+    "discriminator": "Increasing age affects oocyte quality even when ovarian reserve tests are reassuring.",
+    "tests": "Clinical assessment; ovarian reserve testing if it will guide treatment.",
+    "expected": "No single test reliably measures oocyte quality; reserve testing may show reduced response.",
+    "management": "Discuss time-sensitive fertility options and individualised donor-egg success estimates; optimise pregnancy health.",
+    "disposition": "Refer promptly to a fertility specialist; GP review after consultation."
+   },
+   {
+    "tier": "common",
+    "condition": "Diminished ovarian reserve",
+    "features": "Low egg yield or poor response during ovarian stimulation, with or without regular periods.",
+    "discriminator": "Concern is reduced expected egg yield, not necessarily absent ovarian function.",
+    "tests": "AMH and antral follicle count.",
+    "expected": "Low AMH or low antral follicle count for the clinical context.",
+    "management": "Review prior response and discuss own-egg and donor-egg options with the fertility specialist.",
+    "disposition": "Fertility specialist review; GP review within 2–4 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Repeated IVF failure",
+    "features": "Repeated cycles without an ongoing pregnancy; failure may occur before embryo formation or after transfer.",
+    "discriminator": "Cycle-by-cycle embryology and transfer records identify the stage at which difficulty occurred.",
+    "tests": "Review IVF and embryology records; targeted uterine and sperm assessment as indicated.",
+    "expected": "Records may show poor embryo development or unsuccessful transfers; findings can remain unexplained.",
+    "management": "Discuss likely contributing factors and options before changing to donor eggs.",
+    "disposition": "Fertility specialist review; GP follow-up after records and treatment plan are discussed."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Genetic condition affecting offspring risk",
+    "features": "Known familial pathogenic variant, affected child, recurrent chromosomal abnormality or balanced translocation.",
+    "discriminator": "The relevant variant or chromosome rearrangement and its inheritance determine whether an egg donor reduces risk.",
+    "tests": "Targeted genetic test or karyotype guided by the family history and specialist.",
+    "expected": "A relevant pathogenic variant or chromosome rearrangement.",
+    "management": "Offer genetic counselling and discuss donor selection and alternative reproductive options.",
+    "disposition": "Refer to clinical genetics and fertility specialist before donor selection."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Asherman syndrome",
+    "features": "Light or absent periods and infertility after uterine instrumentation or infection.",
+    "discriminator": "Acquired intrauterine adhesions may prevent implantation despite use of donor eggs.",
+    "tests": "Saline sonography or hysteroscopy.",
+    "expected": "Intrauterine adhesions or an obscured uterine cavity.",
+    "management": "Gynaecologist-directed hysteroscopic assessment and adhesiolysis when appropriate.",
+    "disposition": "Refer to gynaecology before embryo transfer."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Uterine fibroids or polyps",
+    "features": "Heavy or intermenstrual bleeding, infertility or a previously identified uterine lesion.",
+    "discriminator": "A lesion distorting the endometrial cavity may affect transfer or implantation.",
+    "tests": "Pelvic ultrasound; saline sonography or hysteroscopy if indicated.",
+    "expected": "A fibroid or polyp, with cavity distortion if clinically significant.",
+    "management": "Discuss lesion-directed hysteroscopic or other treatment with gynaecology where indicated.",
+    "disposition": "Refer to gynaecology before transfer if the cavity is affected."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Endometriosis with poor oocyte yield",
+    "features": "Cyclical pelvic pain, deep dyspareunia or previous ovarian endometrioma surgery, with low egg yield in some patients.",
+    "discriminator": "Pain history or endometrioma distinguishes it from isolated low ovarian reserve.",
+    "tests": "Pelvic ultrasound when indicated; specialist assessment.",
+    "expected": "An ovarian endometrioma may be seen; a normal scan does not exclude endometriosis.",
+    "management": "Individualise pain and fertility treatment; consider ovarian reserve before further ovarian surgery.",
+    "disposition": "Refer to gynaecology or fertility specialist; review sooner for escalating pain."
+   },
+   {
+    "tier": "rare",
+    "condition": "Mitochondrial disease",
+    "features": "Personal or maternal-family history of a mitochondrial disorder, potentially involving neurological, muscular or cardiac disease.",
+    "discriminator": "Maternally inherited mitochondrial DNA disease can pose a specific transmission risk.",
+    "tests": "Targeted mitochondrial genetic testing guided by clinical genetics.",
+    "expected": "A disease-associated mitochondrial DNA variant where applicable.",
+    "management": "Discuss whether donor eggs reduce the identified transmission risk and assess fitness for pregnancy.",
+    "disposition": "Refer to clinical genetics and relevant medical specialists before pregnancy."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Ectopic pregnancy after assisted reproduction",
+    "features": "Positive pregnancy test after transfer with pelvic pain, bleeding, shoulder-tip pain or fainting.",
+    "discriminator": "Embryo transfer does not exclude ectopic or heterotopic pregnancy.",
+    "tests": "Urgent serum beta-hCG and transvaginal ultrasound.",
+    "expected": "Extrauterine pregnancy, or pregnancy of unknown location requiring follow-up.",
+    "management": "Urgent hospital assessment; treatment is directed by gynaecology and depends on stability and findings.",
+    "disposition": "ED immediately for pain or bleeding; call 000 for collapse, severe pain or heavy bleeding."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Reproductive coercion",
+    "features": "Fear of a partner or donor, pressure to proceed, or inability to discuss the decision privately.",
+    "discriminator": "Consent may not be voluntary despite apparent agreement.",
+    "tests": "Clinical assessment in private – no routine investigations required.",
+    "expected": "Disclosure of pressure, threats or safety concerns may be elicited only in a safe setting.",
+    "management": "Pause treatment, assess immediate safety, offer independent counselling and support voluntary decision-making.",
+    "disposition": "Arrange prompt GP and specialist counselling follow-up; emergency services for immediate danger."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Male factor infertility combined with female factor",
+    "features": "Abnormal semen results or prior fertilisation failure alongside a female fertility concern.",
+    "discriminator": "Changing the egg source alone may not address a sperm-related problem.",
+    "tests": "Semen analysis, with repeat or further assessment as advised.",
+    "expected": "Abnormal sperm concentration, motility or morphology.",
+    "management": "Discuss sperm-factor treatment and donor-gamete options with the fertility specialist.",
+    "disposition": "Refer to a fertility specialist; consider reproductive urology or andrology referral."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "folic acid",
+    "dose": "0.5 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "From at least one month before conception until 12 weeks of pregnancy",
+    "adverse": "Usually well tolerated; occasional gastrointestinal upset or rash.",
+    "contraindications": "Hypersensitivity; assess for vitamin B12 deficiency when clinically indicated.",
+    "monitoring": "Check adherence and whether a higher dose is indicated.",
+    "source": "Australian Medicines Handbook; RACGP preconception guidance"
+   },
+   {
+    "drug": "iodine",
+    "dose": "150 micrograms",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "During preconception, pregnancy and breastfeeding",
+    "adverse": "Excess iodine can affect thyroid function.",
+    "contraindications": "Seek specialist advice before supplementation in pre-existing thyroid disease.",
+    "monitoring": "Review total supplement intake and thyroid status when indicated.",
+    "source": "National Health and Medical Research Council iodine supplementation guidance"
+   },
+   {
+    "drug": "oestradiol valerate",
+    "route": "oral",
+    "duration": "As directed by the fertility clinic",
+    "adverse": "Nausea, breast tenderness, headache and increased venous thromboembolism risk.",
+    "contraindications": "History of venous thromboembolism, oestrogen-dependent malignancy or unexplained vaginal bleeding requires specialist assessment.",
+    "monitoring": "Clinic-directed endometrial assessment and review of thrombosis symptoms.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "progesterone",
+    "route": "vaginal",
+    "duration": "As directed by the fertility clinic",
+    "adverse": "Vaginal discharge or irritation, breast tenderness and drowsiness.",
+    "contraindications": "Hypersensitivity; specialist review for significant liver disease.",
+    "monitoring": "Adherence, tolerance and clinic-directed pregnancy testing.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "After transfer or a positive pregnancy test, attend ED immediately for significant abdominal pain or bleeding; call 000 for collapse, severe pain or heavy bleeding.",
+    "Call 000 for anaphylaxis, severe breathlessness, suspected sepsis or immediate danger from violence or self-harm."
+   ],
+   "amber": [
+    "Contact the fertility clinic urgently about missed oestrogen or progesterone doses; do not independently change the regimen.",
+    "Seek same-day assessment for fever, increasing pelvic pain or offensive discharge after a procedure.",
+    "Report any bleeding or pain in early pregnancy promptly, even after embryo transfer."
+   ],
+   "green": [
+    "Arrange GP review after the fertility consultation to check results, medicines, supplements and next steps.",
+    "Keep copies of prior cycle records and bring questions about donor screening, consent, costs and counselling."
+   ]
+  },
+  "pearls": [
+   "Donor eggs may reduce oocyte-related barriers but do not eliminate pregnancy risks related to the recipient's age, health or uterus.",
+   "Success depends on donor age, embryo and sperm factors, clinic methods and recipient factors; request an individualised estimate.",
+   "Discuss genetic carrier screening for the egg donor and sperm source; recipient testing may still be relevant to her own health or family history.",
+   "Donor identification, record access, consent and parentage requirements vary by Australian jurisdiction and clinic. Obtain current local advice, especially for known or overseas donors.",
+   "Live rubella or varicella vaccines, if needed, should be given before pregnancy with timing guided by the Australian Immunisation Handbook.",
+   "Do not routinely use aspirin, heparin or prednisolone as donor-cycle add-ons without a clear indication and specialist plan."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Adolescent after gonadotoxic cancer treatment",
+    "ddx": "Premature ovarian insufficiency",
+    "clue": "Ask about chemotherapy or radiotherapy and pubertal or menstrual history; coordinate age-appropriate fertility and oncology care."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Age-related infertility",
+    "clue": "Discuss clinic eligibility and maternal cardiovascular and metabolic risks before considering transfer."
+   },
+   {
+    "variant": "Pregnancy after embryo transfer",
+    "ddx": "Ectopic pregnancy after assisted reproduction",
+    "clue": "Pain or bleeding requires urgent assessment with beta-hCG and ultrasound; transfer does not exclude ectopic pregnancy."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Reason for request",
+    "q": "What has led you to consider donor eggs now, and what would you like from today's appointment?",
+    "why": "Clarifies the indication, priorities and decision stage."
+   },
+   {
+    "area": "Fertility course",
+    "q": "How long have you been trying to conceive, and what have previous pregnancies or losses shown?",
+    "why": "Establishes the course and time-sensitive fertility context."
+   },
+   {
+    "area": "Previous treatment",
+    "q": "For each IVF cycle, how many eggs and embryos were obtained, and what happened after fertilisation or transfer?",
+    "why": "Identifies the treatment stage requiring review."
+   },
+   {
+    "area": "Menstrual and ovarian history",
+    "q": "Have your periods changed or stopped, and have you had hot flushes, ovarian surgery, chemotherapy or radiotherapy?",
+    "why": "Assesses ovarian insufficiency and possible causes."
+   },
+   {
+    "area": "Genetic risk",
+    "q": "Is there an inherited condition, affected child, recurrent chromosomal abnormality or relevant genetic test result in your family?",
+    "why": "Determines whether targeted genetic counselling is needed."
+   },
+   {
+    "area": "Uterine symptoms and procedures",
+    "q": "Have you had heavy or intermenstrual bleeding, pelvic pain, fibroids, uterine surgery, curettage or a cavity assessment?",
+    "why": "Identifies uterine pathology that may affect transfer."
+   },
+   {
+    "area": "Sperm source",
+    "q": "Who is the intended sperm source, and has semen testing or donor screening been completed?",
+    "why": "Identifies sperm-related and donor-screening needs."
+   },
+   {
+    "area": "Donor choice",
+    "q": "Are you considering a clinic-recruited, known or overseas donor, and what have you been told about screening and records?",
+    "why": "Guides counselling, legal and practical questions."
+   },
+   {
+    "area": "Decision and consent",
+    "q": "What feels right or difficult about donor conception, and do you feel free to wait or decline?",
+    "why": "Explores values, readiness and possible coercion."
+   },
+   {
+    "area": "Disclosure and relationships",
+    "q": "What are your thoughts about telling a future child and about contact with the donor over time?",
+    "why": "Identifies counselling and future relationship needs."
+   },
+   {
+    "area": "Pregnancy health",
+    "q": "Have you had hypertension, diabetes, thyroid disease, blood clots or a complicated pregnancy?",
+    "why": "Identifies risks needing optimisation before transfer."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "What prescribed medicines, fertility treatments, supplements, alcohol, tobacco or other substances are you using?",
+    "why": "Supports pregnancy-safety and treatment-timing review."
+   },
+   {
+    "area": "Infection and vaccination",
+    "q": "Have you had recent infection screening, and do you know your rubella and varicella immunity or vaccination status?",
+    "why": "Identifies infections to treat and vaccines to consider before pregnancy."
+   },
+   {
+    "area": "Wellbeing and practical support",
+    "q": "How are you coping, and what support do you have for counselling, costs, travel and appointments?",
+    "why": "Identifies mental health and access needs."
+   },
+   {
+    "area": "Urgent symptoms",
+    "q": "Have you already had an embryo transfer or positive pregnancy test, and do you have pain, bleeding, fever or faintness?",
+    "why": "Identifies ectopic pregnancy, haemorrhage or infection requiring urgent assessment."
+   }
+  ]
  }
 }

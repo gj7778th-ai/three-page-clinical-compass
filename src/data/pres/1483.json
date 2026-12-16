@@ -402,6 +402,30 @@
   {
    "group": "Cognitive impairment / disability",
    "advice": "Use carers, support workers, easy-read summaries, and a single written escalation plan. Check capacity for each decision and arrange substituted decision-making if needed."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Coordinate specialist and GP follow-up after hospital discharge, including feeding, growth and outstanding tests. Provide parents or carers with an urgent escalation plan for poor feeding, breathing difficulty or fever in an infant under 3 months."
+  },
+  {
+   "group": "Children",
+   "advice": "Agree with the family on a lead clinician and a shared plan for specialist appointments, medicines and developmental or school needs. Include the child in decisions according to their maturity and obtain appropriate parental or guardian consent."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Discuss confidentiality and assess the young person’s capacity to consent, including what information may be shared with family and specialists. Plan the transition from paediatric to adult services early, with a clear handover and follow-up."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter for appointments and care-planning discussions rather than relying on family members. Check understanding of the roles of each service, provide translated information where available, and address cost or access barriers."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Coordinate specialist visits, telehealth and local tests to reduce travel, and discuss travel assistance where available. Identify a local clinician for ongoing care and document who to contact if the condition deteriorates."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person’s affirmed name and pronouns and ask who they want involved in their care. Agree on what identity-related information is relevant and may be shared with each specialist, and offer access to affirming services."
   }
  ],
  "patientEducation": [
@@ -764,5 +788,364 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Polypharmacy with unclear prescribing responsibility, Delirium or cognitive decline causing poor adherence",
+   "clue": "Ask about recent changes in attention, falls and medicine use; new fluctuating inattention requires urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Missed results or lost referrals",
+   "clue": "During transition from paediatric to adult services, confirm that the receiving service has accepted the referral and booked follow-up.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Carer burnout or social instability preventing attendance",
+   "clue": "Ask about travel and access barriers; identify a local clinician for monitoring and urgent deterioration.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which clinicians are involved, and who is responsible for each treatment and result?",
+    "answers": [
+     {
+      "answer": "No one has been named to follow up a result",
+      "pointsTo": "Missed results or lost referrals",
+      "why": "The result may remain unreviewed or unactioned."
+     },
+     {
+      "answer": "Each clinician's role and follow-up are clear",
+      "pointsTo": "Normal shared-care across multiple chronic conditions",
+      "why": "Clear task ownership supports safe shared care."
+     }
+    ]
+   },
+   {
+    "q": "Have the specialists given different instructions about a medicine or test?",
+    "answers": [
+     {
+      "answer": "Yes, the instructions conflict",
+      "pointsTo": "Conflicting specialist advice",
+      "why": "Direct clarification is needed before a safe plan can be agreed."
+     },
+     {
+      "answer": "Two similar medicines are being taken",
+      "pointsTo": "Adverse drug interaction or duplication",
+      "why": "Duplication may increase toxicity."
+     }
+    ]
+   },
+   {
+    "q": "Has anything changed since your recent hospital stay?",
+    "answers": [
+     {
+      "answer": "The discharge plan or booking is unclear",
+      "pointsTo": "Post-discharge follow-up needs after surgery or hospital admission",
+      "why": "Transitions commonly leave unresolved medicines, results and appointments."
+     },
+     {
+      "answer": "New fever or worsening illness after a procedure",
+      "pointsTo": "Sepsis or post-procedure infection",
+      "why": "A procedure-related infection can deteriorate rapidly."
+     }
+    ]
+   },
+   {
+    "q": "What makes it difficult to carry out the plan?",
+    "answers": [
+     {
+      "answer": "The carer is exhausted or transport and housing are unstable",
+      "pointsTo": "Carer burnout or social instability preventing attendance",
+      "why": "Practical support may be needed to make the plan achievable."
+     },
+     {
+      "answer": "There is a new change in attention or awareness",
+      "pointsTo": "Delirium or cognitive decline causing poor adherence",
+      "why": "Acute inattention may represent delirium requiring urgent assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Medication reconciliation using medicines brought in, patient report, discharge documents and dispensing records",
+    "why": "Identify discrepancies between intended and actual treatment.",
+    "positive": "A duplicated medicine, omission, dose discrepancy or conflicting instruction.",
+    "changes": "Clarify with prescribers, resolve discrepancies and circulate an agreed list."
+   },
+   {
+    "test": "Pending result and referral audit",
+    "why": "Identify results and bookings without confirmed follow-up.",
+    "positive": "A result is unreviewed or a referral has not been received or booked.",
+    "changes": "Allocate a named clinician, chase by an agreed deadline and document closure."
+   },
+   {
+    "test": "INR when taking warfarin",
+    "why": "Check anticoagulation when monitoring or dosing responsibility is uncertain.",
+    "positive": "INR outside the patient's documented target range.",
+    "changes": "Contact the responsible anticoagulation clinician promptly; significant bleeding requires emergency assessment."
+   },
+   {
+    "test": "Renal function, electrolytes, full blood count or drug level as indicated by the medicine and clinical state",
+    "why": "Detect missed monitoring or suspected medicine toxicity.",
+    "positive": "For example, deteriorating renal function or an elevated drug level interpreted against timing and the relevant range.",
+    "changes": "Escalate abnormal results, agree medicine changes with the treating team and assign repeat testing."
+   },
+   {
+    "test": "Bedside glucose in acute confusion when available",
+    "why": "Identify a potentially reversible immediate cause of altered mental state.",
+    "positive": "Low glucose.",
+    "changes": "Treat hypoglycaemia immediately according to local protocol and arrange emergency care if recovery is incomplete or the patient is severely unwell."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Normal shared-care across multiple chronic conditions",
+    "features": "Several clinicians contribute to an agreed plan without unresolved safety concerns.",
+    "discriminator": "The patient can identify the main contact and explain who owns each next action.",
+    "tests": "Clinical assessment and care-plan review; no routine investigations required solely for coordination.",
+    "expected": "A current plan with named responsibilities and review dates.",
+    "management": "Agree the patient's priorities and provide a shared written care map with consent.",
+    "disposition": "GP review at the next planned chronic disease visit or within 1–2 weeks after a major care change."
+   },
+   {
+    "tier": "common",
+    "condition": "Post-discharge follow-up needs after surgery or hospital admission",
+    "features": "Recent discharge with new medicines, pending tests or a planned procedural review.",
+    "discriminator": "The discharge summary identifies tasks that have not yet been completed or accepted.",
+    "tests": "Review discharge summary, pending results and bookings; focused examination and tests only as clinically indicated.",
+    "expected": "An outstanding discharge task, medicine discrepancy or unconfirmed appointment.",
+    "management": "Reconcile medicines, allocate each outstanding task and contact the discharging team about uncertainty.",
+    "disposition": "GP review within 1–2 weeks, sooner according to clinical risk; urgent escalation for deterioration."
+   },
+   {
+    "tier": "common",
+    "condition": "Polypharmacy with unclear prescribing responsibility",
+    "features": "Multiple regular medicines from different prescribers with uncertain ongoing indication or renewal responsibility.",
+    "discriminator": "No clinician has confirmed ownership of a current prescription or medicine review.",
+    "tests": "Bring-all-medicines reconciliation against patient use, dispensing records and clinician letters.",
+    "expected": "An incomplete or inconsistent medicine list or an unassigned prescribing task.",
+    "management": "Confirm indications and prescriber ownership; agree any simplification with relevant clinicians and update the shared list.",
+    "disposition": "GP and pharmacist review within 1–2 weeks; same-day clarification if an essential or high-risk medicine may be interrupted."
+   },
+   {
+    "tier": "common",
+    "condition": "Conflicting specialist advice",
+    "features": "Different clinicians have given incompatible instructions about the same treatment, investigation or activity.",
+    "discriminator": "The instructions cannot both be followed as written.",
+    "tests": "Compare dated letters and contact the relevant clinicians directly; no routine investigations required solely to resolve the conflict.",
+    "expected": "Documented discrepancy between instructions.",
+    "management": "Clarify the intended plan directly with the clinicians; document and communicate the agreed instruction to the patient.",
+    "disposition": "Resolve the same day if a time-critical treatment is affected; otherwise arrange prompt GP follow-up."
+   },
+   {
+    "tier": "common",
+    "condition": "Missed results or lost referrals",
+    "features": "A result, appointment or referral remains outstanding beyond the expected date.",
+    "discriminator": "The receiving service has not confirmed a booking or no clinician has accepted responsibility for the result.",
+    "tests": "Audit ordering records, reports and referral receipt.",
+    "expected": "An unreviewed result or referral without confirmed receipt or booking.",
+    "management": "Chase the report or service, allocate an owner and deadline, inform the patient and document the outcome; escalate suspected cancer delays to the treating team.",
+    "disposition": "Same-day action for time-critical findings or suspected cancer pathway delays; otherwise review against the agreed chase date."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Adverse drug interaction or duplication",
+    "features": "New adverse effects or duplicate treatment after a prescription change by another clinician.",
+    "discriminator": "The medicine history reveals an interacting combination or the same therapeutic ingredient prescribed twice.",
+    "tests": "Medicine reconciliation and targeted assessment, including renal function or other tests when indicated.",
+    "expected": "An interacting or duplicated medicine and, where relevant, abnormal findings such as deteriorating renal function.",
+    "management": "Assess severity, contact prescribers, resolve the implicated regimen and share the updated list; do not make an unsupported substitution.",
+    "disposition": "Same-day clinical review if symptomatic; ED for severe toxicity, reduced consciousness or respiratory depression."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Failure of monitoring for anticoagulants, lithium, insulin, methotrexate, or biologics",
+    "features": "A high-risk medicine continues despite overdue monitoring or no agreed monitoring owner.",
+    "discriminator": "The required medicine-specific test or review is overdue and responsibility is unconfirmed.",
+    "tests": "Check the relevant shared-care protocol and order targeted monitoring, such as INR for warfarin or renal function and lithium level for lithium.",
+    "expected": "An overdue test or a result outside the relevant target or reference range.",
+    "management": "Arrange the due test, contact the prescribing team about abnormal results and explicitly assign future monitoring.",
+    "disposition": "Same-day escalation for suspected toxicity, a critical result or an imminent treatment gap; otherwise prompt GP review when results return."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Carer burnout or social instability preventing attendance",
+    "features": "Appointments or medicines are missed because a carer can no longer help or transport, finances or housing are unstable.",
+    "discriminator": "The patient identifies a specific practical barrier rather than a disagreement about the clinical plan.",
+    "tests": "Clinical and social assessment; no routine investigations required.",
+    "expected": "An identified barrier affecting attendance or self-management.",
+    "management": "With consent, involve the carer and arrange social work, transport assistance or other locally available support; simplify bookings.",
+    "disposition": "GP review within 1–2 weeks; same-day support assessment if essential care cannot safely continue at home."
+   },
+   {
+    "tier": "rare",
+    "condition": "Safeguarding issue or family violence interfering with care",
+    "features": "A controlling person restricts access to appointments, medicines or private communication.",
+    "discriminator": "The patient discloses coercion or feels unsafe when asked privately.",
+    "tests": "Private, trauma-informed clinical assessment; no routine investigations required solely for disclosure.",
+    "expected": "Disclosure or assessment findings indicating coercion, abuse or immediate safety concerns.",
+    "management": "Discuss a confidential safety plan and specialist family violence support; document securely and follow applicable state or territory reporting obligations.",
+    "disposition": "Immediate danger: call 000. Otherwise arrange prompt follow-up and referral with the patient's involvement where safe."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis or post-procedure infection",
+    "features": "Fever or hypothermia, wound or device infection, confusion, tachycardia or hypotension after a procedure or cancer treatment.",
+    "discriminator": "Systemic illness or rapid deterioration accompanies a possible infection.",
+    "tests": "Observations and focused wound or device assessment; hospital blood cultures and other investigations as indicated without delaying treatment.",
+    "expected": "Abnormal observations and a possible infectious source; cultures may identify an organism.",
+    "management": "Arrange emergency transfer and alert the receiving team; provide immediate supportive care within local capability and initiate sepsis treatment according to local protocol.",
+    "disposition": "Call 000 for suspected sepsis or a severely unwell patient; suspected neutropenic fever requires immediate hospital assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Bleeding or anticoagulant harm",
+    "features": "Bleeding, new bruising, melaena or haematuria while taking an anticoagulant, especially after a dose or transition error.",
+    "discriminator": "Overt bleeding occurs in the context of anticoagulant exposure.",
+    "tests": "Assess observations and bleeding; full blood count and INR for warfarin as appropriate. A normal INR does not exclude direct oral anticoagulant effect.",
+    "expected": "Clinical bleeding, falling haemoglobin or an INR outside the patient's target when taking warfarin.",
+    "management": "Assess severity and last anticoagulant dose; arrange urgent specialist advice or emergency management. Reversal is determined by the agent and bleeding severity.",
+    "disposition": "Call 000 for major bleeding, haemodynamic instability or suspected intracranial bleeding; same-day assessment for other active bleeding."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Delirium or cognitive decline causing poor adherence",
+    "features": "Repeatedly missed instructions or medicines; an acute change in attention or awareness suggests delirium.",
+    "discriminator": "Establish onset and fluctuation from the patient and, with consent where possible, a collateral informant.",
+    "tests": "Clinical cognitive and delirium assessment; bedside glucose and other targeted investigations for an acute change.",
+    "expected": "Acute fluctuating inattention in delirium or persistent cognitive difficulty on assessment.",
+    "management": "For suspected delirium, assess and treat the underlying cause urgently; for persistent decline, arrange cognitive assessment and a supported medicines plan.",
+    "disposition": "Same-day urgent assessment, usually ED, for new delirium; GP follow-up for non-acute cognitive concerns."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for chest pain, severe breathlessness, stroke symptoms, collapse, major bleeding, severe allergic reaction or reduced consciousness.",
+    "Call 000 for suspected sepsis or rapid deterioration; suspected neutropenic fever needs immediate hospital assessment.",
+    "Seek emergency help for suicidal intent, inability to remain safe, or immediate danger from violence."
+   ],
+   "amber": [
+    "Contact the GP or treating team the same day for a critical or overdue time-sensitive result, conflicting high-risk medicine instructions, or an essential medicine running out.",
+    "Seek same-day assessment for new confusion, active non-major bleeding, suspected medicine toxicity or worsening post-procedure symptoms."
+   ],
+   "green": [
+    "Keep the agreed medicine list and care map, including who will chase each result and when.",
+    "Book GP review within 1–2 weeks after discharge or a major care change, sooner if the agreed plan requires it."
+   ]
+  },
+  "pearls": [
+   "A referral or result is not closed until receipt, review and the next action are confirmed and documented.",
+   "Contact clinicians directly to resolve conflicting instructions rather than asking the patient to negotiate between teams.",
+   "Use teach-back, offer a qualified interpreter when needed and share the plan with the patient's consent.",
+   "A current medicine list should reflect what the patient actually takes, not just what was most recently prescribed."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Polypharmacy with unclear prescribing responsibility, Delirium or cognitive decline causing poor adherence",
+    "clue": "Ask about recent changes in attention, falls and medicine use; new fluctuating inattention requires urgent assessment."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Missed results or lost referrals",
+    "clue": "During transition from paediatric to adult services, confirm that the receiving service has accepted the referral and booked follow-up."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Carer burnout or social instability preventing attendance",
+    "clue": "Ask about travel and access barriers; identify a local clinician for monitoring and urgent deterioration."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Patient priorities",
+    "q": "What is worrying you most about your care, and what would you like us to resolve first?",
+    "why": "Sets a patient-led agenda."
+   },
+   {
+    "area": "Care map",
+    "q": "Which specialists and services are involved, what is each treating, and who is your usual contact?",
+    "why": "Identifies the teams and current coordinator."
+   },
+   {
+    "area": "Onset and transitions",
+    "q": "When did coordination become difficult, and did it follow a hospital discharge, procedure, new diagnosis or referral?",
+    "why": "Locates the transition where information may have been lost."
+   },
+   {
+    "area": "Task ownership",
+    "q": "Who has agreed to prescribe each ongoing medicine, arrange monitoring and contact you about abnormal results?",
+    "why": "Finds unassigned safety-critical tasks."
+   },
+   {
+    "area": "Conflicting instructions",
+    "q": "Have clinicians given different instructions about stopping, starting or changing a medicine, test or activity? What did each say and when?",
+    "why": "Allows direct clarification of the discrepancy."
+   },
+   {
+    "area": "Actual medicine use",
+    "q": "Can we go through everything you actually take, including injections, over-the-counter products and supplements, and compare it with your lists?",
+    "why": "Identifies omissions, duplication and interactions."
+   },
+   {
+    "area": "High-risk treatment",
+    "q": "Are you taking an anticoagulant, insulin, lithium, methotrexate, opioid or immune-suppressing treatment, and do you know when its next check is due?",
+    "why": "Identifies treatment and monitoring gaps that may cause rapid harm."
+   },
+   {
+    "area": "Pending actions",
+    "q": "Which blood tests, scans, biopsies, referrals or appointments are still outstanding, and when were you told to expect them?",
+    "why": "Supports closed-loop tracking."
+   },
+   {
+    "area": "Recent deterioration",
+    "q": "Since your last treatment or discharge, have you developed fever, worsening pain, wound discharge, bleeding, breathlessness or confusion?",
+    "why": "Identifies complications needing urgent clinical assessment."
+   },
+   {
+    "area": "Treatment access",
+    "q": "Have you missed doses or appointments because a script ran out, a booking was not made, or advice was unclear?",
+    "why": "Distinguishes access failures from an intentional treatment decision."
+   },
+   {
+    "area": "Practical barriers",
+    "q": "Are cost, transport, housing, language, phone or internet access making it hard to attend or follow the plan?",
+    "why": "Identifies support needed to make care accessible."
+   },
+   {
+    "area": "Understanding and support",
+    "q": "In your own words, what is the next step, and who helps you keep track of medicines and appointments?",
+    "why": "Checks understanding and available support without blame."
+   },
+   {
+    "area": "Cognition and carer strain",
+    "q": "Have memory or attention changed recently, or is the person helping you becoming exhausted or unable to continue?",
+    "why": "Identifies cognitive change and care breakdown."
+   },
+   {
+    "area": "Privacy and safety",
+    "q": "When we speak privately, is anyone making it unsafe or difficult for you to attend care, obtain medicines or speak freely?",
+    "why": "Offers an opportunity to disclose coercion or abuse."
+   },
+   {
+    "area": "Communication and escalation",
+    "q": "Who may we share your plan with, and whom would you contact if you became unwell or could not reach a specialist?",
+    "why": "Establishes consent and a practical escalation route."
+   }
+  ]
  }
 }

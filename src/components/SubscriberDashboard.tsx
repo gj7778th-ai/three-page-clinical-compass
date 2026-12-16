@@ -4,7 +4,9 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { createPortalSession, getPaymentHistory } from "@/lib/payments.functions";
 import { getStripeEnvironment } from "@/lib/stripe";
-import { isActiveSub, type SubRow } from "@/lib/subscription";
+import { isActiveSub, FREE_ACCESS, type SubRow } from "@/lib/subscription";
+import { RedeemCode } from "@/components/RedeemCode";
+import { supabase } from "@/integrations/supabase/client";
 
 const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" }) : "—");
 
@@ -14,28 +16,31 @@ export function SubscriberDashboard({ sub }: { sub: SubRow | null | undefined })
   const portal = useServerFn(createPortalSession);
   const history = useServerFn(getPaymentHistory);
   const [err, setErr] = useState<string | null>(null);
-  const inv = useQuery({ queryKey: ["invoices", !!sub], enabled: !!sub, queryFn: async () => { const r = await history({ data: { environment: getStripeEnvironment() } }); if ("error" in r) throw new Error(r.error); return r.invoices; } });
+  const inv = useQuery({ queryKey: ["invoices", !!sub], enabled: !!sub && sub.price_id !== FREE_ACCESS, queryFn: async () => { const r = await history({ data: { environment: getStripeEnvironment() } }); if ("error" in r) throw new Error(r.error); return r.invoices; } });
+  const consent = useQuery({ queryKey: ["refund-consent"], queryFn: async () => { const { data } = await (supabase as any).from("policy_consents").select("accepted_at").eq("policy", "refund").order("accepted_at", { ascending: false }).limit(1); return (data?.[0]?.accepted_at as string | undefined) ?? null; } });
   const open = useMutation({
     mutationFn: async () => { const r = await portal({ data: { returnUrl: window.location.href, environment: getStripeEnvironment() } }); if ("error" in r) throw new Error(r.error); window.open(r.url, "_blank"); },
     onError: (e: Error) => setErr(e.message),
   });
-  const status = !sub ? "No subscription" : !active ? "Expired" : sub.status === "past_due" ? "Payment overdue" : sub.cancel_at_period_end ? "Cancelled – access until end of period" : "Active";
+  const free = sub?.price_id === FREE_ACCESS;
+  const status = free ? "Free access" : !sub ? "No subscription" : !active ? "Expired" : sub.status === "past_due" ? "Payment overdue" : sub.cancel_at_period_end ? "Cancelled – access until end of period" : "Active";
   return (
     <section aria-label="Subscription" className="rounded-lg border bg-card p-4">
       <h2 className="font-display text-xl font-bold">My subscription</h2>
       <dl className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-sm">
         <dt className="font-semibold">Status</dt><dd data-testid="sub-status">{status}</dd>
-        {sub && <><dt className="font-semibold">Plan</dt><dd>Introductory – yearly</dd>
-          <dt className="font-semibold">{sub.cancel_at_period_end || !active ? "Access ends" : "Renews"}</dt><dd>{fmt(sub.current_period_end)}</dd></>}
+        {sub && <><dt className="font-semibold">Plan</dt><dd>{free ? "Free access code" : "Introductory – yearly"}</dd>
+          <dt className="font-semibold">{free || sub.cancel_at_period_end || !active ? "Access ends" : "Renews"}</dt><dd>{fmt(sub.current_period_end)}</dd></>}
       </dl>
       {sub?.status === "past_due" && <p className="mt-2 rounded bg-red-50 p-2 text-sm text-red-900">Your last payment did not go through. Update your card to keep access.</p>}
       <div className="mt-3 flex flex-wrap gap-2">
-        {sub ? <button onClick={() => open.mutate()} disabled={open.isPending} className="rounded-md bg-primary px-4 py-2 font-semibold text-primary-foreground">{sub.cancel_at_period_end || !active ? "Renew subscription" : "Manage, renew or cancel"}</button>
+        {free ? null : sub ? <button onClick={() => open.mutate()} disabled={open.isPending} className="rounded-md bg-primary px-4 py-2 font-semibold text-primary-foreground">{sub.cancel_at_period_end || !active ? "Renew subscription" : "Manage, renew or cancel"}</button>
           : <Link to="/subscribe" className="rounded-md bg-destructive px-4 py-2 font-semibold text-destructive-foreground">Choose a plan</Link>}
       </div>
-      {sub && <p className="mt-1 text-xs text-muted-foreground">Opens the secure billing page in a new tab to renew, cancel or change your card.</p>}
+      {sub && !free && <p className="mt-1 text-xs text-muted-foreground">Opens the secure billing page in a new tab to renew, cancel or change your card.</p>}
       {err && <p className="mt-2 text-sm text-red-700">{err}</p>}
-      {sub && <><h3 className="mt-4 font-semibold">Payment history</h3>
+      {!active && <RedeemCode />}
+      {sub && !free && <><h3 className="mt-4 font-semibold">Payment history</h3>
         {inv.isPending && <p className="text-sm text-muted-foreground">Loading…</p>}
         {inv.error && <p className="text-sm text-red-700">Payment history could not load.</p>}
         {inv.data && !inv.data.length && <p className="text-sm text-muted-foreground">No payments yet.</p>}
@@ -44,7 +49,7 @@ export function SubscriberDashboard({ sub }: { sub: SubRow | null | undefined })
             <span className="min-w-0">{fmt(i.created)} · {i.currency.toUpperCase()} {i.amount.toFixed(2)} · {i.status}</span>
             {i.url && <a href={i.url} target="_blank" rel="noreferrer" className="shrink-0 underline">Receipt</a>}
           </li>))}</ul></>}
-      <p className="mt-3 text-xs"><Link to="/refund-policy" className="underline">Refund policy</Link> – 10% administrative fee.</p>
+      <p className="mt-3 text-xs"><Link to="/refund-policy" className="underline">Refund policy</Link> – refunds within 7 days only, less a 5% administrative fee.{consent.data && <> Refund policy accepted on {fmt(consent.data)}.</>}</p>
     </section>
   );
 }

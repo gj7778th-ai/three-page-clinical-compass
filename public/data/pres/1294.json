@@ -527,6 +527,30 @@
   {
    "group": "Mental health concerns",
    "advice": "Fertility treatment can amplify grief, anxiety, and relationship strain. Check capacity, voluntariness, and whether counselling is needed before consent."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "If an adolescent is considering IVF and embryo testing, assess their capacity to consent and involve the fertility and genetics teams; legal and safeguarding requirements vary by jurisdiction."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "PGT is performed on embryos before transfer, so it cannot test an existing pregnancy. If already pregnant, discuss prenatal screening or diagnostic testing with the maternity and genetics teams."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Discuss age-related fertility and treatment risks individually. When donor eggs are used, the egg provider’s age, rather than the recipient’s age, is most relevant to the embryo’s chance of chromosome abnormalities."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Offer telehealth genetic counselling where available and discuss travel, costs and timing for IVF, embryo biopsy and testing. PGT-M may also require samples from relatives and advance laboratory preparation."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and supported decision-making as needed, without assuming lack of capacity. Discuss reproductive choices without assuming that disability is unwanted or that testing is the preferred choice."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and clarify whose gametes will be used, including any donor genetic history relevant to testing. Discuss donor consent, access and parentage requirements, which vary by jurisdiction."
   }
  ],
  "patientEducation": [
@@ -661,5 +685,420 @@
   "pipeline": "atlas-batch",
   "reviewed": false
  },
- "presentation": "I want to discuss genetic testing of embryos with my fertility specialist."
+ "presentation": "I want to discuss genetic testing of embryos with my fertility specialist.",
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older egg provider",
+   "ddx": "PGT-A requested for age-related aneuploidy risk or recurrent implantation failure",
+   "clue": "Embryo aneuploidy risk rises with egg-provider age; discuss individual prognosis and the possibility of no embryo for transfer.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult man providing sperm",
+   "ddx": "Severe male factor infertility with DNA fragmentation concerns",
+   "clue": "Review semen analysis and reproductive history before considering specialist-directed additional testing.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy after embryo transfer",
+   "ddx": "Ectopic pregnancy after transfer",
+   "clue": "Pain or bleeding requires urgent assessment with serum beta-hCG and transvaginal ultrasound.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What are you hoping embryo testing will achieve?",
+    "answers": [
+     {
+      "answer": "Avoid a known inherited condition",
+      "pointsTo": "PGT-M for a known single-gene disorder",
+      "why": "The familial diagnosis and variant guide test design."
+     },
+     {
+      "answer": "Reduce age-related chromosome risk or miscarriage",
+      "pointsTo": "PGT-A requested for age-related aneuploidy risk or recurrent implantation failure",
+      "why": "PGT-A examines chromosome number, not all genetic conditions."
+     }
+    ]
+   },
+   {
+    "q": "Has either genetic parent had a chromosome rearrangement identified?",
+    "answers": [
+     {
+      "answer": "Yes, a balanced translocation or inversion",
+      "pointsTo": "PGT-SR for a parental balanced translocation or inversion",
+      "why": "A parental rearrangement can produce unbalanced embryos."
+     }
+    ]
+   },
+   {
+    "q": "Have the intended genetic parents had carrier screening?",
+    "answers": [
+     {
+      "answer": "No, or results are uncertain",
+      "pointsTo": "Carrier screening needed before embryo testing",
+      "why": "Screening may identify a reproductive risk not covered by PGT-A."
+     }
+    ]
+   },
+   {
+    "q": "Have you had stimulation, egg collection or embryo transfer recently?",
+    "answers": [
+     {
+      "answer": "Rapid swelling, breathlessness or reduced urine after stimulation",
+      "pointsTo": "Serious complications of OHSS including thrombosis and AKI",
+      "why": "These can indicate severe ovarian hyperstimulation syndrome."
+     },
+     {
+      "answer": "Positive pregnancy test with one-sided pain or bleeding",
+      "pointsTo": "Ectopic pregnancy after transfer",
+      "why": "IVF pregnancy can be ectopic and requires urgent assessment."
+     }
+    ]
+   },
+   {
+    "q": "Have you had an embryo result described as mosaic?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Mosaicism causing discordant embryo testing results",
+      "why": "A biopsy samples only some trophectoderm cells and may not represent the entire embryo."
+     }
+    ]
+   },
+   {
+    "q": "How are you feeling about the decision, and is anyone pressuring you?",
+    "answers": [
+     {
+      "answer": "Distressed, uncertain or pressured",
+      "pointsTo": "Psychological distress or decisional conflict about IVF",
+      "why": "Voluntary, supported consent is essential."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Goals",
+    "q": "What prompted the request now, and which outcome matters most: avoiding a particular condition, reducing miscarriage or achieving a live birth?",
+    "why": "Clarifies the indication and expectations."
+   },
+   {
+    "area": "Known diagnosis",
+    "q": "Has a genetic condition or specific variant been confirmed in either genetic parent, a child or a relative? Can you bring the report?",
+    "why": "PGT-M planning depends on the familial diagnosis."
+   },
+   {
+    "area": "Family history",
+    "q": "Are there relatives with the condition, congenital anomalies, intellectual disability, early cancers, stillbirths or multiple miscarriages? Are the genetic parents related?",
+    "why": "Helps identify inheritance patterns and genetics referral needs."
+   },
+   {
+    "area": "Chromosomes",
+    "q": "Has either genetic parent had a karyotype or been told they have a balanced translocation or inversion?",
+    "why": "A documented rearrangement may make PGT-SR relevant."
+   },
+   {
+    "area": "Carrier screening",
+    "q": "Which carrier tests have the genetic parents or gamete donors had, and were any results positive or uncertain?",
+    "why": "Identifies remaining screening and counselling needs."
+   },
+   {
+    "area": "Pregnancy history",
+    "q": "How many pregnancies, miscarriages or affected pregnancies have occurred, at what gestations, and were pregnancy tissues tested?",
+    "why": "Distinguishes potential genetic risks from other causes of pregnancy loss."
+   },
+   {
+    "area": "Fertility treatment",
+    "q": "What IVF cycles and transfers have you had, how many embryos were available, and were any previous PGT results returned?",
+    "why": "Informs discussion of embryo yield and previous results."
+   },
+   {
+    "area": "Gametes and age",
+    "q": "Whose eggs and sperm will be used, including any donors, and how old is the egg provider?",
+    "why": "Genetic history and egg-provider age affect risk assessment."
+   },
+   {
+    "area": "Understanding and preferences",
+    "q": "What have you been told about biopsy, mosaic or inconclusive results, costs, possible embryo damage and the chance of no transfer?",
+    "why": "Identifies gaps in informed consent."
+   },
+   {
+    "area": "Alternatives",
+    "q": "What are your views on untested embryo transfer, prenatal diagnosis, donor gametes or not proceeding?",
+    "why": "Supports a decision consistent with the patient's values."
+   },
+   {
+    "area": "Recent treatment complications",
+    "q": "After stimulation or egg collection, have you developed increasing abdominal swelling or pain, vomiting, breathlessness, reduced urine or leg swelling?",
+    "why": "Screens for OHSS and thrombosis."
+   },
+   {
+    "area": "Pregnancy complications",
+    "q": "Could you be pregnant, and have you had bleeding, one-sided pelvic pain, shoulder-tip pain or fainting after transfer?",
+    "why": "Identifies possible ectopic pregnancy or haemorrhage."
+   },
+   {
+    "area": "Infection",
+    "q": "Since an egg collection or other pelvic procedure, have you had fever, worsening pelvic pain or unusual discharge?",
+    "why": "Screens for post-procedure infection."
+   },
+   {
+    "area": "Preconception health",
+    "q": "What medicines and supplements do you take, and have thyroid disease, diabetes, vaccinations, smoking, alcohol and infection screening been reviewed?",
+    "why": "Identifies modifiable pregnancy risks."
+   },
+   {
+    "area": "Support and consent",
+    "q": "How is treatment affecting your mood, finances and relationships? Would an interpreter, counsellor or private discussion help?",
+    "why": "Identifies distress, access barriers and possible coercion."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Existing genetic reports and three-generation family history",
+    "why": "Identify the exact familial diagnosis and inheritance pattern before choosing a test.",
+    "positive": "Documented familial pathogenic variant or structural chromosome rearrangement.",
+    "changes": "Directs targeted parental testing and reproductive genetics referral for possible PGT-M or PGT-SR."
+   },
+   {
+    "test": "Parental karyotype when indicated",
+    "why": "Investigates a suspected inherited structural rearrangement, including in selected recurrent pregnancy loss.",
+    "positive": "Balanced translocation or inversion in a genetic parent.",
+    "changes": "Supports genetics counselling and assessment for PGT-SR."
+   },
+   {
+    "test": "Reproductive carrier screening after counselling",
+    "why": "Identifies selected recessive or X-linked reproductive risks.",
+    "positive": "Both genetic parents carry a pathogenic variant in the same recessive-disease gene, or an X-linked risk is identified.",
+    "changes": "Offer genetics review and discuss reproductive options, including possible PGT-M; a negative result does not eliminate risk."
+   },
+   {
+    "test": "AMH and antral follicle count if requested for IVF planning",
+    "why": "Helps the fertility specialist anticipate ovarian response, not embryo genetic normality.",
+    "positive": "Low AMH or low antral follicle count suggests a reduced ovarian response.",
+    "changes": "Helps counsel about likely oocyte yield and the possibility of no embryo available for transfer."
+   },
+   {
+    "test": "TSH and HbA1c when clinically indicated",
+    "why": "Assess relevant thyroid disease or diabetes before conception.",
+    "positive": "Abnormal TSH or elevated HbA1c.",
+    "changes": "Optimise the identified condition before pregnancy with individualised follow-up."
+   },
+   {
+    "test": "Infection and immunity screening according to risk and fertility-clinic protocol",
+    "why": "Identify infections requiring treatment and vaccine-preventable risks before pregnancy.",
+    "positive": "A positive infection test or absent documented immunity to rubella or varicella.",
+    "changes": "Treat or refer as appropriate; offer indicated vaccination before conception and follow Australian Immunisation Handbook timing."
+   },
+   {
+    "test": "Serum beta-hCG and transvaginal ultrasound for possible pregnancy with pain or bleeding",
+    "why": "Assess for ectopic pregnancy and other early pregnancy complications.",
+    "positive": "An adnexal gestational sac or other findings suspicious for ectopic pregnancy; hCG trends can support assessment but do not locate a pregnancy alone.",
+    "changes": "Urgent gynaecology or ED assessment; serial hCG and ultrasound if pregnancy location remains unknown."
+   },
+   {
+    "test": "FBC, electrolytes, creatinine and pelvic ultrasound after stimulation when OHSS is suspected",
+    "why": "Assess haemoconcentration, kidney injury and ascites.",
+    "positive": "Raised haematocrit, renal impairment, enlarged ovaries or ascites.",
+    "changes": "Urgent fertility-team or ED assessment, with severity-based fluid and thrombosis management."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "PGT-M for a known single-gene disorder",
+    "features": "Known familial pathogenic variant, affected child or identified carrier couple; inherited cancer predisposition may be relevant.",
+    "discriminator": "Tests for a specific familial genetic risk rather than chromosome number alone.",
+    "tests": "Obtain the familial molecular report and arrange targeted parental testing and laboratory feasibility assessment.",
+    "expected": "The relevant pathogenic variant and inheritance pattern are confirmed.",
+    "management": "Refer for reproductive genetics counselling and individualised PGT-M assay planning; discuss residual risk and prenatal diagnostic options.",
+    "disposition": "Routine reproductive genetics and fertility specialist referral before stimulation; GP review within 2–4 weeks to coordinate."
+   },
+   {
+    "tier": "common",
+    "condition": "PGT-SR for a parental balanced translocation or inversion",
+    "features": "Known parental rearrangement or prior pregnancy with an unbalanced chromosome result.",
+    "discriminator": "A balanced carrier may be unaffected but have an increased chance of unbalanced embryos.",
+    "tests": "Parental karyotype and review of prior pregnancy chromosome reports.",
+    "expected": "Balanced translocation or inversion in a genetic parent.",
+    "management": "Discuss PGT-SR feasibility, embryo attrition and residual risk with reproductive genetics and the IVF laboratory.",
+    "disposition": "Routine genetics and fertility specialist referral before treatment; GP review within 2–4 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "PGT-A requested for age-related aneuploidy risk or recurrent implantation failure",
+    "features": "Request for embryo chromosome-number testing, often after unsuccessful transfers or with increasing egg-provider age.",
+    "discriminator": "No specific familial variant or structural rearrangement is required for the request.",
+    "tests": "Review prior IVF outcomes; AMH and antral follicle count if directed by the fertility specialist.",
+    "expected": "Low ovarian reserve may predict fewer oocytes; it does not establish embryo ploidy.",
+    "management": "Discuss uncertain live-birth benefit across patient groups, mosaic or inconclusive results, biopsy limitations and possible no-transfer cycle.",
+    "disposition": "Routine fertility specialist review before a decision; GP review within 2–4 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Carrier screening needed before embryo testing",
+    "features": "Genetic parents have not had screening or have incomplete results.",
+    "discriminator": "Tests the genetic parents, not the embryo, for selected inherited conditions.",
+    "tests": "Offer reproductive carrier screening after counselling and review any donor results.",
+    "expected": "Both genetic parents carry a pathogenic variant in the same recessive-disease gene, or an X-linked risk is identified.",
+    "management": "Explain residual risk after negative screening; refer identified at-risk families for reproductive genetics and discuss options including possible PGT-M.",
+    "disposition": "Routine GP review when results return, usually within 2–4 weeks; genetics referral if increased risk is identified."
+   },
+   {
+    "tier": "common",
+    "condition": "Preconception counselling for IVF with no specific genetic indication",
+    "features": "Planning IVF without a known familial variant or chromosome rearrangement.",
+    "discriminator": "The request is for general pregnancy preparation rather than a defined genetic risk.",
+    "tests": "Rubella and varicella immunity and infection screening as indicated by history and clinic protocol.",
+    "expected": "Absent immunity or a positive infection result identifies a modifiable preconception issue.",
+    "management": "Review medicines, folic acid, iodine, vaccinations, smoking and alcohol; discuss whether embryo testing is wanted after counselling.",
+    "disposition": "Routine GP review within 2–4 weeks and fertility specialist review before stimulation."
+   },
+   {
+    "tier": "common",
+    "condition": "Psychological distress or decisional conflict about IVF",
+    "features": "Grief after pregnancy loss, anxiety, financial strain or feeling pressured about testing.",
+    "discriminator": "Distress or difficulty making a voluntary decision is central to the consultation.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Patient describes distress, uncertainty or pressure when asked privately.",
+    "management": "Offer a private discussion, supported decision-making and fertility counselling or psychology; assess immediate safety if indicated.",
+    "disposition": "GP review within 1–2 weeks; urgent mental health assessment if immediate safety concerns."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Severe male factor infertility with DNA fragmentation concerns",
+    "features": "Severely reduced sperm concentration or motility, or significant sperm abnormalities on previous testing.",
+    "discriminator": "An abnormal semen assessment identifies a male-factor contribution; DNA fragmentation testing is not a substitute for standard assessment.",
+    "tests": "Semen analysis, repeated and supplemented by endocrine or genetic testing as directed by the fertility specialist.",
+    "expected": "Markedly abnormal sperm concentration, motility or morphology.",
+    "management": "Refer for assessment of reversible causes and assisted reproduction options; discuss uncertain clinical utility of DNA fragmentation testing with the specialist.",
+    "disposition": "Routine fertility specialist or urology referral; GP review of results within 2–4 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pelvic infection after procedures",
+    "features": "Fever and increasing pelvic pain after egg collection, sometimes with abnormal discharge.",
+    "discriminator": "Symptoms develop after a pelvic procedure and may progress to sepsis or abscess.",
+    "tests": "FBC, blood cultures if febrile, relevant genital infection testing and pelvic ultrasound.",
+    "expected": "Leucocytosis or positive cultures; ultrasound may show a pelvic collection.",
+    "management": "Urgent assessment for sepsis and abscess; antibiotics and drainage decisions by the treating hospital or fertility team.",
+    "disposition": "Same-day fertility-team assessment or ED; ED immediately if systemically unwell."
+   },
+   {
+    "tier": "rare",
+    "condition": "Mosaicism causing discordant embryo testing results",
+    "features": "Embryo biopsy reports a mixture of chromosomally different cell lines.",
+    "discriminator": "The sampled trophectoderm may not reflect the whole embryo; results are not a definitive fetal diagnosis.",
+    "tests": "Review the PGT report and laboratory classification with the IVF laboratory and reproductive genetics service.",
+    "expected": "A mosaic or intermediate-copy-number result is reported.",
+    "management": "Discuss uncertainty, laboratory limitations, transfer options and pregnancy follow-up, including prenatal diagnostic testing where appropriate.",
+    "disposition": "Reproductive genetics and fertility specialist review before any transfer decision."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Serious complications of OHSS including thrombosis and AKI",
+    "features": "Rapid abdominal distension, vomiting, breathlessness or reduced urine after ovarian stimulation or egg collection.",
+    "discriminator": "Recent stimulation with ascites, haemoconcentration or renal impairment suggests significant OHSS.",
+    "tests": "FBC, electrolytes, creatinine and pelvic ultrasound; assess suspected thrombosis separately.",
+    "expected": "Raised haematocrit, kidney injury, enlarged ovaries or ascites.",
+    "management": "Urgent hospital assessment for fluid balance, renal function and thrombosis risk; avoid NSAIDs if renal impairment is suspected.",
+    "disposition": "ED now for breathlessness, oliguria, severe pain or rapid deterioration; call 000 for collapse or severe breathing difficulty."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Ectopic pregnancy after transfer",
+    "features": "Positive pregnancy test with unilateral pelvic pain, bleeding, shoulder-tip pain or syncope.",
+    "discriminator": "An adnexal pregnancy or haemodynamic instability is an emergency; IVF does not exclude ectopic or heterotopic pregnancy.",
+    "tests": "Serum beta-hCG and urgent transvaginal ultrasound.",
+    "expected": "Adnexal gestational sac or other suspicious adnexal findings, sometimes with free fluid.",
+    "management": "Urgent gynaecological assessment and resuscitation if unstable; treatment depends on imaging, stability and specialist assessment.",
+    "disposition": "ED now; call 000 for collapse, severe pain, shoulder-tip pain or haemodynamic instability."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Recurrent pregnancy loss from uterine, endocrine, antiphospholipid or male-factor causes rather than embryo genetics",
+    "features": "Repeated pregnancy loss without an established embryo genetic cause.",
+    "discriminator": "A uterine abnormality, persistent antiphospholipid antibodies or relevant endocrine disease may identify a non-embryo cause.",
+    "tests": "Targeted uterine imaging, thyroid testing and antiphospholipid antibody testing where indicated; repeat positive antiphospholipid tests as required for diagnosis.",
+    "expected": "For example, a uterine cavity abnormality or persistent antiphospholipid antibodies.",
+    "management": "Investigate and treat the identified cause with the relevant specialist rather than assuming PGT-A will resolve the losses.",
+    "disposition": "Routine fertility or recurrent-pregnancy-loss specialist referral; GP review within 2–4 weeks."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Folic acid",
+    "dose": "0.5 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "From at least 1 month before conception until the end of the first trimester",
+    "adverse": "Usually well tolerated; occasional gastrointestinal upset or rash.",
+    "contraindications": "Hypersensitivity.",
+    "monitoring": "Review whether a higher dose is indicated, including with selected antiseizure medicines; assess possible vitamin B12 deficiency when relevant.",
+    "source": "RACGP preconception care guidance; Australian Medicines Handbook."
+   },
+   {
+    "drug": "Iodine",
+    "dose": "150 micrograms",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "While planning pregnancy and during pregnancy and breastfeeding, if appropriate",
+    "adverse": "Excess iodine can disturb thyroid function.",
+    "contraindications": "Seek individual advice before supplementation in known thyroid disease.",
+    "monitoring": "Review total supplement intake and thyroid status when indicated.",
+    "source": "National Health and Medical Research Council iodine supplementation advice; Australian Medicines Handbook."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe breathing difficulty, severe abdominal pain with faintness, or heavy bleeding with dizziness.",
+    "Attend ED now for significant breathlessness, markedly reduced urine or rapidly increasing abdominal swelling after stimulation.",
+    "Attend ED now for a positive pregnancy test with severe pelvic pain, shoulder-tip pain, faintness or heavy bleeding."
+   ],
+   "amber": [
+    "Contact the fertility clinic the same day for fever, worsening pelvic pain or abnormal discharge after egg collection.",
+    "Contact the fertility clinic the same day for increasing bloating, vomiting, reduced urine or new leg swelling after stimulation.",
+    "Seek urgent assessment for any pregnancy with pelvic pain or bleeding, even after embryo transfer."
+   ],
+   "green": [
+    "Arrange review of genetic reports and questions before the fertility appointment.",
+    "Discuss all results and transfer decisions with the fertility specialist and, when appropriate, reproductive genetics.",
+    "A reassuring PGT result does not exclude all genetic conditions or replace routine pregnancy care."
+   ]
+  },
+  "pearls": [
+   "PGT-M targets a known familial genetic risk, PGT-SR targets a structural chromosome rearrangement, and PGT-A assesses chromosome number.",
+   "Parental carrier screening and embryo PGT answer different questions; negative screening leaves residual risk.",
+   "PGT-A may reduce transfers of embryos reported as aneuploid, but it does not guarantee a live birth and benefit varies by patient group.",
+   "Discuss embryo attrition, biopsy and freezing risks, mosaic or inconclusive results, cost and the possibility of no embryo available for transfer.",
+   "PGT is not a fetal diagnostic test. Discuss residual risk and the option of diagnostic prenatal testing if pregnancy occurs; non-invasive prenatal screening is not diagnostic.",
+   "An undiagnosed parental rearrangement can be found on indicated karyotyping; imprinting disorders may require specialised genetics assessment because mechanisms and testing differ.",
+   "Offer neutral, non-directive counselling, an accredited interpreter when needed and private discussion if coercion is possible."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older egg provider",
+    "ddx": "PGT-A requested for age-related aneuploidy risk or recurrent implantation failure",
+    "clue": "Embryo aneuploidy risk rises with egg-provider age; discuss individual prognosis and the possibility of no embryo for transfer."
+   },
+   {
+    "variant": "Adult man providing sperm",
+    "ddx": "Severe male factor infertility with DNA fragmentation concerns",
+    "clue": "Review semen analysis and reproductive history before considering specialist-directed additional testing."
+   },
+   {
+    "variant": "Pregnancy after embryo transfer",
+    "ddx": "Ectopic pregnancy after transfer",
+    "clue": "Pain or bleeding requires urgent assessment with serum beta-hCG and transvaginal ultrasound."
+   }
+  ]
+ }
 }

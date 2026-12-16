@@ -310,6 +310,18 @@
   {
    "group": "People with disability or low health literacy",
    "advice": "Use interpreters, plain language, teach-back, accessible formats, and support for device use or data entry."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Check that the test is validated for the infant’s age and discuss sample collection, false results and follow-up with parents or guardians. Obtain consent from a person with parental responsibility where required."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Discuss access, travel and out-of-pocket costs, specimen transport or connectivity requirements, and how results and follow-up will be arranged locally."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Discuss privacy and any relevant anatomy, hormone use or reference intervals without making assumptions about sex characteristics or identity. Check whether the technology has been validated for the patient’s circumstances."
   }
  ],
  "patientEducation": [
@@ -620,5 +632,320 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What decision would the test result change?",
+    "answers": [
+     {
+      "answer": "No decision would change",
+      "pointsTo": "Established standard tests already answer the question adequately",
+      "why": "Additional testing may add harms without improving care."
+     },
+     {
+      "answer": "Treatment or follow-up would change",
+      "pointsTo": "Potentially useful test",
+      "why": "Check validation, clinical utility and the follow-up pathway."
+     }
+    ]
+   },
+   {
+    "q": "Are there symptoms that need assessment now?",
+    "answers": [
+     {
+      "answer": "Severe or rapidly worsening symptoms",
+      "pointsTo": "Time-critical diagnosis delayed by testing discussion",
+      "why": "Urgent assessment takes priority over elective test counselling."
+     },
+     {
+      "answer": "Symptoms persist despite a negative test",
+      "pointsTo": "False negative due to timing or sampling",
+      "why": "A negative result may not exclude the condition."
+     }
+    ]
+   },
+   {
+    "q": "Is this a home device or app?",
+    "answers": [
+     {
+      "answer": "Yes, and no clinician reviews alerts",
+      "pointsTo": "Technology substitute for clinical review",
+      "why": "An unreviewed alert or normal reading may delay care."
+     },
+     {
+      "answer": "Yes, but readings are inconsistent",
+      "pointsTo": "User error or digital data quality problems",
+      "why": "Technique, calibration and missing data can affect results."
+     }
+    ]
+   },
+   {
+    "q": "Could the result reveal inherited or family risk?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Serious ethical or legal issue with genomic or predictive testing",
+      "why": "Consent and implications for relatives may require genetics expertise."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What is the test or technology called, and where did you hear about it?",
+    "why": "Identifies the product and the source of its claims."
+   },
+   {
+    "area": "Purpose",
+    "q": "Is it intended to diagnose a problem, screen for disease, guide treatment or monitor a known condition?",
+    "why": "Performance and usefulness depend on intended use."
+   },
+   {
+    "area": "Decision",
+    "q": "What would you or your clinician do differently after a positive, negative or uncertain result?",
+    "why": "Establishes whether the result could change care."
+   },
+   {
+    "area": "Clinical context",
+    "q": "What symptoms, relevant risk factors, family history or previous results prompted the request?",
+    "why": "Helps estimate pre-test probability and select the appropriate pathway."
+   },
+   {
+    "area": "Urgency",
+    "q": "Is the concern new, worsening or time-sensitive, and has a clinician assessed it?",
+    "why": "Identifies when assessment should not wait for an elective test."
+   },
+   {
+    "area": "Expectations",
+    "q": "What have you been told the technology can do, and what benefit are you hoping for?",
+    "why": "Clarifies expectations and possible misconceptions."
+   },
+   {
+    "area": "Alternatives",
+    "q": "What standard assessment or test has been offered, and what concerns do you have about it?",
+    "why": "Supports a meaningful comparison with established care."
+   },
+   {
+    "area": "Uncertainty",
+    "q": "How would you feel about a false result, an incidental finding or further tests such as imaging or biopsy?",
+    "why": "Explores tolerance of downstream harms and uncertainty."
+   },
+   {
+    "area": "Test safety",
+    "q": "Are you pregnant or breastfeeding, or do you have relevant allergies, kidney problems, implants or a bleeding risk?",
+    "why": "May affect the safety or choice of a particular procedure."
+   },
+   {
+    "area": "Medicines",
+    "q": "Which prescribed medicines, over-the-counter products and supplements do you take?",
+    "why": "Some affect results or procedural safety."
+   },
+   {
+    "area": "Device use",
+    "q": "Can you comfortably use, charge and connect the device, and who will check its readings or alerts?",
+    "why": "Identifies usability barriers and gaps in clinical responsibility."
+   },
+   {
+    "area": "Privacy",
+    "q": "Who can access, store or share your data, and are you comfortable with those arrangements?",
+    "why": "Data handling may affect consent and acceptability."
+   },
+   {
+    "area": "Practicalities",
+    "q": "What costs, travel, connectivity or time away from work would testing and follow-up involve?",
+    "why": "Identifies barriers to completing the pathway."
+   },
+   {
+    "area": "Communication and preferences",
+    "q": "Would an interpreter, accessible information or a support person help, and would you like time to decide?",
+    "why": "Supports informed, voluntary decision-making."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Established clinical assessment and comparator",
+    "why": "Determine whether standard care already answers the question.",
+    "positive": "Established assessment or test provides the information needed for the decision.",
+    "changes": "Avoid an additional test if it offers no meaningful benefit."
+   },
+   {
+    "test": "Pre-test probability assessment",
+    "why": "Interpret test results in the context of symptoms, risks and setting.",
+    "positive": "Risk and clinical features support testing in a population for which it is validated.",
+    "changes": "Choose an appropriate pathway; a negative result may not suffice when suspicion remains high."
+   },
+   {
+    "test": "Test evidence and validation review",
+    "why": "Assess analytical validity, clinical validity and clinical utility in the intended population.",
+    "positive": "Independent evidence supports accuracy and improved decisions or outcomes in a comparable setting.",
+    "changes": "Consider use with consent if benefits outweigh harms; otherwise prefer established care."
+   },
+   {
+    "test": "Confirmatory testing plan",
+    "why": "Avoid acting on an unverified abnormal result from a screening or novel test.",
+    "positive": "An established confirmatory test corroborates the finding.",
+    "changes": "Use the confirmed result to guide condition-specific care."
+   },
+   {
+    "test": "Cost, regulatory and data governance check",
+    "why": "Determine access, applicable regulatory status, privacy arrangements and responsibility for results.",
+    "positive": "A suitable service, clear costs, acceptable data arrangements and a named reviewer are established.",
+    "changes": "Proceed only if the pathway is acceptable and clinically appropriate; regulatory status alone does not establish clinical benefit."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Established standard tests already answer the question adequately",
+    "features": "An established pathway already answers the patient's specific clinical question.",
+    "discriminator": "The proposed new result would not alter the decision.",
+    "tests": "Review the established assessment and relevant Australian guideline.",
+    "expected": "Existing information is sufficient to guide the next decision.",
+    "management": "Explain the alternative and avoid redundant testing.",
+    "disposition": "GP review as clinically indicated; agree on when reassessment is needed."
+   },
+   {
+    "tier": "common",
+    "condition": "Low-value or inappropriate screening in asymptomatic people",
+    "features": "Screening is requested outside an evidence-supported population or without a plan for abnormal results.",
+    "discriminator": "Potential overdiagnosis and incidental findings may outweigh expected benefit.",
+    "tests": "Check the relevant Australian screening guideline and individual eligibility.",
+    "expected": "No recommended indication or no evidence that screening improves outcomes for this patient.",
+    "management": "Discuss harms and offer recommended preventive care instead.",
+    "disposition": "GP review at the next preventive care visit or sooner if symptoms develop."
+   },
+   {
+    "tier": "common",
+    "condition": "Patient-requested testing driven by anxiety or misinformation",
+    "features": "The request follows a concerning online claim or repeated reassurance-seeking.",
+    "discriminator": "The patient's main goal is reassurance rather than a defined management decision.",
+    "tests": "Clinical assessment of the concern and review of the claim.",
+    "expected": "The request is linked to a specific fear or unsupported claim.",
+    "management": "Address the concern respectfully, explain uncertainty and agree on an appropriate assessment plan.",
+    "disposition": "Arrange GP review if distress persists or to revisit the decision."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "False negative due to early disease, intermittent disease or sample timing",
+    "features": "A negative result conflicts with a convincing clinical picture or was obtained outside the useful sampling window.",
+    "discriminator": "The test may miss disease at the time or under the conditions of sampling.",
+    "tests": "Reassess clinically and select an established repeat or alternative test for the suspected condition.",
+    "expected": "Repeat or alternative testing may show the suspected abnormality despite the initial negative result.",
+    "management": "Do not use the negative result alone to dismiss persistent concern; act according to clinical urgency.",
+    "disposition": "Arrange timely GP review or urgent specialty or ED assessment according to the suspected condition."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "False positive due to low specificity or cross-reactivity",
+    "features": "An unexpected positive result occurs in a low-probability setting or with a test susceptible to cross-reactivity.",
+    "discriminator": "The positive result is not corroborated by an appropriate confirmatory method.",
+    "tests": "Use a condition-specific established confirmatory test.",
+    "expected": "Confirmatory testing is negative or does not substantiate the initial finding.",
+    "management": "Explain uncertainty and avoid irreversible action based solely on the unconfirmed result.",
+    "disposition": "GP review when confirmatory results are available; seek specialist advice if discordance persists."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "User error with home devices or digital data quality problems",
+    "features": "Readings vary with technique, placement, connectivity, calibration or missing data.",
+    "discriminator": "The result changes when correct technique is observed or data transmission is restored.",
+    "tests": "Observe device use and compare with an appropriate validated measurement.",
+    "expected": "Discordant readings or missing data are reproduced or identified.",
+    "management": "Correct technique, check device instructions and verify clinically important readings.",
+    "disposition": "GP review after correction; arrange prompt assessment if a concerning reading is confirmed or symptoms warrant it."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Poorly validated test or biased algorithm in the patient's setting",
+    "features": "Evidence comes from a different population, clinical setting or intended use; access may also be unequal.",
+    "discriminator": "Performance or outcomes have not been demonstrated in the relevant group or setting.",
+    "tests": "Review validation studies, intended use and subgroup performance.",
+    "expected": "Relevant validation or subgroup performance data are absent or inadequate.",
+    "management": "Explain uncertainty and prefer an established, accessible pathway.",
+    "disposition": "GP review of alternatives; seek relevant specialist or diagnostic-service advice if the test is being considered."
+   },
+   {
+    "tier": "rare",
+    "condition": "Serious ethical or legal issue with genomic, reproductive or predictive testing",
+    "features": "Results may disclose inherited risk, affect relatives or have reproductive and insurance implications.",
+    "discriminator": "Information extends beyond the immediate clinical question or has implications for family members.",
+    "tests": "Review the proposed test, consent process and implications before ordering.",
+    "expected": "Potential secondary findings or familial implications are identified.",
+    "management": "Discuss consent and limitations; offer genetic counselling before testing when indicated.",
+    "disposition": "Refer to clinical genetics or a genetic counsellor routinely, or more urgently if a time-sensitive reproductive decision is involved."
+   },
+   {
+    "tier": "rare",
+    "condition": "Device malfunction causing direct harm",
+    "features": "A device fails, overheats, damages skin or delivers an unsafe function.",
+    "discriminator": "Harm or hazardous operation is temporally linked to device use.",
+    "tests": "Examine the affected site and assess device function safely.",
+    "expected": "Injury or reproducible malfunction is identified.",
+    "management": "Stop using the device if safe, treat the injury and report a suspected adverse event through the appropriate Australian device reporting pathway.",
+    "disposition": "Same-day assessment for significant injury; ED for severe injury or acute deterioration."
+   },
+   {
+    "tier": "rare",
+    "condition": "Unexpected privacy breach or misuse of personal health data",
+    "features": "Health information is accessed, disclosed or used beyond the patient's understanding or consent.",
+    "discriminator": "A specific unauthorised disclosure, access event or secondary use is identified.",
+    "tests": "Review access records, consent and the service's privacy arrangements.",
+    "expected": "Records establish an unauthorised access or disclosure, or an undisclosed use.",
+    "management": "Contain the breach, inform the practice privacy lead and follow applicable notification requirements.",
+    "disposition": "Arrange prompt practice follow-up and relevant privacy or legal advice."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Time-critical diagnosis delayed by testing discussion",
+    "features": "Acute severe or rapidly worsening symptoms occur while an elective or novel test is being considered.",
+    "discriminator": "Immediate clinical assessment and treatment are needed irrespective of the proposed test.",
+    "tests": "Urgent assessment and established investigations directed by the acute presentation.",
+    "expected": "Findings may identify an acute condition requiring immediate treatment; the result depends on the presentation.",
+    "management": "Stabilise and activate the appropriate emergency pathway rather than waiting for the novel test.",
+    "disposition": "Call 000 for a life-threatening presentation; otherwise arrange urgent ED assessment when indicated."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Technology substitute for clinical review",
+    "features": "A patient relies on an app or wearable instead of assessment, or no clinician is assigned to review alerts.",
+    "discriminator": "A reassuring reading or unreviewed alert is being used in place of clinical decision-making.",
+    "tests": "Clinical reassessment and an established investigation appropriate to the concern.",
+    "expected": "Clinical findings or standard measurements may reveal a problem not reliably addressed by the device.",
+    "management": "Establish a human reviewer, alert plan and clear limits on the device's use; verify important readings.",
+    "disposition": "Arrange GP review promptly; use ED or 000 if symptoms indicate an emergency."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for life-threatening symptoms such as severe chest pain, severe breathlessness, collapse or sudden focal neurological symptoms.",
+    "Seek emergency care for a severe reaction or serious complication after a test or procedure."
+   ],
+   "amber": [
+    "Seek prompt clinical advice if symptoms worsen, persist despite a negative result, or a device produces a concerning alert.",
+    "Contact the practice if a result has not arrived by the agreed time or if no one has explained the next step.",
+    "Report device injury, malfunction or a suspected privacy breach promptly."
+   ],
+   "green": [
+    "For an elective decision, take time to consider benefits, harms, alternatives, costs and privacy.",
+    "Agree who will receive and act on results, including abnormal or uncertain findings."
+   ]
+  },
+  "pearls": [
+   "A test's accuracy depends on its intended use and validation population; regulatory status alone does not prove clinical utility.",
+   "Discuss false positives, false negatives, incidental findings and downstream procedures before testing.",
+   "Convenience or additional data alone does not establish improved health outcomes.",
+   "Use RACGP preventive guidance, Australian screening pathways and Australian Commission on Safety and Quality in Health Care shared decision-making resources where relevant.",
+   "Document the patient's preferences, uncertainty, consent and the result follow-up plan."
+  ],
+  "ageSexVariants": []
  }
 }

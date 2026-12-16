@@ -395,6 +395,30 @@
   {
    "group": "Age >45",
    "advice": "Increased risk of cardiac events. Require thorough CV assessment including exercise stress test if risk factors present."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess maturity, swimming ability and capacity to follow dive safety instructions, alongside the medical assessment. Check the training organisation’s age and consent requirements and involve a parent or guardian as appropriate."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Assess cardiovascular and respiratory health, exercise capacity and medicines that may affect alertness or fitness to dive. Age alone does not preclude diving."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter for the medical history, discussion of risks and consent. Explain local training, medical clearance and emergency arrangements rather than assuming familiarity with Australian requirements."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Discuss the availability of dive medical assessment and specialist referral, including telehealth where appropriate. Plan for emergency communication, oxygen, evacuation and access to hyperbaric advice at the intended dive site."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Assess fitness individually, including respiratory function, mobility, equipment handling and ability to communicate and respond underwater. Discuss accessible training, adaptive equipment and buddy support rather than assuming disability precludes diving."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Provide a confidential, inclusive assessment without assumptions about anatomy or relationships. Discuss the relevance of any recent surgery, equipment fit or medicines sensitively; gender identity alone does not determine fitness to dive."
   }
  ],
  "patientEducation": [
@@ -680,6 +704,431 @@
    "topic": "Medications / Illicits",
    "ask": "Are you taking any medications or recreational drugs, including ones for focus or relaxation?",
    "why": "Sedatives, stimulants, and certain antihistamines interfere with nitrogen narcosis thresholds and alertness."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Purpose and exposure",
+    "q": "Is this for recreational training or occupational diving, and what depths, conditions and tasks are planned?",
+    "why": "The applicable assessment and certification requirements differ."
+   },
+   {
+    "area": "Experience",
+    "q": "Have you dived before, and have you had an emergency, rapid ascent or difficulty with equipment?",
+    "why": "Previous problems may identify specific safety risks."
+   },
+   {
+    "area": "Current illness",
+    "q": "Are you currently unwell, congested, breathless or recovering from an injury or operation?",
+    "why": "Temporary illness may require postponement."
+   },
+   {
+    "area": "Respiratory",
+    "q": "Have you had asthma, wheeze, persistent cough or breathlessness, especially with exercise, cold air or infection?",
+    "why": "Airway obstruction and gas trapping can increase ascent risk."
+   },
+   {
+    "area": "Lung history",
+    "q": "Have you ever had a collapsed lung, lung cysts, chest surgery or a significant chest injury?",
+    "why": "These can affect pulmonary barotrauma risk."
+   },
+   {
+    "area": "Exercise and cardiac symptoms",
+    "q": "What exercise can you manage, and do you get chest pain, unusual breathlessness, palpitations or faintness with exertion?",
+    "why": "Diving may require strenuous exertion and rescue capability."
+   },
+   {
+    "area": "Cardiac history",
+    "q": "Have you had heart disease, an abnormal rhythm, heart surgery, a pacemaker or high blood pressure?",
+    "why": "Cardiac disease and devices need individual assessment."
+   },
+   {
+    "area": "Ears and sinuses",
+    "q": "Can you clear your ears when flying or descending, and have you had ear pain, discharge, perforation, surgery or recurrent sinus blockage?",
+    "why": "Equalisation problems increase barotrauma risk."
+   },
+   {
+    "area": "Neurology",
+    "q": "Have you had seizures, unexplained blackouts, stroke, head injury, migraine or ongoing weakness or altered sensation?",
+    "why": "Sudden impairment is hazardous underwater and baseline deficits can complicate post-dive assessment."
+   },
+   {
+    "area": "Previous diving illness",
+    "q": "After a previous dive, have you had unusual joint pain, a marbled rash, weakness, numbness, vertigo or breathing problems?",
+    "why": "Previous decompression illness or barotrauma warrants specialist review."
+   },
+   {
+    "area": "Diabetes",
+    "q": "Do you have diabetes, what treatment do you use, and have you had low glucose or impaired awareness of a low?",
+    "why": "Hypoglycaemia can incapacitate a diver."
+   },
+   {
+    "area": "Psychological response",
+    "q": "Have you experienced panic, claustrophobia or difficulty coping with a mask, confined water or an unexpected problem?",
+    "why": "Panic can impair underwater decision-making."
+   },
+   {
+    "area": "Medicines and substances",
+    "q": "Which prescribed and non-prescribed medicines do you take, including seasickness treatments, sedatives, alcohol and recreational drugs?",
+    "why": "Sedation, impaired judgement and hypoglycaemia may affect safety."
+   },
+   {
+    "area": "Motion sickness",
+    "q": "Do you become nauseated or vomit on boats, and have previous treatments made you drowsy?",
+    "why": "Vomiting and sedating medicines can compromise safe diving."
+   },
+   {
+    "area": "Smoking and exposures",
+    "q": "Do you smoke or vape, and have you had occupational dust, chemical or diving-gas exposures?",
+    "why": "Exposures may identify respiratory disease or previous gas-related injury."
+   },
+   {
+    "area": "Pregnancy and logistics",
+    "q": "Is there any possibility of pregnancy, and where will you dive and access emergency help?",
+    "why": "Pregnancy warrants deferring diving; remote diving requires an evacuation plan."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Have you had wheezing or asthma, particularly with exercise or cold?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Asthma",
+      "why": "Assess control and lung function; normal spirometry alone does not settle fitness."
+     }
+    ]
+   },
+   {
+    "q": "Have you ever had a collapsed lung?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Previous pneumothorax",
+      "why": "Defer clearance and seek diving and respiratory specialist assessment."
+     }
+    ]
+   },
+   {
+    "q": "Can you clear your ears without pain?",
+    "answers": [
+     {
+      "answer": "No",
+      "pointsTo": "Middle ear barotrauma risk",
+      "why": "Inability to equalise can cause injury during descent."
+     }
+    ]
+   },
+   {
+    "q": "Have you had unexplained loss of consciousness or a seizure?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Seizure or syncope",
+      "why": "Underwater recurrence can cause drowning; defer clearance pending assessment."
+     }
+    ]
+   },
+   {
+    "q": "Do you have diabetes treated with insulin or a sulfonylurea?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Hypoglycaemia risk",
+      "why": "Do not alter treatment solely to obtain clearance; seek individual specialist assessment."
+     }
+    ]
+   },
+   {
+    "q": "Have you developed neurological symptoms or a marbled rash after a dive?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Decompression illness",
+      "why": "Current symptoms require emergency care; previous illness requires diving specialist review."
+     }
+    ]
+   },
+   {
+    "q": "Do you have ear discharge or itchy ear pain, or persistent nasal allergy and blockage?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Otitis externa or allergic rhinitis",
+      "why": "Examine and treat the relevant condition; postpone diving while symptomatic."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Spirometry with bronchodilator response when indicated",
+    "why": "Assess suspected obstructive airways disease.",
+    "positive": "Reduced FEV1/FVC with a bronchodilator response supports variable airflow obstruction.",
+    "changes": "Defer clearance and assess asthma control; diving specialist may arrange further testing."
+   },
+   {
+    "test": "Respiratory specialist-directed bronchial provocation",
+    "why": "Assess suspected airway hyperresponsiveness when appropriate.",
+    "positive": "A protocol-defined fall in FEV1 supports airway hyperresponsiveness.",
+    "changes": "Specialist incorporates the result with clinical history in the diving fitness decision."
+   },
+   {
+    "test": "ECG",
+    "why": "Investigate concerning cardiac symptoms or findings.",
+    "positive": "A clinically significant arrhythmia, conduction abnormality or ischaemic change.",
+    "changes": "Defer diving and investigate or refer according to urgency; a normal ECG does not exclude coronary disease."
+   },
+   {
+    "test": "Cardiac exercise testing",
+    "why": "Assess exertional symptoms or cardiac risk when clinically indicated.",
+    "positive": "Exercise-induced ischaemic changes or concerning symptoms.",
+    "changes": "Cardiology assessment before diving; not automatically required solely because of age."
+   },
+   {
+    "test": "Otoscopy and gentle assessment of equalisation",
+    "why": "Assess ear symptoms and ability to equalise.",
+    "positive": "A perforation, inflamed canal, haemotympanum or inability to equalise.",
+    "changes": "Treat or refer the identified problem and defer diving until reassessed."
+   },
+   {
+    "test": "Echocardiography with bubble study",
+    "why": "Consider after selected unexplained or recurrent decompression illness on specialist advice.",
+    "positive": "Right-to-left shunt demonstrated with contrast.",
+    "changes": "Diving and cardiology specialists discuss the finding and future risk; routine screening of asymptomatic divers is not required."
+   },
+   {
+    "test": "Chest imaging",
+    "why": "Investigate suspected acute pulmonary injury or selected structural lung disease.",
+    "positive": "Pneumothorax, pulmonary oedema or other relevant abnormality.",
+    "changes": "Manage the identified abnormality; a normal image does not exclude arterial gas embolism."
+   },
+   {
+    "test": "Capillary glucose",
+    "why": "Assess a symptomatic diver, particularly one using glucose-lowering medicines.",
+    "positive": "Low glucose during symptoms supports hypoglycaemia.",
+    "changes": "Treat promptly and investigate; do not assume all neurological symptoms are hypoglycaemia."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Middle ear barotrauma",
+    "features": "Ear pain or fullness during descent, sometimes followed by hearing loss.",
+    "discriminator": "Difficulty equalising with pressure change.",
+    "tests": "Otoscopy",
+    "expected": "Retracted, erythematous or haemorrhagic tympanic membrane; sometimes perforation.",
+    "management": "Stop descent and abort the dive if unable to equalise; keep a perforated ear dry.",
+    "disposition": "GP review promptly; urgent ENT or ED assessment for vertigo, significant hearing loss or neurological symptoms."
+   },
+   {
+    "tier": "common",
+    "condition": "Sinus barotrauma",
+    "features": "Localised frontal or maxillary pain during pressure change, sometimes with nosebleed.",
+    "discriminator": "Pain tracks descent or ascent and is focal over a sinus.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Pressure-related focal sinus pain.",
+    "management": "Stop the dive and address underlying congestion; do not force equalisation.",
+    "disposition": "GP review if symptoms persist; ENT referral for recurrent episodes."
+   },
+   {
+    "tier": "common",
+    "condition": "Nitrogen narcosis",
+    "features": "Impaired judgement, slowed thinking or euphoria at depth.",
+    "discriminator": "Symptoms improve with controlled ascent to shallower water.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Reversible cognitive change related to depth.",
+    "management": "Buddy-assisted controlled ascent and end the dive; avoid further depth exposure.",
+    "disposition": "ED if symptoms persist after ascent or there is injury; otherwise review dive planning before returning."
+   },
+   {
+    "tier": "common",
+    "condition": "Motion sickness",
+    "features": "Nausea, pallor and vomiting on a moving boat.",
+    "discriminator": "Symptoms are provoked by boat motion and improve off the vessel.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Motion-related symptoms without focal neurological signs.",
+    "management": "Avoid diving while vomiting or impaired; use non-drug motion-reduction strategies and avoid sedating medicines before diving.",
+    "disposition": "GP review if recurrent or persistent; ED for severe dehydration or concerning neurological symptoms."
+   },
+   {
+    "tier": "common",
+    "condition": "Asthma",
+    "features": "Recurrent wheeze, cough or chest tightness, especially with exercise or cold.",
+    "discriminator": "Variable respiratory symptoms or variable airflow obstruction.",
+    "tests": "Spirometry with bronchodilator response; specialist-directed provocation when indicated",
+    "expected": "Variable airflow obstruction or a positive provocation test; spirometry can be normal between episodes.",
+    "management": "Optimise asthma using an individual action plan; do not dive with symptoms or poor control.",
+    "disposition": "GP review after treatment adjustment and diving medical specialist assessment before clearance."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hypothermia",
+    "features": "Shivering, cold skin and impaired coordination after prolonged immersion.",
+    "discriminator": "Symptoms follow cold exposure and may progress to confusion.",
+    "tests": "Core temperature using a low-reading thermometer",
+    "expected": "Core temperature below 35°C.",
+    "management": "Remove from the water, handle gently, remove wet clothing and insulate; resuscitate as needed.",
+    "disposition": "ED for suspected moderate or severe hypothermia, altered consciousness or persistent symptoms."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Immersion pulmonary oedema",
+    "features": "Acute breathlessness and cough during immersion, sometimes with frothy or blood-stained sputum.",
+    "discriminator": "Respiratory distress begins in the water and can occur without an ascent injury.",
+    "tests": "Pulse oximetry and chest imaging",
+    "expected": "Hypoxaemia and pulmonary oedema, although early imaging can be normal.",
+    "management": "Remove from water, support breathing and give high-concentration oxygen; urgent emergency assessment.",
+    "disposition": "Call 000 and transfer to ED; diving and cardiology review before any return to diving."
+   },
+   {
+    "tier": "rare",
+    "condition": "Oxygen toxicity",
+    "features": "Seizure or visual disturbance during exposure to elevated inspired oxygen partial pressure.",
+    "discriminator": "Occurs during a dive using oxygen-rich gas or at excessive oxygen partial pressure.",
+    "tests": "Clinical diagnosis – no routine investigations required; review dive profile and gas mixture",
+    "expected": "Exposure compatible with elevated oxygen partial pressure.",
+    "management": "Rescue from water safely, support airway and breathing and give emergency care for seizure; do not delay resuscitation.",
+    "disposition": "Call 000 and transfer to ED; specialist review before further diving."
+   },
+   {
+    "tier": "rare",
+    "condition": "Dysbaric osteonecrosis",
+    "features": "Persistent joint pain or restricted movement after substantial cumulative diving exposure.",
+    "discriminator": "Chronic symptoms in an experienced diver rather than an isolated acute post-dive episode.",
+    "tests": "MRI of the affected joint when clinically indicated",
+    "expected": "Osteonecrotic changes.",
+    "management": "Avoid further exposure pending assessment; manage joint symptoms and function.",
+    "disposition": "Refer to orthopaedics and a diving medicine specialist."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Decompression illness",
+    "features": "Post-dive joint pain, fatigue, marbled rash, neurological deficits or respiratory symptoms.",
+    "discriminator": "Compatible symptoms after a compressed-gas dive, including after an apparently uneventful ascent.",
+    "tests": "Clinical diagnosis – no routine investigations required before emergency treatment",
+    "expected": "A compatible dive exposure and symptom pattern; normal initial tests do not exclude it.",
+    "management": "Give 100% oxygen, arrange urgent evacuation and contact a hyperbaric service; do not attempt in-water recompression.",
+    "disposition": "Call 000 and transfer to ED with hyperbaric consultation; no further diving pending specialist clearance."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pulmonary barotrauma with arterial gas embolism",
+    "features": "Sudden neurological deficit, collapse or seizure during or soon after ascent; chest symptoms may coexist.",
+    "discriminator": "Abrupt onset around surfacing after compressed-gas diving.",
+    "tests": "Clinical diagnosis – do not delay treatment for imaging",
+    "expected": "Compatible ascent-associated neurological illness; chest imaging may be normal.",
+    "management": "Call 000, support airway and breathing, give 100% oxygen and urgently consult a hyperbaric service.",
+    "disposition": "Emergency transfer to ED; diving specialist review before any return."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Carbon monoxide poisoning from contaminated breathing gas",
+    "features": "Headache, nausea, confusion or collapse during or after using a contaminated cylinder.",
+    "discriminator": "Other divers using the same gas source may also be affected; pulse oximetry can be misleading.",
+    "tests": "Blood co-oximetry for carboxyhaemoglobin",
+    "expected": "Elevated carboxyhaemoglobin; a later normal result does not exclude exposure after oxygen treatment.",
+    "management": "Stop exposure and give 100% oxygen; preserve the cylinder for investigation.",
+    "disposition": "Call 000 and transfer to ED; seek hyperbaric advice for significant poisoning."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Marine envenomation",
+    "features": "Sting or bite with local pain, systemic illness or paralysis after marine contact.",
+    "discriminator": "Identify the animal and exposure: blue-ringed octopus can cause rapidly progressive paralysis; Irukandji stings can cause severe systemic pain.",
+    "tests": "Clinical diagnosis – no routine investigations required before first aid",
+    "expected": "Compatible exposure and characteristic local or systemic findings.",
+    "management": "Remove from water, call 000 and support breathing; apply pressure immobilisation for a blue-ringed octopus bite. Follow local jellyfish first-aid advice for suspected Irukandji.",
+    "disposition": "Urgent ED assessment for suspected blue-ringed octopus or systemic jellyfish envenomation."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Panic disorder or situational panic",
+    "features": "Acute fear, hyperventilation and urge to escape, including during mask use or confined-water training.",
+    "discriminator": "Recurrent situational fear may precede immersion; do not attribute new post-dive neurological or respiratory symptoms to panic without assessment.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Characteristic episodes and triggers after clinical assessment.",
+    "management": "Defer diving while episodes impair safety; offer psychological treatment and assess medication effects.",
+    "disposition": "GP follow-up and diving medical specialist assessment before clearance."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Coronary artery disease",
+    "features": "Exertional chest pressure or breathlessness, sometimes with reduced exercise capacity.",
+    "discriminator": "Symptoms are reproducibly exertional and may be mistaken for poor fitness.",
+    "tests": "ECG and clinically indicated cardiac testing",
+    "expected": "Ischaemic ECG changes or inducible ischaemia; resting ECG may be normal.",
+    "management": "Stop diving and exertion pending assessment; treat confirmed disease according to cardiac guidance.",
+    "disposition": "Call 000 for ongoing or acute chest pain; otherwise arrange prompt cardiology and diving medical assessment."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "oxygen",
+    "dose": "100% oxygen",
+    "route": "inhaled by a suitable high-concentration delivery system",
+    "frequency": "continuous",
+    "duration": "until emergency care takes over",
+    "adverse": "Drying and discomfort; monitor response.",
+    "contraindications": "Do not withhold emergency oxygen for suspected decompression illness or arterial gas embolism.",
+    "monitoring": "Airway, breathing, consciousness and oxygen saturation during transfer.",
+    "source": "SPUMS diving emergency guidance"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "After diving, new weakness, numbness, confusion, collapse, chest pain, breathlessness or a marbled rash: call 000, give 100% oxygen if available and arrange urgent hyperbaric advice.",
+    "For suspected decompression illness or arterial gas embolism, do not return to the water for recompression."
+   ],
+   "amber": [
+    "Postpone diving with wheeze, ear or sinus blockage, inability to equalise, a significant new illness or medication-related impairment.",
+    "Seek diving medical review after a collapsed lung, seizure or blackout, decompression illness, pulmonary barotrauma or a major change in health."
+   ],
+   "green": [
+    "Dive within training limits, ascend in a controlled manner and never hold your breath on ascent.",
+    "Plan communication, oxygen access and evacuation before remote diving; reassess fitness if health changes."
+   ]
+  },
+  "pearls": [
+   "Identify whether the assessment is recreational or occupational and use the current applicable standard, training organisation requirements and local law; certification intervals are not universal.",
+   "A normal examination or spirometry alone does not establish fitness to dive. Refer uncertain or complex cases to a doctor trained in diving medicine.",
+   "Age alone does not mandate an ECG or exercise stress test; select investigations according to the applicable standard and clinical risk.",
+   "Do not rely on decongestants to make an otherwise unfit dive possible: effects may wear off underwater and impede ascent equalisation.",
+   "Previous spinal symptoms can complicate recognition of neurological decompression illness; new or changed post-dive symptoms need emergency assessment.",
+   "Pregnancy warrants deferring scuba diving. Avoid sedating seasickness medicines when diving.",
+   "The existing sheet contains fixed test thresholds, mandatory age-based tests and universal certificate intervals that should be checked against current standards rather than applied automatically."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Middle ear barotrauma (inability to equalize during descent)",
+   "clue": "Assess ability to understand instructions and equalise ear pressure; children may have more difficulty equalising.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy",
+   "ddx": "Decompression Illness (DCI) - Type II (Neurological/Pulmonary symptoms)",
+   "clue": "Advise against scuba diving during pregnancy because fetal safety is uncertain and decompression illness may harm the fetus.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Coronary Artery Disease, Immersion Pulmonary Oedema (IPO)",
+   "clue": "Assess cardiovascular risk, symptoms and exercise capacity; consider cardiac testing when clinically indicated.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Occupational or long-term diving",
+   "ddx": "Dysbaric Osteonecrosis (long-term chronic exposure)",
+   "clue": "Ask about cumulative diving and decompression exposure and persistent joint pain; investigate symptoms as indicated.",
+   "kind": "age-sex"
   }
  ]
 }

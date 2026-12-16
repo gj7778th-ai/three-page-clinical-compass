@@ -364,6 +364,38 @@
   {
    "group": "Parkinson's Disease",
    "advice": "Avoid metoclopramide and prochlorperazine; they worsen motor symptoms. Domperidone is the antiemetic of choice."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Nausea may present as poor feeding, irritability or vomiting. Bilious vomiting, lethargy or signs of dehydration require urgent assessment."
+  },
+  {
+   "group": "Children",
+   "advice": "Assess hydration, growth and the effect of nausea on eating and drinking. If an antiemetic is appropriate, use a weight-based dose and check age restrictions."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer confidential time to discuss medications, substance use, eating concerns and pregnancy where relevant. Assess the young person's capacity to consent and explain any limits to confidentiality."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Ask how the person would like family or an Aboriginal health worker involved, and use culturally safe, shared decision-making. Discuss practical access to medicines and follow-up."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and ask about the person's understanding of their illness and any traditional or non-prescribed remedies. Check understanding of the antiemetic plan using teach-back."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Agree on a follow-up and medication supply plan that accounts for travel and local pharmacy access. Give clear instructions for urgent help if the person cannot keep fluids down, becomes severely weak or develops severe abdominal pain."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Nausea may be communicated through changes in behaviour, feeding or usual function; seek input from the person and, with permission, their supporters. Use accessible communication and supported decision-making, and check whether the person can swallow or administer the medicine."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and ask relevant, non-assumptive questions about medications, anatomy and pregnancy possibility. Offer a confidential discussion and tailor assessment to the person's circumstances."
   }
  ],
  "patientEducation": [
@@ -653,6 +685,475 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Overuse injury; mild heat illness; irritant exposure; polypharmacy; frailty-related causes · Less common: Occupational asthma; contact dermatitis; tick-borne illness; atypical infection; multimorbidity",
    "clue": "Must not miss: Carbon monoxide poisoning; severe heatstroke; toxic inhalation; decompression illness; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Pregnancy-related nausea",
+   "clue": "Offer hCG testing when pregnancy is possible; pelvic pain or bleeding requires urgent assessment for ectopic pregnancy.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Medication side effects, Acute myocardial infarction",
+   "clue": "Review recent medicine changes and consider ECG and emergency assessment for associated breathlessness, sweating or chest discomfort, even without typical pain.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Cyclical vomiting syndrome, Cannabinoid hyperemesis syndrome",
+   "clue": "Ask confidentially about recurrent stereotyped episodes and cannabis exposure; assess hydration and pregnancy possibility when relevant.",
+   "kind": "age-sex"
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Did nausea begin after starting or increasing a medicine?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Medication side effects",
+      "why": "A temporal relationship supports an adverse drug effect."
+     }
+    ]
+   },
+   {
+    "q": "Do small meals cause early fullness and prolonged bloating?",
+    "answers": [
+     {
+      "answer": "Yes, particularly with diabetes",
+      "pointsTo": "Gastroparesis (especially in Diabetes)",
+      "why": "Postprandial fullness and early satiety suggest delayed gastric emptying."
+     }
+    ]
+   },
+   {
+    "q": "Is there progressive headache, morning vomiting or visual change?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Raised intracranial pressure (Tumour/Hydrocephalus)",
+      "why": "These features warrant urgent assessment; normal fundoscopy does not exclude raised pressure."
+     }
+    ]
+   },
+   {
+    "q": "Is there distension, bilious vomiting or inability to pass flatus?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Bowel obstruction",
+      "why": "This combination suggests mechanical obstruction."
+     }
+    ]
+   },
+   {
+    "q": "Could you be pregnant, even if using contraception?",
+    "answers": [
+     {
+      "answer": "Yes or unsure",
+      "pointsTo": "Pregnancy-related nausea",
+      "why": "Pregnancy testing changes investigation and treatment choices."
+     }
+    ]
+   },
+   {
+    "q": "Do episodes follow sustained cannabis use, and are they relieved by hot showers?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Cannabinoid hyperemesis syndrome",
+      "why": "Recurrent vomiting with heavy cannabis exposure is suggestive, although hot-shower relief is not diagnostic."
+     }
+    ]
+   },
+   {
+    "q": "Is nausea accompanied by chest pressure, breathlessness or sweating?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Acute myocardial infarction",
+      "why": "Acute coronary syndrome can present with nausea and few typical chest symptoms."
+     }
+    ]
+   },
+   {
+    "q": "Is there excessive thirst, frequent urination, abdominal pain or rapid breathing?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Diabetic ketoacidosis",
+      "why": "Check glucose and blood ketones urgently; ketoacidosis can occur without marked hyperglycaemia, especially with an SGLT2 inhibitor."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did nausea start, and is it constant, progressive or separated by symptom-free periods?",
+    "why": "Distinguishes persistent disease from episodic syndromes."
+   },
+   {
+    "area": "Vomiting",
+    "q": "How often do you vomit, how much, and is it bilious, bloody, coffee-ground, faeculent or undigested food?",
+    "why": "Character identifies bleeding, obstruction or retained gastric contents."
+   },
+   {
+    "area": "Meals",
+    "q": "Does nausea occur before or after meals, and do you feel full unusually quickly?",
+    "why": "Postprandial fullness suggests dyspepsia or gastroparesis."
+   },
+   {
+    "area": "Pain",
+    "q": "Where is any pain, how long does it last, and is it related to meals or radiating to the back?",
+    "why": "Localisation and duration help identify ulcer or biliary disease."
+   },
+   {
+    "area": "Bowel function",
+    "q": "Have your stools changed, and are you passing flatus? Is there black or bloody stool?",
+    "why": "Assesses obstruction and gastrointestinal bleeding."
+   },
+   {
+    "area": "Reflux",
+    "q": "Do you have heartburn, sour fluid in your mouth or symptoms when lying down?",
+    "why": "Identifies characteristic reflux symptoms."
+   },
+   {
+    "area": "Neurological",
+    "q": "Are there new or progressive headaches, morning vomiting, visual changes, weakness or imbalance?",
+    "why": "Identifies possible intracranial pathology."
+   },
+   {
+    "area": "Vestibular",
+    "q": "Is there spinning vertigo, how long does it last, and is it associated with migraine features?",
+    "why": "Helps distinguish vestibular migraine from other causes."
+   },
+   {
+    "area": "Medicines",
+    "q": "What prescription, over-the-counter and complementary medicines have you started or changed, including opioids, iron and cancer treatment?",
+    "why": "Identifies a drug-related onset and interactions."
+   },
+   {
+    "area": "Metabolic disease",
+    "q": "Do you have diabetes, kidney disease or cancer, and have you noticed thirst, frequent urination, weakness or reduced urine output?",
+    "why": "Looks for metabolic complications and dehydration."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Could you be pregnant, when was your last period, and is there pelvic pain or bleeding?",
+    "why": "Pregnancy testing and urgent ectopic assessment may be needed."
+   },
+   {
+    "area": "Substances",
+    "q": "How often do you use alcohol or cannabis, and do hot showers change the symptoms?",
+    "why": "Identifies alcohol-related illness or cannabinoid hyperemesis."
+   },
+   {
+    "area": "Nutrition and impact",
+    "q": "What can you eat and drink, have you lost weight, and how has nausea affected sleep, work or daily activities?",
+    "why": "Assesses malnutrition, dehydration and functional impact."
+   },
+   {
+    "area": "Psychological context",
+    "q": "Are symptoms linked to particular stresses, and have anxiety, mood or eating concerns changed?",
+    "why": "Identifies treatable psychological contributors without assuming causation."
+   },
+   {
+    "area": "Illness and treatment",
+    "q": "How does nausea relate to your underlying illness, chemotherapy or previous antiemetics, and what has helped or caused adverse effects?",
+    "why": "Guides mechanism-based and treatment-specific care."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Urine or serum hCG when pregnancy is possible",
+    "why": "Pregnancy can cause nausea and changes safe investigation and treatment.",
+    "positive": "Detectable hCG.",
+    "changes": "Assess gestation and severity; pelvic pain or bleeding requires urgent ectopic pregnancy assessment."
+   },
+   {
+    "test": "FBC, electrolytes, urea and creatinine",
+    "why": "Assess anaemia, dehydration, renal dysfunction and electrolyte complications.",
+    "positive": "Anaemia, electrolyte disturbance or reduced kidney function.",
+    "changes": "Treat abnormalities and adjust medicines; severe abnormalities require urgent hospital assessment."
+   },
+   {
+    "test": "Calcium with albumin",
+    "why": "Hypercalcaemia can cause persistent nausea.",
+    "positive": "Elevated albumin-adjusted calcium.",
+    "changes": "Assess severity and cause; symptomatic or marked elevation warrants urgent hospital treatment."
+   },
+   {
+    "test": "Glucose and blood ketones when diabetes or ketoacidosis is suspected",
+    "why": "Detects hyperglycaemia and ketosis; SGLT2 inhibitor-associated ketoacidosis may be euglycaemic.",
+    "positive": "Elevated blood ketones, with acidosis on blood gas testing.",
+    "changes": "Suspected ketoacidosis requires emergency hospital management."
+   },
+   {
+    "test": "Liver function tests and right upper quadrant ultrasound when biliary disease is suspected",
+    "why": "Assess gallstones, inflammation and biliary obstruction.",
+    "positive": "Gallstones; gallbladder wall thickening or duct dilatation, sometimes with abnormal liver tests.",
+    "changes": "Suspected cholecystitis or obstructed infected duct requires urgent hospital assessment."
+   },
+   {
+    "test": "Gastroscopy when alarm features or persistent unexplained upper gastrointestinal symptoms warrant it",
+    "why": "Investigates ulceration, malignancy and gastric outlet pathology.",
+    "positive": "Ulcer, suspicious lesion or retained gastric contents.",
+    "changes": "Biopsy or treat the identified lesion and arrange appropriate specialist follow-up."
+   },
+   {
+    "test": "Gastric emptying study after mechanical obstruction is excluded",
+    "why": "Confirms suspected gastroparesis.",
+    "positive": "Delayed gastric emptying.",
+    "changes": "Supports dietary modification and gastroenterology-directed treatment."
+   },
+   {
+    "test": "Urgent brain imaging when raised intracranial pressure is suspected",
+    "why": "Identifies a mass or hydrocephalus.",
+    "positive": "Intracranial lesion, ventricular enlargement or mass effect.",
+    "changes": "Urgent emergency and neurosurgical assessment; normal fundoscopy does not exclude pathology."
+   },
+   {
+    "test": "ECG and serial troponins in suspected acute coronary syndrome",
+    "why": "Nausea may accompany myocardial infarction without typical chest pain.",
+    "positive": "Ischaemic ECG changes and/or a dynamic troponin rise or fall.",
+    "changes": "Emergency cardiac assessment; an initial normal result does not exclude acute coronary syndrome."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Gastro-oesophageal reflux (GORD)",
+    "features": "Heartburn or sour regurgitation, often after meals or when supine.",
+    "discriminator": "Typical reflux symptoms accompany nausea.",
+    "tests": "Clinical diagnosis – no routine investigations required for typical uncomplicated symptoms.",
+    "expected": "Heartburn and/or regurgitation.",
+    "management": "Avoid late meals and lying down after eating; consider pantoprazole 40 mg orally daily for an initial short course.",
+    "disposition": "GP review in 2–4 weeks; urgent gastroscopy referral for dysphagia, bleeding or unexplained weight loss."
+   },
+   {
+    "tier": "common",
+    "condition": "Medication side effects",
+    "features": "Nausea follows initiation or dose escalation of an opioid, iron, antibiotic or other medicine.",
+    "discriminator": "Timing matches the medicine and symptoms improve after a safe dose reduction or withdrawal.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Plausible temporal relationship and improvement after modification.",
+    "management": "Review all medicines; reduce, substitute or stop the suspected agent when clinically safe, in consultation with its prescriber.",
+    "disposition": "GP review within 1 week; contact the oncology or palliative team promptly for treatment-related nausea."
+   },
+   {
+    "tier": "common",
+    "condition": "Functional dyspepsia",
+    "features": "Bothersome postprandial fullness, early satiety or epigastric pain without an explanatory structural cause.",
+    "discriminator": "Meal-related upper abdominal symptoms persist after appropriate assessment excludes an organic cause.",
+    "tests": "Helicobacter pylori stool antigen or urea breath test when appropriate; gastroscopy if indicated.",
+    "expected": "No explanatory lesion on gastroscopy; H. pylori testing may be positive and requires treatment.",
+    "management": "Discuss meal triggers and offer acid suppression; treat H. pylori if detected using a current Australian eradication regimen.",
+    "disposition": "GP review in 2–4 weeks; refer to gastroenterology for persistent symptoms or alarm features."
+   },
+   {
+    "tier": "common",
+    "condition": "Gastroparesis (especially in Diabetes)",
+    "features": "Early satiety, postprandial fullness and vomiting of retained food, often with diabetes.",
+    "discriminator": "Delayed gastric emptying without mechanical obstruction.",
+    "tests": "Exclude obstruction, then arrange gastric emptying study.",
+    "expected": "Delayed gastric emptying.",
+    "management": "Small, low-fat meals and glucose optimisation; consider metoclopramide 10 mg orally up to three times daily for no more than 5 days, if appropriate.",
+    "disposition": "GP review within 1 week if starting an antiemetic; gastroenterology and dietitian referral for persistent symptoms or weight loss."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Biliary colic / Cholecystitis",
+    "features": "Episodic right upper abdominal pain; sustained pain, fever and local tenderness suggest cholecystitis.",
+    "discriminator": "Cholecystitis causes persistent local inflammation rather than a self-limited pain episode.",
+    "tests": "Right upper quadrant ultrasound and liver function tests.",
+    "expected": "Gallstones; wall thickening or pericholecystic fluid in cholecystitis.",
+    "management": "Provide analgesia and arrange surgical assessment; suspected acute cholecystitis needs hospital-directed fluids and antibiotics when indicated.",
+    "disposition": "Same-day ED assessment for persistent pain, fever or jaundice; elective surgical referral for uncomplicated recurrent biliary colic."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Chronic Kidney Disease (uraemia)",
+    "features": "Advanced kidney disease with anorexia, nausea, fatigue or itch.",
+    "discriminator": "Symptoms occur with severe renal dysfunction and other uraemic features.",
+    "tests": "Urea, creatinine, electrolytes and estimated glomerular filtration rate.",
+    "expected": "Markedly impaired kidney function, often with elevated urea.",
+    "management": "Review nephrotoxic and renally cleared medicines; manage uraemia with nephrology input.",
+    "disposition": "Urgent nephrology or ED assessment for symptomatic uraemia, significant electrolyte disturbance or rapid deterioration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hypercalcaemia",
+    "features": "Nausea with constipation, thirst, polyuria or confusion, sometimes in malignancy.",
+    "discriminator": "Elevated calcium explains the associated systemic symptoms.",
+    "tests": "Serum calcium with albumin, renal function and parathyroid hormone.",
+    "expected": "Elevated adjusted calcium; parathyroid hormone guides the cause.",
+    "management": "Rehydrate according to severity and cardiac/renal status; investigate and treat the cause.",
+    "disposition": "Same-day ED assessment for marked elevation, confusion, dehydration or significant symptoms; prompt GP review for mild elevation."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Vestibular migraine",
+    "features": "Recurrent vestibular episodes with migraine history or associated migrainous headache, light sensitivity or visual symptoms.",
+    "discriminator": "Vestibular symptoms occur in a migraine pattern, not solely as brief positional vertigo.",
+    "tests": "Clinical diagnosis – no routine investigations required when the presentation is typical.",
+    "expected": "Recurrent vestibular episodes with migraine features.",
+    "management": "Identify migraine triggers and manage migraine; consider preventive treatment if episodes are frequent.",
+    "disposition": "GP review in 2–4 weeks; neurology referral for diagnostic uncertainty or refractory symptoms. Acute focal neurological signs require ED assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Peptic ulcer disease",
+    "features": "Epigastric pain or burning, sometimes with nausea; NSAID exposure or H. pylori may contribute.",
+    "discriminator": "An ulcer is demonstrated endoscopically.",
+    "tests": "Gastroscopy and H. pylori testing.",
+    "expected": "Gastric or duodenal mucosal ulcer; H. pylori may be detected.",
+    "management": "Stop NSAIDs if possible, give acid suppression and eradicate H. pylori if present using a current Australian regimen.",
+    "disposition": "Gastroenterology referral for gastroscopy; ED immediately for haematemesis, melaena, collapse or sudden severe pain."
+   },
+   {
+    "tier": "rare",
+    "condition": "Cyclical vomiting syndrome",
+    "features": "Stereotyped, discrete episodes of severe vomiting separated by relative wellness.",
+    "discriminator": "Recurrent similar attacks with symptom-free intervals after appropriate exclusion of other causes.",
+    "tests": "Clinical diagnosis after targeted exclusion of other causes; no single diagnostic test.",
+    "expected": "Stereotyped episodes without an alternative explanation.",
+    "management": "Treat dehydration during attacks and develop an individualised prevention and rescue plan; assess cannabis exposure.",
+    "disposition": "Gastroenterology referral for recurrent episodes; ED for dehydration or inability to retain fluids."
+   },
+   {
+    "tier": "rare",
+    "condition": "Paraneoplastic syndrome",
+    "features": "Unexplained nausea with cancer-related systemic or neurological features.",
+    "discriminator": "A cancer-associated syndrome is identified after other causes, including treatment effects and obstruction, are assessed.",
+    "tests": "Targeted metabolic testing and cancer-directed imaging based on the suspected syndrome.",
+    "expected": "Findings of an underlying malignancy or a specific cancer-associated abnormality.",
+    "management": "Treat the underlying cancer and the identified syndrome with oncology input.",
+    "disposition": "Urgent oncology assessment for suspected new or progressive malignancy; ED for acute deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Raised intracranial pressure (Tumour/Hydrocephalus)",
+    "features": "Progressive headache, morning vomiting, visual change or focal neurological symptoms.",
+    "discriminator": "Brain imaging demonstrates a mass, hydrocephalus or mass effect; normal fundoscopy does not exclude it.",
+    "tests": "Urgent CT or MRI brain.",
+    "expected": "Intracranial lesion, enlarged ventricles or mass effect.",
+    "management": "Arrange emergency assessment and specialist-directed treatment; do not delay transfer for outpatient imaging.",
+    "disposition": "ED immediately for progressive concerning symptoms; call 000 for altered consciousness, seizure or new focal deficit."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Addison's disease",
+    "features": "Nausea with fatigue, weight loss, postural dizziness and sometimes hyperpigmentation.",
+    "discriminator": "Adrenal insufficiency is confirmed by cortisol and endocrine testing; normal electrolytes do not exclude it.",
+    "tests": "Morning cortisol and ACTH, with specialist-directed stimulation testing; electrolytes.",
+    "expected": "Low cortisol with elevated ACTH in primary adrenal insufficiency; hyponatraemia or hyperkalaemia may occur.",
+    "management": "If adrenal crisis is suspected, arrange emergency treatment with parenteral hydrocortisone and IV fluids without waiting for results.",
+    "disposition": "ED immediately for hypotension, collapse, severe vomiting or suspected crisis; urgent endocrinology assessment for stable suspected disease."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Bowel obstruction",
+    "features": "Vomiting with abdominal distension, colicky pain and reduced passage of stool or flatus.",
+    "discriminator": "Imaging demonstrates a mechanical transition point or obstructed bowel.",
+    "tests": "Urgent hospital assessment and CT abdomen/pelvis when appropriate.",
+    "expected": "Dilated bowel proximal to an obstruction, often with a transition point.",
+    "management": "Keep nil by mouth and arrange hospital fluid resuscitation, surgical assessment and decompression when indicated; avoid prokinetics.",
+    "disposition": "Immediate ED referral; call 000 if severely unwell, shocked or peritonitic."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Chronic anxiety",
+    "features": "Nausea associated with anxiety-provoking situations, autonomic symptoms or persistent worry.",
+    "discriminator": "A reproducible relationship with anxiety is present after appropriate assessment for physical causes.",
+    "tests": "Clinical diagnosis – no routine investigations required specifically for anxiety.",
+    "expected": "Symptoms and functional impairment consistent with an anxiety disorder.",
+    "management": "Offer psychological treatment, including cognitive behavioural therapy, and address sleep and stressors.",
+    "disposition": "GP review in 2–4 weeks; refer for psychological care according to severity and preference."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "metoclopramide",
+    "dose": "10 mg; maximum 30 mg daily",
+    "route": "oral",
+    "frequency": "up to three times daily as needed",
+    "duration": "up to 5 days",
+    "adverse": "Drowsiness, akathisia and acute dystonic reactions.",
+    "contraindications": "Mechanical gastrointestinal obstruction or perforation, Parkinson's disease and prior metoclopramide-induced tardive dyskinesia.",
+    "monitoring": "Stop and seek assessment for involuntary movements or severe restlessness; review renal function and dose.",
+    "source": "Australian Medicines Handbook; Australian product information."
+   },
+   {
+    "drug": "pantoprazole",
+    "dose": "40 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Initial short course; review after 2–4 weeks.",
+    "adverse": "Headache, diarrhoea or abdominal discomfort.",
+    "contraindications": "Hypersensitivity to pantoprazole.",
+    "monitoring": "Symptom response and ongoing need.",
+    "source": "Australian Medicines Handbook; Australian product information."
+   },
+   {
+    "drug": "ondansetron",
+    "dose": "4–8 mg",
+    "route": "oral",
+    "frequency": "twice daily as needed",
+    "duration": "Short term; chemotherapy schedules should follow the oncology protocol.",
+    "adverse": "Constipation, headache and QT prolongation.",
+    "contraindications": "Concomitant apomorphine; hypersensitivity.",
+    "monitoring": "Bowel function; consider ECG and electrolytes when QT risk is increased.",
+    "source": "Australian Medicines Handbook; Australian product information."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, shock, altered consciousness, new focal weakness, severe sudden headache or suspected heart attack.",
+    "Attend ED immediately for blood or coffee-ground vomit, black stool, severe abdominal pain, a rigid abdomen, or suspected bowel obstruction.",
+    "Attend ED immediately for suspected diabetic ketoacidosis or adrenal crisis, or severe dehydration with inability to drink.",
+    "Urgent ED assessment is needed for progressive headache with vomiting or new visual or neurological symptoms."
+   ],
+   "amber": [
+    "Seek same-day assessment for inability to retain fluids, reduced urine output, persistent right upper abdominal pain with fever or jaundice, or pregnancy with pelvic pain or bleeding.",
+    "Arrange prompt review for unintentional weight loss, progressive swallowing difficulty, persistent vomiting or worsening nutrition.",
+    "Stop metoclopramide and seek urgent medical advice for involuntary movements, muscle spasm or severe restlessness."
+   ],
+   "green": [
+    "For mild symptoms, take small frequent sips of fluid and meals as tolerated; record triggers and medicine changes.",
+    "Review within 1 week after starting an antiemetic, sooner if intake worsens; monitor weight and the underlying illness."
+   ]
+  },
+  "pearls": [
+   "Normal fundoscopy or a normal neurological examination does not rule out raised intracranial pressure.",
+   "A normal initial ECG or troponin does not rule out acute coronary syndrome; use serial assessment when suspected.",
+   "SGLT2 inhibitor-associated ketoacidosis can occur without marked hyperglycaemia; check blood ketones when clinically suspected.",
+   "In Parkinson's disease, avoid dopamine-blocking antiemetics such as metoclopramide and prochlorperazine.",
+   "Cannabinoid hyperemesis requires assessment of cannabis exposure and cessation; hot-shower relief alone is not diagnostic.",
+   "Persistent nausea in cancer or palliative care may have several simultaneous causes, including medicines, constipation, metabolic disturbance and obstruction."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Pregnancy-related nausea",
+    "clue": "Offer hCG testing when pregnancy is possible; pelvic pain or bleeding requires urgent assessment for ectopic pregnancy."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Medication side effects, Acute myocardial infarction",
+    "clue": "Review recent medicine changes and consider ECG and emergency assessment for associated breathlessness, sweating or chest discomfort, even without typical pain."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Cyclical vomiting syndrome, Cannabinoid hyperemesis syndrome",
+    "clue": "Ask confidentially about recurrent stereotyped episodes and cannabis exposure; assess hydration and pregnancy possibility when relevant."
+   }
+  ]
+ }
 }

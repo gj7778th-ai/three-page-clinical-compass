@@ -546,6 +546,26 @@
   {
    "group": "Pregnancy",
    "advice": "Do not overstate permanent impairment from temporary pregnancy-related symptoms; document obstetric advice where relevant"
+  },
+  {
+   "group": "Children",
+   "advice": "A child under 16 cannot receive Disability Support Pension. Families may wish to ask Services Australia about support for carers, such as Carer Allowance or Carer Payment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Disability Support Pension can be claimed from age 16 if eligibility requirements are met. With the young person’s consent, document how their condition affects education, daily activities and capacity for work, using relevant school or allied health reports."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter when discussing consent, medical history and functional limitations. Encourage the patient to check residence eligibility with Services Australia and help obtain relevant overseas medical records where possible."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Limited access to specialists or treatment may affect the evidence available. Use longitudinal GP records and available telehealth, allied health or visiting specialist reports to describe the condition and its functional impact."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask how the patient would like their name and pronouns recorded, and discuss what sensitive information will be included in reports. Document the functional effects of relevant conditions without treating LGBTIQ+ identity itself as an impairment."
   }
  ],
  "patientEducation": [
@@ -917,5 +937,187 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify",
+    "ask": "Confirm that the request is for Disability Support Pension medical evidence, and review any Services Australia instructions."
+   },
+   {
+    "step": "Agree",
+    "ask": "Agree on the report’s scope, fee, expected completion date and how it will be provided."
+   },
+   {
+    "step": "Prepare",
+    "ask": "Use available records and the patient’s account to describe relevant conditions, their course and functional impact."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What has Services Australia asked you to provide, and do you have the request or form?",
+    "why": "Identifies the required document."
+   },
+   {
+    "area": "Claim stage",
+    "q": "Are you preparing a first claim, responding to a request for more evidence, or seeking a review of a decision?",
+    "why": "Clarifies the purpose and context."
+   },
+   {
+    "area": "Deadline",
+    "q": "When is the evidence due, and has an extension been discussed?",
+    "why": "Helps plan completion and follow-up."
+   },
+   {
+    "area": "Conditions",
+    "q": "Which conditions do you want addressed in the evidence, and who has been involved in their care?",
+    "why": "Defines the scope and relevant records."
+   },
+   {
+    "area": "Course",
+    "q": "When did the limitations relevant to your claim begin, and how have they changed over time?",
+    "why": "Establishes a useful timeline."
+   },
+   {
+    "area": "Daily function",
+    "q": "Which everyday activities need assistance, adaptation or more time, and what help do you use?",
+    "why": "Makes support needs specific."
+   },
+   {
+    "area": "Variation",
+    "q": "How does your ability to complete activities vary across a usual week, and how often do you need to stop or rest?",
+    "why": "Captures reliability and fluctuation."
+   },
+   {
+    "area": "Work context",
+    "q": "What work or study have you attempted, which tasks were difficult, and what adjustments were available?",
+    "why": "Connects the evidence to actual activities."
+   },
+   {
+    "area": "Participation",
+    "q": "What affects your ability to attend activities consistently, including transport, accessibility or support needs?",
+    "why": "Separates functional and practical barriers."
+   },
+   {
+    "area": "Existing evidence",
+    "q": "What reports, records or previous claim documents do you already have, and are any missing?",
+    "why": "Avoids duplication and identifies gaps."
+   },
+   {
+    "area": "Access barriers",
+    "q": "Have cost, distance, waiting times or other circumstances limited your access to relevant services or records?",
+    "why": "Provides context without assumptions."
+   },
+   {
+    "area": "Consent and privacy",
+    "q": "What information are you comfortable including, and would you like me to request or share records with anyone?",
+    "why": "Supports informed, limited disclosure."
+   },
+   {
+    "area": "Communication and support",
+    "q": "Would an interpreter, accessible format, advocate or support person help you participate or manage the claim?",
+    "why": "Makes the process accessible."
+   },
+   {
+    "area": "Expectations",
+    "q": "What outcome are you hoping for, and is there wording or a decision you have been asked to obtain?",
+    "why": "Clarifies expectations and the limits of the report."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Unclear evidence request",
+    "need": "Identify the document and deadline.",
+    "solution": "Review the Services Australia request with the patient."
+   },
+   {
+    "issue": "Incomplete or conflicting records",
+    "need": "Distinguish established information from gaps.",
+    "solution": "With consent, obtain relevant reports where practical; document uncertainty and the source of information."
+   },
+   {
+    "issue": "Expectation of a guaranteed outcome",
+    "need": "Explain the GP’s role and the claim process.",
+    "solution": "Provide factual evidence; Services Australia determines eligibility."
+   },
+   {
+    "issue": "Fluctuating function",
+    "need": "Describe what happens over time, not just on one day.",
+    "solution": "Record frequency, assistance and practical examples, attributing the patient’s account."
+   },
+   {
+    "issue": "Stigmatising assumptions in the existing sheet",
+    "need": "Avoid equating inconsistent information or access barriers with deception.",
+    "solution": "Document discrepancies neutrally and seek clarification."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Be accurate and within scope",
+    "detail": "Date and sign the report; distinguish patient-reported information, records and professional opinion. Do not certify beyond the available evidence.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Respect privacy",
+    "detail": "Discuss what will be disclosed and to whom; obtain appropriate consent or other authority before sharing information.",
+    "source": "Office of the Australian Information Commissioner, Australian Privacy Principles"
+   },
+   {
+    "duty": "Explain the decision process",
+    "detail": "Medical evidence supports the claim but does not itself determine eligibility. Check current Services Australia guidance rather than promising an outcome.",
+    "source": "Services Australia, Disability Support Pension medical evidence"
+   }
+  ],
+  "sampleWording": [
+   "I have cared for [name] since [date]. The following information is based on my records and the patient’s account.",
+   "[Name] reports needing [assistance] with [activity] on [frequency]. Relevant records describe [documented limitation].",
+   "The available information indicates [course or prognosis]. The evidence is insufficient for me to comment on [specific matter].",
+   "This report provides medical information for Services Australia; it does not determine eligibility for Disability Support Pension."
+  ],
+  "documents": [
+   "Services Australia request, relevant form and deadline",
+   "Relevant specialist letters, discharge summaries and allied health reports",
+   "Existing records describing conditions, course and function",
+   "Previous claim correspondence or decision, if relevant and available",
+   "Consent or authority for obtaining and sharing information"
+  ],
+  "actions": [
+   {
+    "action": "Review the request and agree on scope, fee and timing.",
+    "who": "GP and patient",
+    "when": "At the paperwork appointment"
+   },
+   {
+    "action": "Gather relevant records and request missing reports with consent.",
+    "who": "Patient and practice",
+    "when": "Before report completion where possible"
+   },
+   {
+    "action": "Prepare a factual report and explain any evidence gaps.",
+    "who": "GP",
+    "when": "By the agreed date"
+   },
+   {
+    "action": "Provide the report through the agreed channel and retain a copy in the record.",
+    "who": "Practice",
+    "when": "On completion"
+   },
+   {
+    "action": "Contact Services Australia about claim requirements or an extension if needed.",
+    "who": "Patient or authorised support person",
+    "when": "Before the deadline"
+   }
+  ],
+  "switchToClinical": [
+   "New or worsening health concerns that need care separate from the paperwork.",
+   "Immediate safety concerns, including inability to remain safe.",
+   "A concern about coercion or abuse requiring a private safety discussion."
+  ]
  }
 }

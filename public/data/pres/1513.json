@@ -756,5 +756,398 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "specialPopulations": [
+  {
+   "group": "Neonates and infants",
+   "advice": "Arrange timely paediatric assessment for concerns about feeding, growth or development, and plan travel with a parent or carer. Breathing difficulty or an unresponsive infant needs emergency help via 000 rather than a routine referral."
+  },
+  {
+   "group": "Children",
+   "advice": "Coordinate paediatric and allied health referrals with the family, school and local services where appropriate. Discuss consent with the parent or guardian and involve the child in decisions according to their age and understanding."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer confidential time with the young person and assess their capacity to consent, while explaining any limits to confidentiality. Consider school commitments and transition from paediatric to adult services when arranging care."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Coordinate referrals and travel with the local maternity team, considering gestation, feeding needs and access to obstetric care. New bleeding, severe pain or reduced fetal movements require prompt maternity assessment rather than waiting for a routine appointment."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Assess mobility, hearing, cognition and support needs when planning appointments and travel. Consider whether telehealth, local rehabilitation or assistance from a carer would make follow-up more practical."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "With the patient's consent, involve their Aboriginal Community Controlled Health Service or an Aboriginal health worker in planning culturally safe care. Discuss preferences for family involvement, time away from Country and support during travel."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter for referral discussions, appointments and consent, including by phone or video when needed. Check eligibility for Medicare and travel assistance, and explain any likely costs."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Explore outreach clinics, telehealth and local rehabilitation options, and check state or territory patient travel assistance for eligible specialist visits. Make a plan for referrals, follow-up and urgent deterioration, including when to call 000."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about accessible transport, accommodation, communication and equipment needs before booking appointments. With consent, coordinate rehabilitation with existing support providers and clarify which services are funded through health services or the NDIS."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask about names, pronouns and privacy preferences when making referrals, particularly where local services are small. If relevant, help identify an affirming specialist and discuss confidential telehealth options."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Falls risk and mobility decline in older adults",
+   "clue": "Observe gait and transfers, review falls and medicines, and assess hearing and cognition.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Aboriginal and Torres Strait Islander people",
+   "ddx": "Specialist access barrier rather than clinical deterioration",
+   "clue": "Ask about language, family involvement and time away from Country; offer community-controlled service involvement with consent.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Specialist access barrier rather than clinical deterioration",
+   "clue": "Check referral receipt, outreach and telehealth availability, transport and eligible travel assistance.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Has there been any sudden change in strength, speech, vision or balance?",
+    "answers": [
+     {
+      "answer": "Yes, symptoms are new or sudden",
+      "pointsTo": "Acute stroke or transient ischaemic attack",
+      "why": "Time-critical assessment is needed, even if symptoms have resolved."
+     },
+     {
+      "answer": "No, deficits are stable after a previous stroke",
+      "pointsTo": "Post-stroke rehabilitation needs",
+      "why": "Goals, equipment and multidisciplinary follow-up can be planned."
+     }
+    ]
+   },
+   {
+    "q": "Is the main problem a change in health or difficulty reaching an already recommended service?",
+    "answers": [
+     {
+      "answer": "Health or function is worsening",
+      "pointsTo": "Clinical reassessment",
+      "why": "A routine referral may no longer be safe."
+     },
+     {
+      "answer": "Health is stable but the appointment or travel has not been arranged",
+      "pointsTo": "Specialist access barrier",
+      "why": "Confirm referral receipt and resolve the specific barrier."
+     }
+    ]
+   },
+   {
+    "q": "Is there coughing or a wet voice with food or drinks?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Speech or swallowing impairment after neurological illness",
+      "why": "Swallowing impairment may cause aspiration or dehydration."
+     }
+    ]
+   },
+   {
+    "q": "Has a foot wound become more painful, black, swollen or associated with fever?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Diabetic foot disease or chronic wound care",
+      "why": "Infection or ischaemia may threaten the limb."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Service and goals",
+    "q": "What rehabilitation or specialist care were you told you need, and what would you most like to be able to do again?",
+    "why": "Identifies the requested service and patient-defined goals."
+   },
+   {
+    "area": "Onset and course",
+    "q": "What illness or injury led to this need, when did it happen, and is your function improving, stable or worsening?",
+    "why": "Distinguishes planned rehabilitation from deterioration."
+   },
+   {
+    "area": "Function",
+    "q": "What help do you need with walking, transfers, bathing, dressing, toileting, work or community activities?",
+    "why": "Defines practical support and therapy needs."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Have you had sudden new weakness, facial droop, speech or vision change; or new saddle numbness or bladder or bowel trouble?",
+    "why": "Identifies possible stroke or spinal compression."
+   },
+   {
+    "area": "Swallowing and communication",
+    "q": "Do you cough or get a wet voice when eating or drinking, or have difficulty speaking or being understood?",
+    "why": "Identifies aspiration risk and speech pathology needs."
+   },
+   {
+    "area": "Pain and mobility",
+    "q": "Where is the pain, what brings it on, and have you fallen or become unable to bear weight?",
+    "why": "Helps assess injury, falls risk and safe mobility."
+   },
+   {
+    "area": "Skin and wounds",
+    "q": "Do you have a wound, pressure area, cast or device rubbing your skin; has there been spreading redness, black tissue or fever?",
+    "why": "Identifies skin breakdown, infection or ischaemia."
+   },
+   {
+    "area": "Referral status",
+    "q": "Who sent the referral, to which service and when? Have you been given an appointment or told how long the wait may be?",
+    "why": "Identifies a missing or stalled referral."
+   },
+   {
+    "area": "Discharge and medicines",
+    "q": "Since leaving hospital, have you received your discharge plan, medicines, dressings, equipment and booked follow-up?",
+    "why": "Finds gaps that may make waiting unsafe."
+   },
+   {
+    "area": "Travel",
+    "q": "What would make travel difficult, including cost, roads, flights, accommodation, caring duties, equipment or needing an escort?",
+    "why": "Allows a realistic transport and support plan."
+   },
+   {
+    "area": "Language and cultural safety",
+    "q": "What language and communication method do you prefer? Would you like an interpreter, Aboriginal health worker, family member or particular clinician involved?",
+    "why": "Supports informed, culturally safe care."
+   },
+   {
+    "area": "Telehealth and contact",
+    "q": "Do you have a reliable phone, private space and internet, or would clinic-based telehealth or outreach work better? What is the safest way to contact you?",
+    "why": "Selects an accessible consultation and reminder method."
+   },
+   {
+    "area": "Supports and safety",
+    "q": "Who helps you at home, and are you feeling safe and able to cope while waiting?",
+    "why": "Identifies unmet support needs and mental health risk."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Functional mobility and activities-of-daily-living assessment",
+    "why": "Quantify the person's current assistance and equipment needs.",
+    "positive": "Requires help with transfers, walking, dressing or toileting.",
+    "changes": "Prioritises physiotherapy, occupational therapy, equipment and home support."
+   },
+   {
+    "test": "Validated swallow screen when indicated and available",
+    "why": "Assess safety of oral intake after neurological illness.",
+    "positive": "Failed screen or coughing or wet voice during assessment.",
+    "changes": "Withhold oral intake after a failed screen and arrange urgent speech pathology assessment."
+   },
+   {
+    "test": "Urgent brain imaging for suspected acute stroke",
+    "why": "Assess for haemorrhage and guide the acute stroke pathway.",
+    "positive": "Haemorrhage or ischaemic changes may be visible; early imaging can be normal.",
+    "changes": "Guides acute treatment and transfer; normal early imaging does not exclude stroke."
+   },
+   {
+    "test": "Foot examination including pulses, sensation and wound depth",
+    "why": "Identify diabetic foot ulceration, neuropathy or impaired perfusion.",
+    "positive": "Ulcer with loss of protective sensation, absent pulses or exposed deeper tissue.",
+    "changes": "Guides off-loading and urgency of vascular, podiatry or hospital referral."
+   },
+   {
+    "test": "Referral and logistics check",
+    "why": "Determine whether the receiving service has accepted the referral and whether attendance is feasible.",
+    "positive": "Referral not received, no booking, or transport, interpreter or equipment not arranged.",
+    "changes": "Assign a coordinator to correct the missing step and confirm the plan."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Post-stroke rehabilitation needs",
+    "features": "Persistent weakness, aphasia or reduced independence after a known stroke.",
+    "discriminator": "Deficits follow a documented stroke and are stable rather than suddenly new.",
+    "tests": "Functional and neurological assessment; review stroke imaging and discharge summary.",
+    "expected": "Residual focal deficit and assistance needs consistent with the previous stroke.",
+    "management": "Arrange goal-directed rehabilitation and maintain the documented secondary prevention plan; do not start antiplatelets without confirming stroke type and indication.",
+    "disposition": "GP review within 1–2 weeks; refer to rehabilitation medicine and relevant allied health."
+   },
+   {
+    "tier": "common",
+    "condition": "Musculoskeletal injury or chronic pain requiring physiotherapy/OT",
+    "features": "Localised pain and reduced movement or activity after an injury or with persistent musculoskeletal pain.",
+    "discriminator": "Pain is reproduced by movement or loading of the affected area.",
+    "tests": "Clinical assessment; imaging only when indicated by the injury or examination.",
+    "expected": "Local tenderness or painful restricted movement; imaging may identify a fracture if present.",
+    "management": "Agree on graded activity and physiotherapy or OT; paracetamol may be used for short-term pain if appropriate.",
+    "disposition": "GP review in 1–2 weeks; urgent assessment if unable to bear weight after injury."
+   },
+   {
+    "tier": "common",
+    "condition": "Falls risk and mobility decline in older adults",
+    "features": "Recurrent falls, difficulty rising from a chair or reduced walking confidence.",
+    "discriminator": "Observed transfer or gait difficulty affects safe mobility.",
+    "tests": "Falls history, gait and transfer assessment, and medication review.",
+    "expected": "Unsteady gait or need for assistance with transfers.",
+    "management": "Arrange physiotherapy, review fall-risk medicines and organise appropriate mobility aids and home assessment.",
+    "disposition": "GP review within 1–2 weeks; same-day assessment after injury or sudden inability to mobilise."
+   },
+   {
+    "tier": "common",
+    "condition": "Diabetic foot disease or chronic wound care",
+    "features": "Foot ulcer, pressure-related tissue damage or a wound that is not healing.",
+    "discriminator": "Diabetes with loss of protective sensation, deformity or impaired foot perfusion.",
+    "tests": "Examine wound depth, surrounding tissue, pulses and protective sensation.",
+    "expected": "Ulceration, potentially with sensory loss or reduced pulses.",
+    "management": "Off-load the affected area and arrange wound and diabetes care; use antibiotics only for clinical infection.",
+    "disposition": "Prompt podiatry or multidisciplinary foot review; same-day hospital assessment for spreading infection, black tissue or a cold painful foot."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Speech or swallowing impairment after neurological illness",
+    "features": "Dysarthria, aphasia, coughing with drinks or a wet voice after swallowing.",
+    "discriminator": "Communication or swallowing difficulty follows a neurological illness.",
+    "tests": "Validated swallow screen where appropriate; speech pathology assessment.",
+    "expected": "Failed swallow screen or identified speech or language impairment.",
+    "management": "Follow the swallow plan; withhold oral intake after a failed screen pending assessment.",
+    "disposition": "Urgent speech pathology review for suspected dysphagia; ED if unable to protect the airway or maintain hydration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Amputation rehabilitation",
+    "features": "Reduced transfers or mobility after limb loss, with possible stump discomfort or skin breakdown.",
+    "discriminator": "Functional limitation relates to the amputated limb or prosthesis fit.",
+    "tests": "Stump, skin, prosthesis fit and functional transfer assessment.",
+    "expected": "Pressure area, poor prosthesis fit or need for transfer assistance.",
+    "management": "Arrange stump care, suitable mobility equipment and prosthetic and rehabilitation review.",
+    "disposition": "Rehabilitation and prosthetics referral; GP review within 1–2 weeks, sooner for skin breakdown."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Spinal injury rehabilitation",
+    "features": "Persistent weakness, sensory loss or bladder and bowel support needs after a known spinal injury.",
+    "discriminator": "Stable deficits correspond to the documented spinal injury.",
+    "tests": "Neurological, skin, transfer and equipment assessment; review spinal injury records.",
+    "expected": "Persistent neurological deficits and condition-specific equipment or care needs.",
+    "management": "Coordinate spinal rehabilitation, pressure care, bowel and bladder plans, and suitable equipment.",
+    "disposition": "Refer to spinal rehabilitation service; emergency transfer for new or rapidly worsening neurological deficits."
+   },
+   {
+    "tier": "rare",
+    "condition": "Complex regional pain syndrome needing multidisciplinary care",
+    "features": "Persistent regional limb pain with swelling, colour or temperature change and marked movement limitation.",
+    "discriminator": "Pain and autonomic or motor changes occur regionally after an injury and are disproportionate to the expected course.",
+    "tests": "Clinical diagnosis – no routine investigations required; investigate when needed to assess alternative causes.",
+    "expected": "Regional pain with associated sensory, vasomotor, swelling or motor changes on assessment.",
+    "management": "Arrange graded functional rehabilitation and multidisciplinary pain assessment.",
+    "disposition": "GP review within 1–2 weeks; refer to a pain service and physiotherapy."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Stroke or transient ischaemic attack",
+    "features": "Sudden facial weakness, arm weakness, speech disturbance or visual loss.",
+    "discriminator": "Abrupt focal neurological symptoms, even if they resolve.",
+    "tests": "Urgent clinical assessment, blood glucose and brain imaging.",
+    "expected": "Focal neurological deficit may be present; imaging may show haemorrhage or ischaemic change but can initially be normal.",
+    "management": "Activate the acute stroke pathway; assess airway and glucose and follow the receiving stroke service's advice.",
+    "disposition": "Call 000 and arrange emergency transfer immediately, including for resolved symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Spinal cord compression or cauda equina syndrome",
+    "features": "New leg weakness, saddle sensory change or bladder or bowel dysfunction, sometimes with severe back pain.",
+    "discriminator": "New sacral symptoms or progressive neurological deficits.",
+    "tests": "Urgent neurological assessment and emergency MRI.",
+    "expected": "Neurological or sacral deficits and potentially compressive pathology on MRI.",
+    "management": "Arrange emergency transfer and immediate spinal specialist consultation; do not delay transfer for routine investigations.",
+    "disposition": "ED and urgent neurosurgical or spinal surgical assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis or infected wound",
+    "features": "A clinically infected wound with fever, confusion, hypotension or other signs of systemic illness.",
+    "discriminator": "Wound infection accompanied by systemic deterioration.",
+    "tests": "Vital signs, wound examination and blood cultures and lactate when available without delaying treatment.",
+    "expected": "Local infection with abnormal observations; lactate may be elevated and cultures may grow an organism.",
+    "management": "Activate the local sepsis pathway, begin urgent treatment including antibiotics according to local guidance, and arrange transfer.",
+    "disposition": "Emergency hospital transfer; call 000 for severe illness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Specialist access barrier rather than clinical deterioration",
+    "features": "A stable patient has not reached an already recommended service.",
+    "discriminator": "Referral loss, unavailable transport, interpreter or contact details explain the delay.",
+    "tests": "Clinical diagnosis – no routine investigations required; confirm referral receipt and booking directly.",
+    "expected": "A specific uncompleted referral, communication or travel step is identified.",
+    "management": "With consent, involve an Aboriginal health worker or local coordinator; arrange the missing referral, interpreter, telehealth or eligible travel assistance.",
+    "disposition": "Confirm receipt and expected wait within 1–2 weeks; book local review and escalate if health changes."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "paracetamol",
+    "dose": "500 mg to 1 g; maximum 4 g per day in adults",
+    "route": "oral",
+    "frequency": "every 4–6 hours as needed",
+    "duration": "short term; review ongoing need",
+    "adverse": "Overdose can cause severe liver injury.",
+    "contraindications": "Hypersensitivity; assess dosing carefully in liver disease, low body weight or malnutrition.",
+    "monitoring": "Total daily dose from all products and pain-related function.",
+    "source": "Therapeutic Guidelines; Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for sudden stroke symptoms, severe breathing difficulty, chest pain, collapse or inability to protect the airway.",
+    "Arrange emergency assessment for new saddle numbness, bladder or bowel dysfunction with leg weakness, severe infection, a cold painful foot or black tissue.",
+    "Seek emergency help for immediate risk of suicide or serious harm."
+   ],
+   "amber": [
+    "Seek same-day assessment for worsening swallowing, a spreading wound infection, a fall with injury or new inability to mobilise.",
+    "Contact the local clinic promptly if medicines, essential equipment or wound supplies are running out."
+   ],
+   "green": [
+    "Confirm who is coordinating the referral, how to contact them and when it will be checked.",
+    "Attend the agreed local review and report any change in function while waiting."
+   ]
+  },
+  "pearls": [
+   "With consent, involve the patient's preferred Aboriginal health worker, community-controlled service, interpreter and family supports.",
+   "Telehealth is useful only when the clinical problem is stable and local examination, equipment and follow-up can be arranged.",
+   "Check state or territory patient travel assistance eligibility early; funding and escort rules vary.",
+   "Record the responsible person and date for each referral, transport and follow-up action."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Falls risk and mobility decline in older adults",
+    "clue": "Observe gait and transfers, review falls and medicines, and assess hearing and cognition."
+   },
+   {
+    "variant": "Aboriginal and Torres Strait Islander people",
+    "ddx": "Specialist access barrier rather than clinical deterioration",
+    "clue": "Ask about language, family involvement and time away from Country; offer community-controlled service involvement with consent."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Specialist access barrier rather than clinical deterioration",
+    "clue": "Check referral receipt, outreach and telehealth availability, transport and eligible travel assistance."
+   }
+  ]
  }
 }

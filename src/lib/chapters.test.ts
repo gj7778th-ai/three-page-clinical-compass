@@ -30,7 +30,7 @@ describe("presentation placement regressions", () => {
   });
   it.each(["I want to reduce the number of tablets.", "Operational duties.", "An established relationship."])(
     "does not classify substring collisions: %s", (t) => {
-      expect(chapterFor({ n: 99999, t, s: "" })).toBe("General & Undifferentiated");
+      expect(chapterFor({ n: 99999, t, s: "" })).toBe("Miscellaneous");
     },
   );
   it("recognises a genuine testosterone topic rather than treating it as a substring collision", () => {

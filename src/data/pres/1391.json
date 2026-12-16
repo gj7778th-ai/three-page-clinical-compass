@@ -395,6 +395,26 @@
   {
    "group": "Family violence and coercion",
    "advice": "A request for a statement may be linked to coercion, financial abuse, or intimidation. Speak to the patient alone if safe, document concerns, and prioritise safety and confidentiality."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "A parent or guardian may request a statement on the infant’s behalf; check their authority to consent to disclosure, particularly where parental responsibility is disputed. Document only matters within your clinical knowledge and consider child protection obligations."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer an Aboriginal and Torres Strait Islander health worker or interpreter if the patient wishes. Discuss who will receive the statement and obtain informed consent before sharing information, recognising the potential impact of past discrimination and mistrust."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Discuss confidentiality where the GP may know people involved in the dispute. Offer a secure telehealth or referral option if local access or dual relationships make an independent assessment difficult."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and offer supported decision-making to explain the purpose and recipients of the statement. Assess capacity for this decision individually and do not assume a carer can consent to disclosure."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient’s affirmed name and pronouns and ask how they wish to be identified in the statement. Do not disclose sexual orientation, gender identity or variations of sex characteristics without consent unless legally required."
   }
  ],
  "patientEducation": [
@@ -700,5 +720,193 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify",
+    "ask": "What document is needed, for whom, and by when?"
+   },
+   {
+    "step": "Define scope",
+    "ask": "Is the request for an attendance letter, records, a factual report or an expert opinion?"
+   },
+   {
+    "step": "Confirm authority",
+    "ask": "Who is requesting disclosure, and is there consent or another legal basis?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Purpose",
+    "q": "What claim or process is the statement intended to support, and what question should it answer?",
+    "why": "Defines the request."
+   },
+   {
+    "area": "Recipient",
+    "q": "Who will receive the statement, and might it be shared with anyone else?",
+    "why": "Clarifies the intended disclosure."
+   },
+   {
+    "area": "Document type",
+    "q": "Do you need an attendance letter, copies of records, a factual summary or an independent opinion?",
+    "why": "Identifies an appropriate document."
+   },
+   {
+    "area": "Requested wording",
+    "q": "What exactly would you like me to say, including any wording about responsibility or causation?",
+    "why": "Identifies statements requiring particular care."
+   },
+   {
+    "area": "Time period",
+    "q": "Which dates or period should the document cover, and what is the deadline?",
+    "why": "Sets scope and timing."
+   },
+   {
+    "area": "Information sources",
+    "q": "What information do you want me to rely on, and which parts come from your account rather than my records?",
+    "why": "Separates accounts from documented facts."
+   },
+   {
+    "area": "Legal process",
+    "q": "Have you received a lawyer's request, insurer form, subpoena or court order? May I see it?",
+    "why": "Identifies the process and any obligations."
+   },
+   {
+    "area": "Consent",
+    "q": "Which information do you agree can be shared, with whom and for what purpose?",
+    "why": "Defines the scope of consent."
+   },
+   {
+    "area": "Understanding and support",
+    "q": "How do you understand what may be disclosed, and would an interpreter or other support help you decide?",
+    "why": "Supports informed decision-making."
+   },
+   {
+    "area": "Discrepancies",
+    "q": "Are there dates or details you think may differ from the record, or parts of the record you are concerned about?",
+    "why": "Allows discrepancies to be addressed fairly."
+   },
+   {
+    "area": "Pressure",
+    "q": "Has anyone pressured you to request particular wording or leave information out? Would you prefer to discuss this privately?",
+    "why": "Identifies possible coercion and privacy needs."
+   },
+   {
+    "area": "Alternatives",
+    "q": "If I cannot provide the wording requested, would a factual summary or a copy of relevant records meet your needs?",
+    "why": "Identifies acceptable alternatives."
+   },
+   {
+    "area": "Practical arrangements",
+    "q": "How would you like to receive updates, and are there cost or timing concerns we should discuss?",
+    "why": "Agrees on a workable process."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Pressure to support a disputed claim",
+    "need": "Maintain independence and accuracy.",
+    "solution": "Separate documented facts, the patient's account and any opinion; decline misleading wording."
+   },
+   {
+    "issue": "Events outside the GP's knowledge",
+    "need": "Avoid speculation or a legal conclusion.",
+    "solution": "State the sources and limits of knowledge; offer an appropriately qualified opinion only within competence."
+   },
+   {
+    "issue": "Disputed or incomplete record",
+    "need": "Avoid presenting uncertainty as fact.",
+    "solution": "Describe relevant discrepancies and gaps without assuming why they exist."
+   },
+   {
+    "issue": "Consent or authority unclear",
+    "need": "Protect confidentiality and respect the patient's decision.",
+    "solution": "Pause voluntary disclosure, clarify authority and obtain advice if necessary."
+   },
+   {
+    "issue": "Subpoena or court order",
+    "need": "Identify applicable obligations without assuming patient consent is the only basis for disclosure.",
+    "solution": "Check the document and deadline promptly; seek indemnity or legal advice before responding."
+   },
+   {
+    "issue": "Existing sheet contains material outside this advisory template",
+    "need": "Keep the owner template focused on the request.",
+    "solution": "Have the sheet owner review and remove out-of-scope material."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Be honest and accurate",
+    "detail": "Provide relevant, supportable information and do not sign a statement known to be misleading.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Respect confidentiality",
+    "detail": "Confirm identity, consent or other lawful authority and the scope of disclosure; consider third-party information.",
+    "source": "Office of the Australian Information Commissioner, Australian Privacy Principles guidelines"
+   },
+   {
+    "duty": "Work within competence",
+    "detail": "Distinguish a treating GP's factual report from an independent expert opinion and state the limits of any opinion.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Keep appropriate records",
+    "detail": "Record the request, authority, decisions and disclosures, and retain a copy of the final document.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   }
+  ],
+  "sampleWording": [
+   "I can provide a factual summary of the relevant records, but I cannot sign wording that I cannot support.",
+   "My statement will distinguish what you told me from what is documented in my records.",
+   "I did not witness the event. Any opinion I provide will explain its basis and limits.",
+   "Before sending information, we need to confirm the recipient and the authority for disclosure."
+  ],
+  "documents": [
+   "Patient's written request and any proposed wording",
+   "Relevant lawyer or insurer request and consent authority",
+   "Any subpoena or court order, including deadlines",
+   "Relevant contemporaneous records and correspondence",
+   "Copy of the final statement and disclosure record"
+  ],
+  "actions": [
+   {
+    "action": "Clarify the document, recipient, scope, deadline and any fee.",
+    "who": "GP and patient",
+    "when": "Before agreeing to prepare the statement"
+   },
+   {
+    "action": "Confirm identity, consent or other authority, and communication support needs.",
+    "who": "GP",
+    "when": "Before voluntary disclosure"
+   },
+   {
+    "action": "Review relevant records and prepare a neutral statement within competence, or explain why it cannot be provided.",
+    "who": "GP",
+    "when": "After the request and authority are clarified"
+   },
+   {
+    "action": "Seek indemnity or legal advice about uncertain obligations, conflicts or formal legal documents.",
+    "who": "GP",
+    "when": "Promptly, before responding"
+   },
+   {
+    "action": "Send securely to the authorised recipient and record what was sent, when and on what basis.",
+    "who": "GP or authorised practice staff",
+    "when": "After finalising the document"
+   },
+   {
+    "action": "Review the existing sheet for material outside Template B.",
+    "who": "Sheet owner",
+    "when": "Before publication"
+   }
+  ],
+  "switchToClinical": []
  }
 }

@@ -343,6 +343,14 @@
   {
    "group": "Rural, remote and culturally diverse veterans",
    "advice": "Ask about travel, internet, language and accessibility; offer telehealth, an accredited interpreter and locally appropriate alternatives."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask how mobility, sensory, cognitive or psychosocial disability affects connection, and offer accessible appointment and peer-support options. Involve a support person or carer with the veteran’s consent."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask about discrimination or exclusion during and after service without assuming identity or disclosure preferences. Offer confidential, affirming services and peer groups the veteran considers safe."
   }
  ],
  "patientEducation": [
@@ -634,6 +642,358 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Hearing impairment, Neurodegenerative disease, Loneliness or social isolation",
+   "clue": "Ask about hearing in groups, progressive cognitive change, bereavement and transport; assess the specific barrier.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Major depressive disorder",
+   "clue": "Ask about perinatal mood, functioning and available support; individualise treatment and medicine decisions.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What kind of connection are you missing, and what gets in the way?",
+    "answers": [
+     {
+      "answer": "I want contact but lost my unit connections or cannot get to activities.",
+      "pointsTo": "Loneliness or social isolation",
+      "why": "Opportunity and access may be the main barriers."
+     },
+     {
+      "answer": "I no longer enjoy things, even when I have company.",
+      "pointsTo": "Major depressive disorder",
+      "why": "Pervasive loss of interest warrants assessment."
+     },
+     {
+      "answer": "I avoid people because I fear being judged.",
+      "pointsTo": "Social anxiety disorder",
+      "why": "Fear of scrutiny is a distinguishing feature."
+     },
+     {
+      "answer": "Reminders make me feel on guard and I avoid them.",
+      "pointsTo": "Post-traumatic stress disorder",
+      "why": "Trauma-related avoidance and hyperarousal warrant a consent-based assessment."
+     }
+    ]
+   },
+   {
+    "q": "Have you thought about ending your life or harming yourself?",
+    "answers": [
+     {
+      "answer": "Yes, and I intend to act or have access to a planned means.",
+      "pointsTo": "Suicidal intent or recent self-harm",
+      "why": "Imminent danger requires emergency assessment."
+     },
+     {
+      "answer": "Yes, but I do not intend to act now.",
+      "pointsTo": "Suicidal intent or recent self-harm",
+      "why": "Explore plan, means, past behaviour, supports and ability to remain safe; do not rely on a score."
+     }
+    ]
+   },
+   {
+    "q": "Are there physical or communication difficulties that make it hard to join in?",
+    "answers": [
+     {
+      "answer": "I cannot follow conversation in a noisy group.",
+      "pointsTo": "Hearing impairment",
+      "why": "Speech-in-noise difficulty suggests a sensory barrier."
+     },
+     {
+      "answer": "Pain stops me travelling or staying at activities.",
+      "pointsTo": "Chronic pain",
+      "why": "Pain-related activity limitation may restrict desired contact."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Clinical psychosocial and safety assessment",
+    "why": "Loneliness has no diagnostic blood test; assess relationships, barriers, mental state and safety.",
+    "positive": "Desired contact is absent or inaccessible; identify any current suicidal intent, plan, means or recent behaviour.",
+    "changes": "Directs a veteran-led connection plan or urgent safety response."
+   },
+   {
+    "test": "PHQ-9 when depressive symptoms are present",
+    "why": "Structures symptom assessment and monitoring; it does not establish a diagnosis or predict individual suicide risk.",
+    "positive": "Depressive symptoms are endorsed; any response to item 9 requires direct follow-up.",
+    "changes": "Prompts clinical assessment of depression, function and safety."
+   },
+   {
+    "test": "PC-PTSD-5 with consent",
+    "why": "Can support discussion when trauma-related symptoms are suspected.",
+    "positive": "A positive screen suggests possible PTSD but is not diagnostic.",
+    "changes": "Offer a clinical assessment and discuss trauma-focused care."
+   },
+   {
+    "test": "AUDIT-C",
+    "why": "Structures discussion when alcohol may be affecting connection or function.",
+    "positive": "Responses suggest potentially hazardous alcohol use.",
+    "changes": "Assess dependence, withdrawal risk and readiness for support."
+   },
+   {
+    "test": "Audiology",
+    "why": "Hearing difficulty may make conversation and participation exhausting.",
+    "positive": "Audiometry shows hearing loss consistent with the communication difficulty.",
+    "changes": "Offer hearing rehabilitation and accessible communication options."
+   },
+   {
+    "test": "Targeted physical investigations",
+    "why": "Fatigue, weight change or other symptoms may indicate a physical contributor; do not order a panel for loneliness alone.",
+    "positive": "For example, elevated TSH with low free T4 supports primary hypothyroidism.",
+    "changes": "Assess and treat the identified condition in context."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Loneliness or social isolation",
+    "features": "Missing camaraderie or meaningful contact after transition, relocation or bereavement.",
+    "discriminator": "The person wants connection but lacks suitable opportunities, access or trusted contacts.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "The person's account identifies a mismatch between desired and available connection.",
+    "management": "Agree on one accessible, meaningful activity; with consent, offer a warm referral to a preferred veteran or civilian service. No medicine treats loneliness itself.",
+    "disposition": "GP review in 1–2 weeks; check whether the connection was accessible and felt safe."
+   },
+   {
+    "tier": "common",
+    "condition": "Adjustment disorder",
+    "features": "Distress and impaired functioning following an identifiable transition or other stressor.",
+    "discriminator": "Symptoms are linked to the stressor and exceed the expected response, without a better explanation.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Assessment identifies the stressor, symptom timing and functional impact.",
+    "management": "Offer supportive psychological care, problem-solving and help with the identified stressor.",
+    "disposition": "GP review in 1–2 weeks; refer to a psychologist if distress or impairment persists."
+   },
+   {
+    "tier": "common",
+    "condition": "Major depressive disorder",
+    "features": "Persistent low mood or loss of interest with sleep, energy, appetite or concentration changes and impaired function.",
+    "discriminator": "Loss of pleasure extends beyond unavailable social opportunities.",
+    "tests": "Clinical assessment; PHQ-9 may support symptom assessment.",
+    "expected": "A sustained depressive symptom pattern with functional impairment; questionnaire responses support but do not establish diagnosis.",
+    "management": "Offer psychological treatment; consider sertraline 25–50 mg orally once daily initially when appropriate, after assessing bipolar history, interactions and suicide risk.",
+    "disposition": "Review within 1–2 weeks, sooner if risk or treatment concerns; same-day assessment for significant suicide concern."
+   },
+   {
+    "tier": "common",
+    "condition": "Social anxiety disorder",
+    "features": "Avoidance of social situations because of fear of scrutiny, embarrassment or negative judgement.",
+    "discriminator": "Fear is centred on being judged, rather than lack of opportunity.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Persistent fear and avoidance cause distress or functional impairment.",
+    "management": "Offer disorder-specific cognitive behavioural therapy and supported, gradual exposure according to preference.",
+    "disposition": "GP review in 1–2 weeks; refer to a psychologist for persistent impairment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Post-traumatic stress disorder",
+    "features": "Intrusive memories or nightmares, avoidance, altered mood or thinking, and hyperarousal following trauma.",
+    "discriminator": "Avoidance or vigilance is linked to trauma reminders; disclosure of trauma details is not required in the initial consultation.",
+    "tests": "Clinical assessment; consider PC-PTSD-5 with consent.",
+    "expected": "A positive screen suggests PTSD; clinical assessment identifies the symptom pattern and impairment.",
+    "management": "Offer trauma-focused psychological therapy and choice about pace and provider.",
+    "disposition": "GP review in 1–2 weeks; refer to a trauma-skilled psychologist or psychiatrist according to severity and preference."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Alcohol use disorder",
+    "features": "Impaired control over drinking, continued use despite harm, and possible withdrawal symptoms.",
+    "discriminator": "Drinking or recovery from drinking disrupts relationships and daily activities.",
+    "tests": "Clinical assessment; AUDIT-C can structure discussion.",
+    "expected": "History demonstrates impaired control and alcohol-related harm; AUDIT-C may indicate hazardous use.",
+    "management": "Offer non-judgemental alcohol and drug support; assess dependence and withdrawal risk before any planned reduction.",
+    "disposition": "GP review within 1 week or sooner if deteriorating; urgent ED assessment for severe withdrawal, seizures or confusion."
+   },
+   {
+    "tier": "rare",
+    "condition": "Psychotic disorder",
+    "features": "Delusions, hallucinations or disorganised thinking with a decline in function.",
+    "discriminator": "Withdrawal is associated with persistent altered beliefs or perceptions, not simply a preference for solitude.",
+    "tests": "Mental state and clinical assessment; targeted tests for secondary causes when indicated.",
+    "expected": "Assessment identifies psychotic symptoms and their effect on safety and function.",
+    "management": "Use calm, non-confrontational communication and arrange urgent mental-health assessment.",
+    "disposition": "Same-day crisis team or psychiatric assessment; ED or 000 if immediate danger or unable to maintain safety."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Suicidal intent or recent self-harm",
+    "features": "Current intent, a plan, access to means or recent suicidal behaviour.",
+    "discriminator": "Direct enquiry establishes immediacy, intent, means and ability to remain safe.",
+    "tests": "Clinical safety assessment – no routine investigations required to establish risk.",
+    "expected": "Disclosure or evidence of suicidal thoughts, intent, planning or recent behaviour.",
+    "management": "Stay with the person if safe, collaboratively limit access to means where possible and arrange emergency assessment; do not rely on a promise of safety.",
+    "disposition": "Call 000 for imminent danger or a recent serious attempt; otherwise arrange same-day assessment for significant concern."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Family violence or coercive control",
+    "features": "Fear of a partner or family member, monitoring, threats or restriction of contact and resources.",
+    "discriminator": "Isolation is imposed or reinforced by another person's controlling behaviour.",
+    "tests": "Private clinical assessment – no routine investigations required.",
+    "expected": "The person describes fear, coercion, abuse or restrictions on contact.",
+    "management": "Ask privately, explain confidentiality limits, assess immediate safety and offer a specialist family-violence referral with consent.",
+    "disposition": "Call 000 for immediate danger; arrange same-day safety support when unsafe or without secure accommodation."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hearing impairment",
+    "features": "Difficulty following speech, especially in noisy groups; requests for repetition.",
+    "discriminator": "The person avoids gatherings because conversation is hard to hear, despite wanting contact.",
+    "tests": "Audiology assessment and audiometry.",
+    "expected": "Hearing thresholds show loss consistent with the communication difficulty.",
+    "management": "Offer hearing rehabilitation and communication adjustments, including quieter settings.",
+    "disposition": "Refer to audiology; GP review in 1–2 weeks to check access and participation."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Chronic pain",
+    "features": "Persistent pain limits travel, sitting, movement or participation.",
+    "discriminator": "The person wants contact but pain or fear of aggravation restricts activities.",
+    "tests": "Clinical assessment – no routine investigations required solely for chronic pain; investigate specific red flags or suspected causes.",
+    "expected": "History and examination identify pain-related activity and functional limitations.",
+    "management": "Agree on a function-focused pain plan, adapted activity and appropriate physiotherapy or pain-service support.",
+    "disposition": "GP review in 1–2 weeks; refer to a pain service if persistent complex impairment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Neurodegenerative disease",
+    "features": "Progressive memory, language or executive difficulties affecting daily activities and relationships.",
+    "discriminator": "A gradual decline from previous cognitive function is evident to the person or, with consent, an informant.",
+    "tests": "Cognitive assessment and targeted investigations for reversible contributors.",
+    "expected": "Objective cognitive impairment consistent with the reported decline; functional assessment shows its impact.",
+    "management": "Assess safety and support needs, involve a nominated support person with consent and address reversible contributors.",
+    "disposition": "Arrange timely GP review and referral to a memory clinic, geriatrician or neurologist when indicated."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Sertraline",
+    "dose": "25–50 mg initially; titrate according to response and tolerability, usual maximum 200 mg daily",
+    "route": "Oral",
+    "frequency": "Once daily",
+    "duration": "Individualise and review; do not stop abruptly",
+    "adverse": "Nausea, diarrhoea, sleep disturbance, sexual dysfunction and early activation",
+    "contraindications": "Concurrent monoamine oxidase inhibitors; use caution with bipolar disorder, bleeding risk and hyponatraemia",
+    "monitoring": "Review mood, agitation and suicide risk within 1–2 weeks or sooner if indicated; consider sodium in people at risk of hyponatraemia. Check serotonergic and bleeding-risk interactions.",
+    "source": "Australian Medicines Handbook, sertraline"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for imminent suicide risk, a serious attempt, immediate violence or severe intoxication. Stay with the person if safe.",
+    "Severe withdrawal, seizures or confusion require emergency assessment."
+   ],
+   "amber": [
+    "Arrange same-day GP, crisis team or ED assessment for suicidal thoughts with significant concern, psychosis, mania or marked deterioration.",
+    "Seek help within 24 hours for rapidly worsening isolation, escalating substance use, unsafe housing or inability to obtain food."
+   ],
+   "green": [
+    "Review the agreed connection plan with the GP within 1–2 weeks, even if the first referral did not work.",
+    "Open Arms: 1800 011 046; Lifeline: 13 11 14. Neither replaces 000 in an emergency."
+   ]
+  },
+  "pearls": [
+   "Ask what connection means to the veteran; do not assume military service is the cause or that a veteran group is preferred.",
+   "Ask permission before discussing service or trauma. A warm referral can be made without requiring trauma disclosure.",
+   "A screening score neither diagnoses a condition nor determines an individual's suicide risk.",
+   "Confirm service eligibility, accessibility and cost; check whether the referral was a good fit."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Hearing impairment, Neurodegenerative disease, Loneliness or social isolation",
+    "clue": "Ask about hearing in groups, progressive cognitive change, bereavement and transport; assess the specific barrier."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Major depressive disorder",
+    "clue": "Ask about perinatal mood, functioning and available support; individualise treatment and medicine decisions."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Meaning",
+    "q": "What does feeling isolated mean to you: being alone, feeling disconnected around others, or both?",
+    "why": "Defines the person's experience and goal."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did it begin, and has it changed since leaving service, moving, an injury or a bereavement?",
+    "why": "Identifies timing, trajectory and possible stressors without assuming causation."
+   },
+   {
+    "area": "Relationships",
+    "q": "Who do you feel safe or understood with now, and whose company do you miss?",
+    "why": "Identifies strengths and desired connections."
+   },
+   {
+    "area": "Triggers and avoidance",
+    "q": "Are there situations you avoid because of fear of judgement, crowds, reminders or feeling on guard?",
+    "why": "Distinguishes anxiety and trauma-related avoidance."
+   },
+   {
+    "area": "Mood",
+    "q": "Over recent weeks, have you felt down or lost interest even in activities you usually value?",
+    "why": "Assesses depressive symptoms."
+   },
+   {
+    "area": "Suicide",
+    "q": "Have you thought about ending your life or harming yourself? If so, have you had intent, a plan, access to means or a recent attempt?",
+    "why": "Identifies immediate safety needs."
+   },
+   {
+    "area": "Mental state",
+    "q": "Have you had periods of needing very little sleep while unusually energised, or experiences such as hearing things others cannot?",
+    "why": "Explores possible mania or psychosis."
+   },
+   {
+    "area": "Physical barriers",
+    "q": "Do pain, mobility, fatigue or difficulty hearing conversations stop you doing things with others?",
+    "why": "Identifies potentially modifiable participation barriers."
+   },
+   {
+    "area": "Sleep and cognition",
+    "q": "How are your sleep, memory and concentration, and have others noticed a change?",
+    "why": "Explores sleep and cognitive contributors."
+   },
+   {
+    "area": "Substances and medicines",
+    "q": "What alcohol, drugs, prescribed medicines or supplements do you use, including for sleep or pain, and how do they affect you?",
+    "why": "Identifies harmful use, withdrawal risk and sedating effects."
+   },
+   {
+    "area": "Private safety",
+    "q": "When we can speak privately: do you feel safe at home, and does anyone control whom you can contact or where you go?",
+    "why": "Identifies violence or coercive isolation."
+   },
+   {
+    "area": "Practical access",
+    "q": "Are housing, food, money, transport, internet access or caring duties making connection harder?",
+    "why": "Identifies practical needs and barriers."
+   },
+   {
+    "area": "Function and preferences",
+    "q": "How is this affecting work, daily routines and wellbeing, and would you prefer civilian, veteran, one-to-one or group support?",
+    "why": "Assesses impact and supports a person-led plan."
+   },
+   {
+    "area": "Service context",
+    "q": "Would you be comfortable telling me whether your service or transition has affected your sense of identity or belonging?",
+    "why": "Explores relevant context without requiring disclosure of trauma."
+   }
+  ]
+ }
 }

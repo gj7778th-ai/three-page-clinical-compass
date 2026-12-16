@@ -331,6 +331,30 @@
   {
    "group": "Older Women (Economic Dependence)",
    "advice": "Particularly vulnerable to lifetime domestic and family violence persisting into older age, often compounded by minimal superannuation or assets held entirely in partner's name."
+  },
+  {
+   "group": "Children",
+   "advice": "Pressure to sign documents or allow use of a child's identity may indicate financial exploitation or broader abuse. Speak with the child privately when appropriate, assess immediate safety and follow local child-protection reporting requirements."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Discuss pressure to sign contracts, loans or account documents privately, including possible misuse of identity. Explain confidentiality and its limits, and offer independent legal and safeguarding support."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Financial pressure may be part of coercive control that escalates during pregnancy or after birth. Ask privately about safety and, with consent, coordinate support with maternity services."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Limited local services and close community ties may make confidential disclosure difficult. Offer a private phone or telehealth appointment and referral to independent legal or financial counselling services."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Do not assume a person lacks decision-making capacity; assess capacity for the particular decision and provide accessible communication and supported decision-making. Consider exploitation involving income, property or powers of attorney, and offer independent advocacy."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Family pressure may involve threats to disclose a person's sexuality, gender or intersex status, or to withdraw financial support. Ask privately about safety, protect confidentiality and offer inclusive legal and support services."
   }
  ],
  "patientEducation": [
@@ -666,5 +690,387 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Misuse of existing Enduring Power of Attorney, Unregulated 'granny flat' or co-living property transfer agreement without independent legal advice",
+   "clue": "Ask privately about existing attorneys, care dependence and any proposed transfer of the home.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Financial elder abuse via psychological coercion and emotional manipulation, Concurrent physical abuse or false imprisonment",
+   "clue": "Financial pressure can form part of coercive control; ask privately about safety and offer maternity and family-violence support.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What happens if you do not sign?",
+    "answers": [
+     {
+      "answer": "They threaten to withdraw care or housing.",
+      "pointsTo": "Financial elder abuse via psychological coercion and emotional manipulation",
+      "why": "Conditional care or housing can be used to control a decision."
+     },
+     {
+      "answer": "There is disagreement, but I feel free to refuse.",
+      "pointsTo": "Intergenerational family dispute with competing siblings pressuring contradictory legal changes",
+      "why": "Explore each person's wishes without assuming abuse."
+     }
+    ]
+   },
+   {
+    "q": "What does the document do, and what choices do you have?",
+    "answers": [
+     {
+      "answer": "I cannot explain its purpose or consequences even with support.",
+      "pointsTo": "Decision-specific capacity concern",
+      "why": "Understanding and weighing need assessment; a screening score alone does not establish capacity."
+     }
+    ]
+   },
+   {
+    "q": "Have money or property been moved without your agreement?",
+    "answers": [
+     {
+      "answer": "An existing attorney has used my money for themselves.",
+      "pointsTo": "Misuse of existing Enduring Power of Attorney",
+      "why": "The attorney's authority and transactions need independent review."
+     },
+     {
+      "answer": "I am being asked to transfer my home in exchange for care.",
+      "pointsTo": "Unregulated 'granny flat' or co-living property transfer agreement without independent legal advice",
+      "why": "Housing and financial rights may be at risk."
+     }
+    ]
+   },
+   {
+    "q": "Are you safe to leave the clinic today?",
+    "answers": [
+     {
+      "answer": "I am being threatened, hurt or prevented from leaving.",
+      "pointsTo": "Concurrent physical abuse or false imprisonment",
+      "why": "Immediate safety takes priority."
+     },
+     {
+      "answer": "I have a plan to end my life.",
+      "pointsTo": "Severe acute suicidality",
+      "why": "Immediate emergency assessment is needed."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Private, supported decision-specific capacity interview",
+    "why": "Assess the particular transaction and the person's own choice separately from coercion.",
+    "positive": "Despite accessible explanations and sensory aids, the person cannot understand, retain, weigh or communicate the relevant decision.",
+    "changes": "Defer certification; address reversible barriers and seek specialist assessment when needed. Legal standards vary with the document and jurisdiction."
+   },
+   {
+    "test": "GPCOG or another appropriate cognitive screen",
+    "why": "Use when cognitive decline is suspected, not as a routine test of everyone experiencing pressure.",
+    "positive": "Impaired performance in memory, orientation or executive tasks.",
+    "changes": "Assess function and reversible contributors; a score does not by itself determine capacity or prove abuse."
+   },
+   {
+    "test": "FBE, electrolytes, renal function, calcium, TSH and vitamin B12",
+    "why": "Consider when the history or examination suggests cognitive impairment or a reversible medical contributor.",
+    "positive": "An abnormality such as hyponatraemia, hypothyroidism or low vitamin B12.",
+    "changes": "Treat the identified contributor and reassess cognition and the specific decision."
+   },
+   {
+    "test": "Delirium assessment and targeted investigations",
+    "why": "Investigate acute or fluctuating attention and cognition.",
+    "positive": "Acute change with inattention and fluctuating awareness; targeted tests may identify a precipitant.",
+    "changes": "Arrange urgent medical assessment and defer non-urgent decisions. Bacteriuria alone does not establish a urinary infection as the cause."
+   },
+   {
+    "test": "Document and transaction review",
+    "why": "Identify what authority or transfer is proposed and whether an existing attorney may have acted improperly.",
+    "positive": "The document or records show a proposed transfer, unexplained withdrawal or transaction inconsistent with the person's account.",
+    "changes": "With the person's agreement where possible, arrange independent legal advice and bank fraud assistance; discrepancies are not proof of abuse."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Financial elder abuse via psychological coercion and emotional manipulation",
+    "features": "Fear of refusing, threats to withdraw visits, care or housing, or control of communication.",
+    "discriminator": "The person's account changes when the pressuring person is absent.",
+    "tests": "Clinical assessment; no routine investigations required.",
+    "expected": "A private account of unwanted pressure or threats.",
+    "management": "Validate the disclosure, do not certify a pressured document, and make a confidential safety plan led by the person's wishes.",
+    "disposition": "Offer 1800 ELDERHelp (1800 353 374) and independent legal advice; GP review within 3–7 days or sooner if risk escalates."
+   },
+   {
+    "tier": "common",
+    "condition": "Undue influence by adult children exploiting dependency or early inheritance syndrome",
+    "features": "An adult child requests an early asset transfer while the person depends on them for care or accommodation.",
+    "discriminator": "The person describes a benefit to the child and fears consequences of refusal.",
+    "tests": "Clinical assessment and review of the proposed document if available.",
+    "expected": "A proposed gift, transfer or appointment alongside a reported threat or dependency.",
+    "management": "Defer witnessing; offer an independent solicitor chosen by the person and alternatives for care support.",
+    "disposition": "Urgent legal advice if signing is imminent; GP review within 3–7 days."
+   },
+   {
+    "tier": "common",
+    "condition": "Misuse of existing Enduring Power of Attorney",
+    "features": "Unexplained withdrawals, unpaid bills or restricted access to accounts where an attorney is appointed.",
+    "discriminator": "Transactions appear inconsistent with the person's wishes or benefit.",
+    "tests": "Review the authority document and bank records with appropriate consent.",
+    "expected": "A discrepant transaction or an attorney acting outside the documented authority.",
+    "management": "Offer independent legal advice and help contacting the bank fraud team; do not assume the appointment can be revoked without assessing the relevant legal requirements.",
+    "disposition": "Urgent legal advice; consider the relevant public advocate or tribunal if appropriate. Review within 3–7 days."
+   },
+   {
+    "tier": "common",
+    "condition": "Unregulated 'granny flat' or co-living property transfer agreement without independent legal advice",
+    "features": "The person is asked to transfer a home or savings in exchange for family accommodation or care.",
+    "discriminator": "The right to remain and arrangements if care breaks down are unclear.",
+    "tests": "Review the proposed agreement and ownership documents with an independent lawyer.",
+    "expected": "A transfer or care arrangement without clearly documented housing protections.",
+    "management": "Encourage postponing signing until independent legal and financial advice is obtained.",
+    "disposition": "Urgent solicitor referral if transfer is imminent; GP review within one week."
+   },
+   {
+    "tier": "common",
+    "condition": "Caregiver stress and burnout evolving into opportunistic financial exploitation",
+    "features": "A dependent care arrangement is strained and the carer seeks access to the person's funds.",
+    "discriminator": "The person reports unwanted financial access in the context of inadequate or threatened care.",
+    "tests": "Private clinical assessment; no routine investigations required.",
+    "expected": "A reported care breakdown and unwanted financial demand.",
+    "management": "Offer independent advocacy and alternative care or respite; carer stress does not excuse exploitation.",
+    "disposition": "With consent, refer to social work and My Aged Care; review safety within one week."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Perpetrator-driven substance abuse or pathological gambling debt transfer onto the older parent",
+    "features": "Repeated urgent requests to pay debts, guarantee loans or release cash.",
+    "discriminator": "The person links the demand to another person's gambling or substance-related debt.",
+    "tests": "Clinical assessment and review of any proposed loan or guarantee.",
+    "expected": "A reported debt-related demand or document transferring liability.",
+    "management": "Advise against signing under pressure; offer independent legal and financial counselling.",
+    "disposition": "Urgent legal advice for imminent signing; GP review within 3–7 days."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "External romance or investment scam targeting an isolated older person, facilitated by family conflict",
+    "features": "A remote contact requests secrecy, urgent transfers or investment payments.",
+    "discriminator": "The request comes from an online relationship or unsolicited investment contact.",
+    "tests": "Review messages and transactions with the person's permission.",
+    "expected": "A request for money, credentials or transfer to an unfamiliar recipient.",
+    "management": "Support the person to contact their bank promptly and report the suspected scam to Scamwatch.",
+    "disposition": "Same-day bank contact if a transfer is underway; GP review within one week."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Intergenerational family dispute with competing siblings pressuring contradictory legal changes",
+    "features": "Different relatives seek conflicting changes to a will, attorney or property arrangement.",
+    "discriminator": "The person expresses their own preference when interviewed independently.",
+    "tests": "Clinical assessment and review of the requested documents.",
+    "expected": "Conflicting proposed appointments or transactions.",
+    "management": "Support the person's own decision and offer a solicitor independent of the competing relatives.",
+    "disposition": "Legal advice before signing; GP review within 1–2 weeks, sooner if pressured."
+   },
+   {
+    "tier": "rare",
+    "condition": "Delusional disorder or paranoid schizophrenia in the patient falsely believing family is stealing assets",
+    "features": "A persistent fixed belief of theft accompanied by other psychotic symptoms or functional decline.",
+    "discriminator": "A specialist assessment supports a delusional belief after considering available evidence; real abuse can coexist.",
+    "tests": "Mental state assessment and, with permission, objective review of relevant transactions.",
+    "expected": "Persistent delusional beliefs or other psychotic features; records may or may not corroborate the alleged theft.",
+    "management": "Assess safety and physical contributors; avoid dismissing the allegation or confronting the belief.",
+    "disposition": "Refer to psychiatry; urgent assessment for immediate risk or inability to meet essential needs."
+   },
+   {
+    "tier": "rare",
+    "condition": "Early frontotemporal dementia with loss of social cognition, disinhibition, and financial vulnerability",
+    "features": "Progressive personality or behavioural change, impaired judgement and reduced empathy, sometimes with relatively preserved early memory.",
+    "discriminator": "A progressive change in social conduct and financial judgement predates the present request.",
+    "tests": "Cognitive and functional assessment; specialist-directed brain MRI when indicated.",
+    "expected": "Progressive executive or social cognition impairment; imaging may show frontal or temporal atrophy.",
+    "management": "Support decision-making and defer complex certification pending assessment; offer independent advocacy.",
+    "disposition": "Refer to a geriatrician, neurologist or memory service; GP review within 1–2 weeks."
+   },
+   {
+    "tier": "rare",
+    "condition": "Organised criminal syndicate financial exploitation of vulnerable community-dwelling elders",
+    "features": "Repeated coordinated demands, identity misuse or unexplained transfers involving multiple unknown people.",
+    "discriminator": "The person describes an organised pattern rather than a single family request.",
+    "tests": "Review available communications and transactions with consent.",
+    "expected": "A pattern of suspicious contacts or transactions involving multiple parties.",
+    "management": "Support safe bank contact and offer police and legal assistance; avoid alerting suspected perpetrators if unsafe.",
+    "disposition": "Same-day bank contact for active transfers; emergency police response via 000 for immediate danger."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute financial stripping and impending eviction",
+    "features": "An imminent house transfer, emptied account, eviction notice or loss of access to essential funds.",
+    "discriminator": "A specified transaction or housing deadline threatens immediate loss.",
+    "tests": "Review available notice, transaction or property documents.",
+    "expected": "An imminent transfer, eviction deadline or loss of access to funds.",
+    "management": "With the person's agreement, arrange urgent independent legal advice, bank contact and housing support; do not certify a disputed document.",
+    "disposition": "Same-day legal and housing assistance; ED if immediate medical or physical safety cannot otherwise be secured."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Concurrent physical abuse or false imprisonment",
+    "features": "Assault, restraint, threats, locked doors or denial of medication or food.",
+    "discriminator": "The person reports being hurt or prevented from leaving or accessing help.",
+    "tests": "Private safety assessment and consent-based examination.",
+    "expected": "Disclosure of restraint or assault, or injuries consistent with the account; examination can be normal.",
+    "management": "Arrange a safe place and emergency response; document the person's words and injuries objectively.",
+    "disposition": "Call 000 for immediate danger or serious injury; otherwise arrange urgent safeguarding and medical review."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Severe acute suicidality",
+    "features": "Suicidal intent or plan after threatened loss, betrayal or fear of returning home.",
+    "discriminator": "The person describes intent, a plan or access to means.",
+    "tests": "Direct suicide risk assessment.",
+    "expected": "Current suicidal intent, plan or inability to remain safe.",
+    "management": "Stay with the person, reduce immediate access to means where safe and arrange emergency mental health assessment.",
+    "disposition": "Call 000 or arrange immediate ED assessment; do not leave the person alone."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Depression / pseudodementia",
+    "features": "Persistent low mood, loss of interest, withdrawal and concentration difficulty.",
+    "discriminator": "Cognitive complaints occur alongside a depressive syndrome; depression and genuine exploitation can coexist.",
+    "tests": "Clinical depression and suicide assessment; PHQ-9 or GDS-15 may support assessment.",
+    "expected": "Symptoms and functional impairment consistent with depression, with or without a raised screening score.",
+    "management": "Offer psychological treatment and address safety; for a diagnosed depressive disorder, consider sertraline 25 mg orally daily initially, with individualised titration.",
+    "disposition": "Review mood, adverse effects and suicidality within one week initially; urgent mental health assessment if unsafe."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "sertraline",
+    "dose": "25 mg initially; titrate according to response and tolerability",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Individualised; review response and ongoing need",
+    "adverse": "Nausea, insomnia, hyponatraemia, falls and increased bleeding risk.",
+    "contraindications": "Concurrent monoamine oxidase inhibitor or hypersensitivity.",
+    "monitoring": "Review mood, suicidality and falls early; consider baseline sodium and repeat within 2–4 weeks in an older person or if clinically indicated.",
+    "source": "Australian Medicines Handbook: sertraline"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for immediate violence, confinement, serious injury or imminent suicide risk.",
+    "Arrange emergency assessment if essential food, medication or shelter is unavailable and health or safety is immediately threatened."
+   ],
+   "amber": [
+    "Seek same-day independent legal and bank assistance if a transfer, eviction or signing is imminent.",
+    "Contact the GP urgently for escalating threats, new confusion, worsening mood or inability to access care."
+   ],
+   "green": [
+    "If safe, defer signing until an independent lawyer has explained the document.",
+    "Contact 1800 ELDERHelp on 1800 353 374; use a phone or contact method the patient considers safe.",
+    "Agree a private GP review within 3–7 days and a safe way to receive messages."
+   ]
+  },
+  "pearls": [
+   "Offer a private conversation, a credentialed independent interpreter and communication aids; ask whether the person wants a trusted support person involved.",
+   "Presume capacity and support the decision. Capacity is decision- and time-specific; coercion is a separate concern and does not itself prove incapacity.",
+   "Do not witness or certify a document when capacity or voluntariness is in doubt. The legal test depends on the transaction and jurisdiction.",
+   "Record the person's exact words, the document, observed behaviour and the basis for clinical opinions. Avoid unsupported diagnostic accuracy figures.",
+   "Discuss confidentiality and its limits. Check jurisdiction-specific reporting duties and permitted disclosures; involve the person wherever possible.",
+   "A cognitive diagnosis or unusual financial choice does not disprove abuse or automatically remove decision-making capacity."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Misuse of existing Enduring Power of Attorney, Unregulated 'granny flat' or co-living property transfer agreement without independent legal advice",
+    "clue": "Ask privately about existing attorneys, care dependence and any proposed transfer of the home."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Financial elder abuse via psychological coercion and emotional manipulation, Concurrent physical abuse or false imprisonment",
+    "clue": "Financial pressure can form part of coercive control; ask privately about safety and offer maternity and family-violence support."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What are you being asked to sign, and when are they asking you to sign it?",
+    "why": "Identifies the transaction and urgency."
+   },
+   {
+    "area": "Understanding",
+    "q": "In your own words, what would the document do, and what choices do you think you have?",
+    "why": "Explores decision-specific understanding without assuming incapacity."
+   },
+   {
+    "area": "Preferences",
+    "q": "What would you like to happen if nobody else were making the decision?",
+    "why": "Identifies the person's own wishes."
+   },
+   {
+    "area": "Pressure",
+    "q": "What has each person said or done to persuade you, and what do you think would happen if you refused?",
+    "why": "Identifies threats, dependency and possible undue influence."
+   },
+   {
+    "area": "Course",
+    "q": "When did the pressure start, and has it become more frequent or urgent?",
+    "why": "Establishes escalation and immediate risk."
+   },
+   {
+    "area": "Existing authority",
+    "q": "Have you already appointed an attorney or guardian, and do you know what powers they have?",
+    "why": "Identifies existing arrangements requiring independent review."
+   },
+   {
+    "area": "Money",
+    "q": "Have you noticed withdrawals, unpaid bills, missing cards or changes to your accounts that you did not agree to?",
+    "why": "Identifies possible financial misuse."
+   },
+   {
+    "area": "Housing and care",
+    "q": "Has anyone asked you to transfer your home or savings in return for accommodation or care?",
+    "why": "Identifies an assets-for-care arrangement and housing risk."
+   },
+   {
+    "area": "Safety",
+    "q": "Has anyone hurt you, threatened you, stopped you leaving or denied you food, medicines or care?",
+    "why": "Identifies concurrent abuse and urgent needs."
+   },
+   {
+    "area": "Emotional impact",
+    "q": "How has this affected your sleep, mood and ability to cope? Have you thought about ending your life?",
+    "why": "Assesses distress and suicide risk directly."
+   },
+   {
+    "area": "Cognition",
+    "q": "Have you or someone you trust noticed changes in memory, judgement or personality, and did they come on suddenly?",
+    "why": "Distinguishes progressive change from possible acute illness."
+   },
+   {
+    "area": "Exposures",
+    "q": "Has anyone asked you to cover gambling or other debts, or has an online contact requested money or secrecy?",
+    "why": "Identifies debt-related pressure and scams."
+   },
+   {
+    "area": "Access and isolation",
+    "q": "Can you use your own phone, see friends and attend appointments privately?",
+    "why": "Assesses isolation and safe ways to offer help."
+   },
+   {
+    "area": "Support and consent",
+    "q": "Would you like an independent interpreter, advocate or lawyer, and is there a safe way for us to contact you?",
+    "why": "Supports informed choices while protecting confidentiality."
+   }
+  ]
  }
 }

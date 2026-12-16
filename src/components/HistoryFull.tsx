@@ -1,52 +1,81 @@
+import { ClipboardList, Users } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import type { Presentation } from "@/lib/presentations";
 import { HX, ICE } from "@/lib/historyTemplate";
-import { mergeDiscriminatingQuestions } from "@/lib/discriminatingQuestions";
-
-const SOCRATES: [string, string][] = [
-  ["Site / onset", "Where exactly, and when and how did it start (sudden or gradual)?"],
-  ["Character", "What is it like? Constant or comes and goes?"],
-  ["Radiation / spread", "Does it spread or affect anywhere else?"],
-  ["Associated symptoms", "Fever, weight loss, night sweats, other new symptoms?"],
-  ["Timing / course", "Getting better, worse or the same? Episodes before?"],
-  ["Exacerbating / relieving", "What makes it better or worse? What have you tried?"],
-  ["Severity / impact", "How bad (0–10)? Effect on sleep, work, daily life?"],
-];
+import { openingQuestions, ADAPTIVE } from "@/lib/complaintQuestions";
+import { isRequestPresentation } from "@/lib/nonClinical";
+import { chapterOfNumber } from "@/lib/chapterOf";
+import { mergeDiscriminatingQuestions, historyBucket } from "@/lib/discriminatingQuestions";
 
 const Row = ({ q, a, label }: { q: string; a?: string; label?: string }) => (
-  <tr>{label !== undefined && <td className="lbl">{label}</td>}<td>{q}</td><td className="text-sec-red">{a ? <>If yes → {a}</> : null}</td></tr>
+  <tr>{label !== undefined && <td className="lbl">{label}</td>}<td className="history-question">{q}</td><td>{a ? <>If yes → {a}</> : null}</td></tr>
 );
-const Group = ({ t, children }: { t: string; children: React.ReactNode }) => (
-  <div className="mb-[0.8mm] break-inside-avoid"><b className="text-navy">{t}</b><table className="grid-t"><tbody>{children}</tbody></table></div>
+type HistoryLayout = "label" | "question" | "discriminator" | "detailed";
+const WIDTHS: Record<HistoryLayout, number[]> = { label: [20, 55, 25], question: [65, 35], discriminator: [55, 20, 25], detailed: [15, 55, 30] };
+const Group = ({ t, children, layout = "label" }: { t: string; children: React.ReactNode; layout?: HistoryLayout }) => (
+  <div className="mb-[1.5mm]"><b className="text-navy">{t}</b><table className="grid-t history-table"><colgroup>{WIDTHS[layout].map((width, i) => <col key={i} style={{ width: width + "%" }} />)}</colgroup><tbody>{children}</tbody></table></div>
 );
 
 /** Complete GP history: HPI with discriminating questions, then PMH, meds, FH, social, occupational, mental health, ROS, ICE. */
 export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
+  const [open, setOpen] = useState(true);
+  const [otherOpen, setOtherOpen] = useState(true);
+  useEffect(() => { const f = (e: Event) => { const v = (e as CustomEvent<boolean>).detail; setOpen(v); setOtherOpen(v); }; window.addEventListener("sheet-steps", f); return () => window.removeEventListener("sheet-steps", f); }, []);
+  const req = isRequestPresentation(p.number, p.presentation);
+  const oq = openingQuestions(p.presentation, req, chapterOfNumber(p.number));
+  // Sheet's own questions replace the general set, unless they are a pain mnemonic on a non-pain topic.
+  const own = !req && (p.history?.items?.length ?? 0) > 0 && !(oq.archetype !== "pain" && /SOCRATES|PQRST|OPQRST/i.test(p.history?.mnemonic ?? ""));
   const hx = HX.filter((g) => !(nc && g.clinicalOnly)).map((g, i) => ({ ...g, n: i + 2 }));
-  const grp = (g: (typeof hx)[number]) => <Group key={g.key} t={`${g.n}. ${g.title}`}>{g.rows.map(([q, a], i) => <Row key={i} q={q} a={a} />)}</Group>;
-  return (
-    <section className="sec green">
-      <h3 className="sec-h"><span>Step 2.</span>Focused & Complete History – ask in this order (question → if yes means)</h3>
-      <div className="sec-b columns-2 gap-[2mm]">
-        <Group t={`1. Presenting complaint – ${p.history?.mnemonic ?? "history of present illness"}`}>
-          {!p.history?.items?.length && SOCRATES.map(([l, q], i) => <tr key={i}><td className="lbl"><span className="letter mr-1">{l[0]}</span>{l}</td><td colSpan={2}>{q}</td></tr>)}
-          {p.history?.items?.map((h, i) => <tr key={i}><td className="lbl"><span className="letter mr-1">{h.letter}</span>{h.label}</td><td colSpan={2}>{h.question ?? (h as { detail?: string }).detail}</td></tr>)}
+  const grp = (g: (typeof hx)[number]) => <Group key={g.key} t={`${g.n}. ${g.title}`} layout="question">{g.rows.map(([q, a], i) => <Row key={i} q={q} a={a} />)}</Group>;
+  return (<>
+    <section data-sheet-section="History and discriminating questions" data-step="2A" data-section-tone="green" className="sec green step">
+      <h3 className="sec-h"><button type="button" data-step-toggle="" className="sheet-heading-toggle" onClick={() => setOpen((o) => !o)} aria-expanded={open}><ClipboardList aria-hidden="true" className="h-[1em] w-[1em] shrink-0" /><span>Step 2A.</span>History & discriminating questions – ask in this order (question → if yes means)<span aria-hidden className="no-print ml-auto pl-2">{open ? "▾" : "▸"}</span></button></h3>
+      <div className={`sec-b history-flow ${open ? "" : "hidden print:block"}`}>
+        <p className="text-[9pt] mb-1 print:hidden"><Link to="/guide/$slug" params={{ slug: "history-beyond-socrates" }} className="underline text-emerald-800">Which questions fit which problem – history-taking beyond SOCRATES</Link></p>
+        <Group t={req ? "1. Opening – reason for the request (no SOCRATES)" : "1. Opening & adaptive questions"}>
+          <tr><td className="lbl">Open</td><td colSpan={2} className="history-question">What brings you in to see us today?</td></tr>
+          <tr><td className="lbl">Chronology</td><td colSpan={2} className="history-question">{oq.chronology}</td></tr>
+          {ADAPTIVE.map(([l, q], i) => <tr key={`a${i}`}><td className="lbl">{l}</td><td colSpan={2} className="history-question">{q}</td></tr>)}
         </Group>
-        {!nc ? <Group t="Discriminating questions (cause → ask → if yes → next probe)">
-          {mergeDiscriminatingQuestions(p).map((d, i) => <tr key={i}><td className="lbl">{d.cause}</td><td>{d.question}</td><td className="text-sec-red">If yes: {d.positive}{d.followUp ? <> → <i>then ask:</i> {d.followUp}</> : null}</td></tr>)}
+        <Group t={`2. Framework for this presentation – ${oq.name}`}>
+          {oq.clarifiers.map(([l, q], i) => <tr key={i}><td className="lbl"><span className="letter mr-1">{l[0]}</span>{l}</td><td colSpan={2} className="history-question">{q}</td></tr>)}
+        </Group>
+        {own && p.history?.items?.length ? <Group t={`Topic-specific questions – ${p.history?.mnemonic ?? "topic-specific questions"}`}>
+          {p.history.items.map((h, i) => <tr key={i}><td className="lbl"><span className="letter mr-1">{h.letter}</span>{h.label}</td><td colSpan={2} className="history-question">{h.question ?? (h as { detail?: string }).detail}</td></tr>)}
         </Group> : null}
+        {(p as any).template?.historyQuestions?.length ? <Group t="Detailed questions for this presentation" layout="detailed">
+          {(p as any).template.historyQuestions.map((h: { area?: string; q: string; why?: string }, i: number) => <tr key={`hq${i}`}><td className="lbl">{h.area ?? ""}</td><td className="history-question">{h.q}</td><td className="text-[0.9em]">{h.why ?? ""}</td></tr>)}
+        </Group> : null}
+        {!nc && !req ? (() => {
+          const rows = mergeDiscriminatingQuestions(p);
+          const by = (b: string) => rows.filter((d) => historyBucket(d.question) === b);
+          const head = <tr><th>Question to ask</th><th>Possible condition</th><th>Positive answer means</th></tr>;
+          const body = (list: typeof rows) => list.map((d, i) => <tr key={i}><td className="history-question">{d.question}</td><td className="lbl">{d.cause}</td><td>{d.positive}{d.followUp ? <> → <i>then ask:</i> <span className="history-question">{d.followUp}</span></> : null}</td></tr>);
+          return <>
+            {by("discriminator").length ? <Group t="Discriminating questions (ask → possible condition → what a yes means)" layout="discriminator">{head}{body(by("discriminator"))}</Group> : null}
+            {by("pmh").length ? <Group t="Past medical & surgical history" layout="discriminator">{head}{body(by("pmh"))}</Group> : null}
+            {by("meds").length ? <Group t="Medications, allergies & drug triggers" layout="discriminator">{head}{body(by("meds"))}</Group> : null}
+          </>;
+        })() : null}
+      </div>
+    </section>
+    <section data-sheet-section="Other histories" data-step="2B" data-section-tone="teal" className="sec teal step">
+      <h3 className="sec-h"><button type="button" data-step-toggle="" className="sheet-heading-toggle" onClick={() => setOtherOpen(o => !o)} aria-expanded={otherOpen}><Users aria-hidden="true" className="h-[1em] w-[1em] shrink-0" /><span>Step 2B.</span>Other histories – past, medicines, family, social, occupational, ICE<span aria-hidden className="no-print ml-auto pl-2">{otherOpen ? "▾" : "▸"}</span></button></h3>
+      <div className={`sec-b history-flow ${otherOpen ? "" : "hidden print:block"}`}>
         {!nc && p.riskFactors?.length ? <Group t="Risk factors to ask specifically">
-          {p.riskFactors.map((r, i) => <tr key={i}><td className="lbl">{r.group}</td><td colSpan={2}>{r.detail}</td></tr>)}
+          {p.riskFactors.map((r, i) => <tr key={i}><td className="lbl">{r.group}</td><td colSpan={2} className="history-question">{r.detail}</td></tr>)}
         </Group> : null}
         {hx.slice(0, 1).map(grp)}
         {hx.slice(1).map(grp)}
         {p.drugSexHistory?.length ? <Group t="Sensitive history (drugs, sexual) – where relevant">
-          {p.drugSexHistory.map((x, i) => <tr key={i}><td className="lbl">{x.topic}</td><td colSpan={2}>{x.ask}</td></tr>)}
+          {p.drugSexHistory.map((x, i) => <tr key={i}><td className="lbl">{x.topic}</td><td colSpan={2} className="history-question">{x.ask}</td></tr>)}
         </Group> : null}
-        <Group t="ICE & closing">
+        <Group t="ICE & closing" layout="question">
           {ICE.map(([q, a], i) => <Row key={i} q={q} a={a} />)}
-          {p.closingQuestions?.map((q, i) => <tr key={"c" + i}><td colSpan={2}>{q}</td></tr>)}
+          {p.closingQuestions?.map((q, i) => <tr key={"c" + i}><td colSpan={2} className="history-question">{typeof q === "string" ? q : String((q as { ask?: string }).ask ?? "")}</td></tr>)}
         </Group>
       </div>
     </section>
-  );
+  </>);
 }

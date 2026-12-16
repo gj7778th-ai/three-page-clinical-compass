@@ -1,3 +1,4 @@
+import { BackToChapter } from "@/components/BackToChapter";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import library from "@/data/refs/library.json";
@@ -34,7 +35,7 @@ function Library() {
   const cur = entries[sel]!;
   return (
     <main className="mx-auto max-w-7xl px-4 py-8">
-      <Link to="/book" className="text-sm underline">← Back to book</Link>
+      <BackToChapter className="text-sm underline" />
       <h1 className="mt-2 font-display text-3xl font-bold text-primary">Clinical Guides Library</h1>
       <p className="mb-4 text-muted-foreground">{entries.length} guides compiled from your uploaded notes.</p>
       <div className="grid gap-6 md:grid-cols-[18rem_1fr]">

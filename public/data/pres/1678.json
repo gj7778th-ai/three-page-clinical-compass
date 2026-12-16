@@ -323,6 +323,30 @@
   {
    "group": "Culturally and Linguistically Diverse (CALD) Adults",
    "advice": "Threats of visa cancellation, deportation, or social abandonment are frequent tactics of coercive control. Always use accredited, independent TIS National interpreters—never family members."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess whether exploitation of a caregiver is compromising the infant’s housing, feeding or medical care, and urgently address immediate safety needs. Report suspected child abuse or neglect as required by state or territory law."
+  },
+  {
+   "group": "Children",
+   "advice": "Speak with the child separately from the suspected exploiter where safe, using age-appropriate questions about housing, care and safety. Follow local child protection reporting requirements and arrange a safe alternative caregiver if needed."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Ask privately about threats to withdraw housing, care or financial support, and assess immediate safety and access to alternative accommodation. Discuss confidentiality and its limits, assess capacity for consent, and connect the young person with youth-specific housing and advocacy services."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Ask privately whether a partner or caregiver is using housing or care to control pregnancy decisions, antenatal care or infant feeding. Support access to maternity care and safe accommodation without alerting the suspected exploiter."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Limited housing, transport and local services may make leaving an exploitative arrangement harder and increase confidentiality concerns. Discuss safe ways to contact out-of-area or telehealth services and arrange transport or accommodation if needed."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask privately about threats to disclose sexuality, gender identity or HIV status, or to withdraw housing or care. Use the person’s affirmed name and pronouns, check which contacts are safe, and offer LGBTIQ+-inclusive housing and support services."
   }
  ],
  "patientEducation": [
@@ -693,5 +717,377 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Financial elder abuse, Medication non-adherence due to patient cognitive decline, Senile purpura / corticosteroid skin fragility",
+   "clue": "Ask privately about access to money and medicines; assess capacity for the specific decision rather than relying on a cognitive score.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adults with intellectual or physical disability",
+   "ddx": "NDIS provider or support worker financial/service fraud or neglect, Systemic deprivation of assistive technology",
+   "clue": "Ensure access to communication aids and an independent advocate; ask who controls essential equipment and supports.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Organised human trafficking, forced labour, or servitude, Domestic and family violence / coercive control",
+   "clue": "Ask privately about threats involving visa status or retained documents; offer an independent accredited interpreter.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Can you speak freely now, and is it safe for us to contact you later?",
+    "answers": [
+     {
+      "answer": "No, my carer listens or checks my phone.",
+      "pointsTo": "Domestic and family violence / coercive control",
+      "why": "Monitoring can prevent disclosure and make routine contact unsafe."
+     }
+    ]
+   },
+   {
+    "q": "Who can access your pension, bank cards or property, and have you signed anything under pressure?",
+    "answers": [
+     {
+      "answer": "Someone takes my money or makes me sign documents.",
+      "pointsTo": "Financial elder abuse",
+      "why": "Loss of control over money or property warrants independent legal advice."
+     }
+    ]
+   },
+   {
+    "q": "Are you ever left without food, water, toileting help or a way to call for assistance?",
+    "answers": [
+     {
+      "answer": "Yes, I cannot get what I need.",
+      "pointsTo": "Institutional neglect",
+      "why": "Unmet essential care needs require assessment of harm and immediate alternatives."
+     }
+    ]
+   },
+   {
+    "q": "Who gives you your medicines, and have you been given anything that makes you unusually sleepy or had essential medicines withheld?",
+    "answers": [
+     {
+      "answer": "Medicines are given against my wishes or withheld.",
+      "pointsTo": "Forced medication toxicity or withholding",
+      "why": "Sedation or interruption of essential treatment can be life-threatening."
+     },
+     {
+      "answer": "I forget doses when I manage my medicines alone.",
+      "pointsTo": "Medication non-adherence due to patient cognitive decline",
+      "why": "A functional medication assessment may identify a need for independent support."
+     }
+    ]
+   },
+   {
+    "q": "Has anyone pressed on your neck or made it difficult for you to breathe?",
+    "answers": [
+     {
+      "answer": "Yes, recently.",
+      "pointsTo": "Non-fatal strangulation / manual asphyxiation",
+      "why": "Serious injury can occur without visible marks and requires urgent assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Private history and consented physical examination",
+    "why": "Assess the person's account, immediate safety, injuries and care needs without requiring laboratory proof of abuse.",
+    "positive": "A disclosure, documented unmet need or injury consistent with the history.",
+    "changes": "Guide a patient-led safety plan, treatment and consent-based referrals."
+   },
+   {
+    "test": "Medication reconciliation and capillary blood glucose when indicated",
+    "why": "Investigate suspected administration errors, withholding, sedation or missed diabetes treatment.",
+    "positive": "A discrepancy between prescribed and administered medicines, or an abnormal glucose.",
+    "changes": "Treat urgent abnormalities, arrange a safer medication supply and escalate suspected toxicity."
+   },
+   {
+    "test": "Targeted full blood count, electrolytes, urea and creatinine",
+    "why": "Assess suspected dehydration, infection or renal impairment when clinically indicated.",
+    "positive": "Acute kidney injury, electrolyte disturbance or an abnormal blood count.",
+    "changes": "Determine urgency of fluid, infection and hospital management; results do not establish neglect."
+   },
+   {
+    "test": "Non-contrast CT brain",
+    "why": "Assess concerning head injury, new neurological signs or suspected subdural bleeding.",
+    "positive": "Subdural collection or other intracranial haemorrhage.",
+    "changes": "Urgent emergency and neurosurgical assessment."
+   },
+   {
+    "test": "Targeted plain radiograph",
+    "why": "Assess focal pain, tenderness or deformity for fracture.",
+    "positive": "Fracture at the symptomatic site.",
+    "changes": "Immobilise and arrange emergency or fracture-service assessment as appropriate."
+   },
+   {
+    "test": "Drug-specific levels or toxicology testing when clinically indicated",
+    "why": "Investigate a suspected exposure when a validated test is available and the result will affect care.",
+    "positive": "A toxic concentration of the suspected drug, or detection of a relevant substance.",
+    "changes": "Discuss with the Poisons Information Centre on 13 11 26 or the ED; a negative screen does not exclude administration."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Caregiver stress / burnout without malicious intent",
+    "features": "An overwhelmed caregiver reports inability to meet increasingly complex care needs.",
+    "discriminator": "Care failures may occur despite the caregiver seeking help; burnout does not exclude abuse.",
+    "tests": "Clinical assessment of the dependent person's unmet needs and the caregiver's capacity to provide care.",
+    "expected": "Specific tasks or times when required care cannot be provided.",
+    "management": "Arrange independent care, respite and Carer Gateway support with the person's agreement; address any immediate unmet needs.",
+    "disposition": "GP review within 3–7 days or sooner if care is failing; ED if essential needs cannot be safely met."
+   },
+   {
+    "tier": "common",
+    "condition": "Financial elder abuse",
+    "features": "Pension, bank access or property is controlled or taken against the person's wishes.",
+    "discriminator": "Unexplained transactions, coerced signatures or inability to access personal funds.",
+    "tests": "Clinical assessment; review relevant documents or transactions only with consent.",
+    "expected": "The person's account or records identify disputed access, transactions or agreements.",
+    "management": "Offer independent legal and financial advocacy; discuss safe banking and authority arrangements without contacting the alleged exploiter.",
+    "disposition": "Urgent legal or elder-abuse service referral if assets or housing are at immediate risk; GP review within 3–7 days."
+   },
+   {
+    "tier": "common",
+    "condition": "Domestic and family violence / coercive control",
+    "features": "Threats to withdraw housing or care, isolation, monitoring or control of daily decisions.",
+    "discriminator": "A pattern of threats or control makes the person afraid to refuse or seek help.",
+    "tests": "Clinical diagnosis – no routine investigations required; assess immediate danger privately.",
+    "expected": "Disclosure of controlling behaviours, threats or fear.",
+    "management": "Validate the disclosure, agree on safe communication and offer 1800RESPECT and accessible crisis accommodation.",
+    "disposition": "Call 000 for immediate danger; otherwise arrange prompt domestic violence support and safe GP review within 3–7 days."
+   },
+   {
+    "tier": "common",
+    "condition": "NDIS provider or support worker financial/service fraud or neglect",
+    "features": "Paid supports are not delivered as agreed, funds are misused, or a worker fails to provide essential care.",
+    "discriminator": "Discrepancies between support records and the participant's account or care received.",
+    "tests": "Clinical assessment; review service records with the participant's consent.",
+    "expected": "Identifiable missing supports, disputed charges or unmet care needs.",
+    "management": "Arrange alternative support and offer independent disability advocacy; discuss a complaint to the NDIS Quality and Safeguards Commission.",
+    "disposition": "Urgent same-day alternative care if essentials are unavailable; GP review within 3–7 days."
+   },
+   {
+    "tier": "common",
+    "condition": "Medication non-adherence due to patient cognitive decline",
+    "features": "Missed or duplicated doses when the person manages medicines independently.",
+    "discriminator": "Difficulty explaining or carrying out the medication regimen on direct observation.",
+    "tests": "Medication reconciliation and decision-specific cognitive and functional assessment; check drug-specific markers only when indicated.",
+    "expected": "Mismatch between the prescribed regimen and the person's demonstrated administration.",
+    "management": "Simplify the regimen where appropriate and arrange a patient-agreed, independent dispensing or administration plan.",
+    "disposition": "GP review within 1 week; urgent assessment if missed or duplicated essential medicines pose immediate danger."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Predatory caregiver romance scam or squatter exploitation",
+    "features": "A new intimate partner or live-in helper rapidly gains control of money or accommodation.",
+    "discriminator": "Pressure to transfer property, provide money or allow occupancy despite the person's wishes.",
+    "tests": "Clinical assessment; review relevant messages or documents with consent.",
+    "expected": "A disclosed pattern of pressured transfers or unwanted occupancy.",
+    "management": "Offer independent legal advice and a safe plan for access to money and housing.",
+    "disposition": "Urgent legal or housing referral if eviction or asset transfer is imminent; GP review within 3–7 days."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Institutional neglect",
+    "features": "A resident in a boarding house or supported residential service reports repeated unmet food, hygiene, mobility or medical needs.",
+    "discriminator": "Essential care is repeatedly unavailable within the residential service.",
+    "tests": "Consented examination of hydration, nutrition and skin, with targeted blood tests if clinically indicated.",
+    "expected": "Documented unmet needs or complications such as dehydration or pressure injury.",
+    "management": "Treat complications, arrange independent advocacy and alternative care; discuss reporting to the relevant jurisdictional regulator.",
+    "disposition": "Same-day ED assessment for serious dehydration, infection or inability to obtain essential care; otherwise close GP review."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Systemic deprivation of assistive technology",
+    "features": "A wheelchair, hearing aid, spectacles or communication device is withheld or inaccessible.",
+    "discriminator": "The person cannot move, communicate or seek help because a needed device has been removed or kept out of reach.",
+    "tests": "Clinical assessment of access to and safe use of the person's required device.",
+    "expected": "A required device is unavailable, inaccessible or unusable.",
+    "management": "Restore access or arrange an alternative device and independent occupational therapy or disability advocacy.",
+    "disposition": "Same-day action if the person cannot safely move or call for help; GP review within 3–7 days."
+   },
+   {
+    "tier": "rare",
+    "condition": "Organised human trafficking, forced labour, or servitude",
+    "features": "A live-in worker or dependent person reports threats, restricted movement, retained documents or work they cannot leave.",
+    "discriminator": "Coercion or threats linked to work, movement, immigration status or personal documents.",
+    "tests": "Clinical diagnosis – no routine investigations required; use an independent accredited interpreter if needed.",
+    "expected": "A private disclosure of coercion, restricted movement or inability to leave.",
+    "management": "Address immediate health and safety needs; offer specialist trafficking support and discuss Australian Federal Police referral with the person's consent where possible.",
+    "disposition": "Call 000 for immediate danger; arrange urgent specialist social work and safe accommodation."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Non-fatal strangulation / manual asphyxiation",
+    "features": "Neck compression or impeded breathing, with possible voice change, swallowing difficulty, neck pain or neurological symptoms.",
+    "discriminator": "A history of neck compression is concerning even when no external injury is visible.",
+    "tests": "Urgent ED assessment; CT angiography of the neck or other imaging as determined by the treating team.",
+    "expected": "Imaging may show vascular or other injury, but can also be normal.",
+    "management": "Arrange ambulance transfer when clinically indicated; monitor airway and neurological status while awaiting transfer.",
+    "disposition": "Immediate ED assessment; call 000 for breathing difficulty, neurological symptoms or immediate danger."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Forced medication toxicity or withholding",
+    "features": "Unexplained sedation or acute deterioration after medicines are administered or essential treatment is withheld.",
+    "discriminator": "A reported or observed discrepancy between prescribed medicines and what was actually given.",
+    "tests": "Urgent observations, blood glucose and medication reconciliation; targeted drug levels or toxicology when indicated.",
+    "expected": "Abnormal glucose, a medication discrepancy or a relevant toxic drug level.",
+    "management": "Treat immediate instability and contact the Poisons Information Centre on 13 11 26; arrange a safe independent medication supply.",
+    "disposition": "ED immediately for overdose, significant sedation or dangerous omission; call 000 if unstable."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Senile purpura / corticosteroid skin fragility",
+    "features": "Fragile skin and painless superficial ecchymoses, often on sun-exposed forearms or hands.",
+    "discriminator": "Typical skin fragility and a compatible medication history can explain bruising, but do not exclude assault.",
+    "tests": "Clinical diagnosis – no routine investigations required when the presentation is typical.",
+    "expected": "Superficial bruising and skin fragility in a compatible distribution.",
+    "management": "Protect fragile skin, review corticosteroid and anticoagulant use where relevant, and assess any separate safety concerns.",
+    "disposition": "Routine GP review; earlier assessment for unexplained injury, significant bleeding or concern about safety."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "500–1000 mg; maximum 4000 mg in 24 hours for an adult",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term; review ongoing pain",
+    "adverse": "Liver injury with overdose; rare rash",
+    "contraindications": "Hypersensitivity; seek individual dosing advice in liver disease, low body weight or frailty",
+    "monitoring": "Total intake from all products and response to treatment",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for immediate danger, serious assault, breathing difficulty, severe sedation, new neurological symptoms or a medical emergency.",
+    "Go to ED urgently after recent neck compression, suspected serious head injury, severe dehydration, sepsis or dangerous medication exposure.",
+    "If essential care or safe accommodation is unavailable today, arrange urgent hospital social work or crisis accommodation rather than relying on an unsafe discharge."
+   ],
+   "amber": [
+    "Arrange prompt review for escalating threats, missing money, worsening wounds, missed medicines or loss of access to mobility and communication aids.",
+    "Use an agreed safe method for contact and a pre-arranged response if the person misses review; avoid an unannounced welfare check unless justified by immediate risk."
+   ],
+   "green": [
+    "If safe, agree on a practical plan for medicines, transport, essential documents and a trusted contact.",
+    "1800RESPECT: 1800 737 732. Elder Abuse Helpline: 1800 353 374; service hours and pathways vary by jurisdiction.",
+    "Arrange GP review within 3–7 days, sooner if risks or care needs change."
+   ]
+  },
+  "pearls": [
+   "Speak with the person alone using a safe pretext; use an independent accredited interpreter rather than the suspected exploiter.",
+   "Accept the disclosure without assuming that bruising, pressure injury, cognitive impairment or caregiver stress proves or excludes abuse.",
+   "Capacity is decision-specific and may fluctuate; a cognitive screening score alone does not establish capacity. Support the person's participation and decisions.",
+   "Respect a capable adult's choices, including a decision not to report. Explain confidentiality limits and check jurisdiction- and setting-specific reporting duties.",
+   "Document the person's exact words, objective findings and consent; take clinical photographs only with informed consent and secure storage.",
+   "Safeguarding and public advocate powers differ across Australian jurisdictions; check the relevant local pathway rather than assuming a safeguarding unit exists everywhere.",
+   "Consider other existing sheet diagnoses when the history points to them: factitious disorder imposed on another, forced marriage, occult subdural haematoma, sepsis from pressure injury, severe self-neglect, dementia-related falls or psychosis. Do not dismiss an allegation because psychosis or dementia is present.",
+   "Examination findings and routine laboratory tests alone cannot establish who caused an injury or whether abuse occurred."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Financial elder abuse, Medication non-adherence due to patient cognitive decline, Senile purpura / corticosteroid skin fragility",
+    "clue": "Ask privately about access to money and medicines; assess capacity for the specific decision rather than relying on a cognitive score."
+   },
+   {
+    "variant": "Adults with intellectual or physical disability",
+    "ddx": "NDIS provider or support worker financial/service fraud or neglect, Systemic deprivation of assistive technology",
+    "clue": "Ensure access to communication aids and an independent advocate; ask who controls essential equipment and supports."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Organised human trafficking, forced labour, or servitude, Domestic and family violence / coercive control",
+    "clue": "Ask privately about threats involving visa status or retained documents; offer an independent accredited interpreter."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Privacy and communication",
+    "q": "Can you speak freely now? Does anyone check your phone, messages, mail or appointments?",
+    "why": "Prevents disclosure or follow-up from increasing danger."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did you first feel someone was exploiting your dependence, and has the situation changed or escalated recently?",
+    "why": "Establishes the pattern and urgency."
+   },
+   {
+    "area": "Housing",
+    "q": "Who owns or rents your home, and has anyone threatened to evict you or move you into care?",
+    "why": "Identifies housing leverage and imminent homelessness."
+   },
+   {
+    "area": "Daily care",
+    "q": "What help do you need with food, fluids, washing, toileting and moving, and what happens when that help is unavailable?",
+    "why": "Identifies unmet essential care needs."
+   },
+   {
+    "area": "Medicines",
+    "q": "Who stores and gives your medicines? Have doses been withheld, changed or given in a way that made you unusually sleepy?",
+    "why": "Identifies medication deprivation, errors or possible sedation."
+   },
+   {
+    "area": "Financial control",
+    "q": "Can you access your own money and bank cards? Has anyone taken funds or asked you to sign papers you did not understand or did not want to sign?",
+    "why": "Identifies financial coercion and urgent legal needs."
+   },
+   {
+    "area": "Threats and physical harm",
+    "q": "Has anyone hurt you, threatened you, locked you in or prevented you from leaving or calling for help?",
+    "why": "Assesses immediate safety and entrapment."
+   },
+   {
+    "area": "Strangulation and head injury",
+    "q": "Has anyone pressed on your neck, obstructed your breathing or hit your head? Have you noticed voice change, trouble swallowing, headache or weakness?",
+    "why": "Identifies injuries requiring urgent assessment."
+   },
+   {
+    "area": "Sexual boundaries",
+    "q": "Has anyone touched you during personal care or at another time without your consent or in a way that felt wrong?",
+    "why": "Offers a private opportunity to disclose sexual assault."
+   },
+   {
+    "area": "Mobility and communication",
+    "q": "Can you reach and use your wheelchair, hearing aids, glasses, communication device and phone whenever you need them?",
+    "why": "Detects deprivation of aids and inability to summon help."
+   },
+   {
+    "area": "Health impact",
+    "q": "Have you developed pain, sores, falls, weight loss, thirst or difficulty sleeping since this began?",
+    "why": "Guides examination and targeted investigations."
+   },
+   {
+    "area": "Emotional impact",
+    "q": "How has this affected your mood and sense of safety? Have you felt so trapped that you have thought about ending your life?",
+    "why": "Assesses distress and suicide risk directly."
+   },
+   {
+    "area": "Support and decisions",
+    "q": "Who do you trust, what would you like to happen, and is there anyone legally appointed to make decisions or manage money for you?",
+    "why": "Supports the person's preferences and clarifies decision-making arrangements."
+   },
+   {
+    "area": "Immediate plan",
+    "q": "Do you feel safe returning today, and what is a safe way for us to contact you or respond if you cannot attend review?",
+    "why": "Determines disposition and a safe follow-up plan."
+   }
+  ]
  }
 }

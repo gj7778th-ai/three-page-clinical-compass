@@ -24,7 +24,7 @@ export type ConditionSheet = {
   openingQuestions?: { patientSays: string; ask: string; pointsTo: string }[];
   closingQuestions?: string[];
   /** Differentials by variant (new/acute, chronic, recurrent, red flags, child, older/frail). */
-  variantDdx?: { variant: string; ddx: string; clue: string }[];
+  variantDdx?: { variant: string; ddx: string; clue: string; kind?: "age-sex" }[];
   short: {
     summary: string;
     keyFeatures: string[];
@@ -41,8 +41,8 @@ export type ConditionSheet = {
     history: string[];
     examination: string[];
     /** Diagnostic accuracy of the key signs named in `examination`: sensitivity, specificity, likelihood ratio. */
-    examNumbers?: { sign: string; sn?: string; sp?: string; lr?: string }[];
-    investigations: { test: string; finding: string; sn?: string; sp?: string; lr?: string }[];
+    examNumbers?: { sign: string; sn?: string; sp?: string; lr?: string; source?: string; context?: string }[];
+    investigations: { test: string; finding: string; sn?: string; sp?: string; lr?: string; source?: string; context?: string }[];
     differentials: string[];
     management: { immediate: string[]; nonDrug: string[]; homeCare: string[]; procedures: string[] };
     drugs: Drug[];

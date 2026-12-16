@@ -260,6 +260,14 @@
   {
    "group": "Rural and remote patients",
    "advice": "Discuss telehealth, travel assistance and locally available services without assuming they are clinically equivalent to urgent in-person assessment."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess deterioration promptly, as infants can worsen rapidly. Fever of 38°C or higher in an infant under 3 months, lethargy, poor feeding or breathing difficulty warrants urgent emergency assessment."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask whether discrimination or difficulty finding an affirming service contributed to the referral delay, and offer an appropriate alternative. Share information about gender identity or sexual orientation only when relevant and with consent."
   }
  ],
  "patientEducation": [
@@ -491,6 +499,321 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant under 3 months",
+   "ddx": "Sepsis",
+   "clue": "Fever of 38°C or higher, lethargy, poor feeding or breathing difficulty warrants urgent emergency assessment.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What has changed since the referral, and how quickly?",
+    "answers": [
+     {
+      "answer": "Sudden focal weakness or speech difficulty",
+      "pointsTo": "Stroke",
+      "why": "A sudden focal deficit requires emergency assessment."
+     },
+     {
+      "answer": "Increasing pain or functional loss over weeks",
+      "pointsTo": "Progression of the condition for which referral was made",
+      "why": "Compare the current findings with the referral baseline and reassess urgency."
+     }
+    ]
+   },
+   {
+    "q": "Was the referral sent, received and accepted?",
+    "answers": [
+     {
+      "answer": "No transmission record or receiving-service record",
+      "pointsTo": "Referral generated but not transmitted, misdirected or not received",
+      "why": "A generated letter alone does not establish receipt."
+     },
+     {
+      "answer": "The service returned the referral",
+      "pointsTo": "Referral rejected or returned",
+      "why": "Check the reason and arrange a corrected or alternative pathway."
+     },
+     {
+      "answer": "Accepted but no appointment yet",
+      "pointsTo": "Accepted referral delayed on a public outpatient waiting list",
+      "why": "Confirm priority and whether the wait remains clinically safe."
+     }
+    ]
+   },
+   {
+    "q": "Did deterioration follow a medicine change?",
+    "answers": [
+     {
+      "answer": "Symptoms began after starting, increasing or stopping a medicine",
+      "pointsTo": "Treatment adverse effect or medication withdrawal",
+      "why": "The timing may indicate a treatment-related cause rather than progression."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Current change",
+    "q": "What symptom or ability has changed since the referral, and when did the change begin?",
+    "why": "Establishes the current problem and baseline."
+   },
+   {
+    "area": "Course",
+    "q": "Was the deterioration sudden, gradual or intermittent, and is it still worsening?",
+    "why": "Helps determine urgency and whether a new illness is possible."
+   },
+   {
+    "area": "Character",
+    "q": "Where is the main symptom, what does it feel like, and does it spread?",
+    "why": "Guides a focused reassessment."
+   },
+   {
+    "area": "Triggers and treatment",
+    "q": "What makes it better or worse, and what has helped or failed while you have been waiting?",
+    "why": "Identifies relevant triggers and inadequately controlled symptoms."
+   },
+   {
+    "area": "Associated symptoms",
+    "q": "Have you developed fever, weight loss, bleeding, a new lump or other symptoms not present at referral?",
+    "why": "May reveal progression or a different diagnosis."
+   },
+   {
+    "area": "Emergency symptoms",
+    "q": "Have you had severe chest pain or breathlessness, collapse, uncontrolled bleeding, or sudden weakness, facial droop or speech difficulty?",
+    "why": "Identifies possible immediate emergencies."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Have you developed new limb weakness, numbness around the saddle area, or difficulty passing urine or controlling your bladder or bowels?",
+    "why": "May indicate spinal cord or cauda equina compression."
+   },
+   {
+    "area": "Function and support",
+    "q": "What can you no longer do, and can you eat, move around and stay safely at home?",
+    "why": "Functional decline can make outpatient waiting unsafe."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "What prescribed medicines, non-prescription products or substances have you started, changed or stopped since the referral?",
+    "why": "Identifies adverse effects, withdrawal and treatment access problems."
+   },
+   {
+    "area": "Referral timeline",
+    "q": "When was the referral agreed and sent, and which service was it sent to?",
+    "why": "Starts a factual timeline for checking transmission and destination."
+   },
+   {
+    "area": "Service response",
+    "q": "Have you received an acknowledgement, rejection, triage decision, appointment or request for more information?",
+    "why": "Distinguishes rejection, an accepted wait and a communication gap."
+   },
+   {
+    "area": "Contact and access",
+    "q": "Are your contact details correct, and have language, disability, cost, transport or caring responsibilities made contact or attendance difficult?",
+    "why": "Identifies practical barriers to closing the referral loop."
+   },
+   {
+    "area": "Distress and safety",
+    "q": "How has the delay affected your mood? If you have felt hopeless, have you had thoughts of ending your life, a plan or intent to act?",
+    "why": "Identifies distress and immediate safety needs."
+   },
+   {
+    "area": "Preferences and consent",
+    "q": "What concerns you most, who would you like involved, and may we contact the receiving service to clarify the referral?",
+    "why": "Supports shared planning and appropriate information sharing."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Referral transmission record and receiving-service confirmation",
+    "why": "Establish whether the intended service received and accepted the referral.",
+    "positive": "No transmission evidence, no receiving-service record, or a documented rejection.",
+    "changes": "Correct the destination or missing information, resend and confirm receipt and triage."
+   },
+   {
+    "test": "Receiving-service triage and appointment record",
+    "why": "Determine whether an accepted referral is waiting or needs reprioritisation.",
+    "positive": "An accepted referral with a wait that exceeds the newly assessed clinical timeframe, or priority based on outdated information.",
+    "changes": "Discuss deterioration directly with the service and confirm an upgrade or suitable alternative."
+   },
+   {
+    "test": "Condition-specific examination and comparison with previous findings",
+    "why": "Objectively reassess deterioration rather than assuming the original diagnosis.",
+    "positive": "A new focal deficit, increasing documented mass size or measurable functional decline.",
+    "changes": "Escalate according to the finding; do not wait for the original appointment when emergency care is indicated."
+   },
+   {
+    "test": "Blood cultures when sepsis is suspected",
+    "why": "Identify a bloodstream pathogen and guide later antimicrobial treatment.",
+    "positive": "Growth of a clinically relevant pathogen; cultures can be negative in sepsis.",
+    "changes": "Obtain promptly if feasible without delaying urgent treatment or transfer; tailor treatment to results."
+   },
+   {
+    "test": "Urgent brain imaging for suspected stroke",
+    "why": "Distinguish haemorrhage from other causes and guide acute treatment.",
+    "positive": "Acute intracranial haemorrhage or other stroke-related abnormality; early ischaemic stroke may not be visible on initial CT.",
+    "changes": "Emergency stroke service directs treatment; do not delay transfer for community imaging."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Progression of the condition for which referral was made",
+    "features": "The original symptoms or objective findings have worsened since referral.",
+    "discriminator": "The pattern remains consistent with the known condition, with measurable change from baseline.",
+    "tests": "Focused examination and condition-specific tests selected after reassessment.",
+    "expected": "A relevant change from the previous examination or investigation; findings depend on the condition.",
+    "management": "Provide diagnosis-specific interim care and send objective changes to the receiving clinician.",
+    "disposition": "For significant but stable deterioration, contact the service today and review within 24 hours; use ED if acute deterioration makes outpatient care unsafe."
+   },
+   {
+    "tier": "common",
+    "condition": "Referral generated but not transmitted, misdirected or not received",
+    "features": "The patient remains without an appointment and the referral pathway cannot be verified.",
+    "discriminator": "There is no transmission evidence or the intended service has no record of receipt.",
+    "tests": "Audit the dated referral and transmission record; contact the intended service.",
+    "expected": "Unsent referral, wrong destination or no receiving-service record.",
+    "management": "Send to the correct service with current clinical information and confirm receipt and triage.",
+    "disposition": "Set a time-bound acknowledgement check and GP review according to clinical urgency; escalate deterioration independently."
+   },
+   {
+    "tier": "common",
+    "condition": "Accepted referral delayed on a public outpatient waiting list",
+    "features": "The receiving service has accepted the referral but an appointment is still pending.",
+    "discriminator": "Receipt and acceptance are confirmed, with a documented priority and outstanding wait.",
+    "tests": "Check the service's acceptance, priority and expected timeframe.",
+    "expected": "Accepted referral with no appointment within the clinically required timeframe.",
+    "management": "Reassess, provide interim care and discuss an upgrade or appropriate alternative if the wait is unsafe.",
+    "disposition": "Contact the service today for significant deterioration; otherwise agree a risk-based review, generally within 1–2 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Referral rejected or returned",
+    "features": "The intended service did not accept the referral.",
+    "discriminator": "The service identifies missing information, ineligibility or an unsuitable destination.",
+    "tests": "Review the rejection notice and confirm its reason with the service.",
+    "expected": "Documented return or rejection with a stated reason.",
+    "management": "Supply required information or arrange a suitable alternative; confirm the new referral is received.",
+    "disposition": "Act today if clinically urgent; otherwise set a dated acknowledgement check and GP review."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Under-triage or failure to update priority after clinical deterioration",
+    "features": "An accepted referral's assigned priority no longer matches the current clinical picture.",
+    "discriminator": "New objective findings or red flags were absent from the original triage information.",
+    "tests": "Compare the triage record and original referral with the current assessment.",
+    "expected": "Outdated clinical information or a priority inconsistent with the receiving service's current assessment.",
+    "management": "Discuss directly with the triage clinician and send an upgrade with objective changes; confirm the agreed action.",
+    "disposition": "Contact the service today for significant stable deterioration; arrange ED assessment if emergency criteria are present."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Communication failure involving contact details, interpreter access, appointment notification or transfer between services",
+    "features": "A service attempted contact or arranged transfer, but the patient or next service did not receive the information.",
+    "discriminator": "The service record and patient account reveal an incorrect contact route, inaccessible communication or incomplete handover.",
+    "tests": "Check contact details, notification attempts and transfer records with the patient and services.",
+    "expected": "A documented mismatch or failed notification or handover.",
+    "management": "Correct details, arrange an accessible communication method or interpreter, and confirm the next contact.",
+    "disposition": "Agree a contact deadline and named follow-up owner; clinical review timing depends on current risk."
+   },
+   {
+    "tier": "rare",
+    "condition": "Occult malignancy not recognised at the original consultation",
+    "features": "A persistent or enlarging mass, unexplained bleeding or weight loss may be present.",
+    "discriminator": "New findings are not adequately explained by the original working diagnosis.",
+    "tests": "Examination and imaging or tissue sampling directed by the suspected primary site.",
+    "expected": "A suspicious lesion on imaging or malignant cells on biopsy.",
+    "management": "Arrange site-specific urgent investigation and specialist assessment; do not assign a stage without evidence.",
+    "disposition": "Urgent referral according to the suspected cancer pathway; ED if an acute complication is present."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Spinal cord or cauda equina compression",
+    "features": "New progressive limb weakness, gait change, saddle sensory loss or bladder or bowel dysfunction.",
+    "discriminator": "A new neurological deficit with back pain or known cancer raises particular concern.",
+    "tests": "Urgent neurological assessment and MRI arranged through the acute service.",
+    "expected": "MRI showing compression of the spinal cord or cauda equina; a normal scan requires assessment for other causes.",
+    "management": "Contact the emergency service and provide the neurological history and findings; do not wait for outpatient imaging.",
+    "disposition": "Immediate ED assessment; call 000 if transport is unsafe or there is life-threatening deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Stroke",
+    "features": "Sudden facial droop, arm weakness, speech disturbance or another acute focal neurological deficit.",
+    "discriminator": "Abrupt onset or last-known-well time distinguishes a possible acute stroke from gradual decline.",
+    "tests": "Emergency blood glucose and brain imaging.",
+    "expected": "CT may show haemorrhage or another acute abnormality; early ischaemia may not be visible on initial CT.",
+    "management": "Call 000, note the last-known-well time and notify emergency services; do not delay transfer for tests.",
+    "disposition": "Immediate ambulance transfer to ED or a stroke-capable service."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis",
+    "features": "Suspected infection with acute deterioration, such as confusion, marked breathlessness or circulatory compromise.",
+    "discriminator": "Systemic illness and organ dysfunction in the context of possible infection.",
+    "tests": "Urgent observations, blood cultures and lactate in the acute pathway.",
+    "expected": "Possible elevated lactate or positive cultures; neither is required to suspect sepsis.",
+    "management": "Arrange immediate emergency assessment; acute services should start time-critical sepsis treatment without waiting for culture results.",
+    "disposition": "Immediate ED; call 000 for severe illness or unsafe transport."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Immediate suicide risk",
+    "features": "Suicidal thoughts with current intent, a plan or inability to remain safe.",
+    "discriminator": "Direct questioning identifies intent, access to means and immediate safety concerns.",
+    "tests": "Clinical assessment of thoughts, intent, plan, means and immediate safety; no routine investigation establishes risk.",
+    "expected": "Current intent or a plan, or inability to agree to a safe immediate arrangement.",
+    "management": "Stay with the person, reduce access to means where safe and arrange emergency mental health support.",
+    "disposition": "Call 000 or arrange an emergency mental health response for immediate risk; do not leave the person alone."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Treatment adverse effect or medication withdrawal",
+    "features": "New symptoms follow a medicine initiation, dose change, interruption or cessation.",
+    "discriminator": "The timing and symptom pattern fit the medicine or withdrawal rather than the original illness.",
+    "tests": "Medicine reconciliation and targeted tests when indicated, such as renal function for a medicine affected by renal impairment.",
+    "expected": "A plausible temporal relationship; targeted tests may show impaired renal function or another medicine-specific abnormality.",
+    "management": "Review the implicated medicine and interactions; adjust or stop treatment only as clinically appropriate, avoiding abrupt cessation when unsafe.",
+    "disposition": "Review promptly according to severity; arrange ED for severe toxicity, serious withdrawal or acute instability."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe chest pain or breathlessness, collapse, new stroke symptoms, uncontrolled bleeding or another immediately life-threatening change.",
+    "Seek immediate ED assessment for new significant neurological deficits, suspected sepsis or inability to remain safe at home; call 000 if transport is unsafe.",
+    "For immediate suicide risk, call 000 or arrange an emergency mental health response and do not leave the person alone."
+   ],
+   "amber": [
+    "Contact the practice within 24 hours for new or worsening symptoms that are not immediately life-threatening, or sooner if the agreed condition-specific plan requires it.",
+    "Contact the practice by the agreed date if the service has not confirmed the referral; the practice will also actively check."
+   ],
+   "green": [
+    "For stable symptoms, follow the agreed interim plan and attend the scheduled GP review.",
+    "Keep a record of symptom changes and referral contacts, and ask for help if access barriers arise."
+   ]
+  },
+  "pearls": [
+   "Reassess current clinical urgency before investigating the administrative delay.",
+   "A generated referral is not proof of transmission, receipt, acceptance or an appointment.",
+   "A new unrelated illness can coexist with the original condition; distress does not exclude physical deterioration.",
+   "Acknowledge harm and apologise without speculating about blame; consider open disclosure and incident reporting under local policy.",
+   "Name the person responsible for results, referral tracking and a time-bound review until a safe handover is confirmed."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant under 3 months",
+    "ddx": "Sepsis",
+    "clue": "Fever of 38°C or higher, lethargy, poor feeding or breathing difficulty warrants urgent emergency assessment."
+   }
+  ]
+ }
 }

@@ -393,6 +393,26 @@
   {
    "group": "Aboriginal and Torres Strait Islander peoples",
    "advice": "Use culturally safe, coordinated care and check access to transport, medicines, follow-up, and employer supports."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Discuss a gradual return to school, training or work with the young person and transplant team. Assess the adolescent’s capacity to consent and offer confidential discussion about disclosure and workplace support."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer an accredited interpreter and translated information when discussing infection precautions, medicine timing and workplace adjustments. Ask about barriers to follow-up and medicines without relying on family members to interpret."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Coordinate blood tests and follow-up with the local GP and transplant team, using telehealth where appropriate. Plan reliable access to immunosuppressants and urgent assessment if fever or other concerning symptoms develop at work."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask how disability and post-transplant fatigue or treatment affect specific work tasks, transport and access to follow-up. Discuss reasonable adjustments with the patient and, with consent, their employer or occupational therapist."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and ask privately about concerns regarding workplace disclosure or discrimination. Coordinate transplant follow-up with gender-affirming care where relevant, without assuming a person’s identity or treatments."
   }
  ],
  "patientEducation": [
@@ -584,5 +604,405 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Healthcare, aged-care or childcare work",
+   "ddx": "Occupational infection exposure",
+   "clue": "Ask about direct contact with unwell people, outbreak policies and access to appropriate PPE.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Outdoor work",
+   "ddx": "Post-transplant skin cancer",
+   "clue": "Ask about cumulative sun exposure and examine any changing or non-healing lesion.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Heavy manual or safety-sensitive work",
+   "ddx": "Workplace mismatch with current capacity, Calcineurin inhibitor neurotoxicity",
+   "clue": "Assess task-specific lifting, alertness and tremor before machinery, driving or work at heights.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What transplant did you have, when, and have there been recent complications?",
+    "answers": [
+     {
+      "answer": "Recent rejection, infection or graft function change",
+      "pointsTo": "Graft instability",
+      "why": "Fitness and timing need transplant-team review rather than a fixed post-transplant interval."
+     },
+     {
+      "answer": "Stable graft and recovery",
+      "pointsTo": "Graded return to work",
+      "why": "Match hours and duties to current capacity and exposure risks."
+     }
+    ]
+   },
+   {
+    "q": "Which tasks and exposures are part of your actual job?",
+    "answers": [
+     {
+      "answer": "Sick contacts, mould, soil, sewage or animals",
+      "pointsTo": "Occupational infection exposure",
+      "why": "Task-specific controls or temporary modifications may reduce exposure."
+     },
+     {
+      "answer": "Heavy lifting or prolonged standing exceeds current capacity",
+      "pointsTo": "Workplace mismatch with current capacity",
+      "why": "Modified duties and rehabilitation may permit a safer return."
+     }
+    ]
+   },
+   {
+    "q": "What happens when you try to do the physical and mental tasks your job requires?",
+    "answers": [
+     {
+      "answer": "Gradual fatigue and weakness after inactivity",
+      "pointsTo": "Normal recovery with temporary deconditioning",
+      "why": "Rehabilitation and paced increases in activity may help."
+     },
+     {
+      "answer": "New breathlessness or pallor",
+      "pointsTo": "Anaemia",
+      "why": "A full blood count may identify a treatable contributor."
+     }
+    ]
+   },
+   {
+    "q": "Have medicines caused symptoms, or could shifts interfere with taking them?",
+    "answers": [
+     {
+      "answer": "Tremor, headache or confusion on tacrolimus or ciclosporin",
+      "pointsTo": "Calcineurin inhibitor neurotoxicity",
+      "why": "Assess urgently if severe and obtain a correctly timed level with specialist input."
+     },
+     {
+      "answer": "Diarrhoea while taking mycophenolate",
+      "pointsTo": "Mycophenolate-associated diarrhoea",
+      "why": "Infection must also be considered; do not stop immunosuppression independently."
+     }
+    ]
+   },
+   {
+    "q": "How are worry, mood and confidence affecting your plans?",
+    "answers": [
+     {
+      "answer": "Fear of infection or graft loss prevents return despite a feasible plan",
+      "pointsTo": "Fear of infection or graft loss causing work avoidance",
+      "why": "Address specific fears, screen for depression or anxiety and offer support."
+     }
+    ]
+   },
+   {
+    "q": "Have you had fever, new breathlessness, reduced urine output or sudden deterioration?",
+    "answers": [
+     {
+      "answer": "Acutely unwell, confused, breathless or hypotensive, with or without fever",
+      "pointsTo": "Sepsis",
+      "why": "Immunosuppression can blunt fever; emergency assessment is needed."
+     },
+     {
+      "answer": "New graft-specific symptoms or abnormal graft tests",
+      "pointsTo": "Acute rejection or graft dysfunction",
+      "why": "Prompt transplant-team assessment is needed."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC",
+    "why": "Investigate fatigue, pallor or suspected marrow suppression.",
+    "positive": "Low haemoglobin or low neutrophil or platelet count.",
+    "changes": "Investigate the cause and discuss significant cytopenia urgently with the transplant team."
+   },
+   {
+    "test": "Graft-specific blood tests and urinalysis",
+    "why": "Assess current graft function against the patient's baseline.",
+    "positive": "A relevant change such as rising creatinine or abnormal liver enzymes.",
+    "changes": "Contact the transplant team promptly; further imaging or biopsy is specialist-directed."
+   },
+   {
+    "test": "Tacrolimus or ciclosporin trough concentration",
+    "why": "Assess possible toxicity or adherence problems when the patient takes one of these medicines.",
+    "positive": "Level outside the individual transplant team's target, interpreted against dose and sampling time.",
+    "changes": "Discuss results and interacting medicines with the transplant team; do not independently change the dose."
+   },
+   {
+    "test": "Cultures and site-specific infection testing",
+    "why": "Investigate symptoms or signs of infection in an immunosuppressed patient.",
+    "positive": "A pathogen detected in appropriately collected blood, urine, respiratory or other site samples.",
+    "changes": "Direct antimicrobial treatment with urgent transplant or hospital input; do not delay emergency care for testing."
+   },
+   {
+    "test": "Functional and workplace assessment",
+    "why": "Compare present endurance, cognition and lifting ability with actual duties and exposures.",
+    "positive": "A specific task or exposure exceeds current capacity or cannot be adequately controlled.",
+    "changes": "Agree on restricted duties, rehabilitation and a staged review."
+   },
+   {
+    "test": "PHQ-9 or GAD-7 when clinically indicated",
+    "why": "Support assessment of persistent low mood or anxiety affecting work.",
+    "positive": "A significant symptom burden on a validated questionnaire.",
+    "changes": "Complete a clinical mental health and safety assessment and offer appropriate treatment or referral."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Normal recovery with temporary deconditioning",
+    "features": "Reduced strength and endurance after surgery or prolonged inactivity, improving gradually.",
+    "discriminator": "Fatigue tracks exertion and improves with rest without a new focal symptom.",
+    "tests": "Clinical assessment of mobility and task tolerance; no routine investigation required solely to diagnose deconditioning.",
+    "expected": "Reduced task tolerance with otherwise reassuring recovery assessment.",
+    "management": "Pace activity and progressively rebuild strength and endurance; involve physiotherapy if needed.",
+    "disposition": "GP review in 2–4 weeks to adjust the graded return; earlier if deterioration."
+   },
+   {
+    "tier": "common",
+    "condition": "Mycophenolate-associated diarrhoea",
+    "features": "Persistent loose stools or abdominal discomfort while taking mycophenolate.",
+    "discriminator": "Symptoms may follow treatment or a dose change, but infection can look similar.",
+    "tests": "FBC, electrolytes and renal function; stool testing when infection is suspected.",
+    "expected": "Possible dehydration or cytopenia; stool testing may identify an infectious alternative.",
+    "management": "Maintain hydration and discuss persistent symptoms with the transplant team; do not stop or change mycophenolate independently.",
+    "disposition": "Contact the transplant team promptly for persistent diarrhoea; same-day assessment for severe diarrhoea or inability to maintain fluids."
+   },
+   {
+    "tier": "common",
+    "condition": "Fear of infection or graft loss causing work avoidance",
+    "features": "Specific worry about exposure or graft loss prevents a planned return despite a stable recovery.",
+    "discriminator": "Avoidance is linked to identifiable work-related fears and may improve with a concrete exposure plan.",
+    "tests": "Clinical assessment; PHQ-9 or GAD-7 if broader mood or anxiety symptoms are present.",
+    "expected": "Work-related fear and avoidance identified in discussion; a questionnaire may show anxiety symptoms.",
+    "management": "Agree on practical exposure controls and a graded plan; offer psychological support when distress persists.",
+    "disposition": "GP review in 2–4 weeks; refer to a psychologist if function remains impaired."
+   },
+   {
+    "tier": "common",
+    "condition": "Workplace mismatch with current capacity",
+    "features": "Specific lifting, standing, shift or safety-sensitive tasks exceed current ability.",
+    "discriminator": "Difficulty occurs with identifiable job demands rather than all daily activities.",
+    "tests": "Clinical functional and workplace assessment; no routine laboratory investigation required to establish the mismatch.",
+    "expected": "A task demand exceeds measured or observed current capacity.",
+    "management": "With consent, provide a functional capacity statement and negotiate modified duties, breaks and graded hours.",
+    "disposition": "GP review in 2–4 weeks; refer to occupational therapy or an occupational physician for complex duties."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Anaemia",
+    "features": "Fatigue with pallor, exertional breathlessness or reduced exercise tolerance.",
+    "discriminator": "Low haemoglobin provides an objective contributor to reduced stamina.",
+    "tests": "FBC; further tests guided by indices and clinical context.",
+    "expected": "Haemoglobin below the laboratory reference range.",
+    "management": "Investigate and treat the cause with transplant-team input, including possible bleeding, kidney disease or medicine-related marrow suppression.",
+    "disposition": "GP review within 1 week for stable findings; urgent same-day assessment if severe symptoms or rapid deterioration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Occupational infection exposure",
+    "features": "Work includes close contact with sick people or exposure to mould, soil, sewage or animal waste.",
+    "discriminator": "Risk is linked to a defined workplace task, exposure intensity and available controls.",
+    "tests": "Workplace risk assessment; no routine investigation is required for exposure alone.",
+    "expected": "A specific exposure cannot be adequately avoided or controlled under current duties.",
+    "management": "Use task-specific avoidance, engineering controls, hand hygiene and appropriate PPE; review vaccination and prophylaxis with the transplant team.",
+    "disposition": "Discuss high-risk duties with the transplant team before return; review the plan with the GP within 2–4 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Post-transplant skin cancer",
+    "features": "A persistent, enlarging, crusted or bleeding skin lesion, particularly on sun-exposed skin.",
+    "discriminator": "A changing or non-healing lesion in a person receiving long-term immunosuppression.",
+    "tests": "Skin examination and biopsy of a suspicious lesion.",
+    "expected": "Histology confirms skin malignancy.",
+    "management": "Arrange diagnosis and definitive treatment; use sun-protective clothing, shade and sunscreen.",
+    "disposition": "Prompt GP assessment and early dermatology referral for a suspicious lesion; urgency depends on appearance and progression."
+   },
+   {
+    "tier": "rare",
+    "condition": "Opportunistic infection",
+    "features": "Subacute cough, fever, breathlessness or systemic symptoms during immunosuppression.",
+    "discriminator": "Symptoms may be subtle or afebrile and depend on immune status, prophylaxis and exposure.",
+    "tests": "Site-specific imaging and microbiological testing, including pathogen-specific testing directed by the transplant team.",
+    "expected": "Compatible imaging or detection of an opportunistic pathogen.",
+    "management": "Arrange urgent specialist assessment and pathogen-directed treatment; do not independently stop immunosuppression.",
+    "disposition": "Same-day transplant-team assessment; ED if breathless, hypoxic or systemically unwell."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute rejection or graft dysfunction",
+    "features": "New graft-specific symptoms or a change in graft function; rejection may also be asymptomatic.",
+    "discriminator": "A meaningful change from the patient's graft-specific baseline, sometimes after missed immunosuppression.",
+    "tests": "Graft-specific blood tests and urinalysis where relevant; imaging or biopsy as directed by the transplant team.",
+    "expected": "For example, rising creatinine in a kidney recipient or abnormal liver tests in a liver recipient; biopsy may confirm rejection.",
+    "management": "Contact the transplant team urgently and continue prescribed immunosuppression unless the team advises otherwise.",
+    "disposition": "Same-day transplant-team advice; ED for marked deterioration, anuria, severe breathlessness or other acute instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis",
+    "features": "Acute deterioration, rigors, confusion, hypotension or breathlessness, with or without fever.",
+    "discriminator": "Systemic illness in an immunosuppressed patient may progress rapidly despite muted fever.",
+    "tests": "Urgent clinical assessment, blood cultures and other site-specific tests; lactate when sepsis is suspected.",
+    "expected": "Possible pathogen-positive cultures or elevated lactate; neither is required to recognise serious illness.",
+    "management": "Arrange emergency transfer and early hospital-directed antimicrobials and resuscitation; do not delay transfer for tests.",
+    "disposition": "Call 000 for shock, confusion, severe breathlessness or rapid deterioration; otherwise urgent ED assessment if sepsis is suspected."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pulmonary embolism",
+    "features": "New sudden breathlessness, pleuritic chest pain, syncope or unilateral leg swelling.",
+    "discriminator": "Abrupt cardiopulmonary symptoms or associated unilateral leg symptoms.",
+    "tests": "ED-directed assessment and imaging, such as CT pulmonary angiography when appropriate.",
+    "expected": "Pulmonary arterial filling defect on CT pulmonary angiography.",
+    "management": "Arrange emergency assessment; anticoagulation is guided by the treating hospital and bleeding risk.",
+    "disposition": "ED immediately; call 000 for severe breathlessness, syncope or haemodynamic instability."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Calcineurin inhibitor neurotoxicity",
+    "features": "New tremor, headache, confusion, visual disturbance or seizures while taking tacrolimus or ciclosporin.",
+    "discriminator": "Neurological symptoms may follow a dose change or an interacting medicine and can mimic anxiety or fatigue.",
+    "tests": "Correctly timed drug trough, renal function, electrolytes and blood pressure; further neurological assessment as indicated.",
+    "expected": "A level above the individual's target or associated renal or electrolyte abnormality may be present; toxicity can occur without a high level.",
+    "management": "Check interacting medicines and urgently consult the transplant team; do not independently alter immunosuppression.",
+    "disposition": "Same-day transplant-team advice for new concerning symptoms; ED immediately for confusion, seizure, severe headache or visual change."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "tacrolimus",
+    "dose": "Individualised by the transplant team",
+    "route": "oral",
+    "frequency": "As prescribed by the transplant team",
+    "duration": "Ongoing as directed by the transplant team",
+    "adverse": "Tremor, hypertension, nephrotoxicity, hyperkalaemia and neurotoxicity.",
+    "contraindications": "Significant toxicity requires specialist assessment; do not stop independently.",
+    "monitoring": "Correctly timed trough level, renal function, potassium, blood pressure and adherence.",
+    "source": "Australian Medicines Handbook; individual transplant-unit protocol"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathlessness, chest pain, collapse, seizure, confusion or rapid deterioration.",
+    "Seek emergency assessment for suspected sepsis; serious infection can occur without fever.",
+    "Seek urgent assessment for anuria, severe fluid overload or marked graft-related deterioration."
+   ],
+   "amber": [
+    "Contact the transplant team promptly for fever or other new infection symptoms, persistent diarrhoea, reduced urine output, jaundice or a concerning change in graft tests.",
+    "Contact the transplant team urgently about missed immunosuppressant doses, a possible drug interaction or new tremor, headache or visual symptoms.",
+    "Stop safety-sensitive duties and seek review if dizziness, sedation, tremor or poor concentration makes work unsafe."
+   ],
+   "green": [
+    "Continue immunosuppression and prophylaxis as prescribed; plan reliable dose times and monitoring around work.",
+    "Use agreed workplace controls, hand hygiene and sun protection; review the graded plan if fatigue limits progress.",
+    "Keep transplant contact details and the agreed follow-up appointments accessible."
+   ]
+  },
+  "pearls": [
+   "Fitness for work depends on graft stability, current function and actual duties, not time since transplantation alone.",
+   "Coordinate restrictions and medicine changes with the transplant team; share a functional statement with the employer only with the patient's consent.",
+   "Review non-live vaccinations against the Australian Immunisation Handbook; live vaccines generally require transplant-specialist advice.",
+   "Check new medicines and supplements for interactions, particularly with tacrolimus or ciclosporin; avoid grapefruit.",
+   "Chronic rejection, depression, diabetes, hypertension, neuropathy, adrenal suppression and other causes of fatigue may also require targeted assessment."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Healthcare, aged-care or childcare work",
+    "ddx": "Occupational infection exposure",
+    "clue": "Ask about direct contact with unwell people, outbreak policies and access to appropriate PPE."
+   },
+   {
+    "variant": "Outdoor work",
+    "ddx": "Post-transplant skin cancer",
+    "clue": "Ask about cumulative sun exposure and examine any changing or non-healing lesion."
+   },
+   {
+    "variant": "Heavy manual or safety-sensitive work",
+    "ddx": "Workplace mismatch with current capacity, Calcineurin inhibitor neurotoxicity",
+    "clue": "Assess task-specific lifting, alertness and tremor before machinery, driving or work at heights."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Transplant course",
+    "q": "What type of transplant did you receive and when, and what has recovery been like?",
+    "why": "Organ type, timing and recovery shape the return plan."
+   },
+   {
+    "area": "Complications",
+    "q": "Have you had rejection, graft problems, infection, hospital admissions or biopsies since the transplant?",
+    "why": "Recent complications may require delayed or modified duties."
+   },
+   {
+    "area": "Goals and timing",
+    "q": "When do you hope to return, what matters most about returning, and what has your transplant team advised?",
+    "why": "Align the plan with the patient's goals and specialist restrictions."
+   },
+   {
+    "area": "Work tasks",
+    "q": "What do you actually do during a shift, including lifting, standing, travel, driving, machinery or working at heights?",
+    "why": "Identify physical and safety-sensitive demands."
+   },
+   {
+    "area": "Work exposures",
+    "q": "Do you encounter unwell people, children, blood or body fluids, food, animals, soil, dust, mould or sewage?",
+    "why": "Identify task-specific infection and environmental risks."
+   },
+   {
+    "area": "Capacity and course",
+    "q": "How far can you walk, how long can you stand or concentrate, and how has this changed over recent weeks?",
+    "why": "Establish a baseline and distinguish recovery from deterioration."
+   },
+   {
+    "area": "Fatigue and triggers",
+    "q": "When is fatigue worst, what brings it on, how long does recovery take, and does it affect safe travel or work tasks?",
+    "why": "Guide pacing and assess functional impact."
+   },
+   {
+    "area": "Graft warning symptoms",
+    "q": "Have you noticed reduced urine output, swelling, jaundice, new breathlessness or changes in your usual blood pressure?",
+    "why": "Identify possible graft dysfunction or fluid problems."
+   },
+   {
+    "area": "Infection",
+    "q": "Have you had fever, rigors, cough, diarrhoea, urinary symptoms, a wound problem or a recent infectious contact?",
+    "why": "Infection may affect fitness and need prompt treatment."
+   },
+   {
+    "area": "Medicines and timing",
+    "q": "Which immunosuppressants and preventive medicines do you take, at what times, and have any doses been missed or changed?",
+    "why": "Identify adherence barriers and the need for transplant-team advice."
+   },
+   {
+    "area": "Adverse effects and interactions",
+    "q": "Have you had tremor, headache, diarrhoea, mouth ulcers, poor sleep or concentration changes, or started any new medicines or supplements?",
+    "why": "Identify possible toxicity and interactions."
+   },
+   {
+    "area": "Mood and cognition",
+    "q": "How are worry about infection or graft loss, low mood, memory or concentration affecting your confidence and daily function?",
+    "why": "Recognise psychological and cognitive barriers to return."
+   },
+   {
+    "area": "Workplace supports",
+    "q": "Can your workplace provide shorter shifts, modified duties, hand hygiene, PPE, rest breaks and time for medicines and appointments?",
+    "why": "Determine which practical adjustments are feasible."
+   },
+   {
+    "area": "Practical and disclosure needs",
+    "q": "Are transport, income, leave or concerns about disclosure affecting your decision, and what information would you consent to share with your employer?",
+    "why": "Address practical barriers while protecting confidentiality."
+   }
+  ]
  }
 }

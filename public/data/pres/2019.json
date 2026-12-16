@@ -370,6 +370,34 @@
   {
    "group": "Paediatric Patients",
    "advice": "Acute vertigo is rare in young children; consider Benign Paroxysmal Vertigo of Childhood, otitis media, or posterior fossa tumours. Prochlorperazine and promethazine are contraindicated under age 2."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Infants cannot describe dizziness; caregiver reports of episodic head tilt, imbalance or abnormal eye movements may suggest vestibular or neurological disease. Acute abnormal eye movements, lethargy, poor feeding or other neurological signs warrant urgent assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Consider orthostatic intolerance, dehydration, migraine, iron deficiency and, where relevant, pregnancy. Offer confidential time alone and assess capacity to consent, while discussing substance use, eating patterns and medicines without judgement."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care, including an Aboriginal and Torres Strait Islander health worker if desired, and ask about hearing or ear problems that may accompany dizziness. Agree on a management plan that accounts for access to investigations, vestibular therapy and follow-up."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter rather than relying on family to describe symptoms or obtain consent. Clarify whether ‘dizzy’ means spinning, faintness or imbalance, using the patient's own words and checking understanding."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange telehealth or visiting vestibular services where available, but do not delay emergency transfer for suspected stroke or other acute neurological red flags. Plan transport and follow-up before discharge, particularly when falls risk is high."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and supported decision-making, and establish the person's usual mobility and neurological baseline with their permission. Adapt positional testing and manoeuvres to physical limitations, and assess falls risk and medicine effects."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and ask privately about relevant medicines and anatomy rather than making assumptions. Include medicines such as spironolactone in the assessment of postural dizziness, and consider pregnancy where biologically possible."
   }
  ],
  "patientEducation": [
@@ -676,5 +704,395 @@
    "ask": "Have you been treated with any strong intravenous antibiotics (like gentamicin) or chemotherapy agents (cisplatin)?",
    "why": "Aminoglycosides selectively destroy vestibular hair cells, resulting in irreversible bilateral vestibular loss and severe oscillopsia."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Orthostatic hypotension, medication-induced dizziness, cardiac arrhythmia",
+   "clue": "Check lying and standing blood pressure, pulse, ECG and recent medicine changes; assess falls and baseline mobility.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Anaemia, orthostatic hypotension, vertebral artery dissection",
+   "clue": "Ask about bleeding and hydration; new severe headache, neck pain or neurological symptoms need urgent assessment, including postpartum.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Occupation or activity involving neck trauma or manipulation",
+   "ddx": "Vertebral artery dissection",
+   "clue": "New neck or occipital pain with acute vertigo or neurological symptoms requires emergency transfer.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Do brief spells occur when rolling over in bed or looking up?",
+    "answers": [
+     {
+      "answer": "Yes, spinning lasts seconds",
+      "pointsTo": "Benign paroxysmal positional vertigo",
+      "why": "Brief, position-triggered attacks suggest BPPV; perform positional testing."
+     }
+    ]
+   },
+   {
+    "q": "Is the dizziness continuous for hours to days, with vomiting or difficulty walking?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Vestibular neuritis or posterior circulation stroke",
+      "why": "Acute vestibular syndrome requires assessment for central causes."
+     }
+    ]
+   },
+   {
+    "q": "Does lightheadedness begin on standing and improve on sitting or lying?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Orthostatic hypotension",
+      "why": "Check lying and standing blood pressure and contributing medicines."
+     }
+    ]
+   },
+   {
+    "q": "Do attacks come with unilateral tinnitus, ear fullness or fluctuating hearing?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Meniere disease",
+      "why": "Recurrent vertigo with fluctuating auditory symptoms warrants audiometry."
+     }
+    ]
+   },
+   {
+    "q": "Is dizziness accompanied by palpitations, exertion or a blackout?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Cardiac arrhythmia",
+      "why": "Cardiac presyncope may precede sudden deterioration; obtain an ECG and assess urgency."
+     }
+    ]
+   },
+   {
+    "q": "Is there new double vision, slurred speech, weakness or severe imbalance?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Posterior circulation stroke or TIA",
+      "why": "Activate emergency stroke assessment; symptoms may resolve in TIA."
+     }
+    ]
+   },
+   {
+    "q": "Have you developed new severe one-sided neck or occipital pain, especially after neck injury or manipulation?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Vertebral artery dissection",
+      "why": "Pain with acute vestibular or neurological symptoms warrants emergency vascular assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Dix–Hallpike manoeuvre",
+    "why": "For brief, triggered positional vertigo when neck movement is safe.",
+    "positive": "Transient torsional upbeating nystagmus with the affected ear down supports posterior-canal BPPV.",
+    "changes": "Perform an appropriately targeted Epley manoeuvre."
+   },
+   {
+    "test": "Lying and standing blood pressure",
+    "why": "Assess dizziness on standing; measure after lying and at 1 and 3 minutes standing.",
+    "positive": "A sustained systolic fall of at least 20 mmHg or diastolic fall of at least 10 mmHg supports orthostatic hypotension.",
+    "changes": "Review volume status and medicines; treat the cause."
+   },
+   {
+    "test": "12-lead ECG and symptom-timed ambulatory monitoring",
+    "why": "Assess palpitations, syncope or unexplained presyncope.",
+    "positive": "High-grade atrioventricular block or an arrhythmia correlated with symptoms supports a cardiac cause.",
+    "changes": "High-grade block or unstable symptoms require emergency transfer; select monitoring duration to match episode frequency."
+   },
+   {
+    "test": "Capillary glucose",
+    "why": "Promptly assess sweating, confusion or presyncope, especially with insulin or sulfonylurea use.",
+    "positive": "Low glucose during symptoms supports hypoglycaemia.",
+    "changes": "Treat immediately and recheck; do not give oral treatment if swallowing is unsafe."
+   },
+   {
+    "test": "Full blood examination",
+    "why": "Assess fatigue, pallor, bleeding or exertional lightheadedness.",
+    "positive": "Low haemoglobin supports anaemia; indices help guide investigation of the cause.",
+    "changes": "Assess severity and bleeding; investigate and treat the cause."
+   },
+   {
+    "test": "Audiometry",
+    "why": "Assess recurrent vertigo with auditory symptoms or persistent asymmetric hearing loss.",
+    "positive": "Fluctuating low-frequency sensorineural loss supports Meniere disease; asymmetric sensorineural loss warrants assessment for vestibular schwannoma.",
+    "changes": "Guide ENT referral and consideration of internal auditory canal imaging."
+   },
+   {
+    "test": "Emergency brain and vascular imaging",
+    "why": "For suspected posterior circulation stroke or vertebral artery dissection; do not delay transfer to arrange outpatient imaging.",
+    "positive": "MRI diffusion restriction supports infarction; CT or MR angiography may show dissection.",
+    "changes": "Direct urgent stroke or vascular treatment. Early negative MRI does not reliably exclude posterior circulation stroke."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Benign paroxysmal positional vertigo",
+    "features": "Brief spinning when rolling in bed, looking up or bending.",
+    "discriminator": "Attacks are position-triggered and usually last less than a minute.",
+    "tests": "Dix–Hallpike; supine roll test if horizontal-canal disease suspected.",
+    "expected": "Posterior-canal BPPV: transient torsional upbeating nystagmus with the affected ear down.",
+    "management": "Perform Epley manoeuvre for posterior-canal disease; use a canal-specific manoeuvre for other variants. No routine medicine.",
+    "disposition": "GP review in 1–2 weeks; refer to vestibular physiotherapy or ENT if persistent or atypical."
+   },
+   {
+    "tier": "common",
+    "condition": "Vestibular neuritis",
+    "features": "Acute sustained vertigo for days with nausea, head-motion intolerance and unsteadiness.",
+    "discriminator": "No new hearing loss; diagnose only after appropriate assessment for stroke.",
+    "tests": "Neurological, gait and eye-movement examination; HINTS only by a trained clinician in appropriate acute continuous vestibular syndrome with spontaneous nystagmus.",
+    "expected": "A trained HINTS examiner may find an abnormal head impulse, unidirectional horizontal nystagmus and no skew.",
+    "management": "Hydration, early mobilisation and vestibular rehabilitation; for severe nausea consider prochlorperazine 5–10 mg orally up to three times daily as needed for no more than 48–72 hours.",
+    "disposition": "ED if stroke cannot be safely excluded, oral intake is inadequate or walking is unsafe; otherwise GP review within 48–72 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Orthostatic hypotension",
+    "features": "Lightheadedness or visual greying shortly after standing, relieved by sitting or lying.",
+    "discriminator": "Symptoms relate to upright posture rather than head position alone.",
+    "tests": "Lying and standing blood pressure at 1 and 3 minutes.",
+    "expected": "Sustained systolic fall of at least 20 mmHg or diastolic fall of at least 10 mmHg.",
+    "management": "Correct dehydration if present, review contributing medicines, rise slowly and use leg counter-manoeuvres; individualise fluid advice.",
+    "disposition": "GP review within 1–2 weeks after changes; ED for syncope, injury, persistent severe hypotension or inability to maintain hydration."
+   },
+   {
+    "tier": "common",
+    "condition": "Vestibular migraine",
+    "features": "Recurrent vertigo lasting minutes to hours, sometimes with photophobia, phonophobia or migraine headache.",
+    "discriminator": "Migraine history and migrainous features during attacks; headache need not occur with every episode.",
+    "tests": "Clinical diagnosis – no routine investigations required when the presentation is typical.",
+    "expected": "Recurrent vestibular episodes associated with migraine features.",
+    "management": "Identify triggers, regularise sleep and meals, and treat migraine; consider preventive therapy if frequent or disabling.",
+    "disposition": "GP review in 4–6 weeks with a symptom diary; refer to neurology if atypical, uncertain or refractory."
+   },
+   {
+    "tier": "common",
+    "condition": "Medication-induced dizziness",
+    "features": "Lightheadedness, sedation or imbalance following a medicine start or dose increase.",
+    "discriminator": "Temporal relationship to a sedative, antihypertensive, diuretic or other implicated medicine.",
+    "tests": "Medication reconciliation, pulse and lying/standing blood pressure.",
+    "expected": "A plausible temporal relationship; postural blood pressure fall may be present.",
+    "management": "Review the indication and, where safe, reduce or stop the suspected medicine with a withdrawal plan; avoid abrupt cessation of medicines requiring tapering.",
+    "disposition": "GP review within 1–2 weeks after adjustment; urgent assessment for collapse, severe sedation or injury."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Meniere disease",
+    "features": "Spontaneous recurrent vertigo attacks with unilateral fluctuating hearing loss, tinnitus or aural fullness.",
+    "discriminator": "Auditory symptoms accompany recurrent episodes rather than isolated brief positional spells.",
+    "tests": "Pure-tone audiometry.",
+    "expected": "Low- to mid-frequency sensorineural hearing loss in the affected ear.",
+    "management": "Discuss attack management and symptom diary; consider ENT-directed preventive treatment, noting uncertain evidence for betahistine.",
+    "disposition": "Refer to ENT and audiology; sudden hearing loss requires same-day urgent assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Cardiac arrhythmia",
+    "features": "Sudden presyncope or syncope, sometimes with palpitations or during exertion.",
+    "discriminator": "Abrupt episodes without a positional trigger; a normal resting ECG does not exclude intermittent arrhythmia.",
+    "tests": "12-lead ECG; ambulatory ECG monitoring matched to episode frequency.",
+    "expected": "High-grade block or tachyarrhythmia, ideally correlated with symptoms.",
+    "management": "Assess haemodynamic stability and treat the documented rhythm in an appropriate monitored setting.",
+    "disposition": "Call 000 for syncope with chest pain, dyspnoea, ongoing palpitations or instability; urgent cardiology review for high-risk unexplained episodes."
+   },
+   {
+    "tier": "rare",
+    "condition": "Vestibular schwannoma",
+    "features": "Gradually progressive unilateral hearing loss or tinnitus with subtle imbalance.",
+    "discriminator": "Persistent asymmetric auditory symptoms rather than recurrent short positional attacks.",
+    "tests": "Audiometry and MRI of the internal auditory canals.",
+    "expected": "Asymmetric sensorineural hearing loss and an enhancing internal auditory canal mass.",
+    "management": "ENT-directed assessment and discussion of surveillance or treatment according to tumour characteristics.",
+    "disposition": "Refer to ENT for persistent asymmetric hearing loss; sudden hearing loss requires same-day assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Posterior circulation stroke or TIA",
+    "features": "Acute vertigo or imbalance, sometimes with diplopia, dysarthria, dysphagia or limb incoordination.",
+    "discriminator": "Severe truncal ataxia, focal neurological signs or central eye-movement findings; stroke can occur without obvious focal weakness.",
+    "tests": "Urgent stroke assessment and brain imaging; appropriately performed HINTS may identify central signs in acute continuous vestibular syndrome with spontaneous nystagmus.",
+    "expected": "Central HINTS signs or posterior circulation infarction on imaging; early MRI may be negative.",
+    "management": "Activate emergency stroke pathway; record time last known well and do not delay transfer for imaging.",
+    "disposition": "Call 000 immediately, including for resolved symptoms suggestive of TIA."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Vertebral artery dissection",
+    "features": "New unilateral neck or occipital pain with acute vertigo or posterior circulation neurological symptoms.",
+    "discriminator": "May follow minor neck trauma or manipulation; absence of trauma does not exclude it.",
+    "tests": "Emergency CT or MR angiography of the head and neck.",
+    "expected": "Arterial narrowing, occlusion or imaging evidence of a dissection.",
+    "management": "Activate emergency stroke pathway; avoid neck manipulation.",
+    "disposition": "Call 000 for immediate ED and stroke-team assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypoglycaemia",
+    "features": "Sudden lightheadedness with sweating, tremor, hunger or confusion, particularly with insulin or sulfonylurea use.",
+    "discriminator": "Symptoms occur with low glucose and improve after glucose correction.",
+    "tests": "Immediate capillary blood glucose during symptoms.",
+    "expected": "Low glucose, commonly below 4 mmol/L in a person with diabetes.",
+    "management": "If alert and able to swallow, give 15 g rapid-acting carbohydrate orally and recheck glucose after 15 minutes; repeat if still low. If unable to swallow safely, give nothing orally and call 000.",
+    "disposition": "ED for severe, recurrent or sulfonylurea-associated hypoglycaemia; otherwise prompt GP review of the cause and diabetes treatment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Anaemia",
+    "features": "Exertional lightheadedness, fatigue, breathlessness or pallor rather than spinning.",
+    "discriminator": "Ask about heavy menstrual bleeding, gastrointestinal bleeding and dietary iron intake.",
+    "tests": "Full blood examination and, if iron deficiency is suspected, ferritin.",
+    "expected": "Low haemoglobin; low ferritin supports iron deficiency.",
+    "management": "Treat the cause and replace iron when deficiency is confirmed; investigate the source of blood loss.",
+    "disposition": "Urgent ED assessment for instability, active significant bleeding, chest pain or severe symptoms; otherwise GP review within a week to plan investigation."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "prochlorperazine",
+    "dose": "5–10 mg, maximum 30 mg daily",
+    "route": "oral",
+    "frequency": "up to three times daily as needed",
+    "duration": "shortest necessary; no more than 48–72 hours for acute vestibular symptoms",
+    "adverse": "Sedation, postural hypotension, acute dystonia and other extrapyramidal effects.",
+    "contraindications": "Parkinson disease, severe central nervous system depression and hypersensitivity.",
+    "monitoring": "Sedation, falls and extrapyramidal effects; stop when severe nausea settles.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines: Neurology"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for sudden double vision, speech or swallowing difficulty, weakness, severe truncal instability, or new severe neck or occipital pain.",
+    "Call 000 for dizziness with syncope, chest pain, acute breathlessness, ongoing palpitations or severe confusion.",
+    "Seek same-day emergency assessment for sudden hearing loss, or fever with mastoid swelling, meningism or altered consciousness."
+   ],
+   "amber": [
+    "Seek urgent reassessment for worsening imbalance, repeated vomiting, inability to drink, recurrent fainting or a new hearing change.",
+    "Return if positional symptoms persist despite treatment or the diagnosis is uncertain."
+   ],
+   "green": [
+    "Avoid driving, ladders and swimming alone while dizzy or while taking sedating medicines.",
+    "Keep a symptom and trigger diary and attend the agreed review."
+   ]
+  },
+  "pearls": [
+   "Use timing and triggers to classify the syndrome; head movement can worsen continuous vestibular neuritis and does not by itself establish BPPV.",
+   "HINTS is not a screening test for brief episodic dizziness or a substitute for stroke assessment; it requires training and the correct clinical setting.",
+   "A peripheral-appearing examination or early negative MRI does not safely exclude stroke when clinical suspicion remains.",
+   "Acute labyrinthitis includes new hearing loss; distinguish it from vestibular neuritis and arrange urgent assessment of sudden hearing loss.",
+   "Persistent postural-perceptual dizziness causes chronic non-spinning dizziness worsened by upright posture, movement or visually complex environments; vestibular rehabilitation and psychological treatment can help.",
+   "Other sheet differentials include panic disorder, sensory ataxia, multiple sclerosis, superior semicircular canal dehiscence and cervicogenic dizziness; assess according to their specific clues rather than assuming a peripheral vestibular cause."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Orthostatic hypotension, medication-induced dizziness, cardiac arrhythmia",
+    "clue": "Check lying and standing blood pressure, pulse, ECG and recent medicine changes; assess falls and baseline mobility."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Anaemia, orthostatic hypotension, vertebral artery dissection",
+    "clue": "Ask about bleeding and hydration; new severe headache, neck pain or neurological symptoms need urgent assessment, including postpartum."
+   },
+   {
+    "variant": "Occupation or activity involving neck trauma or manipulation",
+    "ddx": "Vertebral artery dissection",
+    "clue": "New neck or occipital pain with acute vertigo or neurological symptoms requires emergency transfer."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the dizziness first start, was onset sudden, and has it been continuous or in separate attacks?",
+    "why": "Distinguishes acute sustained from episodic syndromes."
+   },
+   {
+    "area": "Episode duration",
+    "q": "How long does each spell last, and are you completely back to baseline between spells?",
+    "why": "Seconds, hours and days suggest different causes."
+   },
+   {
+    "area": "Character",
+    "q": "What do you feel during an episode: spinning, faintness, imbalance or difficulty focusing vision?",
+    "why": "Clarifies the experience without relying on the label alone."
+   },
+   {
+    "area": "Position triggers",
+    "q": "Does rolling in bed, looking up or bending reliably bring on a brief spell?",
+    "why": "Identifies triggered positional vertigo."
+   },
+   {
+    "area": "Standing and exertion",
+    "q": "Does it happen on standing, during exercise, or while sitting or lying still, and does sitting down relieve it?",
+    "why": "Distinguishes postural symptoms from higher-risk cardiac patterns."
+   },
+   {
+    "area": "Ear symptoms",
+    "q": "Have you noticed new hearing loss, one-sided tinnitus, ear fullness, pain or discharge?",
+    "why": "Identifies auditory involvement and urgent ear disease."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Have you had double vision, slurred speech, trouble swallowing, weakness, numbness or clumsiness?",
+    "why": "Screens for posterior circulation neurological symptoms."
+   },
+   {
+    "area": "Headache and neck",
+    "q": "Is there a new severe headache or neck pain, or recent neck injury or manipulation?",
+    "why": "Raises concern for dissection or other acute neurological disease."
+   },
+   {
+    "area": "Cardiac symptoms",
+    "q": "Have you blacked out or had a racing heartbeat, chest pain or breathlessness with the dizziness?",
+    "why": "Identifies potentially dangerous cardiac presyncope."
+   },
+   {
+    "area": "Migraine features",
+    "q": "Do episodes occur with migraine headache, visual aura, light sensitivity or sound sensitivity, and have you had migraine before?",
+    "why": "Supports assessment for vestibular migraine."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "What prescribed, over-the-counter and recreational drugs or alcohol do you use, and what has recently changed? Have you received gentamicin or chemotherapy?",
+    "why": "Identifies hypotensive, sedating and ototoxic exposures."
+   },
+   {
+    "area": "Systemic and metabolic symptoms",
+    "q": "Have you had poor intake, vomiting, diarrhoea, sweating or tremor, heavy periods, black stools or other bleeding?",
+    "why": "Assesses dehydration, hypoglycaemia and anaemia."
+   },
+   {
+    "area": "Impact and safety",
+    "q": "Can you sit and walk unaided, eat and drink, work and drive? Have you fallen or nearly fallen?",
+    "why": "Determines immediate safety and need for transfer or support."
+   },
+   {
+    "area": "Background and prior episodes",
+    "q": "Have you had similar episodes, hearing problems, diabetes, heart disease, stroke or migraine, and what treatments helped?",
+    "why": "Establishes recurrence, vascular risk and prior diagnoses."
+   }
+  ]
+ }
 }

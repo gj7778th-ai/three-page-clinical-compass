@@ -574,6 +574,22 @@
   {
    "group": "Carers",
    "advice": "Assess carer strain, respite needs, carer health and contingency plans. A report is stronger if it specifies whether support is sustainable without additional services."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter when discussing assessment needs and consent, rather than relying on family members. Document language preferences and any cultural factors affecting care or access."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Document how distance, transport, connectivity and local service availability affect daily function and access to care. Consider telehealth where appropriate, while recognising that an in-person functional or home assessment may still be needed."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Describe functional needs, communication supports and assistive technology without attributing all limitations to ageing. Clarify existing disability supports and relevant aged-care or disability-service pathways without assuming eligibility."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person’s affirmed name and pronouns and ask whom they want involved in care, including chosen family. Obtain consent before disclosing sensitive information and document preferences for safe, inclusive services."
   }
  ],
  "patientEducation": [
@@ -797,5 +813,174 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify",
+    "ask": "Who requested the report, what decision will it support, and where should it be sent?"
+   },
+   {
+    "step": "Agree",
+    "ask": "Confirm the scope, deadline, any fee, consent and preferred communication arrangements."
+   },
+   {
+    "step": "Prepare",
+    "ask": "Use relevant records and, with permission, input from people who know the person's daily support needs."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Assessment pathway unclear",
+    "need": "Identify the requesting service and current process.",
+    "solution": "Check the request with the assessor or My Aged Care; do not assume a GP report determines eligibility."
+   },
+   {
+    "issue": "Report lacks practical detail",
+    "need": "Describe daily assistance and existing supports.",
+    "solution": "Record specific examples, frequency of help, source of information and any limitations in the evidence."
+   },
+   {
+    "issue": "Family requests disclosure",
+    "need": "Respect the person's preferences and privacy.",
+    "solution": "Speak with the person privately where possible; confirm consent or the representative's authority before sharing."
+   },
+   {
+    "issue": "Support may not be sustainable",
+    "need": "Understand current help and backup arrangements.",
+    "solution": "Document gaps and help the person contact the relevant service or assessor."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Accuracy and transparency",
+    "detail": "Provide an honest, factual report; distinguish personal knowledge from information supplied by others and acknowledge limitations.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Privacy and consent",
+    "detail": "Discuss the purpose and recipient, share relevant information appropriately and record consent or the basis for disclosure.",
+    "source": "Office of the Australian Information Commissioner, Australian Privacy Principles and health information guidance"
+   },
+   {
+    "duty": "Respect decision-making",
+    "detail": "Involve the person in decisions and verify any representative's authority under the applicable state or territory law.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "Who asked for the report, and what decision or assessment is it intended to support?",
+    "why": "Identifies the purpose and audience."
+   },
+   {
+    "area": "Form and scope",
+    "q": "Have you received a form or written request, and does it specify what information is needed?",
+    "why": "Prevents unnecessary or incomplete reporting."
+   },
+   {
+    "area": "Timing",
+    "q": "When is the assessment or report due, and has a service already contacted you?",
+    "why": "Helps prioritise and coordinate the work."
+   },
+   {
+    "area": "Goals",
+    "q": "What outcome are you hoping for: help at home, respite, residential care, or another service?",
+    "why": "Keeps the report aligned with the person's goals."
+   },
+   {
+    "area": "Daily assistance",
+    "q": "Which everyday tasks do you want help with, and what sort of help works for you?",
+    "why": "Identifies practical support needs and preferences."
+   },
+   {
+    "area": "Existing support",
+    "q": "Who currently helps you, with which tasks and how often?",
+    "why": "Describes support already in place."
+   },
+   {
+    "area": "Support gaps",
+    "q": "Are there times when help is unavailable, and what happens if your usual helper cannot attend?",
+    "why": "Identifies gaps and contingency needs."
+   },
+   {
+    "area": "Living context",
+    "q": "Who lives with you, and are there housing, transport or local service barriers the assessor should know about?",
+    "why": "Explains the context in which support is needed."
+   },
+   {
+    "area": "Choice and involvement",
+    "q": "Who would you like involved in preparing the report or speaking with the assessor?",
+    "why": "Respects the person's choices about participation."
+   },
+   {
+    "area": "Information sharing",
+    "q": "What information are you comfortable sharing, and with which person or organisation?",
+    "why": "Clarifies consent and disclosure preferences."
+   },
+   {
+    "area": "Representative",
+    "q": "Is anyone formally authorised to make decisions or receive information on your behalf, and can we see the relevant document?",
+    "why": "Helps verify authority rather than assume it."
+   },
+   {
+    "area": "Communication",
+    "q": "Would you prefer a qualified interpreter, accessible information, or another communication support?",
+    "why": "Supports informed participation."
+   },
+   {
+    "area": "Supporting information",
+    "q": "Are there previous reports, service plans or people familiar with your daily support that you want us to consider?",
+    "why": "Identifies useful evidence and possible collateral sources."
+   },
+   {
+    "area": "Process and cost",
+    "q": "Would you like a copy of the report, and have you been told about any fee or expected turnaround time?",
+    "why": "Sets expectations and supports access to the final document."
+   }
+  ],
+  "sampleWording": [
+   "This report was prepared at the request of the patient for an aged-care assessment. The information below is based on the patient’s account, relevant records and, where identified, information from others.",
+   "The patient reports needing help with [task] from [person or service] approximately [frequency]. This information has not been independently verified.",
+   "Current informal support is provided by [person], with [identified gaps or backup arrangements]."
+  ],
+  "documents": [
+   "Assessment request or form, including recipient and deadline",
+   "Relevant previous reports and current service or support plans",
+   "Consent record and, if applicable, representative authority documents",
+   "Final report and record of where and when it was sent"
+  ],
+  "actions": [
+   {
+    "action": "Confirm the report requirements, recipient, deadline and any fee.",
+    "who": "GP practice and patient",
+    "when": "Before preparation"
+   },
+   {
+    "action": "Gather relevant records and contact agreed collateral sources.",
+    "who": "GP practice, with the patient's permission",
+    "when": "Before completing the report"
+   },
+   {
+    "action": "Prepare and securely send the factual report; offer the patient a copy.",
+    "who": "GP practice",
+    "when": "By the agreed deadline"
+   },
+   {
+    "action": "Contact My Aged Care or the requesting assessor if the pathway or requirements are unclear.",
+    "who": "Patient or GP practice with permission",
+    "when": "As needed"
+   }
+  ],
+  "switchToClinical": [
+   "A sudden change or immediate inability to remain safe should prompt urgent clinical assessment rather than waiting for the report.",
+   "If there is immediate danger, call 000. Address suspected abuse or neglect through appropriate safeguarding pathways."
+  ]
  }
 }

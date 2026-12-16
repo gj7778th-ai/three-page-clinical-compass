@@ -322,6 +322,14 @@
   {
    "group": "Detained patients",
    "advice": "Clarify custody and applicable authority, advocate for necessary medical care and privacy, and document police presence and any requests."
+  },
+  {
+   "group": "Older adults",
+   "advice": "If there is confusion or suspected intoxication, assess for head injury, hypoglycaemia and other medical causes rather than attributing symptoms to alcohol. Consider anticoagulant use when assessing possible head injury."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Contact the local laboratory promptly about collection, storage and transport, as delays can affect both the result and its legal use. Check jurisdiction-specific requirements and explain any access limitations or costs."
   }
  ],
  "patientEducation": [
@@ -607,6 +615,390 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Intracranial injury, Hypoglycaemia, Medication effects, including sedatives",
+   "clue": "Ask about falls, anticoagulants, diabetes treatment and sedating medicines; assess a head injury urgently when concerning features are present.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Concussion, Intoxication from cannabis or other substances",
+   "clue": "Ask privately about a collision, head strike and substance exposure; assess decision-specific capacity and safeguarding needs.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What do you want the blood test to establish, and who requested it?",
+    "answers": [
+     {
+      "answer": "I want independent evidence about the police result.",
+      "pointsTo": "Patient-requested forensic testing",
+      "why": "Contact the appropriate laboratory immediately; a routine clinical result may not meet forensic requirements."
+     },
+     {
+      "answer": "Police asked you to collect it.",
+      "pointsTo": "Consent and statutory authority",
+      "why": "Clarify custody and verify the specific authority under local law before collection."
+     }
+    ]
+   },
+   {
+    "q": "When did you last drive, when were you tested, and have you drunk anything since?",
+    "answers": [
+     {
+      "answer": "I drank after driving.",
+      "pointsTo": "Interpretation limitation",
+      "why": "A later result cannot automatically establish the concentration at the time of driving."
+     }
+    ]
+   },
+   {
+    "q": "Was there a crash, fall or head strike?",
+    "answers": [
+     {
+      "answer": "Yes, with headache, vomiting, blackout or confusion.",
+      "pointsTo": "Concussion or intracranial injury",
+      "why": "The patient needs urgent clinical assessment rather than attribution of symptoms to alcohol."
+     }
+    ]
+   },
+   {
+    "q": "Do you have diabetes, take glucose-lowering medicines or have you missed meals?",
+    "answers": [
+     {
+      "answer": "Yes, and I feel sweaty, shaky or confused.",
+      "pointsTo": "Hypoglycaemia",
+      "why": "Check capillary glucose promptly and treat a low result."
+     }
+    ]
+   },
+   {
+    "q": "Have you taken opioids, sedatives or other drugs, or previously had alcohol withdrawal?",
+    "answers": [
+     {
+      "answer": "Opioids or sedatives, with unusual sleepiness or slow breathing.",
+      "pointsTo": "Opioid or mixed-drug overdose",
+      "why": "Respiratory depression requires emergency care."
+     },
+     {
+      "answer": "Heavy regular drinking with previous withdrawal seizures or delirium.",
+      "pointsTo": "Alcohol withdrawal",
+      "why": "Assess urgently for supervised withdrawal and need for hospital care."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Purpose",
+    "q": "What do you hope the test will establish: medical information, potential legal evidence or both?",
+    "why": "Distinguishes clinical care from a forensic request."
+   },
+   {
+    "area": "Driving timeline",
+    "q": "When did you last drive, when were you stopped, and what time is it now?",
+    "why": "Establishes the time-critical sequence."
+   },
+   {
+    "area": "Police test",
+    "q": "What test did police perform, at what time, and what result or deadline were you told?",
+    "why": "Records the reported comparison and any stated deadline."
+   },
+   {
+    "area": "Alcohol exposure",
+    "q": "What and how much did you drink, when was your last drink, and did you drink after driving or testing?",
+    "why": "Helps interpret a later specimen without proving the earlier concentration."
+   },
+   {
+    "area": "Authority",
+    "q": "Are you free to leave or detained, and has anyone provided paperwork or stated an authority for sampling?",
+    "why": "Separates a patient request from a police request requiring legal verification."
+   },
+   {
+    "area": "Consent and support",
+    "q": "What do you understand about the test, its limitations, cost and possible disclosure? Would you like an interpreter, support person or legal advice?",
+    "why": "Supports informed, decision-specific consent."
+   },
+   {
+    "area": "Injury",
+    "q": "Was there a collision, fall, head strike or blackout? Where are you injured or in pain?",
+    "why": "Identifies trauma that may need priority assessment."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Have you had a worsening headache, vomiting, seizure, confusion, weakness, speech difficulty or trouble walking?",
+    "why": "Identifies possible brain injury or acute neurological illness."
+   },
+   {
+    "area": "Course and impact",
+    "q": "When did any dizziness or other symptom start, is it improving or worsening, and can you walk and care for yourself safely?",
+    "why": "Assesses progression and immediate safety."
+   },
+   {
+    "area": "Glucose risk",
+    "q": "Do you have diabetes, use insulin or other glucose-lowering medicine, or have you missed meals?",
+    "why": "Identifies hypoglycaemia risk."
+   },
+   {
+    "area": "Medicines and drugs",
+    "q": "Have you taken prescribed, over-the-counter or other drugs, especially opioids or sedatives, and when?",
+    "why": "Identifies toxicity and potentially dangerous combinations."
+   },
+   {
+    "area": "Withdrawal",
+    "q": "How often do you drink, when was your last drink, and have you had withdrawal tremor, seizures or delirium before?",
+    "why": "Identifies withdrawal risk and urgency."
+   },
+   {
+    "area": "Other illness",
+    "q": "Have you had fever, neck stiffness, excessive thirst, frequent urination, abdominal pain or rapid breathing?",
+    "why": "Identifies clues to infection or diabetic ketoacidosis."
+   },
+   {
+    "area": "Safety and transport",
+    "q": "Is anyone pressuring you, do you feel safe going home, and how will you travel without driving?",
+    "why": "Identifies coercion, psychosocial risk and unsafe transport."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Forensic blood alcohol concentration",
+    "why": "Requested measurement for potential legal use; contact the receiving laboratory immediately about eligibility, timing, collection and custody.",
+    "positive": "Ethanol detected in the specified specimen, reported with concentration, units and collection time.",
+    "changes": "May inform legal advice, but does not automatically establish the driving-time concentration or admissibility."
+   },
+   {
+    "test": "Clinical blood alcohol concentration",
+    "why": "Consider when the result would assist clinical assessment; it is not automatically an evidentiary sample.",
+    "positive": "Ethanol detected in the reported serum, plasma or other specimen.",
+    "changes": "Informs care alongside examination; serum or plasma values are not interchangeable with forensic whole-blood values."
+   },
+   {
+    "test": "Point-of-care blood glucose",
+    "why": "Promptly assess confusion, reduced consciousness or other clinical concern.",
+    "positive": "Glucose below 4.0 mmol/L.",
+    "changes": "Treat hypoglycaemia immediately and arrange emergency care if severe or persistent."
+   },
+   {
+    "test": "CT brain",
+    "why": "For clinically indicated assessment of significant head injury or acute neurological deficit.",
+    "positive": "Acute intracranial haemorrhage or other acute injury.",
+    "changes": "Urgent emergency and specialist management; do not delay transfer for specimen collection."
+   },
+   {
+    "test": "Blood ketones, venous blood gas and electrolytes",
+    "why": "Assess suspected diabetic ketoacidosis or major metabolic disturbance.",
+    "positive": "Elevated ketones with metabolic acidosis in diabetic ketoacidosis.",
+    "changes": "Requires emergency department treatment and monitoring."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Alcohol intoxication or acute ethanol effects",
+    "features": "Recent alcohol exposure with impaired coordination, speech or judgement.",
+    "discriminator": "Ethanol may contribute to impairment but does not exclude injury, hypoglycaemia or co-ingestion.",
+    "tests": "Clinical blood alcohol concentration if it will assist care.",
+    "expected": "Ethanol detected in the specimen at collection.",
+    "management": "Support airway, breathing and hydration as clinically indicated; no medicine reverses ethanol intoxication.",
+    "disposition": "ED for reduced consciousness, abnormal breathing or inability to remain safe; otherwise arrange safe transport and GP review within 1–2 weeks if alcohol support is wanted."
+   },
+   {
+    "tier": "common",
+    "condition": "Stress, anxiety, fatigue or sleep deprivation",
+    "features": "Distress, poor concentration or tiredness after the stop, often with an identifiable stressor or insufficient sleep.",
+    "discriminator": "The account and course fit the stressor or lack of sleep without a progressive neurological syndrome.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Not applicable.",
+    "management": "Provide reassurance, a quiet setting and practical support; discuss rest and safe transport.",
+    "disposition": "GP review within 1–2 weeks if symptoms persist or support is wanted; ED for acute safety concerns."
+   },
+   {
+    "tier": "common",
+    "condition": "Medication effects, including sedatives",
+    "features": "Drowsiness, slowed responses or unsteady gait after a sedating medicine or dose change.",
+    "discriminator": "Timing follows medicine use; combined alcohol and sedatives increase respiratory risk.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Not applicable.",
+    "management": "Review the medicine and timing; avoid further sedatives or alcohol and assess breathing.",
+    "disposition": "ED immediately for reduced consciousness or abnormal breathing; otherwise GP medicine review within a few days."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Intoxication from cannabis or other substances",
+    "features": "Altered perception, impaired coordination or agitation after reported substance use.",
+    "discriminator": "The exposure history and clinical course suggest a non-alcohol substance; routine urine screening cannot establish current impairment.",
+    "tests": "Clinical diagnosis – no routine investigations required; targeted toxicology only if it will change care.",
+    "expected": "Not applicable for clinical diagnosis.",
+    "management": "Provide a low-stimulation setting and supportive care; monitor consciousness and observations when indicated.",
+    "disposition": "ED for severe agitation, chest pain, reduced consciousness or other serious toxicity; GP or alcohol and other drug review if wanted."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Concussion",
+    "features": "Head impact followed by headache, dizziness, confusion or amnesia.",
+    "discriminator": "Symptoms begin after a head injury; a normal scan does not exclude concussion.",
+    "tests": "Clinical assessment; CT brain if indicated by injury findings or risk factors.",
+    "expected": "Concussion is often diagnosed clinically without an acute abnormality on CT.",
+    "management": "Give head-injury advice, avoid driving while symptomatic and arrange supervision.",
+    "disposition": "ED for worsening headache, repeated vomiting, new confusion or focal deficit; otherwise GP review within 24–48 hours."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Alcohol withdrawal",
+    "features": "Tremor, sweating, anxiety and autonomic overactivity after reduction or cessation of heavy regular drinking.",
+    "discriminator": "Previous withdrawal seizures or delirium predict a higher-risk withdrawal course.",
+    "tests": "Clinical diagnosis – no routine investigations required; assess withdrawal severity and nutritional risk.",
+    "expected": "Not applicable for clinical diagnosis.",
+    "management": "Arrange supervised withdrawal treatment according to local guidance; consider thiamine if deficiency risk is present.",
+    "disposition": "ED for seizure, hallucinations, severe tremor or confusion; otherwise arrange assessment within 24 hours, sooner if worsening."
+   },
+   {
+    "tier": "rare",
+    "condition": "Seizure with postictal confusion",
+    "features": "Witnessed convulsion, tongue injury or a period of confusion and sleepiness after an event.",
+    "discriminator": "A witnessed seizure followed by gradual recovery favours a postictal state.",
+    "tests": "Point-of-care glucose and clinically indicated ECG or imaging.",
+    "expected": "Glucose or ECG may identify a precipitant; CT may show a structural cause.",
+    "management": "Protect from injury, support airway and breathing, and treat an identified precipitant.",
+    "disposition": "Call 000 for an ongoing seizure, recurrent seizure or incomplete recovery; urgent ED assessment after a first suspected seizure."
+   },
+   {
+    "tier": "rare",
+    "condition": "Encephalitis, meningitis or other acute encephalopathy",
+    "features": "Fever, headache, altered mental state, neck stiffness or seizures.",
+    "discriminator": "An acute febrile neurological illness is not explained by uncomplicated intoxication.",
+    "tests": "Urgent hospital assessment with blood cultures and lumbar puncture when safe and indicated.",
+    "expected": "Cerebrospinal fluid may show inflammatory cells; microbiological testing may identify a pathogen.",
+    "management": "Arrange immediate transfer; hospital treatment includes prompt empiric antimicrobials when indicated, without delaying for investigations.",
+    "disposition": "ED immediately; call 000 if unstable or consciousness is impaired."
+   },
+   {
+    "tier": "rare",
+    "condition": "Diabetic ketoacidosis or other major metabolic disturbance",
+    "features": "Thirst, polyuria, abdominal pain, dehydration and rapid deep breathing, sometimes with confusion.",
+    "discriminator": "Diabetic ketoacidosis produces ketonaemia and metabolic acidosis.",
+    "tests": "Capillary glucose and ketones, venous blood gas and electrolytes.",
+    "expected": "Elevated ketones and metabolic acidosis; glucose is often elevated.",
+    "management": "Arrange emergency transfer for monitored fluids, insulin and electrolyte management under hospital protocol.",
+    "disposition": "ED immediately; call 000 if unstable or consciousness is impaired."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Stroke or transient ischaemic attack",
+    "features": "Sudden facial droop, unilateral weakness, speech disturbance or other focal neurological deficit.",
+    "discriminator": "Abrupt focal symptoms, including symptoms that have resolved, require urgent assessment.",
+    "tests": "Urgent hospital brain imaging and vascular assessment.",
+    "expected": "Imaging may show acute ischaemia, haemorrhage or a vascular lesion; early imaging can be normal.",
+    "management": "Record last-known-well time and arrange emergency stroke assessment; do not give oral intake if swallowing is unsafe.",
+    "disposition": "Call 000 immediately, including for resolved transient symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Intracranial injury",
+    "features": "Head trauma with worsening headache, repeated vomiting, decreasing consciousness or focal signs.",
+    "discriminator": "Deterioration after a head strike raises concern for intracranial haemorrhage.",
+    "tests": "Urgent CT brain in hospital.",
+    "expected": "Intracranial blood or another acute traumatic lesion.",
+    "management": "Support airway and breathing and arrange urgent imaging and specialist care.",
+    "disposition": "Call 000 for reduced consciousness or deterioration; otherwise immediate ED assessment for concerning features."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Opioid or mixed-drug overdose",
+    "features": "Reduced consciousness and slow or shallow breathing, sometimes with pinpoint pupils.",
+    "discriminator": "Respiratory depression after possible opioid exposure requires treatment even if alcohol was also consumed.",
+    "tests": "Clinical diagnosis – no routine investigations required before emergency treatment.",
+    "expected": "Not applicable for clinical diagnosis.",
+    "management": "Call 000, support ventilation and give naloxone if available according to the product and emergency instructions; repeat doses may be needed.",
+    "disposition": "Immediate ED transfer and observation because sedation may recur after naloxone."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Wernicke encephalopathy",
+    "features": "Confusion, gait disturbance or abnormal eye movements in a person at risk of thiamine deficiency.",
+    "discriminator": "The full triad is often absent; suspected disease requires treatment without waiting for confirmation.",
+    "tests": "Clinical diagnosis – no routine investigations required before treatment.",
+    "expected": "Not applicable for clinical diagnosis.",
+    "management": "Arrange urgent parenteral thiamine under hospital protocol; do not delay emergency glucose for thiamine.",
+    "disposition": "ED immediately for parenteral treatment and assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypoglycaemia",
+    "features": "Sweating, tremor, unusual behaviour or confusion, particularly with diabetes treatment or missed meals.",
+    "discriminator": "Capillary glucose below 4.0 mmol/L identifies hypoglycaemia requiring treatment.",
+    "tests": "Point-of-care blood glucose.",
+    "expected": "Glucose below 4.0 mmol/L.",
+    "management": "If awake and able to swallow, give 15 g rapid-acting glucose and recheck in 15 minutes; repeat if still low. Do not give oral intake to an unconscious person.",
+    "disposition": "Call 000 for reduced consciousness, seizure or inability to swallow; arrange urgent assessment for persistent or recurrent hypoglycaemia."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Glucose",
+    "dose": "15 g rapid-acting glucose",
+    "route": "Oral, only if awake and able to swallow",
+    "frequency": "Recheck glucose after 15 minutes; repeat if still below 4.0 mmol/L",
+    "duration": "Until hypoglycaemia resolves or emergency care takes over",
+    "adverse": "Aspiration if given to a person unable to swallow safely.",
+    "contraindications": "Do not give orally if unconscious or unable to swallow.",
+    "monitoring": "Repeat capillary glucose and assess consciousness.",
+    "source": "Australian clinical hypoglycaemia management guidance"
+   },
+   {
+    "drug": "Thiamine",
+    "dose": "100 mg",
+    "route": "Oral",
+    "frequency": "Three times daily",
+    "duration": "Initially for prevention in alcohol dependence; review duration according to nutrition and ongoing risk",
+    "adverse": "Oral treatment is generally well tolerated; parenteral administration can rarely cause serious hypersensitivity.",
+    "contraindications": "Known hypersensitivity requires specialist advice.",
+    "monitoring": "Nutritional status, neurological signs and withdrawal risk.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines: Alcohol and Other Drug"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for reduced consciousness, abnormal breathing, seizure, sudden weakness or serious head injury.",
+    "Go to ED immediately for worsening headache, repeated vomiting, new confusion, hallucinations or severe withdrawal."
+   ],
+   "amber": [
+    "Arrange assessment within 24 hours for emerging withdrawal symptoms or persistent dizziness; seek help sooner if worsening.",
+    "Contact the practice or laboratory the same day if collection cannot be arranged or the agreed result is not received."
+   ],
+   "green": [
+    "Do not drive after drinking or while impaired; arrange safe transport.",
+    "Agree how and when the result will be communicated, preferably within 1–2 business days.",
+    "Arrange a non-urgent GP review within 1–2 weeks if alcohol, mental health or other support is wanted."
+   ]
+  },
+  "pearls": [
+   "Treat urgent illness or injury before forensic sampling.",
+   "Intoxication alone does not establish lack of capacity. Obtain valid consent or verify a specific applicable legal authority.",
+   "Check the relevant state or territory process and laboratory requirements immediately; deadlines and powers vary.",
+   "Record identity, exact collection time, specimen type, collector, seals and each custody transfer as directed by the laboratory.",
+   "A later concentration is not automatically the concentration at the time of driving; do not promise admissibility or infer fitness to drive."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Intracranial injury, Hypoglycaemia, Medication effects, including sedatives",
+    "clue": "Ask about falls, anticoagulants, diabetes treatment and sedating medicines; assess a head injury urgently when concerning features are present."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Concussion, Intoxication from cannabis or other substances",
+    "clue": "Ask privately about a collision, head strike and substance exposure; assess decision-specific capacity and safeguarding needs."
+   }
+  ]
+ }
 }

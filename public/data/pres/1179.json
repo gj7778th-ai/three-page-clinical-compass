@@ -267,6 +267,42 @@
    "variant": "Sudden onset of vomiting and abdominal cramps 2-6 hours after communal meal at relief centre",
    "likely": "Preformed bacterial toxin (Staphylococcus aureus or Bacillus cereus)",
    "distinguishing": "Rapid onset, prominent upper GI emesis, short duration (<24 hours), resolving without antibiotics."
+  },
+  {
+   "variant": "Infant",
+   "ddx": "Viral gastroenteritis",
+   "clue": "Dehydration develops rapidly; continue breastfeeding and urgently assess fever of 38°C or higher under 3 months.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Shiga toxin-producing E. coli (STEC), Shigellosis, Campylobacter jejuni enteritis",
+   "clue": "Bloody diarrhoea needs urgent assessment; check platelets, renal function and urine for evolving HUS.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Viral gastroenteritis, Clostridioides difficile enterocolitis",
+   "clue": "Ask about recent antibiotics and assess promptly for dehydration, delirium and kidney injury.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller",
+   "ddx": "Toxigenic Vibrio cholerae, Enteric typhoid or paratyphoid fever, Amoebiasis",
+   "clue": "Ask where and when travel occurred; request specific stool testing or blood cultures according to the syndrome.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Flood-response or farming activity",
+   "ddx": "Leptospirosis",
+   "clue": "Ask about wading and animal-urine exposure; fever with calf pain or conjunctival suffusion warrants prompt assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Men who have sex with men",
+   "ddx": "Shigellosis, Giardiasis, Amoebiasis",
+   "clue": "Ask sensitively about recent oral–anal contact and symptomatic partners; request organism-specific stool testing.",
+   "kind": "age-sex"
   }
  ],
  "conditionMgmt": [
@@ -536,6 +572,34 @@
   {
    "group": "Immunocompromised Hosts",
    "advice": "Cryptosporidiosis and Microsporidia can cause catastrophic chronic biliary/intestinal fluid loss. Salmonellosis carries high risk of non-typhoidal bacteremia and mycotic aneurysm. Early empirical antibiotic therapy and prolonged antiparasitic courses indicated."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess promptly because dehydration can develop rapidly; a temperature of 38°C or higher in an infant under 3 months requires urgent hospital assessment. Continue breastfeeding, and prepare formula only with safe water; do not dilute it."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess hydration and access to safe drinking water, including at temporary accommodation or school. Offer confidential care and assess capacity to consent according to the adolescent’s maturity and applicable jurisdictional law."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care, including access to an Aboriginal health worker or Aboriginal Community Controlled Health Service where available. Ask about local water access and practical barriers to rehydration without making assumptions about living circumstances."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter rather than relying on family members, and check understanding of rehydration and safe water instructions. Ask about barriers to accessing care, safe water and supplies in temporary accommodation."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Assess access to safe water, oral rehydration solution, transport and reliable follow-up; arrange early retrieval or transfer if severe dehydration or inability to maintain fluids is suspected. Consider local outbreak advice and arrange stool testing where indicated without delaying treatment."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use the person’s preferred communication method and ask about their baseline function, fluid intake and support needs. Check whether disrupted electricity, equipment, carers or transport are affecting access to safe water and care."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive, non-judgmental language and do not assume that contaminated water is the only possible cause. Where relevant, take a confidential sexual exposure history, as infections such as shigellosis can also be sexually transmitted."
   }
  ],
  "patientEducation": [
@@ -841,5 +905,452 @@
    "ask": "Have you engaged in any oral-anal sexual contact (rimming) recently, or are any sexual partners experiencing dysentery?",
    "why": "Shigella, Giardia, Entamoeba, and Campylobacter are readily transmitted sexually via the faecal-oral route independently of water sources."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is there blood in the stool, marked abdominal pain, pallor or reduced urine?",
+    "answers": [
+     {
+      "answer": "Bloody diarrhoea, especially with pallor or reduced urine",
+      "pointsTo": "Shiga toxin-producing E. coli (STEC)",
+      "why": "STEC can progress to haemolytic uraemic syndrome (HUS); arrange urgent assessment."
+     }
+    ]
+   },
+   {
+    "q": "Are the stools greasy and foul-smelling with bloating?",
+    "answers": [
+     {
+      "answer": "Yes, particularly after a subacute onset",
+      "pointsTo": "Giardiasis",
+      "why": "Malabsorption and flatulence are suggestive."
+     }
+    ]
+   },
+   {
+    "q": "Was there floodwater exposure followed by fever, calf pain and red eyes?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Leptospirosis",
+      "why": "Conjunctival suffusion and calf myalgia suggest systemic infection rather than uncomplicated gastroenteritis."
+     }
+    ]
+   },
+   {
+    "q": "How much watery stool is being passed, and was there relevant overseas exposure?",
+    "answers": [
+     {
+      "answer": "Very large-volume watery stool after exposure in a cholera-affected setting",
+      "pointsTo": "Toxigenic Vibrio cholerae",
+      "why": "Cholera can cause rapid, life-threatening fluid loss."
+     },
+     {
+      "answer": "Watery diarrhoea without blood after travel",
+      "pointsTo": "Enterotoxigenic Escherichia coli (ETEC)",
+      "why": "ETEC can cause secretory traveller's diarrhoea; management is primarily rehydration."
+     }
+    ]
+   },
+   {
+    "q": "Have others at the shelter or in the household developed vomiting and diarrhoea?",
+    "answers": [
+     {
+      "answer": "Several people became unwell over a short period",
+      "pointsTo": "Viral gastroenteritis",
+      "why": "Norovirus spreads readily in crowded settings; a cluster also warrants public health advice."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Stool enteric PCR and culture when indicated",
+    "why": "Investigate bloody or severe illness, prolonged symptoms, vulnerable patients or a suspected outbreak; tell the laboratory about exposures and request organisms not included in its panel.",
+    "positive": "Pathogen-specific PCR or culture, including Shiga toxin genes when tested.",
+    "changes": "Guides targeted treatment, susceptibility testing and jurisdiction-specific notification; do not delay resuscitation."
+   },
+   {
+    "test": "Stool protozoal PCR or microscopy",
+    "why": "Persistent watery or greasy diarrhoea after unsafe water exposure.",
+    "positive": "Giardia or Cryptosporidium detected; request specific testing if not included in the local panel.",
+    "changes": "Giardia supports targeted treatment; persistent cryptosporidiosis in an immunocompromised patient warrants specialist assessment."
+   },
+   {
+    "test": "Full blood count, blood film, creatinine, electrolytes and urinalysis",
+    "why": "Assess substantial dehydration or bloody diarrhoea and evolving HUS.",
+    "positive": "Thrombocytopenia, anaemia with schistocytes, rising creatinine or haematuria/proteinuria suggests HUS.",
+    "changes": "Urgent ED and renal assessment; repeat testing if suspicion persists because early results can be normal."
+   },
+   {
+    "test": "Venous blood gas and lactate",
+    "why": "Assess acid-base disturbance and perfusion in a severely unwell patient.",
+    "positive": "Low bicarbonate and/or raised lactate.",
+    "changes": "Supports urgent resuscitation and serial reassessment; findings are not specific to the cause."
+   },
+   {
+    "test": "Blood cultures before antibiotics when feasible",
+    "why": "Systemic toxicity, suspected enteric fever or sepsis.",
+    "positive": "Growth of a causative organism, such as Salmonella Typhi or Paratyphi.",
+    "changes": "Directs antimicrobial treatment and susceptibility-guided review; do not delay urgent antibiotics."
+   },
+   {
+    "test": "Leptospira PCR and serology",
+    "why": "Compatible febrile illness after contaminated floodwater contact; sampling depends on illness stage.",
+    "positive": "Leptospira DNA detected or diagnostic serology.",
+    "changes": "Supports targeted treatment and public health action; a negative early test does not exclude infection."
+   },
+   {
+    "test": "Liver function tests, INR and hepatitis A IgM",
+    "why": "Jaundice or hepatitis symptoms following a compatible enteric exposure.",
+    "positive": "Elevated aminotransferases and hepatitis A IgM.",
+    "changes": "Guides assessment of liver severity and urgent public health management of contacts."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Viral gastroenteritis",
+    "features": "Abrupt watery diarrhoea and vomiting, often affecting several people in a shelter.",
+    "discriminator": "Prominent early vomiting and rapid spread favour norovirus.",
+    "tests": "Clinical diagnosis – no routine investigations required; outbreak stool PCR when requested.",
+    "expected": "If tested, norovirus or rotavirus RNA detected in stool.",
+    "management": "Oral rehydration solution in frequent small amounts; continue feeding. No antibiotics.",
+    "disposition": "GP review within 24–48 hours if not improving; ED if unable to maintain hydration. Contact the public health unit about a suspected outbreak."
+   },
+   {
+    "tier": "common",
+    "condition": "Cryptosporidiosis",
+    "features": "Watery diarrhoea that may persist after exposure to contaminated water.",
+    "discriminator": "Oocysts are resistant to routine chlorination; illness can be prolonged in immunocompromised patients.",
+    "tests": "Stool Cryptosporidium PCR or specific oocyst testing.",
+    "expected": "Cryptosporidium DNA or oocysts detected.",
+    "management": "Oral rehydration; optimise immune status where relevant. Seek infectious diseases advice for persistent or severe disease.",
+    "disposition": "GP review within 24–48 hours if ongoing; urgent specialist or ED assessment for severe dehydration or immunocompromise. Notify as required locally."
+   },
+   {
+    "tier": "common",
+    "condition": "Giardiasis",
+    "features": "Subacute greasy, foul-smelling diarrhoea with bloating and flatulence.",
+    "discriminator": "Fatty stools and prolonged symptoms after untreated water exposure favour Giardia.",
+    "tests": "Stool Giardia PCR or microscopy.",
+    "expected": "Giardia DNA, cysts or trophozoites detected.",
+    "management": "Rehydrate; for adults, tinidazole 2 g orally as a single dose with food, if appropriate.",
+    "disposition": "GP review within one week if symptoms persist; discuss pregnancy, treatment failure or recurrent infection with a specialist."
+   },
+   {
+    "tier": "common",
+    "condition": "Campylobacter jejuni enteritis",
+    "features": "Fever, abdominal cramps and diarrhoea that can become bloody.",
+    "discriminator": "Marked cramping, sometimes right-sided, can resemble appendicitis.",
+    "tests": "Stool Campylobacter PCR and culture when indicated.",
+    "expected": "Campylobacter detected; culture may provide susceptibility information.",
+    "management": "Rehydrate; antibiotics are usually unnecessary. For selected severe cases, an adult regimen is azithromycin 500 mg orally daily for 3 days after clinical assessment.",
+    "disposition": "GP review within 24–48 hours; ED for severe pain, systemic illness or dehydration."
+   },
+   {
+    "tier": "common",
+    "condition": "Non-typhoidal Salmonella enteritis",
+    "features": "Diarrhoea, fever and abdominal cramps after contaminated food or water.",
+    "discriminator": "Bacteraemia or focal infection is a concern in vulnerable patients.",
+    "tests": "Stool Salmonella PCR and culture; blood cultures if systemically unwell.",
+    "expected": "Non-typhoidal Salmonella detected in stool or blood.",
+    "management": "Rehydrate; avoid antibiotics in uncomplicated illness. Seek specialist-directed antibiotics for invasive disease or selected high-risk patients.",
+    "disposition": "GP review within 24–48 hours; ED for sepsis or inability to maintain fluids."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Shigellosis",
+    "features": "Fever, painful tenesmus and frequent small-volume bloody or mucoid stools.",
+    "discriminator": "Low infectious dose and marked tenesmus are characteristic.",
+    "tests": "Stool Shigella PCR and culture with susceptibility testing.",
+    "expected": "Shigella detected; susceptibility testing identifies resistance.",
+    "management": "Rehydrate; seek local infectious diseases guidance for antibiotic choice because resistance is common. Avoid antimotility drugs in dysentery.",
+    "disposition": "Same-day assessment for dysentery; ED if toxic or dehydrated. Notify the public health unit as required and follow exclusion advice."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Shiga toxin-producing E. coli (STEC)",
+    "features": "Severe abdominal cramps and watery diarrhoea progressing to blood; fever may be absent.",
+    "discriminator": "Pallor, bruising or reduced urine after bloody diarrhoea raises concern for HUS.",
+    "tests": "Stool Shiga toxin PCR; full blood count, blood film, creatinine, electrolytes and urinalysis.",
+    "expected": "Shiga toxin genes detected; HUS may cause falling platelets, schistocytes and rising creatinine.",
+    "management": "Rehydrate and monitor fluid balance; avoid antibiotics and antimotility agents when STEC is suspected. Arrange serial HUS investigations with the receiving team.",
+    "disposition": "Urgent ED assessment for bloody diarrhoea or suspected HUS; immediate transfer for oliguria, pallor or bruising. Notify the public health unit as required."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Leptospirosis",
+    "features": "Fever, headache and diarrhoea after contact with contaminated floodwater.",
+    "discriminator": "Severe calf myalgia and conjunctival suffusion, sometimes followed by jaundice or kidney injury.",
+    "tests": "Leptospira PCR and serology, renal and liver tests.",
+    "expected": "Leptospira DNA or diagnostic serology; bilirubin or creatinine may be elevated.",
+    "management": "For clinically mild adult disease, doxycycline 100 mg orally twice daily for 7 days if appropriate; severe disease requires urgent IV antibiotics guided by the hospital team.",
+    "disposition": "Same-day assessment; ED for jaundice, breathlessness, hypotension or kidney injury. Notify as required."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Toxigenic Vibrio cholerae",
+    "features": "Sudden profuse, painless watery diarrhoea with rapid dehydration.",
+    "discriminator": "Rice-water stool and exposure in a cholera-affected setting are concerning.",
+    "tests": "Specifically request stool culture or PCR for Vibrio cholerae and toxigenic O1/O139 confirmation.",
+    "expected": "Toxigenic V. cholerae O1 or O139 detected.",
+    "management": "Immediate oral rehydration if tolerated and IV isotonic crystalloid for shock; hospital-directed antibiotics for severe disease.",
+    "disposition": "Immediate ED transfer; call 000 for shock or altered consciousness. Contact the public health unit urgently."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Clostridioides difficile enterocolitis",
+    "features": "Watery diarrhoea and abdominal pain after recent antibiotics or healthcare exposure.",
+    "discriminator": "Recent antibiotic exposure is more informative than the disrupted water supply.",
+    "tests": "Stool C. difficile testing using the local toxin and molecular testing algorithm.",
+    "expected": "Evidence of toxigenic C. difficile with toxin detected according to the laboratory algorithm.",
+    "management": "Stop the precipitating antibiotic if clinically possible; for adults, vancomycin 125 mg orally four times daily for 10 days when indicated.",
+    "disposition": "Same-day assessment if significant symptoms; ED for distension, severe pain, systemic toxicity or dehydration."
+   },
+   {
+    "tier": "rare",
+    "condition": "Amoebiasis",
+    "features": "Persistent diarrhoea or dysentery with abdominal discomfort and possible weight loss.",
+    "discriminator": "Travel or residence in an endemic setting raises suspicion; liver abscess may cause fever and right upper quadrant pain.",
+    "tests": "Stool Entamoeba histolytica-specific PCR; liver imaging if abscess suspected.",
+    "expected": "E. histolytica DNA detected; a compatible liver lesion may be present.",
+    "management": "Seek specialist advice for a tissue-active agent followed by a luminal agent; rehydrate.",
+    "disposition": "Prompt GP or infectious diseases review; ED for severe dysentery or suspected liver abscess."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Enteric typhoid or paratyphoid fever",
+    "features": "Persistent fever, abdominal symptoms and diarrhoea or constipation after relevant exposure.",
+    "discriminator": "Systemic febrile illness following travel to an endemic area is more suggestive than isolated short-lived diarrhoea.",
+    "tests": "Blood cultures before antibiotics if feasible; stool culture may also assist.",
+    "expected": "Salmonella Typhi or Paratyphi isolated, with susceptibility results.",
+    "management": "Prompt hospital-directed antibiotics guided by travel history and resistance; rehydrate.",
+    "disposition": "Urgent ED assessment and infectious diseases advice; notify the public health unit as required."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Acute chemical contamination or toxic enteritis",
+    "features": "Vomiting and diarrhoea after exposure to water potentially contaminated by industrial or agricultural chemicals.",
+    "discriminator": "Miosis, excessive secretions, bradycardia or fasciculations suggest organophosphate toxicity.",
+    "tests": "Exposure-specific testing with poisons advice; cholinesterase testing if organophosphate exposure is suspected.",
+    "expected": "Depressed cholinesterase can support significant organophosphate exposure; results may not be immediately available.",
+    "management": "Stop exposure, avoid secondary contamination and provide supportive care; obtain antidote advice from the Poisons Information Centre on 13 11 26.",
+    "disposition": "Call 000 for cholinergic features, breathing difficulty or altered consciousness; inform emergency services of the suspected exposure."
+   },
+   {
+    "tier": "rare",
+    "condition": "Plesiomonas or Aeromonas enteritis",
+    "features": "Watery or occasionally bloody diarrhoea after contaminated freshwater exposure.",
+    "discriminator": "Freshwater exposure and persistent symptoms prompt a specific laboratory request.",
+    "tests": "Stool culture or PCR with the laboratory alerted to the suspected aquatic organism.",
+    "expected": "Aeromonas or Plesiomonas detected.",
+    "management": "Rehydrate; seek susceptibility-guided infectious diseases advice for severe or persistent illness.",
+    "disposition": "GP review within 24–48 hours if ongoing; ED for severe dehydration or systemic illness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hepatitis A",
+    "features": "Malaise, anorexia and nausea or diarrhoea followed by dark urine and jaundice.",
+    "discriminator": "Jaundice and a hepatitis prodrome distinguish it from isolated gastroenteritis.",
+    "tests": "Liver function tests, INR and hepatitis A IgM.",
+    "expected": "Elevated aminotransferases and positive hepatitis A IgM; raised INR indicates impaired liver function.",
+    "management": "Supportive hydration and avoidance of alcohol; public health arranges contact assessment and post-exposure prophylaxis when indicated.",
+    "disposition": "Same-day assessment for jaundice; urgent ED assessment for confusion, bleeding or elevated INR. Notify the public health unit promptly."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Oral rehydration salts",
+    "dose": "Children: 10 mL/kg after each loose stool for replacement of ongoing losses.",
+    "route": "Oral",
+    "frequency": "Small frequent sips; replace ongoing losses",
+    "duration": "While diarrhoeal losses continue",
+    "adverse": "Vomiting if taken too rapidly; electrolyte disturbance if incorrectly mixed.",
+    "contraindications": "Shock or ileus requires urgent assessment and may require IV fluids.",
+    "monitoring": "Fluid tolerance, urine output and hydration; mix exactly as directed using safe water.",
+    "source": "WHO, The treatment of diarrhoea; Australian local paediatric guidance"
+   },
+   {
+    "drug": "Tinidazole",
+    "dose": "Adult giardiasis: 2 g",
+    "route": "Oral",
+    "frequency": "Once with food",
+    "duration": "Single dose",
+    "adverse": "Nausea, metallic taste, abdominal discomfort.",
+    "contraindications": "Nitroimidazole hypersensitivity; avoid in the first trimester of pregnancy.",
+    "monitoring": "Symptom resolution; check relevant interactions, including warfarin.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "Azithromycin",
+    "dose": "Adult selected severe Campylobacter infection: 500 mg",
+    "route": "Oral",
+    "frequency": "Once daily",
+    "duration": "3 days",
+    "adverse": "Nausea, diarrhoea and QT prolongation.",
+    "contraindications": "Macrolide hypersensitivity; assess QT risk and interacting medicines.",
+    "monitoring": "Clinical response and susceptibility where available.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "Doxycycline",
+    "dose": "Adult mild leptospirosis: 100 mg",
+    "route": "Oral",
+    "frequency": "Twice daily",
+    "duration": "7 days",
+    "adverse": "Nausea, oesophageal irritation and photosensitivity.",
+    "contraindications": "Tetracycline hypersensitivity; seek an alternative in pregnancy.",
+    "monitoring": "Clinical response and renal and liver function if clinically indicated.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "Vancomycin",
+    "dose": "Adult C. difficile infection: 125 mg",
+    "route": "Oral",
+    "frequency": "Four times daily",
+    "duration": "10 days",
+    "adverse": "Nausea and abdominal discomfort.",
+    "contraindications": "Vancomycin hypersensitivity.",
+    "monitoring": "Stool frequency, abdominal findings and renal function in severe illness; IV vancomycin does not treat colonic infection.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, confusion, severe weakness, shock, difficulty breathing or a rigid abdomen.",
+    "Go to ED urgently for bloody diarrhoea, especially with pallor, bruising or reduced urine; do not wait for test results.",
+    "Seek urgent hospital care for inability to retain fluids, very little urine, severe dehydration or rapidly worsening pain.",
+    "An infant under 3 months with a temperature of 38°C or higher needs urgent hospital assessment."
+   ],
+   "amber": [
+    "Arrange same-day assessment for persistent vomiting, fever, worsening diarrhoea, jaundice or symptoms in an immunocompromised person.",
+    "Contact the GP if diarrhoea is not improving within 24–48 hours or persists beyond a week.",
+    "Tell the GP if others are ill, safe water is unavailable or transport and follow-up are uncertain."
+   ],
+   "green": [
+    "Sip oral rehydration solution made with safe water; continue usual food and breastfeeding as tolerated.",
+    "Use sealed bottled water or follow the local boil-water notice for drinking, food preparation and tooth brushing.",
+    "Wash hands with soap and safe water; follow public health advice about cleaning and return to work, childcare or school."
+   ]
+  },
+  "pearls": [
+   "Assess circulation and replace fluid before waiting for microbiology.",
+   "A suspected cluster warrants prompt public health contact; notification duties and timeframes vary by jurisdiction and diagnosis.",
+   "Avoid antibiotics and antimotility agents when STEC is suspected; early normal blood results do not exclude later HUS.",
+   "Chlorination may not reliably inactivate Cryptosporidium. Boiling does not remove chemical contamination.",
+   "Review dehydration-sensitive medicines individually; do not automatically stop prescribed medicines without a clinical plan.",
+   "The existing sheet also lists enterotoxigenic E. coli as a cause of watery diarrhoea; rehydration is the mainstay."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Viral gastroenteritis",
+    "clue": "Dehydration develops rapidly; continue breastfeeding and urgently assess fever of 38°C or higher under 3 months."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Shiga toxin-producing E. coli (STEC), Shigellosis, Campylobacter jejuni enteritis",
+    "clue": "Bloody diarrhoea needs urgent assessment; check platelets, renal function and urine for evolving HUS."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Viral gastroenteritis, Clostridioides difficile enterocolitis",
+    "clue": "Ask about recent antibiotics and assess promptly for dehydration, delirium and kidney injury."
+   },
+   {
+    "variant": "Returned traveller",
+    "ddx": "Toxigenic Vibrio cholerae, Enteric typhoid or paratyphoid fever, Amoebiasis",
+    "clue": "Ask where and when travel occurred; request specific stool testing or blood cultures according to the syndrome."
+   },
+   {
+    "variant": "Flood-response or farming activity",
+    "ddx": "Leptospirosis",
+    "clue": "Ask about wading and animal-urine exposure; fever with calf pain or conjunctival suffusion warrants prompt assessment."
+   },
+   {
+    "variant": "Men who have sex with men",
+    "ddx": "Shigellosis, Giardiasis, Amoebiasis",
+    "clue": "Ask sensitively about recent oral–anal contact and symptomatic partners; request organism-specific stool testing."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the diarrhoea begin, and has it improved, persisted or worsened since then?",
+    "why": "Establishes acuity and whether persistent infection needs investigation."
+   },
+   {
+    "area": "Stool character",
+    "q": "How many stools are you passing in 24 hours, and are they watery, greasy, bloody or mixed with mucus?",
+    "why": "Estimates losses and distinguishes inflammatory or malabsorptive patterns."
+   },
+   {
+    "area": "Abdominal symptoms",
+    "q": "Where is the pain, is it constant or cramping, and do you strain painfully to pass small stools?",
+    "why": "Localised or worsening pain may need urgent assessment; tenesmus suggests dysentery."
+   },
+   {
+    "area": "Vomiting and intake",
+    "q": "How often are you vomiting, and can you keep down small sips of fluid?",
+    "why": "Determines whether oral rehydration is feasible."
+   },
+   {
+    "area": "Hydration",
+    "q": "When did you last pass urine, how much are you passing, and do you feel dizzy on standing?",
+    "why": "Identifies potentially important fluid depletion or kidney injury."
+   },
+   {
+    "area": "HUS warning signs",
+    "q": "Have you developed unusual tiredness, pallor, bruising, tiny purple spots or dark urine after diarrhoea?",
+    "why": "May indicate haemolysis, thrombocytopenia or kidney injury."
+   },
+   {
+    "area": "Systemic symptoms",
+    "q": "Have you had fever, shaking chills, severe headache, calf pain, red eyes, jaundice or breathlessness?",
+    "why": "Identifies possible invasive infection or leptospirosis."
+   },
+   {
+    "area": "Water exposure",
+    "q": "Since the disaster, what water have you drunk or used for ice, cooking, brushing teeth or preparing formula, and was it boiled or treated?",
+    "why": "Identifies possible ingestion and continuing exposure."
+   },
+   {
+    "area": "Floodwater and chemicals",
+    "q": "Did you wade in floodwater or have contact with sewage, animal urine, agricultural runoff or a chemical spill?",
+    "why": "Raises suspicion of leptospirosis or toxic exposure."
+   },
+   {
+    "area": "Food and shared illness",
+    "q": "What shared meals have you eaten, and are household members or others at the evacuation centre unwell?",
+    "why": "Helps identify a foodborne or person-to-person cluster."
+   },
+   {
+    "area": "Travel",
+    "q": "Have you recently travelled to or lived in an area where cholera, typhoid or amoebiasis occurs?",
+    "why": "Changes the differential and specific tests requested."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "Have you taken antibiotics recently, antidiarrhoeal medicines, or medicines for diabetes, blood pressure or fluid retention?",
+    "why": "Identifies C. difficile risk and medicines needing individual review during dehydration."
+   },
+   {
+    "area": "Vulnerability",
+    "q": "Are you pregnant, immunocompromised, or living with kidney disease or another condition that affects fluid balance?",
+    "why": "Changes urgency, investigation and treatment choices."
+   },
+   {
+    "area": "Transmission and practical impact",
+    "q": "Do you prepare food, work in healthcare or childcare, or have sexual contacts with similar symptoms; can you access safe water and follow-up?",
+    "why": "Informs transmission control, exclusion advice and a workable care plan."
+   }
+  ]
+ }
 }

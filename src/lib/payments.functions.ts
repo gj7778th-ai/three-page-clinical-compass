@@ -1,5 +1,7 @@
+import { COURSE_PRICE_IDS } from "@/lib/courses";
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { hasCurrentConsent } from "@/lib/consent";
 import { type StripeEnv, createStripeClient, getStripeErrorMessage } from "@/lib/stripe.server";
 
 type CheckoutSessionResult = { clientSecret: string } | { error: string };
@@ -9,7 +11,7 @@ function safeReturnUrl(u: unknown): string {
   if (typeof u !== "string") throw new Error("Invalid returnUrl");
   const url = new URL(u);
   const h = url.hostname;
-  const ok = (url.protocol === "https:" && (h === "three-page-clinical-compass.lovable.app" || h.endsWith(".lovable.app") || h.endsWith(".lovableproject.com"))) || h === "localhost";
+  const ok = (url.protocol === "https:" && (h === "three-page-clinical-compass.lovable.app" || h === "vitaclined.com" || h === "www.vitaclined.com" || h.endsWith(".lovable.app") || h.endsWith(".lovableproject.com"))) || h === "localhost";
   if (!ok) throw new Error("Invalid returnUrl");
   return u; // keep Stripe's {CHECKOUT_SESSION_ID} placeholder unencoded
 }
@@ -41,11 +43,14 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data: { priceId: string; returnUrl: string; environment: StripeEnv }) => {
     if (!/^[a-zA-Z0-9_-]+$/.test(data.priceId)) throw new Error("Invalid priceId");
+    if (!["introductory_yearly", "standard_yearly", ...COURSE_PRICE_IDS].includes(data.priceId)) throw new Error("Unknown plan");
     if (data.environment !== "sandbox" && data.environment !== "live") throw new Error("Invalid environment");
     return { ...data, returnUrl: safeReturnUrl(data.returnUrl) };
   })
   .handler(async ({ data, context }): Promise<CheckoutSessionResult> => {
     try {
+      const { data: consents } = await (context.supabase as any).from("policy_consents").select("version").eq("user_id", context.userId).eq("policy", "refund");
+      if (!hasCurrentConsent(consents)) return { error: "Please tick that you accept the refund policy before paying." };
       const { userId, supabase } = context;
       const { data: { user } } = await supabase.auth.getUser();
       const stripe = createStripeClient(data.environment);

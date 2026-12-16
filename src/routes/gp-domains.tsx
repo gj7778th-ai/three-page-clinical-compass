@@ -1,3 +1,4 @@
+import { BackToChapter } from "@/components/BackToChapter";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { builtNumbers } from "@/lib/presentations";
 import { useMemo, useState } from "react";
@@ -30,7 +31,7 @@ function GpDomains() {
   const pages = Math.max(1, Math.ceil(list.length / 5));
   const pg = Math.min(page, pages - 1);
   return (
-    <main className="mx-auto max-w-6xl p-4 text-sm">
+    <main className="mx-auto max-w-6xl p-4 text-sm"><BackToChapter className="no-print mb-2 inline-block rounded-md bg-navy px-3 py-1.5 text-sm font-bold text-primary-foreground" />
       <Link to="/book" className="text-primary underline print:hidden">← Contents</Link>
       <h1 className="font-display text-2xl font-bold">GP Domains – 1,800 presentations</h1>
       <p className="mb-2 text-muted-foreground">GP Domains per presentation. ★ = focused for that presentation; other rows: consider if relevant. Emergency care comes before screening or paperwork. Rule-assisted first edition – apply clinical judgement.</p>

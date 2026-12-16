@@ -344,6 +344,18 @@
   {
    "group": "Residential Aged Care Facility (RACF) Residents",
    "advice": "Subject to the Serious Incident Response Scheme (SIRS); mandatory reporting obligations fall on the approved provider for unreasonable use of force, neglect, sexual assault, and psychological abuse."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Isolation, transport barriers and limited local services may make it harder to seek help. Offer a private telehealth consultation or referral to an independent elder abuse service, checking that the patient can communicate safely."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and supported decision-making, and assess the patient privately without assuming a carer can speak or decide for them. Consider whether dependence on a carer or service provider is being used to facilitate abuse."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask privately about abuse, including threats to disclose sexuality, gender identity or HIV status, and avoid assumptions about partners or family. With the patient's consent, involve their chosen supports and offer an inclusive referral."
   }
  ],
  "patientEducation": [
@@ -709,5 +721,193 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Prepare",
+    "ask": "Arrange a private conversation without alerting or confronting the person who may be causing harm."
+   },
+   {
+    "step": "Listen",
+    "ask": "Ask what has prompted concern, what the older person wants, and whether it is safe to talk now."
+   },
+   {
+    "step": "Plan",
+    "ask": "Agree on immediate safety, communication and support options, guided by the person's wishes."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Immediate danger",
+    "need": "A safe response that does not increase risk.",
+    "solution": "If there is immediate danger, call 000. Agree on a safe place and contact method where possible."
+   },
+   {
+    "issue": "Autonomy and possible coercion",
+    "need": "The person's own preferences and supported decision-making.",
+    "solution": "Offer accessible communication and an independent interpreter. Do not assume a family member or attorney may speak for the person."
+   },
+   {
+    "issue": "Confidentiality and reporting",
+    "need": "Clarity about consent and applicable obligations.",
+    "solution": "Explain confidentiality and its limits; check the relevant state or territory law and service setting before sharing information."
+   },
+   {
+    "issue": "Suspected abuse by a substitute decision-maker",
+    "need": "Independent advice without alerting the alleged perpetrator.",
+    "solution": "Check the scope of any appointment and seek jurisdiction-specific advice from the public advocate or equivalent body."
+   },
+   {
+    "issue": "Existing sheet misstates EASI questions and interpretation",
+    "need": "Accurate use of any published tool.",
+    "solution": "Check the original EASI wording, intended population and interpretation before use; do not treat a positive response as proof of abuse."
+   },
+   {
+    "issue": "Existing sheet makes broad safeguarding and reporting claims",
+    "need": "Setting-specific, current guidance.",
+    "solution": "Verify local reporting duties and referral pathways; the Serious Incident Response Scheme also applies to relevant home and community aged care services."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Respect choice",
+    "detail": "Support the person to make the particular decision; capacity is decision-specific and should not be assumed absent because of age or disability.",
+    "source": "RACGP, Abuse and violence: Working with our patients in general practice (White Book)"
+   },
+   {
+    "duty": "Protect confidentiality",
+    "detail": "Seek consent for disclosure where required and document the basis for any permitted or required disclosure without consent.",
+    "source": "Office of the Australian Information Commissioner, Australian Privacy Principles"
+   },
+   {
+    "duty": "Check reporting obligations",
+    "detail": "Obligations vary by jurisdiction, role and setting. An aged care provider's Serious Incident Response Scheme duties are not automatically the same as a GP's.",
+    "source": "Aged Care Quality and Safety Commission, Serious Incident Response Scheme; relevant state or territory law"
+   },
+   {
+    "duty": "Keep accurate records",
+    "detail": "Record concerns, the person's own words, their wishes, decisions, consent and actions factually and securely.",
+    "source": "RACGP White Book"
+   }
+  ],
+  "sampleWording": [
+   "I am concerned about your safety. What would you like me to understand about what is happening?",
+   "You do not have to make a decision today. We can discuss options together.",
+   "Is it safe for us to contact you, and is there a time or method you prefer?"
+  ],
+  "documents": [
+   "Relevant enduring power of attorney or guardianship documents, if available",
+   "The person's agreed safety plan and safe contact preferences",
+   "Factual record of disclosures, consent, referrals and advice"
+  ],
+  "actions": [
+   {
+    "action": "Establish a private, accessible way to speak and agree on immediate safety steps.",
+    "who": "GP and older person",
+    "when": "Now"
+   },
+   {
+    "action": "Offer 1800 ELDERHelp (1800 353 374) and, for aged care advocacy, OPAN (1800 700 600); provide details only in a safe form.",
+    "who": "GP",
+    "when": "During the conversation"
+   },
+   {
+    "action": "With consent where required, connect the person with an independent advocate, social worker or legal service.",
+    "who": "GP and older person",
+    "when": "As agreed, urgently if safety requires"
+   },
+   {
+    "action": "Check applicable local reporting and substitute decision-making requirements; seek advice without identifying the person where feasible.",
+    "who": "GP",
+    "when": "Promptly"
+   },
+   {
+    "action": "Arrange follow-up using the agreed safe contact method, including a plan if contact is missed.",
+    "who": "GP and practice team",
+    "when": "At an agreed time according to risk"
+   }
+  ],
+  "switchToClinical": [
+   "Immediate danger: call 000.",
+   "Recent assault, urgent health concerns or a request for clinical care: arrange an appropriate urgent clinical assessment."
+  ],
+  "historyQuestions": [
+   {
+    "area": "Reason for concern",
+    "q": "What has been happening that you would like help with, or that others are concerned about?",
+    "why": "Establishes the person's account and priorities."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did this begin, and has the situation changed or become more frequent?",
+    "why": "Clarifies the pattern and escalation."
+   },
+   {
+    "area": "People involved",
+    "q": "Who is involved, and what is their relationship to you?",
+    "why": "Identifies dependencies and potential safe supports."
+   },
+   {
+    "area": "Physical safety",
+    "q": "Has anyone pushed, restrained or otherwise hurt you, or threatened to do so?",
+    "why": "Identifies immediate safeguarding needs."
+   },
+   {
+    "area": "Psychological control",
+    "q": "Has anyone frightened, insulted, isolated or threatened you, including with unwanted changes to where you live?",
+    "why": "Explores coercion and emotional abuse."
+   },
+   {
+    "area": "Sexual boundaries",
+    "q": "Has anyone touched you or involved you in anything sexual without your agreement?",
+    "why": "Allows disclosure of unwanted contact."
+   },
+   {
+    "area": "Essential support",
+    "q": "Are you able to get food, water, personal care and the help you rely on when you need them?",
+    "why": "Identifies possible neglect or unmet support needs."
+   },
+   {
+    "area": "Financial control",
+    "q": "Who controls your money and accounts? Has anyone taken money or pressured you to sign documents?",
+    "why": "Identifies possible financial exploitation."
+   },
+   {
+    "area": "Decision-making",
+    "q": "Who helps you make decisions, and are they following what you want?",
+    "why": "Clarifies support, autonomy and possible misuse of authority."
+   },
+   {
+    "area": "Immediate safety",
+    "q": "Do you feel safe returning to or staying where you live today? What might make the situation more dangerous?",
+    "why": "Guides urgency and safety planning."
+   },
+   {
+    "area": "Impact",
+    "q": "How is this affecting your independence, relationships and daily life?",
+    "why": "Identifies the person's most important needs."
+   },
+   {
+    "area": "Previous help",
+    "q": "Have you told anyone or sought help before? What happened, and was it safe or useful?",
+    "why": "Avoids repeating actions that increased risk."
+   },
+   {
+    "area": "Communication and supports",
+    "q": "Who do you trust, and can we safely call or send information to you? Would an independent interpreter help?",
+    "why": "Supports confidential and accessible follow-up."
+   },
+   {
+    "area": "Preferences",
+    "q": "What would you like to happen next, and is there anything you do not want us to do?",
+    "why": "Keeps the response guided by the person's wishes."
+   }
+  ]
  }
 }

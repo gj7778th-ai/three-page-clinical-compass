@@ -388,6 +388,26 @@
   {
    "group": "Aboriginal and Torres Strait Islander people",
    "advice": "Offer culturally safe, individualised care and support access to an Aboriginal health practitioner or community-controlled service if desired."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess feeding, hydration, growth, vomiting and blood in stool; fever in an infant under 3 months, bilious vomiting or dehydration requires urgent assessment. Avoid restrictive diets, formula changes or supplements without clinical guidance."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and ask about travel, migration and food or water exposures when considering infections or parasites. Discuss dietary practices without assumptions and explain the limits of testing marketed for ‘leaky gut’."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange locally accessible testing and follow-up, using telehealth or visiting services where appropriate. Discuss a plan for urgent assessment or transfer if bleeding, severe pain, dehydration or other red flags develop."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and allow extra time to identify bowel symptoms, dietary changes and medicines that may contribute to constipation. Seek the patient’s consent before involving a support person and offer appropriate decision-making support."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and ask about sexual practices only when relevant, without assumptions. Consider sexually transmitted proctitis in a person with rectal pain, discharge or bleeding, and offer confidential testing when indicated."
   }
  ],
  "patientEducation": [
@@ -700,6 +720,406 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Post-menopause",
+   "ddx": "Ovarian cancer",
+   "clue": "New persistent bloating, early satiety or pelvic symptoms warrant prompt pelvic assessment and targeted imaging.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Colorectal cancer, microscopic colitis, medicine or supplement adverse effect",
+   "clue": "Assess new bowel changes, bleeding, anaemia and weight loss promptly; review medicines and consider biopsies for persistent watery diarrhoea.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller",
+   "ddx": "Giardiasis",
+   "clue": "Ask about untreated water and persistent diarrhoea; request targeted stool parasite testing.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What symptoms led you to think you have leaky gut, and what does that term mean to you?",
+    "answers": [
+     {
+      "answer": "I have bloating, pain or bowel changes",
+      "pointsTo": "Symptom-based assessment",
+      "why": "The symptoms are real, but they do not establish a specific cause."
+     },
+     {
+      "answer": "A commercial test was positive",
+      "pointsTo": "Review of testing and dietary advice",
+      "why": "Commercial permeability, zonulin, microbiome and food IgG tests do not establish leaky gut syndrome."
+     }
+    ]
+   },
+   {
+    "q": "Is the pain related to passing stool and accompanied by a change in stool frequency or form?",
+    "answers": [
+     {
+      "answer": "Yes, recurrently",
+      "pointsTo": "Irritable bowel syndrome",
+      "why": "This pattern supports IBS after assessment of duration, alarm features and alternatives."
+     }
+    ]
+   },
+   {
+    "q": "Have you had blood in the stool, nocturnal diarrhoea, fever or weight loss?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Inflammatory bowel disease or colorectal cancer",
+      "why": "These features need prompt assessment rather than attribution to a functional disorder."
+     }
+    ]
+   },
+   {
+    "q": "Do symptoms follow a particular food reproducibly?",
+    "answers": [
+     {
+      "answer": "Bloating and loose stools after lactose-containing foods",
+      "pointsTo": "Lactose intolerance",
+      "why": "A reproducible response on reintroduction supports intolerance."
+     }
+    ]
+   },
+   {
+    "q": "Did diarrhoea begin after a medicine, supplement, antibiotic, trip or untreated water exposure?",
+    "answers": [
+     {
+      "answer": "After a medicine or supplement",
+      "pointsTo": "Medicine or supplement adverse effect",
+      "why": "A temporal relationship can identify a reversible contributor."
+     },
+     {
+      "answer": "After untreated water or travel",
+      "pointsTo": "Giardiasis",
+      "why": "Exposure with persistent diarrhoea supports targeted stool testing."
+     }
+    ]
+   },
+   {
+    "q": "Are you eating gluten, or have you already removed it?",
+    "answers": [
+     {
+      "answer": "I have removed gluten",
+      "pointsTo": "Coeliac disease testing",
+      "why": "Serology may be falsely negative on a gluten-free diet; discuss a gluten challenge with a specialist."
+     }
+    ]
+   },
+   {
+    "q": "Is bloating persistent or progressive, with early fullness or pelvic symptoms?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Ovarian cancer",
+      "why": "Persistent symptoms warrant pelvic assessment and targeted investigation."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "tTG-IgA and total IgA while eating gluten",
+    "why": "Assess for coeliac disease when symptoms or risk factors warrant testing.",
+    "positive": "tTG-IgA above the laboratory reference range supports suspicion; IgA deficiency requires appropriate IgG-based testing.",
+    "changes": "Refer for diagnostic confirmation, usually including duodenal biopsy; maintain gluten until testing is complete."
+   },
+   {
+    "test": "FBC and iron studies",
+    "why": "Assess for anaemia and iron deficiency associated with bleeding or malabsorption.",
+    "positive": "Anaemia or ferritin below 30 micrograms/L supports further assessment; inflammation can mask iron deficiency.",
+    "changes": "Investigate the cause and arrange referral according to severity and associated symptoms."
+   },
+   {
+    "test": "Faecal calprotectin",
+    "why": "Help assess suspected intestinal inflammation when the clinical picture suggests inflammatory bowel disease.",
+    "positive": "An elevated result according to the laboratory range supports intestinal inflammation, but is not specific for IBD.",
+    "changes": "Persistent elevation or alarm features warrant further assessment and possible gastroenterology referral; a low result does not exclude colorectal cancer."
+   },
+   {
+    "test": "Stool pathogen and parasite testing",
+    "why": "Assess persistent diarrhoea with relevant water, travel, antibiotic or immunosuppression exposure.",
+    "positive": "Giardia detected by a validated stool assay supports giardiasis.",
+    "changes": "Treat the identified infection and review hydration, response and transmission prevention."
+   },
+   {
+    "test": "Colonoscopy with biopsies",
+    "why": "Investigate suspected inflammatory bowel disease, microscopic colitis or colorectal pathology when indicated.",
+    "positive": "Inflammatory or characteristic microscopic changes support colitis; a malignant lesion with positive histology confirms cancer.",
+    "changes": "Direct disease-specific treatment or cancer referral."
+   },
+   {
+    "test": "Commercial zonulin, permeability, microbiome or food-specific IgG panels",
+    "why": "These are not validated for diagnosing leaky gut syndrome or selecting exclusion diets.",
+    "positive": "An abnormal commercial result does not establish a diagnosis or identify foods that must be avoided.",
+    "changes": "Do not use the result to prescribe restrictive diets; assess symptoms and nutrition instead."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Irritable bowel syndrome",
+    "features": "Recurrent abdominal pain associated with defecation and altered stool frequency or form.",
+    "discriminator": "Chronic recurrent pain-bowel habit relationship without unexplained alarm features.",
+    "tests": "Clinical assessment; consider coeliac serology and other tests according to symptoms and risk.",
+    "expected": "IBS is supported by a compatible symptom pattern; targeted tests do not identify an alternative cause.",
+    "management": "Explain gut–brain interaction; consider psyllium 3–5 g orally daily with water, increasing gradually, and dietitian-guided low-FODMAP trial with reintroduction.",
+    "disposition": "GP review in 2–4 weeks; reassess if symptoms change or alarm features develop."
+   },
+   {
+    "tier": "common",
+    "condition": "Lactose intolerance",
+    "features": "Bloating, gas and sometimes loose stools after lactose-containing foods.",
+    "discriminator": "Symptoms improve with lactose reduction and recur with structured reintroduction.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A reproducible relationship with lactose exposure supports the diagnosis.",
+    "management": "Trial lactose reduction followed by reintroduction to identify tolerance; maintain adequate calcium intake.",
+    "disposition": "GP review in 2–4 weeks; dietitian referral if restriction is extensive."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Coeliac disease",
+    "features": "Chronic diarrhoea, iron deficiency, weight loss or dermatitis herpetiformis; symptoms may be subtle.",
+    "discriminator": "Iron deficiency or dermatitis herpetiformis with compatible symptoms or family history.",
+    "tests": "tTG-IgA and total IgA while eating gluten; specialist duodenal biopsy when indicated.",
+    "expected": "Raised tTG-IgA and characteristic duodenal changes support diagnosis.",
+    "management": "Continue gluten until diagnostic testing is complete; after confirmation start a lifelong gluten-free diet with dietitian support and replace documented deficiencies.",
+    "disposition": "Refer to gastroenterology for positive serology or persistent high suspicion; GP review of results within 2–4 weeks or sooner if nutritionally compromised."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Inflammatory bowel disease",
+    "features": "Persistent diarrhoea, rectal bleeding, nocturnal symptoms, weight loss or perianal disease.",
+    "discriminator": "Inflammatory symptoms, particularly blood or nocturnal diarrhoea, may accompany elevated faecal calprotectin.",
+    "tests": "FBC, CRP and faecal calprotectin; colonoscopy with biopsies through specialist assessment.",
+    "expected": "Calprotectin may be elevated; endoscopy and histology can show inflammatory changes consistent with Crohn disease or ulcerative colitis.",
+    "management": "Assess hydration and nutritional status; arrange disease-specific treatment with gastroenterology.",
+    "disposition": "Urgent gastroenterology assessment for significant inflammatory features; ED for severe pain, major bleeding, instability or severe dehydration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Microscopic colitis",
+    "features": "Chronic watery, non-bloody diarrhoea, sometimes with nocturnal stools.",
+    "discriminator": "Persistent watery diarrhoea despite a colon that may appear normal at endoscopy.",
+    "tests": "Colonoscopy with colonic biopsies.",
+    "expected": "Characteristic lymphocytic or collagenous inflammation on histology.",
+    "management": "Review potentially contributing medicines and arrange specialist-directed treatment after diagnosis.",
+    "disposition": "Gastroenterology referral for persistent unexplained watery diarrhoea; GP review while awaiting assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Giardiasis",
+    "features": "Persistent diarrhoea, bloating and sometimes greasy stools after contaminated water or travel exposure.",
+    "discriminator": "Compatible exposure followed by prolonged loose or malodorous stools.",
+    "tests": "Stool Giardia assay or parasite testing according to local laboratory availability.",
+    "expected": "Giardia detected in stool.",
+    "management": "Maintain hydration and arrange appropriate antiparasitic treatment using current Australian guidance; discuss hand hygiene and transmission prevention.",
+    "disposition": "GP review of results and response; urgent assessment if unable to maintain hydration."
+   },
+   {
+    "tier": "rare",
+    "condition": "Whipple disease",
+    "features": "Chronic diarrhoea, weight loss and malabsorption, sometimes preceded by migratory joint symptoms.",
+    "discriminator": "Systemic illness with weight loss and unexplained arthralgia as well as gastrointestinal symptoms.",
+    "tests": "Specialist-directed small-bowel biopsy and Tropheryma whipplei PCR.",
+    "expected": "Characteristic biopsy findings and detection of Tropheryma whipplei support diagnosis.",
+    "management": "Arrange specialist-directed antimicrobial treatment and nutritional support.",
+    "disposition": "Prompt gastroenterology or infectious diseases referral when suspected; ED if severely unwell."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Bowel obstruction",
+    "features": "Progressive distension, vomiting, abdominal pain and reduced passage of stool or flatus.",
+    "discriminator": "Distension with vomiting and inability to pass flatus suggests obstruction.",
+    "tests": "Urgent hospital assessment and abdominal imaging.",
+    "expected": "Dilated bowel and a transition point or other obstructing cause may be visible on imaging.",
+    "management": "Do not give oral laxatives; arrange emergency assessment, resuscitation and surgical review.",
+    "disposition": "ED immediately; call 000 for severe pain, collapse or instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Colorectal cancer",
+    "features": "Persistent change in bowel habit, rectal bleeding, iron-deficiency anaemia or unexplained weight loss.",
+    "discriminator": "Progressive bowel change or iron deficiency, especially with bleeding or weight loss.",
+    "tests": "FBC and iron studies; diagnostic colonoscopy with biopsy.",
+    "expected": "Iron-deficiency anaemia may be present; biopsy of a colorectal lesion can confirm malignancy.",
+    "management": "Arrange diagnostic investigation and coordinated colorectal specialist care; do not rely on screening tests to assess symptoms.",
+    "disposition": "Urgent referral via the local suspected cancer pathway; ED for major bleeding, obstruction or instability."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medicine or supplement adverse effect",
+    "features": "Diarrhoea, constipation or bloating beginning or changing after a medicine or supplement.",
+    "discriminator": "Temporal association with agents such as metformin, magnesium, antibiotics or laxatives.",
+    "tests": "Clinical diagnosis – no routine investigations required when the relationship is clear and there are no alarm features.",
+    "expected": "Symptoms improve after a safe, agreed withdrawal or substitution.",
+    "management": "Review ingredients and timing; stop or substitute the suspected agent only with a safe plan for prescribed medicines.",
+    "disposition": "GP review in 2–4 weeks or sooner if symptoms worsen or hydration is affected."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Ovarian cancer",
+    "features": "Persistent or progressive bloating, early satiety, pelvic discomfort or urinary urgency.",
+    "discriminator": "New persistent bloating and early satiety, particularly after menopause.",
+    "tests": "Pelvic assessment, pelvic ultrasound and CA125 when clinically indicated.",
+    "expected": "A suspicious adnexal mass or ascites on imaging supports urgent assessment; CA125 may be elevated but is not diagnostic alone.",
+    "management": "Arrange urgent gynaecological assessment and further diagnostic work-up.",
+    "disposition": "Urgent gynaecology referral through the local suspected cancer pathway."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Psyllium",
+    "dose": "Adult: 3–5 g initially, increased gradually according to product and response",
+    "route": "Oral with water",
+    "frequency": "Daily",
+    "duration": "Trial until GP review in 2–4 weeks",
+    "adverse": "Bloating and flatulence; obstruction if taken without sufficient water.",
+    "contraindications": "Known bowel obstruction or significant swallowing difficulty.",
+    "monitoring": "Stool consistency, pain, tolerance and fluid intake; separate from other oral medicines according to product advice.",
+    "source": "Australian Medicines Handbook; check current product directions."
+   },
+   {
+    "drug": "Macrogol",
+    "dose": "Adult: one 13.8 g sachet, adjusted to response",
+    "route": "Oral",
+    "frequency": "Once to three times daily",
+    "duration": "Review response within 2–4 weeks",
+    "adverse": "Bloating, cramps and diarrhoea.",
+    "contraindications": "Bowel obstruction, perforation or ileus.",
+    "monitoring": "Bowel frequency, hydration and response; electrolytes when clinically indicated.",
+    "source": "Australian Medicines Handbook; check current formulation and product directions."
+   },
+   {
+    "drug": "Loperamide",
+    "dose": "Adult: 4 mg initially, then 2 mg after each loose stool; maximum 16 mg per day, subject to lower product limits",
+    "route": "Oral",
+    "frequency": "As needed",
+    "duration": "Short term after assessing the cause",
+    "adverse": "Constipation and cramps; overdose can cause serious arrhythmia.",
+    "contraindications": "Bloody diarrhoea, high fever, suspected invasive infection, ileus or acute severe colitis.",
+    "monitoring": "Hydration, stool frequency and distension; stop if constipation or worsening pain occurs.",
+    "source": "Australian Medicines Handbook; check current product directions."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, shock, confusion, major gastrointestinal bleeding or severe rapidly worsening abdominal pain.",
+    "Attend ED now for persistent vomiting with inability to keep fluids down, marked abdominal distension, black stools or suspected obstruction."
+   ],
+   "amber": [
+    "Contact the GP within 24 hours for new rectal bleeding, fever with persistent diarrhoea, reduced urine output or worsening symptoms.",
+    "Seek prompt assessment for unexplained weight loss, progressive bowel change or persistent nocturnal diarrhoea."
+   ],
+   "green": [
+    "Review symptoms, test results, nutrition and the treatment plan with the GP in 2–4 weeks.",
+    "Return sooner if symptoms change or new concerns arise."
+   ]
+  },
+  "pearls": [
+   "Validate the symptoms and ask what the patient means by leaky gut; altered intestinal permeability is a physiological finding, not a stand-alone diagnosis of leaky gut syndrome.",
+   "Keep eating gluten until coeliac testing and any indicated biopsy are complete unless the treating specialist advises otherwise.",
+   "A low faecal calprotectin does not exclude colorectal cancer or every organic cause.",
+   "Avoid prolonged broad food restriction and commercial tests used to prescribe exclusion diets."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Post-menopause",
+    "ddx": "Ovarian cancer",
+    "clue": "New persistent bloating, early satiety or pelvic symptoms warrant prompt pelvic assessment and targeted imaging."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Colorectal cancer, microscopic colitis, medicine or supplement adverse effect",
+    "clue": "Assess new bowel changes, bleeding, anaemia and weight loss promptly; review medicines and consider biopsies for persistent watery diarrhoea."
+   },
+   {
+    "variant": "Returned traveller",
+    "ddx": "Giardiasis",
+    "clue": "Ask about untreated water and persistent diarrhoea; request targeted stool parasite testing."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Patient perspective",
+    "q": "What does leaky gut mean to you, what concerns you most, and what are you hoping we can help with?",
+    "why": "Establishes the patient's understanding, goals and concerns without dismissing symptoms."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did the symptoms begin, were they sudden or gradual, and are they intermittent, persistent or progressing?",
+    "why": "Distinguishes acute illness from chronic or progressive patterns."
+   },
+   {
+    "area": "Pain and bloating",
+    "q": "Where is the discomfort, what does it feel like, is the abdomen visibly distended, and does pain improve or worsen after passing stool?",
+    "why": "Characterises symptoms and the pain–bowel motion relationship."
+   },
+   {
+    "area": "Bowel habit",
+    "q": "How often do you pass stool, what is its Bristol form, and has the frequency or consistency changed?",
+    "why": "Identifies diarrhoea, constipation or mixed bowel patterns."
+   },
+   {
+    "area": "Alarm symptoms",
+    "q": "Have you noticed blood, black stools, fever, unintentional weight loss, or diarrhoea that wakes you at night?",
+    "why": "Identifies features requiring prompt investigation."
+   },
+   {
+    "area": "Acute obstruction and hydration",
+    "q": "Have you had severe worsening pain, repeated vomiting, inability to pass stool or wind, dizziness, or reduced urine output?",
+    "why": "Screens for obstruction, serious illness and dehydration."
+   },
+   {
+    "area": "Food relationships",
+    "q": "Do symptoms reproducibly follow dairy, wheat or other foods, and what happened when you reintroduced them?",
+    "why": "Assesses possible intolerance without assuming allergy."
+   },
+   {
+    "area": "Gluten exposure and nutritional restriction",
+    "q": "Are you currently eating gluten, and have you excluded foods or lost weight because of symptoms or advice?",
+    "why": "Guides coeliac testing and identifies nutritional harm."
+   },
+   {
+    "area": "Medicines and supplements",
+    "q": "What prescribed medicines, NSAIDs, antibiotics, laxatives, magnesium products or gut supplements do you take, and did symptoms change after starting them?",
+    "why": "Identifies medication-related symptoms and unsafe products."
+   },
+   {
+    "area": "Infectious exposures",
+    "q": "Before symptoms began, did you travel, drink untreated water, have a gastrointestinal infection, take antibiotics or have a sick contact?",
+    "why": "Guides targeted infection testing."
+   },
+   {
+    "area": "Extraintestinal features",
+    "q": "Have you had mouth ulcers, an itchy blistering rash, joint swelling, or a red or painful eye?",
+    "why": "May identify coeliac disease or inflammatory bowel disease."
+   },
+   {
+    "area": "Family and personal history",
+    "q": "Do you or close relatives have coeliac disease, inflammatory bowel disease, autoimmune disease or bowel cancer?",
+    "why": "Changes the likelihood of important underlying causes."
+   },
+   {
+    "area": "Pelvic and reproductive symptoms",
+    "q": "If relevant, have you had persistent pelvic discomfort, early fullness, urinary urgency, a menstrual relationship to pain, or any possibility of pregnancy?",
+    "why": "Identifies pelvic causes and guides first investigations."
+   },
+   {
+    "area": "Impact and prior testing",
+    "q": "How are symptoms affecting eating, sleep, work and daily life, and have any tests or supplements been recommended or purchased?",
+    "why": "Assesses functional and financial impact and identifies unvalidated testing or restrictive advice."
+   }
+  ]
+ }
 }

@@ -379,6 +379,30 @@
   {
    "group": "Elderly",
    "advice": "Referred pain from head and neck malignancy more common. Check for jaw claudication (GCA)."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "A fever of 38°C or higher in an infant under 3 months requires urgent assessment. Suspected acute otitis media in an infant under 6 months warrants prompt review and usually antibiotics."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Ask about swimming, earbud use and piercings when assessing otitis externa. A painful, red cartilage piercing may indicate perichondritis and needs prompt assessment."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Paracetamol is generally the first-choice analgesic in pregnancy; avoid ibuprofen from 20 weeks unless specifically advised. Paracetamol and ibuprofen are generally compatible with breastfeeding."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter rather than relying on family to explain symptoms, examination and treatment. Ask about previous ear infections, hearing loss and barriers to follow-up."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange accessible follow-up for persistent pain, discharge or hearing loss, using telehealth or ear images where available. Mastoid swelling or facial weakness requires urgent assessment and may require retrieval."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt communication and the ear examination to the person's needs, seeking consent directly wherever possible. Ask supporters about changes in behaviour or hearing when the person has difficulty describing pain."
   }
  ],
  "patientEducation": [
@@ -678,6 +702,440 @@
    "topic": "Alcohol",
    "ask": "\"How many standard drinks do you have in a week?\" - High intake increases risk for referred otalgia from upper aerodigestive tract cancers.",
    "why": "Assesses risk for Head and Neck SCC masquerading as earache."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the pain start, and is it constant, episodic or worsening?",
+    "why": "Separates acute infection or pressure injury from persistent referred pain."
+   },
+   {
+    "area": "Site and character",
+    "q": "Which ear hurts, where is the pain felt, and is it deep, sharp, throbbing or pressure-like?",
+    "why": "Helps localise the source and characterise the course."
+   },
+   {
+    "area": "Severity and impact",
+    "q": "How severe is the pain, does it disturb sleep, and what has helped?",
+    "why": "Assesses analgesic needs and persistent severe nocturnal pain."
+   },
+   {
+    "area": "External ear triggers",
+    "q": "Does touching the tragus, pulling the pinna or lying on that side hurt?",
+    "why": "Suggests inflammation of the external canal."
+   },
+   {
+    "area": "Exposures",
+    "q": "Have you been swimming or used cotton buds, earbuds, hearing aids or ear drops?",
+    "why": "Identifies moisture, trauma and local irritation."
+   },
+   {
+    "area": "Pressure changes",
+    "q": "Did symptoms begin during flying, diving or a cold, with popping or pressure?",
+    "why": "Suggests barotrauma or Eustachian tube dysfunction."
+   },
+   {
+    "area": "Discharge",
+    "q": "Is there discharge, blood or an unpleasant smell, and did pain change when it began?",
+    "why": "Helps identify perforation, canal infection or chronic ear disease."
+   },
+   {
+    "area": "Hearing and balance",
+    "q": "Is hearing reduced or suddenly lost, or is there tinnitus or spinning vertigo?",
+    "why": "Identifies hearing impairment and urgent inner-ear symptoms."
+   },
+   {
+    "area": "Infection and neurological red flags",
+    "q": "Have you had fever, severe headache, neck stiffness, confusion or facial weakness?",
+    "why": "Screens for serious infection or neurological involvement."
+   },
+   {
+    "area": "Mastoid and vesicles",
+    "q": "Is there swelling behind the ear or a blistering rash in or around it?",
+    "why": "Screens for mastoiditis and herpes zoster oticus."
+   },
+   {
+    "area": "Jaw and teeth",
+    "q": "Does chewing, opening the mouth or a particular tooth provoke the pain?",
+    "why": "Identifies temporomandibular or dental referred pain."
+   },
+   {
+    "area": "Throat and cancer symptoms",
+    "q": "Is swallowing painful or difficult, or have you noticed a neck lump, hoarseness or unexplained weight loss?",
+    "why": "Screens for throat infection and head and neck malignancy."
+   },
+   {
+    "area": "Giant cell arteritis",
+    "q": "If you are over 50, have you had new headache, scalp tenderness, jaw fatigue with chewing or visual symptoms?",
+    "why": "Identifies possible giant cell arteritis."
+   },
+   {
+    "area": "Risk and previous treatment",
+    "q": "Do you have diabetes or immunosuppression, previous ear surgery or perforation, recurrent infections, medicine allergies, or tobacco or alcohol exposure?",
+    "why": "Informs complication risk, treatment safety and the threshold for referral."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Is pain provoked by moving the pinna or pressing the tragus?",
+    "answers": [
+     {
+      "answer": "Yes, with a swollen canal",
+      "pointsTo": "Otitis externa",
+      "why": "External canal inflammation causes movement tenderness."
+     },
+     {
+      "answer": "A localised tender lump is visible in the outer canal",
+      "pointsTo": "Furunculosis",
+      "why": "A focal infected follicle differs from diffuse canal swelling."
+     }
+    ]
+   },
+   {
+    "q": "Was there a recent cold followed by deep earache and reduced hearing?",
+    "answers": [
+     {
+      "answer": "Yes, with a bulging tympanic membrane",
+      "pointsTo": "Acute otitis media",
+      "why": "Bulging indicates acute middle-ear inflammation and effusion."
+     },
+     {
+      "answer": "Fullness and popping without acute infection",
+      "pointsTo": "Eustachian tube dysfunction",
+      "why": "Pressure regulation may be impaired."
+     }
+    ]
+   },
+   {
+    "q": "Did pain begin during flight descent or diving?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Ear barotrauma",
+      "why": "A pressure change can injure the middle ear or tympanic membrane."
+     }
+    ]
+   },
+   {
+    "q": "Is the ear examination normal but chewing, a tooth or swallowing painful?",
+    "answers": [
+     {
+      "answer": "Jaw movement reproduces pain",
+      "pointsTo": "Temporomandibular disorder",
+      "why": "Jaw structures can refer pain to the ear."
+     },
+     {
+      "answer": "A tooth is tender or there is gum swelling",
+      "pointsTo": "Dental abscess",
+      "why": "Dental infection can cause referred otalgia."
+     },
+     {
+      "answer": "Sore throat with inflamed tonsils",
+      "pointsTo": "Tonsillitis or pharyngitis",
+      "why": "Pharyngeal inflammation can refer pain to the ear."
+     }
+    ]
+   },
+   {
+    "q": "Is there swelling behind the ear or facial weakness?",
+    "answers": [
+     {
+      "answer": "Post-auricular swelling with the pinna pushed forward",
+      "pointsTo": "Acute mastoiditis",
+      "why": "This can indicate a suppurative complication of otitis media."
+     },
+     {
+      "answer": "Facial weakness with ear vesicles",
+      "pointsTo": "Ramsay Hunt syndrome",
+      "why": "Herpes zoster can affect the facial nerve."
+     }
+    ]
+   },
+   {
+    "q": "Is unilateral earache persistent despite a normal ear examination?",
+    "answers": [
+     {
+      "answer": "Yes, especially with a neck lump, dysphagia or weight loss",
+      "pointsTo": "Head and neck squamous cell carcinoma",
+      "why": "Upper aerodigestive malignancy can cause referred otalgia."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Pneumatic otoscopy",
+    "why": "Assess suspected middle-ear effusion and acute otitis media.",
+    "positive": "Reduced tympanic membrane mobility; a bulging membrane supports acute otitis media.",
+    "changes": "Supports the diagnosis and helps avoid antibiotics for an isolated red membrane."
+   },
+   {
+    "test": "Tympanometry",
+    "why": "Assess suspected middle-ear effusion when appropriate.",
+    "positive": "A flat type B tympanogram supports effusion.",
+    "changes": "Supports hearing assessment and follow-up; it does not by itself diagnose acute infection."
+   },
+   {
+    "test": "Ear discharge microscopy and culture",
+    "why": "Consider for recurrent or treatment-resistant otitis externa, or suspected necrotising infection.",
+    "positive": "Growth of a relevant organism from discharge.",
+    "changes": "Can guide targeted treatment alongside clinical assessment."
+   },
+   {
+    "test": "Audiometry",
+    "why": "Characterise persistent hearing loss or assess suspected sudden sensorineural loss.",
+    "positive": "Conductive loss with middle-ear disease or sensorineural loss with inner-ear disease.",
+    "changes": "Guides hearing management and urgency; do not delay urgent referral for sudden sensorineural loss."
+   },
+   {
+    "test": "CT temporal bones",
+    "why": "Specialist-directed assessment of suspected mastoiditis, cholesteatoma complications or necrotising otitis externa.",
+    "positive": "Relevant bony erosion or other complication-specific changes.",
+    "changes": "Helps define extent and surgical planning; urgent referral should not wait for imaging."
+   },
+   {
+    "test": "ESR and CRP",
+    "why": "Support assessment of suspected giant cell arteritis.",
+    "positive": "Elevated inflammatory markers support the diagnosis.",
+    "changes": "Prompt urgent treatment and specialist assessment when clinically suspected; normal results do not exclude it."
+   },
+   {
+    "test": "ENT nasendoscopy and biopsy",
+    "why": "Investigate unexplained persistent referred otalgia with suspicious head and neck features.",
+    "positive": "A suspicious lesion with biopsy confirming squamous cell carcinoma.",
+    "changes": "Enables cancer staging and specialist treatment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Acute otitis media",
+    "features": "Acute deep ear pain, often after an upper respiratory infection, with reduced hearing.",
+    "discriminator": "Bulging tympanic membrane with middle-ear effusion.",
+    "tests": "Pneumatic otoscopy.",
+    "expected": "Bulging membrane with reduced mobility.",
+    "management": "Analgesia; observe selected mildly unwell children with reliable follow-up. If antibiotics are indicated, amoxicillin 15 mg/kg orally three times daily, maximum 500 mg per dose, for 5 days.",
+    "disposition": "GP review if not improving within 48–72 hours; urgent assessment for complications."
+   },
+   {
+    "tier": "common",
+    "condition": "Acute otitis externa",
+    "features": "Canal pain and itch, often after swimming or instrumentation.",
+    "discriminator": "Tragal or pinna movement tenderness with diffuse canal oedema.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Otoscopy shows an inflamed, swollen canal, sometimes with debris.",
+    "management": "Keep the ear dry; gentle ear toilet if trained. With an intact tympanic membrane, ciprofloxacin/hydrocortisone ear drops, 3 drops twice daily for 7 days.",
+    "disposition": "GP review within 48–72 hours if not improving; urgent assessment for severe pain or suspected extension."
+   },
+   {
+    "tier": "common",
+    "condition": "Impacted cerumen",
+    "features": "Blocked sensation and conductive hearing reduction, sometimes with discomfort.",
+    "discriminator": "Wax obstructs the canal and obscures the tympanic membrane.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Obstructing cerumen on otoscopy.",
+    "management": "Soften wax and remove if needed using an appropriate technique; avoid irrigation when perforation or previous ear surgery makes it unsafe.",
+    "disposition": "Review after removal; reassess persistent pain or hearing loss."
+   },
+   {
+    "tier": "common",
+    "condition": "Temporomandibular disorder",
+    "features": "Preauricular pain aggravated by chewing or wide opening, sometimes with jaw clicking.",
+    "discriminator": "Jaw movement or temporomandibular joint palpation reproduces the pain; otoscopy is usually normal.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Reproducible joint or masticatory muscle tenderness.",
+    "management": "Soft diet, warm compresses and avoidance of excessive jaw opening; consider ibuprofen 400 mg orally up to three times daily as needed if suitable.",
+    "disposition": "GP or dental review if persistent; consider dental or physiotherapy referral."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Otitis media with effusion",
+    "features": "Muffled hearing or fullness without an acute febrile illness.",
+    "discriminator": "Middle-ear fluid without the acute bulging and inflammatory presentation of acute otitis media.",
+    "tests": "Pneumatic otoscopy or tympanometry.",
+    "expected": "Reduced membrane mobility or a flat type B tympanogram.",
+    "management": "Observe and assess hearing and developmental impact; routine antibiotics are not indicated.",
+    "disposition": "Arrange hearing assessment and GP follow-up; refer to ENT for persistent effusion or functional hearing concerns."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Dental abscess",
+    "features": "Toothache with local gum swelling or pain on biting, sometimes referred to the ear.",
+    "discriminator": "A tender tooth or localised dental swelling with an otherwise normal ear examination.",
+    "tests": "Dental examination and, if indicated, dental radiograph.",
+    "expected": "Localised dental infection; radiograph may show a periapical radiolucency.",
+    "management": "Analgesia and prompt dental source control; antibiotics are adjuncts when clinically indicated, not a substitute for drainage.",
+    "disposition": "Urgent dentist assessment; ED for spreading swelling, systemic illness, trismus or swallowing difficulty."
+   },
+   {
+    "tier": "rare",
+    "condition": "Ramsay Hunt syndrome",
+    "features": "Severe ear pain with vesicles and ipsilateral facial weakness; hearing or balance symptoms may occur.",
+    "discriminator": "Vesicular eruption in or around the ear with facial nerve palsy.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Ear vesicles and ipsilateral lower motor neuron facial weakness.",
+    "management": "Start valaciclovir 1 g orally three times daily for 7 days promptly when appropriate; arrange corticosteroid treatment with urgent assessment. Protect the eye if closure is incomplete.",
+    "disposition": "Same-day ED or urgent ENT assessment; urgent eye assessment if exposure is present."
+   },
+   {
+    "tier": "rare",
+    "condition": "Cholesteatoma",
+    "features": "Persistent or recurrent foul-smelling ear discharge and conductive hearing loss.",
+    "discriminator": "Attic retraction pocket with white keratin debris.",
+    "tests": "Otoscopy and audiometry; specialist-directed CT temporal bones when indicated.",
+    "expected": "Keratin debris on otoscopy, conductive hearing loss and possibly bony erosion on CT.",
+    "management": "Keep the ear dry and arrange ENT assessment for definitive surgical management.",
+    "disposition": "ENT referral; urgent assessment for vertigo, facial weakness or suspected intracranial complications."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute mastoiditis",
+    "features": "Ear infection with fever, post-auricular pain and swelling.",
+    "discriminator": "Post-auricular erythema or swelling with loss of the sulcus and forward displacement of the pinna.",
+    "tests": "Clinical assessment; hospital-directed CT temporal bones when indicated.",
+    "expected": "Mastoid inflammatory changes, potentially with bony erosion or abscess.",
+    "management": "Immediate hospital assessment for intravenous antibiotics and ENT management; drainage may be required.",
+    "disposition": "Immediate ED referral; arrange emergency transport if unstable or neurological features are present."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Necrotising otitis externa",
+    "features": "Severe persistent, often nocturnal otalgia with otorrhoea, particularly in diabetes or immunosuppression.",
+    "discriminator": "Disproportionate pain or canal granulation tissue despite topical treatment.",
+    "tests": "Ear discharge culture and specialist-directed CT or MRI.",
+    "expected": "A causative organism may be isolated; imaging may show skull-base or soft-tissue extension.",
+    "management": "Urgent specialist-directed systemic antimicrobial treatment and assessment of extent; optimise glucose control.",
+    "disposition": "Same-day ED and ENT assessment; do not delay referral for imaging."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Giant cell arteritis",
+    "features": "Age over 50 with new temporal headache, scalp tenderness, jaw claudication or visual disturbance.",
+    "discriminator": "Jaw fatigue or pain brought on by chewing, particularly with new visual symptoms.",
+    "tests": "ESR and CRP; urgent specialist-directed temporal artery imaging or biopsy.",
+    "expected": "Inflammatory markers are often elevated; imaging or biopsy may show arterial inflammation.",
+    "management": "Start high-dose systemic corticosteroids immediately when strongly suspected, without waiting for confirmatory tests; seek specialist advice.",
+    "disposition": "Same-day emergency assessment, especially for visual symptoms."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Head and neck squamous cell carcinoma",
+    "features": "Persistent unilateral referred otalgia with possible dysphagia, neck lump, hoarseness or weight loss.",
+    "discriminator": "Persistent ear pain with a normal ear examination and suspicious upper aerodigestive symptoms.",
+    "tests": "ENT nasendoscopy and biopsy of a suspicious lesion.",
+    "expected": "A mucosal lesion with biopsy confirming squamous cell carcinoma.",
+    "management": "Arrange tissue diagnosis and multidisciplinary cancer treatment; support smoking and alcohol cessation.",
+    "disposition": "Urgent ENT or head and neck cancer referral; ED if airway or swallowing is compromised."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Amoxicillin",
+    "dose": "15 mg/kg per dose, maximum 500 mg per dose",
+    "route": "Oral",
+    "frequency": "Three times daily",
+    "duration": "5 days when indicated for acute otitis media",
+    "adverse": "Diarrhoea, rash, nausea and allergic reactions.",
+    "contraindications": "Serious penicillin hypersensitivity.",
+    "monitoring": "Review if not improving within 48–72 hours or if allergy develops.",
+    "source": "Therapeutic Guidelines: otitis media; verify current guidance and local Aboriginal and Torres Strait Islander ear-health recommendations."
+   },
+   {
+    "drug": "Ciprofloxacin/hydrocortisone",
+    "dose": "3 drops in the affected ear",
+    "route": "Otic",
+    "frequency": "Twice daily",
+    "duration": "7 days",
+    "adverse": "Local irritation or itching.",
+    "contraindications": "Perforated or suspected perforated tympanic membrane; hypersensitivity to the ingredients.",
+    "monitoring": "Review pain and canal swelling within 48–72 hours if not improving.",
+    "source": "Australian product information; Australian Medicines Handbook."
+   },
+   {
+    "drug": "Valaciclovir",
+    "dose": "1 g",
+    "route": "Oral",
+    "frequency": "Three times daily",
+    "duration": "7 days",
+    "adverse": "Headache, nausea and rarely renal or neurological adverse effects.",
+    "contraindications": "Hypersensitivity to valaciclovir or aciclovir.",
+    "monitoring": "Assess renal function and adjust dose in renal impairment.",
+    "source": "Australian Medicines Handbook."
+   },
+   {
+    "drug": "Ibuprofen",
+    "dose": "400 mg for adults",
+    "route": "Oral",
+    "frequency": "Up to three times daily as needed",
+    "duration": "Shortest necessary duration",
+    "adverse": "Gastrointestinal irritation or bleeding; renal impairment.",
+    "contraindications": "Active peptic ulcer, significant renal impairment or NSAID hypersensitivity; avoid in pregnancy from 20 weeks unless specifically advised.",
+    "monitoring": "Assess gastrointestinal and renal risk and concurrent medicines.",
+    "source": "Australian Medicines Handbook."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for stridor, inability to manage secretions, collapse or severe confusion.",
+    "Immediate ED assessment for post-auricular swelling with a protruding ear, meningism, severe headache, new facial weakness or suspected necrotising infection.",
+    "Same-day emergency assessment for new visual symptoms with suspected giant cell arteritis.",
+    "Arrange urgent ENT or ED assessment for sudden hearing loss, particularly if sensorineural loss is suspected."
+   ],
+   "amber": [
+    "Review otitis media or externa if not improving within 48–72 hours, or sooner if worsening.",
+    "Arrange urgent dental assessment for tooth-related swelling or pain; escalating swelling or difficulty swallowing requires ED.",
+    "Urgently refer persistent unexplained unilateral otalgia, particularly with a neck lump, dysphagia, hoarseness or weight loss."
+   ],
+   "green": [
+    "Use appropriate analgesia, keep an infected ear dry and avoid cotton buds.",
+    "Attend the planned review and hearing assessment if fullness or hearing loss persists."
+   ]
+  },
+  "pearls": [
+   "A normal ear examination warrants examination of the teeth, jaw, throat and neck; it does not exclude serious disease.",
+   "A bulging tympanic membrane is more useful for diagnosing acute otitis media than redness alone.",
+   "Avoid ototoxic aminoglycoside ear drops when the tympanic membrane is perforated or its integrity is uncertain.",
+   "Do not wait for imaging or normal inflammatory markers to dismiss a clinically urgent presentation.",
+   "Use current local Aboriginal and Torres Strait Islander otitis media guidelines and arrange culturally safe, accessible follow-up."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Acute Otitis Media, Otitis Media with Effusion, Mastoiditis",
+   "clue": "Examine the tympanic membrane; post-auricular swelling or a protruding pinna requires urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Malignant Otitis Externa, Temporal Arteritis, Head and Neck Squamous Cell Carcinoma",
+   "clue": "Deep persistent ear pain, jaw claudication or persistent pain with a normal ear examination warrants urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Aboriginal and Torres Strait Islander children",
+   "ddx": "Acute Otitis Media, Otitis Media with Effusion",
+   "clue": "Otitis media and hearing loss occur more frequently; examine the ears and assess hearing, particularly if effusion persists.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Swimming",
+   "ddx": "Otitis Externa",
+   "clue": "Recent water exposure and pain on moving the pinna or pressing the tragus support canal inflammation.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Flying or diving",
+   "ddx": "Barotrauma, Eustachian Tube Dysfunction",
+   "clue": "Ask about pain or pressure linked to altitude or depth change and examine the tympanic membrane.",
+   "kind": "age-sex"
   }
  ]
 }

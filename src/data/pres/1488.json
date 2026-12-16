@@ -391,6 +391,22 @@
   {
    "group": "Rural and remote patients",
    "advice": "Plan for practical repeat testing, transport, and retrieval of outside results; use telehealth and local pathology access where possible"
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Use age-in-hours or age-in-days reference ranges, particularly for bilirubin, and check whether the sample was affected by collection difficulties. Promptly discuss significant abnormalities with a paediatric service, especially if the infant is unwell."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a credentialed healthcare interpreter to explain the result and agree on follow-up. With consent, obtain the original report and consider whether overseas laboratory methods or reference ranges differ."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide the result in an accessible format and offer supported decision-making or a longer appointment if needed. Obtain the patient's consent before involving a support person and plan accessible repeat testing if required."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Discuss relevant anatomy, hormone use and the laboratory's reference interval without making assumptions about gender or sex characteristics. Protect privacy when obtaining outside results and sharing follow-up plans."
   }
  ],
  "patientEducation": [
@@ -681,5 +697,360 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy",
+   "ddx": "Pregnancy-related physiological change",
+   "clue": "Check a gestation-specific reference interval and involve the maternity provider; significant abnormalities or concerning symptoms need prompt obstetric assessment.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Can we see the original report, including the test, value, units, reference interval and date?",
+    "answers": [
+     {
+      "answer": "Report available",
+      "pointsTo": "Result verification",
+      "why": "The exact result and laboratory comments determine interpretation."
+     },
+     {
+      "answer": "Only told it was abnormal",
+      "pointsTo": "Source document retrieval",
+      "why": "A verbal description is insufficient for reliable interpretation."
+     }
+    ]
+   },
+   {
+    "q": "Were you told the result was critical, or do you feel unwell now?",
+    "answers": [
+     {
+      "answer": "Critical flag or severe symptoms",
+      "pointsTo": "Immediate clinical assessment and escalation",
+      "why": "A dangerous result or acute deterioration must not wait for routine repeat testing."
+     },
+     {
+      "answer": "Well, with a mild unexpected abnormality",
+      "pointsTo": "Contextual review",
+      "why": "Prior results, the indication and possible interference help determine the next step."
+     }
+    ]
+   },
+   {
+    "q": "Were you taking medicines or supplements when the sample was collected?",
+    "answers": [
+     {
+      "answer": "Biotin supplement",
+      "pointsTo": "Assay interference",
+      "why": "Some immunoassays can give misleading results."
+     },
+     {
+      "answer": "Recent medicine change",
+      "pointsTo": "Medication effect",
+      "why": "The timing and known effects may explain the abnormality."
+     }
+    ]
+   },
+   {
+    "q": "Who ordered the test and what follow-up was arranged?",
+    "answers": [
+     {
+      "answer": "No clear follow-up",
+      "pointsTo": "Result ownership",
+      "why": "A named clinician and a documented recall plan reduce missed results."
+     },
+     {
+      "answer": "Specialist already monitoring a stable result",
+      "pointsTo": "Chronic stable abnormality already known to specialist",
+      "why": "Previous values and the existing plan may explain the result."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Exact result",
+    "q": "Can you show me the original report or portal result, including the value, units, reference interval and any comments?",
+    "why": "Verifies what is actually abnormal."
+   },
+   {
+    "area": "Timing",
+    "q": "When was the sample collected, when did you receive the result, and were you told it needed urgent action?",
+    "why": "Identifies potentially time-critical results."
+   },
+   {
+    "area": "Reason for testing",
+    "q": "Why was the test ordered: screening, symptoms, medicine monitoring or follow-up of a known condition?",
+    "why": "Establishes the clinical question."
+   },
+   {
+    "area": "Patient concern",
+    "q": "What were you told the result might mean, and what worries you most?",
+    "why": "Addresses the patient's understanding and needs."
+   },
+   {
+    "area": "Course and trend",
+    "q": "Have you had this test before, and was the result normal, stable or changing?",
+    "why": "Distinguishes a new abnormality from a known baseline."
+   },
+   {
+    "area": "Immediate symptoms",
+    "q": "Do you currently have chest pain, breathlessness, fainting, confusion, severe weakness, bleeding or fever?",
+    "why": "Identifies symptoms requiring urgent escalation."
+   },
+   {
+    "area": "Associated symptoms",
+    "q": "What symptoms led to the test, and have they improved, persisted or worsened since it was taken?",
+    "why": "Connects the result to its clinical context."
+   },
+   {
+    "area": "Background conditions",
+    "q": "Do you have kidney, liver, thyroid or blood disease, diabetes, cancer or a condition affecting immunity?",
+    "why": "Changes the likely meaning and urgency of specific results."
+   },
+   {
+    "area": "Medicines",
+    "q": "Which prescribed and non-prescribed medicines have you started, stopped, missed or changed, particularly warfarin, diabetes medicines or diuretics?",
+    "why": "Identifies medicine effects and monitoring risks."
+   },
+   {
+    "area": "Supplements",
+    "q": "Do you take biotin, hair or nail products, bodybuilding supplements or herbal preparations?",
+    "why": "Some supplements affect tests or interfere with assays."
+   },
+   {
+    "area": "Collection conditions",
+    "q": "Were you fasting, dehydrated, exercising intensely, menstruating, recently ill or receiving intravenous fluids around collection?",
+    "why": "Identifies physiological and collection-related effects."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Could you be pregnant, or have you recently given birth?",
+    "why": "Pregnancy and postpartum status can change interpretation and urgency."
+   },
+   {
+    "area": "Handover",
+    "q": "Who ordered the test, have they contacted you, and who did you understand would arrange follow-up?",
+    "why": "Clarifies responsibility and avoids a lost result."
+   },
+   {
+    "area": "Access and communication",
+    "q": "Would an interpreter or accessible format help, and can you return for testing or be contacted reliably?",
+    "why": "Makes the explanation and recall plan workable."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Original report and previous results",
+    "why": "Confirm identity, test, units, interval, date, laboratory flags and trend.",
+    "positive": "A verified abnormal value, critical flag or significant change from baseline.",
+    "changes": "Determines urgency and whether further testing is needed."
+   },
+   {
+    "test": "Repeat affected test with appropriate collection",
+    "why": "An unexpected result may reflect transient variation or a specimen problem.",
+    "positive": "Persistence supports a real abnormality; normalisation suggests a transient or collection-related result.",
+    "changes": "Directs further work-up or a documented monitoring plan; do not delay emergency care for a repeat."
+   },
+   {
+    "test": "Laboratory consultation and assay review",
+    "why": "A result discordant with the clinical picture may reflect interference.",
+    "positive": "A materially different result on an alternative method or evidence of interference.",
+    "changes": "Prevents treatment based on a misleading result."
+   },
+   {
+    "test": "ECG and urgent repeat potassium when hyperkalaemia is reported",
+    "why": "Assess cardiac effects and confirm the result while arranging urgent care.",
+    "positive": "Elevated potassium; ECG may show peaked T waves or QRS widening.",
+    "changes": "ECG changes or severe hyperkalaemia require emergency treatment; a normal ECG does not exclude danger."
+   },
+   {
+    "test": "Point-of-care glucose when a glucose result is urgent or symptoms suggest dysglycaemia",
+    "why": "Provides immediate clarification at the bedside.",
+    "positive": "Low or markedly elevated glucose consistent with the presentation.",
+    "changes": "Guides immediate treatment and escalation; confirm as clinically appropriate."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Transient laboratory variation",
+    "features": "A single mildly abnormal result in an otherwise well person.",
+    "discriminator": "No concerning trend or matching clinical syndrome.",
+    "tests": "Repeat the affected test when appropriate and compare with prior results.",
+    "expected": "The value returns to the reference interval or remains minimally abnormal.",
+    "management": "Do not diagnose or treat solely from an isolated borderline value; agree on a test-specific repeat plan.",
+    "disposition": "GP review of the repeat, commonly within 1–6 weeks when clinically appropriate."
+   },
+   {
+    "tier": "common",
+    "condition": "Medication effect",
+    "features": "An abnormality appears after a medicine is started or its dose changes.",
+    "discriminator": "The timing and direction match a known effect, such as increased potassium after an ACE inhibitor.",
+    "tests": "Repeat the affected test and compare with values before the medicine change.",
+    "expected": "A new abnormality temporally associated with the medicine.",
+    "management": "Review indication, dose and interactions; adjust the implicated medicine when clinically indicated rather than stopping it blindly.",
+    "disposition": "GP review and repeat testing at an interval appropriate to the abnormality; same-day assessment if potentially dangerous."
+   },
+   {
+    "tier": "common",
+    "condition": "Recent acute illness or inflammation",
+    "features": "A result was collected during a recent infection or inflammatory illness.",
+    "discriminator": "The abnormality tracks the illness and improves as the patient recovers.",
+    "tests": "Repeat the affected test after recovery when appropriate.",
+    "expected": "An illness-related abnormality, such as elevated CRP, falls toward baseline.",
+    "management": "Manage the underlying illness and avoid interpreting transient inflammatory changes as a chronic diagnosis.",
+    "disposition": "GP review after recovery; earlier review if symptoms persist or worsen."
+   },
+   {
+    "tier": "common",
+    "condition": "Dehydration",
+    "features": "Recent vomiting, diarrhoea or poor intake with thirst and reduced urine output.",
+    "discriminator": "Fluid loss precedes the abnormality and there are clinical signs of volume depletion.",
+    "tests": "Urea, creatinine and electrolytes; repeat after rehydration if indicated.",
+    "expected": "Urea and possibly creatinine are increased and improve with restored volume.",
+    "management": "Oral rehydration if safe and tolerated; assess medicines that may worsen kidney injury.",
+    "disposition": "Same-day assessment if significant dehydration or kidney injury is suspected; ED if unstable or unable to maintain fluids."
+   },
+   {
+    "tier": "common",
+    "condition": "Pre-analytical sample problem",
+    "features": "The laboratory reports haemolysis, delayed processing or collection near an intravenous infusion.",
+    "discriminator": "Specimen quality or collection conditions plausibly explain the specific abnormality.",
+    "tests": "Ask the laboratory about specimen quality and repeat with correct collection and prompt transport.",
+    "expected": "For haemolysis-related pseudohyperkalaemia, potassium is lower in a properly collected repeat.",
+    "management": "Correct the collection problem; do not assume a dangerous result is spurious without clinical assessment.",
+    "disposition": "Urgent assessment for a critical result; otherwise GP review when the repeat is available."
+   },
+   {
+    "tier": "common",
+    "condition": "Chronic stable abnormality already known to specialist",
+    "features": "The same abnormal result has been present on several prior tests.",
+    "discriminator": "A stable trend and an established specialist monitoring plan.",
+    "tests": "Obtain previous results and the specialist's management plan.",
+    "expected": "Comparable values over time without a new concerning change.",
+    "management": "Continue the agreed condition-specific monitoring plan and reconcile responsibilities with the specialist.",
+    "disposition": "Routine GP or specialist follow-up at the existing agreed interval."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pregnancy-related physiological change",
+    "features": "A result outside a non-pregnant reference interval occurs during pregnancy.",
+    "discriminator": "The result is consistent with gestation-specific physiology and the patient is otherwise well.",
+    "tests": "Check the gestation-specific reference interval and assess the affected result in context.",
+    "expected": "The value falls within an appropriate pregnancy-specific interval.",
+    "management": "Avoid treating a physiological change as disease; investigate abnormalities that are outside pregnancy-specific expectations.",
+    "disposition": "Discuss with the maternity provider; same-day obstetric assessment for concerning symptoms or significant abnormalities."
+   },
+   {
+    "tier": "rare",
+    "condition": "Specimen mislabelling or wrong patient result",
+    "features": "Patient identifiers, collection details or results are inconsistent with the patient.",
+    "discriminator": "A discrepancy in identity or a result that conflicts markedly with the known clinical picture.",
+    "tests": "Immediately contact the laboratory to verify identifiers and specimen traceability; recollect if advised.",
+    "expected": "A confirmed identity or labelling discrepancy, or a repeat result inconsistent with the original.",
+    "management": "Follow the laboratory and practice incident process; do not attribute the report to the patient until identity is verified.",
+    "disposition": "Same-day laboratory contact and clinical risk assessment; do not delay emergency assessment if the patient is unwell."
+   },
+   {
+    "tier": "rare",
+    "condition": "Hereditary haemochromatosis",
+    "features": "Persistently raised transferrin saturation, sometimes with raised ferritin, or a family history.",
+    "discriminator": "Persistent iron loading rather than an isolated ferritin rise during inflammation.",
+    "tests": "Repeat iron studies and consider HFE genetic testing when indicated.",
+    "expected": "Persistently elevated transferrin saturation and a pathogenic HFE genotype when present.",
+    "management": "Assess iron loading and organ involvement; arrange therapeutic venesection when indicated.",
+    "disposition": "GP review of confirmatory results and refer to a relevant specialist for significant iron loading or organ disease."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Severe hyperkalaemia",
+    "features": "A critical potassium result, potentially with weakness, palpitations or ECG changes.",
+    "discriminator": "Marked potassium elevation may cause arrhythmia even when symptoms are absent.",
+    "tests": "Urgent ECG and repeat potassium, renal function and glucose without delaying transfer.",
+    "expected": "Elevated potassium; ECG may show peaked T waves or QRS widening, but can be normal.",
+    "management": "Arrange emergency treatment. In hospital, short-acting insulin 10 units IV with glucose 25 g IV may be used under a monitored local protocol; dose adjustments may be needed for hypoglycaemia risk.",
+    "disposition": "Immediate ED transfer; call 000 for instability, concerning symptoms or ECG changes."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis or serious infection",
+    "features": "A positive blood culture or infection-related result with fever, rigors, confusion or clinical deterioration.",
+    "discriminator": "Systemic illness or haemodynamic compromise accompanying an infection clue.",
+    "tests": "Observations and blood cultures when appropriate, without delaying urgent treatment.",
+    "expected": "Abnormal observations and potentially a positive blood culture; normal early tests do not exclude sepsis.",
+    "management": "Initiate urgent sepsis assessment and treatment under the local pathway, including timely antibiotics in hospital.",
+    "disposition": "Immediate ED assessment; call 000 for hypotension, confusion, severe breathlessness or other instability."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Assay interference",
+    "features": "An immunoassay result conflicts with the clinical picture or other related results.",
+    "discriminator": "Biotin exposure or an unexplained discordance raises suspicion; heterophile antibodies are another possible cause.",
+    "tests": "Discuss the assay with the laboratory and repeat using an appropriate alternative method or timing.",
+    "expected": "A materially different result on an unaffected method or after the laboratory-advised interval.",
+    "management": "Avoid treatment based solely on the discordant result; follow laboratory advice about supplement interruption and repeat collection.",
+    "disposition": "GP review of the repeat result; escalate independently if symptoms or the reported result are urgent."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "insulin, short-acting",
+    "dose": "10 units with glucose 25 g for severe hyperkalaemia, under a monitored hospital protocol; adjust when indicated by the local protocol",
+    "route": "IV",
+    "frequency": "Single acute dose",
+    "duration": "Acute treatment",
+    "adverse": "Hypoglycaemia, hypokalaemia",
+    "contraindications": "Hypoglycaemia requires correction and careful specialist management",
+    "monitoring": "Frequent blood glucose and repeat potassium; cardiac monitoring",
+    "source": "Therapeutic Guidelines; local hyperkalaemia protocol"
+   },
+   {
+    "drug": "glucose",
+    "dose": "25 g with short-acting insulin for severe hyperkalaemia under a monitored hospital protocol",
+    "route": "IV",
+    "frequency": "Single acute dose; further glucose according to monitoring and local protocol",
+    "duration": "Acute treatment",
+    "adverse": "Hyperglycaemia, extravasation injury",
+    "contraindications": "Use and concentration according to clinical state and local protocol",
+    "monitoring": "Frequent blood glucose and IV site",
+    "source": "Therapeutic Guidelines; local hyperkalaemia protocol"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for chest pain, severe breathlessness, collapse, seizure, new confusion, severe weakness, major bleeding or other signs of instability.",
+    "A critical result needs immediate clinical assessment; arrange ED transfer when indicated and do not delay treatment solely to repeat the test.",
+    "A positive blood culture with rigors, confusion, hypotension or marked deterioration requires emergency assessment."
+   ],
+   "amber": [
+    "Seek same-day advice for a significant new result, worsening symptoms, a high-risk medicine result or a concerning pregnancy-related result.",
+    "If the report or responsible clinician cannot be identified, contact the ordering provider or laboratory promptly; document attempted contact and escalation."
+   ],
+   "green": [
+    "For a mild result in a well person, agree on whether and when to repeat it and who will communicate the result.",
+    "Do not change medicines independently; bring prior reports and a complete medicines and supplements list."
+   ]
+  },
+  "pearls": [
+   "Verify the patient's identity, original report, units, reference interval, collection date and reason for testing.",
+   "A reference interval is not a diagnosis; compare the result with symptoms, prior values and the clinical question.",
+   "A normal ECG does not exclude dangerous hyperkalaemia.",
+   "With consent, communicate the plan to the ordering clinician and document a named owner, recall date and failed-contact process."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy",
+    "ddx": "Pregnancy-related physiological change",
+    "clue": "Check a gestation-specific reference interval and involve the maternity provider; significant abnormalities or concerning symptoms need prompt obstetric assessment."
+   }
+  ]
  }
 }

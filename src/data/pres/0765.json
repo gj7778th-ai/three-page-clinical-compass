@@ -341,6 +341,26 @@
   {
    "group": "Elderly",
    "advice": "Increased risk of MVEV and JEV encephalitis. Monitor closely for confusion or weakness."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Ask confidentially about travel and other possible rash exposures; do not assume the mosquito bite caused the rash. Assess the young person’s capacity to consent and involve a parent or carer where appropriate."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Ask about local and recent travel exposures without assuming where the patient lives or has travelled. Offer culturally safe care and involvement of an Aboriginal or Torres Strait Islander health worker if the patient wishes."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Ask about recent travel, including transit and visits to family, to assess exposure to infections such as dengue. Use a professional interpreter when needed to explain testing and urgent warning signs."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider locally circulating arboviruses and arrange testing with attention to specimen transport and follow-up. Provide a clear escalation plan for severe headache, confusion, weakness, bleeding or difficulty accessing urgent care."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt communication and the skin examination to the person’s needs, and consider whether they can readily notice or report worsening symptoms. Seek consent directly from the patient wherever possible and involve a support person as they prefer."
   }
  ],
  "patientEducation": [
@@ -605,5 +625,532 @@
    "ask": "Do you use any recreational drugs? I ask because some skin reactions or endocarditis can mimic viral rashes.",
    "why": "Intravenous drug use increases risk of infective endocarditis, which can present with systemic symptoms and skin lesions."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy",
+   "ddx": "Zika virus, dengue fever, malaria",
+   "clue": "Ask about travel and sexual exposure; arrange urgent obstetric and infectious diseases advice for possible Zika and urgent assessment for febrile malaria exposure.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller",
+   "ddx": "Malaria, dengue fever, Zika virus, chikungunya, rickettsial infection",
+   "clue": "Record countries, dates, transit and rural or tick exposures; urgently test any febrile patient after malaria exposure.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural or remote exposure",
+   "ddx": "Ross River virus, Barmah Forest virus, Murray Valley encephalitis, Japanese encephalitis",
+   "clue": "Ask about wetlands, floods and local outbreaks; neurological symptoms require emergency transfer and may need early retrieval planning.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pig-industry or other relevant animal-associated work",
+   "ddx": "Japanese encephalitis",
+   "clue": "Ask about work and location; assess compatible neurological illness urgently and check current vaccine eligibility.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "How soon after the bite did the rash appear?",
+    "answers": [
+     {
+      "answer": "Within minutes, with hives, breathing difficulty or faintness",
+      "pointsTo": "Anaphylaxis",
+      "why": "Immediate systemic symptoms after a bite require emergency treatment."
+     },
+     {
+      "answer": "Days later, with fever or joint pain",
+      "pointsTo": "Ross River virus, Barmah Forest virus or travel-associated arbovirus infection",
+      "why": "The interval and exposure location guide targeted testing; a noticed bite does not prove causation."
+     }
+    ]
+   },
+   {
+    "q": "Where have you travelled or spent time outdoors?",
+    "answers": [
+     {
+      "answer": "Recent travel to a malaria-endemic country, with fever",
+      "pointsTo": "Malaria",
+      "why": "Malaria needs urgent testing even when a rash suggests another cause."
+     },
+     {
+      "answer": "Recent travel to a dengue- or chikungunya-affected area",
+      "pointsTo": "Dengue fever or chikungunya",
+      "why": "Travel and illness day determine the most useful tests."
+     },
+     {
+      "answer": "Regional Australian wetlands or flood-affected areas",
+      "pointsTo": "Ross River virus, Barmah Forest virus, Murray Valley encephalitis or Japanese encephalitis",
+      "why": "Local circulation and neurological or joint symptoms guide testing."
+     }
+    ]
+   },
+   {
+    "q": "Are the joints swollen or painful, and are both sides affected?",
+    "answers": [
+     {
+      "answer": "Symmetrical pain and swelling with fatigue",
+      "pointsTo": "Ross River virus or Barmah Forest virus",
+      "why": "Inflammatory polyarthritis is a characteristic clue."
+     },
+     {
+      "answer": "Abrupt severe, disabling polyarthralgia after overseas travel",
+      "pointsTo": "Chikungunya",
+      "why": "Severe bilateral joint pain is characteristic."
+     }
+    ]
+   },
+   {
+    "q": "Do you have severe headache, confusion, neck stiffness, seizures or weakness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Murray Valley encephalitis or Japanese encephalitis",
+      "why": "Possible encephalitis needs immediate ED assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is the rash non-blanching, or have you had bleeding or severe abdominal pain?",
+    "answers": [
+     {
+      "answer": "Non-blanching spots with fever or rapid deterioration",
+      "pointsTo": "Meningococcal septicaemia",
+      "why": "Potentially life-threatening sepsis requires immediate treatment."
+     },
+     {
+      "answer": "Bleeding, severe abdominal pain or persistent vomiting after dengue exposure",
+      "pointsTo": "Dengue fever",
+      "why": "These are warning signs requiring urgent hospital assessment."
+     }
+    ]
+   },
+   {
+    "q": "Have you started any medicines recently, and do you have mouth sores or skin pain?",
+    "answers": [
+     {
+      "answer": "New medicine followed by a symmetrical rash",
+      "pointsTo": "Drug eruption",
+      "why": "The timing may identify a drug-related rash."
+     },
+     {
+      "answer": "Skin pain, blistering, mucosal sores or facial swelling",
+      "pointsTo": "Severe drug eruption",
+      "why": "Possible severe cutaneous drug reaction requires ED assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC and haematocrit",
+    "why": "Assess a febrile systemic illness and monitor suspected dengue.",
+    "positive": "Leucopenia or thrombocytopenia; rising haematocrit can suggest dengue plasma leakage.",
+    "changes": "Serial results and clinical warning signs guide ED referral and fluid monitoring; normal early results do not exclude dengue."
+   },
+   {
+    "test": "Liver and renal function",
+    "why": "Assess organ involvement and dehydration in systemic illness.",
+    "positive": "Elevated aminotransferases or impaired renal function.",
+    "changes": "Significant abnormalities prompt urgent assessment and affect fluid and medicine choices."
+   },
+   {
+    "test": "Ross River and Barmah Forest virus IgM and IgG, with paired serology",
+    "why": "Investigate compatible Australian exposure and arthralgia; early serology may be negative.",
+    "positive": "Seroconversion or a significant rise in virus-specific IgG between acute and convalescent samples.",
+    "changes": "Supports the diagnosis; repeat after approximately 10–14 days and interpret isolated IgM cautiously with the laboratory."
+   },
+   {
+    "test": "Dengue blood PCR or NS1 antigen and serology",
+    "why": "Select tests according to illness day and exposure, in consultation with the laboratory.",
+    "positive": "Dengue RNA or NS1 detected, or supportive paired serology.",
+    "changes": "Arrange notification and clinical monitoring; avoid aspirin and NSAIDs while dengue remains possible."
+   },
+   {
+    "test": "Chikungunya blood PCR and serology",
+    "why": "Investigate compatible travel, fever and severe polyarthralgia.",
+    "positive": "Chikungunya RNA detected early or seroconversion on paired serology.",
+    "changes": "Supports diagnosis and follow-up for persistent joint symptoms."
+   },
+   {
+    "test": "Zika PCR on serum and urine and serology",
+    "why": "Investigate a compatible exposure, particularly in pregnancy; specimen timing and test selection require laboratory advice.",
+    "positive": "Zika RNA detected or supportive serological evidence, noting flavivirus cross-reactivity.",
+    "changes": "Discuss confirmation with the reference laboratory; arrange urgent obstetric and infectious diseases advice in pregnancy."
+   },
+   {
+    "test": "Malaria thick and thin blood films and rapid antigen test",
+    "why": "Urgently assess fever after travel to a malaria-endemic area, regardless of rash.",
+    "positive": "Malaria parasites on blood film or a positive rapid antigen test.",
+    "changes": "Urgent hospital and infectious diseases assessment; repeat films if initially negative and suspicion persists."
+   },
+   {
+    "test": "Rickettsial PCR from eschar swab or biopsy, and paired serology",
+    "why": "Investigate fever and rash with tick exposure or an eschar.",
+    "positive": "Rickettsial DNA detected or seroconversion on paired serology.",
+    "changes": "Supports diagnosis; do not delay treatment when clinical suspicion is strong."
+   },
+   {
+    "test": "CSF and blood testing for Murray Valley encephalitis and Japanese encephalitis",
+    "why": "Hospital investigation of compatible encephalitis after relevant exposure.",
+    "positive": "Virus-specific CSF IgM or other confirmatory evidence interpreted by a reference laboratory.",
+    "changes": "Supports diagnosis and public health notification; do not delay emergency transfer or empirical treatment while awaiting testing."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Ross River virus",
+    "features": "Symmetrical peripheral joint pain or swelling, fatigue and sometimes a blanching rash.",
+    "discriminator": "Recent Australian mosquito exposure with inflammatory polyarthralgia.",
+    "tests": "Ross River virus IgM and IgG; repeat serology after 10–14 days if needed.",
+    "expected": "Seroconversion or significant IgG rise; isolated IgM requires cautious interpretation.",
+    "management": "Rest, graded return to activity and adult paracetamol 1 g orally every 4–6 hours as needed, maximum 4 g/day. Consider an NSAID only after dengue is excluded and if otherwise safe.",
+    "disposition": "GP review within 1–2 weeks for results; review monthly if joint symptoms persist."
+   },
+   {
+    "tier": "common",
+    "condition": "Barmah Forest virus",
+    "features": "Polyarthralgia, fatigue, rash and sometimes lymphadenopathy.",
+    "discriminator": "Compatible Australian mosquito exposure and joint symptoms; clinical features overlap with Ross River virus.",
+    "tests": "Barmah Forest virus IgM and IgG; paired serology if needed.",
+    "expected": "Seroconversion or significant IgG rise; isolated IgM is not definitive.",
+    "management": "Rest and adult paracetamol 1 g orally every 4–6 hours as needed, maximum 4 g/day; consider an NSAID only after dengue is excluded and if safe.",
+    "disposition": "GP review within 1–2 weeks for results; review persistent symptoms monthly."
+   },
+   {
+    "tier": "common",
+    "condition": "Local insect bite reaction",
+    "features": "Itchy papules or wheals centred on bite sites, sometimes with a larger local swelling.",
+    "discriminator": "Pruritus is prominent and lesions correspond to bites without systemic illness.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Typical bite-centred lesions on examination.",
+    "management": "Cool compresses; adult loratadine 10 mg orally daily as needed and hydrocortisone 1% cream thinly twice daily for up to 7 days on inflamed bite sites.",
+    "disposition": "GP review within a few days if spreading redness, increasing pain or failure to improve."
+   },
+   {
+    "tier": "common",
+    "condition": "Non-specific viral exanthem",
+    "features": "Blanching widespread maculopapular rash with a viral prodrome; enterovirus may cause mouth lesions or hand and foot lesions.",
+    "discriminator": "Compatible viral contacts or characteristic associated viral symptoms; the mosquito bite may be incidental.",
+    "tests": "Clinical diagnosis – no routine investigations required when typical and the patient is well.",
+    "expected": "A benign blanching eruption without features of systemic deterioration.",
+    "management": "Oral fluids and adult paracetamol 1 g orally every 4–6 hours as needed, maximum 4 g/day.",
+    "disposition": "GP review in 24–48 hours if not improving or earlier if worsening."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Dengue fever",
+    "features": "Fever, severe headache, retro-orbital pain, myalgia and rash; warning signs can emerge as fever settles.",
+    "discriminator": "Exposure in a dengue-affected area, with leucopenia or falling platelets.",
+    "tests": "Blood dengue PCR or NS1 and serology according to illness day; serial FBC and haematocrit.",
+    "expected": "Dengue RNA or NS1 detected; leucopenia and thrombocytopenia may occur.",
+    "management": "Oral fluids and adult paracetamol 1 g orally every 4–6 hours as needed, maximum 4 g/day; avoid aspirin and NSAIDs.",
+    "disposition": "ED immediately for warning signs, poor oral intake or deterioration. If suitable for outpatient care, arrange daily clinical and FBC review through the critical period."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Zika virus",
+    "features": "Pruritic rash, mild fever, non-purulent conjunctivitis and arthralgia.",
+    "discriminator": "Compatible travel or sexual exposure; pregnancy makes fetal assessment urgent.",
+    "tests": "Serum and urine PCR and serology as advised by the laboratory, based on timing.",
+    "expected": "Zika RNA detected or supportive serology; flavivirus cross-reactivity may require confirmatory testing.",
+    "management": "Fluids and adult paracetamol 1 g orally every 4–6 hours as needed, maximum 4 g/day; avoid NSAIDs until dengue is excluded. Discuss sexual transmission and current conception advice.",
+    "disposition": "GP review within 24–48 hours for results and clinical course; urgent obstetric and infectious diseases advice if pregnant."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Chikungunya",
+    "features": "Abrupt fever and severe, often symmetrical polyarthralgia with rash.",
+    "discriminator": "Disabling joint pain after exposure in an affected region; joint symptoms may persist.",
+    "tests": "Blood PCR early in illness and serology according to illness day.",
+    "expected": "Chikungunya RNA detected or seroconversion.",
+    "management": "Fluids and adult paracetamol 1 g orally every 4–6 hours as needed, maximum 4 g/day; consider an NSAID only after dengue is excluded and if safe.",
+    "disposition": "GP review within 1 week; consider rheumatology referral for persistent inflammatory joint symptoms."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Rickettsial infection",
+    "features": "Fever, headache and rash, sometimes with a dark eschar and regional lymphadenopathy.",
+    "discriminator": "Tick exposure and an eschar after Australian bush exposure or relevant overseas travel.",
+    "tests": "PCR from an eschar swab or biopsy if present; paired rickettsial serology.",
+    "expected": "Rickettsial DNA detected or seroconversion; early serology may be negative.",
+    "management": "Start adult doxycycline 100 mg orally twice daily when clinically suspected; confirm duration and pregnancy or paediatric alternatives with current guidance.",
+    "disposition": "GP review within 24–48 hours; ED for severe illness or inability to take oral treatment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Murray Valley encephalitis",
+    "features": "Fever and severe headache progressing to confusion, seizures or weakness; rash is not a defining feature.",
+    "discriminator": "Neuroinvasive illness after exposure in an affected Australian region, particularly after mosquito activity.",
+    "tests": "Hospital CSF and serum arbovirus testing, including Murray Valley encephalitis IgM, with reference-laboratory confirmation.",
+    "expected": "Virus-specific CSF IgM or other confirmatory evidence; flavivirus cross-reactivity requires interpretation.",
+    "management": "Supportive hospital care and management of encephalitis complications; no specific antiviral treatment.",
+    "disposition": "Immediate ED transfer; call 000 for altered consciousness, seizure or focal neurological deficit."
+   },
+   {
+    "tier": "rare",
+    "condition": "Japanese encephalitis",
+    "features": "Fever and headache with confusion, seizures, tremor or focal neurological signs; rash is not typical.",
+    "discriminator": "Compatible exposure in an affected region or overseas, including relevant rural or pig-associated exposure.",
+    "tests": "Hospital CSF and serum Japanese encephalitis testing with reference-laboratory confirmation.",
+    "expected": "Virus-specific CSF IgM or other confirmatory evidence; serology can cross-react with other flaviviruses.",
+    "management": "Supportive hospital care and management of encephalitis complications; no specific antiviral treatment.",
+    "disposition": "Immediate ED transfer; call 000 for altered consciousness, seizure or focal neurological deficit."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Malaria",
+    "features": "Fever, rigors, headache and malaise after exposure; rash is uncommon.",
+    "discriminator": "Any fever after travel to a malaria-endemic area warrants urgent malaria testing.",
+    "tests": "Urgent thick and thin blood films and rapid malaria antigen test; repeat films if suspicion persists.",
+    "expected": "Parasites on blood film or positive rapid antigen test; an initial negative test does not exclude malaria.",
+    "management": "Urgent species- and severity-directed antimalarial treatment with hospital infectious diseases advice.",
+    "disposition": "Immediate ED assessment, particularly if unwell; do not await routine outpatient results."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Meningococcal septicaemia",
+    "features": "Fever, rapidly progressive illness and petechiae or purpura; rash may initially be absent or blanching.",
+    "discriminator": "A non-blanching rash with systemic illness is an emergency.",
+    "tests": "Blood cultures and meningococcal PCR in hospital; do not delay treatment or transfer.",
+    "expected": "Meningococcal DNA detected or organism grown from blood; tests may be negative after antibiotics.",
+    "management": "Call 000; give adult benzylpenicillin 1.2 g IV or IM immediately if available and this will not delay transfer.",
+    "disposition": "Emergency ambulance transfer to ED; notify public health urgently."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anaphylaxis",
+    "features": "Rapid-onset widespread hives with airway swelling, wheeze, hypotension or collapse after a bite.",
+    "discriminator": "Systemic symptoms develop within minutes of exposure; skin signs may be absent.",
+    "tests": "Clinical diagnosis – no routine investigations required before treatment.",
+    "expected": "Compatible acute airway, breathing or circulatory compromise.",
+    "management": "Lay flat; call 000 and give adult adrenaline 0.5 mg IM into the outer mid-thigh using 1 mg/mL solution. Repeat after 5 minutes if not improving.",
+    "disposition": "Emergency ambulance transfer to ED even if symptoms improve; subsequent allergy specialist referral."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Drug eruption",
+    "features": "Widespread symmetrical morbilliform rash after a newly started medicine; severe reactions may cause skin pain, blisters, mucosal lesions or facial swelling.",
+    "discriminator": "Medication timing fits the eruption, including medicines taken after the bite.",
+    "tests": "Clinical diagnosis – no routine investigations required for a typical mild eruption; FBC, liver and renal function if systemic reaction is suspected.",
+    "expected": "Compatible drug timeline; eosinophilia or organ dysfunction may occur in a severe drug reaction.",
+    "management": "Stop the suspected culprit after assessing essential medicines; adult loratadine 10 mg orally daily as needed for itch.",
+    "disposition": "GP review within 24–48 hours for a mild eruption; immediate ED assessment for mucosal involvement, skin pain, blistering, facial swelling or systemic illness."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "Adult: 1 g, maximum 4 g in 24 hours",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term",
+    "adverse": "Hepatotoxicity in overdose.",
+    "contraindications": "Hypersensitivity; seek dosing advice in significant liver disease or low body weight.",
+    "monitoring": "Total dose from all products and symptom response.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Ibuprofen",
+    "dose": "Adult: 400 mg",
+    "route": "Oral",
+    "frequency": "Three times daily as needed, with food",
+    "duration": "Short term",
+    "adverse": "Gastrointestinal bleeding and renal impairment.",
+    "contraindications": "Suspected dengue, active peptic ulcer, significant renal impairment or NSAID hypersensitivity.",
+    "monitoring": "Pain, hydration, renal function and bleeding risk.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Loratadine",
+    "dose": "Adult: 10 mg",
+    "route": "Oral",
+    "frequency": "Once daily as needed",
+    "duration": "While itch persists",
+    "adverse": "Headache or drowsiness.",
+    "contraindications": "Hypersensitivity.",
+    "monitoring": "Itch and sedation.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Hydrocortisone 1%",
+    "dose": "Apply a thin layer",
+    "route": "Topical",
+    "frequency": "Twice daily",
+    "duration": "Up to 7 days",
+    "adverse": "Local irritation; skin thinning with prolonged use.",
+    "contraindications": "Untreated skin infection or hypersensitivity.",
+    "monitoring": "Inflammation and signs of infection.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Doxycycline",
+    "dose": "Adult: 100 mg",
+    "route": "Oral",
+    "frequency": "Twice daily",
+    "duration": "Confirm with current guidance for the suspected rickettsial infection.",
+    "adverse": "Nausea, photosensitivity and oesophageal irritation.",
+    "contraindications": "Tetracycline hypersensitivity; seek specialist advice in pregnancy and young children.",
+    "monitoring": "Clinical response and ability to tolerate oral treatment.",
+    "source": "Therapeutic Guidelines: Antibiotic"
+   },
+   {
+    "drug": "Adrenaline",
+    "dose": "Adult: 0.5 mg of 1 mg/mL solution",
+    "route": "Intramuscular, outer mid-thigh",
+    "frequency": "Immediately; repeat after 5 minutes if not improving",
+    "duration": "Emergency treatment",
+    "adverse": "Tremor, palpitations and anxiety.",
+    "contraindications": "No absolute contraindication in anaphylaxis.",
+    "monitoring": "Airway, breathing, circulation and response while awaiting ambulance.",
+    "source": "ASCIA acute management of anaphylaxis guidelines"
+   },
+   {
+    "drug": "Benzylpenicillin",
+    "dose": "Adult: 1.2 g",
+    "route": "Intravenous or intramuscular",
+    "frequency": "Once before transfer if available and transfer is not delayed",
+    "duration": "Emergency pre-hospital dose",
+    "adverse": "Allergic reaction, including anaphylaxis.",
+    "contraindications": "Known immediate severe penicillin hypersensitivity; do not delay emergency transfer.",
+    "monitoring": "Allergic reaction and vital signs.",
+    "source": "Therapeutic Guidelines: Antibiotic"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for confusion, seizure, new weakness, collapse, breathing difficulty or tongue swelling.",
+    "Immediate ED assessment for a non-blanching rash with illness, spontaneous bleeding, severe abdominal pain, persistent vomiting or inability to drink.",
+    "Immediate ED assessment for fever after malaria exposure, or for painful or blistering skin, mouth sores or facial swelling after a new medicine."
+   ],
+   "amber": [
+    "Arrange review within 24 hours for worsening fever, reduced urine output, increasing lethargy or difficulty maintaining fluids.",
+    "Suspected dengue managed outside hospital needs daily clinical and blood-count review through the critical period.",
+    "Seek urgent obstetric advice for possible Zika exposure with symptoms during pregnancy."
+   ],
+   "green": [
+    "Rest, drink fluids and use paracetamol within the recommended dose.",
+    "Avoid aspirin and NSAIDs until dengue is excluded.",
+    "Prevent further mosquito bites and keep the arranged review and test appointments."
+   ]
+  },
+  "pearls": [
+   "A mosquito bite may be coincidental; the rash may have another infectious or drug-related cause.",
+   "A negative early arbovirus test may need a later specimen; isolated IgM and flavivirus serology can be misleading.",
+   "A negative initial malaria test does not exclude malaria when clinical suspicion remains.",
+   "Dengue can worsen as fever resolves; outpatient monitoring must cover this period.",
+   "Absence of neck stiffness or confusion does not by itself rule out early encephalitis.",
+   "Check state or territory notification requirements and discuss suspected or confirmed notifiable infections with the public health unit.",
+   "Use repellent according to its label; apply sunscreen first, then repellent."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy",
+    "ddx": "Zika virus, dengue fever, malaria",
+    "clue": "Ask about travel and sexual exposure; arrange urgent obstetric and infectious diseases advice for possible Zika and urgent assessment for febrile malaria exposure."
+   },
+   {
+    "variant": "Returned traveller",
+    "ddx": "Malaria, dengue fever, Zika virus, chikungunya, rickettsial infection",
+    "clue": "Record countries, dates, transit and rural or tick exposures; urgently test any febrile patient after malaria exposure."
+   },
+   {
+    "variant": "Rural or remote exposure",
+    "ddx": "Ross River virus, Barmah Forest virus, Murray Valley encephalitis, Japanese encephalitis",
+    "clue": "Ask about wetlands, floods and local outbreaks; neurological symptoms require emergency transfer and may need early retrieval planning."
+   },
+   {
+    "variant": "Pig-industry or other relevant animal-associated work",
+    "ddx": "Japanese encephalitis",
+    "clue": "Ask about work and location; assess compatible neurological illness urgently and check current vaccine eligibility."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When were you bitten, and exactly when did the rash and any fever begin? Are they spreading or improving?",
+    "why": "Separates immediate reactions from later systemic illness and guides test timing."
+   },
+   {
+    "area": "Rash character",
+    "q": "Where did the rash start and spread, and is it itchy, painful, raised, blistered or non-blanching?",
+    "why": "Distinguishes bite reactions, viral eruptions and dangerous purpura or skin injury."
+   },
+   {
+    "area": "Immediate allergy",
+    "q": "Within minutes of the bite, did you develop hives, lip or tongue swelling, wheeze, faintness or vomiting?",
+    "why": "Identifies possible anaphylaxis."
+   },
+   {
+    "area": "Fever and systemic symptoms",
+    "q": "Have you had fever, rigors, severe muscle pain, headache or pain behind the eyes, and is the fever now settling?",
+    "why": "Assesses dengue and malaria clues and the possible dengue critical period."
+   },
+   {
+    "area": "Joint symptoms",
+    "q": "Which joints hurt or swell, are both sides affected, and can you walk and use your hands?",
+    "why": "Identifies inflammatory polyarthralgia and functional impairment."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Have you had severe headache, neck stiffness, confusion, unusual drowsiness, tremor, seizures or weakness?",
+    "why": "Screens for encephalitis or meningitis."
+   },
+   {
+    "area": "Bleeding and plasma leakage",
+    "q": "Have you noticed gum or nose bleeding, easy bruising, severe abdominal pain or persistent vomiting?",
+    "why": "Identifies dengue warning signs and serious systemic illness."
+   },
+   {
+    "area": "Hydration",
+    "q": "Can you keep fluids down, and are you passing your usual amount of urine?",
+    "why": "Assesses dehydration and suitability for outpatient care."
+   },
+   {
+    "area": "Travel",
+    "q": "Where have you travelled in Australia and overseas, including transit, and on what dates did you arrive and return?",
+    "why": "Identifies arbovirus and malaria exposure and guides urgent testing."
+   },
+   {
+    "area": "Environmental exposure",
+    "q": "Have you camped, worked outdoors or visited wetlands, flood-affected areas, farms or places with ticks or mosquitoes?",
+    "why": "Assesses local arbovirus and rickettsial exposure."
+   },
+   {
+    "area": "Bite and eschar",
+    "q": "Did you see the insect, and have you noticed a dark scab or ulcer, another bite, or a tender nearby gland?",
+    "why": "A suspected mosquito bite may conceal tick exposure and an eschar."
+   },
+   {
+    "area": "Eye and mucosal symptoms",
+    "q": "Are your eyes red or irritated without pus, or do you have mouth, genital or eye sores?",
+    "why": "Conjunctivitis may suggest Zika; mucosal sores may indicate a severe drug reaction."
+   },
+   {
+    "area": "Medicines",
+    "q": "What prescription, over-the-counter or herbal medicines have you started recently, including pain medicines taken after the bite?",
+    "why": "Identifies a drug eruption and potentially unsafe NSAID use."
+   },
+   {
+    "area": "Pregnancy and sexual exposure",
+    "q": "Could you be pregnant, are you planning pregnancy, or has a sexual partner recently travelled to an area with Zika?",
+    "why": "Changes the urgency and interpretation of Zika assessment."
+   },
+   {
+    "area": "Host factors and access",
+    "q": "Do you have immune suppression or major kidney or liver disease, and can you return for review or reach an ED promptly?",
+    "why": "Affects medicine safety, follow-up and disposition."
+   }
+  ]
+ }
 }

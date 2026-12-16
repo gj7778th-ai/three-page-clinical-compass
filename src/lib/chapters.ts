@@ -54,7 +54,6 @@ export const CHAPTERS: { name: string; sections?: string[]; match?: RegExp }[] =
   { name: "Dilemmas in General Practice", sections: ["Ethical dilemmas in everyday general practice", "Consent, confidentiality, capacity and professional boundaries", "Death certification, family communication and ethical dilemmas", "Family circumstances, custody and child-related requests", "Missed diagnosis, delayed diagnosis and diagnostic error"], match: /^$/ },
   { name: "Everyday Non-Clinical Scenarios", sections: ["Certificates, Centrelink, work capacity and insurance requests", "Practice access, continuity, referrals and difficult consultations", "Practice systems, clinical governance and health technology"] },
   { name: "Miscellaneous", match: /^$/, sections: ["Public health, evidence-based practice and quality improvement", "Doctors' health, professional conduct and reflective practice", "Forensic medicine, safeguarding and interpersonal violence", "Gaol, prison and correctional medicine"] },
-  { name: "General & Undifferentiated", sections: ["General, undifferentiated and acute presentations"] },
   { name: "History Taking", match: /^$/ },
   { name: "Physical Examination", match: /^$/ },
   { name: "Choosing & Interpreting Pathology", match: /^$/ },
@@ -72,13 +71,13 @@ const CHAPTER_ALIASES: Record<string, string> = {
 export function chapterFor(i: CatItem): string {
   if (i.s.startsWith("@")) {
     const name = CHAPTER_ALIASES[i.s.slice(1)] ?? i.s.slice(1);
-    return chapterNames.has(name) ? name : "General & Undifferentiated";
+    return chapterNames.has(name) ? name : "Miscellaneous";
   }
   const section = CHAPTERS.find((c) => c.sections?.includes(i.s));
   if (section) return section.name;
   // An official section without a consolidated chapter still owns its topics.
   if (i.s.trim()) return i.s;
-  return CHAPTERS.find((c) => c.match?.test(i.t))?.name ?? "General & Undifferentiated";
+  return CHAPTERS.find((c) => c.match?.test(i.t))?.name ?? "Miscellaneous";
 }
 /** Merged presentations: the old catalogue ID opens the sheet it was merged into (numbers kept). */
 export const MERGED_INTO: Record<number, number> = { 1980: 2029 };
@@ -171,7 +170,7 @@ export function chapterLabel(name: string): string {
     "Choosing & Interpreting Pathology": "Combined Pathology and Imaging – Test Selection & Interpretation",
     "Choosing & Interpreting Imaging": "Combined Pathology and Imaging – Diagnostic Imaging & Interpretation",
     "Genes, Chromosomes & Patterns of Inheritance": "Genetics, Genomics & Genetic Counselling",
-    "Physical Signs: Recognition & Interpretation": "Grand Illustrated Atlas of Clinical Signs, Symptoms & Pathology",
+    "Physical Signs: Recognition & Interpretation": "Atlas",
     "Miscellaneous": "Public Health, Professional Practice & Forensic Medicine",
   };
   return labels[name] ?? name;
@@ -210,3 +209,10 @@ const GUIDE_MAP: [RegExp, string][] = [
   [/^Polypharmacy (?:and |& )medication review guide$/i, "polypharmacy"],
 ];
 export const guideFor = (t: string) => GUIDE_MAP.find(([r]) => r.test(t))?.[1];
+
+/** "P123" (display number) → catalogue ID, so links typed with the P number open the right sheet. */
+export function catalogueIdForP(param: string): number | undefined {
+  const m = /^p(\d+)$/i.exec(param.trim()); if (!m) return undefined;
+  const seq = Number(m[1]);
+  return presentationChapters.flatMap((c) => c.items).find((i) => i.seq === seq)?.n;
+}

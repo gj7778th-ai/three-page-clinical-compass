@@ -1,3 +1,4 @@
+import { BackToChapter } from "@/components/BackToChapter";
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import { useShowProcedures } from "@/lib/devPreview";
 import { ComingSoon } from "@/components/ComingSoon";
@@ -5,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { PictureEditor } from "@/components/PictureEditor";
+import { useIsOwner } from "@/lib/owner";
 import { EducationNotice } from "@/components/EducationNotice";
 import { hiddenSheet } from "@/lib/hiddenSheets";
 import { ATLAS_SECTIONS, atlasSlugOk, type AtlasSheet } from "@/lib/procedureAtlas";
@@ -34,14 +36,15 @@ function Sheet() {
 function SheetInner({ p }: { p: AtlasSheet }) {
   const sec = ATLAS_SECTIONS.find((s) => s.id === p.section);
   const [done, setDone] = useState<Record<number, boolean>>({});
+  const editor = useIsOwner();
   return (
-    <main className="mx-auto max-w-4xl p-4 sm:p-6">
+    <main className="mx-auto max-w-4xl p-4 sm:p-6"><BackToChapter className="no-print mb-2 inline-block rounded-md bg-navy px-3 py-1.5 text-sm font-bold text-primary-foreground" />
       <Link to="/procedures" className="text-sm text-muted-foreground hover:underline">← Procedures Atlas{sec ? ` · ${sec.label}` : ""}</Link>
       <p className="mt-2 font-mono text-xs text-muted-foreground">{p.code}{p.difficulty ? ` · ${p.difficulty}` : ""}</p>
       <h1 className="font-display text-3xl font-bold">{p.title}</h1>
       <EducationNotice procedures />
       <Contents sections={p.sections} />
-      {p.plates.length === 0 && !p.sections.some((s) => s.md.includes("![")) && (
+      {editor && p.plates.length === 0 && !p.sections.some((s) => s.md.includes("![")) && (
         <div className="mt-4 rounded-md border-2 border-dashed bg-muted p-8 text-center text-sm text-muted-foreground">Picture to come</div>
       )}
       {p.sections.map((s, i) => (
@@ -55,7 +58,7 @@ function SheetInner({ p }: { p: AtlasSheet }) {
       {p.plates.map((pl, i) => (
         <figure key={i} className="mt-4">
           <img src={pl.url} alt={`${p.title} plate ${i + 1}`} loading="lazy" className="w-full rounded-md border bg-white" />
-          <PictureEditor url={pl.url} page={`/procedures/${p.slug}`} />{(pl.caption || pl.unverified) && <figcaption className="mt-1 text-xs text-muted-foreground">{pl.caption ? <span className="block text-sm text-foreground">{pl.caption}</span> : null}{pl.unverified ? "Illustration unverified — check before clinical use." : null}</figcaption>}
+          <PictureEditor url={pl.url} page={`/procedures/${p.slug}`} />{pl.caption && <figcaption className="mt-1 text-xs text-muted-foreground">{pl.caption ? <span className="block text-sm text-foreground">{pl.caption}</span> : null}</figcaption>}
         </figure>
       ))}
       {p.checklist.length > 0 && (

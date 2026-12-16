@@ -377,6 +377,34 @@
   {
    "group": "Psychiatric Patients",
    "advice": "Up to 15% of chronic psychiatric inpatients display primary/psychogenic polydipsia. Desmopressin is strictly contraindicated. Acute hyponatraemia can cause status epilepticus and cerebral oedema. Enforce daily weight monitoring."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Polyuria may present as unusually heavy or frequent wet nappies, poor feeding or failure to thrive. Assess urgently for dehydration and check blood glucose; vomiting, lethargy or an unwell infant warrants immediate emergency assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "New polyuria and polydipsia may indicate type 1 diabetes, even if the young person appears well; check capillary glucose and ketones immediately and arrange same-day assessment if diabetes is suspected. Vomiting, abdominal pain, deep breathing or drowsiness requires emergency transfer."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Consider diabetes, including type 2 diabetes at younger ages, without assuming it is the cause. Offer culturally safe care, including involvement of an Aboriginal and Torres Strait Islander Health Worker or Practitioner if the patient wishes."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter to clarify symptom duration, fluid intake and medicine use, and to explain urgent testing and follow-up. Do not rely on children or family members to interpret sensitive clinical information."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Use available point-of-care glucose and ketone testing promptly, and arrange urgent transfer if diabetic ketoacidosis, severe dehydration or significant electrolyte disturbance is suspected. Plan transport and follow-up around local pathology and specialist availability."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Assess whether the person can communicate thirst and access water and a toilet independently, as restricted access can worsen dehydration. Use the person's preferred communication method and include a support person with their consent."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask sensitively about all medicines, including gender-affirming treatments; spironolactone can increase urine output. Do not assume treatment explains the symptoms without checking for diabetes and other causes."
   }
  ],
  "patientEducation": [
@@ -678,5 +706,443 @@
    "ask": "How many standard alcoholic drinks do you consume, and do you use MDMA (ecstasy) or psychostimulants?",
    "why": "Alcohol directly inhibits central ADH secretion causing acute polyuria; MDMA causes inappropriate ADH release followed by rebound polydipsia."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Congenital nephrogenic diabetes insipidus, diabetes mellitus with osmotic glycosuria",
+   "clue": "Heavy nappies, poor feeding or failure to thrive warrant prompt glucose, sodium and hydration assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child or adolescent",
+   "ddx": "Diabetes mellitus with osmotic glycosuria, central diabetes insipidus",
+   "clue": "New nocturia or secondary enuresis warrants immediate glucose and ketone testing.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy or postpartum",
+   "ddx": "Gestational diabetes insipidus, diabetes mellitus with osmotic glycosuria",
+   "clue": "New marked thirst and polyuria need glucose and paired sodium and osmolality assessment with obstetric input.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult",
+   "ddx": "Diabetes mellitus with osmotic glycosuria, benign prostatic hyperplasia",
+   "clue": "Assess for severe dehydration or hyperosmolar crisis and distinguish large volumes from retention-related frequency.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Are you passing large volumes each time or frequent small amounts?",
+    "answers": [
+     {
+      "answer": "Large volumes, including overnight",
+      "pointsTo": "True polyuria",
+      "why": "A 24-hour urine volume can confirm excess output."
+     },
+     {
+      "answer": "Frequent small volumes with urgency",
+      "pointsTo": "Cystitis, benign prostatic hyperplasia or overactive bladder",
+      "why": "Storage or emptying symptoms can mimic polyuria."
+     }
+    ]
+   },
+   {
+    "q": "Have you lost weight or developed vomiting, abdominal pain or deep breathing?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Diabetes mellitus with possible ketoacidosis",
+      "why": "Check glucose and blood ketones immediately; an unwell patient needs emergency transfer."
+     }
+    ]
+   },
+   {
+    "q": "Did thirst and large-volume urination start abruptly after head injury or pituitary surgery?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Central diabetes insipidus",
+      "why": "Hypothalamic or pituitary injury can impair vasopressin secretion."
+     }
+    ]
+   },
+   {
+    "q": "Do you take lithium, a diuretic or an SGLT2 inhibitor?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Medication-induced diuresis or acquired nephrogenic diabetes insipidus",
+      "why": "The medicine and timing help distinguish pharmacological diuresis from a concentrating defect."
+     }
+    ]
+   },
+   {
+    "q": "Do you drink large quantities by habit or because of an urge to drink even without thirst?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Primary polydipsia",
+      "why": "Excess water intake can produce dilute urine and hyponatraemia, but diabetes insipidus still needs consideration."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the thirst and urination start, and was onset sudden or gradual?",
+    "why": "Abrupt onset can suggest central diabetes insipidus."
+   },
+   {
+    "area": "Urine volume",
+    "q": "How much urine do you pass in 24 hours, and are individual voids large or small?",
+    "why": "Distinguishes true polyuria from urinary frequency."
+   },
+   {
+    "area": "Thirst and intake",
+    "q": "How much and what do you drink each day, including overnight, and do you drink because of thirst or habit?",
+    "why": "Characterises water intake and possible osmotic or behavioural contributors."
+   },
+   {
+    "area": "Night symptoms",
+    "q": "How often do you wake to urinate or drink, and has bedwetting or incontinence developed?",
+    "why": "Nocturnal large-volume voiding or new enuresis can signal significant polyuria."
+   },
+   {
+    "area": "Hyperglycaemia",
+    "q": "Have you had weight loss, fatigue, blurred vision or a previous high glucose reading?",
+    "why": "Identifies possible symptomatic diabetes."
+   },
+   {
+    "area": "Emergency symptoms",
+    "q": "Have you had vomiting, abdominal pain, deep or rapid breathing, confusion, severe weakness or fainting?",
+    "why": "Identifies possible metabolic crisis or severe dehydration."
+   },
+   {
+    "area": "Urinary symptoms",
+    "q": "Is there burning, urgency, fever, a weak stream, hesitancy or incomplete emptying?",
+    "why": "Points to infection or lower urinary tract obstruction."
+   },
+   {
+    "area": "Medicines",
+    "q": "What prescription, over-the-counter and recreational substances do you use, including lithium, diuretics, SGLT2 inhibitors, calcium and vitamin D?",
+    "why": "Identifies drug-related diuresis, concentrating defects and hypercalcaemia."
+   },
+   {
+    "area": "Diet and exposures",
+    "q": "How much caffeine, alcohol, sugary fluid or protein supplement do you consume?",
+    "why": "Identifies potentially reversible fluid and solute loads."
+   },
+   {
+    "area": "Pituitary history",
+    "q": "Have you had head injury, pituitary surgery, brain irradiation, headaches or changes in peripheral vision?",
+    "why": "Raises suspicion of a hypothalamic-pituitary cause."
+   },
+   {
+    "area": "Renal and metabolic history",
+    "q": "Do you have kidney disease, kidney stones, high calcium, low potassium or cancer?",
+    "why": "Identifies renal concentrating defects and hypercalcaemia."
+   },
+   {
+    "area": "Recent urinary obstruction",
+    "q": "Have you recently had a catheter inserted or a urinary blockage relieved?",
+    "why": "Large urine volumes after relief suggest post-obstructive diuresis."
+   },
+   {
+    "area": "Pregnancy and family history",
+    "q": "Could you be pregnant or recently postpartum, and is there a family history of similar symptoms or childhood dehydration?",
+    "why": "Identifies gestational or inherited causes."
+   },
+   {
+    "area": "Impact and access to water",
+    "q": "Is thirst or urination disrupting sleep or work, and can you reliably access water and a toilet?",
+    "why": "Assesses severity and risk of dehydration."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Immediate capillary glucose and blood ketones",
+    "why": "Assess symptomatic hyperglycaemia and possible ketoacidosis.",
+    "positive": "Raised glucose supports diabetes; elevated ketones with acidosis support DKA. DKA can occur without marked hyperglycaemia, particularly with an SGLT2 inhibitor.",
+    "changes": "Unwell or ketotic patients need urgent ED assessment; blood gas and electrolytes establish severity."
+   },
+   {
+    "test": "24-hour urine volume and fluid diary",
+    "why": "Confirm true polyuria without delaying urgent assessment.",
+    "positive": "More than 3 L urine in 24 hours in an adult supports polyuria.",
+    "changes": "Normal total volume with small frequent voids directs assessment towards lower urinary tract symptoms."
+   },
+   {
+    "test": "Paired serum sodium and osmolality with urine osmolality",
+    "why": "Assess whether urine concentration is appropriate for plasma tonicity.",
+    "positive": "High serum sodium or osmolality with inappropriately dilute urine supports diabetes insipidus; low sodium or osmolality with dilute urine supports excess water intake.",
+    "changes": "Suspected diabetes insipidus requires endocrine assessment; intermediate results may need supervised specialist testing."
+   },
+   {
+    "test": "Electrolytes, urea and creatinine",
+    "why": "Identify sodium or potassium disturbance, kidney impairment and dehydration.",
+    "positive": "Hypernatraemia with dilute urine suggests a water deficit; hypokalaemia can impair renal concentration.",
+    "changes": "Severity determines urgency and informs fluid and medicine management."
+   },
+   {
+    "test": "Calcium and albumin",
+    "why": "Identify hypercalcaemia as a cause of impaired urine concentration.",
+    "positive": "Elevated albumin-adjusted calcium; confirm and investigate the cause with parathyroid hormone when appropriate.",
+    "changes": "Severe symptoms or marked elevation require emergency assessment."
+   },
+   {
+    "test": "Urinalysis and urine culture when indicated",
+    "why": "Identify glycosuria, ketonuria or evidence of urinary infection.",
+    "positive": "Glycosuria supports a glucose-related solute load; pyuria with bacterial growth supports cystitis in a symptomatic patient.",
+    "changes": "Guide diabetes assessment or targeted infection treatment; SGLT2 inhibitors can cause glycosuria."
+   },
+   {
+    "test": "Specialist-supervised water deprivation or other dynamic testing",
+    "why": "Clarify unresolved hypotonic polyuria and distinguish mechanisms.",
+    "positive": "Failure to concentrate urine followed by a substantial rise after desmopressin supports central diabetes insipidus.",
+    "changes": "Specialist interpretation directs treatment; never attempt water deprivation at home."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "mustNotMiss",
+    "condition": "Diabetes mellitus with osmotic glycosuria",
+    "features": "Thirst, large-volume urine, weight loss and blurred vision; vomiting, abdominal pain or deep breathing suggest ketoacidosis.",
+    "discriminator": "Hyperglycaemia with glycosuria; ketoacidosis requires ketones and metabolic acidosis, not glucose alone.",
+    "tests": "Immediate capillary glucose and blood ketones; laboratory glucose and blood gas if unwell.",
+    "expected": "Elevated glucose and glycosuria; DKA shows ketonaemia and acidosis. HHS typically has severe hyperglycaemia and hyperosmolality.",
+    "management": "Suspected DKA or HHS: emergency transfer for monitored fluids, insulin and electrolytes. Stable confirmed type 2 diabetes: consider metformin 500 mg orally daily with food, titrated to tolerance and kidney function.",
+    "disposition": "Call 000 for an unwell patient with suspected crisis; same-day assessment for suspected new type 1 diabetes. Review stable type 2 diabetes within one week."
+   },
+   {
+    "tier": "common",
+    "condition": "Medication- or dietary-induced diuresis",
+    "features": "Increased urine output after starting a diuretic or SGLT2 inhibitor, or with substantial caffeine or alcohol intake.",
+    "discriminator": "Temporal relationship to exposure; SGLT2 inhibitors cause glycosuria.",
+    "tests": "Medicine and intake review, glucose, electrolytes, creatinine and urinalysis.",
+    "expected": "Glycosuria with an SGLT2 inhibitor; possible volume depletion or electrolyte disturbance with diuretics.",
+    "management": "Reduce excess caffeine or alcohol and review medicine indication and dose; do not stop prescribed treatment without a clinical plan.",
+    "disposition": "GP review within 48–72 hours if symptomatic; ED for severe dehydration or suspected SGLT2 inhibitor-associated ketoacidosis."
+   },
+   {
+    "tier": "common",
+    "condition": "Primary polydipsia, including dipsogenic polydipsia",
+    "features": "High water intake from habit, a compulsion or an altered thirst threshold, with dilute urine.",
+    "discriminator": "Excess intake may precede urine output; low or low-normal sodium supports the diagnosis but does not establish it alone.",
+    "tests": "Fluid diary and paired serum sodium, serum osmolality and urine osmolality.",
+    "expected": "Low or low-normal serum sodium or osmolality with dilute urine.",
+    "management": "Agree on a supervised, individualised fluid plan and address behavioural or psychiatric contributors; do not prescribe desmopressin.",
+    "disposition": "GP review within 48–72 hours with results; urgent mental health liaison when indicated. ED for confusion, seizure or symptomatic hyponatraemia."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Chronic kidney disease or tubulointerstitial nephritis",
+    "features": "Nocturia and impaired urine concentration with known kidney disease or prior nephrotoxic exposure.",
+    "discriminator": "Persistent renal impairment or tubular abnormalities accompany the concentrating defect.",
+    "tests": "Creatinine, eGFR, electrolytes, urine albumin-to-creatinine ratio and urinalysis.",
+    "expected": "Reduced eGFR or persistent urine abnormalities, depending on cause.",
+    "management": "Address the cause, review nephrotoxins and adjust medicine doses to kidney function.",
+    "disposition": "GP review within 48–72 hours for new abnormalities; nephrology referral according to severity or progression."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hypercalcaemia",
+    "features": "Thirst and polyuria with constipation, weakness, kidney stones, bone pain or malignancy history.",
+    "discriminator": "Raised calcium causes renal concentrating impairment; suppressed parathyroid hormone suggests a non-parathyroid cause.",
+    "tests": "Calcium, albumin, creatinine, parathyroid hormone and ECG if significant elevation.",
+    "expected": "Elevated albumin-adjusted calcium; ECG may show a shortened QT interval.",
+    "management": "Stop contributing calcium or vitamin D after review; severe symptomatic hypercalcaemia needs monitored intravenous fluids and cause-directed hospital treatment.",
+    "disposition": "ED immediately for confusion, significant dehydration, arrhythmia or severe hypercalcaemia; prompt GP review and investigation for mild stable elevation."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Central diabetes insipidus",
+    "features": "Abrupt intense thirst and large volumes of dilute urine, sometimes after pituitary surgery or head injury.",
+    "discriminator": "Inadequate vasopressin secretion; pituitary stalk infiltration, including neurosarcoidosis or Langerhans cell histiocytosis, is a possible cause.",
+    "tests": "Paired serum sodium and osmolality with urine osmolality; specialist-supervised dynamic testing and pituitary MRI when indicated.",
+    "expected": "Inappropriately dilute urine despite high serum sodium or osmolality; urine concentration rises after desmopressin in complete central disease.",
+    "management": "Allow access to water; endocrinologist-directed desmopressin with sodium monitoring and assessment of the underlying cause.",
+    "disposition": "Urgent endocrinology assessment; ED for hypernatraemia, dehydration, inability to drink or acute visual or neurological symptoms."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Acquired nephrogenic diabetes insipidus",
+    "features": "Persistent large-volume dilute urine during chronic lithium use or with hypercalcaemia or hypokalaemia.",
+    "discriminator": "Renal resistance to vasopressin; little concentration response to desmopressin in complete disease.",
+    "tests": "Serum sodium, potassium, calcium, creatinine, paired osmolalities and lithium level if applicable.",
+    "expected": "Inappropriately dilute urine with high serum sodium or osmolality; an elevated lithium level may coexist but is not required.",
+    "management": "Maintain access to water, correct reversible electrolyte causes and review lithium with the treating psychiatrist; specialist may consider amiloride.",
+    "disposition": "Urgent renal or endocrine advice if significant; ED for hypernatraemia, dehydration or suspected lithium toxicity."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Post-obstructive diuresis",
+    "features": "High urine output after catheterisation or relief of urinary tract obstruction.",
+    "discriminator": "Onset follows relief of retention or obstruction.",
+    "tests": "Measured hourly urine output, electrolytes and creatinine.",
+    "expected": "Sustained high urine output with possible sodium, potassium or creatinine abnormalities.",
+    "management": "Monitor fluid balance and electrolytes and replace losses under a supervised plan.",
+    "disposition": "Same-day hospital assessment for substantial or persistent diuresis, dehydration or electrolyte disturbance."
+   },
+   {
+    "tier": "rare",
+    "condition": "Gestational diabetes insipidus",
+    "features": "New marked thirst and dilute polyuria during pregnancy, usually later in gestation, or around delivery.",
+    "discriminator": "Pregnancy-associated vasopressin breakdown; symptoms may resolve postpartum.",
+    "tests": "Paired serum sodium and osmolality and urine osmolality; glucose testing to assess for diabetes mellitus.",
+    "expected": "Inappropriately dilute urine despite elevated serum sodium or osmolality.",
+    "management": "Ensure access to water; obstetric and endocrine specialists may use desmopressin with sodium monitoring.",
+    "disposition": "Same-day obstetric and endocrine assessment; ED for dehydration, hypernatraemia or inability to drink."
+   },
+   {
+    "tier": "rare",
+    "condition": "Congenital nephrogenic diabetes insipidus",
+    "features": "Infant with heavy nappies, poor feeding, failure to thrive or recurrent unexplained dehydration.",
+    "discriminator": "Early onset and possible family history; kidney is resistant to vasopressin.",
+    "tests": "Urgent serum sodium, glucose, renal function and paired urine and serum osmolality; specialist genetic testing when indicated.",
+    "expected": "Hypernatraemia with inappropriately dilute urine; pathogenic AVPR2 or AQP2 variant may be identified.",
+    "management": "Provide appropriate access to fluid and specialist-directed fluid, nutrition and medicine management.",
+    "disposition": "Urgent paediatric assessment; ED immediately if the infant is unwell or dehydrated."
+   },
+   {
+    "tier": "rare",
+    "condition": "Salt-wasting renal tubulopathy",
+    "features": "Polyuria with weakness, growth concerns or recurrent electrolyte abnormalities; includes Fanconi, Bartter and Gitelman syndromes.",
+    "discriminator": "Renal electrolyte wasting accompanies polyuria; the pattern differs by syndrome.",
+    "tests": "Serum and urine electrolytes, bicarbonate, glucose and phosphate, guided by suspected syndrome.",
+    "expected": "Hypokalaemia and metabolic alkalosis in Bartter or Gitelman syndrome; Fanconi syndrome may cause phosphaturia, glycosuria without hyperglycaemia and metabolic acidosis.",
+    "management": "Specialist-guided replacement of deficient electrolytes and treatment of the underlying tubulopathy.",
+    "disposition": "Nephrology referral; ED for severe weakness, arrhythmia or major electrolyte disturbance."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Cystitis",
+    "features": "Dysuria, urgency and frequent small-volume voids rather than large total urine output.",
+    "discriminator": "Bladder discomfort and dysuria are prominent.",
+    "tests": "Urinalysis; urine culture when indicated.",
+    "expected": "Pyuria or positive nitrites, with a compatible culture in bacterial infection.",
+    "management": "For uncomplicated cystitis in an appropriate non-pregnant adult, consider nitrofurantoin 100 mg orally twice daily for 5 days, guided by renal function and local recommendations.",
+    "disposition": "GP review if not improving within 48 hours; urgent assessment for fever, flank pain, pregnancy or systemic illness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Benign prostatic hyperplasia",
+    "features": "Nocturia, hesitancy, weak stream and incomplete emptying.",
+    "discriminator": "Obstructive voiding symptoms or chronic retention rather than excess 24-hour urine volume.",
+    "tests": "Bladder diary, urinalysis and post-void residual when indicated.",
+    "expected": "Small frequent voids or raised post-void residual; urinalysis helps exclude infection.",
+    "management": "Review contributing medicines and fluids; discuss prostate-specific treatment after assessment.",
+    "disposition": "GP review within 1–2 weeks; urgent ED assessment for painful inability to void or suspected acute retention."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Overactive bladder",
+    "features": "Urgency with frequent small voids, sometimes with urge incontinence.",
+    "discriminator": "Urgency is central and 24-hour urine volume is not excessive.",
+    "tests": "Bladder diary and urinalysis to exclude infection.",
+    "expected": "Frequent small voids on diary without evidence of infection.",
+    "management": "Bladder training and pelvic floor strategies; review bladder irritants.",
+    "disposition": "GP review in 4–6 weeks; refer if refractory or if haematuria or retention is present."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Obstructive sleep apnoea",
+    "features": "Nocturia with loud snoring, witnessed apnoeas or daytime sleepiness.",
+    "discriminator": "Night-time waking is accompanied by sleep-disordered breathing symptoms.",
+    "tests": "Sleep assessment and diagnostic sleep study when indicated.",
+    "expected": "Sleep study shows recurrent obstructive respiratory events.",
+    "management": "Address sleep apnoea with specialist-directed therapy and relevant lifestyle measures.",
+    "disposition": "GP review and non-urgent sleep service referral; urgent advice if sleepiness makes driving unsafe."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Metformin",
+    "dose": "500 mg initially; titrate to tolerance",
+    "route": "Oral",
+    "frequency": "Once daily with food initially",
+    "duration": "Ongoing if appropriate",
+    "adverse": "Nausea, diarrhoea; rare lactic acidosis.",
+    "contraindications": "eGFR below 30 mL/min/1.73 m², metabolic acidosis or acute severe illness with hypoxia or dehydration.",
+    "monitoring": "Renal function, glucose, HbA1c and vitamin B12 with longer-term use.",
+    "source": "Australian Medicines Handbook; RACGP diabetes handbook"
+   },
+   {
+    "drug": "Desmopressin",
+    "dose": "100 micrograms initially; specialist to individualise and titrate",
+    "route": "Oral tablet",
+    "frequency": "Twice daily initially",
+    "duration": "Individualised",
+    "adverse": "Hyponatraemia and water intoxication.",
+    "contraindications": "Primary polydipsia or existing hyponatraemia.",
+    "monitoring": "Serum sodium, fluid intake and urine output; educate about headache, nausea and confusion.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Nitrofurantoin",
+    "dose": "100 mg",
+    "route": "Oral",
+    "frequency": "Twice daily",
+    "duration": "5 days",
+    "adverse": "Nausea; rare pulmonary or hepatic reactions.",
+    "contraindications": "Significant renal impairment; not suitable for suspected pyelonephritis.",
+    "monitoring": "Symptom response and urine culture when indicated.",
+    "source": "Therapeutic Guidelines: urinary tract infections"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for confusion, seizure, collapse, deep rapid breathing, persistent vomiting or severe dehydration.",
+    "Suspected DKA or HHS needs immediate ED assessment; a normal or modest glucose does not exclude SGLT2 inhibitor-associated ketoacidosis.",
+    "An unwell infant or child with thirst, heavy nappies or new bedwetting needs immediate assessment."
+   ],
+   "amber": [
+    "Arrange same-day assessment for suspected new type 1 diabetes, significant ketones, pregnancy-associated marked polyuria, new visual symptoms or inability to maintain hydration.",
+    "Seek urgent review for headache, nausea or confusion while taking desmopressin; these may indicate hyponatraemia.",
+    "Seek urgent review for tremor, vomiting, unsteadiness or confusion while taking lithium."
+   ],
+   "green": [
+    "If stable, measure fluid intake and urine output for 24 hours and review results with the GP within 48–72 hours.",
+    "Keep access to water and drink to thirst; do not independently undertake fluid restriction or a water deprivation test."
+   ]
+  },
+  "pearls": [
+   "Confirm adult polyuria with a 24-hour volume above 3 L, but do not delay emergency testing for a diary.",
+   "Urine osmolality alone does not reliably prove solute diuresis; interpret it with urine volume, solute load, glucose and paired serum results.",
+   "Blood ketones above the normal range do not alone confirm DKA: assess acid–base status and the clinical picture.",
+   "Do not give desmopressin for presumed primary polydipsia; it can cause dangerous water retention.",
+   "Normal confrontation visual fields do not exclude a pituitary lesion."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Congenital nephrogenic diabetes insipidus, diabetes mellitus with osmotic glycosuria",
+    "clue": "Heavy nappies, poor feeding or failure to thrive warrant prompt glucose, sodium and hydration assessment."
+   },
+   {
+    "variant": "Child or adolescent",
+    "ddx": "Diabetes mellitus with osmotic glycosuria, central diabetes insipidus",
+    "clue": "New nocturia or secondary enuresis warrants immediate glucose and ketone testing."
+   },
+   {
+    "variant": "Pregnancy or postpartum",
+    "ddx": "Gestational diabetes insipidus, diabetes mellitus with osmotic glycosuria",
+    "clue": "New marked thirst and polyuria need glucose and paired sodium and osmolality assessment with obstetric input."
+   },
+   {
+    "variant": "Older adult",
+    "ddx": "Diabetes mellitus with osmotic glycosuria, benign prostatic hyperplasia",
+    "clue": "Assess for severe dehydration or hyperosmolar crisis and distinguish large volumes from retention-related frequency."
+   }
+  ]
+ }
 }

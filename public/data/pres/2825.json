@@ -414,6 +414,26 @@
   {
    "group": "Aboriginal and Torres Strait Islander people",
    "advice": "Offer culturally safe, person-led care and consider rheumatic and ischaemic heart disease and barriers to investigations and follow-up."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Fatigue may present as tiring or sweating during feeds, poor feeding or poor weight gain; consider congenital heart disease, anaemia and respiratory illness. Cyanosis, respiratory distress or markedly reduced feeding requires urgent assessment."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter and ask about diet, migration history and exposures when assessing anaemia, including possible haemoglobin disorders or parasitic infection. Avoid using family members to interpret sensitive clinical discussions."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Plan access to ECG, blood tests and cardiac or respiratory investigations, using telehealth and coordinated follow-up where appropriate. Arrange urgent transfer if exertional chest pain, syncope or severe breathlessness suggests serious disease."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Compare exercise tolerance with the person's usual function and adapt the history and examination to their communication and mobility needs. Involve a support person if the patient wishes, while seeking the patient's own consent wherever possible."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use affirming language and ask relevant, non-assumptive questions about bleeding, medicines and hormone use when assessing fatigue. Consider anaemia in anyone with heavy menstrual bleeding, regardless of gender identity."
   }
  ],
  "patientEducation": [
@@ -714,6 +734,441 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Anaemia, Pulmonary embolism, Acute heart failure or pulmonary oedema",
+   "clue": "Ask about pregnancy and postpartum timing; sudden breathlessness, chest pain or syncope requires urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Chronic heart failure, Aortic stenosis, Anaemia",
+   "clue": "Compare function with baseline and assess for a murmur, congestion, bleeding and multiple contributing conditions.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child or adolescent",
+   "ddx": "Asthma, Anaemia",
+   "clue": "Ask about exercise-triggered wheeze and bleeding; exertional syncope or a family history of sudden death warrants urgent cardiac assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman with heavy menstrual bleeding",
+   "ddx": "Anaemia",
+   "clue": "Ask about menstrual blood loss and check FBC and ferritin when indicated.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What stops you exercising, and how has your capacity changed?",
+    "answers": [
+     {
+      "answer": "Breathlessness with ankle swelling or needing extra pillows",
+      "pointsTo": "Chronic heart failure",
+      "why": "Suggests congestion."
+     },
+     {
+      "answer": "True muscle weakness or delayed worsening after activity",
+      "pointsTo": "Neuromuscular disease or post-viral symptoms",
+      "why": "May require a different examination or pacing plan."
+     }
+    ]
+   },
+   {
+    "q": "Did the change start suddenly, and is there pleuritic pain or a swollen leg?",
+    "answers": [
+     {
+      "answer": "Sudden breathlessness with pleuritic pain or unilateral leg swelling",
+      "pointsTo": "Pulmonary embolism",
+      "why": "Requires urgent probability-based assessment."
+     }
+    ]
+   },
+   {
+    "q": "Does exertion cause pressure or breathlessness that settles with rest?",
+    "answers": [
+     {
+      "answer": "Reproducible symptoms with exertion",
+      "pointsTo": "Coronary artery disease / angina equivalents",
+      "why": "Breathlessness can be an ischaemic equivalent."
+     },
+     {
+      "answer": "New, severe or persistent symptoms, including at rest",
+      "pointsTo": "Acute coronary syndrome",
+      "why": "Needs emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is there wheeze or cough that varies with triggers?",
+    "answers": [
+     {
+      "answer": "Episodic wheeze after exercise or allergen exposure",
+      "pointsTo": "Asthma",
+      "why": "Variable symptoms suggest variable airflow obstruction."
+     },
+     {
+      "answer": "Persistent cough and sputum with smoking exposure",
+      "pointsTo": "Chronic Obstructive Pulmonary Disease (COPD)",
+      "why": "Suggests persistent airflow obstruction."
+     }
+    ]
+   },
+   {
+    "q": "Have you had bleeding or a recent medicine change?",
+    "answers": [
+     {
+      "answer": "Heavy periods or black stools",
+      "pointsTo": "Anaemia",
+      "why": "Blood loss can reduce haemoglobin and exercise capacity."
+     },
+     {
+      "answer": "Symptoms began after starting or increasing a rate-slowing medicine",
+      "pointsTo": "Medication-related bradycardia",
+      "why": "A drug effect may limit heart-rate response to exertion."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "12-lead ECG",
+    "why": "Assess rhythm, conduction and possible ischaemia.",
+    "positive": "Atrial fibrillation, significant bradycardia or ischaemic ST changes.",
+    "changes": "Unstable arrhythmia or suspected acute coronary syndrome requires emergency assessment; a normal ECG does not exclude ischaemia."
+   },
+   {
+    "test": "FBC and ferritin",
+    "why": "Assess for anaemia and iron deficiency when clinically indicated.",
+    "positive": "Haemoglobin below the laboratory reference range; low ferritin supports iron deficiency.",
+    "changes": "Assess severity and investigate the cause; severe symptoms or instability require hospital care."
+   },
+   {
+    "test": "BNP or NT-proBNP",
+    "why": "Support assessment of suspected heart failure in context.",
+    "positive": "Elevated concentration supports possible heart failure but is not specific.",
+    "changes": "Arrange echocardiography and clinical review; obesity and treatment can lower values."
+   },
+   {
+    "test": "Chest X-ray",
+    "why": "Assess suspected pulmonary or cardiac causes.",
+    "positive": "Pulmonary oedema, consolidation, effusion or interstitial change.",
+    "changes": "Guide further investigation and urgency; a normal film does not exclude serious disease."
+   },
+   {
+    "test": "Spirometry with bronchodilator reversibility",
+    "why": "Assess stable patients for obstructive airway disease.",
+    "positive": "Obstruction with significant bronchodilator reversibility supports asthma; persistent post-bronchodilator obstruction supports COPD in the appropriate context.",
+    "changes": "Guide inhaled treatment; normal spirometry does not exclude asthma."
+   },
+   {
+    "test": "Transthoracic echocardiogram",
+    "why": "Assess suspected heart failure, valve disease or pulmonary hypertension.",
+    "positive": "Reduced ejection fraction, significant valve abnormality or elevated estimated pulmonary pressure.",
+    "changes": "Direct cardiac treatment and referral; suspected pulmonary arterial hypertension requires specialist confirmation."
+   },
+   {
+    "test": "D-dimer and pulmonary vascular imaging",
+    "why": "Investigate suspected pulmonary embolism according to clinical probability and local pathway.",
+    "positive": "Elevated D-dimer or pulmonary embolus on CT pulmonary angiography.",
+    "changes": "Imaging confirms embolism; high probability or instability warrants urgent hospital assessment without delaying transfer."
+   },
+   {
+    "test": "TSH and free T4 when indicated",
+    "why": "Assess thyroid dysfunction in otherwise unexplained exercise intolerance.",
+    "positive": "Raised TSH with low free T4 supports primary hypothyroidism.",
+    "changes": "Guide thyroid treatment and follow-up."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Chronic heart failure",
+    "features": "Progressive exertional breathlessness, orthopnoea, nocturnal dyspnoea or ankle oedema.",
+    "discriminator": "Raised JVP, basal crackles or fluid retention support congestion.",
+    "tests": "BNP or NT-proBNP; ECG; transthoracic echocardiogram.",
+    "expected": "Natriuretic peptide may be elevated; echocardiogram may show reduced ejection fraction or structural or diastolic abnormalities.",
+    "management": "For confirmed congestion, consider furosemide 20–40 mg orally daily initially, individualised to volume status and renal function. Arrange phenotype-directed heart failure therapy.",
+    "disposition": "Prompt cardiology or heart failure service referral; GP review within 1–2 weeks, sooner if worsening. ED for acute pulmonary oedema or instability."
+   },
+   {
+    "tier": "common",
+    "condition": "Asthma",
+    "features": "Variable breathlessness, wheeze or cough, often worse at night or with exercise, allergens or viral illness.",
+    "discriminator": "Symptoms vary over time and may improve after a bronchodilator.",
+    "tests": "Spirometry with bronchodilator reversibility.",
+    "expected": "Variable airflow obstruction or significant reversibility supports asthma; normal spirometry does not exclude it.",
+    "management": "Provide inhaled corticosteroid-containing treatment and check technique. For bronchospasm, salbutamol 100–200 micrograms inhaled as needed when appropriate to the prescribed regimen.",
+    "disposition": "GP review within 1–2 weeks to assess control and investigations; ED for severe attack or poor response to emergency treatment."
+   },
+   {
+    "tier": "common",
+    "condition": "Chronic Obstructive Pulmonary Disease (COPD)",
+    "features": "Persistent exertional breathlessness, often with chronic cough or sputum and significant smoking or other inhalational exposure.",
+    "discriminator": "Persistent rather than predominantly episodic symptoms, with relevant exposure.",
+    "tests": "Post-bronchodilator spirometry.",
+    "expected": "Persistent airflow obstruction, including post-bronchodilator FEV1/FVC below 0.70 in the appropriate clinical context.",
+    "management": "Support smoking cessation and inhaler technique; for symptomatic maintenance treatment, tiotropium 18 micrograms inhaled once daily by capsule device, if appropriate.",
+    "disposition": "GP review within 1–2 weeks; respiratory referral for diagnostic uncertainty or severe disease."
+   },
+   {
+    "tier": "common",
+    "condition": "Anaemia",
+    "features": "Exertional fatigue or breathlessness, sometimes with pallor, heavy menstrual bleeding or gastrointestinal blood loss.",
+    "discriminator": "A bleeding history or low haemoglobin identifies a possible oxygen-carrying deficit.",
+    "tests": "FBC and ferritin; targeted investigation for blood loss.",
+    "expected": "Haemoglobin below the laboratory reference range; low ferritin supports iron deficiency.",
+    "management": "Investigate and treat the cause. If iron deficient, give ferrous sulfate providing 50–100 mg elemental iron orally daily or on alternate days.",
+    "disposition": "GP review within 1–2 weeks with a blood-loss investigation plan; ED for instability or severe symptomatic anaemia."
+   },
+   {
+    "tier": "common",
+    "condition": "Deconditioning / sarcopenia",
+    "features": "Gradual loss of capacity after inactivity, illness or loss of muscle mass.",
+    "discriminator": "Reduced strength and endurance following inactivity, without a distinct new cardiopulmonary symptom pattern.",
+    "tests": "Clinical diagnosis – no routine investigations required; investigate findings suggesting another cause.",
+    "expected": "Reduced functional performance or muscle strength in the relevant clinical context.",
+    "management": "After assessment for other causes, offer individualised strength and activity rehabilitation; avoid fixed exercise increases if post-exertional symptom exacerbation occurs.",
+    "disposition": "GP review in 1–2 weeks; consider physiotherapy or exercise physiology when stable."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Atrial fibrillation",
+    "features": "Reduced exercise capacity with palpitations or an irregular pulse; symptoms may be intermittent.",
+    "discriminator": "Irregularly irregular rhythm or episodic palpitations associated with the limitation.",
+    "tests": "12-lead ECG; ambulatory ECG if episodes are intermittent.",
+    "expected": "Atrial fibrillation on ECG, with an irregular rhythm and absent discrete P waves.",
+    "management": "Assess stability, rate, triggers and stroke risk; consider anticoagulation and rate or rhythm management according to the individual assessment.",
+    "disposition": "ED for haemodynamic instability or severe symptoms; prompt GP and cardiology assessment for new stable atrial fibrillation."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Aortic stenosis",
+    "features": "Exertional breathlessness, chest discomfort or presyncope.",
+    "discriminator": "Ejection systolic murmur with exertional presyncope raises concern for significant stenosis.",
+    "tests": "Transthoracic echocardiogram.",
+    "expected": "Restricted aortic valve opening with elevated transvalvular gradients.",
+    "management": "Avoid strenuous exertion while symptomatic significant stenosis is assessed; arrange valve specialist assessment.",
+    "disposition": "Urgent cardiology referral for suspected symptomatic significant stenosis; ED for exertional syncope, ongoing chest pain or instability."
+   },
+   {
+    "tier": "rare",
+    "condition": "Pulmonary arterial hypertension",
+    "features": "Progressive exertional breathlessness and fatigue, sometimes with exertional presyncope.",
+    "discriminator": "Evidence of elevated pulmonary pressure or right ventricular strain without an established alternative explanation.",
+    "tests": "Transthoracic echocardiogram followed by specialist-directed right heart catheterisation.",
+    "expected": "Echocardiogram may suggest elevated pulmonary pressure and right ventricular changes; catheterisation confirms the haemodynamic diagnosis.",
+    "management": "Refer for specialist classification and pulmonary hypertension-specific treatment; avoid strenuous activity if presyncopal.",
+    "disposition": "Prompt referral to a pulmonary hypertension service; ED for syncope, severe breathlessness or instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute coronary syndrome",
+    "features": "New or worsening exertional breathlessness or chest pressure, potentially with diaphoresis or arm or jaw discomfort.",
+    "discriminator": "Persistent, severe, rest or rapidly changing symptoms raise concern; chest pain may be absent.",
+    "tests": "Emergency serial ECGs and troponins.",
+    "expected": "Dynamic ischaemic ECG changes and/or a rise or fall in troponin; early results may be normal.",
+    "management": "Call 000 for suspected acute coronary syndrome; follow local emergency protocol without delaying transfer.",
+    "disposition": "Immediate ambulance transfer to ED."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pulmonary embolism",
+    "features": "Sudden breathlessness, pleuritic chest pain, haemoptysis or syncope; unilateral leg swelling may coexist.",
+    "discriminator": "Acute onset with thromboembolic risk factors increases suspicion, although their absence does not exclude it.",
+    "tests": "Clinical probability pathway, D-dimer when appropriate and pulmonary vascular imaging.",
+    "expected": "CT pulmonary angiography may show a pulmonary arterial filling defect.",
+    "management": "Arrange urgent hospital assessment; call 000 if unstable or severely symptomatic. Do not delay transfer for outpatient testing.",
+    "disposition": "Urgent ED assessment; immediate ambulance transfer for instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute heart failure or pulmonary oedema",
+    "features": "Rapidly worsening breathlessness, orthopnoea, respiratory distress or frothy sputum.",
+    "discriminator": "Acute respiratory distress with crackles and signs of congestion suggests pulmonary oedema.",
+    "tests": "Emergency ECG, chest X-ray and natriuretic peptide testing as clinically indicated.",
+    "expected": "Chest X-ray may show pulmonary oedema; natriuretic peptides are often elevated.",
+    "management": "Call 000, position upright if tolerated and provide oxygen if needed, titrated to the appropriate target under local emergency guidance.",
+    "disposition": "Immediate ambulance transfer to ED."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medication-related bradycardia",
+    "features": "Fatigue, dizziness or reduced exertional capacity after starting or increasing a rate-slowing medicine.",
+    "discriminator": "Slow pulse or inadequate heart-rate response temporally associated with a medicine change.",
+    "tests": "12-lead ECG and medication review.",
+    "expected": "Sinus bradycardia or conduction delay on ECG.",
+    "management": "Review the dose and interacting medicines; adjust the suspected medicine with the prescriber, considering its indication and withdrawal risks.",
+    "disposition": "Same-day assessment for symptomatic bradycardia; call 000 for collapse, shock or severe symptoms."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Salbutamol",
+    "dose": "100–200 micrograms",
+    "route": "Inhaled",
+    "frequency": "As needed",
+    "duration": "According to the asthma plan; acute attacks require a separate emergency protocol",
+    "adverse": "Tremor and tachycardia; high doses may cause hypokalaemia.",
+    "contraindications": "Hypersensitivity; caution with tachyarrhythmias.",
+    "monitoring": "Symptoms, reliever use and inhaler technique.",
+    "source": "Australian Asthma Handbook; Australian Medicines Handbook"
+   },
+   {
+    "drug": "Tiotropium",
+    "dose": "18 micrograms using the capsule inhaler",
+    "route": "Inhaled",
+    "frequency": "Once daily",
+    "duration": "Maintenance treatment, reviewed according to response",
+    "adverse": "Dry mouth and urinary retention.",
+    "contraindications": "Hypersensitivity; caution with urinary retention and narrow-angle glaucoma.",
+    "monitoring": "Symptoms, inhaler technique and anticholinergic effects.",
+    "source": "COPD-X Plan; Australian Medicines Handbook"
+   },
+   {
+    "drug": "Furosemide",
+    "dose": "20–40 mg initially, individualised",
+    "route": "Oral",
+    "frequency": "Once daily",
+    "duration": "Adjusted to congestion and response",
+    "adverse": "Dehydration, hypotension, hypokalaemia and renal impairment.",
+    "contraindications": "Anuria, severe volume depletion or significant electrolyte depletion.",
+    "monitoring": "Weight, blood pressure, renal function, sodium and potassium.",
+    "source": "Therapeutic Guidelines: Cardiovascular; Australian Medicines Handbook"
+   },
+   {
+    "drug": "Ferrous sulfate",
+    "dose": "Preparation providing 50–100 mg elemental iron",
+    "route": "Oral",
+    "frequency": "Daily or on alternate days",
+    "duration": "According to haemoglobin and iron-store response",
+    "adverse": "Nausea, constipation and dark stools; overdose is dangerous in children.",
+    "contraindications": "Iron overload or hypersensitivity.",
+    "monitoring": "Haemoglobin and ferritin response; investigate and treat the cause of deficiency.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe or persistent chest discomfort, severe breathlessness at rest, collapse, new confusion or blue lips.",
+    "Seek emergency assessment immediately for coughing blood, new fainting, rapidly worsening breathlessness or a painful swollen leg with breathlessness."
+   ],
+   "amber": [
+    "Contact the GP within 24 hours for worsening walking capacity, new ankle swelling, needing more pillows to breathe, fever or increased reliever use.",
+    "Seek earlier review if booked tests or referrals are delayed."
+   ],
+   "green": [
+    "If stable, record activities that cause symptoms and recovery time without provoking severe symptoms.",
+    "Review initial results and function within 1–2 weeks, even if symptoms persist despite normal initial tests."
+   ]
+  },
+  "pearls": [
+   "Quantify the change from the person's previous activity level and identify what actually stops them.",
+   "Exertional breathlessness may be an anginal equivalent; a normal resting ECG does not exclude ischaemia.",
+   "Normal resting oxygen saturation does not exclude exertional desaturation or serious cardiopulmonary disease.",
+   "NYHA class describes functional limitation in heart failure; it does not establish the diagnosis.",
+   "If activity causes delayed, disproportionate symptom worsening, use pacing rather than fixed exercise progression."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Anaemia, Pulmonary embolism, Acute heart failure or pulmonary oedema",
+    "clue": "Ask about pregnancy and postpartum timing; sudden breathlessness, chest pain or syncope requires urgent assessment."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Chronic heart failure, Aortic stenosis, Anaemia",
+    "clue": "Compare function with baseline and assess for a murmur, congestion, bleeding and multiple contributing conditions."
+   },
+   {
+    "variant": "Child or adolescent",
+    "ddx": "Asthma, Anaemia",
+    "clue": "Ask about exercise-triggered wheeze and bleeding; exertional syncope or a family history of sudden death warrants urgent cardiac assessment."
+   },
+   {
+    "variant": "Adult woman with heavy menstrual bleeding",
+    "ddx": "Anaemia",
+    "clue": "Ask about menstrual blood loss and check FBC and ferritin when indicated."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Baseline and impact",
+    "q": "What could you walk, climb or do before, what can you manage now, and are dressing or bathing affected?",
+    "why": "Quantifies the change and functional impact."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did the change start, was it sudden or gradual, and is it getting worse?",
+    "why": "Sudden or rapidly progressive symptoms increase urgency."
+   },
+   {
+    "area": "Character",
+    "q": "What stops you: breathlessness, chest discomfort, fatigue, dizziness, leg pain or actual muscle weakness?",
+    "why": "Identifies the dominant symptom and directs examination."
+   },
+   {
+    "area": "Exertional pattern",
+    "q": "What activity brings it on, how quickly does it settle with rest, and does it occur at rest?",
+    "why": "Helps assess severity and possible exertional ischaemia."
+   },
+   {
+    "area": "Chest symptoms",
+    "q": "Do you get pressure or pain in the chest, jaw, arm or back, or sweating or nausea with exertion?",
+    "why": "Looks for myocardial ischaemia, including atypical symptoms."
+   },
+   {
+    "area": "Syncope and rhythm",
+    "q": "Have you fainted or nearly fainted, especially during exertion, or noticed a racing or irregular heartbeat?",
+    "why": "Identifies potentially serious arrhythmia or valve disease."
+   },
+   {
+    "area": "Congestion",
+    "q": "Do you need more pillows, wake at night breathless, or have new ankle swelling or weight gain?",
+    "why": "Looks for heart failure and fluid retention."
+   },
+   {
+    "area": "Respiratory symptoms",
+    "q": "Is there cough, sputum, wheeze, fever, pleuritic pain or coughing blood?",
+    "why": "Distinguishes airway disease, infection and urgent pulmonary causes."
+   },
+   {
+    "area": "Thromboembolic exposure",
+    "q": "Any one-sided leg swelling, recent surgery or immobility, previous clot, cancer, pregnancy or oestrogen use?",
+    "why": "Assesses pulmonary embolism risk."
+   },
+   {
+    "area": "Bleeding and iron",
+    "q": "Have you had heavy menstrual bleeding, black stools, visible blood loss or a restricted diet?",
+    "why": "Identifies possible anaemia and its cause."
+   },
+   {
+    "area": "Respiratory exposures",
+    "q": "Do you smoke or vape, or have exposure to dust, asbestos, fumes or other inhaled triggers at work or home?",
+    "why": "Assesses airway and occupational lung disease."
+   },
+   {
+    "area": "Medicines",
+    "q": "What prescribed medicines, inhalers, supplements and other substances do you use, and did anything change before symptoms began?",
+    "why": "Identifies bradycardia, hypotension, lung toxicity or other medicine effects."
+   },
+   {
+    "area": "Weakness and recovery",
+    "q": "Is it difficult to rise from a chair or lift your arms, and does activity cause a delayed worsening lasting hours or days?",
+    "why": "Distinguishes muscle weakness from fatigue and identifies post-exertional symptom exacerbation."
+   },
+   {
+    "area": "Other systemic clues",
+    "q": "Have you noticed weight change, cold intolerance, poor sleep or a recent infection?",
+    "why": "Targets thyroid, sleep-related and post-viral contributors."
+   }
+  ]
+ }
 }

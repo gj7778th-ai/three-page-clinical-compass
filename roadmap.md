@@ -1,36 +1,70 @@
-# Roadmap (open)
-Done 6 Dec: mental health ABCDE rule, palette, EMQ ≥8 options, KFP ≤10 options, Back to chapter + in-chapter Prev/Next + breadcrumbs on presentation sheets, bold headings/numbered lists, Exam Studio order + KFP quiz in KFP + larger text + random EMQ case order, Chapter 50 items moved (P1728–30 cardio, P1744 trauma, P1749 oncology, P1765 paeds, P1770/1773 sleep).
-Owner (6 Dec): hide "AI-drafted, unreviewed" banners on sheets — owner reviews each sheet. Done 6 Dec: chapter merges (54+55, 58 into Clinical Guides General/Specialty, 61–62 after Physical Exam, atlas renamed Grand Illustrated Atlas, EBM 1–12 own chapter), gap-free chapter numbers, symptom keyword bold in chapter lists.
-Owner (6 Dec): Back/Next and Back to chapter/Book buttons on every sheet type (guides, pathways, care plans, GP aids, refs, exam sheets).
-Owner (6 Dec): keyword/acronym highlights = coloured bold text only, no background.
-Done 6 Dec: AI-drafted notices hidden, Back/Book/Prev/Next on guide/pathway/care-plan/GP-aid/exam/ref sheets, Foreword "Always improving" note, tag pills → bold text.
-Done 6 Dec: "How to use GP Atlas" section in Foreword.
-Done: joint exam sheets renamed "Doctor, I have pain in my…" and moved to Musculoskeletal; Preview page samples for Emergencies and Exam Studio.
-Owner (6 Dec): execute App Change Orders List.pdf in full — items 1, 2, 4, 6 below cover it.
-Owner (6 Dec): leave Parts 4 (Procedures) and 5 (Conditions) unbuilt for now — items 9 and 11 on hold.
-Done 6 Dec: Freebies page; teaching-draft notices hidden; old 61/62 in presentation layout; 25 single-answer KFP moved to MCQ.
-Open (from chats, in order):
-1. Back to chapter on guides/pathways/care plans/skill pages; BP Premier wording (not found in change list — confirm).
-2. Chapter moves remaining: 66 sub-chapters (chapter 17 and 18 moves), atlas picture upload tab.
-3. Unified search with suggestions (cough, asthma, tiredness, fever).
-4. Exam Studio order MCQ→EMQ→KFP→MSQ→SAQ→CCE→OSCE→CBD→PESCI→StAMPS; KFP quiz inside KFP; larger text; random EMQ case order.
-5. PE/pericarditis ECGs on matching exam questions.
-6. Lifestyle food plate, picture overlaps, Rural & Remote full text.
-7. Genetics: link 50 consultation guides, S76–S93, genetic testing article.
-8. Work/legal/report uploads as guides with downloadable templates.
-9. Aesthetic Medicine guide + sheets.
-10. Owner add/delete topics and yearly update trigger.
-11. Procedures delete/restore and merged headings (waits on owner OK for Part 4).
-12. Unwritten Part 1 presentations, then guides.
-13. EMQ 16-option sets need 11–12 cases.
+# Open tasks (newest first)
+- Book-topic run: timed out; accepted drafts loaded (MCQ 8,116, +97; other formats unchanged). Resume isolated at /tmp/book-resume; merge new drafts and checkpoint entries after completion. MCCQE excluded from this runner while its dedicated run remains active to avoid duplicate writing.
+- College-topic run: timed out; accepted drafts loaded (MCQ total 8,019, +487 across concurrent runs; other format totals unchanged). Resume isolated at /tmp/college-resume; merge new drafts and checkpoint entries after completion, never overwrite concurrent checkpoint progress.
+- Owner 15 Dec: lengthen one-line MCQ/EMQ scenarios (not sign/result-only stems) — background run, merge /tmp/unitlen/out.json into public/exam/lengthened.json.
+- Owner 15 Dec: duplicate scenario descriptions across stations/items — hide same-format copies.
+- Owner 15 Dec: review all pathway chapters for inaccuracies and step numbering.
+- Accuracy figures still unverified: psoas sign and McBurney point (Wagner 1996 abstract gives no figures; pallor and Murphy done)
+- Exam answer explanations: waiting on workspace credit
+- Live payments: waiting on the owner connecting a live Stripe account
+- Subscription tiers: owner said leave the current two plans for now (13 Dec); four-tier version on hold
+- Owner 14 Dec: colour-coded differentials box (common / rare / very rare / not-to-miss / masquerades) with features, tests, treatment; full medicine details as earlier sheets.
+- Owner 14 Dec: rewrite short CCE/OSCE case narratives and attach real exam material (needs AI credit).
+- Template rewrite (add-only): run5 added 454 validated updates; run6 added 12 more; resumed run7 added 8 (original fields preserved, served bytes match, 11 tests passed). Remaining 22: 21 generation errors and 1 held for too few differential rows. Increased output allowance did not resolve the errors; do not repeat the same retry approach. Completed sheets must not be rewritten.
+- History: add detailed topic-specific history questions (with why) into the history section of each sheet (owner 13 Dec 2026).
+- KFP: put the full-length cases into the KFP practice bank so no case shows a one-line stem (owner 13 Dec 2026).
+- [ ] Step 11 Clinical Decision Matrix (5 coloured groups × 5 columns, owner upload 14 Dec) — needs AI writing credit for per-row columns; background sheet run stopped (exit 3).
 
-Current request (6 Dec): complete Chapter 66, search suggestions, existing picture layout fixes (not food plate), Genetics 50 guides + core topics + testing article, downloadable supplied templates; Aesthetic Medicine remains on hold.
-New request: editor picture upload with automatic chapter/slot matching and a reviewable match before attachment.
+## Open (14 Dec 2026)
+- Done 14 Dec: owner genetics chapter (12 Dec upload) in full at /guide/genetics-gp-chapter, tables rebuilt, every word kept; consultation/Step 11 uploads kept word for word in docs/.
+- Done 14 Dec: imaging pathways guide, bulk picture uploader on /owner, sheet picture spaces limited to Examination/Investigations + owner plate, 13 open-licence dislocation X-rays.
+- Build new presentations (owner 14 Dec) — needs AI writing credit for new sheets.
+- Still open: eye signs 045–049 (no pictures supplied), college topic gap questions.
+- Pull open-licence (public domain / CC-BY) pictures to illustrate sheets, guides and exam material, with source and licence noted.
+- Dislocation pictures (shoulder, knee, hip, ankle) and exam look-alikes from open-licence sources — Wikimedia rate-limited the sandbox on 14 Dec; retry.
+- Done 14 Dec: shingles/HZO pictures in atlas + 3 picture MCQs and a KFP; step bands taller/bold; station checklists as bullet points.
+- Add eye signs 045–049 to Signs; Candidate/Examiner views for CCE, StAMPS, CBD, PESCI.
+- Step colour bands, coloured headings; picture-space consolidation; bulk uploader; college topic gap fill; imaging pathways guide.
+- Step 11 matrix, full-text sheet run, exam explanations — need AI writing credit.
+- Owner 14 Dec: internal error report on /guide/clinical-picture-atlas — investigate.
+- Owner 14 Dec: every page needs a 'Back to chapter' button (not 'Back to Book').
+- Owner 14 Dec: real patient photos with visible eyes need black eye bars (Atlas and plates).
+- Owner 14 Dec: no more credit-using writing until owner says; recover lost batch-3 sheets at no cost.
+- Open-licence pictures for sheets and articles, scaled down to fit (owner 15 Dec)
+- Show one sample sheet with an open-licence picture before writing more sheets (owner 15 Dec)
+- Step 11 five groups on every clinical sheet (built from existing data, no credit) — done 15 Dec
 
-New request: disable Select All and right-click on reading content while keeping editing fields usable.
-- [done] Every index topic shows coloured key words (owner 6 Dec)
 
-Active approved request: comprehensive Genetics rewrite (50 consultations, 18 core topics and testing directory), preserve available original text; owner-only Edit/Delete on Genetics sheets; genes/test names in condition consultations; Delete/Restore top/bottom and Book/Guides curation for built content. Verify preview and role rules; do not publish.
-New request: owner-only Delete/Restore for every atlas picture; enlarge imaging pictures for clear viewing, preserve originals/access/routes.
-Current request (8 Dec): EMQs allow up to 16 options with 8–12 matches; KFPs require ticking 2–6 answers according to each case, with consistent instructions and scoring.
-Current request (8 Dec): major KFP overhaul — move practice KFPs into the main KFP bank and keep one consolidated practice experience.
+- OSCE/CCE naming: replace ISCE/VCE wording (done 15 Dec)
+
+- AMC unusual, AMC common, CCFP 105, PLAB, MCCQE, NZREX topics in MCQ/EMQ/KFP/OSCE/CCE (plan 15 Dec)
+
+- Medical statistics chapter (Evidence-Based Medicine) + MCQs/EMQs from the uploaded "Crash Course: Medical Research, Audit and Teaching" PDF (project uploads) — on hold until owner asks
+
+## Source books for exam items (on hold until owner asks; files in project uploads)
+Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only, reworded in own words with named patients, no sources shown, no copied stems/options, original stations never replaced, same quality gates.
+- Modbury_ED_Clinical_Guidelines_July_2010.pdf
+- AMC_Clinical_Exam_Stations_List_387_Practice_Stations-3.pdf
+- 478944555-Handbook-of-Multiple-Choice-Questions.pdf
+- dokumen.pub_crash-course-medical-research-audit-and-teaching-…-2.pdf
+- dokumen.pub_crash-course-1000-sbas-and-emqs-for-medical-finals-2.pdf
+- clinical-medicine-3nbsped-9780198812968-0198812965_compress-4.pdf
+- oxford-assess-and-progress-clinical-specialties-4nbsped-…_compress_1-3.pdf
+- oxford-assess-and-progress-clinical-surgery-9780199696420_compress-3.pdf
+- Patient-group variant rows (age, sex, ethnicity, migrant/traveller, occupation/activity) on clinical sheets — writing in background
+
+## Book-based exam items (owner 15 Dec 2026)
+- Crash Course SBAs/EMQs, Crash Course research, Oxford Assess (specialties, surgery): new narratives and names, shuffled options, matched to AMC / GMC (PLAB) / MCCQE (nac) topics — in progress
+- [x] Owner/editor search for flagged MCQs, EMQs, KFPs (/exam-review)
+- [ ] PRIORITY: finish 22 remaining presentation updates and 22 missing presentations (missing-sheet drafts still running at /tmp/presentation-resume). Seven existing drafts fail import validation and remain excluded; the missing-sheet run skips them to avoid repeat charges. Run7's 8 validated updates are merged; save missing-sheet drafts after completion. Exam-writing runs remain paused while presentations take priority.
+- 15 Dec: 9 of 22 updated in parts (P1829, P1832, P2039, P2042, P2046, P2057, P2141, P244, P1675). 12 blocked by the writer’s content filter (assault/abuse topics), P2369 held for too few differential rows; owner chose to keep the 12 original (keepOriginal.ts).
+- 15 Dec: 12 failed sheets keep original body + new top; failed top falls back to original (SafeTop).
+
+## Exam Studio quality upgrade (owner 15 Dec 2026)
+- [x] Batch 1: exam profiles, verified timings, tag-only bank membership, full-item dedup, six-format review flags and 1,846 unique repaired items (+ EMQ-00655 follow-up), with change log and tests.
+- [x] Follow-up: 251 unique items improved (207 authored MCQ note sets restored, selection limits aligned to written KFP answers, remaining index wording stripped; four also had first-batch repairs); 2,094 unique items changed across the logged batches. Scratch rebuild preserved all 8,572 shared MCQ keys and choice sets.
+- [x] Verified RACGP AKT (150 items/240 minutes) and RCGP AKT (160/160) from official pages; CCE, SCA and StAMPS timing/domain mapping checked on screen as owner. FACRRM MCQ length remains unverified.
+- [x] Player now distinguishes CCE discussion/encounter, maps SCA to three practice-feedback domains, expands structured observable-behaviour guides and conceals marking in candidate mode. Original source station text is unchanged.
+- [x] Third batch (15 Dec): all 81 structural flags cleared (0 broken in six formats). 23 MCQ choice sets evened + 2 Exam Bank MCQs restored/explained (manual-fixes.json), 10 original EMQ sets given stage sentences (overlay), 22 StAMPS instruction lines and 42 reading-time sentences removed, 24 original StAMPS rows given three viva questions (overlay). Full-length original KFP cases (kfp-original-rewrite.json, deleted by an earlier import) restored; importer now keeps it. All wording authored at development time, pending expert review.
+- [ ] Apply difficulty targets only after items are calibrated; current levels remain bank labels, not an official blueprint.
+- [x] Owner 15 Dec: focused responsive redesign of the home page and shared navigation (clear hierarchy, teal/navy accents, consistent cards, prominent existing search, links to clinical sheets, Exam Studio, GP aids; keyboard focus and mobile menu; no invented statistics; routes, content and permissions unchanged; do not publish).

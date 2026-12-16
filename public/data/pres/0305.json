@@ -407,6 +407,34 @@
   {
    "group": "Perimenopausal Women",
    "advice": "Concentration loss ('brain fog') is a core symptom; trial MHT if indicated by other symptoms."
+  },
+  {
+   "group": "Children",
+   "advice": "Assess attention across home and school, using developmental history and input from caregivers and teachers; consider sleep, learning difficulties, hearing or vision problems, and psychosocial stress. Involve the child in decisions and obtain appropriate parent or guardian consent."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Ask privately about sleep, school stress, substance use, mood and self-harm, as well as longstanding attention difficulties. Explain confidentiality and its safety limits, and assess the young person's capacity to consent."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care, including involvement of an Aboriginal health worker or local Aboriginal Community Controlled Health Service if the patient wishes. Consider social and cultural context and use cognitive assessments appropriate to the patient's language and background."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter rather than relying on family, particularly when discussing mental health or trauma. Consider sleep disruption, settlement stress and prior trauma, and interpret cognitive testing cautiously when language or education may affect results."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider telehealth and local services for assessment and follow-up, while checking privacy, connectivity and access to investigations. Arrange urgent local assessment for acute confusion or new neurological symptoms."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about the person's usual cognitive and communication abilities and what has changed, using accessible communication and reasonable adjustments. Seek collateral history with consent and check for pain, sleep problems, medication effects or unmet support needs."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and ask about confidentiality, sleep, mood and experiences of discrimination without assuming identity is the cause of concentration difficulties. Consider whether concerns about privacy or discrimination are barriers to care."
   }
  ],
  "patientEducation": [
@@ -521,9 +549,14 @@
    {
     "sign": "Conjunctival pallor",
     "suggests": "Anaemia",
-    "sn": "Sn 17%",
-    "sp": "Sp 98%",
-    "lr": "LR+ 8.5"
+    "lr": "LR+ 4.49; LR− 0.61",
+    "legacyAccuracy": {
+     "sn": "Sn 17%",
+     "sp": "Sp 98%",
+     "lr": "LR+ 8.5"
+    },
+    "source": "https://pubmed.ncbi.nlm.nih.gov/9051559/",
+    "context": "Severe anaemia, Hb ≤90 g/L, adult inpatients (Sheth, 1997)"
    },
    {
     "sign": "Large neck circumference (>43cm M, >40cm F)",
@@ -715,6 +748,431 @@
    "topic": "ADHD Medication Diversion",
    "ask": "Have you ever tried someone else's stimulant medication to help you focus?",
    "why": "Identifies pre-existing self-medication patterns or potential substance seeking."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the concentration difficulty begin? Was it sudden or gradual, and is it stable, fluctuating or worsening?",
+    "why": "Acute change suggests an urgent cause; progressive change warrants cognitive assessment."
+   },
+   {
+    "area": "Character",
+    "q": "Do you lose track of conversations, forget instructions, make errors, misplace things or struggle to organise tasks?",
+    "why": "Clarifies the affected cognitive functions."
+   },
+   {
+    "area": "Context and triggers",
+    "q": "Does it happen at home and work or only during particular tasks, stressful situations or times of day?",
+    "why": "Identifies context, fatigue and potentially modifiable triggers."
+   },
+   {
+    "area": "Development",
+    "q": "Were attention or organisational problems present before age 12, including at school and at home? Are reports or someone who knew you then available?",
+    "why": "Childhood onset and impairment across settings support an ADHD assessment."
+   },
+   {
+    "area": "Sleep",
+    "q": "How long do you sleep, how often do you wake, and do you snore, gasp or fall asleep unintentionally during the day?",
+    "why": "Distinguishes insufficient sleep or insomnia from possible sleep apnoea."
+   },
+   {
+    "area": "Mood and anxiety",
+    "q": "Over the past few weeks, have you felt persistently low, lost interest, or found worry difficult to control?",
+    "why": "Depression and anxiety can impair attention."
+   },
+   {
+    "area": "Safety",
+    "q": "Have you had thoughts of ending your life or harming yourself? If so, do you have a plan, intent or access to means?",
+    "why": "Identifies immediate mental health risk."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Have you had sudden confusion, weakness, speech or vision changes, seizures, or a new progressive headache with vomiting?",
+    "why": "Identifies possible stroke, delirium or intracranial disease."
+   },
+   {
+    "area": "Function and collateral",
+    "q": "Has this affected work, study, driving, medicines, finances or cooking? Has anyone close to you noticed a change?",
+    "why": "Establishes impairment and the need for collateral history with consent."
+   },
+   {
+    "area": "Medicines and substances",
+    "q": "What prescribed medicines, sleep aids, antihistamines and supplements do you take? How much alcohol, cannabis or other drugs do you use?",
+    "why": "Identifies sedating exposures, substance use and withdrawal risk."
+   },
+   {
+    "area": "Anaemia and nutrition",
+    "q": "Have you had breathlessness, pica, heavy periods, bowel bleeding, dietary restriction or previous stomach or bowel surgery?",
+    "why": "Identifies iron or vitamin deficiency and possible causes."
+   },
+   {
+    "area": "Endocrine and menstrual history",
+    "q": "Have you noticed cold intolerance, constipation, weight change, irregular periods, hot flushes or night sweats?",
+    "why": "Explores hypothyroidism and perimenopausal symptoms."
+   },
+   {
+    "area": "Post-exertional symptoms",
+    "q": "Does physical or mental exertion cause a delayed worsening of symptoms, and how long does recovery take?",
+    "why": "Post-exertional malaise is a key clue to ME/CFS."
+   },
+   {
+    "area": "Exposures",
+    "q": "Do your work or hobbies involve lead, old paint, batteries, metal fumes or other potentially toxic metals?",
+    "why": "Directs testing for heavy-metal exposure."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Did the difficulty start suddenly or fluctuate over hours?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Delirium or another acute neurological or metabolic illness",
+      "why": "Acute change needs urgent assessment rather than routine ADHD screening."
+     }
+    ]
+   },
+   {
+    "q": "Were similar symptoms present before age 12 and in more than one setting?",
+    "answers": [
+     {
+      "answer": "Yes, with ongoing impairment",
+      "pointsTo": "ADHD",
+      "why": "A developmental, cross-setting pattern supports formal assessment."
+     }
+    ]
+   },
+   {
+    "q": "Do you snore loudly, have witnessed breathing pauses or daytime sleepiness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Obstructive sleep apnoea",
+      "why": "Sleep-disordered breathing can impair daytime attention."
+     }
+    ]
+   },
+   {
+    "q": "Have you lost interest or felt persistently low?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Major depressive disorder",
+      "why": "Anhedonia or low mood with functional change warrants assessment, including suicide risk."
+     }
+    ]
+   },
+   {
+    "q": "Are periods changing along with hot flushes or night sweats?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Perimenopause",
+      "why": "The menstrual and vasomotor pattern supports a clinical diagnosis."
+     }
+    ]
+   },
+   {
+    "q": "Is there progressive loss of independence or concern from someone close to you?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Major neurocognitive disorder",
+      "why": "Progressive functional decline warrants cognitive and medical assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC and ferritin",
+    "why": "Assess suspected anaemia or iron deficiency, particularly with bleeding or dietary risk.",
+    "positive": "Low haemoglobin with low ferritin supports iron deficiency anaemia; ferritin can be elevated by inflammation.",
+    "changes": "Replace iron and investigate the source of deficiency or bleeding."
+   },
+   {
+    "test": "TSH and free T4 if TSH abnormal",
+    "why": "Assess possible thyroid dysfunction.",
+    "positive": "Elevated TSH with low free T4 supports primary hypothyroidism.",
+    "changes": "Consider levothyroxine and monitor TSH."
+   },
+   {
+    "test": "Vitamin B12 and folate",
+    "why": "Consider with neuropathy, macrocytosis, dietary restriction or malabsorption.",
+    "positive": "Low B12 or folate supports the corresponding deficiency; equivocal results may need further assessment.",
+    "changes": "Replace the deficient vitamin and investigate the cause; assess B12 before giving folate alone."
+   },
+   {
+    "test": "UEC, calcium, liver function and glucose or HbA1c",
+    "why": "Select according to symptoms, examination and risk for metabolic disease.",
+    "positive": "A relevant electrolyte, calcium, liver or glucose abnormality may identify a contributor.",
+    "changes": "Treat the abnormality and reassess cognition."
+   },
+   {
+    "test": "Sleep study",
+    "why": "Assess suspected obstructive sleep apnoea based on symptoms and risk, not an Epworth score alone.",
+    "positive": "Recurrent obstructive respiratory events on an appropriate sleep study.",
+    "changes": "Guide sleep specialist management and consideration of CPAP."
+   },
+   {
+    "test": "Cognitive assessment with collateral history",
+    "why": "Objectively assess suspected acquired decline using a tool appropriate to language, education and culture.",
+    "positive": "Impairment from the person's previous baseline supports further assessment but is not diagnostic of dementia by itself.",
+    "changes": "Assess daily function, reversible contributors, safety and need for specialist referral."
+   },
+   {
+    "test": "Brain MRI or CT",
+    "why": "Consider for suspected dementia and its alternative causes; urgent imaging is indicated for acute focal deficits or concerning progressive neurological symptoms.",
+    "positive": "A mass, vascular injury or relevant pattern of atrophy may support a cause.",
+    "changes": "Urgent emergency or specialist management for an acute lesion; otherwise guide the cognitive workup."
+   },
+   {
+    "test": "Blood lead level",
+    "why": "Only when exposure history or clinical findings suggest lead toxicity.",
+    "positive": "Elevated blood lead level indicates exposure.",
+    "changes": "Remove exposure and seek occupational or toxicology advice."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Major depressive disorder",
+    "features": "Persistent low mood or loss of interest, reduced energy and impaired concentration.",
+    "discriminator": "Symptoms represent a change from baseline and affect daily function.",
+    "tests": "Clinical diagnosis; PHQ-9 can support severity monitoring, alongside direct suicide risk assessment.",
+    "expected": "Depressive symptoms and impairment on clinical assessment; PHQ-9 may be elevated.",
+    "management": "Offer psychological therapy; for an appropriate adult, sertraline 50 mg orally daily is one option.",
+    "disposition": "Review within 1–2 weeks after starting medication; urgent mental health assessment or ED for imminent suicide risk."
+   },
+   {
+    "tier": "common",
+    "condition": "Generalised anxiety disorder",
+    "features": "Excessive, difficult-to-control worry across multiple domains, restlessness and muscle tension.",
+    "discriminator": "Attention is disrupted by pervasive worry rather than isolated task-related distractibility.",
+    "tests": "Clinical diagnosis; GAD-7 may help monitor symptoms.",
+    "expected": "Persistent excessive worry and associated impairment; GAD-7 may be elevated.",
+    "management": "Offer CBT; consider sertraline 50 mg orally daily when medication is appropriate.",
+    "disposition": "GP review within 1–2 weeks after starting medication; refer to psychology or psychiatry if complex or persistent."
+   },
+   {
+    "tier": "common",
+    "condition": "Insomnia disorder",
+    "features": "Difficulty initiating or maintaining sleep despite adequate opportunity, with daytime impairment.",
+    "discriminator": "The patient reports a persistent sleep complaint linked to daytime symptoms.",
+    "tests": "Clinical diagnosis – no routine investigations required; a sleep diary can clarify the pattern.",
+    "expected": "Sleep diary shows difficulty sleeping with daytime consequences.",
+    "management": "Offer CBT for insomnia, a consistent wake time and individualised sleep strategies.",
+    "disposition": "GP review in 2–4 weeks; consider sleep service referral if persistent or another sleep disorder is suspected."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Iron deficiency anaemia",
+    "features": "Fatigue, exertional breathlessness, pallor or pica; possible heavy menstrual or gastrointestinal blood loss.",
+    "discriminator": "Anaemia with depleted iron stores.",
+    "tests": "FBC and ferritin.",
+    "expected": "Low haemoglobin and low ferritin, often with microcytosis.",
+    "management": "Treat the cause and consider ferrous sulfate 325 mg orally daily or on alternate days if tolerated.",
+    "disposition": "GP review in 2–4 weeks for tolerance and response; urgently assess significant bleeding or symptomatic severe anaemia."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Primary hypothyroidism",
+    "features": "Cold intolerance, constipation, dry skin, fatigue and slowed thinking.",
+    "discriminator": "Elevated TSH with low free T4.",
+    "tests": "TSH and free T4.",
+    "expected": "High TSH and low free T4 in overt primary hypothyroidism.",
+    "management": "Start individualised levothyroxine replacement; separate from iron and calcium by at least 4 hours.",
+    "disposition": "GP review and TSH in 6–8 weeks after starting or changing the dose."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Perimenopause",
+    "features": "Changing menstrual pattern with hot flushes, night sweats and perceived cognitive difficulty.",
+    "discriminator": "Vasomotor and menstrual changes occurring together in the usual age range.",
+    "tests": "Clinical diagnosis – no routine investigations required in a typical presentation.",
+    "expected": "A consistent menstrual and vasomotor history.",
+    "management": "Discuss symptom management and menopausal hormone therapy if indicated and appropriate, including endometrial protection when the uterus is present.",
+    "disposition": "GP review in 2–3 months after treatment changes; refer for complex symptoms or treatment contraindications."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Attention deficit hyperactivity disorder",
+    "features": "Persistent inattention or hyperactivity-impulsivity with organisational difficulties and impairment.",
+    "discriminator": "Evidence of symptoms before age 12 and impairment in more than one setting.",
+    "tests": "Clinical developmental assessment with collateral history; ASRS is a screening aid, not diagnostic.",
+    "expected": "A consistent developmental history and current cross-setting impairment.",
+    "management": "Offer organisational supports and psychoeducation; medication requires an appropriately authorised prescriber.",
+    "disposition": "Routine referral for formal ADHD assessment; GP review while awaiting assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Obstructive sleep apnoea",
+    "features": "Loud snoring, witnessed apnoeas, unrefreshing sleep or daytime sleepiness.",
+    "discriminator": "Witnessed recurrent breathing pauses during sleep.",
+    "tests": "Appropriate sleep study.",
+    "expected": "Recurrent obstructive apnoeas or hypopnoeas.",
+    "management": "Discuss CPAP or other sleep-specialist-directed treatment and driving safety if sleepy.",
+    "disposition": "Refer to a sleep physician; expedited assessment if severe sleepiness or driving risk."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Vitamin B12 or folate deficiency",
+    "features": "Fatigue or cognitive difficulty; B12 deficiency may also cause paraesthesia, gait disturbance or loss of vibration sense.",
+    "discriminator": "Neurological signs particularly suggest B12 deficiency, even without anaemia.",
+    "tests": "FBC, B12 and folate; further testing if results are equivocal.",
+    "expected": "Low B12 or folate; macrocytosis may be present.",
+    "management": "Replace the identified deficiency and investigate its cause; do not treat with folate alone until B12 deficiency is assessed.",
+    "disposition": "GP review within 1–2 weeks; prompt specialist advice for neurological deficits."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Myalgic encephalomyelitis/chronic fatigue syndrome",
+    "features": "Substantial activity-related fatigue, unrefreshing sleep and cognitive difficulty.",
+    "discriminator": "Post-exertional malaise: delayed worsening after physical or mental exertion.",
+    "tests": "Clinical diagnosis after assessment for alternative causes; no single diagnostic test.",
+    "expected": "Characteristic symptom pattern and post-exertional malaise.",
+    "management": "Use individualised energy management and address sleep and symptoms; avoid fixed incremental exercise programs.",
+    "disposition": "GP review in 2–4 weeks; consider multidisciplinary or specialist input for significant disability or diagnostic uncertainty."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Alcohol or other substance use disorder",
+    "features": "Impaired control over use, continued use despite harm and possible withdrawal symptoms.",
+    "discriminator": "Concentration changes temporally related to use or withdrawal, with substance-related impairment.",
+    "tests": "Clinical diagnosis; AUDIT-C can screen alcohol use.",
+    "expected": "A substance-use history meeting clinical diagnostic criteria; AUDIT-C may be positive for risky drinking.",
+    "management": "Use non-judgemental brief intervention and agree on treatment goals; assess withdrawal risk before reduction.",
+    "disposition": "GP review within 1–2 weeks and offer alcohol and other drug referral; ED for severe withdrawal, intoxication or overdose."
+   },
+   {
+    "tier": "rare",
+    "condition": "Major neurocognitive disorder",
+    "features": "Acquired cognitive decline interfering with independence; early-onset disease occurs before age 65.",
+    "discriminator": "Alzheimer-pattern disease often begins with memory loss; frontotemporal disease may begin with behaviour or language change; vascular disease may follow vascular events.",
+    "tests": "Collateral history, appropriate cognitive assessment, targeted blood tests and brain MRI or CT.",
+    "expected": "Objective decline with functional impairment; imaging may show relevant atrophy or vascular injury but is not diagnostic alone.",
+    "management": "Assess driving and home safety, support the patient and carers, and manage the identified subtype and vascular risks.",
+    "disposition": "Refer to a memory service, geriatrician or neurologist; expedite referral for young-onset or rapidly progressive decline."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Brain tumour",
+    "features": "Progressive cognitive or personality change, seizures, focal deficits or worsening headache with vomiting.",
+    "discriminator": "Progressive focal neurological findings or a new seizure.",
+    "tests": "Brain MRI or CT.",
+    "expected": "Intracranial mass or other suspicious lesion.",
+    "management": "Arrange urgent imaging and specialist assessment; manage seizures and raised intracranial pressure in hospital.",
+    "disposition": "ED immediately for new seizure, focal deficit, reduced consciousness or severe progressive headache with vomiting; otherwise urgent neurological assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Multiple sclerosis",
+    "features": "Episodes of neurological symptoms such as painful monocular visual loss, sensory loss or weakness, sometimes with cognitive symptoms.",
+    "discriminator": "Neurological episodes suggest lesions separated in time and location.",
+    "tests": "Neurological assessment and MRI brain or spinal cord; specialist-directed cerebrospinal fluid testing when indicated.",
+    "expected": "Characteristic demyelinating lesions on MRI; cerebrospinal fluid may contain oligoclonal bands.",
+    "management": "Neurologist-directed relapse and disease-modifying treatment; rehabilitation for functional impairment.",
+    "disposition": "Refer to neurology; urgent assessment for new visual loss, weakness or rapidly progressive symptoms."
+   },
+   {
+    "tier": "rare",
+    "condition": "Chronic heavy-metal poisoning",
+    "features": "Cognitive symptoms with a relevant occupational, environmental or hobby exposure; lead may also cause abdominal pain or neuropathy.",
+    "discriminator": "A credible exposure history directs testing for the specific metal.",
+    "tests": "Exposure-specific testing, such as blood lead level for suspected lead exposure.",
+    "expected": "Elevated concentration of the implicated metal in the appropriate specimen.",
+    "management": "Stop the exposure and seek toxicology advice; chelation is specialist-directed when indicated.",
+    "disposition": "Prompt occupational medicine or toxicology advice; ED for significant acute toxicity or severe neurological symptoms."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "sertraline",
+    "dose": "50 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Individualised; assess response and ongoing need",
+    "adverse": "Nausea, diarrhoea, sleep disturbance and sexual dysfunction; early agitation can occur.",
+    "contraindications": "Concurrent monoamine oxidase inhibitor use; hypersensitivity.",
+    "monitoring": "Review mood, suicidality and adverse effects within 1–2 weeks; consider sodium monitoring in patients at risk of hyponatraemia.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "ferrous sulfate",
+    "dose": "325 mg containing approximately 105 mg elemental iron",
+    "route": "oral",
+    "frequency": "daily or on alternate days",
+    "duration": "Individualised until anaemia is corrected and iron stores are replenished",
+    "adverse": "Nausea, constipation and dark stools.",
+    "contraindications": "Iron overload or hypersensitivity.",
+    "monitoring": "Check haemoglobin response and ferritin; assess tolerance and investigate the cause of deficiency.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for sudden confusion, new facial droop, weakness or speech difficulty, seizure, collapse, or reduced consciousness.",
+    "Call 000 for immediate danger from suicidal intent or overdose; do not leave the person alone.",
+    "Attend ED urgently for severe or progressive headache with vomiting, new focal neurological symptoms, or severe alcohol withdrawal."
+   ],
+   "amber": [
+    "Seek prompt assessment for rapidly worsening memory, new personality change, unsafe driving or medication errors.",
+    "Contact the GP promptly for marked agitation, worsening mood or new suicidal thoughts after starting an antidepressant.",
+    "Do not drive while excessively sleepy; arrange prompt review."
+   ],
+   "green": [
+    "Keep the planned review to discuss results, functional impact and response to treatment.",
+    "Use a sleep diary and practical reminders; bring a support person or collateral history if desired.",
+    "Seek earlier review if symptoms persist, worsen or interfere with daily activities."
+   ]
+  },
+  "pearls": [
+   "Concentration difficulty is a symptom; more than one contributor can coexist.",
+   "ASRS is a screening tool, not an ADHD diagnosis. Adult assessment requires developmental history and impairment across settings.",
+   "Epworth scores alone neither diagnose nor exclude sleep apnoea.",
+   "Cognitive test scores require interpretation in the context of language, education, culture and baseline function.",
+   "Select investigations to match the presentation; vitamin D is not a routine test for concentration difficulty.",
+   "Use neuroimaging when assessing suspected dementia or concerning neurological features, not only for acute onset.",
+   "The existing sheet contains drug-brand and PBS claims that should be checked against current Australian prescribing references before use."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Adult woman",
+   "ddx": "Iron Deficiency Anaemia",
+   "clue": "Heavy menstrual bleeding or pregnancy increases suspicion; check full blood count and ferritin.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Iron Deficiency Anaemia, Major Depressive Disorder",
+   "clue": "Ask about mood, sleep and thoughts of self-harm or harm to the baby; assess urgently if safety concerns are present.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Perimenopause/post-menopause",
+   "ddx": "Menopause / Perimenopause, Inadequate Sleep Hygiene / Insomnia",
+   "clue": "Ask about vasomotor symptoms, menstrual changes and sleep disruption.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Early-onset Alzheimer's or Vascular Dementia, Frontotemporal Dementia",
+   "clue": "Ask about progressive functional or personality changes and assess cognition; acute confusion needs urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Occupation with heavy metal exposure",
+   "ddx": "Chronic Heavy Metal Poisoning",
+   "clue": "Ask about mining, metalwork or lead exposure; consider targeted blood lead testing when exposure is plausible.",
+   "kind": "age-sex"
   }
  ]
 }

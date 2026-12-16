@@ -455,6 +455,30 @@
   {
    "group": "Mental health or substance use disorder",
    "advice": "Consider trauma-informed care, suicide risk assessment, withdrawal management and supervised dispensing if any medicine with overdose or diversion risk is involved."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Discuss the medicine request with the parent or carer, explaining risks specific to the infant's age, weight and clinical condition. Assess an unwell infant promptly and seek paediatric advice when the need for treatment is uncertain."
+  },
+  {
+   "group": "Children",
+   "advice": "Assess the child's condition and the medicine's suitability for their age and weight, and involve the child in decisions according to their maturity. Explain the safety concerns to the child and parent or carer, and offer an appropriate alternative or review plan."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter and explore the patient's understanding of the requested medicine, including any use or prescribing overseas. Explain the safety concerns and agreed plan in their preferred language."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider limited access to alternative treatments, monitoring and specialist advice when agreeing on a safe plan. Arrange feasible follow-up, including telehealth or local pharmacy support where appropriate."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and supported decision-making to explain the risks and alternatives; do not assume the person lacks capacity. With their consent, involve a support person or substitute decision-maker as appropriate."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Discuss the request respectfully without making assumptions about identity, relationships or treatment goals. If a requested medicine relates to gender-affirming care, explain the specific safety concern, support continuity of care and offer an appropriate referral if needed."
   }
  ],
  "patientEducation": [
@@ -851,5 +875,185 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify",
+    "ask": "What are you requesting, and what outcome are you hoping for?"
+   },
+   {
+    "step": "Explain",
+    "ask": "May I explain the specific safety concern and hear what you think?"
+   },
+   {
+    "step": "Agree",
+    "ask": "What support and follow-up would make the plan workable for you?"
+   }
+  ],
+  "issues": [
+   {
+    "issue": "The requested prescription is considered unsafe",
+    "need": "A clear, respectful explanation without blame",
+    "solution": "Explain the specific concern, decline if necessary and agree on a practical next step."
+   },
+   {
+    "issue": "Disagreement or loss of trust",
+    "need": "A meaningful role in decisions",
+    "solution": "Listen to the patient’s priorities, discuss acceptable options and offer a second opinion when helpful."
+   },
+   {
+    "issue": "Existing supply may be ending",
+    "need": "Continuity and a timely plan",
+    "solution": "Establish the urgency and arrange prompt clinical review rather than advising an abrupt change."
+   },
+   {
+    "issue": "Pressure, communication barriers or suspected impaired capacity",
+    "need": "Private, accessible and supported decision-making",
+    "solution": "Offer a qualified interpreter or support person, speak privately and assess capacity only when there is reason to question it."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Practise safely and communicate",
+    "detail": "Explain the decision and its reasons, involve the patient in planning and arrange appropriate follow-up.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Keep accurate records",
+    "detail": "Record the request, relevant discussion, reasons for the decision, agreed plan and follow-up.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Protect privacy",
+    "detail": "Share information with other providers with consent or another lawful basis, and limit disclosure to what is appropriate.",
+    "source": "Office of the Australian Information Commissioner, Australian Privacy Principles"
+   },
+   {
+    "duty": "Meet applicable prescribing requirements",
+    "detail": "Check current state or territory requirements, including any relevant authorisation and monitoring obligations.",
+    "source": "Relevant state or territory health department medicines and poisons requirements"
+   }
+  ],
+  "sampleWording": [
+   "I can see why you are asking. My concern is that this request could cause harm because of your circumstances.",
+   "I cannot provide that prescription today, but I do want to help with the problem you are trying to address.",
+   "What worries you most about not receiving it today? Let us agree on the next step and when we will review it."
+  ],
+  "documents": [
+   "Consultation record of the request, discussion, decision and follow-up",
+   "Written plan in the patient’s preferred format",
+   "Relevant prior prescribing information, with consent where required",
+   "Referral or second-opinion request if agreed"
+  ],
+  "actions": [
+   {
+    "action": "Clarify the request, explain the safety concern and agree on a plan.",
+    "who": "GP and patient",
+    "when": "During the consultation"
+   },
+   {
+    "action": "Arrange timely clinical review if continuity or safety is uncertain.",
+    "who": "GP",
+    "when": "According to urgency; the same day if immediate harm is a concern"
+   },
+   {
+    "action": "Coordinate with the usual prescriber or pharmacist and consider a second opinion.",
+    "who": "GP, with patient involvement",
+    "when": "As soon as needed"
+   },
+   {
+    "action": "Document the decision and provide the patient with the agreed follow-up arrangements.",
+    "who": "GP",
+    "when": "Before the consultation ends"
+   },
+   {
+    "action": "Have the clinical content of the existing sheet independently reviewed before use; its sources are marked unverified.",
+    "who": "Clinical editor",
+    "when": "Before publication"
+   }
+  ],
+  "switchToClinical": [
+   "Immediate concern about overdose, poisoning, severe adverse reaction or imminent harm to self or others: arrange emergency help; call 000 if immediate danger.",
+   "Possible withdrawal or interruption of an established prescription: arrange prompt clinical assessment.",
+   "New confusion, possible impaired decision-making capacity or inability to remain safe: arrange urgent clinical assessment."
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What exactly are you asking for today, and is this a new request, continuation or replacement?",
+    "why": "Clarifies the decision needed."
+   },
+   {
+    "area": "Goal",
+    "q": "What are you hoping the requested treatment will help you achieve?",
+    "why": "Identifies the underlying need."
+   },
+   {
+    "area": "Timing",
+    "q": "What prompted the request now, and is there a deadline or a supply running out?",
+    "why": "Establishes urgency and context."
+   },
+   {
+    "area": "Previous care",
+    "q": "Who has provided or recommended it before, and what was the plan at that time?",
+    "why": "Supports continuity and verification."
+   },
+   {
+    "area": "Experience",
+    "q": "What was helpful or unhelpful about it when you used it previously?",
+    "why": "Explores the patient’s perspective."
+   },
+   {
+    "area": "Other approaches",
+    "q": "What other approaches have you tried or been offered, and why did they not meet your needs?",
+    "why": "Avoids repeating unsuitable options."
+   },
+   {
+    "area": "Expectations",
+    "q": "What do you understand about the expected benefits and possible risks?",
+    "why": "Identifies information needs."
+   },
+   {
+    "area": "Consequences",
+    "q": "What concerns you most if the request cannot be met today?",
+    "why": "Uncovers practical and safety concerns."
+   },
+   {
+    "area": "Other exposures",
+    "q": "Are there other prescribed or non-prescribed products or substances you think we should know about when discussing safety?",
+    "why": "Identifies relevant exposures without assumptions."
+   },
+   {
+    "area": "External pressure",
+    "q": "Is anyone else influencing this request, or would you prefer to discuss it privately?",
+    "why": "Provides an opportunity to disclose coercion."
+   },
+   {
+    "area": "Impact",
+    "q": "How is the situation affecting your daily life, work, caring responsibilities or access to care?",
+    "why": "Helps make the plan practical."
+   },
+   {
+    "area": "Communication",
+    "q": "Would an interpreter, accessible information or a trusted support person help you participate?",
+    "why": "Supports informed discussion."
+   },
+   {
+    "area": "Options",
+    "q": "What alternatives or supports would you be willing to consider while we work on the problem?",
+    "why": "Enables a mutually acceptable plan."
+   },
+   {
+    "area": "Follow-up",
+    "q": "Who is your usual clinician or pharmacy, and what follow-up can you realistically attend?",
+    "why": "Supports coordination and continuity."
+   }
+  ]
  }
 }

@@ -339,6 +339,34 @@
   {
    "group": "Rural/Remote",
    "advice": "Utilize PATS (Patient Assistance Transport Scheme) and Telehealth for second opinion consults with metropolitan centres."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Arrange a timely second opinion through a paediatric oncology service, with review of pathology, imaging and any possible inherited cancer predisposition. Involve parents or legal guardians in decisions and avoid delaying urgent treatment while awaiting review."
+  },
+  {
+   "group": "Children",
+   "advice": "Refer to a paediatric oncology service for a second opinion and obtain relevant pathology and treatment records. Involve the child in discussions in an age-appropriate way, alongside their parents or legal guardians."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer a second opinion through an adolescent and young adult cancer service where available, including discussion of fertility preservation before treatment. Provide confidential time and assess the young person’s capacity to consent; involve family according to their wishes and legal requirements."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Arrange prompt multidisciplinary advice from oncology and obstetric specialists about treatment timing and maternal and fetal risks. Review whether proposed medicines are compatible with breastfeeding before treatment begins."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter for discussions about diagnosis, prognosis and treatment options rather than relying on family members. Help obtain and, where needed, translate overseas records, and check eligibility for services and assistance with costs."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about accessible communication, appointment and transport needs, and offer a support person chosen by the patient. Do not assume impaired decision-making capacity; provide supported decision-making and involve a legally authorised substitute decision-maker only when required."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient’s name and pronouns, ask who they want involved in decisions, and offer an affirming second-opinion service. Discuss fertility and treatment effects on sexual function or gender-affirming care where relevant."
   }
  ],
  "patientEducation": [
@@ -562,5 +590,392 @@
    "ask": "\"How much alcohol are you drinking to cope with the stress?\"",
    "reason": "Increases risk of hepatotoxicity and interactions with pain medications."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Children and adolescents",
+   "ddx": "Rare tumour subtype requiring specialist consultation",
+   "clue": "Seek timely paediatric or adolescent and young adult oncology review; discuss fertility preservation before gonadotoxic treatment when relevant.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural or remote",
+   "ddx": "Poor communication/rapport with the primary oncologist",
+   "clue": "Offer telehealth and assess travel barriers; check the relevant state or territory patient travel assistance scheme.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrants or refugees needing an interpreter",
+   "ddx": "Misunderstanding of prognosis or therapeutic intent",
+   "clue": "Offer a qualified interpreter and obtain or translate overseas pathology and treatment records where possible.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What would you most like a second opinion to clarify?",
+    "answers": [
+     {
+      "answer": "I felt rushed or unheard.",
+      "pointsTo": "Poor communication/rapport with the primary oncologist",
+      "why": "The information and relationship may need repair."
+     },
+     {
+      "answer": "I am unsure whether treatment can cure the cancer.",
+      "pointsTo": "Misunderstanding of prognosis or therapeutic intent",
+      "why": "Treatment intent changes how benefits and burdens are weighed."
+     },
+     {
+      "answer": "I want access to a clinical trial.",
+      "pointsTo": "Clinical trial access",
+      "why": "Eligibility depends on tumour, stage, prior treatment and trial criteria."
+     },
+     {
+      "answer": "My family and I disagree about treatment.",
+      "pointsTo": "Family conflict about treatment intensity",
+      "why": "The patient’s own preferences and decision-making capacity remain central."
+     },
+     {
+      "answer": "I cannot afford the proposed care or travel.",
+      "pointsTo": "Financial toxicity",
+      "why": "Public options, travel assistance and written estimates may help."
+     }
+    ]
+   },
+   {
+    "q": "Are you considering supplements or a treatment outside the oncology plan?",
+    "answers": [
+     {
+      "answer": "Yes, or I am thinking of stopping treatment for one.",
+      "pointsTo": "Complementary or non-evidence-based treatment",
+      "why": "Check the product and interactions without judging; discuss evidence and risks before treatment changes."
+     }
+    ]
+   },
+   {
+    "q": "Have fatigue or thinking problems made the decision harder?",
+    "answers": [
+     {
+      "answer": "I feel hopeless or have lost interest.",
+      "pointsTo": "Depression",
+      "why": "Mood symptoms may be treatable and require direct suicide-risk assessment."
+     },
+     {
+      "answer": "I have cold intolerance or constipation after neck radiotherapy or immunotherapy.",
+      "pointsTo": "Hypothyroidism",
+      "why": "TSH and free T4 can identify thyroid dysfunction."
+     },
+     {
+      "answer": "I am unusually breathless and pale.",
+      "pointsTo": "Anaemia",
+      "why": "An FBC can identify a potentially treatable contributor."
+     },
+     {
+      "answer": "My confusion developed rapidly with seizures or unusual behaviour.",
+      "pointsTo": "Paraneoplastic syndrome",
+      "why": "Urgent assessment is needed; also consider metabolic, medication-related and metastatic causes."
+     }
+    ]
+   },
+   {
+    "q": "Is there burning behind the breastbone after meals or when lying down?",
+    "answers": [
+     {
+      "answer": "Yes, with sour regurgitation.",
+      "pointsTo": "Gastro-oesophageal reflux",
+      "why": "Reflux may cause these symptoms, but chest pain or dysphagia needs appropriate assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Original pathology and specialist pathology review",
+    "why": "Confirm histology and relevant biomarkers when the diagnosis or subtype is uncertain.",
+    "positive": "A revised tumour subtype, primary site or biomarker result.",
+    "changes": "May alter staging, treatment selection and specialist MDT referral."
+   },
+   {
+    "test": "Review of existing staging imaging and reports",
+    "why": "Establish disease extent and timing; select further imaging for the cancer and clinical question.",
+    "positive": "Previously unrecognised progression or a site suspicious for metastasis.",
+    "changes": "May change treatment intent, biopsy site or urgency; suspicious findings may need confirmation."
+   },
+   {
+    "test": "Tumour-specific molecular testing",
+    "why": "Determine whether a validated biomarker supports targeted treatment or trial screening.",
+    "positive": "A relevant actionable alteration or other treatment-selection biomarker.",
+    "changes": "Specialist interpretation may open a treatment or trial option; testing is not universal."
+   },
+   {
+    "test": "FBC, renal function and liver function",
+    "why": "When clinically indicated, assess treatment complications and organ function for treatment planning.",
+    "positive": "Anaemia, neutropenia or impaired renal or liver function.",
+    "changes": "May prompt urgent assessment, treatment adjustment or a trial eligibility review."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Assess fatigue or cognitive slowing, particularly after checkpoint inhibitor therapy or neck irradiation.",
+    "positive": "Raised TSH with low free T4 in primary hypothyroidism.",
+    "changes": "Supports thyroid replacement and review of treatment-related toxicity."
+   },
+   {
+    "test": "Urgent MRI spine",
+    "why": "Suspected malignant spinal cord compression requires emergency imaging.",
+    "positive": "Tumour compressing the cord or cauda equina.",
+    "changes": "Urgent spinal oncology, surgical and radiotherapy decisions."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Poor communication/rapport with the primary oncologist",
+    "features": "Patient describes feeling unheard, rushed or unable to ask questions.",
+    "discriminator": "The concern centres on the consultation or relationship rather than a specific disputed result.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Patient identifies a specific communication gap.",
+    "management": "Validate the concern, use teach-back and, with consent, offer to relay questions to the treating team.",
+    "disposition": "Arrange a second opinion if requested; GP review within 1–2 weeks or before the treatment decision."
+   },
+   {
+    "tier": "common",
+    "condition": "Misunderstanding of prognosis or therapeutic intent",
+    "features": "Patient’s understanding of cure, recurrence prevention or symptom control differs from the documented plan.",
+    "discriminator": "Ask the patient to explain in their own words what treatment is intended to achieve.",
+    "tests": "Clinical diagnosis – no routine investigations required; review the oncology treatment plan.",
+    "expected": "A specific mismatch between patient understanding and documented treatment intent.",
+    "management": "Explain curative, adjuvant and palliative intent in plain language; confirm uncertain details with oncology.",
+    "disposition": "GP review before a time-sensitive decision; oncology discussion promptly if intent remains unclear."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Eligibility for genomic-guided targeted therapy",
+    "features": "Tumour type or stage has an established treatment-selection biomarker, or the patient asks whether testing was done.",
+    "discriminator": "Eligibility depends on the particular tumour, biomarker, prior treatments and access criteria.",
+    "tests": "Review tumour pathology and relevant molecular testing; request specialist-directed testing if indicated.",
+    "expected": "A validated actionable biomarker appropriate to the tumour.",
+    "management": "Discuss the finding with the tumour-specific oncologist; do not assume a variant guarantees treatment benefit or access.",
+    "disposition": "Refer promptly to a tumour-specific MDT or molecular tumour board when results could affect the imminent plan."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Psychological distress/adjustment disorder presenting as indecision",
+    "features": "Distress and difficulty deciding began in response to the cancer diagnosis or treatment.",
+    "discriminator": "Explore the relationship to the stressor, functional impact and whether symptoms meet criteria for another disorder.",
+    "tests": "Clinical assessment; a distress screening tool can support but not establish the diagnosis.",
+    "expected": "Clinically significant distress or impaired functioning associated with the cancer-related stressor.",
+    "management": "Offer supportive counselling, practical help and referral for psycho-oncology; assess safety directly.",
+    "disposition": "GP review within 1–2 weeks; urgent mental health assessment if immediate safety concerns."
+   },
+   {
+    "tier": "rare",
+    "condition": "Misdiagnosis of primary site (cancer of unknown primary)",
+    "features": "Biopsy confirms malignancy but the primary site remains uncertain after initial assessment.",
+    "discriminator": "A metastatic pattern or pathology suggests a different origin from the presumed primary.",
+    "tests": "Specialist pathology review with tumour-directed immunohistochemistry and appropriate staging imaging.",
+    "expected": "Pathology confirms malignancy but does not establish a primary, or review identifies a likely primary.",
+    "management": "Coordinate a focused diagnostic plan with the MDT; avoid indiscriminate testing.",
+    "disposition": "Prompt referral to an oncology MDT experienced in cancer of unknown primary."
+   },
+   {
+    "tier": "rare",
+    "condition": "Rare tumour subtype requiring specialist consultation",
+    "features": "Pathology identifies an unusual histology or reports diagnostic uncertainty.",
+    "discriminator": "Management may depend on subspecialty pathology and a tumour-specific MDT.",
+    "tests": "Expert review of original pathology slides and relevant imaging.",
+    "expected": "Confirmation or revision of the rare histological subtype.",
+    "management": "Seek an experienced centre’s MDT advice, including trial options where relevant.",
+    "disposition": "Prompt specialist referral; discuss timing with the current team so urgent treatment is not inadvertently delayed."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Neutropenic sepsis",
+    "features": "Fever or systemic illness during or after anticancer treatment that can suppress marrow.",
+    "discriminator": "Recent myelosuppressive treatment and fever or feeling acutely unwell; neutropenia may not yet be documented.",
+    "tests": "Immediate observations and urgent FBC with differential; blood cultures and other tests in ED as indicated.",
+    "expected": "Neutropenia and possible infection; a normal initial neutrophil count does not exclude serious infection.",
+    "management": "Arrange immediate emergency assessment and prompt empiric intravenous antibiotics under the local neutropenic sepsis protocol; do not wait for blood results before referral.",
+    "disposition": "ED immediately; call 000 if severely unwell or unable to travel safely."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Spinal cord compression",
+    "features": "New or progressive back pain with weakness, altered sensation, gait difficulty or bladder or bowel disturbance.",
+    "discriminator": "Neurological symptoms in a person with cancer raise concern for cord or cauda equina compression.",
+    "tests": "Urgent whole-spine MRI arranged through the emergency or specialist pathway.",
+    "expected": "Malignant compression of the spinal cord or cauda equina.",
+    "management": "Urgent spinal oncology advice, spinal precautions and corticosteroids as directed by the receiving specialist; arrange definitive treatment.",
+    "disposition": "Immediate ED transfer; call 000 if neurological deficits are acute or safe transport is uncertain."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Suicide risk",
+    "features": "Hopelessness, suicidal thoughts, intent, a plan or access to means.",
+    "discriminator": "Ask directly about thoughts, intent, plan, means and immediate safety.",
+    "tests": "Clinical risk assessment – no routine investigations required.",
+    "expected": "Disclosure of suicidal intent, a plan or inability to remain safe.",
+    "management": "Stay with the patient, reduce access to means where safe and arrange urgent mental health assessment.",
+    "disposition": "Immediate ED or crisis-team assessment for imminent risk; call 000 if necessary."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Depression",
+    "features": "Persistent low mood or loss of interest, hopelessness and impaired concentration beyond uncertainty about treatment.",
+    "discriminator": "Assess duration, functional impact and suicidal thoughts; physical symptoms may overlap with cancer or treatment.",
+    "tests": "Clinical assessment; PHQ-9 may support assessment but does not establish the diagnosis.",
+    "expected": "A sustained depressive syndrome with functional impairment.",
+    "management": "Offer psychological treatment and consider antidepressant treatment after assessing interactions and patient preference.",
+    "disposition": "GP review within 1–2 weeks; urgent mental health assessment if suicide risk."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypothyroidism",
+    "features": "Fatigue, cognitive slowing, constipation or cold intolerance, particularly after neck radiotherapy or immunotherapy.",
+    "discriminator": "Thyroid dysfunction can resemble cancer-related fatigue or progression.",
+    "tests": "TSH and free T4.",
+    "expected": "Raised TSH and low free T4 in primary hypothyroidism.",
+    "management": "Arrange thyroid replacement when indicated and coordinate management of treatment-related toxicity with oncology.",
+    "disposition": "GP review of results promptly; urgent specialist advice if severe illness or suspected associated adrenal insufficiency."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Anaemia",
+    "features": "Fatigue, pallor or exertional breathlessness during cancer or its treatment.",
+    "discriminator": "A fall in haemoglobin may explain reduced function without establishing cancer progression.",
+    "tests": "FBC; further tests such as ferritin and iron studies guided by the clinical picture.",
+    "expected": "Low haemoglobin, with investigation findings indicating a possible cause.",
+    "management": "Treat the identified cause and discuss treatment-related marrow suppression or transfusion needs with oncology.",
+    "disposition": "Prompt GP or oncology review; ED for severe symptoms, active bleeding, chest pain or instability."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "During or after myelosuppressive treatment, fever of 38°C or higher or feeling acutely unwell: attend ED immediately; do not wait for a GP blood test.",
+    "New back pain with weakness, gait change, numbness or bladder or bowel changes: immediate ED assessment for spinal cord compression.",
+    "Sudden severe breathlessness, significant haemoptysis, collapse, severe confusion or imminent suicidal intent: call 000.",
+    "New facial or neck swelling with breathing difficulty: emergency assessment for possible superior vena cava obstruction."
+   ],
+   "amber": [
+    "Contact the oncology team promptly for new or worsening symptoms, uncontrolled nausea or pain, or new difficulty taking medicines.",
+    "Contact the treating team and GP promptly if a second-opinion appointment may delay a time-sensitive treatment decision.",
+    "Seek prompt assessment for new facial or neck swelling even without breathing difficulty."
+   ],
+   "green": [
+    "Keep copies of pathology, staging, treatment and medication records and a written list of questions.",
+    "Book GP follow-up within 1–2 weeks after the opinion, or sooner if a decision is due.",
+    "Cancer Council Australia provides information and support on 13 11 20."
+   ]
+  },
+  "pearls": [
+   "A second opinion is a normal part of shared care; seek consent before contacting the original team.",
+   "Trial interest is not itself a diagnosis: check Australian Cancer Trials and refer to an appropriate trial centre with pathology, stage and prior-treatment details.",
+   "Financial toxicity and family conflict can independently drive a request; discuss written costs, public options and the patient’s own wishes.",
+   "Ask specifically about complementary products and potential interactions; avoid stopping prescribed treatment without an agreed plan.",
+   "Rapid cognitive change can reflect medication effects, metabolic disturbance, brain metastasis or, rarely, a paraneoplastic syndrome; assess urgently.",
+   "Reflux can cause post-meal burning and regurgitation, but new dysphagia, bleeding or concerning chest pain needs prompt assessment.",
+   "ECOG status informs but does not by itself determine treatment or trial eligibility; reversible causes of poor function should be assessed.",
+   "Use Cancer Council Australia tumour-specific guidelines and eviQ protocols for the relevant cancer; molecular testing and treatment are not one-size-fits-all."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Children and adolescents",
+    "ddx": "Rare tumour subtype requiring specialist consultation",
+    "clue": "Seek timely paediatric or adolescent and young adult oncology review; discuss fertility preservation before gonadotoxic treatment when relevant."
+   },
+   {
+    "variant": "Rural or remote",
+    "ddx": "Poor communication/rapport with the primary oncologist",
+    "clue": "Offer telehealth and assess travel barriers; check the relevant state or territory patient travel assistance scheme."
+   },
+   {
+    "variant": "Migrants or refugees needing an interpreter",
+    "ddx": "Misunderstanding of prognosis or therapeutic intent",
+    "clue": "Offer a qualified interpreter and obtain or translate overseas pathology and treatment records where possible."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Reason for request",
+    "q": "What prompted you to seek another opinion now, and what decision would you like help with?",
+    "why": "Identifies the question the referral must answer."
+   },
+   {
+    "area": "Diagnosis",
+    "q": "What have you been told about the cancer type, site, stage and whether it has spread?",
+    "why": "Clarifies understanding and gaps in the available records."
+   },
+   {
+    "area": "Pathology and biomarkers",
+    "q": "Have your biopsy slides or molecular results been reviewed, and were you told about any specific tumour markers?",
+    "why": "Identifies results that could change treatment selection."
+   },
+   {
+    "area": "Treatment to date",
+    "q": "What surgery, radiotherapy or medicines have you received, when were they given, and how did the cancer respond?",
+    "why": "Prior treatment and response affect available options and trial eligibility."
+   },
+   {
+    "area": "Proposed plan",
+    "q": "What treatment is proposed next, when is a decision needed, and what alternatives have been discussed?",
+    "why": "Defines urgency and the choices requiring review."
+   },
+   {
+    "area": "Treatment intent",
+    "q": "What is your understanding of whether treatment aims to cure, reduce recurrence risk or control the cancer and symptoms?",
+    "why": "Detects potentially important differences in understanding."
+   },
+   {
+    "area": "Preferences",
+    "q": "What benefits matter most to you, and which side effects or changes in daily life would be hardest to accept?",
+    "why": "Supports a decision based on the patient’s priorities."
+   },
+   {
+    "area": "Communication and support",
+    "q": "Have you felt able to ask questions of your current team, and whom would you like involved in discussions?",
+    "why": "Identifies communication problems and preferred support people."
+   },
+   {
+    "area": "Family",
+    "q": "Does anyone close to you disagree with your preferred approach, and would you like help discussing this?",
+    "why": "Identifies conflict without displacing the patient’s preferences."
+   },
+   {
+    "area": "Symptoms and function",
+    "q": "What symptoms or treatment effects are troubling you, and how do they affect walking, self-care, work and usual activities?",
+    "why": "Assesses function and potentially reversible treatment burdens."
+   },
+   {
+    "area": "Urgent complications",
+    "q": "Have you had fever, new back pain with weakness or bladder changes, sudden breathlessness, facial swelling or new confusion?",
+    "why": "Screens for emergencies requiring immediate assessment."
+   },
+   {
+    "area": "Mood and safety",
+    "q": "How has this affected your mood and sleep? Have you had thoughts of ending your life or not wanting to be here?",
+    "why": "Identifies distress, depression and suicide risk."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "What prescribed medicines, over-the-counter products, supplements or alternative treatments are you taking or considering?",
+    "why": "Identifies interactions and uncoordinated changes to cancer care."
+   },
+   {
+    "area": "Access and trials",
+    "q": "Are you hoping for a particular treatment or trial, and are costs, travel, language or appointment access making care difficult?",
+    "why": "Directs trial screening and practical support."
+   },
+   {
+    "area": "Life plans",
+    "q": "Would you like to discuss fertility, pregnancy, breastfeeding or sexual function before treatment decisions?",
+    "why": "Identifies time-sensitive concerns when relevant."
+   }
+  ]
+ }
 }

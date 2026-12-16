@@ -478,6 +478,38 @@
   {
    "group": "Rural and Remote Residents",
    "advice": "Power outages in rural Australia frequently co-occur with bushfires or severe storms. Must hold a 30-day medication buffer and maintain a private vehicle equipped with 12V DC power inverters."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Plan safe feeding during an outage, including access to safe water, ready-to-feed formula if needed, and storage of expressed breast milk. For infants dependent on powered medical equipment, agree on backup power and an urgent transfer plan with their treating team."
+  },
+  {
+   "group": "Children",
+   "advice": "Give carers and schools a written emergency plan with current weight-based doses, equipment needs and the treating team's contact details. Plan how refrigerated medicines will be kept within their recommended temperature range."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Involve the young person in planning medication, device charging and whom to contact, while assessing their capacity to consent and manage treatment. Discuss confidential communication and how they can access support if separated from carers."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Plan continuity of antenatal care and medicines, including safe storage of insulin if used, and identify an alternative maternity service if transport or communications fail. Seek urgent maternity assessment for reduced fetal movements, vaginal bleeding or severe abdominal pain."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer to develop the plan with the person, their chosen family or community supports, and an Aboriginal Community Controlled Health Service where available. Use culturally safe, locally appropriate communication and identify practical ways to obtain medicines and care during an outage."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter and a written or pictorial plan in the person's preferred language, including medicine names and emergency contacts. Check how they will access an interpreter and care if phone or internet services fail."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Make the plan accessible in the person's preferred format and include backup arrangements for support workers, communication devices, mobility equipment and any powered medical devices. Agree on when to move to a place with power and whom to contact if essential equipment fails."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask whom the person wants involved in their emergency plan, including chosen family, and protect privacy when sharing health information. Plan continuity of any gender-affirming treatment and check the storage requirements of their specific medicines."
   }
  ],
  "patientEducation": [
@@ -705,6 +737,24 @@
    "variant": "The Heart Failure Patient with an LVAD",
    "presentation": "End-stage cardiomyopathy patient with a HeartMate 3 LVAD whose mains wall power adapter fails.",
    "distinction": "Immediate life-threat requiring switch to clip-on 14V lithium batteries and backup controller readiness."
+  },
+  {
+   "variant": "Infant",
+   "ddx": "Enteral Nutrition Infusion Pump Stoppage (Dehydration / Hypoglycaemia), Home Oxygen Concentrator Failure (Hypoxaemia)",
+   "clue": "Feeding or oxygen interruption can deteriorate rapidly; agree on an infant-specific backup and transfer plan with the treating team.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Thermal Stress (Heatstroke or Hypothermia) Exacerbating Heart Failure, Severe Foodborne Gastroenteritis from Spoiled Refrigerator Contents",
+   "clue": "Frailty or confusion can obscure dehydration and thermal illness; arrange an in-person welfare check and early assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Home Oxygen Concentrator Failure (Hypoxaemia), Interruption of Automated Peritoneal Dialysis (Fluid Overload / Uraemia)",
+   "clue": "Long travel and restoration times may exceed backup capacity; agree on an early departure trigger with the treating team.",
+   "kind": "age-sex"
   }
  ],
  "gpDomains": {
@@ -803,5 +853,400 @@
    "ask": "Is anyone in the household smoking, using cannabis, or handling flammables near medical oxygen cylinders or portable generators?",
    "why": "Oxygen enrichment drastically accelerates fire propagation; catastrophic flash burn risk."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which equipment must keep running for you to breathe or maintain circulation?",
+    "answers": [
+     {
+      "answer": "Ventilator, suction, oxygen or LVAD",
+      "pointsTo": "Life-critical equipment contingency",
+      "why": "Backup and transfer must be arranged before the available reserve runs out."
+     }
+    ]
+   },
+   {
+    "q": "Which medicines need temperature-controlled storage?",
+    "answers": [
+     {
+      "answer": "Insulin or a biologic",
+      "pointsTo": "Loss of Cold-Chain Integrity for Insulin and Biologics",
+      "why": "Storage limits vary by product and whether it is in use."
+     }
+    ]
+   },
+   {
+    "q": "Do you use dialysis at home?",
+    "answers": [
+     {
+      "answer": "Automated peritoneal dialysis or home haemodialysis",
+      "pointsTo": "Interruption of Automated Peritoneal Dialysis",
+      "why": "A renal-unit-approved alternative is needed if treatment stops."
+     }
+    ]
+   },
+   {
+    "q": "Could you leave home safely if power cannot be restored?",
+    "answers": [
+     {
+      "answer": "No transport, accessible destination or reliable contact",
+      "pointsTo": "Evacuation and communication plan",
+      "why": "An otherwise adequate clinical plan may fail without practical support."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Outage",
+    "q": "Is the power off now, when did it fail, and is there a reliable restoration estimate?",
+    "why": "Determines whether contingency actions are already needed."
+   },
+   {
+    "area": "Device dependence",
+    "q": "Which devices do you use, for how many hours, and what happens if each stops?",
+    "why": "Identifies equipment whose failure could rapidly cause harm."
+   },
+   {
+    "area": "Backup",
+    "q": "What charged batteries, oxygen cylinders or manual alternatives do you have, and how long will they last at your prescribed settings?",
+    "why": "Sets a safe action and departure time."
+   },
+   {
+    "area": "Registration",
+    "q": "Are you registered for life support with your electricity retailer or distributor, and are their contact details current?",
+    "why": "Supports outage communication but does not guarantee uninterrupted power."
+   },
+   {
+    "area": "Medicines",
+    "q": "What medicines and consumables do you use, how much remains, and can your pharmacy supply a reserve?",
+    "why": "Identifies gaps in treatment continuity."
+   },
+   {
+    "area": "Cold chain",
+    "q": "Which specific medicines are refrigerated, are they opened, and what temperatures and exposure times have they experienced?",
+    "why": "Product-specific advice determines whether they can still be used."
+   },
+   {
+    "area": "Diabetes",
+    "q": "If you use insulin, do you have a working finger-prick meter, strips, ketone testing supplies and a written sick-day plan?",
+    "why": "Provides alternatives if a powered monitor or insulin pump fails."
+   },
+   {
+    "area": "Dialysis",
+    "q": "What is your dialysis schedule, when was the last treatment, and what alternative has your renal unit approved?",
+    "why": "A missed treatment may need urgent individual assessment."
+   },
+   {
+    "area": "Respiratory treatment",
+    "q": "Do you rely on a nebuliser, suction or overnight breathing support, and have you been trained in an alternative?",
+    "why": "Alternatives must suit the device and clinical indication."
+   },
+   {
+    "area": "Symptoms",
+    "q": "Since the outage, have you had breathlessness, chest pain, confusion, vomiting, fever, unusual sleepiness or reduced urine output?",
+    "why": "Detects acute deterioration requiring assessment rather than planning alone."
+   },
+   {
+    "area": "Heat and cold",
+    "q": "Can you keep the room at a safe temperature, drink safely within your fluid plan, and reach a suitable cooled or heated location?",
+    "why": "Thermal stress and fluid restrictions affect the relocation plan."
+   },
+   {
+    "area": "Generator",
+    "q": "Will anyone use a generator, and where will it be placed relative to doors, windows and vents?",
+    "why": "Exhaust can cause carbon monoxide poisoning even near a building."
+   },
+   {
+    "area": "Support and communication",
+    "q": "Who can check on you in person, and how will you contact them if mobile and internet services fail?",
+    "why": "Establishes a workable contact and welfare-check plan."
+   },
+   {
+    "area": "Evacuation",
+    "q": "What accessible transport and destination are available, and who will take your medicines, equipment and written care plan?",
+    "why": "Makes relocation feasible before backup is exhausted."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Equipment and reserve audit",
+    "why": "Check device compatibility, battery runtime under actual settings, cylinder duration and supplier advice.",
+    "positive": "Backup cannot cover the anticipated outage or has not been tested.",
+    "changes": "Arrange replacement or relocate before reserve is exhausted; audit results do not replace clinical assessment."
+   },
+   {
+    "test": "Capillary glucose and blood ketones",
+    "why": "Assess insulin-treated patients who are unwell or may have interrupted insulin delivery.",
+    "positive": "Hyperglycaemia with elevated blood ketones suggests insulin deficiency.",
+    "changes": "Follow the individual sick-day plan; vomiting, significant ketones or deterioration requires urgent assessment."
+   },
+   {
+    "test": "Serum electrolytes and ECG",
+    "why": "Assess a patient who has missed dialysis or has symptoms of fluid or electrolyte disturbance.",
+    "positive": "Elevated potassium; ECG may show peaked T waves or QRS widening.",
+    "changes": "Urgent renal or emergency assessment; a normal ECG does not exclude dangerous hyperkalaemia."
+   },
+   {
+    "test": "Venous or arterial blood gas with co-oximetry",
+    "why": "Investigate suspected generator-related carbon monoxide exposure.",
+    "positive": "Elevated carboxyhaemoglobin supports exposure; a low level after oxygen or delay does not exclude it.",
+    "changes": "Give oxygen and arrange emergency assessment; ordinary pulse oximetry is unreliable."
+   },
+   {
+    "test": "Product-specific temperature record",
+    "why": "Assess a refrigerated medicine exposed to an outage or cooler.",
+    "positive": "Recorded temperature or exposure duration falls outside the product's permitted storage conditions.",
+    "changes": "Quarantine and seek pharmacist or manufacturer advice; arrange a replacement without interrupting essential treatment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Loss of Cold-Chain Integrity for Insulin and Biologics",
+    "features": "Refrigerated medicine exposed to an unknown or excessive temperature during an outage.",
+    "discriminator": "Permitted temperature and time depend on the exact product and whether it is in use.",
+    "tests": "Review product storage instructions and temperature log.",
+    "expected": "Excursion beyond the product-specific limit.",
+    "management": "Separate and label affected stock; ask a pharmacist or manufacturer about usability and obtain replacement. Continue prescribed insulin using a confirmed usable supply.",
+    "disposition": "Contact pharmacy or treating team promptly; same-day assessment for inability to obtain essential insulin or unexplained high glucose."
+   },
+   {
+    "tier": "common",
+    "condition": "Home Oxygen Concentrator Failure (Hypoxaemia)",
+    "features": "Prescribed home oxygen stops when mains power fails.",
+    "discriminator": "Cylinder supply is limited and must be matched to the person's prescribed flow and duration.",
+    "tests": "Clinical assessment and pulse oximetry on prescribed oxygen.",
+    "expected": "Saturation below the patient's prescribed target or increased work of breathing.",
+    "management": "Switch to the prescribed backup oxygen cylinder and flow; contact the oxygen provider. Keep oxygen away from flames and smoking.",
+    "disposition": "Call 000 for severe breathlessness, deterioration or imminent exhaustion of essential oxygen without a safe alternative."
+   },
+   {
+    "tier": "common",
+    "condition": "Electric Nebuliser Inoperability during Asthma/COPD Exacerbation",
+    "features": "Increasing wheeze, chest tightness or breathlessness with an unavailable nebuliser.",
+    "discriminator": "A prescribed metered-dose inhaler and spacer may provide a non-electric alternative when appropriate.",
+    "tests": "Clinical assessment; peak flow if feasible and previously used.",
+    "expected": "Reduced peak flow from personal best in an asthma exacerbation.",
+    "management": "For acute asthma first aid, give salbutamol 100 micrograms per puff, 4 puffs via spacer, one puff at a time with 4 breaths after each puff; follow the written action plan.",
+    "disposition": "Call 000 for severe symptoms or failure to improve; repeat 4 puffs every 4 minutes while awaiting help. Otherwise arrange same-day GP review."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Sleep Apnoea CPAP/BiPAP Blackout with Acute Hypercapnia/Somnolence",
+    "features": "Morning headache, increasing sleepiness or confusion after overnight ventilatory support fails.",
+    "discriminator": "Hypercapnia is especially concerning in patients prescribed non-invasive ventilation for hypoventilation; uncomplicated obstructive sleep apnoea is not equivalent.",
+    "tests": "Blood gas when clinically indicated.",
+    "expected": "Raised carbon dioxide, with acidaemia if acute decompensation is present.",
+    "management": "Restore prescribed support using a manufacturer-compatible backup if available; do not drive when excessively sleepy.",
+    "disposition": "ED urgently for confusion, respiratory distress or marked somnolence; otherwise contact the sleep or respiratory team promptly."
+   },
+   {
+    "tier": "common",
+    "condition": "Thermal Stress (Heatstroke or Hypothermia) Exacerbating Heart Failure",
+    "features": "Heat or cold exposure with weakness, altered temperature or worsening breathlessness.",
+    "discriminator": "Confusion or collapse with heat exposure suggests heatstroke; pulmonary oedema may limit fluid administration.",
+    "tests": "Core temperature and clinical assessment.",
+    "expected": "Markedly elevated core temperature in heatstroke or low core temperature in hypothermia.",
+    "management": "Move to a safe temperature-controlled environment; actively cool suspected heatstroke. Individualise fluids and diuretics to clinical assessment.",
+    "disposition": "Call 000 for confusion, collapse, suspected heatstroke or severe breathlessness; same-day assessment for milder deterioration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Interruption of Automated Peritoneal Dialysis (Fluid Overload / Uraemia)",
+    "features": "Cycler stops before prescribed treatment is completed, with possible oedema, breathlessness or nausea.",
+    "discriminator": "Missed exchanges in a person receiving automated peritoneal dialysis.",
+    "tests": "Serum potassium, bicarbonate and renal function when clinically indicated.",
+    "expected": "Hyperkalaemia or metabolic acidosis may occur after inadequate dialysis.",
+    "management": "Contact the renal unit immediately; use manual exchanges only if trained and directed by the unit.",
+    "disposition": "Same-day renal-unit advice; ED or 000 for severe breathlessness, chest pain, collapse or suspected dangerous hyperkalaemia."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Enteral Nutrition Infusion Pump Stoppage (Dehydration / Hypoglycaemia)",
+    "features": "Prescribed feed or water delivery stops when the pump fails.",
+    "discriminator": "Risk depends on feeding route, prescribed regimen and concurrent glucose-lowering treatment.",
+    "tests": "Hydration assessment and capillary glucose if at risk of hypoglycaemia.",
+    "expected": "Dehydration signs or low glucose may be present.",
+    "management": "Contact the feeding team for a route-specific backup regimen; do not improvise bolus feeds into a jejunal tube.",
+    "disposition": "Same-day feeding-team advice if feeds cannot be resumed; ED for severe dehydration, altered consciousness or severe hypoglycaemia."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Left Ventricular Assist Device (LVAD) External Power Depletion",
+    "features": "Low-power alarm or loss of external LVAD power.",
+    "discriminator": "Pump function depends on continuous connection to its approved power source.",
+    "tests": "Check controller alarms and battery indicators.",
+    "expected": "Low-power warning or loss of pump operation.",
+    "management": "Immediately connect charged approved batteries according to the device plan; contact the LVAD coordinator.",
+    "disposition": "Call 000 immediately if power cannot be maintained, the pump stops or the patient deteriorates."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Dynamic Air Mattress Deflation Causing Accelerated Pressure Ulceration",
+    "features": "A dependent person is left on a deflated alternating-pressure mattress.",
+    "discriminator": "Non-blanching redness or skin breakdown over a pressure point.",
+    "tests": "Skin inspection.",
+    "expected": "Non-blanching erythema or a pressure injury.",
+    "management": "Transfer to an appropriate static pressure-relieving surface and reposition according to the individual care plan.",
+    "disposition": "Contact the equipment or wound-care team promptly; GP review within 24 hours for new skin breakdown."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Tracheostomy Electric Suction Machine Loss with Secretion Plugging",
+    "features": "Noisy breathing, increased effort or inability to clear secretions after suction fails.",
+    "discriminator": "Known tracheostomy with suspected mucus obstruction.",
+    "tests": "Immediate airway assessment.",
+    "expected": "Poor airflow or a blocked inner cannula or tracheostomy.",
+    "management": "Use the trained tracheostomy emergency plan and available manual suction; provide resuscitation as trained.",
+    "disposition": "Call 000 immediately for obstruction, respiratory distress or inability to clear secretions."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Indoor Portable Generator Carbon Monoxide Toxicity",
+    "features": "Headache, nausea, dizziness or confusion during generator use.",
+    "discriminator": "Multiple household members or pets may be affected; standard pulse oximetry can appear normal.",
+    "tests": "Blood gas co-oximetry.",
+    "expected": "Elevated carboxyhaemoglobin, although a delayed sample can underestimate exposure.",
+    "management": "Leave the area immediately without entering an unsafe space; give oxygen if available and trained to do so.",
+    "disposition": "Call 000 for suspected symptomatic exposure; emergency assessment is required."
+   },
+   {
+    "tier": "rare",
+    "condition": "Severe Foodborne Gastroenteritis from Spoiled Refrigerator Contents",
+    "features": "Vomiting or diarrhoea after eating food inadequately chilled during an outage.",
+    "discriminator": "Other people who ate the same food may also become ill.",
+    "tests": "Clinical diagnosis; stool testing when severe, bloody or otherwise clinically indicated.",
+    "expected": "Stool culture or molecular testing may identify an enteric pathogen.",
+    "management": "Use oral rehydration solution if tolerated, adjusted to any renal or heart-failure fluid plan; avoid suspect food.",
+    "disposition": "Same-day assessment for persistent vomiting, bloody stool or dehydration; ED for shock, confusion or inability to maintain hydration."
+   },
+   {
+    "tier": "rare",
+    "condition": "Peritonitis from Contaminated Manual Dialysis Exchanges in Blackout",
+    "features": "Cloudy dialysis effluent, abdominal pain or fever after a peritoneal dialysis exchange.",
+    "discriminator": "Cloudy effluent in a peritoneal dialysis patient requires urgent investigation even without severe pain.",
+    "tests": "Dialysis effluent cell count, differential and culture.",
+    "expected": "Elevated effluent white-cell count with neutrophil predominance; culture may identify an organism.",
+    "management": "Contact the renal unit immediately; collect effluent and start antibiotics under its protocol without delay.",
+    "disposition": "Urgent same-day renal-unit or ED assessment; call 000 if severely unwell."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Adrenal Crisis Triggered by Heat Exhaustion and Spoiled Hydrocortisone",
+    "features": "Known adrenal insufficiency with vomiting, profound weakness, hypotension or confusion during illness or heat exposure.",
+    "discriminator": "Inability to retain prescribed glucocorticoid or an intercurrent illness can precipitate crisis; hydrocortisone storage requirements are formulation-specific.",
+    "tests": "Clinical diagnosis; glucose and electrolytes if available without delaying treatment.",
+    "expected": "Hypoglycaemia, hyponatraemia or hyperkalaemia may be present.",
+    "management": "Give hydrocortisone 100 mg intramuscularly or intravenously immediately in adults and arrange urgent intravenous fluids, adjusted to clinical needs.",
+    "disposition": "Call 000 immediately; hospital treatment and monitoring are required."
+   },
+   {
+    "tier": "rare",
+    "condition": "Accidental Freezing of Insulin via Direct Ice Contact in Emergency Cooler",
+    "features": "Insulin has frozen or has been in direct contact with ice in a cooler.",
+    "discriminator": "Freezing can damage insulin even if it later looks normal.",
+    "tests": "Review cooler temperature record and exposure history.",
+    "expected": "Documented freezing or credible evidence that the insulin froze.",
+    "management": "Do not use confirmed frozen insulin; obtain replacement urgently and follow the individual glucose and ketone monitoring plan.",
+    "disposition": "Contact pharmacy or diabetes team promptly; ED for vomiting, significant ketones or inability to obtain essential insulin."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Salbutamol",
+    "dose": "400 micrograms (4 puffs of 100 micrograms)",
+    "route": "Inhaled via spacer",
+    "frequency": "Repeat every 4 minutes while awaiting an ambulance for severe asthma or failure to improve",
+    "duration": "Acute asthma first aid",
+    "adverse": "Tremor, palpitations and tachycardia",
+    "contraindications": "Known hypersensitivity",
+    "monitoring": "Breathing, response and heart rate",
+    "source": "National Asthma Council Australia, asthma first aid"
+   },
+   {
+    "drug": "Hydrocortisone",
+    "dose": "100 mg adult emergency dose",
+    "route": "Intramuscular or intravenous",
+    "frequency": "Immediately for suspected adrenal crisis",
+    "duration": "Initial emergency dose; subsequent treatment in hospital",
+    "adverse": "Hyperglycaemia and fluid retention",
+    "contraindications": "Do not delay treatment in suspected adrenal crisis",
+    "monitoring": "Blood pressure, glucose and electrolytes",
+    "source": "Endocrine Society of Australia, adrenal crisis guidance"
+   },
+   {
+    "drug": "Insulin glargine",
+    "dose": "Continue the patient's prescribed individual dose using confirmed usable insulin",
+    "route": "Subcutaneous",
+    "frequency": "As prescribed",
+    "duration": "Ongoing",
+    "adverse": "Hypoglycaemia",
+    "contraindications": "Current hypoglycaemia; do not use insulin confirmed to have frozen",
+    "monitoring": "Blood glucose and, when unwell, ketones according to the individual plan",
+    "source": "Australian product information for the specific preparation"
+   },
+   {
+    "drug": "Oxygen",
+    "dose": "Prescribed flow and target saturation",
+    "route": "Inhaled",
+    "frequency": "As prescribed",
+    "duration": "As prescribed",
+    "adverse": "Oxygen-induced hypercapnia in susceptible patients; fire hazard",
+    "contraindications": "Keep away from smoking, flames and ignition sources",
+    "monitoring": "Symptoms, prescribed oxygen saturation target and cylinder reserve",
+    "source": "Thoracic Society of Australia and New Zealand, domiciliary oxygen guidance"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathing difficulty, obstructed tracheostomy, failed life-critical device without immediate backup, chest pain, collapse or new confusion.",
+    "Call 000 for suspected carbon monoxide poisoning with symptoms; leave the exposure area immediately.",
+    "Call 000 for suspected adrenal crisis, severe hypoglycaemia with impaired consciousness, or severe heat illness.",
+    "Do not wait until batteries or essential oxygen are exhausted before activating the emergency plan."
+   ],
+   "amber": [
+    "Contact the renal unit immediately if dialysis is interrupted or effluent is cloudy.",
+    "Seek same-day advice for unavailable essential medicines, uncertain insulin exposure, persistent hyperglycaemia or a failing feeding plan.",
+    "Arrange prompt relocation if the outage will outlast a safe reserve or the home becomes unsafe; confirm the destination can meet equipment needs."
+   ],
+   "green": [
+    "Aim for a rotating 14-day medicine and consumable supply where feasible and clinically appropriate; discuss access with the pharmacist.",
+    "Keep written medicines, settings, device instructions, contacts and an accessible evacuation plan together.",
+    "Review the plan with the GP within 2 weeks, then at least annually and whenever equipment, treatment or circumstances change."
+   ]
+  },
+  "pearls": [
+   "Life-support registration helps with required notifications and protections but does not guarantee continuous power, immediate restoration or priority restoration.",
+   "Storage limits for insulin and biologics differ by product and formulation; do not assume all remain usable for 28 days at room temperature.",
+   "Use an insulated cooler and thermometer for medicines requiring refrigeration; prevent direct contact with ice and freezing.",
+   "Use generators outdoors, away from doors, windows and vents; never operate one indoors or in a garage.",
+   "Do not remove prescribed oxygen to obtain a room-air saturation solely for a routine baseline assessment.",
+   "A spacer may replace a nebuliser for selected treatments, but the treating clinician must confirm suitability and teach technique.",
+   "Use only manufacturer-approved backup power and renal-unit-approved manual dialysis arrangements."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Enteral Nutrition Infusion Pump Stoppage (Dehydration / Hypoglycaemia), Home Oxygen Concentrator Failure (Hypoxaemia)",
+    "clue": "Feeding or oxygen interruption can deteriorate rapidly; agree on an infant-specific backup and transfer plan with the treating team."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Thermal Stress (Heatstroke or Hypothermia) Exacerbating Heart Failure, Severe Foodborne Gastroenteritis from Spoiled Refrigerator Contents",
+    "clue": "Frailty or confusion can obscure dehydration and thermal illness; arrange an in-person welfare check and early assessment."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Home Oxygen Concentrator Failure (Hypoxaemia), Interruption of Automated Peritoneal Dialysis (Fluid Overload / Uraemia)",
+    "clue": "Long travel and restoration times may exceed backup capacity; agree on an early departure trigger with the treating team."
+   }
+  ]
+ }
 }

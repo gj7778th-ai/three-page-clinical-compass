@@ -1,7 +1,9 @@
 import { SheetNav } from "@/components/SheetNav";
+import { bannerImages } from "@/lib/pictureBanner";
 import { CARE_PLANS as NAV_C } from "@/lib/carePlans";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { highlight } from "@/lib/highlight";
 import { carePlan } from "@/lib/carePlans";
 
 export const Route = createFileRoute("/care-plan/$slug")({
@@ -39,10 +41,12 @@ function CarePlanSheet() {
           {state === "loading" && <p className="text-muted-foreground">Loading…</p>}
           {state === "missing" && <p>This sheet is still being written. <Link to="/ref/$slug" params={{ slug: "care-plans" }} className="underline">Read the overview guide</Link> meanwhile.</p>}
           {state === "failed" && <p>This sheet could not load. Check your connection and reload the page.</p>}
-          {html && <div dangerouslySetInnerHTML={{ __html: html }} />}
+          {html && <HlHtml html={html} />}
         </div>
       </section>
       <SheetNav items={NAV_C} slug={slug} route="/care-plan/$slug" back="/care-plan" backLabel="All care plan sheets" />
     </main>
   );
 }
+
+function HlHtml({ html }: { html: string }) { const r = useRef<HTMLDivElement>(null); useEffect(() => { if (r.current) { highlight(r.current); bannerImages(r.current); } }, [html]); return <div ref={r} dangerouslySetInnerHTML={{ __html: html }} />; }

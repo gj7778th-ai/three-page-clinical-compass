@@ -360,6 +360,38 @@
   {
    "group": "Post-Prostatectomy Males",
    "advice": "Stress leakage common following radical prostatectomy. Implement pre- and post-operative PFMT. Review with urologist if persistent >6-12 months for consideration of male sling or artificial urinary sphincter."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess wet nappies, feeding, growth and possible anatomical abnormalities; failure to pass urine in the first 24 hours warrants urgent assessment. Fever in an infant under 3 months or an unwell infant with suspected UTI requires urgent hospital assessment."
+  },
+  {
+   "group": "Children",
+   "advice": "Assess toileting habits, constipation, fluid intake and UTI; bedwetting may be developmental, but new daytime wetting after continence needs assessment. Promptly assess fever, systemic illness, poor urinary stream or neurological signs."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer confidential time without a parent or carer and assess consent capacity. Consider constipation, UTI, sexually transmitted infections and pregnancy where relevant, without assuming sexual activity."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe, non-judgemental care, including a choice of clinician gender and involvement of an Aboriginal health worker if desired. Ask about access to private toilets, continence supplies and follow-up without making assumptions."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified healthcare interpreter rather than relying on family for sensitive discussions, and check understanding of urine collection and treatment plans. Ask respectfully about preferences for clinician gender and any barriers to accessing continence care."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Plan access to urine testing, continence supplies and follow-up, using telehealth or local nursing support where appropriate. Arrange urgent transfer for inability to pass urine, severe illness with suspected UTI or new neurological symptoms."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Assess communication needs, mobility, toilet accessibility and possible neurogenic bladder; involve a chosen support person with the patient's consent. Consider post-void residual measurement when retention is suspected and tailor the toileting plan to available support."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient's name and pronouns, ask permission before discussing or examining anatomy, and consider relevant anatomy and previous gender-affirming procedures in assessment. Ask about sexual practices only when clinically relevant, without assumptions about partners or identity."
   }
  ],
  "patientEducation": [
@@ -641,5 +673,510 @@
    "ask": "Do you experience pain with intercourse, or does urine leak during intimacy? Bladder and pelvic floor problems frequently impact sexual health.",
    "why": "Dyspareunia suggests atrophic vaginitis or hypertonic pelvic floor; coital incontinence occurs with penetration (SUI) or orgasm (detrusor overactivity)."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Ectopic Ureter insertion, Urinary Tract Infection",
+   "clue": "Continuous dribbling since toilet training despite normal voiding suggests an ectopic ureter; fever or a poor stream warrants prompt assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Stress Urinary Incontinence, Urinary Tract Infection, Vesicovaginal or Ureterovaginal Fistula",
+   "clue": "Exertional leakage is common; continuous leakage after difficult childbirth or pelvic surgery requires fistula assessment. Culture suspected UTI and select pregnancy-appropriate treatment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Post-menopause",
+   "ddx": "Genitourinary Syndrome of Menopause, Pelvic Organ Prolapse",
+   "clue": "Ask about dryness, dyspareunia and vaginal bulge; examine with consent.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult man or person with a prostate",
+   "ddx": "Benign Prostatic Hyperplasia with bladder outlet obstruction, Stress Urinary Incontinence",
+   "clue": "Ask about weak stream and previous prostate surgery; assess residual if incomplete emptying is suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Functional Incontinence, Overflow Incontinence, Medication-induced incontinence",
+   "clue": "Assess mobility, toilet access, cognition, constipation and medicines; check residual when retention is suspected.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When does urine leak?",
+    "answers": [
+     {
+      "answer": "With coughing, laughing or lifting, without urgency",
+      "pointsTo": "Stress Urinary Incontinence",
+      "why": "Increased abdominal pressure provokes leakage."
+     },
+     {
+      "answer": "Immediately after a sudden, difficult-to-defer urge",
+      "pointsTo": "Urgency Urinary Incontinence / Overactive Bladder",
+      "why": "Urgency precedes leakage."
+     },
+     {
+      "answer": "Both with exertion and after urgency",
+      "pointsTo": "Mixed Urinary Incontinence",
+      "why": "Both leakage patterns are present."
+     },
+     {
+      "answer": "Continuous wetness despite otherwise normal voiding",
+      "pointsTo": "Vesicovaginal or Ureterovaginal Fistula; Ectopic Ureter",
+      "why": "Continuous leakage suggests an anatomical bypass."
+     }
+    ]
+   },
+   {
+    "q": "Can you empty your bladder?",
+    "answers": [
+     {
+      "answer": "Unable to pass urine, with painful lower abdominal swelling",
+      "pointsTo": "Acute urinary retention",
+      "why": "Requires immediate ED assessment and bladder drainage."
+     },
+     {
+      "answer": "Weak stream, incomplete emptying and dribbling",
+      "pointsTo": "Overflow Incontinence; Benign Prostatic Hyperplasia",
+      "why": "Suggests retention or outlet obstruction; measure post-void residual."
+     }
+    ]
+   },
+   {
+    "q": "Have you seen blood in your urine?",
+    "answers": [
+     {
+      "answer": "Visible blood, even once, especially without pain",
+      "pointsTo": "Urothelial Carcinoma",
+      "why": "Requires prompt urological assessment; clot retention requires ED care."
+     }
+    ]
+   },
+   {
+    "q": "Is there new saddle numbness, leg weakness or altered bowel control?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Cauda Equina Syndrome / Neurogenic Detrusor-Sphincter Dyssynergia",
+      "why": "Possible spinal emergency: immediate ED transfer, call 000 if needed."
+     }
+    ]
+   },
+   {
+    "q": "Are there burning, fever or flank pain?",
+    "answers": [
+     {
+      "answer": "New dysuria and frequency",
+      "pointsTo": "Urinary Tract Infection",
+      "why": "Suggests symptomatic infection rather than isolated overactive bladder."
+     },
+     {
+      "answer": "Fever, rigors, flank pain or confusion",
+      "pointsTo": "Urinary Tract Infection",
+      "why": "Possible upper tract infection or sepsis; urgent assessment is needed."
+     }
+    ]
+   },
+   {
+    "q": "Are you passing large amounts of urine each time or small frequent amounts?",
+    "answers": [
+     {
+      "answer": "Large volumes with marked thirst",
+      "pointsTo": "Diabetes Mellitus / Diabetes Insipidus",
+      "why": "A frequency-volume chart and glucose testing distinguish polyuria from small-volume frequency."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Urine dipstick and, when indicated, microscopy, culture and susceptibility",
+    "why": "Assess haematuria, glycosuria and suspected infection; culture is particularly useful in complicated, recurrent or persistent infection.",
+    "positive": "Pyuria and a compatible uropathogen support symptomatic UTI; a lower colony count can still be significant.",
+    "changes": "Guide antibiotics by symptoms and susceptibility; investigate persistent unexplained haematuria. Do not treat bacteriuria alone except in specific situations such as pregnancy."
+   },
+   {
+    "test": "Three-day frequency-volume bladder diary",
+    "why": "Distinguish urgency with small voids from high-volume polyuria and identify leakage triggers.",
+    "positive": "Frequent small voids with urgency suggest overactive bladder; large total volumes suggest polyuria.",
+    "changes": "Direct bladder training or investigation of polyuria and fluid or medicine timing."
+   },
+   {
+    "test": "Post-void residual bladder scan",
+    "why": "Assess suspected incomplete emptying, overflow, neurological disease or obstruction.",
+    "positive": "A persistently elevated residual supports voiding dysfunction; interpret alongside symptoms and repeat if uncertain.",
+    "changes": "Marked retention, pain or renal impairment requires urgent assessment; a normal residual is not mandatory before treating every uncomplicated case of overactive bladder."
+   },
+   {
+    "test": "Serum creatinine, electrolytes and renal tract ultrasound",
+    "why": "Assess renal consequences when significant retention or obstruction is suspected.",
+    "positive": "Raised creatinine or bilateral hydronephrosis may indicate obstructive uropathy.",
+    "changes": "Urgent hospital assessment and drainage planning if acute kidney injury or significant upper-tract obstruction is present."
+   },
+   {
+    "test": "Blood glucose or HbA1c",
+    "why": "Investigate polyuria, thirst or glycosuria.",
+    "positive": "Elevated glucose or diagnostic HbA1c supports diabetes mellitus.",
+    "changes": "Assess for acute hyperglycaemic illness and arrange diabetes management."
+   },
+   {
+    "test": "PSA after shared decision-making and prostate examination when indicated",
+    "why": "Assess prostate cancer risk in a person with a prostate when the result would alter management.",
+    "positive": "An elevated or rising PSA may warrant further assessment but is not cancer-specific.",
+    "changes": "Consider urology referral in context; infection and recent urinary procedures can affect PSA."
+   },
+   {
+    "test": "Urgent spinal MRI in hospital",
+    "why": "Investigate suspected cauda equina or spinal cord compression.",
+    "positive": "Compression of cauda equina nerve roots or spinal cord.",
+    "changes": "Emergency spinal specialist assessment; normal examination or residual alone does not reliably exclude compression."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Stress Urinary Incontinence",
+    "features": "Small leaks with cough, sneeze, running or lifting.",
+    "discriminator": "Leak coincides with exertion rather than a preceding sudden urge.",
+    "tests": "Cough stress test with comfortably full bladder.",
+    "expected": "Urine leakage synchronous with cough.",
+    "management": "Supervised pelvic floor muscle training for at least 3 months; address constipation and contributing cough.",
+    "disposition": "GP review at 4–6 weeks; pelvic health physiotherapy. Refer to urogynaecology or urology if persistent or surgery is considered."
+   },
+   {
+    "tier": "common",
+    "condition": "Urgency Urinary Incontinence / Overactive Bladder",
+    "features": "Sudden urgency, frequency and possibly nocturia, with or without urge leakage.",
+    "discriminator": "Leak follows an urgent need to void; infection or other pathology must be considered.",
+    "tests": "Bladder diary and urinalysis.",
+    "expected": "Frequent small voids and urgency episodes; no evidence of infection on urine testing.",
+    "management": "Bladder training for at least 6 weeks; if inadequate, consider mirabegron 25–50 mg orally daily or solifenacin 5 mg orally daily after checking suitability.",
+    "disposition": "GP review at 4–6 weeks; refer to urology or urogynaecology for persistent symptoms or diagnostic uncertainty."
+   },
+   {
+    "tier": "common",
+    "condition": "Mixed Urinary Incontinence",
+    "features": "Both exertional leakage and leakage preceded by urgency.",
+    "discriminator": "Two distinct triggers occur in the same patient.",
+    "tests": "Bladder diary and cough stress test.",
+    "expected": "Diary records urge leaks and exertional leaks; cough may reproduce leakage.",
+    "management": "Pelvic floor muscle training and bladder training; target the more bothersome component first.",
+    "disposition": "GP review at 4–6 weeks; refer for persistent bothersome symptoms."
+   },
+   {
+    "tier": "common",
+    "condition": "Benign Prostatic Hyperplasia with bladder outlet obstruction",
+    "features": "Hesitancy, weak stream, intermittency and incomplete emptying.",
+    "discriminator": "Gradual voiding symptoms in a person with a prostate; assess for retention.",
+    "tests": "Prostate examination, urinalysis and post-void residual when incomplete emptying is suspected.",
+    "expected": "A smoothly enlarged prostate and elevated residual may be present.",
+    "management": "Consider tamsulosin 0.4 mg orally daily for bothersome symptoms after assessment; discuss dizziness and ejaculation effects.",
+    "disposition": "GP review in 4–6 weeks; urology for persistent obstruction or complications. Acute painful retention requires ED."
+   },
+   {
+    "tier": "common",
+    "condition": "Urinary Tract Infection",
+    "features": "New dysuria, frequency and urgency; transient leakage may occur.",
+    "discriminator": "Acute inflammatory symptoms rather than longstanding isolated urgency.",
+    "tests": "Urinalysis; urine culture when complicated, recurrent, persistent or otherwise indicated.",
+    "expected": "Leucocytes or nitrites and, when cultured, a compatible uropathogen.",
+    "management": "For an appropriate nonpregnant adult with uncomplicated cystitis, consider trimethoprim 300 mg orally at night for 3 days, guided by allergy, renal function and local resistance.",
+    "disposition": "Review if not improving within 48–72 hours; urgent assessment for fever or flank pain, and ED for sepsis or significant systemic illness."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Overflow Incontinence",
+    "features": "Dribbling, poor emptying and sometimes a palpable bladder.",
+    "discriminator": "Leakage occurs with substantial retained urine.",
+    "tests": "Post-void residual, creatinine and renal tract ultrasound when significant retention is suspected.",
+    "expected": "Persistently elevated residual; creatinine elevation or hydronephrosis may indicate complications.",
+    "management": "Arrange bladder drainage when clinically indicated and investigate the cause; monitor for post-obstructive diuresis after significant drainage.",
+    "disposition": "ED for painful retention, acute kidney injury or suspected upper-tract obstruction; otherwise prompt GP and urology assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Genitourinary Syndrome of Menopause",
+    "features": "Vaginal dryness, irritation, dyspareunia and urinary urgency or dysuria.",
+    "discriminator": "Postmenopausal symptoms with pale, fragile vaginal tissue.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Vulvovaginal pallor, dryness and loss of rugae on examination.",
+    "management": "Vaginal moisturiser or lubricant; consider estriol 0.1% cream 0.5 g intravaginally nightly for 2–3 weeks, then twice weekly, after checking suitability.",
+    "disposition": "GP review at 8–12 weeks; investigate postmenopausal bleeding and seek specialist advice if needed."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medication-induced incontinence",
+    "features": "Leakage or frequency begins or worsens after a medicine change.",
+    "discriminator": "Diuretic timing corresponds to high-volume voiding, or a sedative or anticholinergic contributes to impaired toileting or retention.",
+    "tests": "Medication reconciliation and bladder diary; post-void residual if retention is suspected.",
+    "expected": "Temporal relationship between the medicine and symptoms; residual may be elevated with retention-causing medicines.",
+    "management": "Review necessity, dose and timing with the prescriber; do not abruptly stop essential medicines.",
+    "disposition": "GP review within 2–4 weeks after a safe change; earlier if retention or severe adverse effects occur."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pelvic Organ Prolapse",
+    "features": "Vaginal bulge, pressure or splinting to empty.",
+    "discriminator": "Symptoms and a visible or palpable vaginal bulge increase with straining.",
+    "tests": "Pelvic examination at rest and with Valsalva; post-void residual if emptying is impaired.",
+    "expected": "Descent of a vaginal compartment; residual may be elevated.",
+    "management": "Pelvic floor physiotherapy and discussion of a vaginal pessary; treat constipation.",
+    "disposition": "GP review in 4–6 weeks; refer to urogynaecology for bothersome prolapse, unsuccessful pessary management or significant voiding dysfunction."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Functional Incontinence",
+    "features": "Leakage occurs because the person cannot reach, identify or use the toilet in time.",
+    "discriminator": "Mobility, cognition, clothing or toilet access is the main barrier.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Observed or reported toileting barrier linked to leakage episodes.",
+    "management": "Individualise prompted toileting, accessible clothing and toilet or commode access; address skin protection.",
+    "disposition": "GP review in 2–4 weeks; involve occupational therapy or geriatrics for complex needs."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Urothelial Carcinoma / Carcinoma in situ of bladder",
+    "features": "Visible or persistent unexplained microscopic haematuria; carcinoma in situ may cause persistent irritative symptoms.",
+    "discriminator": "Painless visible haematuria or unexplained persistent urgency, particularly with smoking or occupational exposure.",
+    "tests": "Urine microscopy and urology-directed cystoscopy and upper-tract imaging.",
+    "expected": "Haematuria may be present; cystoscopy or biopsy may identify urothelial malignancy.",
+    "management": "Arrange prompt urological investigation; do not assume haematuria is solely infection.",
+    "disposition": "Urgent urology referral for visible or persistent unexplained haematuria; ED for clot retention or instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cauda Equina Syndrome / Neurogenic Detrusor-Sphincter Dyssynergia",
+    "features": "New bladder dysfunction with saddle sensory change, bilateral sciatica, leg weakness or altered bowel control.",
+    "discriminator": "New saddle numbness or progressive neurological deficits raise concern for cauda equina compression.",
+    "tests": "Urgent hospital neurological assessment and spinal MRI.",
+    "expected": "MRI may show compression of cauda equina nerve roots.",
+    "management": "Immediate ED transfer for urgent imaging and spinal specialist assessment; do not delay for outpatient tests.",
+    "disposition": "Emergency ED; call 000 if safe immediate transport cannot otherwise be arranged."
+   },
+   {
+    "tier": "rare",
+    "condition": "Vesicovaginal or Ureterovaginal Fistula",
+    "features": "Continuous watery vaginal leakage after pelvic surgery, childbirth or pelvic radiotherapy.",
+    "discriminator": "Continuous leakage independent of voiding after a relevant pelvic event.",
+    "tests": "Pelvic examination and specialist-directed dye testing or urinary tract imaging.",
+    "expected": "Dye in the vagina or imaging demonstrates urinary communication with the vagina.",
+    "management": "Protect skin and arrange specialist assessment for site-specific repair or other management.",
+    "disposition": "Prompt urogynaecology or urology referral; urgent assessment if febrile, unwell or immediately postoperative."
+   },
+   {
+    "tier": "rare",
+    "condition": "Ectopic Ureter insertion",
+    "features": "Lifelong continuous dribbling despite otherwise normal voluntary voiding.",
+    "discriminator": "The patient has never been completely dry.",
+    "tests": "Specialist-directed renal and urinary tract imaging.",
+    "expected": "An ectopic ureteric insertion, sometimes with a duplex collecting system.",
+    "management": "Protect skin and arrange anatomical assessment and specialist treatment.",
+    "disposition": "Refer to paediatric urology or urology; earlier assessment if infection or renal impairment is suspected."
+   },
+   {
+    "tier": "rare",
+    "condition": "Urethral Diverticulum",
+    "features": "Post-void dribbling, dysuria, dyspareunia or recurrent urinary symptoms.",
+    "discriminator": "Anterior vaginal wall mass or tenderness, sometimes with discharge from the urethra on compression.",
+    "tests": "Pelvic examination and specialist-directed pelvic MRI.",
+    "expected": "Periurethral fluid-containing diverticulum on MRI.",
+    "management": "Refer for assessment and discussion of treatment, including surgery when appropriate.",
+    "disposition": "Urology or urogynaecology referral; sooner for recurrent infection, significant pain or a suspicious mass."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "mirabegron",
+    "dose": "25–50 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Ongoing if effective and tolerated; review at 4–6 weeks",
+    "adverse": "Hypertension, palpitations, headache",
+    "contraindications": "Severe uncontrolled hypertension",
+    "monitoring": "Blood pressure before and during treatment; review interactions and retention symptoms.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "solifenacin",
+    "dose": "5 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Review at 4–6 weeks; continue only if beneficial and tolerated",
+    "adverse": "Dry mouth, constipation, blurred vision, urinary retention and possible cognitive effects",
+    "contraindications": "Urinary retention, uncontrolled narrow-angle glaucoma, myasthenia gravis and severe gastrointestinal retention",
+    "monitoring": "Symptom response, bowel function, cognition and symptoms of incomplete emptying; check residual if indicated.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "tamsulosin",
+    "dose": "0.4 mg modified-release",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Review at 4–6 weeks; ongoing if beneficial and tolerated",
+    "adverse": "Dizziness, postural hypotension and ejaculation disturbance",
+    "contraindications": "History of orthostatic hypotension or severe hepatic impairment",
+    "monitoring": "Symptoms and postural blood pressure; tell the ophthalmologist before cataract surgery.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "estriol",
+    "dose": "0.5 g of 0.1% cream",
+    "route": "intravaginal",
+    "frequency": "nightly for 2–3 weeks, then twice weekly",
+    "duration": "Review at 8–12 weeks",
+    "adverse": "Local irritation or breast tenderness",
+    "contraindications": "Unexplained vaginal bleeding; seek specialist advice for current or previous oestrogen-sensitive cancer",
+    "monitoring": "Symptom response; investigate postmenopausal bleeding.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "trimethoprim",
+    "dose": "300 mg",
+    "route": "oral",
+    "frequency": "at night",
+    "duration": "3 days for appropriate uncomplicated cystitis in a nonpregnant adult",
+    "adverse": "Rash, nausea, hyperkalaemia",
+    "contraindications": "Hypersensitivity; avoid in first-trimester pregnancy and check renal suitability",
+    "monitoring": "Clinical improvement within 48–72 hours; check renal function and potassium when risk factors or interacting medicines are present.",
+    "source": "Therapeutic Guidelines: Urinary tract infections"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 or attend ED immediately for new saddle numbness, leg weakness, altered bowel control or suspected cauda equina syndrome.",
+    "Attend ED immediately for inability to pass urine with painful abdominal swelling, blood clots blocking urine, or suspected acute kidney injury from obstruction.",
+    "Call 000 for suspected sepsis with confusion, faintness, severe weakness or breathing difficulty."
+   ],
+   "amber": [
+    "Seek same-day assessment for fever, rigors, flank pain, worsening voiding difficulty or new confusion.",
+    "Report any visible blood in urine promptly, even if it stops; persistent unexplained microscopic haematuria also needs follow-up.",
+    "Contact the GP for new dizziness, confusion, severe constipation or difficulty emptying after starting treatment."
+   ],
+   "green": [
+    "Keep a three-day bladder diary and attend the agreed review.",
+    "Continue prescribed pelvic floor or bladder training; improvement may take several weeks.",
+    "Maintain adequate fluids without excessive restriction and protect skin from persistent moisture."
+   ]
+  },
+  "pearls": [
+   "Normal anal tone, a normal neurological examination or a low post-void residual alone does not exclude cauda equina syndrome.",
+   "A single elevated residual is not diagnostic on its own; interpret it with symptoms, voided volume and renal status.",
+   "Do not diagnose UTI from bacteriuria alone in a person without attributable symptoms.",
+   "Marked thirst and large-volume voids suggest diabetes mellitus or diabetes insipidus rather than primary overactive bladder.",
+   "Severe constipation or faecal impaction can contribute to urgency and retention; assess and treat it.",
+   "In an older adult, progressive gait disturbance and cognitive decline with urinary urgency suggest normal pressure hydrocephalus.",
+   "Abdominal fullness or early satiety with urinary frequency warrants assessment for a pelvic mass.",
+   "Use an ICIQ score to measure symptom impact and change, not as the sole determinant of referral."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Ectopic Ureter insertion, Urinary Tract Infection",
+    "clue": "Continuous dribbling since toilet training despite normal voiding suggests an ectopic ureter; fever or a poor stream warrants prompt assessment."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Stress Urinary Incontinence, Urinary Tract Infection, Vesicovaginal or Ureterovaginal Fistula",
+    "clue": "Exertional leakage is common; continuous leakage after difficult childbirth or pelvic surgery requires fistula assessment. Culture suspected UTI and select pregnancy-appropriate treatment."
+   },
+   {
+    "variant": "Post-menopause",
+    "ddx": "Genitourinary Syndrome of Menopause, Pelvic Organ Prolapse",
+    "clue": "Ask about dryness, dyspareunia and vaginal bulge; examine with consent."
+   },
+   {
+    "variant": "Adult man or person with a prostate",
+    "ddx": "Benign Prostatic Hyperplasia with bladder outlet obstruction, Stress Urinary Incontinence",
+    "clue": "Ask about weak stream and previous prostate surgery; assess residual if incomplete emptying is suspected."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Functional Incontinence, Overflow Incontinence, Medication-induced incontinence",
+    "clue": "Assess mobility, toilet access, cognition, constipation and medicines; check residual when retention is suspected."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the urinary problem start, and was it sudden, gradual or present since childhood?",
+    "why": "Separates acute illness from chronic or congenital causes."
+   },
+   {
+    "area": "Stress leakage",
+    "q": "Do you leak when coughing, sneezing, laughing, lifting or exercising, and approximately how much?",
+    "why": "Identifies exertional leakage."
+   },
+   {
+    "area": "Urgency",
+    "q": "Does a sudden need to pass urine precede leakage, and can you defer it?",
+    "why": "Identifies urgency incontinence."
+   },
+   {
+    "area": "Frequency and volumes",
+    "q": "How often do you pass urine by day and night, and are the amounts small or large?",
+    "why": "Distinguishes frequent small voids from polyuria."
+   },
+   {
+    "area": "Emptying",
+    "q": "Is the stream weak or intermittent; do you strain, feel incompletely empty or dribble after voiding?",
+    "why": "Identifies possible obstruction or retention."
+   },
+   {
+    "area": "Continuous leakage",
+    "q": "Are you continuously wet between normal voids, and did this begin after childbirth, surgery or radiotherapy?",
+    "why": "Raises suspicion of a fistula or ectopic ureter."
+   },
+   {
+    "area": "Infection",
+    "q": "Have you had new burning, fever, chills, flank pain or recurrent urinary infections?",
+    "why": "Identifies infection and possible upper-tract involvement."
+   },
+   {
+    "area": "Haematuria",
+    "q": "Have you ever seen pink, red or cola-coloured urine or passed clots, even once?",
+    "why": "Detects bleeding requiring investigation or urgent treatment."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Any new back pain, bilateral leg symptoms, weakness, numbness around the genitals or anus, or change in bowel control?",
+    "why": "Screens for cauda equina or spinal cord compression."
+   },
+   {
+    "area": "Pelvic and surgical history",
+    "q": "Is there a vaginal bulge, dryness or pain with sex? Have you had childbirth injuries, pelvic surgery or prostate surgery?",
+    "why": "Identifies prolapse, menopause-related symptoms and procedural causes."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "Which prescribed and over-the-counter medicines do you take, including diuretics, antihistamines, sedatives and opioids, and when are they taken?",
+    "why": "Identifies medicine-related frequency, impaired toileting or retention."
+   },
+   {
+    "area": "Fluid and metabolic symptoms",
+    "q": "How much do you drink, including caffeine and alcohol; are you unusually thirsty or losing weight?",
+    "why": "Identifies bladder irritants and possible diabetes-related polyuria."
+   },
+   {
+    "area": "Bowel function",
+    "q": "How often do you open your bowels, and do you strain, pass hard stools or feel blocked?",
+    "why": "Constipation or impaction can worsen urinary symptoms."
+   },
+   {
+    "area": "Function and impact",
+    "q": "Can you reach and use the toilet in time, and how do symptoms affect sleep, work, exercise, relationships and skin?",
+    "why": "Identifies functional barriers and guides a patient-centred plan."
+   }
+  ]
+ }
 }

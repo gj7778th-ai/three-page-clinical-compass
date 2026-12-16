@@ -29,7 +29,7 @@ function ReferenceUpdates() {
   const rows = Object.entries(data ?? {}).filter(([, v]) => v.flagged > 0).sort((a, b) => b[1].flagged - a[1].flagged);
   return (
     <main className="mx-auto max-w-4xl p-4 sm:p-6">
-      <Link to="/" className="text-sm text-muted-foreground hover:underline">← Home</Link>
+      <Link to="/atlas" className="text-sm text-muted-foreground hover:underline">← Home</Link>
       <h1 className="mt-2 font-display text-3xl font-bold">🔄 Update the app</h1>
       <p className="mt-2 text-muted-foreground">Scans every reference on every sheet and lists the ones that may have a newer edition: no year given, or published more than a few years ago. Run it about once a year, then check each flagged source against the publisher.</p>
       <p className={`mt-3 rounded-md p-3 text-sm ${due ? "bg-destructive/10 text-destructive" : "bg-secondary"}`}>

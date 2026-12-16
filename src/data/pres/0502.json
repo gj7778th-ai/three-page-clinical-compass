@@ -379,6 +379,30 @@
   {
    "group": "Aboriginal & Torres Strait Islander",
    "advice": "Consider social determinants of health and access to rehabilitation services."
+  },
+  {
+   "group": "Children",
+   "advice": "A child injured while lifting at work should be assessed for fracture or other underlying pathology. Fever, persistent night pain or neurological symptoms warrant urgent assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Consider spondylolysis, particularly with recurrent pain aggravated by back extension. Discuss temporary lifting restrictions and a graduated return to work and sport."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter rather than relying on an employer or family member to explain the assessment, obtain consent and discuss work capacity and compensation."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Plan accessible follow-up and rehabilitation, including telehealth where appropriate, while recognising its limits for neurological examination. Arrange urgent transfer if cauda equina symptoms or progressive neurological deficits are suspected."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about baseline mobility, pain and neurological function so new deficits are recognised. Provide accessible communication and supported decision-making, and tailor rehabilitation and work duties to the person's needs."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Avoid assumptions about gender or anatomy when assessing back pain. Ask privately about pregnancy possibility where relevant to imaging or medicine choices."
   }
  ],
  "patientEducation": [
@@ -481,9 +505,15 @@
    {
     "sign": "Positive Straight Leg Raise <60 deg",
     "suggests": "L5/S1 nerve root compression",
-    "sn": "Sn 91-92%",
-    "sp": "Sp 28-33%",
-    "lr": "LR- 0.1-0.2"
+    "legacyAccuracy": {
+     "sn": "Sn 91-92%",
+     "sp": "Sp 28-33%",
+     "lr": "LR- 0.1-0.2"
+    },
+    "sn": "Sn 92%",
+    "sp": "Sp 28%",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/20166095/",
+    "context": "Lumbar disc herniation in surgical populations (van der Windt, Cochrane 2010)"
    },
    {
     "sign": "Weakness in big toe extension",
@@ -673,6 +703,369 @@
    "topic": "Sexual Function",
    "ask": "Since the injury, have you noticed any new problems with sexual function or numbness in your private areas?",
    "why": "Essential to rule out autonomic dysfunction associated with Cauda Equina Syndrome."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Mechanism",
+    "q": "What were you lifting, how heavy was it, and did you twist, fall or feel sudden pain?",
+    "why": "Clarifies the mechanism and possible traumatic injury."
+   },
+   {
+    "area": "Onset and course",
+    "q": "Did the pain start immediately or later, and is it improving, stable or worsening?",
+    "why": "Establishes the trajectory and urgency."
+   },
+   {
+    "area": "Site and character",
+    "q": "Where is the pain, and is it aching, sharp, burning or electric?",
+    "why": "Helps distinguish local and neuropathic pain."
+   },
+   {
+    "area": "Radiation",
+    "q": "Does pain travel into the buttock, thigh, below the knee or into the foot?",
+    "why": "A dermatomal distribution supports radiculopathy."
+   },
+   {
+    "area": "Triggers and relief",
+    "q": "What happens with bending, coughing, walking, sitting or leaning forward?",
+    "why": "Identifies provocative patterns, including nerve-root pain or claudication."
+   },
+   {
+    "area": "Neurological symptoms",
+    "q": "Have you developed numbness, tripping, foot drop or difficulty climbing stairs?",
+    "why": "Identifies sensory loss or motor weakness."
+   },
+   {
+    "area": "Cauda equina symptoms",
+    "q": "Any new difficulty starting urination, loss of bladder or bowel control, saddle numbness or sexual dysfunction?",
+    "why": "Screens for possible cauda equina compression."
+   },
+   {
+    "area": "Infection",
+    "q": "Have you had fever, rigors, a recent infection or spinal procedure, injecting drug use or immunosuppression?",
+    "why": "Raises suspicion of spinal infection or epidural abscess."
+   },
+   {
+    "area": "Cancer",
+    "q": "Have you had cancer, unexplained weight loss or persistent pain that wakes you at night?",
+    "why": "Identifies possible spinal malignancy."
+   },
+   {
+    "area": "Fracture risk",
+    "q": "Do you have osteoporosis, previous fragility fractures or prolonged corticosteroid use?",
+    "why": "A fracture can follow a relatively minor load in vulnerable bone."
+   },
+   {
+    "area": "Inflammatory features",
+    "q": "Before this injury, did you have prolonged morning stiffness or back pain improving with exercise but not rest?",
+    "why": "Suggests an inflammatory rather than purely mechanical pattern."
+   },
+   {
+    "area": "Function and work",
+    "q": "What can you currently lift, carry, sit, stand and walk for, and what modified duties are available?",
+    "why": "Supports a practical capacity certificate and graded return to work."
+   },
+   {
+    "area": "Psychosocial recovery",
+    "q": "What worries you most about the pain or returning to work, and do you feel movement might cause harm?",
+    "why": "Identifies fear avoidance and barriers to recovery."
+   },
+   {
+    "area": "Treatment and safety",
+    "q": "What medicines and doses have you tried, and do you have kidney disease, ulcers, anticoagulant use or a possibility of pregnancy?",
+    "why": "Checks treatment response and analgesic safety."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Any new urinary retention, saddle numbness or loss of bowel control?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible cauda equina syndrome",
+      "why": "New sacral symptoms require immediate emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Does pain shoot below the knee with tingling or weakness?",
+    "answers": [
+     {
+      "answer": "Yes, in a consistent leg distribution",
+      "pointsTo": "Lumbar radiculopathy",
+      "why": "Dermatomal pain with corresponding neurological findings supports nerve-root involvement."
+     }
+    ]
+   },
+   {
+    "q": "Does walking bring on leg symptoms that ease with sitting or leaning forward?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Lumbar spinal stenosis",
+      "why": "This is a typical neurogenic claudication pattern."
+     }
+    ]
+   },
+   {
+    "q": "Are there fever, recent bacteraemia, spinal procedures or injecting drug use?",
+    "answers": [
+     {
+      "answer": "Yes, with focal back pain",
+      "pointsTo": "Spinal epidural abscess or vertebral osteomyelitis/discitis",
+      "why": "Spinal infection can progress to neurological injury even without fever."
+     }
+    ]
+   },
+   {
+    "q": "Is the pain mainly in the groin with restricted hip movement?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Hip osteoarthritis",
+      "why": "Hip joint disease can refer pain to the buttock or thigh."
+     }
+    ]
+   },
+   {
+    "q": "Do you have diabetes with new severe thigh pain and progressive thigh weakness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Diabetic lumbosacral radiculoplexus neuropathy",
+      "why": "Painful, often asymmetric proximal weakness can mimic lumbar root disease."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "No routine imaging for uncomplicated acute low back pain",
+    "why": "Imaging rarely changes initial management without red flags.",
+    "positive": "Not applicable",
+    "changes": "Image when serious pathology is suspected or results would change a specialist management decision."
+   },
+   {
+    "test": "Urgent lumbar MRI for suspected cauda equina syndrome",
+    "why": "Identifies compressive pathology requiring urgent intervention.",
+    "positive": "Compression of the cauda equina nerve roots.",
+    "changes": "Immediate ED and spinal surgical assessment; do not delay transfer to arrange outpatient imaging."
+   },
+   {
+    "test": "MRI spine and blood cultures for suspected spinal infection",
+    "why": "Defines infection and identifies a possible organism.",
+    "positive": "Disc or vertebral inflammation, or an epidural collection; blood cultures may grow bacteria.",
+    "changes": "Urgent hospital assessment, antimicrobial treatment and possible surgical drainage."
+   },
+   {
+    "test": "Targeted spinal imaging for suspected fracture",
+    "why": "Detects vertebral collapse or instability.",
+    "positive": "Vertebral compression or fracture; CT may better define bony injury.",
+    "changes": "Guides immobilisation, urgent referral and fracture management."
+   },
+   {
+    "test": "Hip examination and targeted plain radiograph",
+    "why": "Assesses suspected hip joint disease presenting as back or buttock pain.",
+    "positive": "Restricted internal rotation and radiographic joint-space narrowing or osteophytes.",
+    "changes": "Directs treatment towards the hip rather than the lumbar spine."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Non-specific low back pain",
+    "features": "Local lumbar pain after lifting, aggravated by movement, without a consistent neurological deficit.",
+    "discriminator": "No specific serious or nerve-root cause is identified after assessment.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Not applicable.",
+    "management": "Reassure, encourage activity and graded duties; if suitable, ibuprofen 200–400 mg orally up to three times daily with food for a short course.",
+    "disposition": "GP review in 3–7 days for function, work capacity and reassessment."
+   },
+   {
+    "tier": "common",
+    "condition": "Lumbar radiculopathy",
+    "features": "Radiating leg pain, often below the knee, with possible dermatomal sensory change or weakness.",
+    "discriminator": "Reproduction of familiar leg pain on straight-leg raise and a matching neurological deficit support root involvement.",
+    "tests": "Clinical neurological examination; MRI if severe or progressive deficit, serious pathology, or results will guide specialist intervention.",
+    "expected": "Matching myotomal weakness, reflex or sensory change; MRI may show concordant nerve-root compression.",
+    "management": "Maintain tolerable activity and arrange exercise-based rehabilitation; consider ibuprofen 200–400 mg orally up to three times daily with food if suitable.",
+    "disposition": "GP review within 1 week; new major or progressive weakness warrants urgent ED assessment."
+   },
+   {
+    "tier": "common",
+    "condition": "Myofascial pain syndrome",
+    "features": "Regional muscular pain with a palpable taut band and a tender trigger point reproducing familiar pain.",
+    "discriminator": "Pain is reproduced by pressure on the implicated muscle rather than following a neurological distribution.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Not applicable.",
+    "management": "Gentle activity, heat and physiotherapy-directed movement; avoid prolonged rest.",
+    "disposition": "GP review in 1–2 weeks if not improving."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Lumbar spinal stenosis",
+    "features": "Leg pain, heaviness or numbness brought on by standing or walking.",
+    "discriminator": "Symptoms typically improve with sitting or lumbar flexion.",
+    "tests": "Clinical assessment; lumbar MRI if persistent disabling symptoms and specialist intervention is being considered.",
+    "expected": "MRI shows canal or lateral recess narrowing concordant with symptoms.",
+    "management": "Flexion-tolerant exercise and graded walking or cycling; physiotherapy.",
+    "disposition": "GP review in 2–4 weeks; refer to a spinal specialist for persistent disabling symptoms."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Ankylosing spondylitis",
+    "features": "Chronic back pain with morning stiffness, often beginning before age 45, improving with exercise.",
+    "discriminator": "Inflammatory back pain and possible alternating buttock pain, uveitis or enthesitis.",
+    "tests": "Pelvic radiograph for sacroiliitis; MRI of sacroiliac joints if indicated after assessment.",
+    "expected": "Radiographic sacroiliitis or MRI evidence of sacroiliac inflammation.",
+    "management": "Regular exercise; assess suitability for an NSAID, such as ibuprofen 200–400 mg orally up to three times daily with food for a short course.",
+    "disposition": "Refer to rheumatology; GP review within 2–4 weeks."
+   },
+   {
+    "tier": "rare",
+    "condition": "Spinal epidural abscess",
+    "features": "Severe focal spinal pain, sometimes with fever or evolving neurological deficits; risk increases with bacteraemia or injecting drug use.",
+    "discriminator": "An epidural collection on MRI distinguishes an abscess; fever and neurological signs may be absent initially.",
+    "tests": "Urgent MRI spine and blood cultures.",
+    "expected": "Epidural collection on MRI; blood cultures may identify the organism.",
+    "management": "Immediate hospital transfer for intravenous antimicrobials and spinal surgical assessment.",
+    "disposition": "Emergency transfer to ED; call 000 if ambulance transport is needed."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cauda equina syndrome",
+    "features": "New urinary retention or altered urinary sensation, saddle sensory change, bowel dysfunction or bilateral neurological symptoms.",
+    "discriminator": "New sacral dysfunction with possible cauda equina compression is an emergency.",
+    "tests": "Emergency MRI lumbar spine.",
+    "expected": "Compression of cauda equina nerve roots.",
+    "management": "Arrange immediate emergency transfer and spinal surgical assessment; do not delay for outpatient tests.",
+    "disposition": "ED immediately, usually by ambulance."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Spinal malignancy",
+    "features": "Persistent progressive pain, known cancer, unexplained weight loss or pain at rest or night.",
+    "discriminator": "A history of cancer and progressive focal pain raise suspicion; symptoms alone cannot exclude it.",
+    "tests": "Urgent MRI of the relevant spine when suspected.",
+    "expected": "Marrow-replacing lesion, vertebral destruction or epidural tumour.",
+    "management": "Arrange urgent imaging and oncology or spinal specialist assessment.",
+    "disposition": "ED immediately if neurological deficit or suspected cord compression; otherwise urgent specialist referral."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Vertebral compression fracture",
+    "features": "Sudden focal back pain and midline tenderness after lifting, especially with osteoporosis or prolonged corticosteroid use.",
+    "discriminator": "Low-trauma onset in a person with fragile bone can cause vertebral collapse.",
+    "tests": "Targeted spinal radiograph; CT if fracture detail or stability needs assessment.",
+    "expected": "Vertebral height loss or a fracture line.",
+    "management": "Avoid manipulation; provide analgesia and assess stability and neurological function.",
+    "disposition": "Same-day ED assessment if severe pain, neurological deficit or instability is suspected; otherwise prompt GP and fracture-service review."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Leaking or ruptured abdominal aortic aneurysm",
+    "features": "Sudden severe back, abdominal or flank pain, potentially with collapse or hypotension.",
+    "discriminator": "Aortic aneurysm with haemodynamic compromise or imaging evidence of leakage.",
+    "tests": "Emergency bedside aortic ultrasound and hospital imaging as directed by the emergency team.",
+    "expected": "Dilated abdominal aorta; CT angiography may demonstrate rupture or leak.",
+    "management": "Call 000, arrange emergency resuscitation and urgent vascular surgical assessment.",
+    "disposition": "Immediate ambulance transfer to ED."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hip osteoarthritis",
+    "features": "Groin or anterior thigh pain, stiffness and difficulty putting on shoes, sometimes perceived as buttock or back pain.",
+    "discriminator": "Painful restriction of hip internal rotation reproduces familiar symptoms.",
+    "tests": "Hip examination; plain hip radiograph if confirmation will change management.",
+    "expected": "Restricted internal rotation and radiographic joint-space narrowing or osteophytes.",
+    "management": "Exercise-based rehabilitation and activity modification; consider an NSAID if suitable.",
+    "disposition": "GP review in 2–4 weeks; refer to orthopaedics for persistent severe functional limitation."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Diabetic lumbosacral radiculoplexus neuropathy",
+    "features": "Severe, often asymmetric hip or thigh pain followed by proximal weakness and muscle wasting in a person with diabetes.",
+    "discriminator": "Progressive proximal weakness extends beyond a single nerve root.",
+    "tests": "Neurological examination, glucose assessment and specialist-directed nerve conduction studies and electromyography.",
+    "expected": "Proximal weakness and neurophysiological evidence of a lumbosacral plexus or root-level neuropathic process.",
+    "management": "Optimise diabetes care, provide mobility support and arrange neurological assessment.",
+    "disposition": "Prompt neurology referral; urgent assessment for rapidly progressive weakness."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "ibuprofen",
+    "dose": "200–400 mg",
+    "route": "oral",
+    "frequency": "up to three times daily with food; maximum 1200 mg daily at this dose",
+    "duration": "shortest effective course",
+    "adverse": "Dyspepsia, gastrointestinal bleeding, acute kidney injury and fluid retention.",
+    "contraindications": "Active peptic ulcer or bleeding, significant renal impairment, severe heart failure or NSAID hypersensitivity; avoid in pregnancy unless specifically advised.",
+    "monitoring": "Review pain and function, gastrointestinal effects, blood pressure and renal function when clinically indicated; check anticoagulant and ACE inhibitor/diuretic use.",
+    "source": "Australian Medicines Handbook, ibuprofen monograph"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 or attend ED immediately for new urinary retention or incontinence, saddle numbness, bowel dysfunction, or new major or progressive leg weakness.",
+    "Seek emergency assessment for severe back pain with fever or rigors, collapse, or severe abdominal or flank pain."
+   ],
+   "amber": [
+    "Arrange prompt GP review for worsening pain, new leg numbness, persistent night pain, unexplained weight loss or failure to improve.",
+    "Review sooner if medicine adverse effects develop or modified duties are not sustainable."
+   ],
+   "green": [
+    "Keep moving within tolerance, avoid prolonged bed rest and progressively increase activity.",
+    "Review work capacity and recovery with the GP in 3–7 days; agree on modified duties and follow-up."
+   ]
+  },
+  "pearls": [
+   "Normal anal tone or perianal sensation does not rule out cauda equina syndrome; concerning symptoms require emergency assessment.",
+   "Normal inflammatory markers or absence of fever do not reliably exclude spinal infection or malignancy.",
+   "Pregabalin, amitriptyline and diazepam are not routine treatments for acute low back pain or sciatica; paracetamol alone is not routinely recommended for acute non-specific low back pain.",
+   "The existing STarT Back table is abbreviated; use the complete validated questionnaire and scoring rather than scoring the abbreviated list.",
+   "Do not order imaging solely because four weeks have elapsed; reassess the diagnosis and whether imaging would change management.",
+   "Other existing differentials remain relevant: sacroiliac joint dysfunction, lumbar spondylosis, spondylolisthesis and vertebral osteomyelitis/discitis.",
+   "Document functional capacity and restrictions on the relevant state or territory workers' compensation certificate; obtain consent before sharing clinical information with the employer."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Adolescent",
+   "ddx": "Spondylolisthesis",
+   "clue": "Repetitive lumbar extension, especially in gymnastics or other sport, and pain on extension raise suspicion.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Sacroiliac joint dysfunction",
+   "clue": "Ask about posterior pelvic pain provoked by walking, turning in bed or standing on one leg.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Post-menopause",
+   "ddx": "Vertebral compression fracture (osteoporotic)",
+   "clue": "Consider fracture after minor lifting, especially with osteoporosis or focal midline tenderness; arrange spinal imaging if suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Vertebral compression fracture (osteoporotic), Lumbar spinal stenosis (neurogenic claudication), Spinal malignancy (primary or metastatic), Abdominal Aortic Aneurysm (AAA) rupture/leak",
+   "clue": "Assess for fracture risk, pain with walking relieved by sitting, cancer history, and sudden severe back or abdominal pain with collapse; suspected leaking AAA requires emergency assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Injecting drug use",
+   "ddx": "Vertebral osteomyelitis / Discitis, Spinal epidural abscess",
+   "clue": "Consider infection even without fever; urgent hospital assessment and MRI are warranted if spinal infection is suspected, particularly with neurological symptoms.",
+   "kind": "age-sex"
   }
  ]
 }

@@ -398,6 +398,18 @@
   {
    "group": "People with communication or sensory impairment",
    "advice": "Use an accredited interpreter and hearing or visual aids; distinguish aphasia, disability or language difference from impaired attention."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "New lethargy, reduced responsiveness or poor feeding requires urgent assessment; consider sepsis, hypoglycaemia, seizures and trauma. An infant who is difficult to rouse needs emergency care."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange urgent transfer or retrieval for acute confusion, using telehealth support where available without delaying escalation. Check observations and blood glucose while awaiting transport if feasible."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Respect chosen family when seeking collateral, while protecting the patient’s confidentiality. If decision-making capacity is impaired, identify the legally authorised substitute decision-maker under local law."
   }
  ],
  "patientEducation": [
@@ -718,6 +730,405 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Meningitis, Hypoglycaemia",
+   "clue": "Poor feeding, lethargy or difficulty rousing requires urgent assessment and age-specific emergency protocols.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Hypoactive delirium, Medication adverse effect, Alzheimer disease",
+   "clue": "Obtain collateral about an acute change from baseline and review medicines; quiet withdrawal can be delirium.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When was the person last definitely at their usual baseline, and did the change fluctuate?",
+    "answers": [
+     {
+      "answer": "Change over hours or days with fluctuating attention",
+      "pointsTo": "Delirium",
+      "why": "An acute, fluctuating change from baseline is characteristic."
+     },
+     {
+      "answer": "Gradual decline over months or years",
+      "pointsTo": "Alzheimer disease",
+      "why": "Progressive memory and functional decline suggests a chronic neurocognitive disorder."
+     }
+    ]
+   },
+   {
+    "q": "Was there a sudden change in speech, facial movement or limb strength?",
+    "answers": [
+     {
+      "answer": "Sudden speech difficulty or one-sided weakness",
+      "pointsTo": "Stroke",
+      "why": "An abrupt focal deficit requires emergency stroke assessment."
+     }
+    ]
+   },
+   {
+    "q": "Has the person missed meals or taken insulin or another glucose-lowering medicine?",
+    "answers": [
+     {
+      "answer": "Yes, particularly with sweating or tremor",
+      "pointsTo": "Hypoglycaemia",
+      "why": "Check capillary glucose immediately without delaying transfer."
+     }
+    ]
+   },
+   {
+    "q": "Have any medicines been started, increased, stopped or taken incorrectly?",
+    "answers": [
+     {
+      "answer": "A sedating or anticholinergic medicine was recently changed",
+      "pointsTo": "Medication adverse effect",
+      "why": "The timing and drug effects may identify a reversible contributor."
+     }
+    ]
+   },
+   {
+    "q": "When was the person's last alcohol use, and have they had withdrawal seizures before?",
+    "answers": [
+     {
+      "answer": "Recent reduction or cessation after sustained heavy use, with tremor or sweating",
+      "pointsTo": "Alcohol withdrawal",
+      "why": "Withdrawal can progress to seizures and delirium."
+     }
+    ]
+   },
+   {
+    "q": "Has there been severe headache, fever, neck stiffness or a new rash?",
+    "answers": [
+     {
+      "answer": "Confusion with fever and severe headache or neck stiffness",
+      "pointsTo": "Meningitis",
+      "why": "CNS infection needs immediate emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Was there a seizure, or are there repeated subtle jerks or episodes of unresponsiveness?",
+    "answers": [
+     {
+      "answer": "Persistent altered awareness after a seizure or with subtle automatisms",
+      "pointsTo": "Non-convulsive status epilepticus",
+      "why": "Ongoing seizure activity may require urgent EEG to detect."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Capillary glucose",
+    "why": "Immediately identify a reversible cause of altered consciousness.",
+    "positive": "Glucose below 4.0 mmol/L.",
+    "changes": "Treat promptly according to swallowing ability; recheck in 15 minutes and arrange emergency assessment."
+   },
+   {
+    "test": "4AT with collateral history",
+    "why": "Assess attention, alertness and acute change when delirium is suspected.",
+    "positive": "Score 4 or more suggests possible delirium; an acute change or fluctuation is particularly informative.",
+    "changes": "Urgent medical assessment; a lower score does not exclude delirium."
+   },
+   {
+    "test": "FBC, electrolytes, renal function, calcium, glucose and liver function",
+    "why": "Identify metabolic or systemic contributors according to the clinical presentation.",
+    "positive": "For example, marked sodium disturbance, renal impairment or abnormal calcium.",
+    "changes": "Guide urgent cause-specific treatment; do not delay transfer for results."
+   },
+   {
+    "test": "Urine culture when urinary infection is clinically suspected",
+    "why": "Identify a urinary pathogen in a compatible clinical context.",
+    "positive": "Growth of a urinary pathogen alongside compatible symptoms or signs.",
+    "changes": "Guide antimicrobial choice; bacteriuria alone does not explain confusion."
+   },
+   {
+    "test": "Urgent brain imaging",
+    "why": "Assess suspected stroke, haemorrhage or other concerning intracranial pathology.",
+    "positive": "Intracranial haemorrhage, subdural collection or an acute ischaemic lesion when visible.",
+    "changes": "Direct time-critical hospital treatment; early imaging may not show ischaemia."
+   },
+   {
+    "test": "Hospital EEG",
+    "why": "Investigate persistent unexplained altered awareness or suspected non-convulsive seizure.",
+    "positive": "Ongoing electrographic seizure activity.",
+    "changes": "Urgent monitored antiseizure treatment in hospital."
+   },
+   {
+    "test": "Blood cultures and lumbar puncture in hospital",
+    "why": "Investigate suspected meningitis.",
+    "positive": "A causative organism in blood or CSF, or CSF findings consistent with infection.",
+    "changes": "Guide antimicrobial treatment; sampling and imaging decisions must not delay urgent treatment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Delirium",
+    "features": "Acute change in attention and awareness, often fluctuating over the day.",
+    "discriminator": "Collateral confirms a change from baseline over hours or days.",
+    "tests": "4AT and collateral history.",
+    "expected": "Inattention or abnormal alertness with acute change; 4AT of 4 or more suggests possible delirium.",
+    "management": "Supervise, orient and reduce distress; identify and treat precipitating illness without delaying transfer.",
+    "disposition": "New or unexplained delirium: call 000 for ED assessment."
+   },
+   {
+    "tier": "common",
+    "condition": "Medication adverse effect",
+    "features": "Drowsiness or confusion after a medicine is started, increased or taken in excess; anticholinergic effects may include dry mouth and urinary retention.",
+    "discriminator": "Temporal relationship to a sedative, opioid or anticholinergic medicine.",
+    "tests": "Clinical diagnosis supported by medicine reconciliation and examination.",
+    "expected": "A plausible exposure or dose change preceding the symptoms.",
+    "management": "Withhold a suspected causal medicine only when clinically safe; support airway and breathing and follow the relevant poisoning protocol.",
+    "disposition": "Acute unexplained change or reduced responsiveness: call 000 for ED assessment."
+   },
+   {
+    "tier": "common",
+    "condition": "Alcohol withdrawal",
+    "features": "Tremor, sweating, agitation and autonomic overactivity after reducing or stopping sustained heavy alcohol use.",
+    "discriminator": "Recent reduction or cessation, especially with previous severe withdrawal.",
+    "tests": "Clinical diagnosis supported by alcohol and withdrawal history.",
+    "expected": "A compatible timeline with tremor, sweating or autonomic overactivity.",
+    "management": "Arrange monitored withdrawal treatment; diazepam is protocol-dependent and requires respiratory and sedation monitoring.",
+    "disposition": "Confusion, hallucinations, seizure or severe withdrawal: call 000 for ED assessment."
+   },
+   {
+    "tier": "common",
+    "condition": "Alzheimer disease",
+    "features": "Gradually progressive episodic memory difficulty followed by loss of day-to-day function.",
+    "discriminator": "Decline over months or years rather than a new fluctuating attentional change.",
+    "tests": "Collateral functional history and cognitive assessment after acute illness has resolved.",
+    "expected": "Progressive impairment in memory and daily activities, supported by cognitive assessment.",
+    "management": "Review medicines, daily safety and supports; consider dementia-specific treatment after diagnostic assessment.",
+    "disposition": "Stable chronic decline: arrange GP cognitive work-up and consider geriatrician or cognitive service referral. Acute deterioration requires urgent assessment."
+   },
+   {
+    "tier": "common",
+    "condition": "Depression",
+    "features": "Persistent low mood or loss of interest, with impaired concentration and possible sleep or appetite change.",
+    "discriminator": "Mood symptoms and their time course are prominent; assess suicide risk and do not assume acute inattention is depression.",
+    "tests": "Clinical diagnosis after mental state assessment; a validated depression tool may support assessment.",
+    "expected": "Persistent depressive symptoms with associated distress or functional impairment.",
+    "management": "Develop a safety and treatment plan, offer psychological treatment and consider antidepressant treatment when indicated.",
+    "disposition": "Immediate suicide risk or inability to maintain safety: call 000. Otherwise arrange GP review and mental health support according to severity."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Non-convulsive status epilepticus",
+    "features": "Persistent altered awareness, sometimes with subtle facial twitching or automatisms.",
+    "discriminator": "Failure to regain usual awareness after a seizure or unexplained persistent episodes.",
+    "tests": "Urgent hospital EEG.",
+    "expected": "Ongoing electrographic seizure activity.",
+    "management": "Protect from injury, support airway and breathing, and arrange urgent monitored antiseizure treatment under an emergency protocol.",
+    "disposition": "Call 000 for ED assessment and urgent neurology input."
+   },
+   {
+    "tier": "rare",
+    "condition": "Wernicke encephalopathy",
+    "features": "Acute confusion in a person with malnutrition or prolonged heavy alcohol use; gait or eye movement abnormalities may be present.",
+    "discriminator": "The full triad is often absent; a compatible nutritional risk makes clinical suspicion important.",
+    "tests": "Clinical diagnosis; do not wait for a confirmatory test.",
+    "expected": "Compatible acute neurological change in a person at risk of thiamine deficiency.",
+    "management": "Urgent parenteral thiamine under hospital protocol; do not delay glucose treatment for hypoglycaemia.",
+    "disposition": "Call 000 for ED assessment and treatment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hypoglycaemia",
+    "features": "Confusion, sweating, tremor, seizure or reduced consciousness, particularly in a person using insulin or a sulfonylurea.",
+    "discriminator": "Low bedside glucose at the time of symptoms.",
+    "tests": "Immediate capillary glucose.",
+    "expected": "Glucose below 4.0 mmol/L.",
+    "management": "If safely swallowing, give an adult 15 g fast-acting oral glucose and recheck in 15 minutes. If unable to swallow, give nothing orally and follow the emergency glucose or glucagon protocol.",
+    "disposition": "Call 000 for severe hypoglycaemia, reduced consciousness or inability to swallow; monitor for recurrence."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Stroke",
+    "features": "Sudden aphasia, facial weakness, unilateral weakness or other focal neurological deficit.",
+    "discriminator": "Abrupt onset and a definite last-known-well time.",
+    "tests": "Urgent hospital brain imaging.",
+    "expected": "Haemorrhage or an ischaemic lesion may be seen; early imaging can be normal in ischaemic stroke.",
+    "management": "Call 000, document last known well and support airway and breathing; hospital stroke team determines acute treatment.",
+    "disposition": "Immediate ambulance transfer to ED."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Meningitis",
+    "features": "Acute confusion with fever, severe headache, neck stiffness or a non-blanching rash; classic features may be absent.",
+    "discriminator": "A rapidly evolving infectious illness with meningism or a non-blanching rash.",
+    "tests": "Hospital blood cultures and lumbar puncture when appropriate.",
+    "expected": "CSF findings consistent with infection or a causative organism in CSF or blood.",
+    "management": "Arrange immediate transfer and urgent antimicrobial treatment according to emergency guidance; do not delay treatment for investigations.",
+    "disposition": "Call 000 for ED assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypoactive delirium",
+    "features": "Quiet withdrawal, drowsiness, slowed responses and inattention.",
+    "discriminator": "An acute fluctuation from baseline despite little agitation.",
+    "tests": "4AT and collateral history.",
+    "expected": "Abnormal alertness or attention with an acute change from usual function.",
+    "management": "Supervise, support orientation and urgently assess and treat the precipitating cause.",
+    "disposition": "New or unexplained change: call 000 for ED assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Aphasia",
+    "features": "Difficulty producing or understanding language despite otherwise appropriate non-verbal engagement.",
+    "discriminator": "Language-specific impairment on examination rather than global inattention.",
+    "tests": "Focused language and neurological examination; urgent brain imaging if new.",
+    "expected": "Impaired naming, comprehension or speech production, potentially with an acute focal brain lesion on imaging.",
+    "management": "If sudden or new, manage as a possible stroke and document last known well.",
+    "disposition": "Sudden or unexplained new aphasia: call 000 for ED assessment."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Glucose",
+    "dose": "15 g fast-acting glucose for an adult who can swallow safely",
+    "route": "Oral",
+    "frequency": "Recheck glucose after 15 minutes; repeat according to local protocol if still low",
+    "duration": "Emergency treatment until corrected and ongoing care is established",
+    "adverse": "Aspiration if swallowing is unsafe; hyperglycaemia.",
+    "contraindications": "Do not give orally if drowsy or unable to protect the airway.",
+    "monitoring": "Recheck glucose and consciousness; monitor for recurrence.",
+    "source": "Australian Medicines Handbook; local hypoglycaemia protocol."
+   },
+   {
+    "drug": "Glucagon",
+    "dose": "1 mg for an adult when IV access is unavailable",
+    "route": "Intramuscular or subcutaneous",
+    "frequency": "As directed by the emergency protocol",
+    "duration": "Emergency treatment",
+    "adverse": "Nausea and vomiting; may be ineffective with depleted glycogen stores.",
+    "contraindications": "Known hypersensitivity; seek urgent advice in phaeochromocytoma or insulinoma.",
+    "monitoring": "Call 000, position on the side and monitor consciousness and glucose; give oral carbohydrate once safely awake.",
+    "source": "Australian Medicines Handbook; product information and local hypoglycaemia protocol."
+   },
+   {
+    "drug": "Thiamine",
+    "route": "Parenteral for suspected Wernicke encephalopathy",
+    "frequency": "According to hospital protocol",
+    "duration": "According to hospital protocol",
+    "adverse": "Injection-site reaction; rare severe hypersensitivity.",
+    "contraindications": "Known hypersensitivity requires specialist advice.",
+    "monitoring": "Monitor neurological response, hypersensitivity and nutritional electrolytes including magnesium.",
+    "source": "Therapeutic Guidelines; Australian Medicines Handbook."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for new or rapidly worsening confusion, reduced responsiveness, seizure, sudden speech or limb weakness, severe headache, breathing difficulty or immediate danger.",
+    "Stay with the person; do not let them drive or give food or drink if swallowing is unsafe."
+   ],
+   "amber": [
+    "After assessment, seek urgent same-day review for worsening attention, fever, poor intake, inability to pass urine or inability of carers to maintain safety.",
+    "If symptoms persist or recur after discharge, reassess urgently for a new or ongoing cause."
+   ],
+   "green": [
+    "After hospital discharge, arrange GP review within 48–72 hours or sooner if directed.",
+    "Once acute illness has resolved, reassess cognition and function if baseline impairment is suspected."
+   ]
+  },
+  "pearls": [
+   "Acute confusion is a medical emergency until assessed; do not attribute it to dementia or psychiatric illness without investigating medical causes.",
+   "A 4AT score of zero does not exclude fluctuating delirium.",
+   "A positive urine test alone does not establish urinary infection as the cause of confusion.",
+   "Assess decision-specific capacity and use the least restrictive lawful approach."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Meningitis, Hypoglycaemia",
+    "clue": "Poor feeding, lethargy or difficulty rousing requires urgent assessment and age-specific emergency protocols."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Hypoactive delirium, Medication adverse effect, Alzheimer disease",
+    "clue": "Obtain collateral about an acute change from baseline and review medicines; quiet withdrawal can be delirium."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Baseline and onset",
+    "q": "When was the person last definitely at their usual baseline, and who witnessed the change?",
+    "why": "Establishes acuity and the last-known-well time."
+   },
+   {
+    "area": "Course",
+    "q": "Did the change develop suddenly, over hours or days, or gradually over months; does it come and go?",
+    "why": "Distinguishes acute fluctuation from progressive decline."
+   },
+   {
+    "area": "Character",
+    "q": "Is the main change in attention, awareness, memory, speech, behaviour or recognition of people?",
+    "why": "Localises the cognitive or communication problem."
+   },
+   {
+    "area": "Arousal",
+    "q": "Are they unusually sleepy, difficult to wake, restless or more alert at some times than others?",
+    "why": "Detects altered arousal and hypoactive or fluctuating delirium."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Was there sudden facial droop, arm or leg weakness, speech difficulty, visual loss or severe headache?",
+    "why": "Identifies possible stroke or intracranial pathology."
+   },
+   {
+    "area": "Seizure and injury",
+    "q": "Was there a fall, head strike, collapse, witnessed seizure, subtle twitching or failure to recover afterwards?",
+    "why": "Identifies trauma or ongoing seizure activity."
+   },
+   {
+    "area": "Infection",
+    "q": "Has there been fever, severe headache, neck stiffness, rash, cough, breathlessness or painful urination?",
+    "why": "Looks for CNS or other infection using symptoms rather than urine results alone."
+   },
+   {
+    "area": "Metabolic triggers",
+    "q": "Does the person have diabetes, use insulin or a sulfonylurea, or have recent missed meals, sweating or tremor?",
+    "why": "Identifies hypoglycaemia risk and the need for immediate glucose testing."
+   },
+   {
+    "area": "Medicines",
+    "q": "Which prescribed, over-the-counter and herbal medicines are taken, and was any dose started, increased, missed or stopped recently?",
+    "why": "Detects adverse effects, overdose and withdrawal."
+   },
+   {
+    "area": "Alcohol and other drugs",
+    "q": "What alcohol or other drugs are used, when was the last use, and have withdrawal seizures or severe withdrawal occurred before?",
+    "why": "Assesses intoxication, withdrawal and risk of complications."
+   },
+   {
+    "area": "Nutrition and elimination",
+    "q": "Have food or fluid intake fallen, and is there constipation, pain or difficulty passing urine?",
+    "why": "Identifies common precipitants and nutritional risk."
+   },
+   {
+    "area": "Psychiatric symptoms and safety",
+    "q": "Are there hallucinations, marked mood changes, suicidal thoughts, aggression or fears that someone may be harmed?",
+    "why": "Assesses immediate safety while medical causes are evaluated."
+   },
+   {
+    "area": "Function and supports",
+    "q": "What can the person usually manage, and can they now walk, eat, take medicines and remain safe with available support?",
+    "why": "Measures change in function and immediate care needs."
+   },
+   {
+    "area": "Communication and capacity",
+    "q": "Do hearing aids, glasses or an interpreter help, and what does the person understand about the proposed assessment?",
+    "why": "Reduces communication barriers and supports decision-specific capacity assessment."
+   }
+  ]
+ }
 }

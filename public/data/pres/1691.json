@@ -335,6 +335,22 @@
   {
    "group": "Non-English Speaking Culturally and Linguistically Diverse (CALD) Adults",
    "advice": "Always use accredited independent professional interpreters (TIS National). Do not rely on family members or suspected neglecting caregivers to translate."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Assess access to adequate food, antenatal or postnatal care, and support with infant feeding. Speak with the patient privately and arrange perinatal and social supports with their consent."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Consider carer neglect, financial abuse, frailty and cognitive impairment; speak with the patient alone and assess decision-specific capacity rather than assuming incapacity. With consent, involve an elder abuse or adult safeguarding service, subject to applicable reporting duties."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider distance, transport, food availability and limited local services when assessing unmet needs. Arrange outreach or telehealth and practical transport or food support, while protecting confidentiality in small communities."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask privately about safety and who the patient trusts, including chosen family, without assuming that a partner or relative is supportive. Offer inclusive services and protect confidential information about sexual orientation, gender identity and care."
   }
  ],
  "patientEducation": [
@@ -686,5 +702,184 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify the concern",
+    "ask": "Who is concerned, what have they directly observed, and what help are they requesting?"
+   },
+   {
+    "step": "Speak privately",
+    "ask": "Can the adult speak safely and privately, with an independent interpreter or communication support if needed?"
+   },
+   {
+    "step": "Agree on priorities",
+    "ask": "What matters most to the adult today, and what support do they want?"
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Immediate unmet needs",
+    "need": "Access to food, water, shelter, communication and support today.",
+    "solution": "With the adult's involvement, arrange practical assistance and a named person to confirm it has arrived."
+   },
+   {
+    "issue": "Possible coercion or neglect",
+    "need": "A safe, private opportunity to disclose concerns without assuming intent.",
+    "solution": "Ask about fear and control, record facts separately from reports, and develop a safety plan."
+   },
+   {
+    "issue": "Decision-making and autonomy",
+    "need": "Support the adult to make each relevant decision.",
+    "solution": "Use accessible communication and trusted support; do not infer incapacity from a diagnosis, an unwise decision or a cognitive score alone."
+   },
+   {
+    "issue": "Care arrangements have failed",
+    "need": "Identify gaps without assuming deliberate neglect.",
+    "solution": "Explore service interruptions, financial barriers and carer support needs; arrange alternative assistance."
+   },
+   {
+    "issue": "Provider or statutory safeguarding concern",
+    "need": "An appropriate local pathway, proportionate to risk and the adult's wishes.",
+    "solution": "Consider the relevant state or territory adult safeguarding or public guardian service, aged care regulator, NDIS Commission or police, according to the circumstances."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Privacy and information sharing",
+    "detail": "Seek consent where practicable. If sharing without consent is considered necessary, check the applicable legal basis, limit disclosure and document the decision.",
+    "source": "Office of the Australian Information Commissioner: Australian Privacy Principles"
+   },
+   {
+    "duty": "Reporting",
+    "detail": "Check state or territory law and the relevant service setting; suspected adult neglect does not create a universal reporting duty for every GP. Aged care and NDIS providers may have separate incident-reporting obligations.",
+    "source": "Aged Care Quality and Safety Commission; NDIS Quality and Safeguards Commission; relevant state or territory law"
+   },
+   {
+    "duty": "Supported decision-making",
+    "detail": "Presume capacity unless established otherwise; consider capacity for the particular decision and verify any substitute decision-maker's authority.",
+    "source": "RACGP: Abuse and violence—working with our patients in general practice"
+   },
+   {
+    "duty": "Documentation",
+    "detail": "Record the adult's words, factual observations, preferences, consent, disclosures, decisions, referrals and follow-up arrangements.",
+    "source": "RACGP: Abuse and violence—working with our patients in general practice"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What prompted you to seek help now, and what would you like us to do?",
+    "why": "Clarifies the concern and desired outcome."
+   },
+   {
+    "area": "Source and timing",
+    "q": "What have you personally seen or been told, when did it start, and has the situation changed recently?",
+    "why": "Distinguishes direct observations from reports and establishes the course."
+   },
+   {
+    "area": "Immediate needs",
+    "q": "Does the adult have access to food, water, safe shelter and a way to call for help today?",
+    "why": "Identifies urgent practical gaps."
+   },
+   {
+    "area": "Daily assistance",
+    "q": "What help is needed each day, who normally provides it, and when did that support last happen?",
+    "why": "Identifies dependency and possible interruption of care."
+   },
+   {
+    "area": "Safety and control",
+    "q": "Does anyone frighten the adult, prevent them leaving or speaking privately, or control their access to help?",
+    "why": "Identifies coercion and safety risks."
+   },
+   {
+    "area": "Adult's wishes",
+    "q": "What does the adult say they need, and what assistance would they accept or decline?",
+    "why": "Keeps the response centred on their choices."
+   },
+   {
+    "area": "Money and access",
+    "q": "Can the adult access their own money, identification, phone and transport, or does someone else control these?",
+    "why": "Identifies barriers and possible financial exploitation."
+   },
+   {
+    "area": "Services",
+    "q": "Which aged care, disability, community or other services are involved, and have visits or deliveries been missed?",
+    "why": "Identifies service gaps and the appropriate contact."
+   },
+   {
+    "area": "Carer context",
+    "q": "Has anything changed for the carer, such as availability, resources or ability to provide support?",
+    "why": "Identifies practical causes and respite needs without assuming intent."
+   },
+   {
+    "area": "Communication",
+    "q": "What language, communication aid, interpreter or other support would help the adult participate independently?",
+    "why": "Enables accessible and private decision-making."
+   },
+   {
+    "area": "Trusted people",
+    "q": "Who does the adult trust to help, and is there anyone they do not want contacted?",
+    "why": "Avoids involving an unsafe person."
+   },
+   {
+    "area": "Decision-making arrangements",
+    "q": "Are there existing guardianship, financial authority or other decision-making documents, and where can they be verified?",
+    "why": "Clarifies authority without assuming a relative can decide."
+   },
+   {
+    "area": "Barriers and preferences",
+    "q": "Have cost, housing, transport, cultural safety or previous experiences made it difficult to accept help?",
+    "why": "Tailors support to the adult's circumstances."
+   },
+   {
+    "area": "Follow-up safety",
+    "q": "What is a safe way and time to contact the adult, and who can check that agreed help has arrived?",
+    "why": "Makes follow-up reliable and reduces the risk of unsafe contact."
+   }
+  ],
+  "sampleWording": [
+   "I am concerned that some essentials may not be reaching you. What is happening from your point of view?",
+   "You can tell me who is safe to involve. We can discuss what information would be shared and why.",
+   "If you want, we can contact an independent advocate together."
+  ],
+  "documents": [
+   "Contemporaneous factual record, including the adult's own words and agreed safety plan",
+   "Consent and information-sharing decisions",
+   "Copies of relevant guardianship or other decision-making documents, if available",
+   "Referral details and confirmation of who will follow up"
+  ],
+  "actions": [
+   {
+    "action": "If there is immediate danger or a life-threatening emergency, call 000.",
+    "who": "Person present or GP",
+    "when": "Immediately"
+   },
+   {
+    "action": "Arrange safe access to essentials and confirm delivery.",
+    "who": "GP or social worker with the adult and a trusted contact",
+    "when": "Today"
+   },
+   {
+    "action": "Offer an independent advocate and contact the relevant local safeguarding or provider complaints pathway as appropriate.",
+    "who": "GP or social worker, involving the adult wherever possible",
+    "when": "Promptly"
+   },
+   {
+    "action": "Agree on a safe contact method, named lead and review of whether support is working.",
+    "who": "GP practice and adult",
+    "when": "Before the encounter ends"
+   }
+  ],
+  "switchToClinical": [
+   "Immediate danger, serious deterioration or concern that the adult cannot safely wait: arrange urgent clinical assessment or call 000 as appropriate.",
+   "A concern about health or ability to make a specific decision requires clinical assessment alongside safeguarding."
+  ]
  }
 }

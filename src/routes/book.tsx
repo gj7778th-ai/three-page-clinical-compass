@@ -1,5 +1,10 @@
+import { rememberChapter } from "@/lib/lastChapter";
+import { CLINICAL_PLATE_GROUPS, groupsByHome } from "@/lib/clinicalPlateGroups";
+import { ClinicalPlates } from "@/components/ClinicalPlates";
+import { CHAT_GUIDES } from "@/lib/chatGuides";
 import { useIsOwner } from "@/lib/owner";
 import { ContentListItem } from "@/components/ContentListItem";
+import { SearchResults } from "@/components/SearchResults";
 import { SearchSuggestions } from "@/components/SearchSuggestions";
 import { matchesSearch } from "@/lib/searchSuggestions";
 import NAV_DATA from "@/data/refs/contents.json";
@@ -8,7 +13,7 @@ import emblem from "@/assets/vita-clinical-education-emblem.png.asset.json";
 import { topicIds } from "@/lib/topics";
 import { titleKeyword } from "@/lib/highlight";
 import { PROCEDURE_CATEGORIES } from "@/lib/procedureAtlas";
-import { EXAM_TOPIC } from "@/lib/examModules";
+import { EXAM_TOPIC, EXAM_MODULES } from "@/lib/examModules";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { chapterSlug } from "@/lib/chapterNav";
@@ -41,7 +46,7 @@ export const Route = createFileRoute("/book")({
 const built = builtNumbers;
 const COLORS = ["red", "blue", "green", "orange", "purple", "teal"];
 // Part 1 = presentations plus the former Part 4 skill chapters: these lead, care plans close, the rest follow presentations.
-const LEAD_NAMES = ["History Taking", "Physical Examination", "Symptom Assessment & Presentation Navigation", "Body-System Assessment & Presentations Index", "GP Aids: Calculators, Questionnaires & Scores"];
+const LEAD_NAMES = ["History Taking", "Physical Examination", "GP Aids: Calculators, Questionnaires & Scores"];
 const CARE = "Health Assessments & Care Plans";
 const unhomed = skills.filter((c) => !GUIDE_HOME[c.name]);
 const LEAD = LEAD_NAMES.map((n) => skills.find((c) => c.name === n)).filter((c): c is (typeof skills)[number] => !!c);
@@ -53,7 +58,9 @@ const IMAGING = "Choosing & Interpreting Imaging", PATHOLOGY = "Choosing & Inter
 // Standalone chapters without a /ref page open the app page that holds their content (owner: chapter 67 did not open).
 const ALT_PAGE = { "symptom-navigation": "/symptoms", "presentation-index": "/contents", "gp-domain-practice": "/gp-domains", "physical-signs": "/signs", "clinical-library": "/guide", "diagnostic-panels": "/panels" } as const;
 const altOf = (slug?: string) => (slug && slug in ALT_PAGE ? ALT_PAGE[slug as keyof typeof ALT_PAGE] : undefined);
-const TAIL = unhomed.filter((c) => !LEAD_NAMES.includes(c.name) && !HIDDEN_SKILLS.includes(c.name) && c.name !== IMAGING);
+// Old index chapters 3–4 removed from the Book (owner 9 Dec 2026); their presentations live in their system chapters; /symptoms and /contents stay.
+const REMOVED_INDEX = ["Symptom Assessment & Presentation Navigation", "Body-System Assessment & Presentations Index"];
+const TAIL = unhomed.filter((c) => !LEAD_NAMES.includes(c.name) && !REMOVED_INDEX.includes(c.name) && !HIDDEN_SKILLS.includes(c.name) && c.name !== IMAGING);
 const EBM = GP_AIDS.filter((a) => a.slug.startsWith("ebm-"));
 
 function Placeholder({ label, t }: { label: string; t: string }) {
@@ -96,8 +103,9 @@ function Index() {
     const h = decodeURIComponent(window.location.hash.slice(1));
     if (!h.startsWith("chapter-")) return;
     const c = presentationChapters.find((x) => chapterSlug(x.name) === h.slice(8));
-    if (!c) return;
-    setOpen("p:" + c.name);
+    const s = skills.find((x) => chapterSlug(x.name) === h.slice(8));
+    if (!c && !s) return;
+    setOpen(c ? "p:" + c.name : "s:" + s!.name);
     requestAnimationFrame(() => document.getElementById(h)?.scrollIntoView());
   }, []);
   const showCond = useShowConditions();
@@ -128,14 +136,18 @@ function Index() {
             {isOpen && c.name === "History Taking" && <ContentListItem kind="guide" id={String("medical-pronunciation")}><Link to="/guide/$slug" params={{ slug: "medical-pronunciation" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🗣️ Medical Pronunciation Handbook (difficult terms, eponyms and patient names)</Link></ContentListItem>}
             {isOpen && c.name.startsWith("Adolescent Health") && <ContentListItem kind="guide" id={String("adolescent-gender-health")}><Link to="/guide/$slug" params={{ slug: "adolescent-gender-health" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🧑 Adolescent Health and Gender Dysphoria – full guide</Link></ContentListItem>}
             {isOpen && c.name === "Genes, Chromosomes & Patterns of Inheritance" && <ContentListItem kind="guide" id={String("genetics-master")}><Link to="/guide/$slug" params={{ slug: "genetics-master" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🧬 Genetics, Genomics &amp; Genetic Counselling chapter (full reading)</Link></ContentListItem>}
+            {isOpen && c.name === "Genes, Chromosomes & Patterns of Inheritance" && <ContentListItem kind="guide" id="genetics-consultation-referral"><Link to="/guide/$slug" params={{ slug: "genetics-consultation-referral" }} className="mx-3 mt-2 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🩺 How to conduct a genetic consultation and referral</Link></ContentListItem>}
             {isOpen && nestedGuides.map((g) => g.ref && altOf(g.ref.slug) ? <Link key={g.name} to={altOf(g.ref.slug)!} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📋 {g.name} · S{g.topics[0]?.seq}</Link> : g.ref ? <ContentListItem key={g.name} kind="reference" id={String(g.ref.slug)}><Link key={g.name} to="/ref/$slug" params={{ slug: g.ref.slug }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">{g.name} · S{g.topics[0]?.seq}</Link></ContentListItem> : null)}
             {isOpen && relatedPresentations.length > 0 && <ul className="grid gap-2 p-3 sm:grid-cols-2">{relatedPresentations.map((p) => <li key={p.n}>{built.has(p.n) ? <ContentListItem kind="presentation" id={String(String(p.n))}><Link to="/p/$num" params={{ num: String(p.n) }} className="block rounded-md border bg-card p-3 hover:bg-secondary">P{p.seq} · {p.t} <TypeBadge n={p.n} /></Link></ContentListItem> : <Placeholder label={`P${p.seq}`} t={p.t} />}</li>)}</ul>}
             {isOpen && c.name === "Choosing & Interpreting Pathology" && <ContentListItem kind="guide" id={String("pathology-test-selection")}><Link to="/guide/$slug" params={{ slug: "pathology-test-selection" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:bg-secondary">Pathology test selection &amp; interpretation guide</Link></ContentListItem>}
+            {isOpen && c.name === "Choosing & Interpreting Pathology" && <ContentListItem kind="guide" id="neurophysiology-reading"><Link to="/guide/$slug" params={{ slug: "neurophysiology-reading" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:bg-secondary">How to read EEG, ECG, EMG and NCS</Link></ContentListItem>}
+            {isOpen && c.name === PATHOLOGY && <div className="grid gap-2 p-3 sm:grid-cols-2">{CHAT_GUIDES.filter((g) => ["illustrated-pathology", "electrophysiology-illustrated"].includes(g.slug)).map((g) => <ContentListItem key={g.slug} kind="guide" id={g.slug}><Link to="/guide/$slug" params={{ slug: g.slug }} className="block rounded-md border bg-card p-3 font-medium hover:bg-secondary">{g.title}</Link></ContentListItem>)}</div>}
+            {isOpen && c.ref?.slug === "physical-signs" && <ContentListItem kind="guide" id="clinical-syndromes"><Link to="/guide/$slug" params={{ slug: "clinical-syndromes" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:bg-secondary">Illustrated Atlas of Clinical Syndromes</Link></ContentListItem>}
             {isOpen && /Sports Medicine/.test(c.name) && <ContentListItem kind="guide" id={String("anti-doping-drug-testing")}><Link to="/guide/$slug" params={{ slug: "anti-doping-drug-testing" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🏅 Anti-doping, drug testing &amp; therapeutic use exemptions guide</Link></ContentListItem>}
             {isOpen && /Forensic|^Miscellaneous$/.test(c.name) && <ContentListItem kind="guide" id={String("police-blood-alcohol-testing")}><Link to="/guide/$slug" params={{ slug: "police-blood-alcohol-testing" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🚔 Police and patient-requested blood alcohol testing guide</Link></ContentListItem>}
             {isOpen && c.name === "Cannabis Medicine" && <ContentListItem kind="guide" id={String("cannabis-medicine")}><Link to="/guide/$slug" params={{ slug: "cannabis-medicine" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🌿 Cannabis Medicine guide – plants, products and prescribing</Link></ContentListItem>}
-            {isOpen && c.name === "Choosing & Interpreting Imaging" && <div className="grid gap-2 p-3 sm:grid-cols-2">{["diagnostic-imaging", "radiology-album"].map((slug) => <Link key={slug} to="/guide/$slug" params={{ slug }} className="rounded-md border bg-card p-3 font-medium hover:bg-secondary">{slug === "diagnostic-imaging" ? "Diagnostic imaging illustrated handbook" : "Radiology Album"}</Link>)}</div>}
-            {isOpen && c.ref?.slug === "physical-signs" && <ContentListItem kind="guide" id={String("clinical-picture-atlas")}><Link to="/guide/$slug" params={{ slug: "clinical-picture-atlas" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:bg-secondary">Grand Illustrated Atlas – clinical signs, symptoms and pathology</Link></ContentListItem>}
+            {isOpen && c.name === "Choosing & Interpreting Imaging" && <div className="grid gap-2 p-3 sm:grid-cols-2">{["diagnostic-imaging", "imaging-pathways", "radiology-album"].map((slug) => <Link key={slug} to="/guide/$slug" params={{ slug }} className="rounded-md border bg-card p-3 font-medium hover:bg-secondary">{slug === "diagnostic-imaging" ? "Diagnostic imaging illustrated handbook" : slug === "imaging-pathways" ? "Imaging pathways – which test first" : "Radiology Album"}</Link>)}</div>}
+            {isOpen && c.name === IMAGING && <ContentListItem kind="guide" id="radiology-interpretation"><Link to="/guide/$slug" params={{ slug: "radiology-interpretation" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:bg-secondary">How to Interpret Radiology – complete illustrated chapter</Link></ContentListItem>}
             {isOpen && c.name.startsWith("GP Aids") && <div className="grid gap-2 p-3 sm:grid-cols-2">{["autism-spectrum", "developmental-delay"].map((slug) => <Link key={slug} to="/guide/$slug" params={{ slug }} className="rounded-md border bg-card p-3 font-medium hover:bg-secondary">{slug === "autism-spectrum" ? "Autism assessment" : slug === "developmental-delay" ? "Developmental delay assessment" : "Medical Statistics & Evidence-Based Medicine"}</Link>)}</div>}
             {isOpen && c.name === "Choosing & Interpreting Imaging" && <ContentListItem kind="guide" id={String("imaging-test-selection")}><Link to="/guide/$slug" params={{ slug: "imaging-test-selection" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🩻 Imaging Test Selection &amp; Interpretation Guide</Link></ContentListItem>}
             {isOpen && (c.ref?.slug === "symptom-navigation" || c.ref?.slug === "presentation-index") && <NavChapter mode={c.ref.slug === "symptom-navigation" ? "az" : "sys"} />}
@@ -145,13 +157,15 @@ function Index() {
             )}
             {isOpen && c.name.startsWith("GP Aids") && <Link to="/gp-aids" className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🧮 Open all GP Aids calculators and scores</Link>}
             {isOpen && c.name === CARE && <Link to="/care-plan" className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📋 Open all care plan and health assessment sheets</Link>}
-            {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{items.map((t) => <li key={t.seq}>{c.name === "Genes, Chromosomes & Patterns of Inheritance" ? <ContentListItem kind="guide" id={String(`genetics-core-${String(items.indexOf(t) + 1).padStart(2, "0")}`)}><Link to="/guide/$slug" params={{ slug: `genetics-core-${String(items.indexOf(t) + 1).padStart(2, "0")}` }} className="flex gap-3 rounded-md border bg-card p-3 hover:bg-secondary"><span className="letter">S{t.seq}</span><span>{t.t}</span></Link></ContentListItem> : (c.name === "Physical Examination" && t.t === "Remote (telehealth) examination") ? <div className="grid gap-1"><ContentListItem kind="guide" id={String("teleconsultation")}><Link to="/guide/$slug" params={{ slug: "teleconsultation" }} hash="chapter-4-remote-examination-lookmovemeasuretestverify" className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t} – patient-assisted LOOK–MOVE–MEASURE–TEST–VERIFY</span></Link></ContentListItem><ContentListItem kind="presentation" id={String("2619")}><Link to="/p/$num" params={{ num: "2619" }} className="pl-3 text-sm text-primary underline">See also: Remote physical exam techniques on video</Link></ContentListItem></div> : (c.name === "Physical Examination" && EXAM_TOPIC[t.t]) ? <Link to="/exam/$slug" params={{ slug: EXAM_TOPIC[t.t]! }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : (c.name.startsWith("GP Aids") && aidsForTopic(t.t)[0]) ? <Link to="/gp-aids/$slug" params={{ slug: aidsForTopic(t.t)[0]!.slug }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : (c.name === ECG_CHAPTER && ecgTopics.some((e) => e.t === t.t)) ? <Link to="/ecg/$slug" params={{ slug: ecgSlug(t.t) }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : c.name.startsWith("Adolescent Health") ? <ContentListItem kind="guide" id={String("adolescent-gender-health")}><Link to="/guide/$slug" params={{ slug: "adolescent-gender-health" }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link></ContentListItem> : c.name === "History Taking" ? <Link to="/exam/$slug" params={{ slug: "history" }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : c.ref?.slug === "physical-signs" ? <Link to="/guide/$slug" params={{ slug: "clinical-picture-atlas" }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t} – Grand Illustrated Atlas</span></Link> : altOf(c.ref?.slug) ? <Link to={altOf(c.ref?.slug)!} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}{c.topics.length === 1 ? " – full guide" : ""}</span></Link> : c.ref ? <ContentListItem kind="reference" id={String(c.ref.slug)}><Link to="/ref/$slug" params={{ slug: c.ref.slug }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link></ContentListItem> : <Placeholder label={`S${t.seq}`} t={t.t} />}</li>)}</ul>}
+            {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{items.map((t) => <li key={t.seq}>{c.name === "Genes, Chromosomes & Patterns of Inheritance" ? <ContentListItem kind="guide" id={String(`genetics-core-${String(items.indexOf(t) + 1).padStart(2, "0")}`)}><Link to="/guide/$slug" params={{ slug: `genetics-core-${String(items.indexOf(t) + 1).padStart(2, "0")}` }} className="flex gap-3 rounded-md border bg-card p-3 hover:bg-secondary"><span className="letter">S{t.seq}</span><span>{t.t}</span></Link></ContentListItem> : (c.name === "Physical Examination" && t.t === "Remote (telehealth) examination") ? <div className="grid gap-1"><ContentListItem kind="guide" id={String("teleconsultation")}><Link to="/guide/$slug" params={{ slug: "teleconsultation" }} hash="chapter-4-remote-examination-lookmovemeasuretestverify" className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t} – patient-assisted LOOK–MOVE–MEASURE–TEST–VERIFY</span></Link></ContentListItem><ContentListItem kind="presentation" id={String("2619")}><Link to="/p/$num" params={{ num: "2619" }} className="pl-3 text-sm text-primary underline">See also: Remote physical exam techniques on video</Link></ContentListItem></div> : (c.name === "Physical Examination" && EXAM_TOPIC[t.t]) ? (EXAM_MODULES.find((m) => m.slug === EXAM_TOPIC[t.t])?.group === "Musculoskeletal" || /^Musculoskeletal/.test(t.t)) ? <div className="grid gap-1"><Link to="/exam/$slug" params={{ slug: EXAM_TOPIC[t.t]! }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link><ul aria-label="Joint examinations" className="grid gap-1 pl-3">{EXAM_MODULES.filter((m) => m.group === EXAM_MODULES.find((x) => x.slug === "shoulder")?.group).map((m) => <li key={m.slug}><Link to="/exam/$slug" params={{ slug: m.slug }} className="text-sm text-primary underline">{m.title}{m.slug === "shoulder" ? " – examination and special tests" : ""}</Link></li>)}</ul></div> : <Link to="/exam/$slug" params={{ slug: EXAM_TOPIC[t.t]! }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : (c.name.startsWith("GP Aids") && aidsForTopic(t.t)[0]) ? <Link to="/gp-aids/$slug" params={{ slug: aidsForTopic(t.t)[0]!.slug }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : (c.name === ECG_CHAPTER && ecgTopics.some((e) => e.t === t.t)) ? <Link to="/ecg/$slug" params={{ slug: ecgSlug(t.t) }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : c.name.startsWith("Adolescent Health") ? <ContentListItem kind="guide" id={String("adolescent-gender-health")}><Link to="/guide/$slug" params={{ slug: "adolescent-gender-health" }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link></ContentListItem> : c.name === "History Taking" ? <Link to="/exam/$slug" params={{ slug: "history" }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link> : c.ref?.slug === "physical-signs" ? <div className="grid gap-1"><Link to="/guide/$slug" params={{ slug: "clinical-picture-atlas" }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">Atlas</span></Link><div className="pl-3 text-sm font-semibold">Clinical plates</div><ul aria-label="Clinical plate groups" className="grid gap-1 pl-3">{CLINICAL_PLATE_GROUPS.map((g) => <li key={g.key}><Link to="/clinical-plates" search={{ group: g.key }} className="text-sm text-primary underline">{g.title}</Link></li>)}</ul></div> : altOf(c.ref?.slug) ? <Link to={altOf(c.ref?.slug)!} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}{c.topics.length === 1 ? " – full guide" : ""}</span></Link> : c.ref ? <ContentListItem kind="reference" id={String(c.ref.slug)}><Link to="/ref/$slug" params={{ slug: c.ref.slug }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="letter">S{t.seq}</span><span className="min-w-0 break-words">{t.t}</span></Link></ContentListItem> : <Placeholder label={`S${t.seq}`} t={t.t} />}</li>)}</ul>}
+            {isOpen && c.name === "Physical Examination" && <div className="px-3"><h3 className="mt-2 font-semibold">Physical signs plates by system</h3>{groupsByHome("exam").map((k) => <div key={k}><h4 className="mt-3 text-sm font-semibold text-primary">{CLINICAL_PLATE_GROUPS.find((g) => g.key === k)?.title}</h4><ClinicalPlates groups={[k]} /></div>)}</div>}
+            {isOpen && c.name === "Physical Examination" && <div className="px-3 pb-3"><h3 className="mb-2 font-semibold">Surgical examinations</h3><ul className="grid gap-2 sm:grid-cols-2">{EXAM_MODULES.filter((m) => m.group === "Surgical").map((m) => <li key={m.slug}><Link to="/exam/$slug" params={{ slug: m.slug }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="min-w-0 break-words">{m.title}</span></Link></li>)}</ul><h3 className="mb-2 mt-4 font-semibold">Miscellaneous examination stations <Link to="/amc-topics" className="ml-2 text-sm font-normal underline">All misc topics →</Link></h3><ul className="grid gap-2 sm:grid-cols-2">{EXAM_MODULES.filter((m) => m.group === "Misc").map((m) => <li key={m.slug}><Link to="/exam/$slug" params={{ slug: m.slug }} className="flex gap-3 rounded-md border bg-card p-3 hover:border-primary hover:bg-secondary"><span className="min-w-0 break-words">{m.title}</span></Link></li>)}</ul></div>}
           </section>
         );
   };
   let no = 0; // chapter numbers follow what is shown, with no gaps
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8">
+    <main className="mx-auto max-w-5xl px-4 py-8" onClickCapture={(e) => { const sec = (e.target as HTMLElement).closest?.("section[id^='chapter-']"); if (sec && (e.target as HTMLElement).closest("a")) rememberChapter(sec.id); }}>
       <header className="sheet-header mb-6">
         <img src={emblem.url} alt="Vita Clinical Education" className="h-16 w-16 shrink-0 rounded-lg bg-white object-contain p-1" draggable={false} />
         <div>
@@ -169,7 +183,7 @@ function Index() {
           className="w-full rounded-lg border bg-card px-4 py-3 text-base outline-none focus:ring-2 focus:ring-ring" />
         <select aria-label="Review status" value={rv} onChange={(e) => setRv(e.target.value as typeof rv)} className="w-full rounded-lg border bg-card px-4 py-3 text-base">
           <option value="all">All presentation sheets</option>
-          <option value="ai">AI-drafted – still need clinical review</option>
+          <option value="ai">For clinical review</option>
           <option value="reviewed">Reviewed by the clinical team</option>
         </select>
         {showCond && <input value={qc} onChange={(e) => setQc(e.target.value)} placeholder="🔎 Search a condition…" aria-label="Search a condition"
@@ -177,6 +191,7 @@ function Index() {
       </div>
 
       <SearchSuggestions onChoose={setQp} />
+      <SearchResults q={qp} />
       <Link to="/foreword" className="mb-4 block rounded-md border bg-card p-4 font-medium hover:border-primary hover:bg-secondary">📜 About GP Atlas &amp; Foreword, clinical disclaimer &amp; copyright</Link>
       <section id="presentations" className="part1-panel mb-4 mt-8 scroll-mt-4 rounded-lg p-5 shadow-md">
         <h2 className="font-display text-3xl font-bold">Part 1 – Patient Presentations &amp; Clinical Aids</h2>
@@ -213,6 +228,13 @@ function Index() {
                 {guides.some((g) => g.name === "Focused Psychological Strategies") && <ContentListItem kind="guide" id={String("fps-stations")}><Link to="/guide/$slug" params={{ slug: "fps-stations" }} className="rounded-md border bg-card px-3 py-2 text-sm font-medium hover:border-primary hover:bg-secondary">🧠 FPS example dialogues</Link></ContentListItem>}
               </div>
             )}
+            {isOpen && readingFor(c.name).length > 0 && (
+              <div className="mx-3 mt-3 rounded-md border bg-card p-3">
+                <p className="mb-2 text-sm font-bold text-primary">📖 Reading</p>
+                <ul className="grid gap-1 sm:grid-cols-2">{readingFor(c.name).map((g) => <li key={g.slug}><ContentListItem kind="guide" id={g.slug}><Link to="/guide/$slug" params={{ slug: g.slug }} className="block rounded px-2 py-1 text-sm font-medium hover:bg-secondary">{g.title}</Link></ContentListItem></li>)}</ul>
+                <p className="mt-3 text-sm font-bold text-primary">🩺 Presentations</p>
+              </div>
+            )}
             {isOpen && (
               <ul className="grid gap-2 p-3 sm:grid-cols-2">
                 {items.map((p) => (
@@ -241,6 +263,7 @@ function Index() {
         <section key={k} id="chapter-evidence-based-medicine" className={`sec ${COLORS[n % 6]} mb-3 scroll-mt-4`}>
           <Button variant="ghost" onClick={() => toggle(k)} aria-expanded={isOpen} className="sec-h h-auto w-full justify-start whitespace-normal rounded-none text-left text-lg hover:bg-secondary"><span className="flex-1">{n}. Medical Statistics &amp; Evidence-Based Medicine</span><span className="shrink-0 text-sm font-normal">EBM 1–{EBM.length}</span></Button>
           {isOpen && <ContentListItem kind="guide" id={String("medical-statistics")}><Link to="/guide/$slug" params={{ slug: "medical-statistics" }} className="mx-3 mt-3 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">📊 Medical Statistics &amp; Evidence-Based Medicine – full chapter with diagrams</Link></ContentListItem>}
+          {isOpen && <a href="/tools/ebm-atlas.html" target="_blank" rel="noopener" className="mx-3 mt-2 block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">🧮 EBM &amp; Statistics Atlas – calculators and practice (2×2 tables, likelihood ratios, NNT/NNH, pre/post-test probability)</a>}
           {isOpen && <ul className="grid gap-2 p-3 sm:grid-cols-2">{EBM.map((a) => <li key={a.slug}><Link to="/gp-aids/$slug" params={{ slug: a.slug }} className="block rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">{a.title}</Link></li>)}</ul>}
         </section>); })()}
 
@@ -355,3 +378,16 @@ function TypeBadge({ n }: { n: number }) {
   const t = (TYPES as Record<string, string>)[String(n)];
   return t ? <span className={`ml-1 inline-block rounded px-1.5 text-xs font-bold text-white ${TYPE_STYLE[t]}`}>Type {t}</span> : null;
 }
+
+/** Chat-guide groups that belong inside a Part 1 chapter: articles show above that chapter's presentations. */
+const READING_HOME: Record<string, string> = {
+  "Combined Pathology and Imaging – Diagnostic Imaging & Interpretation": "Choosing & Interpreting Pathology",
+  "Combined Pathology and Imaging – Test Selection & Interpretation": "Choosing & Interpreting Pathology",
+  "Gynaecology & Obstetrics": "Gynaecology & Obstetrics", "Infections & Immunology": "Infections & Immunology",
+  "Blood & Bone Marrow": "Blood & Bone Marrow (incl. Myeloproliferative & Lymphomas)",
+  "Cannabis Medicine": "Cannabis Medicine", "Prescribing": "Prescribing & Medication Requests", "Teleconsultation": "Telehealth Consultations",
+  "Mental health": "Psychiatry & Mental Health", "Occupational & WorkCover": "Occupational Medicine", "Sports Medicine": "Sports Medicine & Injuries",
+  "Dermatology": "Skin", "Adolescent Health": "Paediatrics & Adolescents", "Forensic Medicine": "Miscellaneous",
+  "Insurance & Medicolegal": "Everyday Non-Clinical Scenarios", "Statutory & Disability Assessments": "Everyday Non-Clinical Scenarios",
+};
+function readingFor(chapter: string) { return CHAT_GUIDES.filter((g) => !g.hidden && READING_HOME[g.group] === chapter); }

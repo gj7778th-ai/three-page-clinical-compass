@@ -336,6 +336,22 @@
   {
    "group": "LGBTQIA+ patients",
    "advice": "Do not assume the request is inappropriate because of identity or orientation; respond consistently, respectfully, and without bias."
+  },
+  {
+   "group": "Children",
+   "advice": "Respond to a child’s wish for personal contact with age-appropriate, clear boundaries; a romantic or sexual relationship is never appropriate. Involve a parent or guardian where safe, and follow child-protection and mandatory reporting requirements if grooming or abuse is suspected."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Maintain clear professional boundaries; a romantic or sexual relationship with a person under 18 is never appropriate, regardless of apparent consent. Assess for coercion or grooming and follow applicable child-protection and mandatory reporting requirements."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified independent interpreter when needed to explain boundaries clearly and confidentially. Avoid assumptions about cultural expectations, and consider power imbalances, trauma and concerns about access to another clinician."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Communicate boundaries in an accessible way and make reasonable adjustments without assuming lack of capacity. Consider dependence on the GP, communication barriers and vulnerability to exploitation when deciding whether support or safeguarding is needed."
   }
  ],
  "patientEducation": [
@@ -537,5 +553,193 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify",
+    "ask": "What contact is being requested, and is any care still ongoing?"
+   },
+   {
+    "step": "Set a boundary",
+    "ask": "Can the request be declined clearly and respectfully without discussing the GP’s personal life?"
+   },
+   {
+    "step": "Plan",
+    "ask": "Are there outstanding care arrangements, safety concerns, or reasons to seek advice?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What exactly has the former patient requested: friendship, a date, private messaging, or another form of contact?",
+    "why": "Clarifies the boundary sought."
+   },
+   {
+    "area": "Timing",
+    "q": "When was the request first made, and has the contact changed or continued since then?",
+    "why": "Establishes the course of contact."
+   },
+   {
+    "area": "Initiation",
+    "q": "What was happening immediately before the approach, and who initiated each contact?",
+    "why": "Clarifies context and possible boundary drift."
+   },
+   {
+    "area": "Care status",
+    "q": "When did the GP last provide care, and are there outstanding results, referrals, or other responsibilities?",
+    "why": "Identifies ongoing professional obligations."
+   },
+   {
+    "area": "Prior relationship",
+    "q": "How long and how closely did the GP provide care, and did the former patient depend particularly on that relationship?",
+    "why": "Identifies a potentially continuing power imbalance."
+   },
+   {
+    "area": "Previous boundaries",
+    "q": "Have there been earlier invitations, gifts, personal disclosures, or private communications from either person?",
+    "why": "Identifies possible mixed messages."
+   },
+   {
+    "area": "Understanding",
+    "q": "What does the former patient understand about the end of care and the GP’s professional boundaries?",
+    "why": "Helps tailor a clear response."
+   },
+   {
+    "area": "Response",
+    "q": "Has the GP already declined or set limits, and how were those limits communicated?",
+    "why": "Avoids ambiguity and guides follow-up."
+   },
+   {
+    "area": "Communication channels",
+    "q": "Which channels have been used, including the practice portal, phone, social media, or in-person visits?",
+    "why": "Supports appropriate communication limits."
+   },
+   {
+    "area": "Persistence and safety",
+    "q": "Has contact continued after a refusal, or involved threats, unwanted attendance, following, or staff?",
+    "why": "Identifies practical safety concerns."
+   },
+   {
+    "area": "Consent and pressure",
+    "q": "Is anyone pressuring either person to continue contact, keep it secret, or exchange favours?",
+    "why": "Identifies possible coercion or exploitation."
+   },
+   {
+    "area": "Access needs",
+    "q": "Does the former patient need another GP, an interpreter, accessible communication, or help navigating a small community?",
+    "why": "Supports equitable access and clear communication."
+   },
+   {
+    "area": "Impact",
+    "q": "How has the contact affected the former patient’s access to care, the GP, or practice staff?",
+    "why": "Helps plan proportionate support and safety measures."
+   },
+   {
+    "area": "Records and advice",
+    "q": "What relevant messages or records exist, and has the GP sought practice or medico-legal advice?",
+    "why": "Supports accurate documentation and early guidance."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Former therapeutic relationship",
+    "need": "Recognise that trust, vulnerability and professional influence may persist after care ends.",
+    "solution": "Decline the approach and seek independent medico-legal advice; do not assume that elapsed time alone resolves the boundary."
+   },
+   {
+    "issue": "Ambiguous or repeated contact",
+    "need": "Give a consistent, non-judgemental response.",
+    "solution": "State the limit once clearly and direct necessary practice communication through an agreed channel."
+   },
+   {
+    "issue": "Ongoing care",
+    "need": "Avoid disrupting care or leaving outstanding responsibilities unattended.",
+    "solution": "Arrange another clinician where appropriate and coordinate any necessary handover."
+   },
+   {
+    "issue": "Threats or unwanted contact",
+    "need": "Protect the former patient, GP and staff without assuming a single respectful approach is harassment.",
+    "solution": "Preserve communications, involve the practice manager and seek police assistance when appropriate."
+   },
+   {
+    "issue": "Confidentiality",
+    "need": "Limit disclosure and record access to what is necessary and authorised.",
+    "solution": "Discuss details only with appropriate advisers or staff; obtain consent for handover unless disclosure is otherwise authorised or required."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Maintain professional boundaries",
+    "detail": "The GP is responsible for maintaining boundaries, including where the prior therapeutic relationship may still influence the former patient.",
+    "source": "Medical Board of Australia, Sexual boundaries in the doctor-patient relationship"
+   },
+   {
+    "duty": "Ensure continuity",
+    "detail": "When care is ongoing, make reasonable arrangements for continued care and handover rather than abandoning the patient.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Protect confidentiality",
+    "detail": "Keep records secure and disclose information only with consent or another lawful basis.",
+    "source": "Office of the Australian Information Commissioner, Guide to health privacy"
+   },
+   {
+    "duty": "Document and seek advice",
+    "detail": "Keep an accurate, factual record and seek advice when boundaries, safety or reporting obligations are uncertain.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   }
+  ],
+  "sampleWording": [
+   "Thank you for being open. I cannot have a personal or romantic relationship with you. This boundary is about my professional responsibility, not a judgement about you.",
+   "If you need ongoing care, the practice can help arrange another clinician.",
+   "Please use the practice’s agreed contact channel for any necessary care-related communication."
+  ],
+  "documents": [
+   "Factual, dated record of the request, response and follow-up plan",
+   "Relevant messages or incident records, stored securely",
+   "Practice boundary and safety policies",
+   "Handover summary and consent documentation if transfer is arranged"
+  ],
+  "actions": [
+   {
+    "action": "Decline clearly and avoid private or mixed-message contact.",
+    "who": "GP",
+    "when": "At the approach"
+   },
+   {
+    "action": "Record the interaction factually, including relevant exact words.",
+    "who": "GP",
+    "when": "As soon as practicable"
+   },
+   {
+    "action": "Seek confidential advice about the prior relationship, boundaries and any reporting obligations.",
+    "who": "GP and medico-legal adviser",
+    "when": "Early, particularly if there has been reciprocal contact"
+   },
+   {
+    "action": "Identify outstanding care responsibilities and arrange alternative care or handover if needed.",
+    "who": "GP and practice manager",
+    "when": "Promptly"
+   },
+   {
+    "action": "Coordinate staff safety and preserve relevant communications if contact becomes threatening or persistent.",
+    "who": "Practice manager",
+    "when": "When concerns arise"
+   },
+   {
+    "action": "Call 000 for an immediate threat or emergency.",
+    "who": "Anyone at risk or present",
+    "when": "Immediately"
+   }
+  ],
+  "switchToClinical": [
+   "If a separate care concern is raised, arrange assessment by an appropriate clinician; use emergency services for imminent danger."
+  ]
  }
 }

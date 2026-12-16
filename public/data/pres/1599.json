@@ -379,6 +379,26 @@
   {
    "group": "Rural and remote",
    "advice": "If review access is limited, reduce the threshold for escalation and provide a more detailed safety plan, including local emergency pathways."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Use a low threshold for assessment because infants can deteriorate rapidly. Fever of 38°C or higher in an infant under 3 months, poor feeding, unusual drowsiness or breathing difficulty warrants urgent assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess the young person’s capacity to consent and explain confidentiality and its limits. Agree on how they can seek review and whom they can involve if symptoms worsen."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter to explain the expected course, warning signs and review plan, and check understanding. Address practical barriers to returning for review, including costs and transport."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt communication and the safety plan to the person’s needs, and involve a support person with their consent. Ask about changes from their usual function or behaviour that may signal deterioration."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Agree on a confidential way to communicate follow-up and results. Avoid assumptions about anatomy, partners or practices when assessing symptoms and explaining warning signs."
   }
  ],
  "patientEducation": [
@@ -797,5 +817,403 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant under 3 months",
+   "ddx": "Sepsis",
+   "clue": "Temperature of 38°C or higher, poor feeding or unusual drowsiness requires urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy or possible pregnancy",
+   "ddx": "Ectopic pregnancy, Urinary tract infection",
+   "clue": "Pain or bleeding warrants pregnancy testing and urgent assessment; urinary infection in pregnancy needs prompt review.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Sepsis, Myocardial infarction, Medication adverse effect",
+   "clue": "New confusion, falls or functional decline may be the presenting change without typical fever or chest pain.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Occupation or activity involving combustion equipment",
+   "ddx": "Carbon monoxide poisoning",
+   "clue": "Ask about enclosed-space engines or heaters and whether co-workers are affected; leave the exposure.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is the symptom improving, stable or worsening, and what can you no longer do?",
+    "answers": [
+     {
+      "answer": "Mild, improving and usual function preserved",
+      "pointsTo": "Minor viral upper respiratory illness",
+      "why": "A short, improving course can support observation after assessment."
+     },
+     {
+      "answer": "Rapid deterioration or loss of function",
+      "pointsTo": "Sepsis",
+      "why": "Rapid change requires urgent reassessment rather than observation."
+     }
+    ]
+   },
+   {
+    "q": "Is there chest pain or new breathlessness?",
+    "answers": [
+     {
+      "answer": "Pressure-like pain with sweating",
+      "pointsTo": "Myocardial infarction",
+      "why": "Possible acute coronary syndrome needs emergency assessment."
+     },
+     {
+      "answer": "Sudden breathlessness with pleuritic pain",
+      "pointsTo": "Pulmonary embolism",
+      "why": "A pulmonary vascular cause needs urgent exclusion."
+     }
+    ]
+   },
+   {
+    "q": "Could you be pregnant, and do you have abdominal pain or bleeding?",
+    "answers": [
+     {
+      "answer": "Pregnancy possible with pain, bleeding or faintness",
+      "pointsTo": "Ectopic pregnancy",
+      "why": "A ruptured ectopic pregnancy can cause life-threatening bleeding."
+     }
+    ]
+   },
+   {
+    "q": "Do symptoms occur around a heater, engine or workplace, and is anyone else affected?",
+    "answers": [
+     {
+      "answer": "Headache or nausea linked to combustion exposure, especially in several people",
+      "pointsTo": "Carbon monoxide poisoning",
+      "why": "A shared exposure pattern is a key clue."
+     }
+    ]
+   },
+   {
+    "q": "Did symptoms begin after a medicine was started or its dose changed?",
+    "answers": [
+     {
+      "answer": "Symptoms began soon after a change",
+      "pointsTo": "Medication adverse effect",
+      "why": "Timing may identify a reversible cause, but does not exclude serious illness."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "What symptom are you observing, when did it start, and is it improving, unchanged or worsening?",
+    "why": "Establishes the trajectory and whether the expected course is plausible."
+   },
+   {
+    "area": "Character",
+    "q": "Where is the symptom, what does it feel like, and is it constant or episodic?",
+    "why": "Localisation and character guide a focused assessment."
+   },
+   {
+    "area": "Severity and function",
+    "q": "How severe is it, and can you eat, drink, sleep, work and do usual activities?",
+    "why": "Functional deterioration lowers the threshold for review."
+   },
+   {
+    "area": "Triggers",
+    "q": "Does it change with exertion, meals, position, breathing, heat or leaving home or work?",
+    "why": "A reproducible pattern may identify the affected system or an exposure."
+   },
+   {
+    "area": "Infection",
+    "q": "Have you had fever, rigors, cough, urinary symptoms, rash or rapidly worsening illness?",
+    "why": "Identifies a possible infection source or systemic deterioration."
+   },
+   {
+    "area": "Cardiorespiratory red flags",
+    "q": "Any chest pressure, new breathlessness, palpitations, coughing blood or fainting?",
+    "why": "May indicate a time-critical cardiopulmonary problem."
+   },
+   {
+    "area": "Neurological and allergic red flags",
+    "q": "Any confusion, new weakness, speech change, severe sudden headache, throat swelling or wheeze?",
+    "why": "Identifies possible neurological or airway emergencies."
+   },
+   {
+    "area": "Abdominal and pregnancy risk",
+    "q": "Any localised or severe abdominal pain, bleeding or vomiting? Could you be pregnant, and when was your last period?",
+    "why": "Guides urgent assessment and pregnancy testing where relevant."
+   },
+   {
+    "area": "Hydration",
+    "q": "Are you keeping fluids down, and has your urine output fallen?",
+    "why": "Persistent fluid losses or reduced urine may require early assessment."
+   },
+   {
+    "area": "Exposure",
+    "q": "Any recent smoke, gas heaters, engines, chemicals, heat, dust or workplace exposure; is anyone else affected?",
+    "why": "A shared or location-linked pattern can reveal a toxic exposure."
+   },
+   {
+    "area": "Infectious exposures",
+    "q": "Any sick contacts, travel, untreated water or unusual food before symptoms began?",
+    "why": "Changes the likely infectious causes and testing needs."
+   },
+   {
+    "area": "Medicines and vulnerability",
+    "q": "What medicines, supplements and substances do you use, what has changed, and do you have immune suppression or major chronic disease?",
+    "why": "Identifies adverse effects and a lower threshold for investigation."
+   },
+   {
+    "area": "Previous episodes and treatment",
+    "q": "Has this happened before, was a diagnosis made, and what have you tried this time?",
+    "why": "A changed pattern or failed treatment may need reassessment."
+   },
+   {
+    "area": "Safety and preferences",
+    "q": "What worries you most, and can you monitor symptoms and access review or emergency care, including after hours?",
+    "why": "A practical follow-up plan is essential for safe observation."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "No routine test for a clinically typical minor viral upper respiratory illness",
+    "why": "Testing is unlikely to change management when the patient is well and improving.",
+    "positive": "Clinical diagnosis; no routine investigation required.",
+    "changes": "New focal or systemic signs prompt reassessment and targeted testing."
+   },
+   {
+    "test": "Urine pregnancy test when pregnancy is possible and pain or bleeding is present",
+    "why": "Identifies pregnancy requiring consideration of ectopic pregnancy.",
+    "positive": "Positive urine or serum hCG.",
+    "changes": "Pain or bleeding with a positive test requires urgent assessment and ultrasound; a positive test does not locate the pregnancy."
+   },
+   {
+    "test": "ECG and serial troponin in suspected myocardial infarction",
+    "why": "Investigates acute myocardial injury and ischaemia.",
+    "positive": "New ischaemic ECG changes and/or a rise or fall in troponin.",
+    "changes": "Emergency cardiac assessment; a normal initial ECG or troponin does not exclude acute coronary syndrome."
+   },
+   {
+    "test": "Venous or arterial carboxyhaemoglobin by co-oximetry",
+    "why": "Investigates suspected carbon monoxide exposure.",
+    "positive": "Elevated carboxyhaemoglobin supports exposure.",
+    "changes": "Remove from exposure and arrange emergency assessment without waiting for the result; levels can fall after oxygen or time away from exposure."
+   },
+   {
+    "test": "Blood cultures, lactate and source-directed tests in suspected sepsis",
+    "why": "Help identify infection and assess severity.",
+    "positive": "A pathogen in blood cultures or elevated lactate may support the assessment.",
+    "changes": "Urgent hospital sepsis management; normal results do not exclude sepsis and testing must not delay escalation."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Minor viral upper respiratory illness",
+    "features": "Short-lived nasal congestion, rhinorrhoea, sore throat or cough.",
+    "discriminator": "Well appearing with an improving upper respiratory pattern.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "No routine investigation required.",
+    "management": "Fluids and rest; adults may use paracetamol 500 mg to 1 g orally every 4–6 hours as needed, maximum 4 g/day.",
+    "disposition": "GP review if worsening or not improving as expected; earlier review for breathlessness or systemic illness."
+   },
+   {
+    "tier": "common",
+    "condition": "Self-limiting gastroenteritis",
+    "features": "Acute diarrhoea, often with vomiting and cramping.",
+    "discriminator": "Short illness with sick contacts and no focal abdominal tenderness.",
+    "tests": "Clinical diagnosis – no routine investigations required in a mild typical illness.",
+    "expected": "No routine investigation required.",
+    "management": "Frequent small volumes of oral rehydration solution; resume food as tolerated.",
+    "disposition": "GP review within 24 hours if unable to maintain intake or not improving; ED for severe dehydration, bloody diarrhoea with systemic illness or severe abdominal pain."
+   },
+   {
+    "tier": "common",
+    "condition": "Mild musculoskeletal strain",
+    "features": "Localised muscle pain following exertion or injury.",
+    "discriminator": "Pain reproduced by use of the affected muscle without major loss of function.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "No routine investigation required.",
+    "management": "Relative rest followed by gradual activity; adults may use paracetamol 500 mg to 1 g orally every 4–6 hours as needed, maximum 4 g/day.",
+    "disposition": "GP review in 1–2 weeks if not improving; earlier assessment for severe pain or loss of function."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Urinary tract infection",
+    "features": "New dysuria and urinary frequency or urgency.",
+    "discriminator": "Lower urinary symptoms without vaginal discharge support cystitis.",
+    "tests": "Urinalysis; urine culture when clinically indicated.",
+    "expected": "Leucocytes or nitrites on dipstick; culture may grow a urinary pathogen.",
+    "management": "Treat confirmed or clinically likely infection with an appropriate antibiotic guided by pregnancy status, local guidance and culture.",
+    "disposition": "GP review within 48 hours if not improving; same-day assessment for fever, flank pain, pregnancy or systemic illness."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Asthma flare",
+    "features": "Episodic wheeze, cough, chest tightness and breathlessness.",
+    "discriminator": "Symptoms triggered by smoke or an allergen in a person with asthma.",
+    "tests": "Peak expiratory flow if feasible and known baseline available; pulse oximetry.",
+    "expected": "Peak flow may be reduced from personal best; oxygen saturation may fall in a severe flare.",
+    "management": "Use the prescribed reliever and asthma action plan; assess inhaler and spacer technique.",
+    "disposition": "Same-day review for worsening or inadequate reliever response; call 000 for severe breathlessness, exhaustion or difficulty speaking."
+   },
+   {
+    "tier": "rare",
+    "condition": "Carbon monoxide poisoning",
+    "features": "Headache, nausea, dizziness or confusion after combustion exposure.",
+    "discriminator": "Several people affected or symptoms linked to a heater, generator or engine.",
+    "tests": "Venous or arterial carboxyhaemoglobin by co-oximetry.",
+    "expected": "Elevated carboxyhaemoglobin supports exposure; a lower level after oxygen or elapsed time does not exclude it.",
+    "management": "Leave the source without endangering rescuers; give high-flow oxygen if available and contact the Poisons Information Centre on 13 11 26.",
+    "disposition": "ED assessment; call 000 for collapse, confusion, chest pain or significant symptoms. Do not re-enter until the source is declared safe."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Myocardial infarction",
+    "features": "Central chest pressure, sometimes with sweating, nausea or breathlessness.",
+    "discriminator": "Persistent pressure or exertional chest discomfort, potentially radiating to the arm or jaw.",
+    "tests": "ECG and serial troponin in ED.",
+    "expected": "New ischaemic ECG changes and/or a rise or fall in troponin; initial tests can be normal.",
+    "management": "Call 000; if appropriate and no aspirin allergy or active bleeding, give aspirin 300 mg orally to chew.",
+    "disposition": "Immediate ambulance transfer to ED."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pulmonary embolism",
+    "features": "Sudden breathlessness, pleuritic chest pain, tachycardia or haemoptysis.",
+    "discriminator": "Unexplained acute dyspnoea, especially with unilateral leg swelling or recent immobilisation.",
+    "tests": "Risk-guided D-dimer and CT pulmonary angiography or other imaging in hospital.",
+    "expected": "CT pulmonary angiography may show a pulmonary arterial filling defect.",
+    "management": "Arrange urgent hospital assessment; anticoagulation is guided by hospital assessment and bleeding risk.",
+    "disposition": "Immediate ED assessment; call 000 if unstable, severely breathless or collapsed."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Ectopic pregnancy",
+    "features": "Early pregnancy with pelvic pain, vaginal bleeding or faintness.",
+    "discriminator": "Unilateral pelvic pain or syncope in a person who may be pregnant.",
+    "tests": "Urine or serum hCG and urgent transvaginal ultrasound.",
+    "expected": "Positive hCG with an extrauterine pregnancy on ultrasound; an empty uterus alone does not confirm ectopic pregnancy.",
+    "management": "Do not delay emergency transfer for imaging if unstable; hospital treatment depends on stability and findings.",
+    "disposition": "Urgent ED assessment; call 000 for collapse, severe pain or suspected shock."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis",
+    "features": "Suspected infection with rapid breathing, altered mental state, hypotension or reduced urine output.",
+    "discriminator": "New organ dysfunction or rapid deterioration in the setting of suspected infection.",
+    "tests": "Blood cultures, lactate and source-directed investigations without delaying treatment.",
+    "expected": "Lactate may be elevated and cultures may identify a pathogen; normal results do not exclude sepsis.",
+    "management": "Activate emergency sepsis care and arrange prompt hospital treatment, including antibiotics and fluids as indicated.",
+    "disposition": "Immediate ambulance transfer to ED."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anaphylaxis",
+    "features": "Acute airway or breathing difficulty or hypotension, often after an allergen exposure.",
+    "discriminator": "Rapid onset respiratory or circulatory compromise, with or without skin signs.",
+    "tests": "Clinical diagnosis – no routine investigations required before treatment.",
+    "expected": "No test is required to establish the need for immediate treatment.",
+    "management": "Lay flat if tolerated; give adult adrenaline 500 micrograms intramuscularly into the outer mid-thigh and repeat after 5 minutes if needed.",
+    "disposition": "Call 000 immediately; ED assessment and observation even if symptoms improve."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medication adverse effect",
+    "features": "New symptoms after starting a medicine, changing a dose or adding an interacting product.",
+    "discriminator": "A plausible temporal relationship and improvement after a clinician-supervised change.",
+    "tests": "Medication-specific tests if indicated, such as renal function for suspected medicine-related kidney injury.",
+    "expected": "Creatinine may rise with medication-related acute kidney injury; results depend on the medicine and reaction.",
+    "management": "Review all prescribed, over-the-counter and complementary products; withhold or change the suspected medicine when clinically appropriate.",
+    "disposition": "GP review within 24–72 hours according to severity; ED for severe reaction, collapse or airway symptoms."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "Adults: 500 mg to 1 g; maximum 4 g/day from all products",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term while symptoms settle",
+    "adverse": "Overdose can cause serious liver injury.",
+    "contraindications": "Hypersensitivity; use caution and consider a lower maximum in liver disease, low body weight or heavy alcohol use.",
+    "monitoring": "Check total daily dose and combination products.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Aspirin",
+    "dose": "300 mg",
+    "route": "Oral, chewed",
+    "frequency": "Once for suspected myocardial infarction",
+    "duration": "Single emergency dose",
+    "adverse": "Bleeding, gastrointestinal irritation and hypersensitivity.",
+    "contraindications": "Aspirin allergy or active bleeding.",
+    "monitoring": "Observe for bleeding or allergic reaction while awaiting ambulance.",
+    "source": "Australian Resuscitation Council"
+   },
+   {
+    "drug": "Adrenaline",
+    "dose": "Adults: 500 micrograms",
+    "route": "Intramuscular, outer mid-thigh",
+    "frequency": "Repeat after 5 minutes if needed",
+    "duration": "Emergency treatment",
+    "adverse": "Palpitations, tremor and anxiety.",
+    "contraindications": "No absolute contraindication in life-threatening anaphylaxis.",
+    "monitoring": "Monitor airway, breathing and circulation; arrange emergency transfer.",
+    "source": "ASCIA acute management of anaphylaxis"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for chest pain suggesting a heart attack, severe breathlessness, collapse, new confusion, stroke symptoms or airway swelling.",
+    "Call 000 for severe abdominal pain with fainting or possible pregnancy, suspected shock, or serious carbon monoxide exposure."
+   ],
+   "amber": [
+    "Arrange same-day assessment for worsening symptoms, persistent vomiting or reduced urine, new fever with deterioration, or a new focal symptom.",
+    "Seek earlier review if the agreed improvement does not occur or monitoring and access to care become difficult."
+   ],
+   "green": [
+    "If symptoms are mild, stable or improving after assessment, follow the agreed symptom-specific home care and scheduled review plan.",
+    "Use written warning signs and confirm who to contact after hours and who will follow up any test results."
+   ]
+  },
+  "pearls": [
+   "Watchful waiting is active monitoring with a documented rationale, expected course and specific review date.",
+   "Normal initial observations or a single normal test do not exclude evolving serious illness.",
+   "Do not use a routine test panel when a focused history and examination can guide testing.",
+   "For suspected carbon monoxide exposure, ordinary pulse oximetry can be misleading; remove the person from exposure first."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant under 3 months",
+    "ddx": "Sepsis",
+    "clue": "Temperature of 38°C or higher, poor feeding or unusual drowsiness requires urgent assessment."
+   },
+   {
+    "variant": "Pregnancy or possible pregnancy",
+    "ddx": "Ectopic pregnancy, Urinary tract infection",
+    "clue": "Pain or bleeding warrants pregnancy testing and urgent assessment; urinary infection in pregnancy needs prompt review."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Sepsis, Myocardial infarction, Medication adverse effect",
+    "clue": "New confusion, falls or functional decline may be the presenting change without typical fever or chest pain."
+   },
+   {
+    "variant": "Occupation or activity involving combustion equipment",
+    "ddx": "Carbon monoxide poisoning",
+    "clue": "Ask about enclosed-space engines or heaters and whether co-workers are affected; leave the exposure."
+   }
+  ]
  }
 }

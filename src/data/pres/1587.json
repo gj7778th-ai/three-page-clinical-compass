@@ -481,6 +481,22 @@
   {
    "group": "Rural, remote, and disaster-affected communities",
    "advice": "Plan around medicine access, refrigeration, transport, telehealth, and delayed emergency response; provide written backup plans."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Infants depend on caregivers for cooling and fluids and may deteriorate quickly in heat or smoke, particularly if they have chronic heart or lung disease. Give caregivers an age-appropriate plan and urgent review advice for breathing difficulty, poor feeding or reduced wet nappies."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter and translated or pictorial information when discussing climate risks and emergency plans. Check understanding of local heat and smoke warnings and how to access medicines and care during disruptions."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Tailor heat, smoke and evacuation plans to mobility, communication and support needs. Check backup power for essential equipment, accessible transport and continuity of carers and medicines."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask about barriers to safe access to care or evacuation shelters without assuming individual risk. Use inclusive language and plan continuity of regular medicines and affirming care during disasters."
   }
  ],
  "patientEducation": [
@@ -895,5 +911,423 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Heat exhaustion, Acute kidney injury, Hypoglycaemia",
+   "clue": "Frailty, reduced thirst or cognitive impairment can obscure deterioration; check intake, urine output, glucose and medicines.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Smoke-triggered asthma exacerbation, Heat exhaustion",
+   "clue": "Ask caregivers about increased work of breathing, reduced activity or drinking, and access to the child's asthma action plan.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Heat exhaustion",
+   "clue": "Assess hydration and heat exposure; arrange urgent obstetric advice for reduced fetal movements or concerning pregnancy symptoms.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Occupation or activity involving outdoor heat",
+   "ddx": "Heat exhaustion, Heat stroke, Rhabdomyolysis",
+   "clue": "Ask about exertion, protective equipment, breaks and acclimatisation; confusion after exertional heat exposure requires immediate cooling and ambulance.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Heat stroke, Smoke-triggered asthma exacerbation",
+   "clue": "Check travel time, communications, reliever supply and local emergency access before an event.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which exposure changes your symptoms, and what happens first?",
+    "answers": [
+     {
+      "answer": "Smoke causes wheeze, chest tightness and increased reliever use",
+      "pointsTo": "Smoke-triggered asthma exacerbation",
+      "why": "Temporal exposure and variable airflow symptoms support an asthma flare."
+     },
+     {
+      "answer": "Smoke causes increased breathlessness, cough and sputum",
+      "pointsTo": "Smoke-triggered COPD exacerbation",
+      "why": "A sustained change from usual symptoms can indicate a COPD exacerbation."
+     },
+     {
+      "answer": "Heat causes weakness, thirst and dizziness",
+      "pointsTo": "Heat exhaustion",
+      "why": "Heat exposure with volume depletion can cause heat exhaustion."
+     }
+    ]
+   },
+   {
+    "q": "What happens to your weight, breathing and urine during hot weather?",
+    "answers": [
+     {
+      "answer": "Weight rises with ankle swelling and difficulty lying flat",
+      "pointsTo": "Heart failure decompensation",
+      "why": "These suggest fluid congestion rather than simply feeling hot."
+     },
+     {
+      "answer": "Urine output falls after vomiting or poor intake",
+      "pointsTo": "Acute kidney injury",
+      "why": "Volume depletion can precipitate kidney injury, particularly with susceptible medicines."
+     }
+    ]
+   },
+   {
+    "q": "Have disrupted meals, medicines, power or equipment changed your diabetes readings?",
+    "answers": [
+     {
+      "answer": "Sweating and shakiness with a low glucose reading",
+      "pointsTo": "Hypoglycaemia",
+      "why": "Missed meals with insulin or a sulfonylurea can cause low glucose."
+     },
+     {
+      "answer": "High glucose, vomiting or positive ketones",
+      "pointsTo": "Diabetic ketoacidosis",
+      "why": "Illness or interrupted insulin can cause ketoacidosis; glucose may be less elevated with an SGLT2 inhibitor."
+     }
+    ]
+   },
+   {
+    "q": "Was a wound exposed to floodwater or have you used a generator indoors?",
+    "answers": [
+     {
+      "answer": "A flood-exposed wound has spreading redness and pain",
+      "pointsTo": "Flood-associated cellulitis",
+      "why": "Water exposure affects the organisms and treatment that must be considered."
+     },
+     {
+      "answer": "Several household members develop headache or nausea near a generator",
+      "pointsTo": "Carbon monoxide poisoning",
+      "why": "Shared symptoms around combustion equipment are a warning sign."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Goals and baseline",
+    "q": "Which chronic illnesses concern you most, how well are they usually controlled, and what would you like help planning for?",
+    "why": "Tailors the assessment and plan to the person's priorities and baseline."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did symptoms or management difficulties start, how long do they last, and do they improve when the exposure ends?",
+    "why": "Establishes severity and a possible exposure–response pattern."
+   },
+   {
+    "area": "Heat",
+    "q": "On hot days do you develop thirst, cramps, weakness, dizziness, fainting, confusion or reduced urine?",
+    "why": "Identifies heat illness and possible dehydration or kidney injury."
+   },
+   {
+    "area": "Breathing",
+    "q": "During smoke, dust or pollen exposure, do you get wheeze, chest tightness, cough or sputum, and how often do you use your reliever?",
+    "why": "Identifies a respiratory flare and change from baseline."
+   },
+   {
+    "area": "Cardiac symptoms",
+    "q": "Have breathlessness on exertion or lying flat, ankle swelling or your usual daily weight changed?",
+    "why": "Looks for heart failure congestion and guides fluid assessment."
+   },
+   {
+    "area": "Diabetes",
+    "q": "Have glucose readings, meals, insulin access or storage changed, and have you had low glucose, vomiting or ketones?",
+    "why": "Detects hypoglycaemia and disrupted diabetes care."
+   },
+   {
+    "area": "Medicines",
+    "q": "What prescribed, over-the-counter and recreational drugs do you use, including diuretics, NSAIDs, insulin, SGLT2 inhibitors, lithium and anticoagulants?",
+    "why": "Identifies exposure-related medicine risks and monitoring needs."
+   },
+   {
+    "area": "Fluid and intake",
+    "q": "How much are you drinking and eating, have you had vomiting or diarrhoea, and do you have a prescribed fluid restriction?",
+    "why": "Assesses volume depletion without assuming extra fluid is safe."
+   },
+   {
+    "area": "Flood and infection",
+    "q": "Have floods, contaminated water or damaged housing exposed you to wounds, diarrhoea, damp or mould; have you had fever or a changing rash?",
+    "why": "Identifies infection and damp-related exposure requiring a targeted assessment."
+   },
+   {
+    "area": "Combustion exposure",
+    "q": "During outages have you used a generator, heater or barbecue indoors or near an opening, and is anyone else unwell?",
+    "why": "Identifies potentially shared carbon monoxide exposure."
+   },
+   {
+    "area": "Mental health",
+    "q": "Since a weather event, how have sleep, worry, intrusive memories, daily functioning and thoughts of self-harm changed?",
+    "why": "Identifies distress, trauma symptoms and immediate safety needs."
+   },
+   {
+    "area": "Living situation and function",
+    "q": "Can you keep your home cool and smoke-free, move to a safer place, and manage usual activities during an event?",
+    "why": "Identifies practical barriers and loss of function."
+   },
+   {
+    "area": "Emergency access",
+    "q": "Do you have working equipment, backup power, scripts, medicines, a storage plan, transport and someone to check on you if services are disrupted?",
+    "why": "Supports continuity of treatment and evacuation planning."
+   },
+   {
+    "area": "Urgent symptoms",
+    "q": "Have you had chest pain, severe breathlessness, collapse, new one-sided weakness, facial or throat swelling, or inability to keep fluids down?",
+    "why": "Identifies symptoms requiring emergency assessment."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "UEC and creatinine compared with baseline",
+    "why": "Suspected dehydration, medicine-related injury or acute kidney injury.",
+    "positive": "Creatinine rises from baseline or potassium is abnormal.",
+    "changes": "Guides urgency, fluid assessment, medicine review and repeat testing."
+   },
+   {
+    "test": "Point-of-care blood glucose and blood ketones when indicated",
+    "why": "Diabetes with altered intake, illness, confusion or disrupted insulin.",
+    "positive": "Low glucose supports hypoglycaemia; elevated ketones suggest insulin deficiency or ketoacidosis.",
+    "changes": "Treat hypoglycaemia promptly; vomiting or significant ketones require urgent assessment, including with near-normal glucose on an SGLT2 inhibitor."
+   },
+   {
+    "test": "Pulse oximetry and peak expiratory flow where appropriate",
+    "why": "Assess a suspected asthma or COPD exacerbation.",
+    "positive": "Low oxygen saturation or peak flow below the person's usual value suggests deterioration.",
+    "changes": "Informs urgency and response to treatment; normal oxygen saturation does not exclude serious disease."
+   },
+   {
+    "test": "Creatine kinase, UEC and urinalysis",
+    "why": "Heat stress, muscle pain, dark urine or prolonged immobilisation suggests rhabdomyolysis.",
+    "positive": "Markedly elevated creatine kinase, potentially with urine positive for blood but few red cells.",
+    "changes": "Urgent hospital assessment for kidney injury, electrolyte disturbance and fluid treatment."
+   },
+   {
+    "test": "Blood carboxyhaemoglobin",
+    "why": "Suspected carbon monoxide exposure from combustion equipment.",
+    "positive": "Elevated carboxyhaemoglobin supports exposure; a lower level after oxygen or time away does not exclude it.",
+    "changes": "Supports hospital assessment and treatment; do not delay oxygen or evacuation for testing."
+   },
+   {
+    "test": "Wound culture when clinically indicated",
+    "why": "A purulent, severe or atypical wound infection after floodwater exposure may involve unusual organisms.",
+    "positive": "Growth of a plausible pathogen from appropriate wound material.",
+    "changes": "Guides antibiotic choice alongside clinical severity and exposure history."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Smoke-triggered asthma exacerbation",
+    "features": "Variable wheeze, chest tightness and cough with increased reliever use during smoke exposure.",
+    "discriminator": "Symptoms or peak flow vary from the person's usual asthma baseline.",
+    "tests": "Clinical assessment, pulse oximetry and peak flow if feasible.",
+    "expected": "Peak flow below personal best; oxygen saturation may be reduced in a severe attack.",
+    "management": "Follow the written asthma action plan; give salbutamol 100 micrograms per puff, 4 puffs via spacer for acute symptoms while arranging help, and optimise inhaled corticosteroid treatment.",
+    "disposition": "Call 000 for severe breathlessness or inadequate response; otherwise GP review within 1–2 days after an exacerbation."
+   },
+   {
+    "tier": "common",
+    "condition": "Smoke-triggered COPD exacerbation",
+    "features": "A sustained increase in usual breathlessness, cough or sputum after smoke exposure.",
+    "discriminator": "Change from the person's established COPD baseline, sometimes with increased sputum volume or purulence.",
+    "tests": "Clinical assessment and pulse oximetry; chest X-ray if pneumonia or another complication is suspected.",
+    "expected": "Oxygen saturation may be below baseline; a new infiltrate on X-ray suggests pneumonia rather than uncomplicated exacerbation.",
+    "management": "Use the individual's COPD action plan and short-acting bronchodilator; assess whether oral corticosteroids or antibiotics are indicated.",
+    "disposition": "ED for severe distress, confusion or low oxygen saturation; otherwise GP review within 1–2 days."
+   },
+   {
+    "tier": "common",
+    "condition": "Heart failure decompensation",
+    "features": "Increasing exertional breathlessness, orthopnoea, ankle swelling and weight gain.",
+    "discriminator": "Rising weight and congestion, such as elevated jugular venous pressure, suggest fluid overload.",
+    "tests": "Clinical volume assessment, weight, UEC and creatinine; chest X-ray if indicated.",
+    "expected": "Pulmonary congestion or pleural effusions may be visible on chest X-ray; kidney function may have deteriorated.",
+    "management": "Assess congestion and perfusion; adjust diuretic treatment according to the existing heart failure plan and kidney function.",
+    "disposition": "ED for severe breathlessness or poor perfusion; otherwise urgent GP assessment, ideally the same day."
+   },
+   {
+    "tier": "common",
+    "condition": "Seasonal allergic rhinitis",
+    "features": "Sneezing, nasal itching, watery rhinorrhoea and itchy eyes during pollen exposure.",
+    "discriminator": "Itch and sneezing with a seasonal pattern favour allergic rhinitis.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Not applicable.",
+    "management": "Reduce pollen exposure where practical; use intranasal corticosteroid or a non-sedating antihistamine if needed.",
+    "disposition": "GP review in 2–4 weeks if symptoms persist despite treatment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Heat exhaustion",
+    "features": "Heavy sweating, thirst, weakness, headache and dizziness after heat exposure.",
+    "discriminator": "Heat exposure with volume depletion but no persistent altered mental state.",
+    "tests": "Clinical assessment; UEC and creatinine if significant dehydration or kidney risk is present.",
+    "expected": "Clinical evidence of volume depletion; creatinine or electrolytes may be abnormal.",
+    "management": "Move to a cool place, remove excess clothing and cool the body; give oral fluids if alert and able to drink, tailored to any fluid restriction.",
+    "disposition": "Same-day assessment if symptoms persist or intake is inadequate; call 000 for confusion, collapse or suspected heat stroke."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Acute kidney injury",
+    "features": "Reduced urine, thirst or postural dizziness after poor intake, vomiting or heat exposure; it may be asymptomatic.",
+    "discriminator": "A new creatinine rise from baseline, often with volume depletion or relevant medicine exposure.",
+    "tests": "UEC, creatinine and urinalysis; assess volume status and urine output.",
+    "expected": "Creatinine rises from baseline; potassium may be elevated.",
+    "management": "Assess cause and volume status, avoid NSAIDs, and make an individualised plan for temporary medicine withholding and fluid replacement.",
+    "disposition": "Same-day assessment for suspected AKI; ED for anuria, severe illness, significant electrolyte disturbance or inability to hydrate. Repeat kidney function according to severity."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hypoglycaemia",
+    "features": "Sweating, tremor, hunger or confusion after missed meals or changed activity in a person taking insulin or a sulfonylurea.",
+    "discriminator": "Symptoms occur with a low measured blood glucose and improve after glucose treatment.",
+    "tests": "Immediate capillary blood glucose.",
+    "expected": "Blood glucose below 4 mmol/L.",
+    "management": "If conscious and able to swallow, give 15 g fast-acting carbohydrate and recheck glucose after 15 minutes; repeat if still below 4 mmol/L.",
+    "disposition": "Call 000 if unconscious, seizing or unable to swallow; give no oral intake. Arrange same-day review for recurrent episodes or sulfonylurea-associated hypoglycaemia."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Flood-associated cellulitis",
+    "features": "Spreading warmth, erythema, swelling and pain around a skin break exposed to floodwater.",
+    "discriminator": "A contaminated wound and progressive local inflammation after water exposure.",
+    "tests": "Clinical assessment; culture purulent material or a wound when indicated.",
+    "expected": "Clinical spreading erythema; culture may identify the infecting organism.",
+    "management": "Clean and assess the wound, check tetanus immunisation, and select antibiotics with consideration of water exposure and local guidance.",
+    "disposition": "Same-day assessment; ED for systemic illness, rapidly spreading infection or pain out of proportion."
+   },
+   {
+    "tier": "rare",
+    "condition": "Rhabdomyolysis",
+    "features": "Muscle pain, weakness or dark urine after severe heat stress or prolonged immobilisation.",
+    "discriminator": "Marked creatine kinase elevation following muscle injury.",
+    "tests": "Creatine kinase, UEC, creatinine and urinalysis.",
+    "expected": "Markedly elevated creatine kinase; urine may be positive for blood with few red cells.",
+    "management": "Stop exertion, cool if heat-exposed and arrange urgent hospital fluid and electrolyte management.",
+    "disposition": "Immediate ED assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Heat stroke",
+    "features": "Confusion, seizure or collapse after heat exposure, often with marked temperature elevation.",
+    "discriminator": "Central nervous system dysfunction in a heat-exposed person; sweating can still be present.",
+    "tests": "Clinical emergency assessment; core temperature if available without delaying treatment.",
+    "expected": "Elevated core temperature with altered mental state; temperature can fall after cooling begins.",
+    "management": "Call 000, move out of heat and start rapid active cooling immediately; use cold-water immersion if safe and feasible, or wet the skin and fan continuously.",
+    "disposition": "Ambulance to ED immediately; do not wait for a temperature measurement."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Carbon monoxide poisoning",
+    "features": "Headache, nausea, dizziness or confusion during use of a generator or other combustion source.",
+    "discriminator": "Several people become unwell in the same enclosed or poorly ventilated space.",
+    "tests": "Blood carboxyhaemoglobin in hospital.",
+    "expected": "Elevated carboxyhaemoglobin supports exposure, although a later normal result does not exclude it.",
+    "management": "Leave the area immediately without entering an unsafe space; call 000 and give high-concentration oxygen when available.",
+    "disposition": "Immediate ambulance transfer to ED; ordinary pulse oximetry can appear normal."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Disaster-related trauma symptoms",
+    "features": "Intrusive memories, avoidance, disturbed sleep or heightened vigilance after a frightening event.",
+    "discriminator": "Symptoms are linked to the event and interfere with daily life; assess duration and impairment before assigning a diagnosis.",
+    "tests": "Clinical assessment – no routine investigations required; assess suicide risk when indicated.",
+    "expected": "Not applicable.",
+    "management": "Provide supportive care, restore practical supports and offer trauma-focused psychological care when indicated.",
+    "disposition": "GP review within 1–2 weeks; urgent mental health assessment for immediate safety concerns."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "salbutamol",
+    "dose": "100 micrograms per puff; 4 puffs for acute asthma symptoms",
+    "route": "Inhaled via spacer",
+    "frequency": "For severe asthma, repeat 4 puffs every 4 minutes while awaiting ambulance, according to asthma first aid",
+    "duration": "Until emergency help arrives or according to the individual action plan",
+    "adverse": "Tremor, palpitations and tachycardia",
+    "contraindications": "Caution with tachyarrhythmia; do not withhold emergency treatment for severe asthma",
+    "monitoring": "Breathing, response and pulse",
+    "source": "National Asthma Council Australia: asthma first aid"
+   },
+   {
+    "drug": "glucose",
+    "dose": "15 g fast-acting carbohydrate for a conscious adult with glucose below 4 mmol/L",
+    "route": "Oral",
+    "frequency": "Recheck after 15 minutes and repeat if still below 4 mmol/L",
+    "duration": "Until glucose has recovered; follow with longer-acting carbohydrate if the next meal is not due",
+    "adverse": "Transient hyperglycaemia",
+    "contraindications": "Do not give orally if unconscious, seizing or unable to swallow safely",
+    "monitoring": "Blood glucose and conscious state",
+    "source": "Diabetes Australia: hypoglycaemia guidance"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for confusion, seizure or collapse after heat exposure; begin cooling while awaiting help.",
+    "Call 000 for severe breathing difficulty, chest pain, stroke symptoms or suspected anaphylaxis.",
+    "Leave a suspected carbon monoxide exposure immediately and call 000 from a safe location.",
+    "Call 000 for severe hypoglycaemia with unconsciousness or inability to swallow; do not give food or drink orally."
+   ],
+   "amber": [
+    "Seek same-day care for markedly reduced urine, persistent vomiting, worsening dizziness, spreading wound redness or increasing breathlessness.",
+    "Seek urgent care for diabetes with vomiting or significant ketones, even if glucose is not markedly elevated while taking an SGLT2 inhibitor.",
+    "Seek prompt help for worsening distress, inability to cope or thoughts of self-harm; call 000 for immediate danger."
+   ],
+   "green": [
+    "Review the written heat, smoke and chronic disease action plans before the local high-risk season.",
+    "Arrange GP review after an exacerbation or disaster disruption and sooner if the agreed plan is not working."
+   ]
+  },
+  "pearls": [
+   "Climate exposure is a trigger, not a diagnosis: assess new symptoms for cardiac, respiratory, infectious and metabolic causes.",
+   "Create an individual sick-day plan rather than routinely stopping medicines on every hot day. Specify when to withhold and restart medicines and when to check kidney function.",
+   "Never stop basal insulin in a person who requires it without urgent clinical advice; illness and interrupted insulin can cause ketoacidosis.",
+   "Tailor fluids to clinical status: heart failure and advanced kidney disease may require restrictions.",
+   "Protect insulin and other temperature-sensitive medicines according to their product storage instructions; plan for outages and replacement supplies.",
+   "After flooding, assess diarrhoea, eczema, contaminated wounds and damp-related respiratory symptoms separately; exposure may change infection testing and treatment.",
+   "Consider mosquito-borne illness after compatible febrile symptoms and exposure in an affected region; use local public health advice for testing.",
+   "Consider hypersensitivity pneumonitis for recurrent breathlessness and cough associated with damp building exposure; arrange respiratory assessment.",
+   "Heat-related syncope, medication-related postural hypotension and functional decline require assessment of injury, medicines and capacity to remain safe at home.",
+   "Provide a practical plan for cooling, clean air, backup power, medicine access, transport and checking on isolated people."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Heat exhaustion, Acute kidney injury, Hypoglycaemia",
+    "clue": "Frailty, reduced thirst or cognitive impairment can obscure deterioration; check intake, urine output, glucose and medicines."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Smoke-triggered asthma exacerbation, Heat exhaustion",
+    "clue": "Ask caregivers about increased work of breathing, reduced activity or drinking, and access to the child's asthma action plan."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Heat exhaustion",
+    "clue": "Assess hydration and heat exposure; arrange urgent obstetric advice for reduced fetal movements or concerning pregnancy symptoms."
+   },
+   {
+    "variant": "Occupation or activity involving outdoor heat",
+    "ddx": "Heat exhaustion, Heat stroke, Rhabdomyolysis",
+    "clue": "Ask about exertion, protective equipment, breaks and acclimatisation; confusion after exertional heat exposure requires immediate cooling and ambulance."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Heat stroke, Smoke-triggered asthma exacerbation",
+    "clue": "Check travel time, communications, reliever supply and local emergency access before an event."
+   }
+  ]
  }
 }

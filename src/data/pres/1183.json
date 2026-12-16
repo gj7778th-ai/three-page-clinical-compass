@@ -398,6 +398,42 @@
   {
    "group": "Patients on Schedule 8 / Monitored Drugs",
    "advice": "Strict verification via SafeScript/QScript and contact with regular prescriber or state regulator before issuing emergency quantities to prevent diversion or overdose."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Replace essential medicines and feeding or respiratory equipment promptly, checking the infant’s current weight, formulation and prescribed dose with the usual care team. Breathing difficulty or inability to feed requires urgent assessment."
+  },
+  {
+   "group": "Children",
+   "advice": "Confirm the child’s current weight, formulation and dose before replacing medicines, and involve a parent or authorised carer. Prioritise medicines and equipment needed for conditions such as epilepsy, asthma or diabetes."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess the young person’s capacity to consent and offer a confidential discussion about medicines or equipment they may not want disclosed to family. Help them access replacements without delaying time-critical treatment."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Confirm pregnancy or breastfeeding status when selecting replacement medicines and checking doses. Prioritise uninterrupted treatment for conditions such as epilepsy or diabetes, and seek specialist advice if the usual medicine is unavailable."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care and, with permission, involve an Aboriginal health worker or the patient’s Aboriginal Community Controlled Health Service to help verify and replace medicines or equipment. Ask about displacement, transport and preferred family or community support."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a professional interpreter and ask about medicines obtained overseas, including their generic names, formulations and doses, before arranging Australian equivalents. Explain replacement options and costs without assuming the person has Medicare access."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Check local pharmacy and equipment availability, transport, power and cold-chain capacity, and coordinate delivery or telehealth support with the usual care team. Arrange urgent transfer if essential treatment or life-sustaining equipment cannot be restored safely."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask how loss of equipment affects communication, mobility, feeding or respiratory support, and arrange accessible replacements and instructions. Involve a support person or service provider with the patient’s consent, while supporting the patient’s own decision-making."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask privately about all essential medicines, including gender-affirming treatment or HIV medicines where relevant, and arrange replacements without assumptions about identity or relationships. Obtain consent before contacting family or other supports."
   }
  ],
  "patientEducation": [
@@ -686,5 +722,441 @@
    "ask": "Is there any chance you could be pregnant, and were you taking specific pregnancy-critical medications (e.g. enoxaparin, methyldopa, progesterone)?",
    "why": "Protects against teratogenic replacements and maternal-fetal decompensation."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Children",
+   "ddx": "Loss of glycaemic control, Status epilepticus / cluster seizures, Acute asthma / COPD exacerbation",
+   "clue": "Confirm current weight, formulation, caregiver and individual rescue plan; paediatric emergency doses differ.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy / postpartum",
+   "ddx": "Loss of glycaemic control, Thromboembolism / stroke, Status epilepticus / cluster seizures",
+   "clue": "Urgently coordinate replacement with maternity and relevant specialist teams; check pregnancy-specific treatment and monitoring.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Decompensated heart failure, Acute rebound / withdrawal syndrome, Loss of glycaemic control",
+   "clue": "Ask about dose-administration aids, renal impairment and recent doses; reconcile with a carer or pharmacy with consent.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural / remote",
+   "ddx": "Ventricular assist device / infusion pump battery exhaustion failure, Loss of glycaemic control",
+   "clue": "Check power, transport, communications and delivery capacity immediately; arrange transfer if essential support cannot be restored.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which medicines or devices were lost, and when was each last used?",
+    "answers": [
+     {
+      "answer": "Insulin or pump supplies; missed dose",
+      "pointsTo": "Loss of glycaemic control",
+      "why": "Insulin interruption can rapidly cause ketosis, particularly in type 1 diabetes."
+     },
+     {
+      "answer": "Steroid replacement; vomiting or dizziness",
+      "pointsTo": "Acute adrenal crisis",
+      "why": "Vomiting or hypotension may indicate crisis and inability to absorb oral treatment."
+     },
+     {
+      "answer": "Warfarin for a mechanical valve",
+      "pointsTo": "Thromboembolism / stroke",
+      "why": "Interruption increases thromboembolic risk; the INR target is individual."
+     },
+     {
+      "answer": "Oxygen, ventilator or battery lost",
+      "pointsTo": "Ventricular assist device / infusion pump battery exhaustion failure",
+      "why": "Identify the exact device and urgently restore power or arrange supported transfer."
+     }
+    ]
+   },
+   {
+    "q": "Are there new seizures, breathlessness, weakness or confusion?",
+    "answers": [
+     {
+      "answer": "Prolonged or repeated seizure",
+      "pointsTo": "Status epilepticus / cluster seizures",
+      "why": "Requires emergency treatment and ambulance transfer."
+     },
+     {
+      "answer": "Breathlessness after losing inhalers",
+      "pointsTo": "Acute asthma / COPD exacerbation",
+      "why": "Assess work of breathing, oxygen saturation and need for emergency treatment."
+     },
+     {
+      "answer": "Bulbar weakness or weak cough",
+      "pointsTo": "Myasthenic crisis",
+      "why": "Respiratory failure can develop despite initially preserved oxygen saturation."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Capillary glucose and blood ketones",
+    "why": "Assess insulin interruption or unexplained vomiting, lethargy or confusion.",
+    "positive": "Elevated glucose and ketones suggest insulin deficiency; normal glucose does not exclude ketoacidosis.",
+    "changes": "Raised ketones with illness or vomiting require urgent hospital assessment; do not wait for acidosis results."
+   },
+   {
+    "test": "Venous blood gas and electrolytes",
+    "why": "Assess suspected ketoacidosis, adrenal crisis or complications of missed dialysis.",
+    "positive": "Acidosis with ketonaemia supports DKA; hyperkalaemia or significant electrolyte disturbance indicates urgent risk.",
+    "changes": "Arrange emergency transfer and treatment; do not delay transfer for results."
+   },
+   {
+    "test": "INR",
+    "why": "Assess warfarin interruption against the patient's prescribed target.",
+    "positive": "INR below the patient's target indicates reduced anticoagulation, not proof of valve thrombosis.",
+    "changes": "Discuss urgent replacement and any bridging with the treating anticoagulation or cardiology team; do not bridge automatically."
+   },
+   {
+    "test": "ECG",
+    "why": "Assess chest pain, palpitations or suspected hyperkalaemia after missed dialysis.",
+    "positive": "Peaked T waves, QRS widening or a new arrhythmia can indicate urgent cardiac risk.",
+    "changes": "Arrange emergency treatment and transfer; a normal ECG does not exclude hyperkalaemia."
+   },
+   {
+    "test": "Medication reconciliation using available records",
+    "why": "Verify the drug, formulation, dose, last administration and usual prescriber.",
+    "positive": "Concordant dispensing records, packaging and clinician or pharmacy confirmation support the regimen.",
+    "changes": "Issue an appropriate replacement and document discrepancies; dispensing records alone do not establish ingestion."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "masquerade",
+    "condition": "Acute rebound / withdrawal syndrome",
+    "features": "Tremor, sweating, agitation, tachycardia or hypertension after interruption of clonidine, beta-blockers, antidepressants or benzodiazepines.",
+    "discriminator": "Timing follows missed doses; withdrawal may be mistaken for disaster-related panic.",
+    "tests": "Clinical diagnosis – no routine investigations required; check blood pressure and ECG if symptomatic.",
+    "expected": "Hypertension or tachycardia may be present.",
+    "management": "Verify the specific drug and last dose; arrange an individualised restart or taper rather than a blanket substitution.",
+    "disposition": "Same-day review; ED for severe hypertension with neurological symptoms, delirium or seizure."
+   },
+   {
+    "tier": "common",
+    "condition": "Loss of glycaemic control",
+    "features": "Thirst, polyuria, dehydration or vomiting after loss of insulin or diabetes supplies.",
+    "discriminator": "Pump interruption can rapidly deprive a person of basal insulin.",
+    "tests": "Capillary glucose and blood ketones; venous gas if acutely unwell.",
+    "expected": "Hyperglycaemia or raised ketones; acidosis supports DKA.",
+    "management": "Restore verified insulin regimen and provide a working meter, ketone strips and injection supplies; use the patient's sick-day plan.",
+    "disposition": "Same-day diabetes team or GP review; ED immediately for vomiting, significant ketones or suspected DKA."
+   },
+   {
+    "tier": "common",
+    "condition": "Acute asthma / COPD exacerbation",
+    "features": "Wheeze, cough and increased work of breathing after loss of inhalers, often with smoke exposure.",
+    "discriminator": "Reliever and preventer interruption in a person with known obstructive airway disease.",
+    "tests": "Clinical assessment and pulse oximetry; peak flow if feasible and known baseline.",
+    "expected": "Reduced oxygen saturation or reduced peak flow may occur.",
+    "management": "Replace the verified inhalers and spacer; give adult salbutamol 100 micrograms per puff, 4 puffs by spacer for acute asthma while assessing response.",
+    "disposition": "Same-day review; call 000 for severe breathlessness, exhaustion or poor response."
+   },
+   {
+    "tier": "common",
+    "condition": "Decompensated heart failure",
+    "features": "Increasing orthopnoea, peripheral oedema and breathlessness after missed heart-failure medicines.",
+    "discriminator": "Fluid overload with raised jugular venous pressure or basal crackles in known heart failure.",
+    "tests": "Pulse oximetry, ECG, renal function and electrolytes; chest X-ray if available and indicated.",
+    "expected": "Hypoxaemia or pulmonary oedema on chest X-ray may be present.",
+    "management": "Restore verified treatment when safe; assess volume status and renal function before changing diuretic doses.",
+    "disposition": "Same-day GP or heart-failure service review; ED for breathlessness at rest, hypoxaemia or instability."
+   },
+   {
+    "tier": "common",
+    "condition": "Breakthrough pain crises",
+    "features": "Return of the person's characteristic chronic or cancer pain after loss of regular analgesia.",
+    "discriminator": "Pain pattern matches the established condition and follows missed analgesic doses.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Reproduction of the patient's usual pain without a new focal neurological deficit.",
+    "management": "Verify the analgesic, formulation and last dose; replace an appropriate supply and avoid duplicate opioid dosing.",
+    "disposition": "Same-day GP or palliative care review if severe; ED for uncontrolled pain or new neurological deficit."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute adrenal crisis",
+    "features": "Vomiting, profound weakness, hypotension or confusion in a person with adrenal insufficiency or steroid dependence.",
+    "discriminator": "Can resemble gastroenteritis; missed steroid replacement or acute illness raises suspicion.",
+    "tests": "Blood glucose, electrolytes and venous blood gas; do not delay treatment for tests.",
+    "expected": "Hypoglycaemia, hyponatraemia or hyperkalaemia may occur; normal results do not exclude crisis.",
+    "management": "Give adult hydrocortisone 100 mg IM or IV immediately and commence IV sodium chloride 0.9% if available.",
+    "disposition": "Call 000 and transfer to ED immediately."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Status epilepticus / cluster seizures",
+    "features": "Prolonged seizure or repeated seizures without usual recovery after antiseizure medicine interruption.",
+    "discriminator": "A seizure lasting 5 minutes or recurrent seizures without recovery is an emergency.",
+    "tests": "Capillary glucose and clinical assessment; further tests in hospital.",
+    "expected": "Persistent or recurrent seizure activity; glucose may identify a reversible contributor.",
+    "management": "Protect from injury, support airway and administer the person's prescribed rescue midazolam according to their seizure plan.",
+    "disposition": "Call 000; urgent ED transfer."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Thromboembolism / stroke",
+    "features": "Sudden focal weakness, speech disturbance, chest pain or breathlessness after anticoagulant interruption.",
+    "discriminator": "Mechanical valve, recent venous thromboembolism or atrial fibrillation with new focal or cardiopulmonary symptoms.",
+    "tests": "Urgent clinical assessment; INR if taking warfarin; definitive imaging in hospital.",
+    "expected": "INR may be below the individual target; brain or vascular imaging may demonstrate thrombosis.",
+    "management": "Restore verified anticoagulant supply if asymptomatic; seek specialist advice on bridging rather than automatically prescribing heparin.",
+    "disposition": "Call 000 for suspected stroke or pulmonary embolism; same-day anticoagulation or cardiology advice for mechanical-valve interruption."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Acute psychosis / mania relapse",
+    "features": "Reduced sleep, elevated or irritable mood, disorganisation or hallucinations after interruption of maintenance treatment.",
+    "discriminator": "Recurrence of a prior manic or psychotic illness after missed antipsychotic or lithium.",
+    "tests": "Mental state assessment; lithium level and renal function if lithium restart is being considered.",
+    "expected": "Mental state assessment may show mania or psychosis; lithium level may be low after interruption.",
+    "management": "Contact the treating mental health service; verify medicines before restarting, especially lithium if dehydrated or renal function is uncertain.",
+    "disposition": "Same-day mental health assessment; ED or 000 for immediate danger, severe agitation or inability to care for self."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Acute stoma complications",
+    "features": "Leakage and painful, excoriated peristomal skin after loss of a correctly fitted appliance.",
+    "discriminator": "Skin damage corresponds to contact with stoma output or an ill-fitting pouch.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Visible leakage, erythema or erosion around the stoma.",
+    "management": "Arrange a correctly fitted replacement pouch and skin protection through a stoma therapy nurse or hospital.",
+    "disposition": "Same-day stoma nurse review; ED for a dusky stoma, severe abdominal pain or marked dehydration."
+   },
+   {
+    "tier": "rare",
+    "condition": "Acute solid organ graft rejection",
+    "features": "Often initially asymptomatic after interruption of transplant immunosuppression; later graft-specific dysfunction may occur.",
+    "discriminator": "Recent missed tacrolimus, ciclosporin or other transplant immunosuppressant.",
+    "tests": "Graft-specific blood tests and drug trough level as directed by the transplant team.",
+    "expected": "Rising creatinine in kidney graft rejection or abnormal liver tests in liver graft rejection; diagnosis may require biopsy.",
+    "management": "Urgently verify and restore the exact immunosuppressive regimen with the transplant team.",
+    "disposition": "Contact transplant service immediately; ED if graft dysfunction or illness is suspected."
+   },
+   {
+    "tier": "rare",
+    "condition": "Myasthenic crisis",
+    "features": "Progressive weakness, dysphagia, weak cough or breathlessness in known myasthenia gravis.",
+    "discriminator": "Bulbar or respiratory weakness after missed treatment; oxygen saturation may initially be normal.",
+    "tests": "Respiratory assessment and urgent hospital measurement of vital capacity and blood gas.",
+    "expected": "Reduced respiratory muscle function; rising carbon dioxide may be a late finding.",
+    "management": "Support airway and urgently involve neurology; do not rely on oral medicine replacement alone.",
+    "disposition": "Call 000 for bulbar or respiratory weakness."
+   },
+   {
+    "tier": "rare",
+    "condition": "Thyrotoxic crisis or myxoedema coma",
+    "features": "Severe agitation, fever and tachycardia in thyrotoxic crisis; hypothermia, bradycardia and reduced consciousness in myxoedema coma.",
+    "discriminator": "Extreme systemic illness with a history of thyroid disease and treatment interruption; onset is not necessarily immediate.",
+    "tests": "Thyroid-stimulating hormone and free thyroid hormones; glucose and electrolytes.",
+    "expected": "Thyrotoxic crisis usually has suppressed thyroid-stimulating hormone and elevated thyroid hormones; myxoedema coma usually has low free thyroxine.",
+    "management": "Support airway and circulation and arrange hospital-directed endocrine treatment.",
+    "disposition": "Call 000 for suspected crisis or reduced consciousness."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Addiction pharmacotherapy acute neuropsychiatric crisis",
+    "features": "Lacrimation, rhinorrhoea, abdominal cramps, diarrhoea, mydriasis and distress after missed opioid dependence treatment.",
+    "discriminator": "Recent interruption of verified methadone or buprenorphine treatment.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Observable opioid withdrawal signs.",
+    "management": "Contact the usual dosing service or state alcohol and drug service to verify dose and missed doses; do not assume the previous dose remains safe.",
+    "disposition": "Same-day dosing-service assessment; ED for severe dehydration, intoxication or suicidality."
+   },
+   {
+    "tier": "rare",
+    "condition": "Ventricular assist device / infusion pump battery exhaustion failure",
+    "features": "Device alarm, absent power or interruption of a life-sustaining infusion after evacuation.",
+    "discriminator": "Known device dependence with missing batteries, charger or consumables.",
+    "tests": "Device status and alarm assessment with the specialist team.",
+    "expected": "Low battery, power failure or interrupted infusion alarm.",
+    "management": "Restore verified backup power or infusion equipment and contact the device or treating team immediately.",
+    "disposition": "Call 000 if life-sustaining support cannot be restored promptly; arrange supported transfer."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "hydrocortisone",
+    "dose": "100 mg for suspected adrenal crisis in an adult",
+    "route": "IM or IV",
+    "frequency": "Immediately",
+    "duration": "One initial dose; further treatment in hospital",
+    "adverse": "Hyperglycaemia, fluid retention",
+    "contraindications": "Do not withhold for suspected life-threatening adrenal crisis.",
+    "monitoring": "Blood pressure, glucose, electrolytes and clinical response",
+    "source": "Endocrine Society of Australia: adrenal crisis resources"
+   },
+   {
+    "drug": "salbutamol",
+    "dose": "100 micrograms per puff; 4 separate puffs for acute asthma in an adult",
+    "route": "Inhaled through spacer",
+    "frequency": "Initial dose; follow asthma first-aid plan and reassess",
+    "duration": "Acute relief",
+    "adverse": "Tremor, tachycardia",
+    "contraindications": "Known hypersensitivity",
+    "monitoring": "Work of breathing, pulse, oxygen saturation and response",
+    "source": "National Asthma Council Australia: asthma first aid"
+   },
+   {
+    "drug": "insulin glargine",
+    "dose": "Verified individual prior dose; seek diabetes advice if regimen or dose is uncertain",
+    "route": "Subcutaneous",
+    "frequency": "As prescribed",
+    "duration": "Ongoing",
+    "adverse": "Hypoglycaemia",
+    "contraindications": "Current hypoglycaemia",
+    "monitoring": "Glucose, ketones when unwell, food access and ability to inject",
+    "source": "Australian Medicines Handbook; NDSS sick-day resources"
+   },
+   {
+    "drug": "warfarin",
+    "dose": "Verified individual dose; adjust with anticoagulation service",
+    "route": "Oral",
+    "frequency": "As prescribed",
+    "duration": "Ongoing when indicated",
+    "adverse": "Bleeding",
+    "contraindications": "Active major bleeding",
+    "monitoring": "INR against the individual target, bleeding and interacting medicines",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe breathing difficulty, prolonged seizure, new stroke symptoms, chest pain or severe confusion.",
+    "Call 000 for suspected adrenal crisis, or urgent ED assessment for vomiting with raised ketones or suspected DKA.",
+    "Call 000 if a life-sustaining ventilator, ventricular assist device or infusion cannot be supported."
+   ],
+   "amber": [
+    "Obtain same-day help if insulin, steroid replacement, transplant medicines, anticoagulants, antiseizure medicines or opioid dependence treatment cannot be obtained.",
+    "Contact the dialysis unit immediately if dialysis or its equipment is interrupted; do not wait for symptoms.",
+    "Seek same-day review for worsening pain, withdrawal, leaking stoma appliance or deteriorating mental health."
+   ],
+   "green": [
+    "Keep a written dose log and labelled medicines; do not share medicines or double doses to catch up.",
+    "Use the agreed pharmacy or equipment contact and confirm the next review before leaving.",
+    "Store temperature-sensitive medicines according to their product instructions and pharmacist advice."
+   ]
+  },
+  "pearls": [
+   "Do not rank all anticoagulants, antiseizure medicines or devices by a fixed time-to-harm; urgency depends on the indication, last dose and clinical state.",
+   "A prescription, pharmacist emergency supply, Continued Dispensing and Regulation 49 are different pathways. Eligibility, quantities, PBS rules and state or territory law must be checked; Regulation 49 is not itself an emergency-supply authority.",
+   "Use the applicable state or territory real-time prescription monitoring system and legal requirements for monitored medicines; if records are unavailable, contact the usual prescriber, pharmacy or regulator rather than delaying life-saving care.",
+   "NDSS supports access to eligible diabetes consumables; insulin requires an appropriate prescribing or pharmacy supply pathway.",
+   "A low INR does not diagnose mechanical valve thrombosis or automatically mandate bridging. A normal valve click does not exclude thrombosis.",
+   "Salt or fluids do not replace glucocorticoids in adrenal insufficiency. Do not delay hydrocortisone for testing in suspected crisis.",
+   "For missed dialysis, contact the renal unit immediately and individualise fluid and dietary advice; do not impose a universal fluid limit.",
+   "Power-priority registration does not guarantee uninterrupted electricity. Establish a working backup and evacuation plan."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Children",
+    "ddx": "Loss of glycaemic control, Status epilepticus / cluster seizures, Acute asthma / COPD exacerbation",
+    "clue": "Confirm current weight, formulation, caregiver and individual rescue plan; paediatric emergency doses differ."
+   },
+   {
+    "variant": "Pregnancy / postpartum",
+    "ddx": "Loss of glycaemic control, Thromboembolism / stroke, Status epilepticus / cluster seizures",
+    "clue": "Urgently coordinate replacement with maternity and relevant specialist teams; check pregnancy-specific treatment and monitoring."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Decompensated heart failure, Acute rebound / withdrawal syndrome, Loss of glycaemic control",
+    "clue": "Ask about dose-administration aids, renal impairment and recent doses; reconcile with a carer or pharmacy with consent."
+   },
+   {
+    "variant": "Rural / remote",
+    "ddx": "Ventricular assist device / infusion pump battery exhaustion failure, Loss of glycaemic control",
+    "clue": "Check power, transport, communications and delivery capacity immediately; arrange transfer if essential support cannot be restored."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Items lost",
+    "q": "Which medicines, inhalers, pumps, equipment, chargers and consumables were lost or damaged?",
+    "why": "Identifies dependencies and practical replacement needs."
+   },
+   {
+    "area": "Regimen",
+    "q": "What are the names, strengths, formulations, doses and usual times for each medicine?",
+    "why": "Prevents incorrect formulation or dose substitution."
+   },
+   {
+    "area": "Last administration",
+    "q": "When was each medicine last taken or each device last used, and how many doses were missed?",
+    "why": "Estimates interruption and avoids duplicate dosing."
+   },
+   {
+    "area": "Critical conditions",
+    "q": "Do you use insulin, steroid replacement, transplant medicines, anticoagulants or medicines to prevent seizures?",
+    "why": "Prioritises time-critical replacement."
+   },
+   {
+    "area": "Records",
+    "q": "Can we contact your usual GP, specialist or pharmacy, or use your medication list, packaging photos or My Health Record?",
+    "why": "Helps verify the intended regimen."
+   },
+   {
+    "area": "Current symptoms",
+    "q": "Have you developed vomiting, severe thirst, dizziness, weakness, confusion or unusual sleepiness?",
+    "why": "Screens for metabolic or adrenal emergencies."
+   },
+   {
+    "area": "Cardiorespiratory red flags",
+    "q": "Do you have chest pain, palpitations, worsening breathlessness or difficulty speaking?",
+    "why": "Identifies possible cardiac or respiratory instability."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Have you had a seizure, new weakness, facial droop, speech trouble or severe headache?",
+    "why": "Identifies seizures, stroke or hypertensive emergency."
+   },
+   {
+    "area": "Device function",
+    "q": "Is any oxygen, ventilation, dialysis, infusion or cardiac device dependent on power, and is its backup working?",
+    "why": "Identifies immediate equipment failure risk."
+   },
+   {
+    "area": "Diabetes supplies",
+    "q": "If you use insulin, do you have working injection equipment, a glucose meter, ketone strips and access to food?",
+    "why": "Insulin alone does not provide a safe replacement plan."
+   },
+   {
+    "area": "Exposure and storage",
+    "q": "Were medicines exposed to floodwater, smoke, extreme heat or loss of refrigeration?",
+    "why": "Damaged or heat-exposed products may be unsafe or ineffective."
+   },
+   {
+    "area": "Controlled medicines",
+    "q": "Have you missed prescribed opioids, benzodiazepines or opioid dependence treatment, and where were they last dispensed?",
+    "why": "Assesses withdrawal and supports safe dose verification."
+   },
+   {
+    "area": "Living situation",
+    "q": "Where are you staying, and can you access power, clean water, food, transport, a phone and a pharmacy?",
+    "why": "Determines whether the replacement plan is workable."
+   },
+   {
+    "area": "Support and consent",
+    "q": "Who helps you manage medicines or equipment, and may we contact them or arrange an interpreter?",
+    "why": "Supports accurate reconciliation and accessible instructions."
+   },
+   {
+    "area": "Other urgent needs",
+    "q": "Are any contraception, pregnancy-related medicines, feeding supplies, stoma appliances or other essential treatments missing?",
+    "why": "Identifies important needs not captured by the initial priority list."
+   }
+  ]
+ }
 }

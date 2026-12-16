@@ -350,6 +350,38 @@
   {
    "group": "Cirrhosis / End-stage Liver Disease",
    "advice": "High risk of Hepatorenal Syndrome (HRS-AKI). Diuretics should be ceased immediately. Avoid NSAIDs. Requires urgent tertiary albumin expansion and vasoconstrictor therapy."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Early neonatal creatinine reflects maternal creatinine, so interpret results using age-specific ranges and trends. Poor feeding, reduced wet nappies or suspected urinary obstruction warrants urgent paediatric assessment."
+  },
+  {
+   "group": "Children",
+   "advice": "Assess blood pressure, growth, urine protein and blood, and consider congenital urinary tract abnormalities or glomerulonephritis. Oliguria, oedema or hypertension requires prompt paediatric assessment; adult eGFR equations are not appropriate."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer confidential consultation and involve the adolescent in decisions according to their maturity and capacity. Consider medication or supplement use, eating disorders and transition from paediatric kidney care when relevant."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe, non-judgemental care and involve an Aboriginal and Torres Strait Islander health worker if the patient wishes. Check urine albumin-to-creatinine ratio and blood pressure, and discuss practical barriers to follow-up without making assumptions about individual risk."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter rather than relying on family members, and explain kidney results and follow-up in the patient's preferred language. Review available overseas records and, where relevant, consider infections, medicines or traditional remedies that may affect kidney function."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange timely repeat blood tests, urine testing and specialist advice, accounting for travel, pathology access and telehealth availability. Suspected acute kidney injury with oliguria, fluid overload or hyperkalaemia may require urgent retrieval or transfer."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and support the patient's own decision-making, involving a carer or substitute decision-maker as appropriate and with consent. Low muscle mass may make creatinine-based eGFR overestimate kidney function; consider cystatin C or measured GFR when greater accuracy is needed."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Provide inclusive, confidential care and ask about relevant medicines without assumptions. Creatinine-based eGFR may be less reliable in trans people receiving gender-affirming hormones; consider cystatin C or measured GFR when accuracy affects clinical decisions."
   }
  ],
  "patientEducation": [
@@ -649,5 +681,464 @@
    "ask": "Are you taking any herbal extracts, body-building creatine, weight-loss shakes, or traditional remedies bought online?",
    "why": "Chinese herbal nephropathy (aristolochic acid), heavy metal toxicity, and acute tubulointerstitial injury from unregulated preparations."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Pre-eclampsia or HELLP syndrome",
+   "clue": "Check blood pressure, urine protein, platelets and liver function; arrange immediate obstetric assessment if suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Postrenal obstructive nephropathy, Medication-induced AKI, Rhabdomyolysis, Myeloma cast nephropathy",
+   "clue": "Ask about overflow leakage, over-the-counter NSAIDs, a prolonged lie after a fall and bone pain; compare prior creatinine.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Thrombotic microangiopathy, Rapidly progressive glomerulonephritis, Postrenal obstructive nephropathy",
+   "clue": "Ask about bloody diarrhoea and check blood pressure, urine blood and protein, full blood count and platelets; arrange paediatric assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Endurance or strenuous activity",
+   "ddx": "Rhabdomyolysis, Prerenal azotaemia from dehydration",
+   "clue": "Ask about unaccustomed exertion, heat, muscle pain and dark urine; check creatine kinase and electrolytes.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When was your last kidney blood test, and what has changed since then?",
+    "answers": [
+     {
+      "answer": "Creatinine rose rapidly from a known baseline",
+      "pointsTo": "Acute kidney injury",
+      "why": "The magnitude and timing establish AKI and its stage."
+     },
+     {
+      "answer": "Abnormal results have been stable for months",
+      "pointsTo": "Acute-on-chronic kidney disease",
+      "why": "Previous results help distinguish chronic impairment from a new acute change."
+     }
+    ]
+   },
+   {
+    "q": "Have you had vomiting, diarrhoea, poor intake or fever?",
+    "answers": [
+     {
+      "answer": "Substantial fluid loss or poor intake",
+      "pointsTo": "Prerenal azotaemia",
+      "why": "Volume depletion can reduce kidney perfusion."
+     }
+    ]
+   },
+   {
+    "q": "Have you taken an anti-inflammatory with a blood pressure medicine and a fluid tablet?",
+    "answers": [
+     {
+      "answer": "Yes, particularly during an illness",
+      "pointsTo": "Medication-induced AKI",
+      "why": "The combination can impair kidney autoregulation."
+     }
+    ]
+   },
+   {
+    "q": "Are you struggling to pass urine, or leaking despite feeling full?",
+    "answers": [
+     {
+      "answer": "Weak stream, retention or overflow leakage",
+      "pointsTo": "Postrenal obstructive nephropathy",
+      "why": "Bladder outlet obstruction can cause bilateral kidney obstruction."
+     }
+    ]
+   },
+   {
+    "q": "Is your urine red or cola-coloured, and have you had a rash or coughed blood?",
+    "answers": [
+     {
+      "answer": "Haematuria with purpura or haemoptysis",
+      "pointsTo": "Rapidly progressive glomerulonephritis",
+      "why": "Glomerular bleeding with systemic features warrants immediate assessment."
+     }
+    ]
+   },
+   {
+    "q": "Have you had muscle pain after a long lie, crush injury or unusually strenuous exercise?",
+    "answers": [
+     {
+      "answer": "Yes, especially with dark urine",
+      "pointsTo": "Rhabdomyolysis",
+      "why": "Muscle breakdown can cause pigment-related kidney injury."
+     }
+    ]
+   },
+   {
+    "q": "Do you have new breathlessness, swelling or difficulty lying flat?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Cardiorenal syndrome",
+      "why": "Congestion may accompany heart failure and kidney dysfunction."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and baseline",
+    "q": "When was the abnormal result found, what were your previous creatinine results, and were you unwell when the blood was taken?",
+    "why": "Establishes acuity and baseline."
+   },
+   {
+    "area": "Urine output",
+    "q": "How much and how often have you passed urine over the last day? Have you stopped passing urine?",
+    "why": "Identifies oliguria or anuria."
+   },
+   {
+    "area": "Urine character",
+    "q": "Have you noticed red, cola-coloured or persistently frothy urine?",
+    "why": "Suggests haematuria or proteinuria."
+   },
+   {
+    "area": "Urinary obstruction",
+    "q": "Have you had a weak stream, hesitancy, straining, suprapubic fullness or new leakage?",
+    "why": "Identifies retention and overflow."
+   },
+   {
+    "area": "Stone or infection",
+    "q": "Have you had flank pain, fever, rigors, painful urination or a history of stones or a solitary kidney?",
+    "why": "Identifies infection or a potentially obstructing stone."
+   },
+   {
+    "area": "Fluid loss",
+    "q": "Have you had vomiting, diarrhoea, poor drinking, bleeding, heavy sweating or heat exposure?",
+    "why": "Identifies volume depletion."
+   },
+   {
+    "area": "Medicines",
+    "q": "What prescription medicines, pharmacy painkillers and supplements have you started or changed, including anti-inflammatories, blood pressure tablets and diuretics?",
+    "why": "Identifies nephrotoxins and the triple-whammy combination."
+   },
+   {
+    "area": "Diabetes medicines",
+    "q": "Are you taking metformin or an SGLT2 inhibitor, and have you been eating and drinking normally?",
+    "why": "Acute illness may require temporary withholding and assessment for complications."
+   },
+   {
+    "area": "Procedures and contrast",
+    "q": "Have you recently had a scan with contrast, angiography or vascular surgery?",
+    "why": "Identifies contrast-associated AKI or cholesterol embolisation."
+   },
+   {
+    "area": "Systemic and glomerular symptoms",
+    "q": "Have you developed a rash, joint pain, sinus symptoms or coughing up blood?",
+    "why": "Suggests a systemic inflammatory or pulmonary-renal process."
+   },
+   {
+    "area": "Muscle injury",
+    "q": "Have you had severe muscle pain or weakness after a fall, prolonged time on the floor, crush injury or strenuous exercise?",
+    "why": "Identifies possible rhabdomyolysis."
+   },
+   {
+    "area": "Fluid overload and uraemia",
+    "q": "Have you had breathlessness, trouble lying flat, swelling, chest pain, confusion or persistent vomiting?",
+    "why": "Identifies potentially life-threatening AKI complications."
+   },
+   {
+    "area": "Background disease",
+    "q": "Do you have known kidney disease, heart failure, cirrhosis, cancer, diabetes or prior urinary obstruction?",
+    "why": "Changes the likely cause and threshold for hospital assessment."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Could you be pregnant, or have you recently given birth? Have you had headache, visual symptoms or upper abdominal pain?",
+    "why": "Identifies possible pre-eclampsia or HELLP syndrome."
+   },
+   {
+    "area": "Impact and follow-up",
+    "q": "Are you able to drink, manage your medicines and attend repeat blood tests, and is someone available to help if you deteriorate?",
+    "why": "Determines whether outpatient monitoring is safe."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Urgent creatinine, urea, electrolytes and bicarbonate",
+    "why": "Confirm AKI against previous creatinine and identify biochemical complications.",
+    "positive": "Creatinine rise of at least 26.5 micromol/L within 48 hours or at least 1.5 times baseline within 7 days; potassium may be elevated or bicarbonate reduced.",
+    "changes": "Escalate according to stage, trajectory and complications; repeat promptly after intervention."
+   },
+   {
+    "test": "Fresh urine dipstick and microscopy",
+    "why": "Look for glomerular, infective or tubular clues.",
+    "positive": "Blood with protein and red cell casts suggests glomerulonephritis; granular casts may suggest tubular injury.",
+    "changes": "Urgent nephrology assessment for suspected glomerulonephritis; culture and treat infection when clinically indicated."
+   },
+   {
+    "test": "12-lead ECG",
+    "why": "Assess for cardiac effects when potassium is elevated or urgently unknown.",
+    "positive": "Peaked T waves, loss of P waves or QRS widening may occur.",
+    "changes": "ECG changes require immediate emergency treatment; a normal ECG does not exclude dangerous hyperkalaemia."
+   },
+   {
+    "test": "Bladder scan and urgent renal tract ultrasound",
+    "why": "Identify retention or upper-tract obstruction when suspected.",
+    "positive": "A large residual bladder volume or hydronephrosis supports obstruction.",
+    "changes": "Arrange decompression and urgent urological assessment as appropriate; early obstruction can occur without hydronephrosis."
+   },
+   {
+    "test": "Full blood count, blood film, LDH and bilirubin",
+    "why": "Investigate suspected thrombotic microangiopathy.",
+    "positive": "Thrombocytopenia, schistocytes and biochemical haemolysis.",
+    "changes": "Immediate hospital transfer and haematology assessment."
+   },
+   {
+    "test": "Creatine kinase",
+    "why": "Investigate muscle injury or a long lie.",
+    "positive": "Markedly elevated creatine kinase supports rhabdomyolysis.",
+    "changes": "Arrange hospital assessment, fluid management and serial potassium and kidney tests."
+   },
+   {
+    "test": "ANCA, anti-GBM antibodies and complement",
+    "why": "Investigate suspected rapidly progressive glomerulonephritis.",
+    "positive": "Disease-specific antibodies or low complement can support particular causes.",
+    "changes": "Urgent nephrology assessment and possible biopsy; do not delay transfer for results."
+   },
+   {
+    "test": "Serum free light chains and serum and urine electrophoresis",
+    "why": "Investigate suspected myeloma-related kidney injury.",
+    "positive": "A monoclonal protein or markedly abnormal free light chains supports a plasma cell disorder.",
+    "changes": "Urgent haematology and nephrology assessment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Prerenal azotaemia from dehydration",
+    "features": "Recent vomiting, diarrhoea, poor intake or heat exposure with thirst and postural symptoms.",
+    "discriminator": "Creatinine improves after correction of the volume deficit.",
+    "tests": "Serial creatinine and electrolytes; clinical volume assessment.",
+    "expected": "Creatinine rises from baseline and falls with effective rehydration.",
+    "management": "Replace losses orally if safe; for clinically significant hypovolaemia, give intravenous sodium chloride 0.9% with reassessment.",
+    "disposition": "ED for shock, inability to maintain intake or significant AKI; if mild and safely managed at home, GP review and repeat bloods within 24–48 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Medication-induced AKI",
+    "features": "Recent NSAID use, especially with an ACE inhibitor or ARB and a diuretic.",
+    "discriminator": "Temporal relationship to the medicine combination or an intercurrent dehydrating illness.",
+    "tests": "Creatinine and electrolytes, compared with results before exposure.",
+    "expected": "New creatinine rise, sometimes with hyperkalaemia.",
+    "management": "Stop the NSAID; temporarily withhold other contributing medicines as clinically appropriate and make a restart plan.",
+    "disposition": "Repeat bloods and GP review within 24–48 hours if mild and stable; ED for complications or significant progression."
+   },
+   {
+    "tier": "common",
+    "condition": "Postrenal obstructive nephropathy",
+    "features": "Weak stream, hesitancy, suprapubic fullness or overflow incontinence.",
+    "discriminator": "Retention or bilateral outflow obstruction in a patient with prostate enlargement or pelvic malignancy.",
+    "tests": "Bladder scan and renal tract ultrasound.",
+    "expected": "Large post-void residual and, when upper tracts are affected, possible bilateral hydronephrosis.",
+    "management": "Relieve bladder retention by catheterisation if trained and appropriate; monitor urine output after decompression.",
+    "disposition": "Same-day ED assessment for AKI with significant obstruction; urgent urology for upper-tract obstruction or difficult catheterisation."
+   },
+   {
+    "tier": "common",
+    "condition": "Acute tubular necrosis, including contrast-associated tubular injury",
+    "features": "Persistent AKI following prolonged hypotension, sepsis or recent iodinated contrast exposure.",
+    "discriminator": "Kidney dysfunction persists despite correction of perfusion; AKI after contrast is not necessarily caused by contrast.",
+    "tests": "Serial creatinine and urine microscopy.",
+    "expected": "Rising creatinine and sometimes muddy brown granular casts.",
+    "management": "Treat the precipitating insult, avoid further nephrotoxins and adjust medicine doses to kidney function.",
+    "disposition": "Same-day hospital assessment for significant or worsening AKI; nephrology input if persistent or complicated."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Acute interstitial nephritis",
+    "features": "AKI after starting a proton pump inhibitor, antibiotic or NSAID; rash or fever may occur.",
+    "discriminator": "New drug exposure with sterile pyuria; the classic fever-rash-eosinophilia triad is often absent.",
+    "tests": "Urine microscopy, full blood count and specialist-directed kidney biopsy.",
+    "expected": "Pyuria or eosinophilia may be present; biopsy can show interstitial inflammation.",
+    "management": "Stop the suspected drug; nephrology determines whether biopsy or corticosteroids are appropriate.",
+    "disposition": "Urgent nephrology discussion; ED for significant AKI, complications or rapid deterioration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Nephrolithiasis with bilateral obstruction or obstruction of a solitary functioning kidney",
+    "features": "Colicky flank pain, haematuria or reduced urine output in a patient with stones.",
+    "discriminator": "A single obstructing stone can cause AKI when only one kidney functions.",
+    "tests": "Urgent renal tract imaging and urine testing.",
+    "expected": "Obstructing calculus with possible collecting-system dilatation; urine may show blood.",
+    "management": "Arrange urgent decompression; avoid NSAIDs in AKI. Treat concurrent infection urgently.",
+    "disposition": "Same-day ED and urology assessment; an infected obstructed system is an emergency."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Rhabdomyolysis",
+    "features": "Muscle pain or weakness after a long lie, crush injury or intense exertion, sometimes with dark urine.",
+    "discriminator": "Urine dipstick positive for blood with few red cells on microscopy suggests myoglobin.",
+    "tests": "Creatine kinase, potassium, creatinine and urine microscopy.",
+    "expected": "Markedly raised creatine kinase; hyperkalaemia may occur.",
+    "management": "Stop the precipitating exposure and arrange monitored intravenous isotonic fluid, adjusted to volume status.",
+    "disposition": "Same-day ED assessment for AKI, significant muscle injury or electrolyte abnormality."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Cardiorenal syndrome or hepatorenal syndrome",
+    "features": "Heart failure with congestion, or advanced cirrhosis with ascites and worsening kidney function.",
+    "discriminator": "Elevated JVP and pulmonary congestion suggest cardiac congestion; advanced cirrhosis with ascites suggests hepatorenal physiology after other causes are assessed.",
+    "tests": "Creatinine and electrolytes, urine testing and renal ultrasound.",
+    "expected": "Creatinine rises; ultrasound usually shows no obstructive cause.",
+    "management": "Avoid NSAIDs; tailor volume treatment to congestion or cirrhosis and obtain specialist advice rather than giving unassessed fluid boluses.",
+    "disposition": "Same-day hospital assessment for decompensated heart failure or suspected hepatorenal AKI."
+   },
+   {
+    "tier": "rare",
+    "condition": "Cholesterol atheroembolisation",
+    "features": "Subacute kidney deterioration after angiography or vascular surgery, sometimes with livedo or painful blue toes.",
+    "discriminator": "Skin findings following an arterial procedure suggest cholesterol emboli.",
+    "tests": "Full blood count and kidney function; tissue biopsy when specialist-directed.",
+    "expected": "Eosinophilia may occur; biopsy can show cholesterol clefts.",
+    "management": "Avoid further unnecessary vascular instrumentation and arrange specialist supportive care.",
+    "disposition": "Urgent nephrology assessment; hospital assessment for progressive AKI or systemic involvement."
+   },
+   {
+    "tier": "rare",
+    "condition": "Acute renal vein thrombosis or bilateral renal artery embolism",
+    "features": "Sudden flank pain, haematuria and abrupt kidney dysfunction.",
+    "discriminator": "Abrupt severe symptoms with a thromboembolic risk or nephrotic syndrome suggest a renal vascular event.",
+    "tests": "Urgent specialist-directed renal vascular imaging.",
+    "expected": "Imaging demonstrates renal vein thrombus or arterial occlusion.",
+    "management": "Arrange immediate vascular and nephrology assessment for anticoagulation or revascularisation where indicated.",
+    "disposition": "Immediate ED transfer."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Rapidly progressive glomerulonephritis",
+    "features": "Rapid creatinine rise with haematuria and proteinuria; purpura, sinus disease or haemoptysis may occur.",
+    "discriminator": "Red cell casts or dysmorphic red cells indicate glomerular bleeding.",
+    "tests": "Urgent urine microscopy, ANCA, anti-GBM antibodies and complement; kidney biopsy under nephrology guidance.",
+    "expected": "Glomerular haematuria with proteinuria; disease-specific serology or biopsy may be positive.",
+    "management": "Arrange immediate nephrology assessment for biopsy and urgent disease-specific immunosuppression.",
+    "disposition": "Same-day ED or direct hospital admission; do not wait for serology."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Thrombotic microangiopathy",
+    "features": "AKI with fatigue, bruising, neurological symptoms or recent diarrhoeal illness.",
+    "discriminator": "Thrombocytopenia with microangiopathic haemolytic anaemia.",
+    "tests": "Urgent full blood count, blood film, LDH and bilirubin.",
+    "expected": "Low platelets, schistocytes and elevated LDH.",
+    "management": "Arrange immediate haematology assessment; suspected TTP requires urgent specialist-directed plasma exchange.",
+    "disposition": "Immediate ED transfer."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pre-eclampsia or HELLP syndrome",
+    "features": "Pregnancy or recent postpartum period with hypertension, headache, visual disturbance or upper abdominal pain.",
+    "discriminator": "New hypertension with kidney dysfunction and possible proteinuria, thrombocytopenia or liver injury.",
+    "tests": "Blood pressure, urine protein, creatinine, full blood count and liver function tests.",
+    "expected": "Elevated blood pressure and creatinine; proteinuria, low platelets or elevated liver enzymes may be present.",
+    "management": "Arrange immediate obstetric assessment and specialist-directed blood pressure and seizure management.",
+    "disposition": "Immediate transfer to an obstetric-capable hospital."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Acute-on-chronic kidney disease",
+    "features": "New deterioration in someone with previously abnormal kidney results, diabetes or hypertension.",
+    "discriminator": "Previous creatinine establishes chronic impairment and shows whether an acute rise has occurred.",
+    "tests": "Compare serial creatinine; urine albumin-to-creatinine ratio and renal ultrasound when indicated.",
+    "expected": "Previously reduced kidney function with a superimposed creatinine rise; ultrasound may show chronic parenchymal changes.",
+    "management": "Identify and treat the acute trigger, review nephrotoxins and adjust renally cleared medicines.",
+    "disposition": "Same-day hospital assessment for significant or complicated AKI; otherwise repeat bloods within 24–48 hours and arrange GP or nephrology follow-up."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Myeloma cast nephropathy",
+    "features": "Unexplained AKI with fatigue, bone pain, anaemia or hypercalcaemia.",
+    "discriminator": "Marked light-chain disease can cause kidney injury with a relatively low urine albumin fraction.",
+    "tests": "Serum free light chains, serum and urine electrophoresis, full blood count and calcium.",
+    "expected": "Monoclonal protein or markedly abnormal free light chains, sometimes with anaemia or hypercalcaemia.",
+    "management": "Avoid nephrotoxins, correct volume depletion cautiously and arrange urgent disease-specific treatment.",
+    "disposition": "Urgent haematology and nephrology assessment; hospital assessment for significant AKI or hypercalcaemia."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "sodium chloride 0.9%",
+    "dose": "500–1000 mL in adults, titrated to response",
+    "route": "intravenous",
+    "frequency": "Bolus over 1–2 hours with frequent reassessment",
+    "duration": "According to volume deficit and response",
+    "adverse": "Fluid overload and hyperchloraemic acidosis.",
+    "contraindications": "Do not give an unassessed fluid bolus for established fluid overload or cardiogenic pulmonary oedema.",
+    "monitoring": "Blood pressure, lung findings, JVP, urine output and repeat electrolytes.",
+    "source": "Therapeutic Guidelines: acute kidney injury"
+   },
+   {
+    "drug": "salbutamol",
+    "dose": "10–20 mg in adults",
+    "route": "nebulised",
+    "frequency": "Once as an adjunct for severe hyperkalaemia under an emergency protocol",
+    "duration": "Over approximately 10–15 minutes",
+    "adverse": "Tremor, palpitations and tachycardia.",
+    "contraindications": "Use caution with significant tachyarrhythmia.",
+    "monitoring": "Cardiac rhythm, heart rate and repeat potassium.",
+    "source": "Australian Medicines Handbook: hyperkalaemia"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathlessness, collapse, chest pain, new confusion, or suspected life-threatening hyperkalaemia or arrhythmia.",
+    "Immediate hospital assessment for anuria, pulmonary oedema, severe hyperkalaemia, severe acidosis or uraemic symptoms.",
+    "Suspected rapidly progressive glomerulonephritis, thrombotic microangiopathy or infected obstruction requires immediate hospital assessment."
+   ],
+   "amber": [
+    "Seek same-day reassessment for decreasing urine, increasing swelling, persistent vomiting or inability to drink.",
+    "If repeat blood testing or clinical review cannot be arranged within the agreed interval, attend ED."
+   ],
+   "green": [
+    "For stable mild AKI managed in general practice, book repeat kidney function and electrolytes and clinical review within 24–48 hours.",
+    "Avoid NSAIDs, follow the individual fluid plan and restart paused medicines only after clinician review.",
+    "Reassess kidney function and urine albumin around 3 months after AKI to check for persistent kidney disease."
+   ]
+  },
+  "pearls": [
+   "AKI is defined by a creatinine rise of at least 26.5 micromol/L within 48 hours or at least 1.5 times baseline within 7 days; urine output criteria also apply.",
+   "Creatinine-based eGFR is unreliable while kidney function is changing rapidly.",
+   "A normal ECG does not exclude severe hyperkalaemia. Use the local emergency protocol for calcium and potassium-shifting therapy and transfer without delay.",
+   "Withhold contributing medicines individually, including metformin and SGLT2 inhibitors during significant acute illness; document when and how to review restarting them.",
+   "Blood and protein together on urine dipstick in AKI warrant consideration of glomerulonephritis.",
+   "Stage 2–3 AKI, uncertain trajectory or inability to ensure prompt follow-up warrants urgent hospital or specialist discussion."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Pre-eclampsia or HELLP syndrome",
+    "clue": "Check blood pressure, urine protein, platelets and liver function; arrange immediate obstetric assessment if suspected."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Postrenal obstructive nephropathy, Medication-induced AKI, Rhabdomyolysis, Myeloma cast nephropathy",
+    "clue": "Ask about overflow leakage, over-the-counter NSAIDs, a prolonged lie after a fall and bone pain; compare prior creatinine."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Thrombotic microangiopathy, Rapidly progressive glomerulonephritis, Postrenal obstructive nephropathy",
+    "clue": "Ask about bloody diarrhoea and check blood pressure, urine blood and protein, full blood count and platelets; arrange paediatric assessment."
+   },
+   {
+    "variant": "Endurance or strenuous activity",
+    "ddx": "Rhabdomyolysis, Prerenal azotaemia from dehydration",
+    "clue": "Ask about unaccustomed exertion, heat, muscle pain and dark urine; check creatine kinase and electrolytes."
+   }
+  ]
+ }
 }

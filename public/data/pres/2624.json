@@ -303,6 +303,18 @@
   {
    "group": "Pregnancy",
    "advice": "Coordinate chronic condition care with maternity services and check medicine safety and monitoring individually."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Involve a parent or guardian in decisions and check the applicable MBS eligibility and telehealth rules. Arrange prompt in-person assessment for poor feeding, breathing difficulty or lethargy."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Discuss reliable phone or video access and coordinate local pathology, monitoring and allied health services. Check the applicable MBS requirements and arrange local or visiting in-person review when examination is needed."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient’s preferred name and pronouns, and check that they have a private space for telehealth discussions. Include partners or other supports with the patient’s consent."
   }
  ],
  "patientEducation": [
@@ -489,6 +501,305 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
+  "*",
+  "specialPopulations"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Location and contact",
+    "q": "Where are you now, and what number can we call if the consultation disconnects?",
+    "why": "Supports reconnection and emergency escalation."
+   },
+   {
+    "area": "Privacy",
+    "q": "Can you speak privately and safely, and is anyone else listening?",
+    "why": "Protects confidentiality and helps identify coercion."
+   },
+   {
+    "area": "Request",
+    "q": "What prompted the request for a care plan or review today, and what support are you hoping for?",
+    "why": "Clarifies the service needed and patient priorities."
+   },
+   {
+    "area": "Conditions and course",
+    "q": "Which ongoing conditions affect you, and how have they changed since your last review?",
+    "why": "Identifies coordination needs and changes requiring assessment."
+   },
+   {
+    "area": "Acute change",
+    "q": "Have any symptoms or abilities worsened suddenly, and is anything concerning you right now?",
+    "why": "Separates urgent clinical care from routine planning."
+   },
+   {
+    "area": "Previous plan",
+    "q": "Do you already have a care plan, and when and where was it prepared or last reviewed?",
+    "why": "Guides verification of the appropriate service and prior claims."
+   },
+   {
+    "area": "Established relationship",
+    "q": "When were you last seen face to face by this GP or at this practice, and might an exemption apply?",
+    "why": "Prompts verification of telehealth eligibility and exemptions."
+   },
+   {
+    "area": "Care team",
+    "q": "Which GPs, specialists, allied health professionals or community services currently help you?",
+    "why": "Identifies existing providers and coordination gaps."
+   },
+   {
+    "area": "Referrals",
+    "q": "Which allied health services have you used, and what further help do you think you need?",
+    "why": "Clarifies clinical needs and prompts checking current referral and rebate rules."
+   },
+   {
+    "area": "Medicines",
+    "q": "What prescribed, non-prescribed and complementary medicines do you take, and have any caused problems or been difficult to obtain or use?",
+    "why": "Supports reconciliation and identifies adverse effects and access barriers."
+   },
+   {
+    "area": "Function and impact",
+    "q": "How do your conditions affect daily activities, work, mobility, sleep or caring responsibilities?",
+    "why": "Identifies functional goals and support needs."
+   },
+   {
+    "area": "Access and communication",
+    "q": "Can you use telephone or video comfortably, and would an interpreter, accessible format or support person help?",
+    "why": "Determines whether participation and remote assessment are feasible."
+   },
+   {
+    "area": "Barriers and supports",
+    "q": "Do cost, transport, housing, technology or caring responsibilities make your care harder?",
+    "why": "Makes the agreed plan practical."
+   },
+   {
+    "area": "Consent and goals",
+    "q": "What goals matter most to you, and whom may we involve or share the plan with?",
+    "why": "Supports collaborative planning and informed information sharing."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Has anything changed suddenly or become dangerous today?",
+    "answers": [
+     {
+      "answer": "Severe chest pain, severe breathlessness, collapse, new stroke symptoms or immediate danger",
+      "pointsTo": "Emergency assessment",
+      "why": "An acute emergency takes priority over care planning."
+     },
+     {
+      "answer": "New or worsening symptoms without immediate danger",
+      "pointsTo": "Clinical assessment before routine plan review",
+      "why": "The urgency depends on the change and associated risks."
+     }
+    ]
+   },
+   {
+    "q": "Is there already a care plan?",
+    "answers": [
+     {
+      "answer": "Yes, with goals or treatment needing reassessment",
+      "pointsTo": "Existing GPCCMP review",
+      "why": "Review may be more appropriate than preparing a new plan."
+     },
+     {
+      "answer": "A previous GP management plan or team care arrangements may exist",
+      "pointsTo": "Transitional plan review",
+      "why": "Current transition arrangements and prior services need checking."
+     }
+    ]
+   },
+   {
+    "q": "Can the necessary assessment and discussion be completed safely by telehealth?",
+    "answers": [
+     {
+      "answer": "No: examination, privacy or communication is inadequate",
+      "pointsTo": "Alternative assessment",
+      "why": "A claimable service still requires clinically safe care."
+     }
+    ]
+   },
+   {
+    "q": "Are the telehealth relationship and item requirements confirmed?",
+    "answers": [
+     {
+      "answer": "Uncertain or potentially exempt",
+      "pointsTo": "MBS verification",
+      "why": "Check current descriptors and exemptions before claiming."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Practice records and available Medicare claiming information",
+    "why": "Identify previous plans, reviews and relevant allied health use.",
+    "positive": "A documented prior plan or service and its date.",
+    "changes": "Guides preparation versus review and checking of current claim intervals."
+   },
+   {
+    "test": "Current MBS Online descriptors and applicable guidance",
+    "why": "Verify modality, established relationship, exemptions, transition and claiming requirements.",
+    "positive": "The proposed service meets the current descriptor and applicable conditions.",
+    "changes": "Supports selection of a compliant item; if requirements are unmet, arrange an appropriate alternative."
+   },
+   {
+    "test": "Condition-specific clinical tests or home measurements",
+    "why": "Assess the patient's actual conditions and treatments, not GPCCMP eligibility alone.",
+    "positive": "A clinically relevant abnormal or overdue result for the condition being assessed.",
+    "changes": "Prompt condition-specific review, result ownership and follow-up."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Preparation of a GP chronic condition management plan",
+    "features": "An ongoing condition and clinically identified need for structured, collaborative management.",
+    "discriminator": "Preparation is appropriate when a new plan is clinically indicated, rather than automatically replacing a suitable existing plan.",
+    "tests": "Check clinical records and current MBS requirements.",
+    "expected": "Documented care needs and applicable eligibility requirements are met.",
+    "management": "Agree on goals, actions, providers, responsibilities and consent; provide an accessible copy.",
+    "disposition": "Book GP review according to clinical need and current MBS rules."
+   },
+   {
+    "tier": "common",
+    "condition": "Review of an existing GPCCMP",
+    "features": "An existing plan with goals, treatments or circumstances to reassess.",
+    "discriminator": "Focus is on progress and updating the existing plan.",
+    "tests": "Review the plan, prior service dates and relevant results.",
+    "expected": "An existing plan and identified progress, barriers or changes.",
+    "management": "Update goals, actions, medicines and responsibilities with the patient.",
+    "disposition": "Arrange the next GP review according to clinical need and current MBS rules."
+   },
+   {
+    "tier": "common",
+    "condition": "Routine chronic disease consultation without a claimable GPCCMP service",
+    "features": "A chronic condition needs assessment or coordination, but a plan service is not indicated or item requirements are not met.",
+    "discriminator": "Clinical care remains appropriate even when a GPCCMP item cannot be claimed.",
+    "tests": "Use condition-specific assessment; check the relevant item requirements if claiming is contemplated.",
+    "expected": "A clinical need without a completed eligible GPCCMP service.",
+    "management": "Provide appropriate clinical care and coordination; select a compliant service.",
+    "disposition": "GP follow-up according to the condition and agreed actions."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Transitional GP management plan or team care arrangements",
+    "features": "An older plan or team care arrangement is recorded.",
+    "discriminator": "Its review and claiming pathway depends on current transitional rules.",
+    "tests": "Check the existing plan, service dates and current transition guidance.",
+    "expected": "A documented prior transitional arrangement.",
+    "management": "Review care needs and follow the applicable transition requirements.",
+    "disposition": "Arrange GP review according to clinical need and current rules."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Inadequate remote assessment",
+    "features": "Necessary examination, reliable observations or communication cannot be achieved remotely.",
+    "discriminator": "The limitation prevents a safe assessment despite a preference for telehealth.",
+    "tests": "Assess the specific examination and communication requirements.",
+    "expected": "A necessary assessment component cannot be completed or is unreliable.",
+    "management": "Arrange an appropriate in-person or local assessment; do not prescribe solely to complete the plan.",
+    "disposition": "In-person review with urgency determined by clinical risk."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Applicable established-relationship exemption",
+    "features": "The usual relationship requirement may not be met, but an exemption may apply.",
+    "discriminator": "An exemption must match the current rule and the patient's circumstances.",
+    "tests": "Check current MBS telehealth requirements and the circumstances against the relevant exemption.",
+    "expected": "Documentation supports an applicable exemption.",
+    "management": "Document the basis for the exemption and check all other item requirements.",
+    "disposition": "Proceed only if safe and eligible; otherwise arrange an appropriate alternative."
+   },
+   {
+    "tier": "rare",
+    "condition": "Decision-specific capacity concern",
+    "features": "The patient has difficulty understanding, retaining, weighing or communicating the relevant decision despite support.",
+    "discriminator": "Capacity is assessed for the particular decision, not inferred from diagnosis or disability.",
+    "tests": "Decision-specific capacity assessment with communication support.",
+    "expected": "Persistent difficulty with one or more decision-making abilities relevant to the choice.",
+    "management": "Use supported decision-making and, where needed, lawful substitute decision-making under applicable state or territory law.",
+    "disposition": "Arrange timely GP review; seek specialist or legal advice when needed."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Immediate clinical deterioration or imminent safety risk",
+    "features": "Severe chest pain, severe breathlessness, collapse, new stroke symptoms or immediate danger.",
+    "discriminator": "An emergency is present regardless of the original administrative reason for contact.",
+    "tests": "Rapid remote assessment of the reported emergency and current location.",
+    "expected": "A current symptom or circumstance indicating immediate danger.",
+    "management": "Advise calling 000; call with the patient's location if needed and remain connected when safe.",
+    "disposition": "Emergency assessment immediately."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Incorrect MBS claim",
+    "features": "The proposed item, modality, previous service or relationship requirement has not been verified.",
+    "discriminator": "A clinically appropriate service is not automatically claimable under a GPCCMP item.",
+    "tests": "Check current MBS descriptors, prior services and applicable exemptions.",
+    "expected": "A requirement is unmet or cannot yet be confirmed.",
+    "management": "Do not claim the unverified item; resolve the uncertainty or select a compliant alternative.",
+    "disposition": "Complete verification before billing; provide clinically necessary care."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Loss of privacy or coercion",
+    "features": "The patient cannot speak freely, is being overheard or appears pressured about decisions or sharing.",
+    "discriminator": "The consultation environment undermines confidentiality or voluntary consent.",
+    "tests": "Ask privately whether it is safe to talk and whether the patient agrees to participation and sharing.",
+    "expected": "The patient identifies a privacy concern or does not freely agree.",
+    "management": "Offer a safer time or setting; limit sharing and follow applicable safety and confidentiality procedures.",
+    "disposition": "Arrange prompt safe follow-up; call 000 for immediate danger."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Allied health referral request presented as a care plan",
+    "features": "The main request is for subsidised allied health visits.",
+    "discriminator": "A referral request alone does not establish that a plan has been appropriately completed or that a rebate is available.",
+    "tests": "Assess clinical needs and check existing plans, referrals and current allied health rules.",
+    "expected": "A requested service with eligibility or prior use requiring verification.",
+    "management": "Discuss appropriate care, consent, costs and referral options without promising a rebate.",
+    "disposition": "GP follow-up after eligibility checks; refer when clinically appropriate."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "New clinical deterioration presented as routine plan review",
+    "features": "New symptoms, reduced function or medicine problems emerge during an administrative appointment.",
+    "discriminator": "The clinical change requires assessment before routine paperwork.",
+    "tests": "Focused assessment and condition-specific investigations when indicated.",
+    "expected": "A new symptom, functional decline or suspected treatment problem.",
+    "management": "Assess and manage the change according to its cause and severity.",
+    "disposition": "Same-day or urgent assessment when indicated; ED or 000 for an emergency."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe chest pain, severe breathlessness, collapse, new stroke symptoms or immediate danger."
+   ],
+   "amber": [
+    "Contact the practice the same day or within 24 hours for new or worsening symptoms, suspected medicine adverse effects or inability to carry out an essential part of the plan.",
+    "If the call disconnects, use the agreed callback number; escalate unresolved urgent safety concerns using the documented location and local procedures."
+   ],
+   "green": [
+    "Keep the plan and medicine list accessible and attend the agreed review.",
+    "If a referral, result or follow-up has not arrived by the agreed date, contact the practice within two business days."
+   ]
+  },
+  "pearls": [
+   "A GPCCMP is a collaborative clinical service, not just an allied health referral form.",
+   "Telehealth suitability and MBS eligibility are separate checks.",
+   "Verify current video and telephone item numbers, descriptors, exemptions and transition rules in MBS Online; do not rely on the recovered draft's telehealth item mappings.",
+   "Reconcile medicines, but do not prescribe solely to complete a care plan.",
+   "Document consent, information sharing, result ownership and follow-up."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Infant under 12 months",
+   "ddx": "An exemption from the established clinical relationship requirement, where the current rules apply.",
+   "clue": "Check the current MBS relationship exemption and all other GPCCMP eligibility requirements before claiming.",
+   "kind": "age-sex"
+  }
  ]
 }

@@ -318,6 +318,26 @@
   {
    "group": "Immunocompromised people",
    "advice": "Inactivated influenza vaccines can be used, although response may be reduced. Consider timing around treatment and specialist advice without unnecessarily delaying protection."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Give one age-appropriate influenza vaccine dose each year. Assess the young person’s capacity to consent, taking account of applicable state or territory requirements."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and explain that influenza vaccination is recommended annually, even if vaccinated before arrival. Check eligibility for funded vaccination and local access options, including for people without Medicare."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange vaccination through an accessible local service or outreach clinic, ideally before the influenza season. Check current vaccine availability and maintain the cold chain during transport and storage."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Offer accessible information and reasonable adjustments, such as a quiet space or longer appointment. Seek consent from the person wherever possible; a support person does not automatically have authority to consent on their behalf."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and do not assume pregnancy status from gender identity. Offer inactivated influenza vaccination during each pregnancy and protect privacy when recording and discussing vaccination."
   }
  ],
  "patientEducation": [
@@ -577,6 +597,409 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant and child",
+   "ddx": "Routine annual influenza vaccination request, Febrile seizure after vaccination",
+   "clue": "No influenza vaccine is registered under 6 months; first-time recipients aged 6 months to under 9 years need two doses at least 4 weeks apart.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy",
+   "ddx": "Routine annual influenza vaccination request",
+   "clue": "Offer an age-appropriate inactivated influenza vaccine in any trimester; pregnancy testing is not routinely required.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Routine annual influenza vaccination request, Moderate or severe intercurrent acute infection",
+   "clue": "Check the current-season enhanced vaccine and funding; assess significant acute illness before vaccination.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "How old is the patient, and have they ever received an influenza vaccine?",
+    "answers": [
+     {
+      "answer": "First influenza vaccination, aged 6 months to under 9 years",
+      "pointsTo": "Routine annual influenza vaccination request",
+      "why": "Two doses at least 4 weeks apart are required."
+     },
+     {
+      "answer": "Under 6 months",
+      "pointsTo": "Routine annual influenza vaccination request",
+      "why": "Influenza vaccines are not registered for this age group."
+     }
+    ]
+   },
+   {
+    "q": "What happened after a previous vaccine, and how soon?",
+    "answers": [
+     {
+      "answer": "Breathing difficulty or persistent collapse soon after vaccination",
+      "pointsTo": "Anaphylaxis",
+      "why": "An immediate respiratory or circulatory reaction needs specialist assessment before further vaccination."
+     },
+     {
+      "answer": "Pallor and brief fainting with prompt recovery lying flat",
+      "pointsTo": "Vasovagal syncope",
+      "why": "This pattern favours a vasovagal event."
+     },
+     {
+      "answer": "Soreness confined to the injection site",
+      "pointsTo": "Expected post-vaccination local reaction",
+      "why": "A mild local reaction alone is not a contraindication."
+     }
+    ]
+   },
+   {
+    "q": "Are you currently unwell, and how is it affecting you?",
+    "answers": [
+     {
+      "answer": "Mild cold, otherwise managing normally",
+      "pointsTo": "Intercurrent mild viral upper respiratory infection",
+      "why": "Mild illness generally does not require vaccine deferral."
+     },
+     {
+      "answer": "Breathlessness, reduced intake or feeling very unwell",
+      "pointsTo": "Moderate or severe intercurrent acute infection",
+      "why": "Assess the illness and generally defer vaccination until recovered."
+     }
+    ]
+   },
+   {
+    "q": "Has there been new progressive weakness or difficulty swallowing?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Guillain–Barré syndrome",
+      "why": "Progressive weakness can affect breathing and needs emergency assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Australian Immunisation Register and available vaccination records",
+    "why": "Check prior influenza doses, especially the first course in children under 9.",
+    "positive": "Documented previous influenza dose or incomplete first course.",
+    "changes": "Determine whether a second dose is needed; an absent record alone does not prove no previous dose."
+   },
+   {
+    "test": "Clinical assessment for anaphylaxis",
+    "why": "Acute respiratory or circulatory compromise after vaccination is an emergency.",
+    "positive": "Wheeze, upper-airway swelling, persistent hypotension or collapse, with or without skin signs.",
+    "changes": "Give intramuscular adrenaline and call 000 without waiting for tests."
+   },
+   {
+    "test": "Observations and focused examination for acute illness",
+    "why": "Determine whether an intercurrent illness needs treatment or vaccine deferral.",
+    "positive": "Abnormal respiratory rate, oxygen saturation, blood pressure or mental state.",
+    "changes": "Escalate according to severity and arrange vaccination after recovery."
+   },
+   {
+    "test": "Focused neurological and respiratory assessment",
+    "why": "Assess suspected Guillain–Barré syndrome.",
+    "positive": "Progressive weakness with reduced reflexes, or impaired swallowing or breathing.",
+    "changes": "Arrange emergency hospital assessment; do not delay transfer for outpatient testing."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Routine annual influenza vaccination request",
+    "features": "Well person seeking seasonal influenza protection.",
+    "discriminator": "Check age, previous doses, consent, product eligibility and contraindications.",
+    "tests": "Australian Immunisation Register and available records.",
+    "expected": "Prior doses may be documented; an absent record does not establish that no dose was given.",
+    "management": "Give an age-appropriate current-season inactivated influenza vaccine intramuscularly. For first-time recipients aged 6 months to under 9 years, arrange two doses at least 4 weeks apart.",
+    "disposition": "Observe for at least 15 minutes, report to the register and book the second dose if required."
+   },
+   {
+    "tier": "common",
+    "condition": "Expected post-vaccination local reaction",
+    "features": "Soreness, redness or swelling confined to the injection site.",
+    "discriminator": "Mild local symptoms without progressive systemic illness.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Local tenderness or limited redness.",
+    "management": "Cool compress; if needed, paracetamol orally at an age-appropriate dose.",
+    "disposition": "Home care; GP review within 24 hours if worsening or not beginning to improve."
+   },
+   {
+    "tier": "common",
+    "condition": "Expected transient fever, headache, myalgia or fatigue",
+    "features": "Short-lived systemic symptoms after vaccination.",
+    "discriminator": "Mild symptoms without focal infection or significant deterioration.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Mild transient systemic symptoms.",
+    "management": "Rest, fluids and paracetamol orally if needed.",
+    "disposition": "Home care; GP review within 24 hours if worsening or not beginning to improve."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Injection-site cellulitis",
+    "features": "Increasing pain, warmth, erythema and swelling, sometimes with fever.",
+    "discriminator": "Progressive tenderness and systemic illness favour infection over an early, self-limiting inflammatory reaction.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Progressive warm, tender erythema.",
+    "management": "For uncomplicated non-purulent cellulitis in an adult, consider cefalexin 500 mg orally four times daily for 5 days, guided by allergy history and local guidelines.",
+    "disposition": "Same-day GP assessment; review within 24–48 hours, or ED for rapid progression or systemic toxicity."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Urticaria or non-anaphylactic allergic reaction",
+    "features": "Transient itchy wheals without respiratory or circulatory compromise.",
+    "discriminator": "Isolated urticaria is distinct from anaphylaxis; reassess for evolving airway or circulation symptoms.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Raised, itchy, transient wheals.",
+    "management": "For isolated symptoms, consider cetirizine 10 mg orally once daily in an adult; stop and assess if symptoms progress.",
+    "disposition": "Same-day GP review for a post-vaccine reaction; seek immunisation specialist advice before another dose if the reaction was immediate or uncertain."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Shoulder injury related to vaccine administration",
+    "features": "Persistent shoulder pain and restricted movement beginning after injection.",
+    "discriminator": "Pain and loss of function persist beyond the expected transient injection-site soreness.",
+    "tests": "Clinical assessment; shoulder imaging if indicated by examination or persistent symptoms.",
+    "expected": "Reduced active and sometimes passive shoulder movement; imaging may show bursitis.",
+    "management": "Analgesia such as paracetamol if appropriate, gentle movement and physiotherapy assessment.",
+    "disposition": "GP review within 1–2 weeks; refer to musculoskeletal or orthopaedic services if significant or persistent limitation."
+   },
+   {
+    "tier": "rare",
+    "condition": "Febrile seizure after vaccination",
+    "features": "Seizure associated with fever in a young child after vaccination.",
+    "discriminator": "A generalised seizure with subsequent recovery in a febrile child; assess for an underlying cause of fever.",
+    "tests": "Clinical assessment and observations; investigations directed by the cause of fever.",
+    "expected": "Fever and a witnessed or described seizure; no vaccine-specific diagnostic test.",
+    "management": "Place the child on their side, protect from injury and time the seizure; call 000 if ongoing, prolonged or recovery is impaired.",
+    "disposition": "First seizure or incomplete recovery: urgent ED assessment. Arrange GP follow-up after assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anaphylaxis to an influenza vaccine or component",
+    "features": "Acute breathing difficulty, upper-airway swelling, persistent dizziness or collapse, with or without skin signs.",
+    "discriminator": "Persistent respiratory or circulatory compromise, rather than isolated skin symptoms or promptly resolving fainting.",
+    "tests": "Clinical diagnosis – no routine investigations required before treatment.",
+    "expected": "Acute respiratory or circulatory compromise after exposure.",
+    "management": "Call 000; lay flat or position appropriately. Give adrenaline 1 mg/mL, 0.01 mg/kg intramuscularly into the mid-outer thigh, maximum 0.5 mg; repeat every 5 minutes if symptoms persist.",
+    "disposition": "Ambulance transfer to ED even if improved; refer to an immunisation specialist or clinical immunologist before further vaccination."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Guillain–Barré syndrome",
+    "features": "Progressive limb weakness, often with reduced reflexes; swallowing or breathing may become affected.",
+    "discriminator": "Progressive neurological deficit rather than transient post-vaccine myalgia.",
+    "tests": "Urgent neurological and respiratory assessment; hospital-directed nerve studies and lumbar puncture when appropriate.",
+    "expected": "Progressive weakness and reduced reflexes; nerve studies may support a demyelinating neuropathy.",
+    "management": "Do not delay emergency transfer for outpatient tests; monitor breathing and swallowing.",
+    "disposition": "Immediate ED assessment, with ambulance transfer if rapidly progressive or breathing or swallowing is affected."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Moderate or severe intercurrent acute infection",
+    "features": "Significant fever or illness with breathlessness, reduced intake or altered observations.",
+    "discriminator": "Functional impairment or abnormal observations rather than an uncomplicated mild cold.",
+    "tests": "Observations and focused examination; infection testing directed by clinical findings.",
+    "expected": "Abnormal observations or a clinical focus of infection may be present.",
+    "management": "Assess and treat the suspected infection according to its source and severity; generally defer vaccination until recovered.",
+    "disposition": "Same-day GP assessment; ED or call 000 for respiratory distress, altered consciousness or circulatory compromise. Rebook vaccination after recovery."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Vasovagal syncope or immunisation stress-related response",
+    "features": "Pallor, sweating and brief fainting around the procedure.",
+    "discriminator": "Prompt improvement when supine; persistent breathing or circulatory compromise suggests possible anaphylaxis.",
+    "tests": "Clinical assessment and observations.",
+    "expected": "Brief loss of consciousness with prompt recovery lying flat.",
+    "management": "Lay flat, protect from injury and monitor. If anaphylaxis is suspected, give intramuscular adrenaline and call 000.",
+    "disposition": "Observe until fully recovered; ED assessment for persistent symptoms, injury or an unexplained collapse."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Intercurrent mild viral upper respiratory infection",
+    "features": "Rhinorrhoea, sore throat or cough with otherwise preserved function.",
+    "discriminator": "Respiratory symptoms may coincide with vaccination; inactivated influenza vaccine cannot cause influenza.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Mild upper respiratory symptoms without signs of severe illness.",
+    "management": "Supportive care; a mild illness with or without low-grade fever generally does not require vaccine deferral.",
+    "disposition": "Proceed with vaccination if otherwise appropriate; GP review if symptoms worsen or fail to improve."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Influenza vaccine, inactivated",
+    "dose": "Usually 0.5 mL; confirm the current product information. First-time recipients aged 6 months to under 9 years need two doses at least 4 weeks apart.",
+    "route": "Intramuscular",
+    "frequency": "Once each season, except when a first two-dose course is required",
+    "duration": "One seasonal course",
+    "adverse": "Local soreness, transient fever, headache or myalgia; rare anaphylaxis.",
+    "contraindications": "Previous anaphylaxis to the vaccine or a relevant component requires specialist assessment; check product-specific age restrictions.",
+    "monitoring": "Observe for at least 15 minutes; record product, batch, site and dose and report to the Australian Immunisation Register.",
+    "source": "Australian Immunisation Handbook: Influenza; current product information"
+   },
+   {
+    "drug": "Adrenaline",
+    "dose": "1 mg/mL: 0.01 mg/kg, maximum 0.5 mg per dose",
+    "route": "Intramuscular, mid-outer thigh",
+    "frequency": "Repeat every 5 minutes if anaphylaxis symptoms persist",
+    "duration": "Emergency treatment while awaiting ambulance",
+    "adverse": "Pallor, tremor, palpitations and anxiety.",
+    "contraindications": "No absolute contraindication in anaphylaxis.",
+    "monitoring": "Airway, breathing, circulation and response; hospital assessment is required.",
+    "source": "Australian Immunisation Handbook: Anaphylaxis; ASCIA acute management guidelines"
+   },
+   {
+    "drug": "Paracetamol",
+    "dose": "Adult: 500 mg to 1 g, maximum 4 g in 24 hours. Child: 15 mg/kg, maximum 4 doses and 60 mg/kg in 24 hours.",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term for symptoms",
+    "adverse": "Overdose can cause severe liver injury.",
+    "contraindications": "Hypersensitivity; individualise dosing with significant liver disease or low body weight.",
+    "monitoring": "Check total daily dose and avoid duplicate paracetamol-containing products.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Cefalexin",
+    "dose": "Adult: 500 mg",
+    "route": "Oral",
+    "frequency": "Four times daily",
+    "duration": "5 days for uncomplicated non-purulent cellulitis, guided by clinical response",
+    "adverse": "Nausea, diarrhoea and rash.",
+    "contraindications": "Serious hypersensitivity to cefalexin or other relevant beta-lactams; assess allergy history.",
+    "monitoring": "Review clinical response within 24–48 hours; adjust for renal impairment when appropriate.",
+    "source": "Therapeutic Guidelines: cellulitis; Australian Medicines Handbook"
+   },
+   {
+    "drug": "Cetirizine",
+    "dose": "Adult: 10 mg",
+    "route": "Oral",
+    "frequency": "Once daily",
+    "duration": "Short term as needed for isolated urticaria",
+    "adverse": "Drowsiness and dry mouth.",
+    "contraindications": "Hypersensitivity; dose adjustment may be needed in renal impairment.",
+    "monitoring": "Watch for evolving respiratory or circulatory symptoms; antihistamines do not treat anaphylaxis.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for breathing difficulty, throat swelling, persistent dizziness or collapse; give intramuscular adrenaline if anaphylaxis is suspected.",
+    "Seek emergency assessment for progressive weakness, difficulty swallowing or breathing.",
+    "Call 000 for severe acute deterioration, altered consciousness or a prolonged seizure."
+   ],
+   "amber": [
+    "Seek same-day assessment for rapidly spreading or very painful injection-site redness, high fever or a child who appears unusually unwell.",
+    "Review within 24 hours if an expected reaction worsens or is not beginning to improve.",
+    "Seek specialist advice before further vaccination after a suspected immediate serious vaccine reaction."
+   ],
+   "green": [
+    "Mild local soreness and transient systemic symptoms can be managed with rest, fluids and a cool compress.",
+    "Keep the vaccination record and attend the booked second dose if required."
+   ]
+  },
+  "pearls": [
+   "Check the current-season formulation, age indication and National Immunisation Program funding.",
+   "Egg allergy alone, including previous egg anaphylaxis, is not a contraindication to influenza vaccination.",
+   "Inactivated influenza vaccine is recommended in any trimester of pregnancy and cannot cause influenza.",
+   "An absent Australian Immunisation Register record does not by itself prove that a child has never received influenza vaccine.",
+   "Previous Guillain–Barré syndrome within 6 weeks of an influenza vaccine warrants specialist advice."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant and child",
+    "ddx": "Routine annual influenza vaccination request, Febrile seizure after vaccination",
+    "clue": "No influenza vaccine is registered under 6 months; first-time recipients aged 6 months to under 9 years need two doses at least 4 weeks apart."
+   },
+   {
+    "variant": "Pregnancy",
+    "ddx": "Routine annual influenza vaccination request",
+    "clue": "Offer an age-appropriate inactivated influenza vaccine in any trimester; pregnancy testing is not routinely required."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Routine annual influenza vaccination request, Moderate or severe intercurrent acute infection",
+    "clue": "Check the current-season enhanced vaccine and funding; assess significant acute illness before vaccination."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request and goals",
+    "q": "What would you like from today’s visit, and do you have any questions or concerns about the flu vaccine?",
+    "why": "Supports informed consent and addresses barriers."
+   },
+   {
+    "area": "Previous influenza vaccination",
+    "q": "When and where was your last influenza vaccine, and has the child ever had one before?",
+    "why": "Determines the seasonal schedule and need for a second first-course dose."
+   },
+   {
+    "area": "Records",
+    "q": "Are previous vaccinations recorded overseas, at work, at a pharmacy or with another clinician?",
+    "why": "An incomplete register record may not reflect the true history."
+   },
+   {
+    "area": "Previous reaction",
+    "q": "After any vaccine, what symptoms occurred, how soon did they start and how long did they last?",
+    "why": "Distinguishes local or delayed symptoms from an immediate serious reaction."
+   },
+   {
+    "area": "Reaction severity",
+    "q": "Was there wheeze, throat swelling, persistent dizziness or collapse, and was adrenaline or emergency treatment needed?",
+    "why": "Identifies possible anaphylaxis requiring specialist assessment."
+   },
+   {
+    "area": "Fainting or stress",
+    "q": "Have injections made you pale, sweaty or faint, and did you recover quickly when lying down?",
+    "why": "Helps plan safe positioning and distinguish vasovagal syncope."
+   },
+   {
+    "area": "Current illness",
+    "q": "Do you have fever, cough, sore throat or another illness today, and when did it start?",
+    "why": "Identifies intercurrent illness and its course."
+   },
+   {
+    "area": "Illness impact and red flags",
+    "q": "Are you breathing comfortably, drinking normally and managing usual activities, or do you feel significantly unwell?",
+    "why": "Moderate or severe illness needs assessment and usually temporary vaccine deferral."
+   },
+   {
+    "area": "Neurological precaution",
+    "q": "Have you ever had Guillain–Barré syndrome, particularly within 6 weeks of an influenza vaccine, or do you have new progressive weakness?",
+    "why": "A prior temporal association needs advice; current progressive weakness needs urgent assessment."
+   },
+   {
+    "area": "Allergy",
+    "q": "Have you had a diagnosed severe allergy to a previous influenza vaccine or one of its components, and what was the reaction?",
+    "why": "Identifies a possible vaccine-specific contraindication without assuming egg allergy alone prevents vaccination."
+   },
+   {
+    "area": "Medicines and bleeding",
+    "q": "Do you take anticoagulants or immunosuppressive medicines, or have a bleeding disorder?",
+    "why": "Guides injection technique and timing; these do not automatically preclude inactivated vaccine."
+   },
+   {
+    "area": "Pregnancy and risk",
+    "q": "If relevant to you, are you pregnant, and do you have a chronic condition or immune problem that increases influenza risk?",
+    "why": "Supports vaccine recommendation, product selection and funding assessment."
+   },
+   {
+    "area": "Exposure",
+    "q": "Do you work in healthcare or aged care, live with a vulnerable person, or expect substantial travel or exposure?",
+    "why": "Helps discuss the benefit and timing of vaccination."
+   },
+   {
+    "area": "Consent and follow-up",
+    "q": "Do you consent to vaccination, and is there anything that could make a required second appointment difficult to attend?",
+    "why": "Confirms consent and supports completion of the course."
+   }
+  ]
+ }
 }

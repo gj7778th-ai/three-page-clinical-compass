@@ -344,6 +344,22 @@
   {
    "group": "Temporary Visa Holders / CALD",
    "advice": "Perpetrators exploit visa dependency ('I will have you deported'). Inform patient that family violence provisions in immigration law allow permanent residency pathways independent of the sponsor; provide certified interpreters, never family members."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "A partner may prevent a caregiver from obtaining medicines, feeding support or health checks for an infant; assess the infant’s immediate health and access to care. Escalate urgently if the infant is unwell or essential treatment is being withheld, and follow local child-protection requirements."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Speak with the young person alone about a partner controlling medicines or appointments, and assess immediate safety. Explain confidentiality and its limits, assess capacity to consent, and follow applicable child-protection requirements."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Distance, limited transport and lack of privacy in small communities can make it harder to attend appointments or obtain medicines without a controlling partner knowing. Offer telehealth or alternative pharmacy access only if the patient can use them safely and privately."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask sensitively whether a partner is withholding medicines, including gender-affirming treatment, or threatening to disclose the patient’s sexuality or gender identity. Offer confidential, inclusive support and confirm which contact methods are safe."
   }
  ],
  "patientEducation": [
@@ -702,5 +718,403 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Reproductive coercion, Coercive control with systematic medical and financial abuse",
+   "clue": "Ask privately about pregnancy decisions and interrupted antenatal or postnatal care; offer patient-directed maternity support.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Elder abuse with withholding of medicines for financial exploitation, Carer abuse or neglect",
+   "clue": "Ask independently about medicine access, care dependence and pressure over finances.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Coercive control with systematic medical and financial abuse, Reproductive coercion",
+   "clue": "Speak alone, assess capacity and explain confidentiality and applicable child-protection limits.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Coercive control with systematic medical and financial abuse",
+   "clue": "Ask whether distance, transport or visibility at the local pharmacy makes access unsafe; plan alternatives with the patient.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What happens when you try to take your medicine or attend an appointment?",
+    "answers": [
+     {
+      "answer": "My partner hides medicines or stops me leaving.",
+      "pointsTo": "Coercive control with medical deprivation",
+      "why": "Identifies the means of restriction and opportunities for safer access."
+     },
+     {
+      "answer": "My partner cannot manage my care and leaves me without help.",
+      "pointsTo": "Carer abuse or neglect",
+      "why": "Distinguishes dependence on care from an independent access barrier."
+     }
+    ]
+   },
+   {
+    "q": "Has your partner interfered with contraception or pressured you about pregnancy?",
+    "answers": [
+     {
+      "answer": "They removed or damaged contraception.",
+      "pointsTo": "Reproductive coercion",
+      "why": "Timing of intercourse determines emergency contraception options."
+     }
+    ]
+   },
+   {
+    "q": "Has anyone put pressure on your neck or stopped you breathing?",
+    "answers": [
+     {
+      "answer": "Yes, recently, even though there are no marks.",
+      "pointsTo": "Non-fatal strangulation complications",
+      "why": "Serious injury can occur without visible marks."
+     }
+    ]
+   },
+   {
+    "q": "Which essential medicines have you missed, and do you feel unwell?",
+    "answers": [
+     {
+      "answer": "Insulin has been withheld and I am vomiting or breathing deeply.",
+      "pointsTo": "Diabetic ketoacidosis",
+      "why": "Insulin interruption can cause a life-threatening metabolic emergency."
+     },
+     {
+      "answer": "My seizure medicine was withheld and I have had prolonged or repeated seizures.",
+      "pointsTo": "Status epilepticus",
+      "why": "Ongoing or repeated seizures require emergency treatment."
+     }
+    ]
+   },
+   {
+    "q": "Has your partner threatened to kill you or the children, or do they have a weapon?",
+    "answers": [
+     {
+      "answer": "Yes, and I fear immediate harm.",
+      "pointsTo": "Escalating domestic homicide or filicide risk",
+      "why": "An immediate threat requires emergency safety assistance."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Privacy",
+    "q": "Is it safe to talk alone now, and is anyone monitoring this conversation or your device?",
+    "why": "Prevents disclosure from increasing immediate danger."
+   },
+   {
+    "area": "Onset and pattern",
+    "q": "When did your partner start interfering with care, how often does it happen, and is it getting worse?",
+    "why": "Establishes the pattern and escalation."
+   },
+   {
+    "area": "Method of control",
+    "q": "Do they hide or destroy medicines, cancel appointments, control money or transport, or insist on attending with you?",
+    "why": "Identifies specific barriers and potential safe alternatives."
+   },
+   {
+    "area": "Medicines",
+    "q": "Which medicines and doses have been missed or changed, when was each last taken, and what conditions do they treat?",
+    "why": "Identifies time-critical treatment and risks of restarting."
+   },
+   {
+    "area": "Medical symptoms",
+    "q": "Since missing treatment, have you had vomiting, thirst, confusion, seizures, breathlessness, chest pain or other new symptoms?",
+    "why": "Identifies acute illness needing urgent assessment."
+   },
+   {
+    "area": "Threats and escalation",
+    "q": "What happens if you seek care, refuse your partner's demands or consider leaving? Have they threatened you, children or pets?",
+    "why": "Assesses retaliation and safety."
+   },
+   {
+    "area": "Strangulation",
+    "q": "Has your partner ever squeezed your neck, choked you or covered your mouth or nose? When, and did you lose consciousness or develop voice, swallowing or neurological symptoms?",
+    "why": "Identifies potentially occult airway or vascular injury."
+   },
+   {
+    "area": "Weapons and stalking",
+    "q": "Are there weapons, threats to kill, stalking or escalating violence, and do you feel safe leaving today?",
+    "why": "Assesses immediate homicide risk."
+   },
+   {
+    "area": "Sexual and reproductive control",
+    "q": "Has your partner pressured or forced sex, interfered with contraception or pregnancy care, or controlled pregnancy decisions? When was the most recent unprotected sex?",
+    "why": "Guides time-sensitive, patient-led sexual and reproductive care."
+   },
+   {
+    "area": "Dependence and care",
+    "q": "Do you depend on your partner for medicines, mobility, communication, food or appointments, and have they refused or withheld this help?",
+    "why": "Identifies care dependence and practical safety needs."
+   },
+   {
+    "area": "Possible poisoning",
+    "q": "Have you been given an unknown substance or had unexpected symptoms after food, drink or medicines? Can you safely identify the substance and timing?",
+    "why": "Guides urgent toxicology assessment without assuming poisoning."
+   },
+   {
+    "area": "Children and dependants",
+    "q": "Are children or other dependants exposed to violence or unable to access essential care, and are any in immediate danger?",
+    "why": "Identifies safeguarding and urgent care needs."
+   },
+   {
+    "area": "Mental health",
+    "q": "How has this affected your sleep, mood and daily life? Have you thought about harming yourself or felt unable to stay safe?",
+    "why": "Assesses distress and immediate suicide risk."
+   },
+   {
+    "area": "Safe access and contact",
+    "q": "Which pharmacy, transport, contact method, interpreter or trusted person is safe for you, and could records, messages or payments be seen by your partner?",
+    "why": "Allows a practical plan chosen by the patient."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Capillary glucose and blood ketones when insulin interruption or symptoms suggest metabolic crisis",
+    "why": "Screens for acute insulin deficiency.",
+    "positive": "Elevated glucose and ketones raise concern for diabetic ketoacidosis.",
+    "changes": "Urgent ED assessment and venous blood gas and electrolytes; do not delay transfer for testing."
+   },
+   {
+    "test": "Venous blood gas, electrolytes, creatinine and laboratory glucose in suspected diabetic ketoacidosis",
+    "why": "Confirms acidosis and assesses complications.",
+    "positive": "Metabolic acidosis with raised ketones and usually hyperglycaemia.",
+    "changes": "Hospital treatment with fluids, insulin and electrolyte monitoring."
+   },
+   {
+    "test": "Pregnancy test with consent when pregnancy is possible",
+    "why": "Guides reproductive and emergency care.",
+    "positive": "Positive urine or serum hCG indicates pregnancy but does not establish its location.",
+    "changes": "Offer patient-directed pregnancy care; urgent assessment for pain, bleeding or suspected ectopic pregnancy."
+   },
+   {
+    "test": "Drug concentration for a prescribed medicine when clinically indicated and interpretable",
+    "why": "Assesses exposure or toxicity for medicines with useful levels.",
+    "positive": "A low or undetectable level may indicate reduced exposure; a high level may indicate toxicity.",
+    "changes": "Adjust management with reference to dose timing and specialist advice; a level alone does not establish who caused the change."
+   },
+   {
+    "test": "Emergency assessment after non-fatal strangulation, with CT angiography or airway examination when indicated",
+    "why": "Assesses airway, neurological and vascular injury.",
+    "positive": "Arterial dissection may appear as an intimal flap or vessel narrowing; airway examination may show oedema.",
+    "changes": "Urgent specialist treatment or observation. A normal appearance or scan does not exclude all injury; imaging is selected clinically."
+   },
+   {
+    "test": "Targeted toxicology testing after suspected poisoning, in consultation with the Poisons Information Centre",
+    "why": "Testing depends on the suspected substance, timing and clinical findings.",
+    "positive": "A detected substance or clinically significant concentration supports exposure.",
+    "changes": "Directs monitoring and substance-specific treatment; do not delay emergency care awaiting results."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Coercive control with systematic medical and financial abuse",
+    "features": "Partner hides medicines, controls money or transport, cancels visits or monitors healthcare.",
+    "discriminator": "Restriction is part of a pattern of intimidation or control; jealousy or ideological objections may be described.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Patient describes a pattern of restricted access; visible injury is not required.",
+    "management": "Validate disclosure; privately assess danger and agree on safe pharmacy, contact and specialist DFV options.",
+    "disposition": "Offer a safe follow-up within days and referral to a specialist DFV service; call 000 for immediate danger."
+   },
+   {
+    "tier": "common",
+    "condition": "Reproductive coercion",
+    "features": "Contraceptive sabotage, forced sex or pressure concerning pregnancy or termination.",
+    "discriminator": "Partner interferes with the patient's own reproductive choices.",
+    "tests": "Pregnancy test with consent when pregnancy is possible; STI tests according to exposure.",
+    "expected": "Positive hCG indicates pregnancy; STI NAAT or serology may identify infection.",
+    "management": "Offer patient-directed emergency contraception and ongoing contraception; discuss detectability and safety. Ulipristal acetate 30 mg orally once within 120 hours is an option.",
+    "disposition": "Offer prompt sexual health or sexual assault service referral; follow up pregnancy testing and contraception at a safe agreed time."
+   },
+   {
+    "tier": "common",
+    "condition": "Carer abuse or neglect",
+    "features": "A dependent person is left without essential medicines, mobility assistance or transport by a partner who provides care.",
+    "discriminator": "Access depends on the partner performing or arranging care.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "History reveals unmet care needs and dependence on the partner.",
+    "management": "Arrange alternative care and medication access with consent; assess immediate health and safeguarding needs.",
+    "disposition": "Urgent social work or disability advocacy referral if essential care is unavailable; ED for acute instability."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Elder abuse with withholding of medicines for financial exploitation",
+    "features": "An older person reports medicine deprivation alongside pressure over money, assets or banking.",
+    "discriminator": "Financial exploitation accompanies withholding of care.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "The patient describes unauthorised financial control or pressure linked to care.",
+    "management": "Assess capacity and immediate needs; offer independent advocacy, social work and legal advice without assuming incapacity.",
+    "disposition": "Arrange prompt safe follow-up and elder abuse service referral; ED or 000 if unsafe or medically unstable."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Partner substance dependence driving resource diversion",
+    "features": "The patient reports money for treatment being taken or prescribed medicines being diverted by the partner.",
+    "discriminator": "Specific medicine or financial diversion is reported; the partner's diagnosis cannot be established from the patient alone.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "History identifies the diverted medicines or funds and their effect on access.",
+    "management": "Arrange safe replacement or staged supply with the patient's consent; assess retaliation risk.",
+    "disposition": "Review access within days; offer DFV support and appropriate financial assistance."
+   },
+   {
+    "tier": "rare",
+    "condition": "Factitious disorder imposed on another",
+    "features": "A partner may fabricate illness, interfere with treatment or induce symptoms in a dependent person.",
+    "discriminator": "Evidence of deliberate illness fabrication or induction, not simply disagreement about treatment.",
+    "tests": "Targeted tests for the reported illness or suspected exposure.",
+    "expected": "Findings may be inconsistent with the reported history or reveal an induced illness; no single test confirms the motive.",
+    "management": "Treat the patient's medical condition, document objectively and seek multidisciplinary safeguarding advice.",
+    "disposition": "Urgent hospital assessment if illness is induced or the patient is unsafe; follow applicable safeguarding requirements."
+   },
+   {
+    "tier": "rare",
+    "condition": "Severe partner psychotic disorder with persecutory beliefs about care",
+    "features": "The patient reports that a partner restricts treatment because of fixed beliefs that medicines or clinicians will cause harm.",
+    "discriminator": "Reported beliefs are specific to persecution or poisoning; psychosis cannot be diagnosed without assessing the partner.",
+    "tests": "Clinical assessment of the affected patient – no routine investigations required",
+    "expected": "A credible account of treatment interference; no test establishes the partner's diagnosis.",
+    "management": "Protect access to care and assess threats; do not confront the partner or assume mental illness explains abuse.",
+    "disposition": "Offer prompt DFV support and safe follow-up; emergency response for immediate danger."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Deliberate partner poisoning",
+    "features": "Unexpected recurrent toxicity or acute symptoms after a substance supplied by the partner.",
+    "discriminator": "A plausible exposure and compatible symptom timing raise suspicion; they do not prove intent.",
+    "tests": "Targeted toxicology and organ-function testing guided by the suspected substance.",
+    "expected": "A relevant toxin or abnormal organ-function result may support exposure.",
+    "management": "Stabilise and contact the Poisons Information Centre on 13 11 26; preserve evidence only if safe and with consent.",
+    "disposition": "Urgent ED assessment for suspected acute poisoning; call 000 for severe symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Non-fatal strangulation complications",
+    "features": "Neck compression followed by voice change, painful swallowing, breathing difficulty, loss of consciousness or neurological symptoms.",
+    "discriminator": "Serious injury can occur without visible neck marks.",
+    "tests": "Emergency clinical assessment; CT angiography or airway examination when indicated.",
+    "expected": "Airway oedema or vascular dissection may be found; normal findings do not exclude injury.",
+    "management": "Maintain airway precautions and arrange urgent emergency assessment; imaging and observation depend on clinical findings.",
+    "disposition": "ED urgently after recent strangulation; call 000 for airway symptoms, neurological deficit or immediate danger."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Diabetic ketoacidosis",
+    "features": "Insulin interruption with thirst, polyuria, vomiting, abdominal pain, deep breathing or confusion.",
+    "discriminator": "Raised ketones and metabolic acidosis indicate insulin-deficient crisis.",
+    "tests": "Glucose, blood ketones, venous blood gas and electrolytes.",
+    "expected": "Elevated ketones with metabolic acidosis and usually elevated glucose.",
+    "management": "Emergency fluids, insulin and potassium management under a hospital protocol.",
+    "disposition": "Call 000 for suspected acute crisis; transfer to ED without delaying for investigations."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Status epilepticus",
+    "features": "A prolonged seizure or repeated seizures without recovery, potentially after interruption of antiseizure treatment.",
+    "discriminator": "Ongoing seizure activity or failure to regain consciousness between seizures.",
+    "tests": "Bedside glucose; further blood tests in emergency care according to the clinical situation.",
+    "expected": "Glucose may reveal a reversible abnormality; the diagnosis is clinical.",
+    "management": "Protect from injury, support airway and breathing, and administer rescue treatment according to the emergency protocol.",
+    "disposition": "Call 000 immediately."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Treatment-resistant chronic disease or missed appointments due to medication deprivation",
+    "features": "Fluctuating disease control or repeated missed visits despite prescriptions and apparently available appointments.",
+    "discriminator": "Private discussion reveals that a partner intercepts medicines, cancels visits or prevents travel.",
+    "tests": "Disease-specific monitoring, such as HbA1c for diabetes or a relevant drug level when indicated.",
+    "expected": "Disease markers may be above target or drug levels low; neither proves deliberate withholding.",
+    "management": "Avoid labelling the patient non-adherent; agree on safe treatment access and adjust therapy to the clinical state.",
+    "disposition": "Review within days if essential treatment has been interrupted; ED for acute instability."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "ulipristal acetate",
+    "dose": "30 mg",
+    "route": "oral",
+    "frequency": "once",
+    "duration": "single dose within 120 hours of unprotected intercourse",
+    "adverse": "Nausea, headache and altered menstrual bleeding",
+    "contraindications": "Check suitability and interactions, including enzyme-inducing medicines; ineffective for an established pregnancy.",
+    "monitoring": "Discuss pregnancy testing if the next period is late or abnormal; wait 5 days before starting or restarting progestogen-containing contraception and use barrier protection as advised.",
+    "source": "Australian Medicines Handbook, emergency contraception"
+   },
+   {
+    "drug": "levonorgestrel",
+    "dose": "1.5 mg",
+    "route": "oral",
+    "frequency": "once",
+    "duration": "single dose as soon as possible, preferably within 72 hours of unprotected intercourse",
+    "adverse": "Nausea, vomiting and altered menstrual bleeding",
+    "contraindications": "Ineffective for an established pregnancy; check interactions and individual suitability.",
+    "monitoring": "Discuss pregnancy testing if the next period is late or abnormal; seek advice if vomiting occurs after the dose.",
+    "source": "Australian Medicines Handbook, emergency contraception"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for immediate danger, threats with a weapon, severe breathing difficulty, neurological symptoms, prolonged seizures or suspected diabetic ketoacidosis.",
+    "After recent strangulation, seek urgent ED assessment even if there are no visible marks.",
+    "For suspected acute poisoning, seek urgent care and call the Poisons Information Centre on 13 11 26."
+   ],
+   "amber": [
+    "Contact the GP promptly if essential medicines are unavailable, new symptoms develop, or the partner discovers a safety arrangement.",
+    "Seek timely sexual health advice after unprotected sex or assault; emergency contraception and some other interventions are time-sensitive."
+   ],
+   "green": [
+    "Agree on a safe way to contact the practice and an individual follow-up time.",
+    "If safe, contact 1800RESPECT on 1800 737 732 for confidential support and safety planning."
+   ]
+  },
+  "pearls": [
+   "Speak with the patient alone when safe, use an independent interpreter if needed, and explain confidentiality and its legal limits.",
+   "Use the patient's words and objective findings in documentation. Explain record access and disclosure limits; do not promise absolute secrecy.",
+   "Safety-plan digital records, messages, pharmacy packaging and contact methods with the patient. Clearing logs or changing settings can itself alert a monitoring partner.",
+   "Do not insert an implant deeply or cut intrauterine device threads flush to conceal it. Use standard insertion techniques and discuss detectability and risks with the patient.",
+   "Restart essential medicines according to the individual drug, interruption and clinical state; do not assume the previous dose is always safe.",
+   "A low drug level, pregnancy or injury alone does not prove abuse or identify its perpetrator.",
+   "Assess threats to children and dependants; reporting and information-sharing obligations vary by Australian jurisdiction. Explain these limits and seek local advice.",
+   "The patient directs decisions wherever possible. Do not insist on police involvement or physically prevent departure; offer emergency assistance when danger is immediate."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Reproductive coercion, Coercive control with systematic medical and financial abuse",
+    "clue": "Ask privately about pregnancy decisions and interrupted antenatal or postnatal care; offer patient-directed maternity support."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Elder abuse with withholding of medicines for financial exploitation, Carer abuse or neglect",
+    "clue": "Ask independently about medicine access, care dependence and pressure over finances."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Coercive control with systematic medical and financial abuse, Reproductive coercion",
+    "clue": "Speak alone, assess capacity and explain confidentiality and applicable child-protection limits."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Coercive control with systematic medical and financial abuse",
+    "clue": "Ask whether distance, transport or visibility at the local pharmacy makes access unsafe; plan alternatives with the patient."
+   }
+  ]
  }
 }

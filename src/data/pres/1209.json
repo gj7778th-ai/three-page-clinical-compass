@@ -281,6 +281,30 @@
    "variant": "Asylum seeker mother reporting profound insomnia, hypervigilance, and panic attacks in temporary boarding accommodation",
    "clues": "Lack of secure door locks, shared bathroom with unknown males, fear of sexual violence, past trauma in immigration detention.",
    "differentials": "Complex PTSD exacerbation, panic disorder, major depressive disorder with psychotic features, acute stress reaction."
+  },
+  {
+   "variant": "Infant or young child",
+   "ddx": "Childhood lead toxicity, Household scabies, Hypothermia",
+   "clue": "Ask about pica, peeling paint and heating; scabies may involve the scalp, palms and soles.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy",
+   "ddx": "Carbon monoxide poisoning",
+   "clue": "Fetal exposure can be serious even when maternal symptoms appear mild; arrange urgent ED assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Hypothermia",
+   "clue": "Confusion or reduced mobility in a cold home may be the presenting clue; measure core temperature.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Active pulmonary tuberculosis",
+   "clue": "Ask about residence in a high-incidence country and known TB contact without assuming exposure; persistent cough warrants prompt evaluation.",
+   "kind": "age-sex"
   }
  ],
  "conditionMgmt": [
@@ -517,6 +541,30 @@
   {
    "group": "Tenants Facing Retaliatory Eviction",
    "advice": "Culturally sensitive approach required. Disclosing structural mould or overcrowding to landlords may prompt eviction notices. Advise on free tenancy legal services (Tenants' Union) before lodging formal repair disputes."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer a private consultation to ask about overcrowding, sleep, safety and whether the young person has somewhere safe to stay. Explain confidentiality and its limits, including any applicable child protection reporting obligations, before discussing disclosure."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Ask how housing conditions affect health without making assumptions about family or household arrangements. With the patient's consent, involve an Aboriginal Community Controlled Health Organisation or Aboriginal health worker and support access to culturally safe housing advocacy."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter rather than relying on family members, particularly when discussing housing safety or violence. Ask about access to care and tenancy support without assuming visa status or Medicare eligibility."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Ask about access to safe water, sanitation, reliable power and transport, as well as delays in obtaining repairs or healthcare. Consider outreach or telehealth where appropriate, and arrange urgent local assessment when serious exposure or illness is suspected."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Assess whether the home permits safe access, transfers and use of essential equipment, including during power outages. Ask about communication and accessibility needs, obtain consent before involving carers, and link the person with accessible housing or disability advocacy services."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask privately whether housing is safe and affirming, including whether family rejection or violence is affecting accommodation. Use the person's chosen name and pronouns, agree on safe ways to contact them, and offer LGBTIQ+-inclusive housing or family violence support."
   }
  ],
  "patientEducation": [
@@ -819,5 +867,397 @@
    "ask": "Are you using any contraception right now, and is there any difficulty keeping or taking your medications privately in your home?",
    "why": "Lack of privacy interferes with contraceptive storage, compliance, and bodily autonomy in overcrowded housing."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Does anyone have severe breathlessness, confusion, collapse or severe chest pain?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Emergency assessment",
+      "why": "These may indicate respiratory failure, poisoning or another immediately life-threatening illness."
+     }
+    ]
+   },
+   {
+    "q": "Do several people develop headache or nausea while an indoor heater is running?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Carbon monoxide poisoning",
+      "why": "A shared combustion exposure with symptoms improving outside is a warning pattern."
+     }
+    ]
+   },
+   {
+    "q": "Is itching worse at night, and are others in the household itchy?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Household scabies",
+      "why": "Nocturnal itch and affected close contacts support transmission."
+     }
+    ]
+   },
+   {
+    "q": "Is there a persistent cough, night sweats, weight loss or blood in the sputum?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Active pulmonary tuberculosis",
+      "why": "Pulmonary tuberculosis requires urgent infection-control precautions and assessment."
+     }
+    ]
+   },
+   {
+    "q": "Does a young child mouth peeling paint or dust from an older dwelling?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Childhood lead toxicity",
+      "why": "Paint and renovation dust can be lead sources; exposure can be asymptomatic."
+     }
+    ]
+   },
+   {
+    "q": "Do wheeze or chest tightness worsen in the damp home and improve away?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Asthma exacerbated by damp housing",
+      "why": "The pattern supports an environmental trigger but does not establish causation."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Spirometry with bronchodilator response",
+    "why": "Assess suspected asthma when clinically stable.",
+    "positive": "Variable expiratory airflow limitation with a significant bronchodilator response supports asthma.",
+    "changes": "Supports an asthma treatment plan; a normal result does not exclude asthma."
+   },
+   {
+    "test": "Scabies dermoscopy or skin scraping",
+    "why": "Confirm uncertain infestation, especially suspected crusted scabies.",
+    "positive": "Mite, eggs or faecal pellets on microscopy, or a compatible dermoscopic mite and burrow.",
+    "changes": "Supports treatment of the patient and coordinated management of close contacts."
+   },
+   {
+    "test": "Chest X-ray and sputum tuberculosis PCR, smear and culture",
+    "why": "Assess suspected pulmonary tuberculosis; collect sputum with appropriate airborne precautions.",
+    "positive": "A compatible infiltrate or cavity, tuberculosis PCR detection, or positive mycobacterial culture supports active tuberculosis.",
+    "changes": "Urgent TB service involvement and public health notification; negative initial tests do not reliably exclude disease."
+   },
+   {
+    "test": "Venous or arterial co-oximetry for carboxyhaemoglobin",
+    "why": "Investigate suspected carbon monoxide exposure without delaying oxygen or transfer.",
+    "positive": "Elevated carboxyhaemoglobin supports exposure; interpret in relation to smoking, time since exposure and oxygen treatment.",
+    "changes": "Guides specialist assessment, but a low result after leaving the source or receiving oxygen does not exclude poisoning."
+   },
+   {
+    "test": "Venous blood lead level",
+    "why": "Assess a child or adult with a plausible lead exposure.",
+    "positive": "A level of 5 micrograms/dL or higher warrants source investigation and exposure reduction.",
+    "changes": "Discuss follow-up and local notification requirements with the public health unit; significant elevation or symptoms warrant toxicology advice."
+   },
+   {
+    "test": "Skin swab for microscopy, culture and susceptibility",
+    "why": "Assess impetigo when widespread, recurrent, atypical or not responding to treatment.",
+    "positive": "Growth of Streptococcus pyogenes or Staphylococcus aureus from a compatible lesion.",
+    "changes": "May guide antibiotic selection, particularly if resistant organisms are identified."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Asthma exacerbated by damp housing",
+    "features": "Variable wheeze, chest tightness or cough, often worse at night.",
+    "discriminator": "Symptoms may worsen in the damp dwelling and improve away; this association alone does not prove mould causation.",
+    "tests": "Spirometry with bronchodilator response when stable.",
+    "expected": "Variable airflow obstruction with a significant bronchodilator response supports asthma.",
+    "management": "Provide an inhaled corticosteroid-containing regimen and written asthma action plan; address dampness and leaks. For acute symptoms, salbutamol 100 micrograms per puff, 4 puffs via spacer as asthma first aid.",
+    "disposition": "Severe breathlessness or poor response to first aid: call 000. Otherwise review within days after an exacerbation and reassess control and inhaler technique."
+   },
+   {
+    "tier": "common",
+    "condition": "Household scabies",
+    "features": "Generalised itch, often worse at night, with papules and burrows on finger webs and wrists.",
+    "discriminator": "Itch among close contacts and a visible burrow favour scabies.",
+    "tests": "Clinical diagnosis – no routine investigations required; dermoscopy or scraping if uncertain.",
+    "expected": "If tested, a mite, egg or faecal pellet confirms infestation.",
+    "management": "Apply permethrin 5% cream as directed, leave on for 8–14 hours and repeat after 7 days. Treat household and other close contacts simultaneously; manage bedding and recently used clothing.",
+    "disposition": "GP review in about 2 weeks for new burrows, treatment completion and reinfestation; itch alone can persist after successful treatment."
+   },
+   {
+    "tier": "common",
+    "condition": "Impetigo",
+    "features": "Superficial erosions with honey-coloured crust, sometimes following scratched bites or scabies.",
+    "discriminator": "Characteristic adherent golden crust on localised lesions.",
+    "tests": "Clinical diagnosis – no routine investigations required; swab if recurrent, extensive or treatment-resistant.",
+    "expected": "If swabbed, Streptococcus pyogenes or Staphylococcus aureus may be isolated.",
+    "management": "Clean lesions and cover where practical. For limited lesions, mupirocin 2% ointment applied three times daily for 5 days; extensive disease may need oral antibiotics.",
+    "disposition": "GP review if spreading or not improving within 2–3 days; urgent assessment for fever or rapidly progressive redness."
+   },
+   {
+    "tier": "common",
+    "condition": "Bedbug bites",
+    "features": "Itchy papules on exposed skin noticed after sleeping.",
+    "discriminator": "New bites after sleeping and insects or dark spotting in mattress seams support exposure; bite pattern alone is not diagnostic.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Identification of bedbugs in the sleeping area supports the diagnosis.",
+    "management": "Cetirizine 10 mg orally once daily for an itchy adult; avoid scratching and arrange professional pest management.",
+    "disposition": "GP review in 1–2 weeks if bites continue or become infected."
+   },
+   {
+    "tier": "common",
+    "condition": "Viral gastroenteritis",
+    "features": "Acute vomiting and watery diarrhoea, sometimes affecting several household members.",
+    "discriminator": "Short, self-limited gastrointestinal illness with a compatible household cluster.",
+    "tests": "Clinical diagnosis – no routine investigations required for uncomplicated illness.",
+    "expected": "No routine positive test required.",
+    "management": "Use oral rehydration solution in frequent small amounts and reinforce handwashing and cleaning of shared toilets.",
+    "disposition": "Same-day assessment for dehydration, blood in stool or inability to retain fluids; ED for severe dehydration or altered consciousness."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Housing-related adjustment disorder",
+    "features": "Distress and impaired functioning emerging in response to housing instability or unsafe accommodation.",
+    "discriminator": "Symptoms are temporally linked to the stressor and exceed the person's usual coping, without another diagnosis better explaining them.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Clinical assessment establishes the symptom and stressor relationship.",
+    "management": "Offer supportive psychological care, practical housing advocacy and assessment of safety and suicide risk.",
+    "disposition": "Review within 1–2 weeks, sooner if risk increases; emergency mental health assessment for imminent suicide risk."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hypothermia",
+    "features": "Cold exposure with shivering, slowed thinking or reduced consciousness.",
+    "discriminator": "Measured core temperature below 35°C after inadequate heating or prolonged cold exposure.",
+    "tests": "Core temperature using a thermometer capable of low readings; ECG if moderate or severe.",
+    "expected": "Core temperature below 35°C; ECG may show bradycardia or arrhythmia.",
+    "management": "Move to a warm environment, remove wet clothing and gently insulate; handle a severely hypothermic person gently.",
+    "disposition": "Call 000 for confusion, collapse or suspected moderate to severe hypothermia; urgent same-day assessment for measured hypothermia."
+   },
+   {
+    "tier": "rare",
+    "condition": "Crusted scabies",
+    "features": "Thick hyperkeratotic crusts, often on hands, feet or scalp; itch may be mild or absent.",
+    "discriminator": "Extensive crusting in an immunocompromised or otherwise vulnerable person can harbour very large numbers of mites.",
+    "tests": "Skin scraping and microscopy.",
+    "expected": "Numerous mites, eggs or faecal pellets.",
+    "management": "Use contact precautions and arrange specialist-directed combined topical permethrin and oral ivermectin treatment; coordinate contact and environmental management.",
+    "disposition": "Urgent dermatology or infectious diseases advice, usually same day; hospital assessment if extensive, systemically unwell or unable to manage safely at home."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Active pulmonary tuberculosis",
+    "features": "Persistent cough, weight loss, fever, night sweats or haemoptysis.",
+    "discriminator": "Compatible symptoms with a TB contact or exposure in a high-incidence setting increase suspicion.",
+    "tests": "Chest X-ray and sputum TB PCR, smear and culture under appropriate airborne precautions.",
+    "expected": "Compatible infiltrate or cavity, positive TB PCR or positive culture; early negative tests do not exclude TB.",
+    "management": "Arrange airborne precautions and prompt TB service assessment; specialist-directed combination antituberculous therapy follows evaluation.",
+    "disposition": "Contact the TB service urgently on the same day and notify according to local requirements. Call 000 for severe haemoptysis or respiratory compromise."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Invasive group A streptococcal infection",
+    "features": "Rapidly progressive severe skin pain, swelling, fever or systemic toxicity.",
+    "discriminator": "Pain out of proportion, rapidly spreading tissue changes, hypotension or shock raise concern for necrotising infection.",
+    "tests": "Blood cultures and cultures from the affected site where feasible; do not delay transfer or treatment.",
+    "expected": "Streptococcus pyogenes isolated from blood or a normally sterile site supports invasive disease.",
+    "management": "Call 000; urgent hospital resuscitation, intravenous antibiotics and surgical assessment when necrotising infection is suspected.",
+    "disposition": "Immediate ED transfer by ambulance."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Carbon monoxide poisoning",
+    "features": "Headache, nausea, dizziness or confusion, sometimes in several household members or pets.",
+    "discriminator": "Symptoms during indoor combustion and improvement away from the dwelling suggest a shared exposure.",
+    "tests": "Urgent co-oximetry for carboxyhaemoglobin; ECG and cardiac assessment when indicated.",
+    "expected": "Elevated carboxyhaemoglobin supports exposure; a low level after oxygen or time away does not exclude poisoning.",
+    "management": "Leave the building immediately without re-entering; call 000. Give high-concentration oxygen if available while awaiting emergency care.",
+    "disposition": "Urgent ED assessment for suspected symptomatic exposure; hyperbaric consultation is considered by the treating service for severe poisoning or pregnancy."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Childhood lead toxicity",
+    "features": "Often asymptomatic; possible abdominal pain, irritability, developmental concerns or anaemia.",
+    "discriminator": "Pica or exposure to peeling old paint or renovation dust makes lead testing important.",
+    "tests": "Venous blood lead level; full blood count and iron studies as clinically indicated.",
+    "expected": "A venous lead level of 5 micrograms/dL or higher warrants investigation of exposure.",
+    "management": "Remove access to the suspected source without creating more dust; arrange safe professional remediation and assess nutritional and developmental needs.",
+    "disposition": "Discuss elevated levels with the local public health unit and arrange repeat testing based on level and exposure; urgently consult paediatric toxicology for high levels or symptoms."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "permethrin",
+    "dose": "5% cream; apply to the skin as directed, including under nails and to skin folds",
+    "route": "topical",
+    "frequency": "Once, then repeat after 7 days",
+    "duration": "Leave each application on for 8–14 hours, then wash off",
+    "adverse": "Transient burning, irritation or itch.",
+    "contraindications": "Hypersensitivity; seek specialist advice for infants under 2 months.",
+    "monitoring": "Check application and simultaneous contact treatment; distinguish persistent itch from new burrows.",
+    "source": "Therapeutic Guidelines: scabies; Australian Medicines Handbook."
+   },
+   {
+    "drug": "mupirocin",
+    "dose": "2% ointment applied to limited affected lesions",
+    "route": "topical",
+    "frequency": "Three times daily",
+    "duration": "5 days",
+    "adverse": "Local irritation or burning.",
+    "contraindications": "Hypersensitivity to mupirocin or the preparation.",
+    "monitoring": "Review if lesions spread or do not improve.",
+    "source": "Therapeutic Guidelines: impetigo; Australian Medicines Handbook."
+   },
+   {
+    "drug": "cetirizine",
+    "dose": "10 mg for adults",
+    "route": "oral",
+    "frequency": "Once daily",
+    "duration": "As needed while itch persists",
+    "adverse": "Drowsiness, dry mouth.",
+    "contraindications": "Hypersensitivity; avoid in severe renal failure and adjust dose for renal impairment.",
+    "monitoring": "Sedation and relief of itch.",
+    "source": "Australian Medicines Handbook."
+   },
+   {
+    "drug": "salbutamol",
+    "dose": "100 micrograms per puff; 4 separate puffs via spacer for initial asthma first aid",
+    "route": "inhaled",
+    "frequency": "Follow the written asthma action plan or emergency first-aid instructions",
+    "duration": "During acute symptoms",
+    "adverse": "Tremor, palpitations and tachycardia.",
+    "contraindications": "Hypersensitivity; do not delay emergency treatment because of concern about adverse effects.",
+    "monitoring": "Breathing, response and need for further reliever; call 000 if severe or not improving.",
+    "source": "National Asthma Council Australia: Asthma First Aid."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathing difficulty, collapse, confusion, severe haemoptysis, rapidly progressive severe skin pain or imminent suicide risk.",
+    "For suspected carbon monoxide exposure, leave immediately, call 000 and do not re-enter until emergency services declare the property safe.",
+    "If the home is unsafe tonight, arrange urgent local homelessness or crisis accommodation support."
+   ],
+   "amber": [
+    "Seek same-day assessment for persistent cough with weight loss or night sweats, fever with spreading skin infection, dehydration, or a child with suspected significant lead exposure.",
+    "Return promptly for new scabies burrows, ongoing infestation after coordinated treatment, or worsening asthma control."
+   ],
+   "green": [
+    "Agree on a GP review date and a safe way to contact the patient.",
+    "With consent, link with tenancy advice, housing support and relevant environmental health services."
+   ]
+  },
+  "pearls": [
+   "Offer a qualified interpreter and ask permission before sharing housing information; discuss privacy and fear of eviction.",
+   "Document symptoms, clinical findings, household occupancy, observed or reported hazards and functional impact separately; avoid claiming proven causation where uncertain.",
+   "Fix leaks and moisture sources and arrange safe mould remediation; extensive contamination or damaged porous material may require professional assessment.",
+   "A positive IGRA indicates TB infection but does not distinguish latent from active disease; do not use it to rule out symptomatic active TB.",
+   "TB contact assessment is coordinated by the TB service; household members do not all automatically receive TB treatment.",
+   "Lead notification thresholds and processes vary by jurisdiction; confirm requirements with the local public health unit."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant or young child",
+    "ddx": "Childhood lead toxicity, Household scabies, Hypothermia",
+    "clue": "Ask about pica, peeling paint and heating; scabies may involve the scalp, palms and soles."
+   },
+   {
+    "variant": "Pregnancy",
+    "ddx": "Carbon monoxide poisoning",
+    "clue": "Fetal exposure can be serious even when maternal symptoms appear mild; arrange urgent ED assessment."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Hypothermia",
+    "clue": "Confusion or reduced mobility in a cold home may be the presenting clue; measure core temperature."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Active pulmonary tuberculosis",
+    "clue": "Ask about residence in a high-incidence country and known TB contact without assuming exposure; persistent cough warrants prompt evaluation."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Presenting concern and course",
+    "q": "What health changes are you concerned about, when did they start, and have they been getting better or worse?",
+    "why": "Establishes the patient's priorities and illness course."
+   },
+   {
+    "area": "Time and place",
+    "q": "Are symptoms worse at a particular time of day or in a particular room, and do they improve after time away?",
+    "why": "Identifies a possible exposure pattern without assuming causation."
+   },
+   {
+    "area": "Household cluster",
+    "q": "Who else in the home has similar symptoms, when did theirs begin, and are any pets unwell?",
+    "why": "A cluster can suggest shared exposure or infection."
+   },
+   {
+    "area": "Heating and combustion",
+    "q": "What heaters, cooking appliances or fuels are used indoors, and are symptoms linked to their use?",
+    "why": "Identifies possible carbon monoxide exposure."
+   },
+   {
+    "area": "Dampness",
+    "q": "Where are the leaks, damp patches, condensation or visible mould, and how long have they been present?",
+    "why": "Documents potentially remediable respiratory triggers."
+   },
+   {
+    "area": "Respiratory red flags",
+    "q": "Have you had wheeze, breathlessness, a persistent cough, blood in sputum, fever, night sweats or weight loss?",
+    "why": "Assesses asthma severity and possible tuberculosis."
+   },
+   {
+    "area": "Itch and skin",
+    "q": "Where is the itch or rash, is it worse at night, and have close contacts developed itch or crusted sores?",
+    "why": "Distinguishes scabies and secondary skin infection."
+   },
+   {
+    "area": "Pests",
+    "q": "Have you seen insects, rodents, mattress spotting or new bites after sleeping?",
+    "why": "Identifies pest exposure and evidence for targeted remediation."
+   },
+   {
+    "area": "Water and sanitation",
+    "q": "Is there reliable safe drinking water, hot water, a working toilet and a way to wash clothes and bedding?",
+    "why": "Identifies barriers to hygiene, hydration and infection control."
+   },
+   {
+    "area": "Lead exposure",
+    "q": "Is there peeling old paint or renovation dust, and does a child put paint, dust or objects in their mouth?",
+    "why": "Identifies a reason for venous lead testing."
+   },
+   {
+    "area": "Occupancy and infection",
+    "q": "How many people sleep in each room, does anyone share bedding, and has anyone had tuberculosis or an ongoing cough?",
+    "why": "Assesses transmission opportunities and need for TB service advice."
+   },
+   {
+    "area": "Impact and access",
+    "q": "How are the conditions affecting sleep, school, work or existing illness, and can you obtain medicines and attend appointments?",
+    "why": "Guides a feasible treatment and follow-up plan."
+   },
+   {
+    "area": "Safety and distress",
+    "q": "Do you feel safe and have privacy at home? Has the situation made you feel hopeless or think about harming yourself?",
+    "why": "Identifies immediate safety, violence and suicide concerns."
+   },
+   {
+    "area": "Tenancy and advocacy",
+    "q": "Have you reported the problem, are you worried about eviction, and would you like help with a medical letter or tenancy service?",
+    "why": "Supports consent-based advocacy and reduces unintended disclosure."
+   }
+  ]
+ }
 }

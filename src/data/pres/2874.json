@@ -329,6 +329,26 @@
   {
    "group": "Adolescents & School Students",
    "advice": "School liaison for educational adjustments: scheduled nap breaks, exemption from penalties for unintentional sleeping, extra exam time, and avoidance of unsupervised water activities (swimming alone)."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Assess for medication effects, obstructive sleep apnoea and neurodegenerative disease as alternative or contributing causes of sleepiness and falls. Consider cardiovascular comorbidity and monitor blood pressure if prescribing wake-promoting medication."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe assessment, including involvement of an Aboriginal health worker or Aboriginal Community Controlled Health Service if the patient wishes. Discuss practical barriers to sleep studies and specialist follow-up."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter to clarify the sleep episodes and emotion-triggered knee buckling, and to support informed consent. Avoid relying on family members to interpret sensitive clinical discussions."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider telehealth sleep-specialist assessment, while discussing travel and costs for overnight sleep testing and a multiple sleep latency test. Provide interim driving advice while assessment is arranged."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Do not automatically attribute new sleepiness or falls to an existing disability; assess for cataplexy, seizures and other causes. Provide accessible communication and supported decision-making for sleep testing and treatment."
   }
  ],
  "patientEducation": [
@@ -678,5 +698,421 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Adolescent",
+   "ddx": "Narcolepsy type 1 with cataplexy, Kleine-Levin syndrome",
+   "clue": "Ask about school sleep attacks, emotion-triggered facial or limb weakness, and whether hypersomnia is persistent or occurs in discrete episodes.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Insufficient sleep syndrome, Narcolepsy type 1 with cataplexy",
+   "clue": "Document sleep opportunity and pregnancy or breastfeeding plans; avoid modafinil in pregnancy and seek specialist medication advice.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Obstructive sleep apnoea, Medication-induced somnolence, Vasovagal syncope or orthostatic hypotension",
+   "clue": "Review sedating medicines, witnessed apnoeas and postural symptoms; check lying and standing blood pressure.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Commercial driving or safety-critical machinery work",
+   "ddx": "Narcolepsy type 1 with cataplexy, Obstructive sleep apnoea, Insufficient sleep syndrome",
+   "clue": "Ask about sleepiness and near misses on duty; stop driving or hazardous work pending assessment and apply commercial-driver standards where relevant.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When laughter makes your knees buckle, are you aware throughout, and how quickly does strength return?",
+    "answers": [
+     {
+      "answer": "Brief bilateral weakness with preserved awareness during laughter",
+      "pointsTo": "Narcolepsy type 1",
+      "why": "The pattern is strongly suggestive of cataplexy."
+     },
+     {
+      "answer": "Blackout with sweating and nausea before the fall",
+      "pointsTo": "Vasovagal syncope",
+      "why": "A presyncopal prodrome and loss of consciousness suggest syncope."
+     }
+    ]
+   },
+   {
+    "q": "Are the daytime episodes an irresistible need to sleep, and do short naps refresh you?",
+    "answers": [
+     {
+      "answer": "Brief refreshing naps",
+      "pointsTo": "Narcolepsy type 1 or narcolepsy type 2",
+      "why": "Refreshing short naps support narcolepsy but are not diagnostic."
+     },
+     {
+      "answer": "Long unrefreshing naps and difficulty waking",
+      "pointsTo": "Idiopathic hypersomnia",
+      "why": "Sleep inertia and unrefreshing prolonged sleep are characteristic clues."
+     }
+    ]
+   },
+   {
+    "q": "Has anyone witnessed snoring, pauses in breathing or choking during sleep?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Obstructive sleep apnoea",
+      "why": "Witnessed breathing disturbances warrant sleep apnoea assessment."
+     }
+    ]
+   },
+   {
+    "q": "Do you drive, operate machinery or have episodes while supervising children or in water?",
+    "answers": [
+     {
+      "answer": "Yes, particularly with a near miss or sleepiness during the activity",
+      "pointsTo": "Immediate safety risk",
+      "why": "Advise no driving or hazardous activities pending assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Two-week sleep diary, with actigraphy if available",
+    "why": "Document sleep duration, schedule and shift work before interpreting sleep testing.",
+    "positive": "Consistently short or irregular sleep may explain or confound daytime sleepiness.",
+    "changes": "Correct insufficient or irregular sleep before specialist MSLT where possible."
+   },
+   {
+    "test": "Overnight polysomnography followed by multiple sleep latency test",
+    "why": "Assess overnight sleep and sleep-disordered breathing, then objectively assess sleep propensity and REM onset.",
+    "positive": "Mean sleep latency of 8 minutes or less and at least two sleep-onset REM periods support narcolepsy in the appropriate clinical context; one qualifying REM onset may occur on the preceding PSG.",
+    "changes": "Specialist interpretation considers adequate preceding sleep, sleep apnoea, shift work and medication effects; a positive result alone does not establish type 1."
+   },
+   {
+    "test": "CSF hypocretin-1",
+    "why": "Specialist investigation when type 1 narcolepsy remains suspected and sleep testing is inconclusive or impractical.",
+    "positive": "A level of 110 pg/mL or less, or below one-third of the laboratory's normal control mean, supports hypocretin deficiency.",
+    "changes": "A low level supports narcolepsy type 1 even when MSLT is not diagnostic."
+   },
+   {
+    "test": "12-lead ECG and lying and standing blood pressure",
+    "why": "Assess episodes involving blackout, presyncope or unexplained collapse.",
+    "positive": "An arrhythmia, conduction abnormality or orthostatic blood pressure fall suggests a cardiovascular mechanism.",
+    "changes": "Concerning ECG findings or high-risk syncope require urgent emergency assessment."
+   },
+   {
+    "test": "MRI brain with hypothalamic and pituitary assessment",
+    "why": "Investigate atypical narcolepsy with headache, visual field loss, endocrine disturbance or focal neurological signs.",
+    "positive": "A hypothalamic or suprasellar lesion may explain secondary narcolepsy.",
+    "changes": "Urgent neurology, endocrinology or neurosurgical assessment according to findings."
+   },
+   {
+    "test": "TSH and full blood count",
+    "why": "Assess for hypothyroidism or anaemia as potentially treatable contributors to tiredness.",
+    "positive": "Elevated TSH with low free T4, or anaemia on full blood count.",
+    "changes": "Treat the identified condition without assuming it explains typical cataplexy."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Narcolepsy type 1 with cataplexy",
+    "features": "Persistent daytime sleepiness with brief emotion-triggered loss of muscle tone; sleep paralysis or sleep-onset hallucinations may occur.",
+    "discriminator": "Laughter triggers bilateral knee or jaw weakness with preserved awareness and rapid recovery.",
+    "tests": "Overnight polysomnography followed by multiple sleep latency test; specialist CSF hypocretin-1 if needed.",
+    "expected": "Mean sleep latency ≤8 minutes with ≥2 sleep-onset REM periods, or low CSF hypocretin-1 in the appropriate clinical context.",
+    "management": "Schedule brief naps and regular sleep; specialist may prescribe modafinil 100–200 mg orally each morning for sleepiness and venlafaxine modified-release 37.5–75 mg orally each morning for cataplexy.",
+    "disposition": "Stop driving and hazardous activities now; urgent sleep physician referral; GP review within 1–2 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Obstructive sleep apnoea",
+    "features": "Habitual loud snoring, witnessed breathing pauses, choking and unrefreshing sleep.",
+    "discriminator": "Witnessed recurrent breathing obstruction during sleep.",
+    "tests": "Diagnostic sleep study.",
+    "expected": "Recurrent obstructive apnoeas and hypopnoeas, often with oxygen desaturation.",
+    "management": "Arrange positive airway pressure treatment when indicated; address weight and alcohol where relevant.",
+    "disposition": "Refer to a sleep service; GP review in 2–4 weeks, sooner if severe sleepiness or safety concerns."
+   },
+   {
+    "tier": "common",
+    "condition": "Insufficient sleep syndrome",
+    "features": "Habitually curtailed sleep with daytime sleepiness and longer sleep on free days.",
+    "discriminator": "Sleepiness improves after sustained adequate sleep opportunity.",
+    "tests": "Clinical diagnosis supported by a sleep diary; actigraphy if history is uncertain.",
+    "expected": "Diary shows habitual sleep restriction and improvement when sleep is extended.",
+    "management": "Negotiate a consistent schedule with adequate sleep opportunity and address work or caregiving barriers.",
+    "disposition": "GP review in 2–4 weeks; refer to a sleep specialist if sleepiness persists despite adequate sleep."
+   },
+   {
+    "tier": "common",
+    "condition": "Vasovagal syncope or orthostatic hypotension",
+    "features": "Transient blackout after prolonged standing or on rising, often with nausea, warmth or sweating.",
+    "discriminator": "Presyncope and loss of consciousness with spontaneous recovery.",
+    "tests": "12-lead ECG and lying and standing blood pressure.",
+    "expected": "Orthostatic blood pressure fall may be demonstrated; ECG is often normal in vasovagal syncope.",
+    "management": "Address dehydration and contributing medicines; teach the patient to lie down at prodrome.",
+    "disposition": "GP review within 1 week if low risk; ED immediately for exertional syncope, chest pain, palpitations, abnormal ECG or serious injury."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Narcolepsy type 2",
+    "features": "Excessive daytime sleepiness with sleep attacks, sometimes accompanied by sleep paralysis or sleep-related hallucinations.",
+    "discriminator": "Narcolepsy-pattern sleep testing without cataplexy.",
+    "tests": "Overnight polysomnography followed by multiple sleep latency test after adequate sleep and assessment of confounders.",
+    "expected": "Mean sleep latency ≤8 minutes and ≥2 sleep-onset REM periods.",
+    "management": "Regular sleep and scheduled naps; specialist may prescribe modafinil 100–200 mg orally each morning.",
+    "disposition": "Sleep physician referral; GP review within 1–2 weeks if disabling or safety-critical."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Idiopathic hypersomnia",
+    "features": "Persistent sleepiness with prolonged unrefreshing sleep, long naps and marked difficulty waking.",
+    "discriminator": "Prominent sleep inertia and unrefreshing prolonged naps.",
+    "tests": "Overnight polysomnography and multiple sleep latency test; extended sleep measurement when indicated.",
+    "expected": "Short mean sleep latency without the narcolepsy REM pattern, or objectively documented prolonged sleep.",
+    "management": "Optimise sleep schedule; discuss specialist-directed wake-promoting treatment.",
+    "disposition": "Refer to a sleep physician; GP review within 2 weeks if safety or function is affected."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Medication-induced somnolence",
+    "features": "Sleepiness beginning or worsening after a sedative, antihistamine, anticonvulsant or other centrally acting medicine.",
+    "discriminator": "Temporal relationship to starting or increasing the medicine.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Sleepiness improves after a supervised dose reduction or substitution when the medicine is causal.",
+    "management": "Review the medicine list and arrange a safe taper or less-sedating alternative; do not abruptly stop dependence-forming medicines.",
+    "disposition": "GP review within 1–2 weeks; urgent assessment for overdose or impaired breathing."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Myasthenia gravis",
+    "features": "Fluctuating ptosis, diplopia, bulbar symptoms or limb weakness that worsens with use.",
+    "discriminator": "Fatigable ocular or bulbar weakness improves with rest.",
+    "tests": "Acetylcholine receptor antibodies and specialist neurophysiology.",
+    "expected": "Disease-specific antibodies or neuromuscular junction transmission defect may be demonstrated.",
+    "management": "Avoid medicines that worsen neuromuscular transmission and arrange specialist-directed treatment.",
+    "disposition": "Urgent neurology referral; ED immediately for breathing difficulty or significant swallowing weakness."
+   },
+   {
+    "tier": "rare",
+    "condition": "Kleine-Levin syndrome",
+    "features": "Recurrent discrete episodes of prolonged sleep and cognitive or behavioural disturbance, with recovery between episodes.",
+    "discriminator": "Episodic hypersomnia with return to baseline between episodes.",
+    "tests": "Clinical diagnosis after specialist exclusion of other causes; sleep diary and targeted investigations.",
+    "expected": "Documented recurrent episodes separated by periods of usual alertness and function.",
+    "management": "Supportive care during episodes, supervision and specialist management.",
+    "disposition": "Refer to a sleep physician or neurologist; urgent assessment if unable to maintain hydration or safety."
+   },
+   {
+    "tier": "rare",
+    "condition": "Niemann-Pick disease type C",
+    "features": "Progressive neurological symptoms, ataxia or organomegaly with possible laughter-triggered cataplexy.",
+    "discriminator": "Vertical supranuclear gaze palsy with progressive neurological dysfunction.",
+    "tests": "Specialist-directed biochemical and genetic testing.",
+    "expected": "Characteristic biochemical findings or disease-causing NPC1 or NPC2 variants.",
+    "management": "Coordinate specialist metabolic and neurological care and supportive therapy.",
+    "disposition": "Prompt referral to neurology and a metabolic genetics service."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Secondary narcolepsy due to hypothalamic lesion",
+    "features": "New hypersomnolence or cataplexy with headache, visual field symptoms, endocrine change or focal neurological signs.",
+    "discriminator": "Associated hypothalamic, pituitary or focal neurological features.",
+    "tests": "MRI brain with hypothalamic and pituitary views; endocrine tests guided by findings.",
+    "expected": "Hypothalamic or suprasellar lesion, or evidence of hypothalamic-pituitary dysfunction.",
+    "management": "Arrange urgent assessment and treatment of the underlying lesion through the relevant specialist team.",
+    "disposition": "Urgent neurology or endocrinology referral; ED for acute visual loss, severe new headache or acute neurological deficit."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Atonic or myoclonic epilepsy",
+    "features": "Sudden recurrent falls or jerks, sometimes with injury, impaired awareness or post-event confusion.",
+    "discriminator": "Stereotyped unprovoked attacks or a witnessed seizure sequence; brief seizures can also have rapid recovery.",
+    "tests": "Specialist-directed EEG and brain MRI when indicated.",
+    "expected": "Epileptiform discharges may be recorded; a normal routine EEG does not exclude epilepsy.",
+    "management": "Protect from falls and arrange specialist-directed antiseizure treatment.",
+    "disposition": "Urgent neurology assessment; call 000 for a prolonged seizure, repeated seizures without recovery or serious injury."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Functional neurological disorder",
+    "features": "Episodes of weakness or altered responsiveness with demonstrable internal inconsistency on examination.",
+    "discriminator": "Positive functional signs such as Hoover sign when appropriate, interpreted in clinical context.",
+    "tests": "Clinical diagnosis based on positive signs; targeted investigations when indicated.",
+    "expected": "Reproducible positive functional signs on neurological examination.",
+    "management": "Explain the diagnosis non-judgementally and offer condition-specific rehabilitation and psychological support.",
+    "disposition": "Neurology referral if diagnostic uncertainty; GP review within 2–4 weeks."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Major depressive disorder",
+    "features": "Persistent low mood or loss of interest with impaired function, sometimes accompanied by fatigue or altered sleep.",
+    "discriminator": "Pervasive anhedonia or depressed mood beyond sleep episodes.",
+    "tests": "Clinical assessment, including suicide risk; PHQ-9 may support symptom assessment.",
+    "expected": "Depressive symptoms and functional impairment meet clinical diagnostic criteria.",
+    "management": "Offer psychological treatment and consider antidepressant treatment according to severity and preference.",
+    "disposition": "GP review within 1–2 weeks; emergency mental health assessment for imminent suicide risk."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Schizophrenia or other psychotic disorder",
+    "features": "Persistent hallucinations, delusions or disorganised thinking occurring during full wakefulness, with functional deterioration.",
+    "discriminator": "Psychotic symptoms persist outside sleep-wake transitions.",
+    "tests": "Clinical mental health assessment – no single routine investigation confirms diagnosis.",
+    "expected": "Sustained psychotic symptoms and functional impairment on assessment.",
+    "management": "Assess safety and arrange psychiatric treatment; investigate substance-related and medical contributors as indicated.",
+    "disposition": "Urgent mental health assessment for first-episode psychosis; ED or crisis service immediately if unsafe."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "modafinil",
+    "dose": "100–200 mg",
+    "route": "oral",
+    "frequency": "each morning",
+    "duration": "Individualised under specialist care",
+    "adverse": "Headache, insomnia, anxiety, palpitations; rare serious rash.",
+    "contraindications": "Avoid in pregnancy; assess cardiovascular and psychiatric risks before use.",
+    "monitoring": "Blood pressure, pulse, mood, sleep and rash; review contraceptive interactions.",
+    "source": "Australian Medicines Handbook: modafinil; verify current product information and PBS criteria."
+   },
+   {
+    "drug": "venlafaxine",
+    "dose": "Modified-release 37.5–75 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Individualised; taper rather than stop abruptly",
+    "adverse": "Nausea, sweating, sexual dysfunction, increased blood pressure and withdrawal symptoms; abrupt cessation may worsen cataplexy.",
+    "contraindications": "Concurrent monoamine oxidase inhibitor use; assess hypertension and other serotonergic medicines.",
+    "monitoring": "Blood pressure, mood, tolerability and cataplexy frequency.",
+    "source": "Australian Medicines Handbook: venlafaxine; cataplexy use is off-label and specialist-directed."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for prolonged or repeated seizure, persistent unresponsiveness, severe breathing difficulty, acute neurological deficit, or collapse with chest pain or haemodynamic instability.",
+    "Attend ED after significant head injury, collapse with persistent confusion, or new swallowing or breathing weakness."
+   ],
+   "amber": [
+    "Seek urgent review for new palpitations, exertional blackout, worsening falls, new headache or visual change, or severe deterioration in mood.",
+    "Stop modafinil and seek urgent medical assessment for a new rash, especially with fever, mouth sores or blistering."
+   ],
+   "green": [
+    "Do not drive or operate hazardous machinery while experiencing uncontrolled sleepiness or cataplexy; arrange safe transport.",
+    "Keep a sleep and episode diary, use planned naps, and review progress with the GP within 1–2 weeks."
+   ]
+  },
+  "pearls": [
+   "Typical cataplexy is brief emotion-triggered weakness with preserved awareness; it strongly suggests narcolepsy type 1 but requires appropriate evaluation.",
+   "Sleep apnoea and narcolepsy can coexist.",
+   "Adequate sleep and careful review of REM-suppressing and sedating medicines are important before MSLT; medication changes require specialist supervision.",
+   "HLA-DQB1*06:02 is neither diagnostic when positive nor an absolute exclusion when negative.",
+   "A normal interictal examination, ECG or routine EEG does not exclude an important cause of collapse.",
+   "Apply current Austroads standards and relevant state or territory reporting requirements; notification obligations are not identical everywhere.",
+   "Modafinil can reduce hormonal contraceptive effectiveness; discuss a reliable alternative and the required duration after stopping using current product information."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Adolescent",
+    "ddx": "Narcolepsy type 1 with cataplexy, Kleine-Levin syndrome",
+    "clue": "Ask about school sleep attacks, emotion-triggered facial or limb weakness, and whether hypersomnia is persistent or occurs in discrete episodes."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Insufficient sleep syndrome, Narcolepsy type 1 with cataplexy",
+    "clue": "Document sleep opportunity and pregnancy or breastfeeding plans; avoid modafinil in pregnancy and seek specialist medication advice."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Obstructive sleep apnoea, Medication-induced somnolence, Vasovagal syncope or orthostatic hypotension",
+    "clue": "Review sedating medicines, witnessed apnoeas and postural symptoms; check lying and standing blood pressure."
+   },
+   {
+    "variant": "Commercial driving or safety-critical machinery work",
+    "ddx": "Narcolepsy type 1 with cataplexy, Obstructive sleep apnoea, Insufficient sleep syndrome",
+    "clue": "Ask about sleepiness and near misses on duty; stop driving or hazardous work pending assessment and apply commercial-driver standards where relevant."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the daytime sleepiness and knee buckling begin, and are they constant, progressive or episodic?",
+    "why": "Establishes chronology and identifies episodic or secondary patterns."
+   },
+   {
+    "area": "Sleep attacks",
+    "q": "Do you actually fall asleep during conversations, meals or activities, or do you feel tired without sleeping?",
+    "why": "Distinguishes sleep propensity from fatigue."
+   },
+   {
+    "area": "Cataplexy",
+    "q": "Which emotions trigger weakness, which muscles are affected, how long does it last, and are you aware throughout?",
+    "why": "Characterises typical cataplexy and fall risk."
+   },
+   {
+    "area": "Blackout and seizure clues",
+    "q": "Before or after a fall, is there dizziness, sweating, blackout, jerking, tongue injury or confusion? What did witnesses see?",
+    "why": "Assesses syncope and seizure features."
+   },
+   {
+    "area": "Sleep schedule",
+    "q": "What are your usual bed and wake times on workdays and free days, and do shifts or caregiving restrict sleep?",
+    "why": "Identifies insufficient sleep and circadian disruption."
+   },
+   {
+    "area": "Naps",
+    "q": "How often and for how long do you nap, and are you refreshed or difficult to wake afterwards?",
+    "why": "Helps characterise the hypersomnolence pattern."
+   },
+   {
+    "area": "Sleep-related breathing",
+    "q": "Has anyone noticed loud snoring, breathing pauses, choking or gasping while you sleep?",
+    "why": "Screens for obstructive sleep apnoea."
+   },
+   {
+    "area": "REM-related symptoms",
+    "q": "At sleep onset or awakening, have you been unable to move or experienced vivid sights, sounds or sensations?",
+    "why": "Identifies sleep paralysis and sleep-related hallucinations."
+   },
+   {
+    "area": "Other night symptoms",
+    "q": "Is your sleep fragmented by restless legs, kicking, dream enactment, pain or repeated awakenings?",
+    "why": "Identifies contributors to disturbed sleep."
+   },
+   {
+    "area": "Medicines and substances",
+    "q": "What prescribed, over-the-counter and recreational drugs, alcohol and caffeine do you use, and have any doses recently changed?",
+    "why": "Identifies sedating exposures and medicines that affect sleep testing."
+   },
+   {
+    "area": "Neurological and endocrine red flags",
+    "q": "Have you developed new headaches, visual field changes, weight change, excessive thirst, weakness, double vision or swallowing difficulty?",
+    "why": "Screens for hypothalamic disease and neuromuscular weakness."
+   },
+   {
+    "area": "Safety and impact",
+    "q": "Have you nodded off driving, had a near miss or fall, or struggled with machinery, swimming, work or study?",
+    "why": "Identifies immediate risks and needed accommodations."
+   },
+   {
+    "area": "Mood and psychological symptoms",
+    "q": "Have low mood, loss of interest, unusual experiences while fully awake or thoughts of self-harm affected you?",
+    "why": "Assesses comorbidity and urgent mental health risks."
+   },
+   {
+    "area": "Reproductive plans",
+    "q": "Could you be pregnant, are you breastfeeding or planning pregnancy, and what contraception do you use?",
+    "why": "Informs safe prescribing and contraception counselling."
+   }
+  ]
  }
 }

@@ -307,6 +307,22 @@
   {
    "group": "Doctors and staff",
    "advice": "Following an incident, check immediate wellbeing, document injury, arrange medical care and confidential peer or professional support, and address workplace hazards."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "When discussions with caregivers become difficult, keep the infant’s immediate health and safety central. Assess safeguarding concerns and follow child-protection requirements where relevant."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Allow time for communication and assess decision-specific capacity rather than assuming incapacity. Speak with the patient privately when possible to identify coercion or elder abuse, including by a caregiver."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Acknowledge that limited provider choice and overlapping community relationships can complicate boundaries and confidentiality. Discuss practical options for private consultation, telehealth or referral where available."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient’s name and pronouns, avoid assumptions, and clarify what information can be shared with family or others. Address conflict without dismissing concerns about discrimination or breaching confidentiality."
   }
  ],
  "patientEducation": [
@@ -586,6 +602,379 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Child or adolescent",
+   "ddx": "Coercive control or family violence, Clinician sexual misconduct or exploitation",
+   "clue": "Consider safeguarding, developmental capacity and a private conversation where appropriate; follow local child-protection requirements.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy or postpartum",
+   "ddx": "Coercive control or family violence",
+   "clue": "Offer a private opportunity to disclose coercion and do not overlook urgent obstetric concerns.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Delirium, Hearing impairment, Coercive control or family violence",
+   "clue": "Check for acute change from baseline, communication needs and possible coercion by a caregiver.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Contact sport",
+   "ddx": "Acquired brain injury",
+   "clue": "Ask about recent head injury when behaviour or cognition has changed.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What were you hoping would happen today, and what feels unresolved?",
+    "answers": [
+     {
+      "answer": "A particular explanation, treatment or delay has not been addressed",
+      "pointsTo": "Mismatch of expectations or misunderstanding",
+      "why": "Identifies the specific disagreement and a starting point for negotiation."
+     }
+    ]
+   },
+   {
+    "q": "Has anyone made a threat, produced a weapon or blocked an exit?",
+    "answers": [
+     {
+      "answer": "Yes, or a serious threat appears imminent",
+      "pointsTo": "Immediate violence or credible threat",
+      "why": "Immediate safety takes priority over continuing the consultation."
+     }
+    ]
+   },
+   {
+    "q": "Is this change in behaviour new or fluctuating, or is the person having difficulty paying attention?",
+    "answers": [
+     {
+      "answer": "Sudden change with fluctuating attention",
+      "pointsTo": "Delirium",
+      "why": "This may reflect an acute medical emergency."
+     }
+    ]
+   },
+   {
+    "q": "Has anyone crossed a personal or sexual boundary or made you feel unsafe?",
+    "answers": [
+     {
+      "answer": "A clinician has made sexual advances or exploited the relationship",
+      "pointsTo": "Clinician sexual misconduct or exploitation",
+      "why": "The power imbalance creates risk of harm and may require reporting."
+     },
+     {
+      "answer": "A partner or family member controls or threatens me",
+      "pointsTo": "Coercive control or family violence",
+      "why": "Privacy and a safe plan for communication are essential."
+     }
+    ]
+   },
+   {
+    "q": "Would an interpreter, hearing support or a different format help us understand each other?",
+    "answers": [
+     {
+      "answer": "A qualified interpreter is needed",
+      "pointsTo": "Language barrier",
+      "why": "Apparent disagreement may reflect inaccessible communication."
+     },
+     {
+      "answer": "The patient cannot hear the discussion clearly",
+      "pointsTo": "Hearing impairment",
+      "why": "Missed information can be mistaken for non-cooperation."
+     }
+    ]
+   },
+   {
+    "q": "When distress is severe, have you thought about ending your life or harming anyone?",
+    "answers": [
+     {
+      "answer": "Current intent or a plan with access to means",
+      "pointsTo": "Suicidal intent or imminent risk to another person",
+      "why": "Requires immediate safety assessment and emergency assistance."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Communication and expectation assessment",
+    "why": "Clarify the patient's understanding and desired outcome; conflict itself has no laboratory test.",
+    "positive": "A specific expectation, misunderstanding or unmet communication need is identified.",
+    "changes": "Explain options in accessible language, use an interpreter or offer a second opinion."
+   },
+   {
+    "test": "Focused observations and bedside glucose when acute illness is suspected",
+    "why": "Abrupt behavioural change can have an urgent medical cause.",
+    "positive": "Abnormal observations or low bedside glucose suggest a physiological contributor; neither establishes a cause alone.",
+    "changes": "Arrange urgent assessment and treat according to the local emergency protocol."
+   },
+   {
+    "test": "Attention and mental state assessment when indicated",
+    "why": "Distinguish new inattention or altered perception from disagreement alone.",
+    "positive": "Acute, fluctuating inattention suggests delirium; hallucinations or delusions may suggest psychosis.",
+    "changes": "Arrange urgent medical or mental health assessment according to risk."
+   },
+   {
+    "test": "Decision-specific capacity assessment",
+    "why": "Determine whether support is needed for the particular decision.",
+    "positive": "Despite appropriate support, the person cannot understand, retain, use or weigh relevant information or communicate a choice.",
+    "changes": "Address reversible causes and follow applicable consent and substitute-decision-making law."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Mismatch of expectations or misunderstanding",
+    "features": "Disagreement centres on a requested treatment, explanation, appointment or referral.",
+    "discriminator": "The patient can identify what they expected and where their understanding differs.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A specific mismatch emerges through discussion and teach-back.",
+    "management": "Listen, acknowledge the concern, explain clinical limits and offer feasible alternatives or a second opinion.",
+    "disposition": "If paused and safe, arrange GP review within 1–2 working days or sooner for clinical need."
+   },
+   {
+    "tier": "common",
+    "condition": "Pain or unmet clinical need",
+    "features": "Distress is linked to an ongoing symptom or a concern the patient feels has not been addressed.",
+    "discriminator": "The patient identifies a specific symptom and its impact.",
+    "tests": "Focused examination and investigations guided by the presenting symptom.",
+    "expected": "Findings depend on the underlying cause; no test diagnoses an unmet need.",
+    "management": "Assess and treat the symptom on its merits; agree on an interim plan rather than prescribing to resolve conflict.",
+    "disposition": "Review according to symptom severity and results; arrange urgent assessment for red flags."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Trauma response or post-traumatic stress disorder",
+    "features": "Distress may arise around a reminder, loss of control or an examination.",
+    "discriminator": "The patient identifies a trigger or previous traumatic experience; do not assume trauma.",
+    "tests": "Clinical assessment; no routine investigations required.",
+    "expected": "A trigger and trauma-related symptoms are identified; a trigger alone does not establish PTSD.",
+    "management": "Ask permission, offer choices and adapt the examination; arrange trauma-informed care.",
+    "disposition": "Arrange GP review and mental health referral according to severity and patient preference; urgent assessment for immediate risk."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Substance intoxication",
+    "features": "Recent substance use with altered speech, coordination, consciousness or behaviour.",
+    "discriminator": "Temporal relationship to substance use and evidence of intoxication.",
+    "tests": "Observations and bedside glucose when indicated; other tests guided by the presentation.",
+    "expected": "Altered observations or examination may support intoxication; findings are substance-dependent.",
+    "management": "Maintain safety and assess for injury or medical complications; do not use medication solely to settle a disagreement.",
+    "disposition": "Arrange ED assessment for reduced consciousness, respiratory compromise or other acute medical concern; call 000 if unstable."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Coercive control or family violence",
+    "features": "A partner or family member controls communication, decisions or access to care.",
+    "discriminator": "The patient discloses threats or control when spoken to privately and safely.",
+    "tests": "Clinical assessment – no routine investigations required.",
+    "expected": "A safe, private discussion may identify coercion or immediate danger.",
+    "management": "Ask privately, validate the disclosure, discuss safe contact and offer specialist family-violence support; follow applicable reporting law.",
+    "disposition": "Call 000 for immediate danger; otherwise arrange a safe follow-up and referral according to the patient's wishes and risk."
+   },
+   {
+    "tier": "rare",
+    "condition": "Acquired brain injury",
+    "features": "Persistent change in behaviour, attention or impulse control after a head injury.",
+    "discriminator": "A temporal relationship to injury or established neurological deficits.",
+    "tests": "Focused neurological and cognitive assessment; imaging only when indicated by the injury or neurological findings.",
+    "expected": "Assessment may reveal focal deficits or cognitive changes; imaging findings depend on the injury.",
+    "management": "Assess the injury and functional needs; adapt communication and arrange rehabilitation or specialist assessment.",
+    "disposition": "ED for acute head-injury red flags or new focal deficits; otherwise arrange GP follow-up and neurological or rehabilitation referral as indicated."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Immediate violence or credible threat",
+    "features": "A weapon, assault, credible threat or escalating behaviour makes the setting unsafe.",
+    "discriminator": "Immediate danger or inability to maintain a safe exit.",
+    "tests": "Direct safety assessment; no routine investigations required.",
+    "expected": "A threat, weapon or unsafe exit is identified.",
+    "management": "Withdraw to safety, activate the duress alarm and summon help; do not attempt untrained restraint.",
+    "disposition": "Call 000 for immediate serious danger; document and report the incident when safe."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Suicidal intent or imminent risk to another person",
+    "features": "Current thoughts of killing oneself or harming another person, especially with intent, plan or access to means.",
+    "discriminator": "Direct answers reveal intent and immediate inability to remain safe.",
+    "tests": "Direct clinical risk assessment – no routine investigations required.",
+    "expected": "Current intent, plan, means or other evidence of imminent risk is identified.",
+    "management": "Prioritise safety, involve emergency support and follow local crisis procedures without placing staff at risk.",
+    "disposition": "Call 000 for an imminent attempt or immediate serious threat; otherwise arrange urgent crisis-team or ED assessment according to risk."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Delirium",
+    "features": "Acute change in attention and awareness, often fluctuating over hours or days.",
+    "discriminator": "New inattention and fluctuation from the person's usual state.",
+    "tests": "Attention assessment, observations and bedside glucose; further investigations guided by suspected cause.",
+    "expected": "Impaired attention with acute change or fluctuation; observations or glucose may identify a contributor.",
+    "management": "Arrange urgent medical assessment, address immediate physiological problems and use calm orientation and support.",
+    "disposition": "Urgent ED assessment; call 000 if unstable or transport cannot be arranged safely."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Clinician sexual misconduct or exploitation",
+    "features": "A patient reports sexual contact, advances or exploitation within the treating relationship.",
+    "discriminator": "The concern involves misuse of the clinician's professional role or power.",
+    "tests": "Private clinical and safeguarding assessment – no routine investigations required solely to establish a boundary concern.",
+    "expected": "The patient's account identifies the conduct and immediate safety needs.",
+    "management": "Listen without blame, ensure safe alternative care, document objectively and seek independent advice about support and reporting obligations.",
+    "disposition": "Arrange prompt independent clinical support; follow applicable notification and safeguarding requirements. Call 000 for immediate danger."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hearing impairment",
+    "features": "Responses appear inconsistent because the patient has not heard questions or explanations.",
+    "discriminator": "Communication improves when hearing aids or an accessible communication method are used.",
+    "tests": "Hearing assessment when indicated.",
+    "expected": "Reduced hearing is demonstrated on assessment.",
+    "management": "Face the patient, reduce background noise and use their preferred communication aids.",
+    "disposition": "Arrange GP review and audiology referral as indicated; do not infer incapacity from hearing difficulty alone."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Language barrier",
+    "features": "The patient cannot fully understand or express their concern in the language used.",
+    "discriminator": "Understanding improves with a qualified interpreter.",
+    "tests": "Communication assessment – no routine investigations required.",
+    "expected": "Teach-back reveals a gap that improves with interpreted communication.",
+    "management": "Arrange a qualified interpreter, use plain language and reassess understanding and consent.",
+    "disposition": "Continue or reschedule the consultation with an interpreter according to clinical urgency."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Move to safety, activate the duress alarm and call 000 for a weapon, imminent serious violence, an active suicide attempt or an acute medical emergency.",
+    "Arrange urgent emergency assessment for sudden confusion, rapidly deteriorating consciousness or immediate self-harm risk."
+   ],
+   "amber": [
+    "If care is paused but the situation is safe, arrange contact within 1–2 working days, or sooner if the clinical condition requires it.",
+    "Escalating boundary concerns, possible coercion or impaired decision-making require prompt assessment and an appropriate safety plan."
+   ],
+   "green": [
+    "Provide the agreed plan, contact details, second-opinion and complaint options, and use teach-back.",
+    "During transfer, identify who will manage urgent care, results, referrals and essential medicines."
+   ]
+  },
+  "pearls": [
+   "Use LEAP: listen, empathise, agree on common ground and partner on safe solutions.",
+   "Disagreement or an unwise decision alone does not establish incapacity; assess the specific decision with appropriate support.",
+   "Recognise clinician fatigue and countertransference; seek confidential supervision or support rather than attributing all difficulty to the patient.",
+   "A reasonable complaint or request for a second opinion is not itself threatening behaviour.",
+   "Set professional boundaries neutrally. Sexual relationships with current patients are inappropriate.",
+   "A transfer needs appropriate notice and continuity; there is no universal fixed 30-day emergency-care requirement.",
+   "Check the Medical Board of Australia's Good medical practice and Sexual boundaries guidance, practice policy and applicable state or territory law."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child or adolescent",
+    "ddx": "Coercive control or family violence, Clinician sexual misconduct or exploitation",
+    "clue": "Consider safeguarding, developmental capacity and a private conversation where appropriate; follow local child-protection requirements."
+   },
+   {
+    "variant": "Pregnancy or postpartum",
+    "ddx": "Coercive control or family violence",
+    "clue": "Offer a private opportunity to disclose coercion and do not overlook urgent obstetric concerns."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Delirium, Hearing impairment, Coercive control or family violence",
+    "clue": "Check for acute change from baseline, communication needs and possible coercion by a caregiver."
+   },
+   {
+    "variant": "Contact sport",
+    "ddx": "Acquired brain injury",
+    "clue": "Ask about recent head injury when behaviour or cognition has changed."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Presenting concern",
+    "q": "What health concern brought you in today, and what is most important to address first?",
+    "why": "Keeps the clinical need central."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did the difficulty in this consultation or relationship begin, and has it happened before?",
+    "why": "Distinguishes a new problem from a recurring pattern."
+   },
+   {
+    "area": "Trigger",
+    "q": "Was there a particular request, delay, explanation or event that made things worse?",
+    "why": "Identifies a specific point that may be addressed."
+   },
+   {
+    "area": "Patient perspective",
+    "q": "What do you feel has not been heard or understood?",
+    "why": "Explores the patient's account without assigning blame."
+   },
+   {
+    "area": "Expectations",
+    "q": "What were you hoping I could do today, and what outcome would feel useful?",
+    "why": "Clarifies expectations and shared goals."
+   },
+   {
+    "area": "Symptoms and impact",
+    "q": "Are pain, sleep problems or another symptom contributing, and how is this affecting daily life?",
+    "why": "Identifies clinical needs that may be amplifying distress."
+   },
+   {
+    "area": "Communication",
+    "q": "Would a qualified interpreter, hearing support, written information or another communication aid help?",
+    "why": "Identifies barriers before judging understanding."
+   },
+   {
+    "area": "Previous experiences",
+    "q": "Have previous healthcare experiences, discrimination or an examination made this situation harder?",
+    "why": "Supports a respectful, trauma-informed response."
+   },
+   {
+    "area": "Acute change",
+    "q": "Has there been a recent sudden or fluctuating change in attention, memory, sleep, behaviour or perception?",
+    "why": "Screens for delirium or acute mental illness when relevant."
+   },
+   {
+    "area": "Medicines and substances",
+    "q": "With your permission, have any medicines, alcohol or other drugs changed recently or affected how you feel?",
+    "why": "Identifies possible intoxication, withdrawal or medicine effects."
+   },
+   {
+    "area": "Immediate safety",
+    "q": "Has anyone threatened or hurt you or someone else, or is there a weapon or other immediate danger?",
+    "why": "Identifies a need to withdraw and summon emergency help."
+   },
+   {
+    "area": "Self-harm and harm to others",
+    "q": "When relevant: have you thought about ending your life or harming someone, and do you have an intention, plan or access to means?",
+    "why": "Identifies imminent risk requiring urgent action."
+   },
+   {
+    "area": "Boundaries and coercion",
+    "q": "When private and safe: has anyone crossed a personal or sexual boundary, controlled your decisions or made you feel unsafe?",
+    "why": "Identifies exploitation or family violence."
+   },
+   {
+    "area": "Understanding and consent",
+    "q": "What is your understanding of the options and their risks, and what support would help you make this decision?",
+    "why": "Supports informed choice and decision-specific capacity assessment."
+   },
+   {
+    "area": "Next steps",
+    "q": "What has helped in past difficult appointments, and would you like a support person, another clinician or a second opinion?",
+    "why": "Builds a feasible plan and supports continuity."
+   }
+  ]
+ }
 }

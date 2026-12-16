@@ -1,4 +1,8 @@
+import { Points } from "@/components/studio/Points";
+import { PictureBanner } from "@/components/PictureBanner";
 import { useEffect, useState } from "react";
+import { profileById, stationClock } from "@/lib/examProfiles";
+import { stationForProfile } from "@/lib/stationProfile";
 import {
   AlertTriangle,
   BookOpen,
@@ -12,7 +16,9 @@ import {
 import { Button } from "@/components/ui/button";
 import { debriefHits } from "@/lib/stationDebrief";
 import { stationMaterial, caseMaterial } from "@/lib/stationMaterial";
-import { progressiveSteps, stepPrompt, missedForStep, autoDetected } from "@/lib/stationWorkingPad";
+import { domainScores } from "@/lib/examPractice";
+import { progressiveSteps, stepPrompt, missedForStep } from "@/lib/stationWorkingPad";
+import { stationModeChecks } from "@/lib/stationMode";
 import { DictateButton } from "@/components/studio/DictateButton";
 import { EMPTY_PAD_DRAFT, loadPadDraft, scoreStationChecklist } from "@/lib/exam-engine";
 import type { AttemptRecord, CceStation, OsceStation, WorkingPadDraft } from "@/lib/exam-types";
@@ -24,13 +30,14 @@ type CommonStationProps = {
   onPrev: () => void;
   onNext: () => void;
   onOpenPairedCase?: (pairedCaseId: string) => void;
+  profileId?: string | undefined;
 };
 
 type StationProps =
   | ({ format: "cce"; item: CceStation } & CommonStationProps)
   | ({ format: "osce"; item: OsceStation } & CommonStationProps);
 
-export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, onPrev, onNext, onOpenPairedCase }: StationProps) {
+export function StationPlayer({ format, item: sourceItem, itemNumber, totalCount, onRecord, onPrev, onNext, onOpenPairedCase, profileId }: StationProps) {
   const [draft, setDraft] = useState<WorkingPadDraft>({ ...EMPTY_PAD_DRAFT });
   const [revealedPrompts, setRevealedPrompts] = useState(0);
   const [submitted, setSubmitted] = useState(false);
@@ -39,12 +46,18 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
   const [saved, setSaved] = useState(false);
   const [taskDraft, setTaskDraft] = useState<Record<string, string>>({});
   const [left, setLeft] = useState<number | null>(null);
+  const [examiner, setExaminer] = useState(false);
+  const fmt = String(format).toLowerCase();
+  const sourceIsStamps = fmt.includes("stamp") || sourceItem.exams.some((e) => /stamps/i.test(e));
+  const effectiveProfileId = profileId ?? (sourceIsStamps ? "facrrm-stamps" : fmt === "osce" ? "amc-clinical" : "fracgp-cce");
+  const profile = profileById(effectiveProfileId);
+  const item = stationForProfile(sourceItem, effectiveProfileId);
+  const isStamps = fmt.includes("stamp") || item.exams.some((e) => /stamps/i.test(e));
   const WRAP_Q = "Is there anything else you would like to do, tell the patient or ask before the station ends? (e.g. health assessment, vaccines, screening, lifestyle, follow-up, safety-netting)";
   const steps = progressiveSteps(item).map((s, i, a) => (i === a.length - 1 ? { ...s, task: [s.task, WRAP_Q].filter(Boolean).join("\n") } : s));
-  const fmt = String(format).toLowerCase();
-  const isStamps = fmt.includes("stamp") || item.exams.some((e) => /stamps/i.test(e));
-  // Fixed per-format times: OSCE 2+8, CCE 15 total (4 reading inside), StAMPS 7 reading + 10 viva + 3 marking (ACRRM candidate instructions, owner upload 3 Dec 2026)
-  const TIMES = isStamps ? { reading: 7, consult: 10 } : fmt === "osce" ? { reading: 2, consult: 8 } : { reading: 4, consult: 11 };
+  // Reading and station minutes follow the selected verified profile; an unverified selection falls back to practice timing.
+  const clock = stationClock(isStamps ? "stamps" : fmt === "osce" ? "osce" : "cce", effectiveProfileId);
+  const TIMES = { reading: clock.readingMinutes, consult: clock.stationMinutes };
   const readingMin = TIMES.reading;
   const consultMin = TIMES.consult;
   const totalMin = readingMin + consultMin;
@@ -74,7 +87,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
     });
   };
   const updateTask = (key: string, value: string) => updateMany({ [key]: value });
-  const finish = () => { const found = autoDetected(item, allAnswers()); window.__lovableEvents?.track?.("project.station_submitted", { format, station_id: item.id, source: item.caseSummary ? "generated" : "original", timed_out: left === 0 }); setChecked(found); setCriticalFlag(item.checklist.some((c, i) => c.group === "Critical safety steps" && !found.includes(i))); setRevealedPrompts(promptTotal); setSubmitted(true); };
+  const finish = () => { const found = stationModeChecks(item, allAnswers(), examiner, checked); window.__lovableEvents?.track?.("project.station_submitted", { format, station_id: item.id, source: item.caseSummary ? "generated" : "original", timed_out: left === 0 }); setChecked(found); setCriticalFlag(item.checklist.some((c, i) => c.group === "Critical safety steps" && !found.includes(i))); setRevealedPrompts(promptTotal); setSubmitted(true); };
   useEffect(() => { if (left === 0 && !submitted) finish(); }, [left]); // eslint-disable-line react-hooks/exhaustive-deps
   const advance = () => {
     const cur = steps[step];
@@ -117,14 +130,15 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
       possible: score.possible,
       criticalError: criticalFlag,
       completedAt: new Date().toISOString(),
+      domains: domainScores(item.checklist, checked),
     });
   };
 
-  const briefText = format === "cce" ? item.brief : item.scenario;
+  const briefText = "brief" in item ? item.brief : item.scenario;
   const materialFor = (st: { disclosure: string }, i: number) => { const m = stationMaterial(st.disclosure); return i === 0 ? [...caseMaterial(briefText, m), ...m] : m; };
-  const prompts = format === "cce" ? item.patientPrompts : item.actorPrompts;
-  const tasks = format === "cce" ? item.candidateTasks : item.candidateTask ? [item.candidateTask] : [];
-  const cceModeLabel = isStamps ? "StAMPS viva" : format === "cce" ? (item.mode === "discussion" ? "Case-Based Discussion" : "Clinical Encounter") : null;
+  const prompts = "patientPrompts" in item ? item.patientPrompts : item.actorPrompts;
+  const tasks = "candidateTasks" in item ? item.candidateTasks : item.candidateTask ? [item.candidateTask] : [];
+  const cceModeLabel = isStamps ? "StAMPS viva" : profile?.id === "mrcgp-sca" ? "SCA simulated consultation" : "mode" in item ? (item.mode === "discussion" ? "Case discussion" : "Clinical encounter") : null;
   const promptTotal = item.stages?.length ?? prompts.length;
   const checklistGroups = Array.from(new Set(item.checklist.map((criterion) => criterion.group ?? "Competency checklist")));
 
@@ -158,13 +172,15 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
           </h2>
           <p className="text-xs text-muted-foreground">
             Aligned: {item.exams.join(" · ")}
-            {format === "osce" && item.timing ? ` · ${item.timing}` : ""}
+            {"timing" in item && item.timing ? ` · ${item.timing}` : ""}
             {""}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
           {left !== null && !submitted && <span role="timer" className="font-mono text-primary">{phase} · {Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}</span>}
+          {!submitted && <Button type="button" size="sm" variant={examiner ? "default" : "outline"} role="switch" aria-checked={examiner} onClick={() => setExaminer((v) => !v)}>{examiner ? "Examiner mode" : "Candidate mode"}</Button>}
+          {started && !submitted && Object.values(taskDraft).some(Boolean) && <Button type="button" variant="outline" onClick={() => { if (window.confirm("Clear all your answers for this station and start again?")) restart(); }}>↺ Clear answers</Button>}
           {started && !submitted && <Button type="button" variant="destructive" onClick={finish}>End &amp; submit</Button>}
           {submitted && <Button type="button" onClick={() => document.getElementById(`results-${item.id}`)?.scrollIntoView({ behavior: "smooth" })}>View results &amp; comments</Button>}
           <Button variant="outline" type="button" onClick={onPrev} className="inline-flex items-center gap-1 rounded-md border border-border px-2.5 py-1.5 text-xs font-medium hover:bg-muted cursor-pointer">
@@ -176,17 +192,29 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
         </div>
       </header>
 
+      {!submitted && <p role="status" className="rounded-md border bg-secondary p-3 text-sm">{examiner ? "Examiner mode: review the marking checklist and tick the steps the candidate performs. Submission uses your ticks, not automatic word matching." : "Candidate mode: answer each task without seeing the marking checklist. After submission, suggested ticks come from your written answers and can be adjusted."}</p>}
+
       {!submitted && !started && (
         <section className="rounded-md border-2 border-primary/40 bg-background p-5 space-y-3" aria-label="Station timing">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-primary">Before you start</h3>
           <dl className="grid grid-cols-3 gap-3 text-center">
             <div className="rounded-md bg-secondary p-3"><dt className="text-xs text-muted-foreground">Reading time</dt><dd className="text-xl font-semibold">{readingMin} min</dd></div>
             <div className="rounded-md bg-secondary p-3"><dt className="text-xs text-muted-foreground">{isStamps ? "Viva time" : "Consultation time"}</dt><dd className="text-xl font-semibold">{consultMin} min</dd></div>
-            {markingMin > 0 && <div className="rounded-md bg-secondary p-3"><dt className="text-xs text-muted-foreground">Marking time (after the viva)</dt><dd className="text-xl font-semibold">{markingMin} min</dd></div>}
+            {markingMin > 0 && <div className="rounded-md bg-secondary p-3"><dt className="text-xs text-muted-foreground">Self-marking (practice only, not part of the exam)</dt><dd className="text-xl font-semibold">{markingMin} min</dd></div>}
             <div className="rounded-md bg-primary/10 p-3"><dt className="text-xs text-muted-foreground">Total time</dt><dd className="text-xl font-semibold text-primary">{totalMin + markingMin} min</dd></div>
           </dl>
+          {profile?.domains && <p className="text-sm text-muted-foreground"><b>{profile.label} feedback areas:</b> {profile.domains.join(" · ")}. Case steps are grouped under these areas for GP Atlas practice only; this is not official college marking.</p>}
           <p className="text-sm text-muted-foreground">{steps.length} tasks. The clock starts when you press Start; the station submits itself when time runs out. You can press End &amp; submit at any time.</p>
           <Button type="button" onClick={startStation}>Start station <ChevronRight className="h-4 w-4" /></Button>
+        </section>
+      )}
+      {examiner && !submitted && item.checklist.length > 0 && (
+        <section aria-label="Examiner checklist" className="rounded-md border-2 border-primary bg-card p-3">
+          <h3 className="mb-2 font-bold text-primary">Examiner checklist – tick each step the candidate performs</h3>
+          <ul className="grid gap-1 text-sm sm:grid-cols-2">{item.checklist.map((c, idx) => (
+            <li key={idx}><label className="flex items-start gap-2"><input type="checkbox" checked={checked.includes(idx)} onChange={() => toggleCheck(idx)} className="mt-1" /><span><Points text={c.criterion} />{c.marks ? ` (${c.marks})` : ""}</span></label></li>
+          ))}</ul>
+          <p className="mt-2 text-xs text-muted-foreground">The final score uses these ticks.</p>
         </section>
       )}
       {!submitted && started && intro === 0 && (
@@ -211,7 +239,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
       {submitted && <div className="rounded-md bg-muted p-4 border border-border space-y-2.5">
         <h3 className="text-xs font-semibold uppercase tracking-wider text-primary">Patient Scenario</h3>
         <p className="text-base leading-relaxed text-foreground whitespace-pre-line">{briefText}</p>
-        {format === "osce" && item.patientOpening && (
+        {"patientOpening" in item && item.patientOpening && (
           <p className="text-sm italic text-muted-foreground border-l-2 border-primary pl-3">
             Simulated patient opening: “{item.patientOpening}”
           </p>
@@ -220,7 +248,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
 
       {submitted && "illustration" in item && item.illustration && (
         <figure className="rounded-md border border-border bg-background p-3 max-w-md">
-          <img src={item.illustration.src} alt={submitted ? item.title : `Station ${itemNumber} image`} className="w-full rounded object-contain max-h-64" />
+          <PictureBanner title={item.title} hideTitle={!submitted} /><img src={item.illustration.src} alt={submitted ? item.title : `Station ${itemNumber} image`} className="w-full rounded object-contain max-h-64" />
           <figcaption className="mt-2 text-xs text-muted-foreground">{item.illustration.caption}</figcaption>
         </figure>
       )}
@@ -254,8 +282,8 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
           const prompted = taskDraft[`${st.key}-prompted`] === "1";
           return current ? (
             <section key={st.key} id={`task-${item.id}-${idx}`} className="space-y-3 rounded-md border-2 border-primary/50 bg-background p-4" aria-label={`Task ${idx + 1}`}>
-              <h4 className="text-base font-semibold text-foreground">{st.label.replace(/^\d+\.\s*/, `Task ${idx + 1}: `)}</h4>
-              {st.task && <p className="text-base text-foreground whitespace-pre-line">{st.task}</p>}
+              <h4 className="text-base font-bold text-primary">{st.label.replace(/^\d+\.\s*/, `Task ${idx + 1}: `)}</h4>
+              {st.task && <Points text={st.task} className="text-base text-foreground" />}
               <textarea
                 rows={6}
                 value={taskDraft[st.key] ?? ""}
@@ -265,16 +293,16 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
                 className="w-full min-h-40 rounded-md border border-input bg-background p-3 text-base text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-ring"
               />
               <DictateButton onText={(t) => updateTask(st.key, `${taskDraft[st.key] ?? ""} ${t}`.trim())} />
-              {(() => { const mats = materialFor(st, idx); const tk = `${st.key}-tab`; const tab = taskDraft[tk] ?? ""; const setTab = (t: string) => updateMany({ [tk]: tab === t ? "" : t, ...(t === "prompt" ? { [`${st.key}-promptShown`]: "1" } : {}) }); return (
+              {(() => { const mats = materialFor(st, idx); const tk = `${st.key}-tab`; const tab = taskDraft[tk] ?? ""; const setTab = (t: string) => updateMany({ [tk]: tab === t ? "" : t, ...(t === "prompt" ? { [`${st.key}-promptShown`]: "1" } : {}), ...(t === "material" ? Object.fromEntries(mats.map((_, mi) => [`${st.key}-mat-${mi}`, "seen"])) : {}) }); return (
                 <div className="space-y-2">
                   <div role="tablist" aria-label={`Task ${idx + 1} resources`} className="flex gap-2">
                     <Button type="button" size="sm" role="tab" aria-selected={tab === "prompt"} variant={tab === "prompt" ? "default" : "outline"} onClick={() => setTab("prompt")}>Prompt{prompted ? " •" : ""}</Button>
-                    <Button type="button" size="sm" role="tab" aria-selected={tab === "material"} variant={tab === "material" ? "default" : "outline"} onClick={() => setTab("material")}>Exam Material{mats.length ? ` (${mats.length})` : ""}</Button>
+                    {mats.length > 0 && <Button type="button" size="sm" role="tab" aria-selected={tab === "material"} variant={tab === "material" ? "default" : "outline"} onClick={() => setTab("material")}>Exam Material ({mats.length})</Button>}
                   </div>
                   {tab === "prompt" && (
                     <div role="tabpanel" className="space-y-2 rounded-md border-l-4 border-primary bg-secondary p-3">
                       {st.prompt ? <>
-                        <p className="text-sm font-medium text-foreground">{st.prompt}</p>
+                        <Points text={st.prompt} className="text-sm font-medium text-foreground" />
                         <textarea rows={4} value={taskDraft[`${st.key}-prompt`] ?? ""} onChange={(e) => updateTask(`${st.key}-prompt`, e.target.value)} placeholder="Your follow-up answer or further questions…" aria-label={`Task ${idx + 1} follow-up`} className="w-full min-h-28 rounded-md border border-input bg-background p-3 text-base text-foreground focus:outline-hidden focus:ring-2 focus:ring-ring" />
                       </> : <p className="text-sm text-muted-foreground">No examiner prompt for this task.</p>}
                     </div>
@@ -282,10 +310,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
                   {tab === "material" && (
                     <div role="tabpanel" className="space-y-2 rounded-md border border-border bg-secondary p-3">
                       {mats.length ? <>
-                        <div className="flex flex-wrap gap-2">
-                          {mats.map((m, mi) => { const k = `${st.key}-mat-${mi}`; return <Button key={k} type="button" size="sm" variant={taskDraft[k] === "1" ? "default" : "outline"} aria-pressed={taskDraft[k] === "1"} onClick={() => updateMany({ [k]: taskDraft[k] === "1" ? "seen" : "1" })}>{m.label}{taskDraft[k] === "seen" ? " ✓" : ""}</Button>; })}
-                        </div>
-                        {mats.map((m, mi) => taskDraft[`${st.key}-mat-${mi}`] === "1" && <pre key={mi} className="whitespace-pre-wrap rounded-md bg-background p-3 font-sans text-sm text-foreground">{m.text}</pre>)}
+                        {mats.map((m, mi) => <div key={mi}><h4 className="text-sm font-semibold text-foreground">{m.label}</h4><pre className="whitespace-pre-wrap rounded-md bg-background p-3 font-sans text-sm text-foreground">{m.text}</pre></div>)}
                       </> : <p className="text-sm text-muted-foreground">No exam material for this task — ask the examiner or patient if you need more information.</p>}
                     </div>
                   )}
@@ -328,7 +353,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
             </div>
             {steps.map((st, idx) => {
               const ans = `${taskDraft[st.key] ?? ""} ${taskDraft[`${st.key}-prompt`] ?? ""}`;
-              const missed = missedForStep(st, ans);
+              const missed = examiner ? st.checks.filter((c) => !checked.includes(item.checklist.indexOf(c))) : missedForStep(st, ans);
               return (
                 <div key={st.key} className="space-y-1 border-t border-border pt-2 first:border-0 first:pt-0">
                   <p className="text-sm font-semibold text-foreground">
@@ -346,7 +371,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
                 </div>
               );
             })}
-            <p className="text-xs text-muted-foreground">Ticks below are pre-filled from words found in your answers — adjust them honestly before recording your mark.</p>
+            <p className="text-xs text-muted-foreground">{examiner ? "Ticks below are the examiner’s recorded observations — adjust them before recording the mark." : "Ticks below are pre-filled from words found in your answers — adjust them honestly before recording your mark."}</p>
           </section>
           <section className="rounded-md border border-border bg-background p-4 space-y-2" aria-label="Consultation quality checks">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-primary">Consultation quality checks</h3>
@@ -357,10 +382,10 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
           </section>
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border bg-muted px-4 py-2.5">
             <span className="text-xs font-semibold uppercase tracking-wider text-primary">
-              Marking schedule — auto-marked from your answers (tap a row to adjust)
+              Marking schedule — {examiner ? "examiner marked" : "auto-marked from your answers"} (tap a row to adjust)
             </span>
             <span className="font-mono text-xs text-foreground">
-              Practice {score.passed ? "PASS" : "FAIL"} · Auto-mark: {score.earned}/{score.possible} · {Math.round(score.earned / Math.max(1, score.possible) * 100)}% (target {passThreshold}%)
+              Practice {score.passed ? "PASS" : "FAIL"} · {examiner ? "Examiner mark" : "Auto-mark"}: {score.earned}/{score.possible} · {Math.round(score.earned / Math.max(1, score.possible) * 100)}% (target {passThreshold}%)
             </span>
           </div>
 
@@ -399,7 +424,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
           <div className="space-y-2">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
               <CheckSquare className="h-3.5 w-3.5 text-primary" />
-              {item.stages ? "Stage-Based Competency Rubric" : "4-Domain Competency Rubric"}
+              {item.stages ? "Case-specific practice rubric" : profile?.domains ? `${profile.label} practice feedback` : "Practice competency rubric"}
             </h3>
             <div className="space-y-4">
               {checklistGroups.map((group) => (
@@ -423,7 +448,7 @@ export function StationPlayer({ format, item, itemNumber, totalCount, onRecord, 
                         />
                         <div className="flex-1 text-sm">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-medium text-foreground">{c.criterion}</span>
+                            <span className="font-medium text-foreground"><Points text={c.criterion} /></span>
                             <span className="font-mono text-xs text-muted-foreground">{c.marks} pts</span>
                           </div>
                           {c.detail && <p className="text-xs text-muted-foreground mt-1">{c.detail}</p>}

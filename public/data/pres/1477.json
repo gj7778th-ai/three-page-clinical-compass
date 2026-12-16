@@ -472,6 +472,34 @@
   {
    "group": "Mental health crisis",
    "advice": "Prioritise immediate safety, involuntary assessment criteria if relevant, and involvement of family or supports with consent or as required by law."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess urgently for poor feeding, lethargy, breathing difficulty or reduced wet nappies. An infant under 3 months with a temperature of 38°C or higher needs urgent hospital assessment."
+  },
+  {
+   "group": "Children",
+   "advice": "Seek same-day assessment for worsening symptoms, using the child’s appearance, hydration and caregiver’s observations to guide urgency. Breathing difficulty, reduced consciousness or a rapidly spreading rash warrants emergency assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer confidential time without a parent or carer to discuss symptoms and safety, and assess the young person’s capacity to consent. Explain any limits to confidentiality when serious safety concerns require escalation."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Arrange a qualified interpreter promptly rather than relying on family to explain worsening symptoms or referral advice. Check understanding of where to attend, urgency and transport options."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider travel time, local service availability and retrieval options when deciding how urgently to escalate. Arrange direct communication with the receiving service and advise calling 000 for life-threatening deterioration."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Compare symptoms and function with the person’s usual baseline, using their preferred communication method and input from supporters with consent. Make reasonable adjustments for assessment, transport and referral, while seeking the person’s own consent wherever possible."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person’s name and pronouns, protect confidentiality and ask sensitively about anatomy or treatments when relevant to the worsening symptoms. Do not let assumptions about gender or sexuality delay assessment or referral."
   }
  ],
  "patientEducation": [
@@ -662,5 +690,391 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Pulmonary embolism",
+   "clue": "New unexplained dyspnoea or pleuritic pain warrants urgent assessment; involve obstetric services.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Community-acquired pneumonia, Medicine adverse effect or interaction",
+   "clue": "New confusion or functional decline may be the presenting change; check vital signs and reconcile medicines.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Infant",
+   "ddx": "Meningococcal disease",
+   "clue": "Poor feeding, lethargy or a non-blanching rash needs urgent assessment; fever of 38°C or higher in an infant under 3 months requires urgent hospital assessment.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What changed today, and how quickly?",
+    "answers": [
+     {
+      "answer": "Sudden facial droop, arm weakness or speech difficulty",
+      "pointsTo": "Stroke",
+      "why": "A sudden focal neurological deficit requires emergency stroke assessment."
+     },
+     {
+      "answer": "Sudden breathlessness with pleuritic pain",
+      "pointsTo": "Pulmonary embolism",
+      "why": "The combination is suggestive, particularly with venous thromboembolism risk factors."
+     },
+     {
+      "answer": "Gradually worsening breathlessness, orthopnoea and swelling",
+      "pointsTo": "Heart failure decompensation",
+      "why": "Orthopnoea and fluid retention suggest congestion."
+     }
+    ]
+   },
+   {
+    "q": "Did deterioration follow an exposure or treatment change?",
+    "answers": [
+     {
+      "answer": "Throat tightness or collapse shortly after food, medicine or a sting",
+      "pointsTo": "Anaphylaxis",
+      "why": "Rapid airway or circulatory compromise after exposure is time-critical."
+     },
+     {
+      "answer": "Symptoms began after a medicine was started or increased",
+      "pointsTo": "Medicine adverse effect or interaction",
+      "why": "The timing supports a possible drug-related cause."
+     },
+     {
+      "answer": "Steroid treatment was stopped or doses were missed during illness",
+      "pointsTo": "Adrenal crisis",
+      "why": "Adrenal insufficiency can decompensate during physiological stress."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Current change",
+    "q": "Which symptom, test result or aspect of function is worse, and what changed today compared with your usual baseline?",
+    "why": "Identifies the specific deterioration and reason for urgency."
+   },
+   {
+    "area": "Trajectory",
+    "q": "When did the change start, was it sudden or gradual, and is it progressing over minutes, hours or days?",
+    "why": "Helps distinguish a time-critical event from slower progression."
+   },
+   {
+    "area": "Character",
+    "q": "What does the worsening symptom feel like, where is it, how severe is it, and does it spread anywhere?",
+    "why": "Directs the focused examination and differential."
+   },
+   {
+    "area": "Triggers",
+    "q": "Is it brought on by exertion, position, eating, a medicine, an exposure or a recent procedure?",
+    "why": "Identifies discriminating triggers and treatment complications."
+   },
+   {
+    "area": "Breathing and circulation",
+    "q": "Are you breathless at rest, unable to speak normally, experiencing chest pain, fainting, palpitations or coughing blood?",
+    "why": "Identifies potentially life-threatening cardiorespiratory deterioration."
+   },
+   {
+    "area": "Neurological",
+    "q": "Have you developed facial droop, one-sided weakness, speech or vision change, severe headache, confusion or a seizure? When were you last well?",
+    "why": "Identifies stroke and other urgent neurological illness."
+   },
+   {
+    "area": "Infection",
+    "q": "Have you had fever, rigors, a rapidly spreading rash, reduced urine or a new wound, cough or urinary symptom?",
+    "why": "Identifies infection and possible systemic deterioration."
+   },
+   {
+    "area": "Bleeding and abdomen",
+    "q": "Is there vomiting of blood, black or bloody stool, severe abdominal pain, persistent vomiting or inability to pass stool or wind?",
+    "why": "Identifies major bleeding or possible obstruction."
+   },
+   {
+    "area": "Treatment",
+    "q": "What have you taken or tried, at what dose and for how long? Have any doses been missed, changed or taken incorrectly?",
+    "why": "Assesses treatment failure, technique and adherence."
+   },
+   {
+    "area": "Medicine and exposure",
+    "q": "What medicines, supplements or substances were started, stopped or increased before symptoms changed? Any recent food, sting or other exposure?",
+    "why": "Identifies adverse effects, withdrawal and allergic triggers."
+   },
+   {
+    "area": "Clinical risks",
+    "q": "Do you have cancer, diabetes, heart or lung disease, immune suppression, prior clots, or recent surgery? Are you taking anticoagulants, insulin or long-term steroids?",
+    "why": "Changes the likelihood and consequences of deterioration."
+   },
+   {
+    "area": "Function and hydration",
+    "q": "Can you walk, eat, drink, pass urine and toilet as usual? What can you no longer do?",
+    "why": "Assesses severity and whether home care is safe."
+   },
+   {
+    "area": "Mental health safety",
+    "q": "Are you thinking of harming yourself or someone else, do you have a plan or means, and can you stay safe while help is arranged?",
+    "why": "Identifies an immediate safety emergency."
+   },
+   {
+    "area": "Prior plan and logistics",
+    "q": "What did your specialist or discharge plan say to do if you worsened? Are you alone, and can you reach the receiving service today?",
+    "why": "Supports appropriate escalation, transport and continuity."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Vital signs, pulse oximetry and capillary glucose",
+    "why": "Assess physiological deterioration and reversible hypoglycaemia.",
+    "positive": "Hypoxia, hypotension, tachypnoea, abnormal pulse or low glucose.",
+    "changes": "Escalate immediately and treat the abnormality; do not delay transfer for further tests."
+   },
+   {
+    "test": "ECG",
+    "why": "Assess concerning chest symptoms, dyspnoea or syncope.",
+    "positive": "New ischaemic changes or a significant arrhythmia.",
+    "changes": "Arrange emergency transfer; a normal ECG does not exclude acute coronary syndrome."
+   },
+   {
+    "test": "Chest X-ray",
+    "why": "Investigate suspected pneumonia or pulmonary congestion when safe to obtain.",
+    "positive": "Focal consolidation in pneumonia or pulmonary oedema in heart failure.",
+    "changes": "Supports targeted treatment; do not delay emergency transfer."
+   },
+   {
+    "test": "FBC, electrolytes and creatinine",
+    "why": "Assess anaemia, infection, kidney function and electrolyte disturbance in a deteriorating patient.",
+    "positive": "Low haemoglobin, abnormal white cell count, acute kidney injury or electrolyte abnormality.",
+    "changes": "Guides urgency and treatment; arrange follow-up of all results."
+   },
+   {
+    "test": "D-dimer after assessment of pulmonary embolism probability",
+    "why": "May help exclude pulmonary embolism in an appropriate low-probability patient.",
+    "positive": "Elevated D-dimer is non-specific and requires further assessment.",
+    "changes": "A positive result generally prompts imaging; high clinical probability warrants urgent imaging rather than relying on D-dimer."
+   },
+   {
+    "test": "CT pulmonary angiography",
+    "why": "Confirm suspected pulmonary embolism when indicated.",
+    "positive": "Pulmonary arterial filling defect.",
+    "changes": "Hospital team initiates appropriate anticoagulation or other treatment."
+   },
+   {
+    "test": "Brain CT in suspected stroke",
+    "why": "Distinguish haemorrhage from other stroke presentations and guide acute treatment.",
+    "positive": "Intracranial haemorrhage or acute ischaemic changes; early ischaemic CT may be normal.",
+    "changes": "Directs acute stroke treatment; urgent assessment remains necessary even if symptoms resolve."
+   },
+   {
+    "test": "Blood cultures and lactate when meningococcal sepsis is suspected",
+    "why": "Support pathogen identification and assessment of systemic illness.",
+    "positive": "Meningococcal growth on culture or elevated lactate.",
+    "changes": "Guides hospital treatment; do not delay antibiotics or ambulance transfer to obtain samples."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Acute asthma exacerbation",
+    "features": "Increasing wheeze, cough and breathlessness with reduced reliever response.",
+    "discriminator": "Reduced peak flow compared with the person's best and increased work of breathing.",
+    "tests": "Pulse oximetry and peak expiratory flow if able.",
+    "expected": "Reduced peak flow; oxygen saturation may be low in severe attacks.",
+    "management": "Give salbutamol 4–12 puffs by spacer, repeat every 20 minutes in the first hour as needed; use the patient's acute asthma plan and add systemic corticosteroid when indicated.",
+    "disposition": "Call 000 for severe breathlessness, exhaustion, altered consciousness or poor response; otherwise same-day assessment and review within 1–2 days."
+   },
+   {
+    "tier": "common",
+    "condition": "Community-acquired pneumonia",
+    "features": "New cough, fever, pleuritic pain and worsening breathlessness.",
+    "discriminator": "Focal chest signs and consolidation support a lower respiratory infection.",
+    "tests": "Pulse oximetry and chest X-ray when indicated.",
+    "expected": "Focal consolidation on chest X-ray; hypoxia may be present.",
+    "management": "Give antibiotics appropriate to severity, allergy and local Australian antimicrobial guidance; support hydration and oxygenation as needed.",
+    "disposition": "ED for hypoxia, confusion, instability or inability to take oral treatment; otherwise review within 48 hours or sooner if worsening."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Heart failure decompensation",
+    "features": "Worsening exertional breathlessness, orthopnoea, weight gain and bilateral oedema.",
+    "discriminator": "New orthopnoea or paroxysmal nocturnal dyspnoea with signs of congestion.",
+    "tests": "ECG, chest X-ray, renal function and electrolytes; BNP or NT-proBNP if available and useful.",
+    "expected": "Pulmonary congestion on chest X-ray or elevated natriuretic peptide.",
+    "management": "Adjust loop diuretic according to existing treatment, volume status and renal function; seek specialist advice if uncertain.",
+    "disposition": "ED for rest dyspnoea, hypoxia or instability; otherwise arrange same-day assessment and early renal function and electrolyte review after diuretic changes."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Bowel obstruction",
+    "features": "Colicky abdominal pain, vomiting, distension and failure to pass stool or flatus.",
+    "discriminator": "Distension and obstipation, particularly with previous abdominal surgery or a hernia.",
+    "tests": "Hospital abdominal CT and electrolytes.",
+    "expected": "Dilated bowel with a transition point on CT; dehydration or electrolyte abnormalities may be present.",
+    "management": "Keep nil by mouth, provide appropriate analgesia and arrange hospital fluid resuscitation and surgical assessment.",
+    "disposition": "Same-day ED transfer; call 000 for shock, severe continuous pain or marked deterioration."
+   },
+   {
+    "tier": "rare",
+    "condition": "Adrenal crisis",
+    "features": "Vomiting, profound weakness, abdominal pain and hypotension during illness or after interrupted steroid treatment.",
+    "discriminator": "Known adrenal insufficiency or prolonged glucocorticoid use with acute deterioration.",
+    "tests": "Electrolytes, glucose and cortisol if readily obtainable without delaying treatment.",
+    "expected": "Hyponatraemia, sometimes hyperkalaemia or hypoglycaemia; cortisol may be low.",
+    "management": "Give hydrocortisone 100 mg IV or IM immediately and arrange IV sodium chloride resuscitation as clinically appropriate.",
+    "disposition": "Call 000 for emergency hospital assessment; do not wait for test results."
+   },
+   {
+    "tier": "rare",
+    "condition": "Aortic dissection",
+    "features": "Abrupt severe chest, back or abdominal pain, sometimes with syncope or neurological symptoms.",
+    "discriminator": "Sudden maximal-at-onset pain with a new pulse deficit or blood pressure difference.",
+    "tests": "Hospital CT aortography when appropriate.",
+    "expected": "Aortic intimal flap or false lumen.",
+    "management": "Arrange monitored transfer and urgent hospital blood pressure and pain management.",
+    "disposition": "Call 000 and alert the receiving ED immediately."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pulmonary embolism",
+    "features": "Sudden dyspnoea, pleuritic chest pain, tachycardia or haemoptysis.",
+    "discriminator": "Unilateral leg swelling or recent surgery, immobility or previous venous thromboembolism increases suspicion.",
+    "tests": "Clinical probability assessment, D-dimer when appropriate and CT pulmonary angiography if indicated.",
+    "expected": "Pulmonary arterial filling defect on CT pulmonary angiography.",
+    "management": "Provide oxygen if hypoxic; hospital team assesses anticoagulation and reperfusion according to stability and bleeding risk.",
+    "disposition": "Urgent ED assessment; call 000 for severe dyspnoea, hypoxia, syncope or instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Stroke or transient ischaemic attack",
+    "features": "Sudden facial droop, unilateral weakness, speech disturbance or visual loss.",
+    "discriminator": "Abrupt focal neurological deficit; establish the last known well time.",
+    "tests": "Capillary glucose and urgent hospital brain imaging.",
+    "expected": "CT may show haemorrhage or ischaemic changes, but can initially be normal in ischaemic stroke.",
+    "management": "Activate the stroke pathway and correct hypoglycaemia if present; do not give aspirin before haemorrhage is excluded.",
+    "disposition": "Call 000 immediately, including when symptoms have resolved; notify the receiving ED."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anaphylaxis",
+    "features": "Rapid airway, breathing or circulatory symptoms after a likely exposure; skin signs may be absent.",
+    "discriminator": "Tongue swelling, persistent wheeze, collapse or hypotension after food, medicine or a sting.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Acute airway, breathing or circulatory compromise, with or without skin changes.",
+    "management": "Lay flat or position for breathing; give adrenaline 0.5 mg IM into the mid-outer thigh for an adult weighing at least 50 kg, repeating every 5 minutes if needed.",
+    "disposition": "Call 000; transfer to hospital for monitoring even if symptoms improve."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Meningococcal disease",
+    "features": "Rapidly progressive fever, severe illness, headache or a non-blanching rash.",
+    "discriminator": "Petechial or purpuric rash with systemic illness; rash may initially be absent.",
+    "tests": "Hospital blood cultures and meningococcal PCR; do not delay treatment or transfer.",
+    "expected": "Meningococcal culture or PCR positive.",
+    "management": "Give immediate parenteral antibiotics according to local meningococcal guidance when suspected, without delaying ambulance transfer; notify public health as required.",
+    "disposition": "Call 000 for emergency hospital management."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medicine adverse effect or interaction",
+    "features": "New bleeding, rash, sedation, vomiting or confusion after a medicine change.",
+    "discriminator": "A plausible temporal relationship, dose change or interacting medicine.",
+    "tests": "Medication reconciliation; targeted ECG, renal function, INR or drug level according to the agent.",
+    "expected": "Agent-specific abnormality, such as elevated INR with excessive warfarin effect.",
+    "management": "Withhold the suspected medicine when safe, assess interactions and seek toxicology advice for significant poisoning.",
+    "disposition": "ED for severe toxicity, bleeding, airway symptoms or altered consciousness; otherwise review within 24–48 hours and confirm the medication plan."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Anxiety or panic amplifying symptoms",
+    "features": "Episodes of fear with palpitations, breathlessness, tingling or a sense of impending doom.",
+    "discriminator": "A recurrent, recognisable pattern with symptoms peaking during intense fear; it does not exclude physical illness.",
+    "tests": "Clinical diagnosis – no routine investigations required after appropriate assessment for physical causes.",
+    "expected": "A history consistent with panic and no findings suggesting an alternative acute cause.",
+    "management": "Offer reassurance, a calm environment and breathing support; address identified triggers and arrange psychological care.",
+    "disposition": "Immediate crisis or ED assessment for suicidal intent or inability to stay safe; otherwise GP review within 1 week or sooner if worsening."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "adrenaline",
+    "dose": "0.5 mg of 1 mg/mL solution for an adult weighing at least 50 kg",
+    "route": "IM into the mid-outer thigh",
+    "frequency": "Repeat every 5 minutes if anaphylaxis persists",
+    "duration": "Until response or emergency care takes over",
+    "adverse": "Tremor, palpitations, anxiety",
+    "contraindications": "No absolute contraindication in anaphylaxis",
+    "monitoring": "Airway, breathing, pulse, blood pressure and response",
+    "source": "ASCIA Acute Management of Anaphylaxis Guidelines"
+   },
+   {
+    "drug": "salbutamol",
+    "dose": "4–12 puffs for an adult with acute asthma",
+    "route": "Inhaled via spacer",
+    "frequency": "Every 20 minutes during the first hour as needed",
+    "duration": "Initial acute treatment pending reassessment",
+    "adverse": "Tremor, tachycardia, hypokalaemia",
+    "contraindications": "Use caution with significant tachyarrhythmia; do not withhold necessary emergency treatment",
+    "monitoring": "Breathing, pulse, oxygen saturation and peak flow if feasible",
+    "source": "National Asthma Council Australia, Australian Asthma Handbook"
+   },
+   {
+    "drug": "hydrocortisone",
+    "dose": "100 mg for suspected adrenal crisis in an adult",
+    "route": "IV or IM",
+    "frequency": "Immediately as a single initial dose",
+    "duration": "Further dosing under hospital emergency guidance",
+    "adverse": "Hyperglycaemia, fluid retention",
+    "contraindications": "Do not withhold when adrenal crisis is suspected",
+    "monitoring": "Blood pressure, glucose, electrolytes and clinical response",
+    "source": "Therapeutic Guidelines: adrenal crisis management"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathing difficulty, airway swelling, collapse, new stroke symptoms, severe chest pain or major bleeding.",
+    "Call 000 for rapidly worsening illness with confusion, shock or a non-blanching rash.",
+    "Do not leave a person with immediate suicidal intent alone; arrange emergency help."
+   ],
+   "amber": [
+    "Seek same-day assessment for continued deterioration, reduced urine, inability to eat or drink, increasing pain or failure of treatment.",
+    "If the receiving service has not confirmed urgent review, contact the GP or service again rather than assuming the referral is an appointment."
+   ],
+   "green": [
+    "If stable enough to go home, agree on a specific review time, transport plan and after-hours contact.",
+    "Bring medicines, allergies, recent results and discharge information to the review."
+   ]
+  },
+  "pearls": [
+   "Assess ABCDE and vital signs before deciding that a routine referral is safe.",
+   "A normal early test does not exclude a time-critical diagnosis.",
+   "Call the receiving service directly for time-critical deterioration and hand over using ISBAR.",
+   "Document who will review pending results and confirm that the patient reached the receiving service."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Pulmonary embolism",
+    "clue": "New unexplained dyspnoea or pleuritic pain warrants urgent assessment; involve obstetric services."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Community-acquired pneumonia, Medicine adverse effect or interaction",
+    "clue": "New confusion or functional decline may be the presenting change; check vital signs and reconcile medicines."
+   },
+   {
+    "variant": "Infant",
+    "ddx": "Meningococcal disease",
+    "clue": "Poor feeding, lethargy or a non-blanching rash needs urgent assessment; fever of 38°C or higher in an infant under 3 months requires urgent hospital assessment."
+   }
+  ]
  }
 }

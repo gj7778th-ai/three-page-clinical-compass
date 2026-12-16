@@ -74,12 +74,25 @@ const KEYQ_RULES: [RegExp, string][] = [
   [/abdo|vomit|nause|stool|bowel|diarr|constip|swallow|jaundice|stomach|rectal|liver/i, "Gastrointestinal"],
   [/head|dizz|vertigo|vision|eye|ear|hear|numb|weak|seiz|tremor|speech|memory|smell|taste/i, "Neurology / senses"],
   [/back|neck|joint|knee|hip|shoulder|muscle|bone|ankle|wrist|foot|hand|limb|sprain/i, "Musculoskeletal"],
+  [/testic|scrot|penis|penile|vulv|vagin|genital|groin lump/i, "Genitourinary / reproductive"],
   [/rash|skin|itch|mole|lump|spot|blister|hair|nail|wound|ulcer/i, "Dermatology"],
   [/urin|pee|bladder|kidney|testic|penis|vagin|period|pregnan|pelvic|sti|discharge|breast|erect/i, "Genitourinary / reproductive"],
 ];
 /** Key system-level discriminating questions: question, possible positive answer, importance. */
-export function keyQuestions(title: string, category = ""): [string, string, string][] {
+const CHAPTER_KEYQ: [RegExp, string][] = [
+  [/psychiatr|mental|addiction/i, "Mental health"],
+  [/paediatr|older persons/i, "Paediatric / geriatric"],
+  [/cardiovascular/i, "Cardiovascular / emergency"],
+  [/respiratory/i, "Respiratory"],
+  [/digestive/i, "Gastrointestinal"],
+  [/nervous|eyes|ears, nose/i, "Neurology / senses"],
+  [/musculoskeletal|sports/i, "Musculoskeletal"],
+  [/^skin|parasites/i, "Dermatology"],
+  [/urogenital|men's health|women's health|gynaecology|sti/i, "Genitourinary / reproductive"],
+];
+/** Chapter name first, then title keywords (genital words outrank skin words). */
+export function keyQuestions(title: string, category = "", chapter = ""): [string, string, string][] {
   const s = `${title} ${category}`;
-  const g = KEYQ_RULES.find(([r]) => r.test(s))?.[1];
+  const g = CHAPTER_KEYQ.find(([r]) => r.test(chapter))?.[1] ?? KEYQ_RULES.find(([r]) => r.test(s))?.[1];
   return g ? D.keyQs[g] ?? [] : [];
 }

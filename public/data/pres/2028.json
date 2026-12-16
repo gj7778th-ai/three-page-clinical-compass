@@ -307,6 +307,22 @@
   {
    "group": "Language, sensory or cognitive barriers",
    "advice": "Arrange an accredited interpreter or communication support, allow extra time, use accessible materials and assess capacity for the specific decision. Avoid using children as interpreters."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Obtain the history from caregivers, including birth history, feeding, wet nappies and development, while observing the infant and caregiver interaction. Ask about fever, breathing difficulty, poor feeding or reduced responsiveness and arrange urgent assessment when indicated."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Ask about travel, service availability and access to phone or internet when planning assessment and follow-up. For telehealth, establish the patient's location and a plan for urgent in-person care if needed."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask the person how they prefer to communicate and offer accessible formats, extra time or a support person of their choice. Speak directly to the person, support their decision-making and do not assume symptoms are due to their disability."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person's affirmed name and pronouns, explain confidentiality and avoid assumptions about identity, partners or sexual practices. Ask only relevant questions about anatomy, sexual health and gender-affirming care in a respectful, non-judgemental way."
   }
  ],
  "patientEducation": [
@@ -590,6 +606,341 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy or possible pregnancy",
+   "ddx": "Ectopic pregnancy, Urinary tract infection",
+   "clue": "Ask about pregnancy possibility sensitively; offer a pregnancy test with consent when pain or bleeding makes it relevant.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Drug or iatrogenic adverse effect, Acute coronary syndrome",
+   "clue": "Reconcile medicines and compare symptoms and function with baseline; acute coronary syndrome can present atypically.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When did the problem start, and how has it changed?",
+    "answers": [
+     {
+      "answer": "Sudden onset or rapid deterioration",
+      "pointsTo": "Time-critical illness",
+      "why": "Requires immediate assessment before completing the history."
+     },
+     {
+      "answer": "Gradual or recurrent symptoms",
+      "pointsTo": "Broader presentation-specific differential",
+      "why": "The pattern helps prioritise hypotheses but does not exclude serious disease."
+     }
+    ]
+   },
+   {
+    "q": "Did the symptoms begin after a medicine was started, changed or stopped?",
+    "answers": [
+     {
+      "answer": "Yes, with a plausible time relationship",
+      "pointsTo": "Drug or iatrogenic adverse effect",
+      "why": "Reconcile medicines and consider a supervised change while investigating other causes."
+     }
+    ]
+   },
+   {
+    "q": "What else have you noticed with the main problem?",
+    "answers": [
+     {
+      "answer": "Thirst, frequent urination and weight loss",
+      "pointsTo": "Diabetes mellitus",
+      "why": "The combination warrants prompt glucose testing."
+     },
+     {
+      "answer": "Painful, frequent urination",
+      "pointsTo": "Urinary tract infection",
+      "why": "Local urinary symptoms support infection more than non-specific symptoms alone."
+     }
+    ]
+   },
+   {
+    "q": "What worries you most, and what were you hoping we could do today?",
+    "answers": [
+     {
+      "answer": "A particular diagnosis or an undisclosed concern",
+      "pointsTo": "Patient agenda",
+      "why": "Addresses the patient's priorities and may reveal information relevant to assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Clinical observations",
+    "why": "Assess stability when illness severity is uncertain.",
+    "positive": "Abnormal respiratory rate, blood pressure, oxygen saturation, temperature or mental state relative to context.",
+    "changes": "Escalate assessment or arrange emergency transfer according to severity; normal observations do not exclude serious illness."
+   },
+   {
+    "test": "ECG",
+    "why": "Suspected acute coronary syndrome with compatible symptoms.",
+    "positive": "New ischaemic changes, including ST elevation in a compatible presentation.",
+    "changes": "Arrange emergency assessment; a normal ECG does not exclude acute coronary syndrome."
+   },
+   {
+    "test": "Blood glucose or HbA1c",
+    "why": "Symptoms or risk factors suggest diabetes; use immediate glucose testing if acutely unwell.",
+    "positive": "HbA1c at least 48 mmol/mol (6.5%) in an appropriate setting.",
+    "changes": "Assess for acute metabolic illness and arrange diabetes care; confirm on a separate day if asymptomatic. HbA1c can be unreliable in pregnancy or altered red-cell turnover."
+   },
+   {
+    "test": "Full blood count",
+    "why": "Fatigue, breathlessness, bleeding or other findings suggest anaemia.",
+    "positive": "Haemoglobin below the laboratory reference interval.",
+    "changes": "Assess severity and investigate the cause, including bleeding when indicated."
+   },
+   {
+    "test": "Pregnancy test with consent",
+    "why": "Pregnancy is possible and abdominal pain, bleeding or another relevant presentation makes the result important.",
+    "positive": "Human chorionic gonadotrophin detected.",
+    "changes": "A positive test with pain or bleeding requires urgent assessment for ectopic pregnancy; instability requires emergency transfer."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Urinary tract infection",
+    "features": "Dysuria, urinary frequency and urgency; fever or flank pain suggests upper tract involvement.",
+    "discriminator": "New local urinary symptoms are more informative than bacteriuria or non-specific symptoms alone.",
+    "tests": "Urine culture when indicated, including suspected pyelonephritis or complicated infection.",
+    "expected": "Growth of a urinary pathogen consistent with the clinical picture.",
+    "management": "Treat symptomatic infection according to site, pregnancy status, severity and local guidance; review culture results.",
+    "disposition": "Urgent same-day assessment for fever or flank pain; ED if septic or unstable. Review if not improving or culture requires a treatment change."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pulmonary embolism",
+    "features": "Sudden breathlessness, pleuritic chest pain, haemoptysis or collapse.",
+    "discriminator": "Acute cardiopulmonary symptoms with venous thromboembolism risk factors increase suspicion.",
+    "tests": "Clinical probability assessment followed by indicated D-dimer or CT pulmonary angiography.",
+    "expected": "D-dimer above the applicable threshold or a pulmonary arterial filling defect on CT.",
+    "management": "Arrange urgent assessment and anticoagulation when indicated after bleeding risk is assessed.",
+    "disposition": "ED for suspected pulmonary embolism; call 000 for collapse or instability."
+   },
+   {
+    "tier": "rare",
+    "condition": "Primary adrenal insufficiency",
+    "features": "Persistent fatigue, weight loss, postural dizziness, nausea and possible hyperpigmentation.",
+    "discriminator": "Postural hypotension and hyperpigmentation with compatible symptoms suggest adrenal insufficiency.",
+    "tests": "Morning serum cortisol and, when indicated, endocrinology-directed ACTH stimulation testing.",
+    "expected": "Low cortisol with an inadequate cortisol response to ACTH stimulation.",
+    "management": "Suspected adrenal crisis requires emergency treatment and transfer; confirmed disease requires glucocorticoid replacement and specialist education.",
+    "disposition": "ED immediately for suspected crisis; urgent endocrinology assessment for a stable patient with suggestive findings."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute coronary syndrome",
+    "features": "Chest pressure or discomfort, possibly with sweating, nausea or breathlessness; symptoms can be atypical.",
+    "discriminator": "Ongoing or recurrent cardiac-type discomfort, particularly with associated autonomic symptoms.",
+    "tests": "ECG and serial troponin assessment in an appropriate acute-care pathway.",
+    "expected": "New ischaemic ECG changes or a rise or fall in troponin above the assay threshold.",
+    "management": "Activate emergency care and follow the acute coronary syndrome protocol; do not delay transfer for a complete history.",
+    "disposition": "Call 000 for ongoing suspected cardiac chest pain; ED assessment even if the initial ECG is normal."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis",
+    "features": "Suspected infection with acute deterioration, altered mental state, respiratory distress or poor perfusion.",
+    "discriminator": "Signs of acute organ dysfunction in a patient with suspected infection.",
+    "tests": "Clinical observations and hospital-directed lactate, blood cultures and source investigations.",
+    "expected": "Abnormal observations or elevated lactate may support severity; cultures may identify the pathogen.",
+    "management": "Urgent resuscitation and prompt antimicrobial treatment under a sepsis pathway; do not delay transfer for tests.",
+    "disposition": "Call 000 for rapid deterioration or instability; ED for suspected sepsis."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Ectopic pregnancy",
+    "features": "Early pregnancy with pelvic or abdominal pain, vaginal bleeding, shoulder-tip pain or syncope.",
+    "discriminator": "Pain or bleeding when pregnancy is possible, especially with haemodynamic compromise.",
+    "tests": "Pregnancy test with consent; urgent quantitative human chorionic gonadotrophin and transvaginal ultrasound.",
+    "expected": "Positive pregnancy test with an extrauterine gestational sac; an unlocated pregnancy requires follow-up and does not exclude ectopic pregnancy.",
+    "management": "Urgent gynaecological assessment; resuscitate and arrange emergency transfer if unstable.",
+    "disposition": "ED for suspected ectopic pregnancy; call 000 if unstable, collapsed or experiencing severe pain."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Depression",
+    "features": "Persistent low mood or loss of interest, sleep or appetite change and impaired function.",
+    "discriminator": "Mood or loss of interest is accompanied by a sustained change in function; physical symptoms still need assessment.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Clinical assessment establishes the symptom pattern, impact and safety needs.",
+    "management": "Discuss psychological treatment and supports; assess suicide risk directly when indicated.",
+    "disposition": "Arrange GP review within 1–2 weeks or sooner according to risk; immediate emergency assessment for imminent suicide risk."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Diabetes mellitus",
+    "features": "Thirst, polyuria, weight loss, fatigue or recurrent infections.",
+    "discriminator": "Polyuria and thirst with unexplained weight loss warrant prompt glucose testing.",
+    "tests": "Blood glucose or HbA1c, selected for the clinical context.",
+    "expected": "HbA1c at least 48 mmol/mol (6.5%) in an appropriate setting; confirm separately if asymptomatic.",
+    "management": "Assess for acute metabolic illness and arrange diabetes education and individualised treatment.",
+    "disposition": "Same-day assessment for symptomatic hyperglycaemia; ED for suspected diabetic ketoacidosis or hyperosmolar illness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Drug or iatrogenic adverse effect",
+    "features": "A new symptom following a medicine initiation, dose change, interaction or withdrawal.",
+    "discriminator": "A plausible temporal relationship and improvement after a supervised change support causation but do not prove it.",
+    "tests": "Clinical assessment and medicine reconciliation; targeted tests depend on the suspected agent and effect.",
+    "expected": "A compatible exposure and time course, with any agent-specific abnormality on targeted testing.",
+    "management": "Review all prescribed, non-prescribed and complementary medicines; adjust the suspected agent safely while considering alternative causes.",
+    "disposition": "Review promptly according to severity; ED for severe toxicity, anaphylaxis or serious withdrawal."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Anaemia",
+    "features": "Fatigue, exertional breathlessness, pallor or symptoms of blood loss.",
+    "discriminator": "A bleeding history or a pattern of deficiency helps direct investigation of the cause.",
+    "tests": "Full blood count, with cause-directed investigations.",
+    "expected": "Haemoglobin below the laboratory reference interval.",
+    "management": "Investigate and treat the cause; assess severity and haemodynamic status before selecting treatment.",
+    "disposition": "ED for significant ongoing bleeding, instability or severe symptoms; prompt GP review for stable anaemia and investigation of its cause."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Thyroid disease",
+    "features": "Weight or bowel-habit change, temperature intolerance, fatigue or palpitations.",
+    "discriminator": "A consistent cluster of heat intolerance and palpitations or cold intolerance and constipation prompts thyroid testing.",
+    "tests": "Thyroid-stimulating hormone, with free thyroid hormones as indicated.",
+    "expected": "Raised thyroid-stimulating hormone with low free thyroxine in primary hypothyroidism; suppressed thyroid-stimulating hormone with raised thyroid hormones in overt hyperthyroidism.",
+    "management": "Treat according to the confirmed thyroid disorder and clinical context.",
+    "disposition": "GP review when results are available; urgent specialist or ED assessment for severe systemic illness or significant arrhythmia."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Spinal dysfunction or radiculopathy",
+    "features": "Back or neck pain with radiating limb pain, sensory change or weakness.",
+    "discriminator": "Radiating symptoms and neurological findings in a consistent nerve-root distribution.",
+    "tests": "Clinical diagnosis – no routine investigations required for uncomplicated radiculopathy.",
+    "expected": "A concordant dermatomal sensory change, myotomal weakness or reflex change may be found.",
+    "management": "Encourage appropriate activity and provide individualised symptom relief and rehabilitation.",
+    "disposition": "GP review within 1–2 weeks or sooner if worsening; ED immediately for suspected cauda equina syndrome or rapidly progressive neurological deficit."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe breathing difficulty, ongoing cardiac-type chest pain, new stroke symptoms, shock or uncontrolled bleeding.",
+    "Call 000 for rapid deterioration with suspected sepsis or meningitis, or immediate danger from self-harm or violence.",
+    "Seek emergency assessment for severe abdominal pain or collapse when pregnancy is possible, or new bladder or bowel dysfunction with concerning spinal symptoms."
+   ],
+   "amber": [
+    "Seek same-day assessment for worsening symptoms, new confusion, inability to drink or pass urine, fever with flank pain, or symptomatic hyperglycaemia.",
+    "Contact the practice promptly if a result has not arrived as agreed or treatment is not tolerated."
+   ],
+   "green": [
+    "If stable, follow the agreed plan and review within 1–2 weeks, or sooner if advised.",
+    "At review, reconsider the diagnosis if symptoms persist, new features appear or the expected response does not occur."
+   ]
+  },
+  "pearls": [
+   "This is a diagnostic-reasoning sheet, not a single symptom presentation: select differentials and tests according to the actual complaint.",
+   "Use rapid pattern recognition, then deliberately reconsider serious alternatives and masquerades when the presentation is atypical or high-stakes.",
+   "A normal single observation or test does not by itself exclude serious disease.",
+   "Assign responsibility for tracking results and agree on a time-bound review."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy or possible pregnancy",
+    "ddx": "Ectopic pregnancy, Urinary tract infection",
+    "clue": "Ask about pregnancy possibility sensitively; offer a pregnancy test with consent when pain or bleeding makes it relevant."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Drug or iatrogenic adverse effect, Acute coronary syndrome",
+    "clue": "Reconcile medicines and compare symptoms and function with baseline; acute coronary syndrome can present atypically."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Opening narrative",
+    "q": "What has been happening, starting wherever makes sense to you?",
+    "why": "Lets the patient define the main problem in their own words."
+   },
+   {
+    "area": "Agenda",
+    "q": "What are all the things you hoped to discuss today, and which feels most important?",
+    "why": "Prioritises urgent concerns and identifies issues needing another visit."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did this begin, did it start suddenly or gradually, and is it getting better, worse or recurring?",
+    "why": "Establishes chronology and urgency."
+   },
+   {
+    "area": "Character and location",
+    "q": "What does the problem feel like, where is it, and does it spread anywhere?",
+    "why": "Clarifies the symptom and helps localise disease."
+   },
+   {
+    "area": "Timing",
+    "q": "Is it constant or episodic, how long does each episode last, and is there a pattern?",
+    "why": "Tests competing diagnostic hypotheses."
+   },
+   {
+    "area": "Triggers and relief",
+    "q": "What brings it on or helps, including activity, position, meals or treatments you have tried?",
+    "why": "Identifies discriminating triggers and treatment response."
+   },
+   {
+    "area": "Associated symptoms",
+    "q": "What else happens with it, such as fever, weight change, breathlessness, bowel or urinary changes?",
+    "why": "Identifies focal or systemic clues to guide examination and tests."
+   },
+   {
+    "area": "Immediate red flags",
+    "q": "Have you had collapse, severe breathing difficulty, chest pressure, new weakness, major bleeding or rapid deterioration?",
+    "why": "Identifies symptoms requiring urgent assessment."
+   },
+   {
+    "area": "Impact and baseline",
+    "q": "How does this compare with your usual health, and what can you no longer do at home, work or school?",
+    "why": "Assesses severity and functional change."
+   },
+   {
+    "area": "Medicines and substances",
+    "q": "What prescribed medicines, non-prescribed products, supplements, alcohol or other drugs do you use, and has anything recently changed or stopped?",
+    "why": "Identifies adverse effects, interactions and withdrawal."
+   },
+   {
+    "area": "Background and exposures",
+    "q": "What past illnesses or operations, family conditions, work activities, travel or other exposures might be relevant?",
+    "why": "Changes the prior probability of specific causes."
+   },
+   {
+    "area": "Reproductive context",
+    "q": "When relevant, could you be pregnant, and have you noticed pelvic pain or vaginal bleeding?",
+    "why": "Identifies the need for consent-based pregnancy testing and urgent ectopic assessment."
+   },
+   {
+    "area": "Ideas, concerns and expectations",
+    "q": "What do you think might be happening, what worries you most, and what were you hoping we could do?",
+    "why": "Elicits the patient's explanatory model and priorities."
+   },
+   {
+    "area": "Safety and psychosocial context",
+    "q": "If it is okay to ask privately, do you feel safe at home and in your relationships, and is anything making it hard to manage?",
+    "why": "Identifies safety concerns and practical barriers without assuming a psychological cause."
+   },
+   {
+    "area": "Closing and shared plan",
+    "q": "What have we missed, and could you tell me in your own words what you will do if things worsen?",
+    "why": "Checks the hidden agenda, understanding and safety-net plan."
+   }
+  ]
+ }
 }

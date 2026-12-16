@@ -14,13 +14,21 @@ export interface Presentation {
   activatedModules?: PresentationModule[];
   clinicalEmergency?: boolean;
   professionalSections?: { title: string; items: string[] }[];
+  /** Structured mental health opening; the previous consultation remains a reading addition. */
+  mentalHealthAssessment?: {
+    category: "A" | "B";
+    introduction: string;
+    sections: { title: string; items: string[] }[];
+    mentalState: { domain: string; assess: string; interpretation: string }[];
+  };
+  additionSheet?: Presentation;
   completionChecklist?: string[];
   subtitle: string;
   objectives: string[];
   triage: { abcde: { letter: string; label: string; detail: string }[]; call000: string[] };
   history: { mnemonic: string; items: { letter: string; label: string; question: string }[] };
   riskFactors: { group: string; detail: string }[];
-  examination: { area: string; detail: string }[];
+  examination: { area: string; detail: string; findingIndex?: number }[];
   investigations: { test: string; detail: string; positive?: string }[];
   riskTool: { name: string; columns: string[]; rows: string[][]; actions: { band: string; action: string }[] };
   pathway: string[];
@@ -41,17 +49,17 @@ export interface Presentation {
   /** High-yield closing questions (biggest change, worry, why today...). */
   closingQuestions?: string[];
   /** Differentials by presentation variant (new/acute, chronic, recurrent, red flags, child, older/frail). */
-  variantDdx?: { variant: string; ddx: string; clue: string }[];
+  variantDdx?: { variant: string; ddx: string; clue: string; kind?: "age-sex" }[];
   /** Optional description mnemonics (e.g. PMSPETAL for rashes): [letter, label, detail]. */
   lesionMnemonics?: { name: string; items: [string, string, string][] }[];
   /** Cascading discriminating history: cause → key question → positive answer → next probe. */
   discriminators?: { cause: string; question: string; positive: string; followUp: string }[];
   positiveFindings?: {
     /** sn/sp/lr = diagnostic accuracy of that sign: sensitivity, specificity, likelihood ratio. */
-    exam: { sign: string; suggests: string; sn?: string; sp?: string; lr?: string }[];
+    exam: { sign: string; suggests: string; sn?: string; sp?: string; lr?: string; source?: string; context?: string }[];
     ecg: { finding: string; suggests: string }[];
     bloods: { test: string; result: string; suggests: string }[];
-    imaging?: { modality: string; finding: string; suggests: string; sn?: string; sp?: string; lr?: string }[];
+    imaging?: { modality: string; finding: string; suggests: string; sn?: string; sp?: string; lr?: string; source?: string; context?: string }[];
   };
   /** Keys from ECG_PATTERNS; "normal" is always shown first. */
   ecgPatterns?: string[];

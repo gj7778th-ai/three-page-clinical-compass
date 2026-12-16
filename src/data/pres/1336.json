@@ -553,6 +553,26 @@
   {
    "group": "Older donors",
    "advice": "Higher rates of hypertension, cardiovascular disease, and reduced eGFR make selection stricter; anaesthetic and recovery risks are greater."
+  },
+  {
+   "group": "Children",
+   "advice": "Living organ donation by a child is subject to stringent legal and ethical restrictions that vary by jurisdiction. Seek specialist transplant, legal and ethics advice, and assess the child’s assent and protection from family pressure."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use an accredited interpreter rather than family members when discussing risks and consent. Check eligibility for transplant assessment and ongoing care, and address language or financial barriers to follow-up."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Discuss travel, accommodation, time away from work and family, and access to post-donation care. Coordinate local GP follow-up with the transplant team and use telehealth where appropriate."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and reasonable adjustments for assessment and follow-up. Assess decision-making capacity for this decision without assuming incapacity, and offer support for independent, voluntary consent."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and recognise chosen family and support people. Discuss any implications for gender-affirming treatment or future fertility where relevant, without making assumptions based on identity."
   }
  ],
  "differentials": {
@@ -638,5 +658,378 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy or future pregnancy planning",
+   "ddx": "Gestational hypertension or pre-eclampsia after kidney donation",
+   "clue": "Defer donation during pregnancy; arrange preconception counselling and tell maternity clinicians about prior kidney donation.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Related donor with a family history of kidney disease",
+   "ddx": "Alport syndrome, Chronic kidney disease or reduced renal reserve",
+   "clue": "Ask about familial kidney failure, haematuria and hearing loss; involve transplant nephrology and genetics.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Chronic kidney disease or reduced renal reserve",
+   "clue": "Assess baseline kidney function, BP, comorbidity and operative fitness rather than excluding on age alone.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which organ are you considering donating, and have you already had surgery?",
+    "answers": [
+     {
+      "answer": "Kidney; assessment only",
+      "pointsTo": "Baseline renal disease and future kidney risk",
+      "why": "A kidney donor will have reduced renal reserve."
+     },
+     {
+      "answer": "Liver; assessment only",
+      "pointsTo": "Liver disease and operative risk",
+      "why": "Hepatic function and biliary anatomy affect suitability."
+     },
+     {
+      "answer": "Already donated",
+      "pointsTo": "Recovery or postoperative complication",
+      "why": "New symptoms require assessment against the operation and time course."
+     }
+    ]
+   },
+   {
+    "q": "Can you decline or stop the assessment without pressure or consequences?",
+    "answers": [
+     {
+      "answer": "No, or I am unsure",
+      "pointsTo": "Coercion or compromised consent",
+      "why": "Donation must be voluntary; assessment should occur privately."
+     }
+    ]
+   },
+   {
+    "q": "Do you plan a pregnancy, or have you had high blood pressure or pre-eclampsia in pregnancy?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Pregnancy planning and future hypertensive pregnancy risk",
+      "why": "Kidney donation may increase the risk of gestational hypertension or pre-eclampsia."
+     }
+    ]
+   },
+   {
+    "q": "Since surgery, have you developed breathlessness, chest pain, jaundice, fever or worsening abdominal pain?",
+    "answers": [
+     {
+      "answer": "Sudden breathlessness, chest pain or collapse",
+      "pointsTo": "Pulmonary embolism or another acute complication",
+      "why": "Postoperative thromboembolism can be life-threatening."
+     },
+     {
+      "answer": "Jaundice, fever or increasing abdominal pain after liver donation",
+      "pointsTo": "Bile leak or another hepatobiliary complication",
+      "why": "These symptoms need urgent transplant-team assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Repeated blood pressure, serum creatinine/eGFR, urinalysis and urine ACR",
+    "why": "Assess kidney donor baseline and investigate possible renal disease.",
+    "positive": "Persistently elevated BP, reduced eGFR, albuminuria or haematuria.",
+    "changes": "Investigate and refer to the donor nephrologist before determining suitability."
+   },
+   {
+    "test": "Liver biochemistry, bilirubin and INR",
+    "why": "Assess potential liver disease and postoperative hepatic or biliary complications.",
+    "positive": "Elevated liver enzymes or bilirubin, or prolonged INR.",
+    "changes": "Discuss abnormal results with the transplant team; urgent assessment if jaundiced or unwell."
+   },
+   {
+    "test": "Hepatitis B and C serology",
+    "why": "Identify infection requiring donor-specific assessment.",
+    "positive": "Hepatitis B surface antigen or hepatitis C antibody positivity; confirm active infection with appropriate viral testing.",
+    "changes": "Refer to the transplant team and hepatology for confirmation, treatment and suitability assessment."
+   },
+   {
+    "test": "Full blood count and coagulation studies when indicated",
+    "why": "Investigate anaemia, thrombocytopenia or a bleeding history before surgery.",
+    "positive": "Low haemoglobin or platelets, or prolonged coagulation times.",
+    "changes": "Investigate the cause and discuss surgical timing with the transplant team."
+   },
+   {
+    "test": "Private psychosocial and capacity assessment",
+    "why": "Assess voluntariness, understanding, mental health and practical support.",
+    "positive": "Threats, inducement, inability to describe the decision or inadequate recovery support.",
+    "changes": "Pause the donation pathway and arrange independent donor advocacy, social work or mental health assessment as appropriate."
+   },
+   {
+    "test": "CT pulmonary angiography or other ED-directed imaging",
+    "why": "Investigate suspected postoperative pulmonary embolism in an acute-care setting.",
+    "positive": "Pulmonary arterial filling defect on CT pulmonary angiography.",
+    "changes": "Urgent hospital treatment and assessment for anticoagulation, balancing postoperative bleeding risk."
+   },
+   {
+    "test": "Transplant-directed abdominal imaging after liver donation",
+    "why": "Investigate suspected bile leak or collection.",
+    "positive": "Fluid collection or demonstrated bile leak on appropriate imaging.",
+    "changes": "Urgent surgical review; drainage or biliary intervention may be required."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Normal anxiety about surgery or altruistic stress",
+    "features": "Fear of anaesthesia, pain or harm to health while otherwise able to understand and deliberate.",
+    "discriminator": "Concern is linked to the donation decision and does not itself establish a mental disorder.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Anxiety is expressed in relation to donation without evidence of an acute mental health crisis.",
+    "management": "Give balanced organ-specific information, allow time to decide and offer independent donor counselling.",
+    "disposition": "GP review within 2–4 weeks or sooner if distress worsens; involve the transplant coordinator."
+   },
+   {
+    "tier": "common",
+    "condition": "Chronic kidney disease or reduced renal reserve",
+    "features": "Known reduced eGFR, persistent albuminuria or haematuria, hypertension or a family history of kidney failure.",
+    "discriminator": "Persistent objective kidney abnormalities increase concern about kidney donation.",
+    "tests": "Repeat BP, creatinine/eGFR, urine ACR and urinalysis.",
+    "expected": "Reduced eGFR, persistent albuminuria or haematuria, or elevated BP.",
+    "management": "Avoid unadvised NSAIDs and investigate reversible or progressive causes; do not determine donor suitability on a single result.",
+    "disposition": "Refer to the transplant nephrologist before proceeding; GP review results within 1–2 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Metabolic dysfunction-associated steatotic liver disease",
+    "features": "Metabolic risk factors or previously identified fatty liver, sometimes with elevated ALT.",
+    "discriminator": "Hepatic steatosis may reduce the safety of liver donation even when symptoms are absent.",
+    "tests": "Liver biochemistry and transplant-directed liver imaging.",
+    "expected": "Steatosis on imaging, with or without elevated ALT.",
+    "management": "Address metabolic risks and alcohol intake; the transplant team assesses steatosis and donor suitability.",
+    "disposition": "Refer to the liver transplant team or hepatologist; GP review results within 2–4 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Obstructive sleep apnoea",
+    "features": "Loud snoring, witnessed apnoeas and daytime sleepiness.",
+    "discriminator": "Sleep-disordered breathing increases anaesthetic and opioid-related respiratory risk.",
+    "tests": "Sleep study when clinically indicated.",
+    "expected": "Obstructive respiratory events during sleep.",
+    "management": "Optimise existing treatment and alert the anaesthetist; minimise sedating medicines as advised by the perioperative team.",
+    "disposition": "Refer for anaesthetic and, if indicated, sleep specialist review before surgery."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Chronic viral hepatitis",
+    "features": "Prior hepatitis diagnosis, exposure risks or unexplained abnormal liver tests.",
+    "discriminator": "Active viral infection requires organ-specific and recipient-specific transplant assessment.",
+    "tests": "Hepatitis B and C serology, with viral nucleic acid testing when indicated.",
+    "expected": "Positive hepatitis B surface antigen or detectable hepatitis C RNA in active infection.",
+    "management": "Arrange specialist assessment and treatment where indicated; do not assume all positive screening results represent active infection.",
+    "disposition": "Refer to hepatology and the transplant team before donation."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Gestational hypertension or pre-eclampsia after kidney donation",
+    "features": "New hypertension during pregnancy, sometimes with proteinuria, headache or visual disturbance.",
+    "discriminator": "Future pregnancy remains possible after kidney donation, but hypertensive pregnancy risk may be increased.",
+    "tests": "Blood pressure and urine protein assessment during pregnancy.",
+    "expected": "New hypertension, with proteinuria or other maternal organ involvement in pre-eclampsia.",
+    "management": "Offer preconception counselling and inform maternity clinicians of prior kidney donation; manage suspected pre-eclampsia through obstetric care.",
+    "disposition": "Refer for obstetric assessment; severe headache, visual symptoms or severe hypertension requires urgent maternity or ED assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Substance use disorder",
+    "features": "Loss of control over use, withdrawal, or continued use despite harm affecting assessment or recovery.",
+    "discriminator": "The pattern and consequences of use matter more than disclosure of use alone.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A clinically assessed pattern of impaired control or substance-related harm.",
+    "management": "Offer non-judgemental treatment and withdrawal planning; involve addiction and donor psychosocial services.",
+    "disposition": "GP review within 1–2 weeks and transplant-team review before proceeding; urgent care for severe withdrawal or overdose."
+   },
+   {
+    "tier": "rare",
+    "condition": "Alport syndrome",
+    "features": "Family history of kidney failure, haematuria, hearing loss or known familial Alport syndrome.",
+    "discriminator": "A related donor may carry the familial condition despite feeling well.",
+    "tests": "Urinalysis and transplant-directed genetic assessment.",
+    "expected": "Haematuria and, where identified, a relevant familial pathogenic variant.",
+    "management": "Do not proceed on family history alone; arrange genetic counselling and specialist assessment.",
+    "disposition": "Refer to transplant nephrology and clinical genetics before donation."
+   },
+   {
+    "tier": "rare",
+    "condition": "Unrecognised malignancy",
+    "features": "Unexplained weight loss, bleeding, a new lump or an abnormal donor-screening result.",
+    "discriminator": "An undiagnosed cancer may affect donor safety and, in some circumstances, transmission risk.",
+    "tests": "Investigations directed by the finding, including appropriate imaging or biopsy.",
+    "expected": "A suspicious lesion or malignant cells on tissue examination.",
+    "management": "Pause donor assessment while the abnormality is investigated; management depends on cancer type and stage.",
+    "disposition": "Urgent referral according to the suspected cancer pathway and notify the transplant team."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Postoperative pulmonary embolism",
+    "features": "New breathlessness, pleuritic chest pain, haemoptysis, syncope or unilateral leg swelling after surgery.",
+    "discriminator": "Sudden respiratory or circulatory deterioration after donation is an emergency.",
+    "tests": "ED-directed CT pulmonary angiography or other appropriate imaging.",
+    "expected": "Pulmonary arterial filling defect on CT pulmonary angiography.",
+    "management": "Call 000 for severe symptoms or collapse; hospital team assesses anticoagulation against postoperative bleeding risk.",
+    "disposition": "Immediate ED assessment; ambulance for severe breathlessness, chest pain, collapse or instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Coercion or compromised consent",
+    "features": "Threats, pressure, promised payment, fear of family consequences or inability to decline privately.",
+    "discriminator": "A decision is not voluntary if the person cannot safely refuse or withdraw.",
+    "tests": "Clinical assessment – no routine investigations required.",
+    "expected": "Private discussion identifies pressure, inducement or inability to choose freely.",
+    "management": "Pause the pathway; offer confidential contact with the transplant team, independent donor advocate and social worker. Use an accredited interpreter when needed.",
+    "disposition": "Prompt private transplant-team review; call 000 if immediate violence or other danger is present."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Bile leak after liver donation",
+    "features": "Increasing abdominal pain, fever, jaundice or persistent bilious drain output after hepatectomy.",
+    "discriminator": "Worsening pain or jaundice should not be attributed to routine recovery.",
+    "tests": "Liver biochemistry and transplant-directed abdominal imaging.",
+    "expected": "Elevated bilirubin or liver enzymes, a collection, or demonstrated bile leak.",
+    "management": "Contact the transplant surgical team urgently; drainage or biliary intervention may be needed.",
+    "disposition": "Same-day transplant surgical or ED assessment; call 000 if severe pain, collapse or sepsis features."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "500 mg to 1 g; maximum 4 g in 24 hours for an adult",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as required",
+    "duration": "Short term as directed by the transplant team",
+    "adverse": "Hepatotoxicity in overdose.",
+    "contraindications": "Severe liver failure without specialist advice; check suitability and dose after liver surgery.",
+    "monitoring": "Pain relief and total paracetamol from all products; lower dosing may be needed with low body weight or liver disease.",
+    "source": "Therapeutic Guidelines: Analgesia"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe breathlessness, chest pain, haemoptysis, heavy bleeding, severe abdominal pain with instability, or reduced consciousness after donation.",
+    "Seek immediate emergency help for suicidal intent or immediate danger from another person."
+   ],
+   "amber": [
+    "Contact the transplant team or attend ED the same day for fever, jaundice, worsening abdominal pain, wound discharge, markedly reduced urine output or persistent vomiting.",
+    "Seek prompt private review if pressured to donate or if you feel unable to withdraw."
+   ],
+   "green": [
+    "Arrange GP and transplant-team follow-up to discuss results, recovery, practical support and any change in your decision.",
+    "After kidney donation, arrange lifelong kidney health surveillance with BP, kidney function and urine testing as directed.",
+    "Avoid unadvised NSAIDs after kidney donation; check all medicines and supplements with the transplant team."
+   ]
+  },
+  "pearls": [
+   "A potential donor can decline or withdraw; the donor’s safety and voluntary consent are independent of the recipient’s needs.",
+   "Kidney and liver donation have different immediate and long-term risks; individual estimates come from the transplant team.",
+   "Discuss other sheet concerns—including stones, cardiovascular disease, anaemia or coagulopathy, autoimmune disease, severe mental illness and uncommon liver disorders—during the organ-specific assessment.",
+   "After liver donation, worsening pain or jaundice is not routine recovery until assessed."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy or future pregnancy planning",
+    "ddx": "Gestational hypertension or pre-eclampsia after kidney donation",
+    "clue": "Defer donation during pregnancy; arrange preconception counselling and tell maternity clinicians about prior kidney donation."
+   },
+   {
+    "variant": "Related donor with a family history of kidney disease",
+    "ddx": "Alport syndrome, Chronic kidney disease or reduced renal reserve",
+    "clue": "Ask about familial kidney failure, haematuria and hearing loss; involve transplant nephrology and genetics."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Chronic kidney disease or reduced renal reserve",
+    "clue": "Assess baseline kidney function, BP, comorbidity and operative fitness rather than excluding on age alone."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Donation context",
+    "q": "Which organ would you donate, for whom, and where are you in the assessment or recovery process?",
+    "why": "Determines the organ-specific pathway and whether postoperative complications are relevant."
+   },
+   {
+    "area": "Concerns and understanding",
+    "q": "What have you been told about short- and long-term risks, and what worries you most?",
+    "why": "Identifies knowledge gaps and priorities for counselling."
+   },
+   {
+    "area": "Voluntariness",
+    "q": "When speaking privately, do you feel free to say no or withdraw? Has anyone threatened you or offered payment or other benefits?",
+    "why": "Identifies coercion or inducement."
+   },
+   {
+    "area": "Kidney history",
+    "q": "Have you had high blood pressure, abnormal kidney tests, blood or protein in urine, stones or recurrent urinary infections?",
+    "why": "Identifies kidney disease and risks relevant to nephrectomy."
+   },
+   {
+    "area": "Family history",
+    "q": "Has a relative had kidney failure, a hereditary kidney condition, hearing loss with kidney disease, or unexplained early dialysis?",
+    "why": "A related donor may share an inherited disorder."
+   },
+   {
+    "area": "Liver history and exposures",
+    "q": "Have you had jaundice, hepatitis, fatty liver or abnormal liver tests? What alcohol do you drink, and have you had hepatitis exposures?",
+    "why": "Identifies hepatic disease and viral risks relevant to liver donation."
+   },
+   {
+    "area": "Metabolic and systemic disease",
+    "q": "Have you had diabetes, autoimmune disease, unexplained swelling or a history of cancer?",
+    "why": "These conditions can alter donor safety and specialist assessment."
+   },
+   {
+    "area": "Cardiorespiratory fitness",
+    "q": "Can you climb stairs without chest pain or unusual breathlessness? Do you snore loudly or stop breathing during sleep?",
+    "why": "Screens for cardiac, respiratory and sleep-related anaesthetic risks."
+   },
+   {
+    "area": "Surgery, bleeding and clots",
+    "q": "Have you had abdominal surgery, anaesthetic problems, unusual bleeding, anaemia, a blood clot or a family clotting disorder?",
+    "why": "Identifies operative, bleeding and thrombosis risks."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "What prescribed medicines, painkillers, supplements and recreational drugs do you use? Do you smoke or vape?",
+    "why": "Identifies nephrotoxic, bleeding, sedation and perioperative risks."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Are you pregnant or planning pregnancy, and have you had high blood pressure, pre-eclampsia or diabetes in a previous pregnancy?",
+    "why": "Guides timing, renal risk assessment and obstetric counselling."
+   },
+   {
+    "area": "Mental health",
+    "q": "How are you coping, and have anxiety, depression, substance use or thoughts of self-harm affected your decision or daily life?",
+    "why": "Identifies support needs and urgent safety concerns without assuming incapacity."
+   },
+   {
+    "area": "Practical impact",
+    "q": "Who can help after surgery, and can you manage travel, leave, finances, caregiving and follow-up appointments?",
+    "why": "Identifies barriers to safe recovery and access to support."
+   },
+   {
+    "area": "Postoperative course",
+    "q": "If you have donated, when did symptoms start and are pain, wound changes, fever, jaundice, urine output, breathing or mobility improving or worsening?",
+    "why": "Distinguishes expected recovery from complications needing urgent assessment."
+   }
+  ]
  }
 }

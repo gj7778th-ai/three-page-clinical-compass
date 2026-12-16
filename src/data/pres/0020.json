@@ -427,6 +427,34 @@
   {
    "group": "Post-menopausal",
    "advice": "Genitourinary Syndrome of Menopause (GSM) is a common cause of frequency; consider topical oestrogen."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Urinary frequency may be difficult to recognise; consider UTI in an infant with fever, poor feeding or irritability and obtain an appropriate urine sample. A temperature of 38°C or higher in an infant under 3 months requires urgent hospital assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Ask confidentially about thirst, weight loss, sexual activity, contraception and pregnancy possibility. Suspected type 1 diabetes with vomiting, abdominal pain or drowsiness requires urgent assessment for diabetic ketoacidosis."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe, non-judgemental care and, where available, involve an Aboriginal and Torres Strait Islander health worker with the patient's consent. Consider diabetes and barriers to urine testing or follow-up without making assumptions about the individual."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter rather than relying on family members, particularly for sexual or reproductive history. Explain urine tests and arrange a clear follow-up plan in the patient's preferred language."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Plan urine collection, transport and result follow-up around local pathology access. Arrange timely transfer when there are signs of sepsis, urinary obstruction or diabetic ketoacidosis, or fever in an infant under 3 months."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt communication and examination to the person's needs, seek their consent directly where possible, and involve a supporter if they wish. Consider neurogenic bladder, constipation, catheter complications and difficulty accessing a toilet; do not routinely treat asymptomatic bacteriuria in catheter users."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask respectfully about relevant anatomy, sexual practices and pregnancy possibility rather than making assumptions based on identity. Offer STI testing according to reported exposures and use the patient's preferred name and pronouns."
   }
  ],
  "patientEducation": [
@@ -788,5 +816,447 @@
   "What are you worried this might be?",
   "Have you had fever or shaking chills, pain in your side or back, vomiting, visible blood, or difficulty passing any urine? Any new leg weakness, numbness around your bottom or loss of bowel control?",
   "How much is this affecting your sleep and daily life, and what would you most like help with today?"
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the change start, and has it been sudden, gradual, constant or intermittent?",
+    "why": "Distinguishes acute illness from chronic symptoms."
+   },
+   {
+    "area": "Volume",
+    "q": "Are you passing small amounts frequently or much larger amounts overall?",
+    "why": "Distinguishes frequency from possible polyuria."
+   },
+   {
+    "area": "Day and night",
+    "q": "How often do you void by day and night, and does the need to urinate wake you?",
+    "why": "Characterises nocturia and sleep-related waking."
+   },
+   {
+    "area": "Thirst and systemic symptoms",
+    "q": "Are you unusually thirsty, losing weight, tired, vomiting or drinking more than usual?",
+    "why": "Identifies hyperglycaemia and possible acute metabolic illness."
+   },
+   {
+    "area": "Infection",
+    "q": "Is there burning, lower abdominal pain, fever, rigors, vomiting or pain in your side?",
+    "why": "Distinguishes lower urinary symptoms from possible upper-tract infection."
+   },
+   {
+    "area": "Urgency and leakage",
+    "q": "Is there a sudden urge that is hard to defer? Do you leak before reaching the toilet or when coughing?",
+    "why": "Distinguishes urgency from stress-associated leakage."
+   },
+   {
+    "area": "Emptying",
+    "q": "Is your stream weak or stop–start? Do you strain, dribble or feel incompletely empty?",
+    "why": "Suggests impaired emptying or outlet obstruction."
+   },
+   {
+    "area": "Retention",
+    "q": "Have you been unable to pass urine despite feeling a painful or full bladder?",
+    "why": "Identifies acute urinary retention."
+   },
+   {
+    "area": "Haematuria and stones",
+    "q": "Have you seen pink, red or brown urine, even once? Were there clots or waves of flank pain?",
+    "why": "Identifies haematuria requiring investigation and possible stones."
+   },
+   {
+    "area": "Neurological symptoms",
+    "q": "Any new severe back pain, leg weakness, saddle numbness or change in bowel control?",
+    "why": "Screens for cauda equina syndrome."
+   },
+   {
+    "area": "Genital and reproductive history",
+    "q": "Could you be pregnant? Any discharge, vaginal dryness, painful sex, new partners or STI exposure?",
+    "why": "Identifies pregnancy, urethritis and genital causes."
+   },
+   {
+    "area": "Fluids and medicines",
+    "q": "What and how much do you drink, including caffeine and alcohol? Any changes to diuretics, SGLT2 inhibitors, lithium or other medicines?",
+    "why": "Identifies potentially reversible contributors."
+   },
+   {
+    "area": "Sleep and fluid redistribution",
+    "q": "Do you have swollen ankles, breathlessness, loud snoring or daytime sleepiness?",
+    "why": "Assesses contributors to nocturnal urine production and disrupted sleep."
+   },
+   {
+    "area": "Impact and background",
+    "q": "How does this affect sleep, work and daily activities? Have you had UTIs, stones, prostate problems, pelvic surgery or radiation?",
+    "why": "Establishes impact and relevant risk factors."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Are the voids small and frequent, or is the total volume large?",
+    "answers": [
+     {
+      "answer": "Small amounts with urgency",
+      "pointsTo": "Bladder storage symptoms",
+      "why": "Consider overactive bladder, infection or incomplete emptying."
+     },
+     {
+      "answer": "Large volumes with thirst",
+      "pointsTo": "Polyuria",
+      "why": "Check glucose and consider fluid intake, medicines and impaired urine concentration."
+     }
+    ]
+   },
+   {
+    "q": "Is there burning or fever?",
+    "answers": [
+     {
+      "answer": "Burning and frequency without systemic illness",
+      "pointsTo": "Cystitis",
+      "why": "Typical lower urinary tract symptoms support infection."
+     },
+     {
+      "answer": "Fever, rigors or loin pain",
+      "pointsTo": "Possible pyelonephritis",
+      "why": "Requires prompt assessment for upper-tract infection or sepsis."
+     }
+    ]
+   },
+   {
+    "q": "Is the stream weak, or does the bladder still feel full?",
+    "answers": [
+     {
+      "answer": "Weak stream and hesitancy",
+      "pointsTo": "Impaired bladder emptying",
+      "why": "Assess for obstruction and consider post-void residual measurement."
+     },
+     {
+      "answer": "Unable to void with a painful full bladder",
+      "pointsTo": "Acute urinary retention",
+      "why": "Requires immediate emergency assessment and bladder drainage."
+     }
+    ]
+   },
+   {
+    "q": "Have you seen blood in your urine?",
+    "answers": [
+     {
+      "answer": "Visible blood, even if painless or resolved",
+      "pointsTo": "Haematuria requiring investigation",
+      "why": "Malignancy and other urinary tract causes must be considered."
+     }
+    ]
+   },
+   {
+    "q": "Is there pain related to bladder filling?",
+    "answers": [
+     {
+      "answer": "Pain increases with filling and improves after voiding",
+      "pointsTo": "Possible bladder pain syndrome",
+      "why": "This pattern differs from urgency alone and warrants assessment for other causes."
+     }
+    ]
+   },
+   {
+    "q": "Are there vaginal symptoms or genital discharge?",
+    "answers": [
+     {
+      "answer": "Postmenopausal dryness and painful sex",
+      "pointsTo": "Genitourinary syndrome of menopause",
+      "why": "Oestrogen deficiency can cause genital and urinary symptoms."
+     },
+     {
+      "answer": "Discharge or relevant sexual exposure",
+      "pointsTo": "Possible urethritis",
+      "why": "Offer STI testing based on anatomy and exposure."
+     }
+    ]
+   },
+   {
+    "q": "Are overnight voids large?",
+    "answers": [
+     {
+      "answer": "Yes, particularly with ankle swelling or snoring",
+      "pointsTo": "Possible nocturnal polyuria",
+      "why": "A diary and assessment for fluid redistribution or sleep apnoea can clarify the cause."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Urine dipstick",
+    "why": "Look for glucose, blood and findings supporting infection.",
+    "positive": "Glycosuria, blood, nitrites or leukocytes.",
+    "changes": "Directs glucose testing, culture or haematuria work-up; dipstick alone does not establish or exclude every cause."
+   },
+   {
+    "test": "Capillary or plasma glucose and ketones when indicated",
+    "why": "Assess promptly for symptomatic hyperglycaemia and ketoacidosis.",
+    "positive": "High glucose or raised ketones; ketoacidosis can occur without marked hyperglycaemia, especially with SGLT2 inhibitors.",
+    "changes": "Suspected DKA or severe illness requires emergency assessment without waiting for HbA1c."
+   },
+   {
+    "test": "HbA1c or fasting plasma glucose",
+    "why": "Investigate possible diabetes in a clinically stable patient.",
+    "positive": "HbA1c or fasting glucose in the diabetic range.",
+    "changes": "Confirm according to the clinical context and arrange diabetes care."
+   },
+   {
+    "test": "Urine microscopy, culture and susceptibility",
+    "why": "Assess suspected infection, particularly if complicated, recurrent, associated with pregnancy or systemic illness.",
+    "positive": "Bacterial growth in a compatible clinical context.",
+    "changes": "Guide antibiotic selection; bacteriuria alone is not usually treated in non-pregnant adults."
+   },
+   {
+    "test": "Three-day bladder diary",
+    "why": "Record fluid intake, voided volumes, timing, urgency and leakage.",
+    "positive": "Large total volume, disproportionate overnight volume or frequent small voids.",
+    "changes": "Directs assessment towards polyuria, nocturnal polyuria or bladder storage symptoms."
+   },
+   {
+    "test": "Electrolytes, creatinine and calcium",
+    "why": "Assess renal function and metabolic causes of polyuria.",
+    "positive": "Abnormal sodium, renal function or calcium.",
+    "changes": "Investigate the cause and assess urgency; severe abnormalities may need hospital care."
+   },
+   {
+    "test": "Post-void residual bladder ultrasound",
+    "why": "Assess suspected incomplete emptying or retention.",
+    "positive": "Elevated residual volume after voiding.",
+    "changes": "Consider obstruction, impaired detrusor function and medicine effects; act according to severity and complications."
+   },
+   {
+    "test": "Pregnancy test",
+    "why": "Check when pregnancy is possible.",
+    "positive": "Positive hCG.",
+    "changes": "Adapt investigation and prescribing and assess suspected UTI promptly."
+   },
+   {
+    "test": "STI nucleic acid amplification testing",
+    "why": "Consider for urethritis, discharge or relevant sexual exposure.",
+    "positive": "Chlamydia or gonorrhoea detected.",
+    "changes": "Treat according to current guidance and arrange partner management."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Acute cystitis",
+    "features": "Dysuria, frequency, urgency and sometimes suprapubic discomfort.",
+    "discriminator": "New lower urinary symptoms without fever or flank pain.",
+    "tests": "Urinalysis; urine culture when indicated.",
+    "expected": "Nitrites or leukocytes may be present; culture may grow a urinary pathogen.",
+    "management": "For a selected non-pregnant adult with uncomplicated cystitis, consider trimethoprim 300 mg orally once daily for 3 days, guided by resistance and patient factors.",
+    "disposition": "GP review if not improving within 48 hours; same-day assessment for fever or flank pain."
+   },
+   {
+    "tier": "common",
+    "condition": "Benign prostatic enlargement",
+    "features": "Hesitancy, weak or intermittent stream, incomplete emptying and nocturia.",
+    "discriminator": "Voiding symptoms are prominent alongside frequency.",
+    "tests": "IPSS, prostate examination and post-void residual when indicated.",
+    "expected": "Elevated symptom score; an enlarged, smooth prostate or increased residual may be present.",
+    "management": "Discuss fluid timing and double voiding; consider tamsulosin 400 micrograms orally once daily for bothersome symptoms.",
+    "disposition": "GP review in 4–6 weeks; refer to urology for refractory symptoms or complications. Acute painful retention requires ED."
+   },
+   {
+    "tier": "common",
+    "condition": "Overactive bladder",
+    "features": "Urgency and frequency, with nocturia or urgency incontinence.",
+    "discriminator": "Sudden urgency is the defining symptom, without another evident cause.",
+    "tests": "Bladder diary and urinalysis; assess emptying if indicated.",
+    "expected": "Frequent small voids with urgency; no evidence of infection on assessment.",
+    "management": "Offer bladder training and pelvic floor therapy; review caffeine and individual fluid intake.",
+    "disposition": "GP review in 4–6 weeks; refer to a continence clinician or urologist if persistent or complicated."
+   },
+   {
+    "tier": "common",
+    "condition": "Pregnancy-associated urinary frequency",
+    "features": "Increased frequency with missed period or other pregnancy symptoms.",
+    "discriminator": "Positive pregnancy test with urinary frequency and no evidence of infection.",
+    "tests": "Urine or serum hCG; urine testing if infection is suspected.",
+    "expected": "Positive hCG.",
+    "management": "Arrange antenatal care, maintain hydration and assess urinary symptoms for infection.",
+    "disposition": "Arrange GP or antenatal review promptly; same-day assessment for suspected UTI, pain or bleeding."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Nocturnal polyuria from peripheral fluid redistribution",
+    "features": "Large overnight voids with dependent ankle swelling.",
+    "discriminator": "Diary shows disproportionate overnight urine production rather than only small frequent voids.",
+    "tests": "Three-day bladder diary and assessment of oedema and its cause.",
+    "expected": "Large overnight urine volume and dependent oedema.",
+    "management": "Address the cause of oedema; consider afternoon leg elevation and individualise evening fluid timing.",
+    "disposition": "GP review after the diary, usually within 2–4 weeks; urgent assessment for new breathlessness or rapidly worsening oedema."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Urolithiasis",
+    "features": "Colicky flank pain that may radiate to the groin, with urinary frequency or haematuria.",
+    "discriminator": "Waves of severe pain and possible haematuria.",
+    "tests": "Urinalysis, renal function and imaging appropriate to the patient and setting.",
+    "expected": "Urine blood may be present; imaging may identify a calculus or obstruction.",
+    "management": "Provide appropriate analgesia and assess for obstruction and infection.",
+    "disposition": "Same-day assessment for suspected renal colic; ED immediately for fever, uncontrolled pain, vomiting or suspected infected obstruction."
+   },
+   {
+    "tier": "rare",
+    "condition": "Diabetes insipidus",
+    "features": "Persistent large-volume dilute urine and intense thirst.",
+    "discriminator": "Inappropriately dilute urine despite increased serum osmolality.",
+    "tests": "Paired serum and urine osmolality, sodium and renal function; specialist-directed testing.",
+    "expected": "Low urine osmolality despite high serum osmolality, sometimes with hypernatraemia.",
+    "management": "Assess hydration and sodium; seek specialist advice and do not perform unsupervised water deprivation.",
+    "disposition": "Urgent endocrinology advice; ED for dehydration, hypernatraemia or inability to maintain fluid intake."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Bladder cancer",
+    "features": "Visible haematuria, sometimes with frequency or urgency.",
+    "discriminator": "Painless visible haematuria, including a single resolved episode.",
+    "tests": "Urological assessment with cystoscopy and upper-tract imaging as indicated.",
+    "expected": "Cystoscopy may show a bladder lesion; biopsy establishes the diagnosis.",
+    "management": "Arrange investigation rather than attributing unexplained visible blood to infection alone.",
+    "disposition": "Prompt urology referral for unexplained visible haematuria; ED for clot retention or heavy bleeding."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cauda equina syndrome",
+    "features": "New bladder dysfunction with back pain, saddle sensory change or leg weakness.",
+    "discriminator": "New saddle numbness or bowel dysfunction with neurological symptoms.",
+    "tests": "Urgent neurological assessment and MRI through an emergency pathway.",
+    "expected": "MRI may show compression of the cauda equina.",
+    "management": "Immediate emergency transfer for spinal assessment; do not delay for outpatient imaging.",
+    "disposition": "ED immediately; call 000 if rapid safe transfer is not possible."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Diabetic ketoacidosis",
+    "features": "Polyuria and thirst with vomiting, abdominal pain, dehydration or deep rapid breathing.",
+    "discriminator": "Ketonaemia and metabolic acidosis; glucose may not be markedly elevated with an SGLT2 inhibitor.",
+    "tests": "Immediate glucose and ketones; hospital electrolytes and blood gas.",
+    "expected": "Raised ketones and metabolic acidosis, often with hyperglycaemia.",
+    "management": "Arrange emergency transfer for protocol-based fluids, insulin and electrolyte management.",
+    "disposition": "ED immediately; call 000 for severe illness, altered consciousness or unsafe transfer."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Diabetes mellitus",
+    "features": "Large urine volumes, thirst, fatigue and possible weight loss.",
+    "discriminator": "Polyuria and thirst with elevated glucose rather than small-volume frequency alone.",
+    "tests": "Prompt glucose; ketones when indicated; HbA1c in a stable patient.",
+    "expected": "Elevated glucose or HbA1c in the diabetic range; glycosuria may be present.",
+    "management": "Assess severity and likely diabetes type, confirm diagnosis as appropriate and arrange diabetes treatment and education.",
+    "disposition": "Same-day assessment for symptomatic hyperglycaemia or suspected type 1 diabetes; ED for suspected DKA."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medicine-induced urinary frequency or polyuria",
+    "features": "Symptoms begin or worsen after starting or changing a relevant medicine.",
+    "discriminator": "Timing corresponds to a diuretic or SGLT2 inhibitor; lithium can impair urine concentration.",
+    "tests": "Medicine review, bladder diary, renal function and electrolytes as indicated.",
+    "expected": "Diary and medicine timeline support the association; lithium-associated concentrating impairment may produce dilute urine.",
+    "management": "Review indication, dose and timing with the prescriber; do not stop essential treatment without a plan.",
+    "disposition": "GP review within 1–2 weeks, sooner if dehydrated or unwell; ED for suspected SGLT2 inhibitor-associated ketoacidosis."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "trimethoprim",
+    "dose": "300 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "3 days",
+    "adverse": "Rash, nausea and hyperkalaemia.",
+    "contraindications": "Hypersensitivity; avoid in early pregnancy where possible.",
+    "monitoring": "Review response and culture if obtained; consider potassium and renal function, particularly with interacting medicines.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines: urinary tract infections"
+   },
+   {
+    "drug": "tamsulosin",
+    "dose": "400 micrograms",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Ongoing if effective and tolerated",
+    "adverse": "Dizziness, postural hypotension and ejaculatory changes.",
+    "contraindications": "Hypersensitivity, history of orthostatic hypotension or severe hepatic impairment.",
+    "monitoring": "Postural symptoms, blood pressure and urinary symptom response.",
+    "source": "Australian Medicines Handbook; Australian product information"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe confusion, shock or severe breathing difficulty.",
+    "Arrange immediate emergency assessment for suspected DKA, cauda equina syndrome, acute painful urinary retention or suspected sepsis.",
+    "Fever or loin pain with marked illness, persistent vomiting or inability to maintain fluids requires urgent hospital assessment."
+   ],
+   "amber": [
+    "Seek prompt assessment for any visible blood in urine, even if it stops.",
+    "Arrange same-day assessment for fever or loin pain with urinary symptoms, pregnancy with suspected UTI, or thirst and polyuria with weight loss.",
+    "Return promptly for worsening symptoms, difficulty emptying or medicine-related dizziness."
+   ],
+   "green": [
+    "If stable, complete a bladder diary and arrange review of symptoms and test results.",
+    "Maintain adequate hydration; avoid excessive evening fluids and reduce caffeine or alcohol if they worsen symptoms.",
+    "Return if symptoms persist or interfere with sleep or daily life."
+   ]
+  },
+  "pearls": [
+   "Frequency is not necessarily polyuria: measure voided volumes rather than relying on the number of trips.",
+   "A negative urine glucose result does not exclude diabetes or SGLT2 inhibitor-associated ketoacidosis.",
+   "Cloudy or malodorous urine alone does not establish a UTI.",
+   "Consider hypercalcaemia, genitourinary syndrome of menopause, bladder pain syndrome, neurogenic bladder and primary polydipsia when the history or initial tests suggest them.",
+   "The IPSS has seven symptom questions, including nocturia, plus a separate quality-of-life question.",
+   "Review the existing sheet's diagnostic accuracy figures and medicine regimens against current sources before use."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Diabetes Mellitus, Urinary Tract Infection",
+   "clue": "Thirst, weight loss or new bedwetting warrants an immediate blood glucose test; urgent assessment if diabetes is suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman",
+   "ddx": "Urinary Tract Infection, Interstitial Cystitis",
+   "clue": "Dysuria favours UTI; pelvic pain relieved by voiding suggests interstitial cystitis.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult man",
+   "ddx": "Benign Prostatic Hyperplasia",
+   "clue": "Slow stream, hesitancy and nocturia are suggestive, particularly with increasing age.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Pregnancy, Urinary Tract Infection",
+   "clue": "Check urine hCG when pregnancy is possible; send urine for culture if UTI is suspected in pregnancy.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Post-menopause",
+   "ddx": "Atrophic Vaginitis, Urinary Tract Infection",
+   "clue": "Vaginal dryness or soreness suggests atrophic vaginitis.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Bladder Cancer, Nocturnal Polyuria",
+   "clue": "Visible painless haematuria warrants urgent urological assessment; peripheral oedema may suggest nocturnal polyuria.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Occupational exposure to aromatic amines",
+   "ddx": "Bladder Cancer",
+   "clue": "Ask about dye, rubber or chemical industry exposure; visible haematuria warrants urgent urological assessment.",
+   "kind": "age-sex"
+  }
  ]
 }

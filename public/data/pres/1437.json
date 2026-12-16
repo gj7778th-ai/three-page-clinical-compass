@@ -460,6 +460,18 @@
   {
    "group": "Looked-after children",
    "advice": "Clarify guardianship, consent pathways, and the role of the child safety authority or carer. Keep copies of plans current when placements change."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Involve the young person in planning and agree what information can be shared with each household, school and specialists. Assess their capacity to consent and discuss confidentiality and its limits, including safety concerns."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider telehealth and align specialist appointments with travel, school and household arrangements. Ensure both households and the school can access an up-to-date care plan, including local and after-hours contacts."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the child’s and caregivers’ affirmed names, pronouns and family roles. Ask what information can be shared with each household and the school; do not disclose a young person’s identity without discussing safety and confidentiality."
   }
  ],
  "patientEducation": [
@@ -792,5 +804,195 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Define the request",
+    "ask": "What needs coordinating now, and what would a useful outcome look like?"
+   },
+   {
+    "step": "Map people and authority",
+    "ask": "Who is involved, and what documents or permissions affect decisions and information sharing?"
+   },
+   {
+    "step": "Agree a safe plan",
+    "ask": "What can each setting do, who will coordinate updates, and when should the plan be reviewed?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What prompted you to seek coordination now, and what has changed recently?",
+    "why": "Identifies the immediate task and timing."
+   },
+   {
+    "area": "Goals",
+    "q": "What is the most important change for your child and family, and what would success look like?",
+    "why": "Sets a shared, practical goal."
+   },
+   {
+    "area": "Child's perspective",
+    "q": "How would your child prefer to participate, and is there anything they would like discussed privately?",
+    "why": "Supports participation and confidentiality."
+   },
+   {
+    "area": "Care network",
+    "q": "Which caregivers, school staff, specialists and services are involved, and what does each currently do?",
+    "why": "Identifies gaps and duplication."
+   },
+   {
+    "area": "Decision-making",
+    "q": "Who currently makes decisions for your child, and are there parenting, guardianship or other orders we should see?",
+    "why": "Clarifies authority without assuming it from household arrangements."
+   },
+   {
+    "area": "Information sharing",
+    "q": "Who should receive which information, and are there restrictions or safety concerns about sharing with anyone?",
+    "why": "Allows proportionate, safe disclosure."
+   },
+   {
+    "area": "Household routines",
+    "q": "How are appointments, equipment and care tasks organised in each household, including during handovers?",
+    "why": "Finds practical coordination gaps."
+   },
+   {
+    "area": "School",
+    "q": "What support does the school already provide, what is missing, and who is the best school contact?",
+    "why": "Defines requested school actions."
+   },
+   {
+    "area": "Existing plans",
+    "q": "What current plans, specialist letters or school documents are available, and do any instructions conflict?",
+    "why": "Identifies documents needing clarification."
+   },
+   {
+    "area": "Communication",
+    "q": "How do adults and services currently exchange updates, and what method would be workable and safe?",
+    "why": "Builds a reliable communication process."
+   },
+   {
+    "area": "Barriers",
+    "q": "Do costs, transport, housing, language, digital access or appointment times make the plan difficult to follow?",
+    "why": "Identifies supports needed for implementation."
+   },
+   {
+    "area": "Safety",
+    "q": "Is there intimidation, violence or another reason a joint meeting or sharing contact details might be unsafe?",
+    "why": "Avoids a communication plan that increases risk."
+   },
+   {
+    "area": "Handover and review",
+    "q": "What happens when a plan changes, someone is unavailable, or an agreed task is missed?",
+    "why": "Establishes backup and escalation arrangements."
+   },
+   {
+    "area": "Support preferences",
+    "q": "Would an interpreter, Aboriginal health service, social worker or another support person help, and whom would you like involved?",
+    "why": "Makes coordination accessible and culturally safe."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Unclear authority or conflicting instructions",
+    "need": "Clarify decision-making and disclosure rights for each proposed action.",
+    "solution": "Review relevant current documents, record any uncertainty and seek legal advice when needed."
+   },
+   {
+    "issue": "Different information across settings",
+    "need": "A reliable, current source of instructions.",
+    "solution": "With appropriate consent, clarify conflicting advice with the responsible provider and distribute a dated summary."
+   },
+   {
+    "issue": "School support gap",
+    "need": "Clear and achievable responsibilities.",
+    "solution": "Agree school contacts, adjustments, emergency arrangements and a way to confirm implementation."
+   },
+   {
+    "issue": "Conflict or unsafe communication",
+    "need": "Protect the child and avoid exposing anyone to further harm.",
+    "solution": "Consider separate discussions and safe communication channels; do not use the child as a messenger."
+   },
+   {
+    "issue": "Access barriers",
+    "need": "A plan that works in both households and at school.",
+    "solution": "Agree practical tasks and backups; offer interpreter, social work or community support where appropriate."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Support the child's participation",
+    "detail": "Involve the child in an age-appropriate way, consider their capacity for the particular decision and explain confidentiality and its limits.",
+    "source": "RACGP, Consent and confidentiality in general practice"
+   },
+   {
+    "duty": "Check decision-making authority",
+    "detail": "Consider applicable orders and guardianship arrangements; separation alone does not establish who may decide. Seek advice if authority is disputed or unclear.",
+    "source": "Family Law Act 1975 (Cth); applicable state or territory law"
+   },
+   {
+    "duty": "Protect health information",
+    "detail": "Obtain and document appropriate consent for sharing where required, disclose only what is appropriate, and check whether an exception applies before sharing without consent.",
+    "source": "Office of the Australian Information Commissioner, Australian Privacy Principles; applicable state or territory law"
+   },
+   {
+    "duty": "Respond to safeguarding concerns",
+    "detail": "Document concerns factually, assess immediate safety and follow local child-protection and mandatory-reporting requirements; obligations vary by jurisdiction and role.",
+    "source": "Applicable state or territory child protection law and local child protection guidance"
+   },
+   {
+    "duty": "Clarify school responsibilities",
+    "detail": "With appropriate permission, provide relevant information to support the school's consideration of reasonable adjustments; the school is responsible for its own obligations.",
+    "source": "Disability Standards for Education 2005 (Cth)"
+   }
+  ],
+  "sampleWording": [
+   "Let's identify what your child needs in each setting and agree who will do each task.",
+   "Before sharing a plan, we need to clarify who can receive it and whether sharing is safe.",
+   "We can record different accounts neutrally and focus on your child's needs without asking them to carry messages between adults."
+  ],
+  "documents": [
+   "Current parenting or guardianship orders and relevant consent documents, if available",
+   "Current specialist letters and existing care or emergency plans",
+   "School support and adjustment plans",
+   "Dated contact list and agreed information-sharing permissions",
+   "Written coordination summary with task owners, backup contacts and review date"
+  ],
+  "actions": [
+   {
+    "action": "Clarify the child's and family's priorities, participation preferences and safe contacts.",
+    "who": "GP, child and caregiver",
+    "when": "At the initial discussion"
+   },
+   {
+    "action": "Review available authority documents and record consent and any sharing restrictions.",
+    "who": "GP and authorised decision-maker",
+    "when": "Before sharing or arranging a joint meeting"
+   },
+   {
+    "action": "Clarify conflicting instructions with the relevant providers and draft a practical shared summary.",
+    "who": "GP and relevant providers",
+    "when": "As soon as practicable"
+   },
+   {
+    "action": "Confirm school responsibilities and provide only the agreed information through a safe channel.",
+    "who": "GP or nominated coordinator and school contact",
+    "when": "After appropriate permission is confirmed"
+   },
+   {
+    "action": "Check whether tasks are working, update recipients and agree a review date.",
+    "who": "Nominated coordinator, caregivers and school",
+    "when": "After implementation and whenever arrangements change"
+   }
+  ],
+  "switchToClinical": [
+   "If the child is acutely unwell or care cannot be delivered safely, arrange prompt clinical assessment; call 000 for immediate danger or a medical emergency.",
+   "If abuse, neglect or family violence is suspected, address immediate safety privately and follow the relevant local child-protection pathway."
+  ]
  }
 }

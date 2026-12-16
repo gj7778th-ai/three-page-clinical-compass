@@ -329,6 +329,34 @@
   {
    "group": "Travel",
    "advice": "Avoid high altitudes, ensure aircraft pressurization, maintain aggressive hydration, and carry a 'Crisis Plan' letter."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "In infants with sickle cell disease, painful swelling of the hands or feet may be an early sign. Fever of 38°C or higher, pallor or an enlarging spleen requires urgent emergency assessment."
+  },
+  {
+   "group": "Children",
+   "advice": "Use an age-appropriate pain scale and the child's individual pain plan, and involve their haematology team. Fever, chest symptoms or severe pallor during an episode require urgent assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer confidential discussion and assess the young person's capacity to consent. Support a planned transition to adult haematology care and an individualised pain plan."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Do not assume recurrent pain is solely a sickle cell crisis; assess for infection, thrombosis and other causes. Consider kidney function, comorbidities and interactions when selecting and dosing analgesics."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Haemoglobinopathies may be relevant, and previous diagnostic records may be unavailable; confirm the diagnosis rather than assuming it from ancestry. Offer a professional interpreter and ask about the person's understanding of their condition and usual pain management."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange a written crisis plan with the haematology team, including local analgesia options and transfer triggers. Fever, chest symptoms or neurological symptoms warrant urgent assessment and may require retrieval."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt communication and pain assessment to the person's needs, including use of their usual communication aids or input from a trusted supporter. Do not withhold analgesia because the person cannot describe pain verbally."
   }
  ],
  "patientEducation": [
@@ -591,6 +619,449 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Medication effect; diabetes; thyroid dysfunction; polypharmacy; frailty-related causes · Less common: Pituitary disease; hyperparathyroidism; adrenal disorder; atypical infection; multimorbidity",
    "clue": "Must not miss: Thyroid storm; adrenal crisis; severe electrolyte disturbance; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Infant and young child",
+   "ddx": "Vaso-occlusive Crisis, Splenic Sequestration, Hyposplenic Sepsis",
+   "clue": "Painful swollen hands or feet may be an early VOC; fever, sudden pallor or an enlarging spleen requires urgent emergency assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Stroke / TIA, Aplastic Crisis",
+   "clue": "Sudden neurological change needs an emergency stroke response; marked pallor after parvovirus exposure warrants FBC and reticulocytes.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult man or other person with a penis",
+   "ddx": "Priapism",
+   "clue": "Ask about painful prolonged or recurrent erections; an episode lasting 4 hours requires immediate ED care.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Vaso-occlusive Crisis, Acute Chest Syndrome",
+   "clue": "Urgently involve obstetrics and haematology for acute symptoms; review hydroxyurea and analgesic safety with the treating team.",
+   "kind": "age-sex"
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is this pain like your usual sickle pain, or different in site or character?",
+    "answers": [
+     {
+      "answer": "Typical deep bone or joint pain",
+      "pointsTo": "Vaso-occlusive Crisis",
+      "why": "The patient's usual pattern supports VOC, but does not exclude a concurrent complication."
+     },
+     {
+      "answer": "Persistent focal bone pain with local swelling",
+      "pointsTo": "Osteomyelitis",
+      "why": "A focal inflammatory site warrants investigation for bone infection."
+     }
+    ]
+   },
+   {
+    "q": "Do you have fever, rigors or feel suddenly very unwell?",
+    "answers": [
+     {
+      "answer": "Temperature 38°C or higher or rigors",
+      "pointsTo": "Hyposplenic Sepsis",
+      "why": "Functional hyposplenism permits rapidly progressive bacterial infection."
+     }
+    ]
+   },
+   {
+    "q": "Do you have chest pain, cough or difficulty breathing?",
+    "answers": [
+     {
+      "answer": "New respiratory symptoms",
+      "pointsTo": "Acute Chest Syndrome",
+      "why": "A new infiltrate may develop after symptoms begin; early normal imaging does not exclude it."
+     }
+    ]
+   },
+   {
+    "q": "Have you developed sudden pallor, faintness or left upper abdominal fullness?",
+    "answers": [
+     {
+      "answer": "Yes, particularly with an enlarging spleen",
+      "pointsTo": "Splenic Sequestration",
+      "why": "Acute splenic blood pooling can cause rapid anaemia and shock."
+     }
+    ]
+   },
+   {
+    "q": "Have you had marked fatigue or pallor after a viral illness or parvovirus contact?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Aplastic Crisis",
+      "why": "Transient suppression of red-cell production can cause profound anaemia."
+     }
+    ]
+   },
+   {
+    "q": "Is hip or shoulder pain persistent and worse with weight bearing or movement?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Avascular Necrosis",
+      "why": "Progressive joint pain and restricted movement suggest osteonecrosis."
+     }
+    ]
+   },
+   {
+    "q": "Have you had visible blood in your urine or flank pain?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Papillary Necrosis",
+      "why": "Sickle-related renal medullary ischaemia can cause haematuria."
+     }
+    ]
+   },
+   {
+    "q": "Have you had a painful erection that will not resolve?",
+    "answers": [
+     {
+      "answer": "Yes, especially lasting 4 hours or longer",
+      "pointsTo": "Priapism",
+      "why": "Prolonged ischaemia can cause permanent erectile dysfunction."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did this episode start, how rapidly did it develop, and is it improving or worsening?",
+    "why": "Establishes acuity and response to the usual plan."
+   },
+   {
+    "area": "Pain pattern",
+    "q": "Where is the pain, what does it feel like, and how does it compare with your usual crises?",
+    "why": "A new site or character may indicate another diagnosis."
+   },
+   {
+    "area": "Severity and impact",
+    "q": "How severe is the pain, and can you walk, sleep, drink and manage at home?",
+    "why": "Assesses function and need for hospital analgesia."
+   },
+   {
+    "area": "Triggers",
+    "q": "Were there recent cold exposure, reduced drinking, strenuous activity, altitude exposure or an illness?",
+    "why": "Identifies possible precipitants and ongoing risks."
+   },
+   {
+    "area": "Infection",
+    "q": "Have you measured a fever, had rigors, cough, sore throat, urinary symptoms or contact with someone unwell?",
+    "why": "Infection can trigger VOC and progress rapidly in hyposplenism."
+   },
+   {
+    "area": "Chest symptoms",
+    "q": "Have you noticed new chest pain, cough, breathlessness or a change from your usual oxygen saturation?",
+    "why": "Screens for acute chest syndrome."
+   },
+   {
+    "area": "Neurological symptoms",
+    "q": "Have you had sudden weakness, facial droop, speech or vision change, severe headache or confusion?",
+    "why": "Identifies possible stroke."
+   },
+   {
+    "area": "Anaemia and spleen",
+    "q": "Have you become unusually pale, weak, dizzy or noticed a larger spleen or left upper abdominal fullness?",
+    "why": "Screens for acute anaemia and splenic sequestration."
+   },
+   {
+    "area": "Bone and joints",
+    "q": "Is one bone or joint persistently tender, swollen or red, or is hip or shoulder movement restricted?",
+    "why": "Distinguishes focal infection or avascular necrosis from typical pain."
+   },
+   {
+    "area": "Abdominal and urinary symptoms",
+    "q": "Have you had right upper abdominal pain, vomiting, diarrhoea, flank pain or blood in the urine?",
+    "why": "Looks for gallbladder, gastrointestinal or renal complications."
+   },
+   {
+    "area": "Priapism",
+    "q": "If relevant, have you had painful erections, how long did they last, and have they recurred?",
+    "why": "Identifies prolonged or recurrent priapism."
+   },
+   {
+    "area": "Treatment taken",
+    "q": "What pain medicines and doses have you taken today, when were the last doses, and did they help or cause drowsiness?",
+    "why": "Avoids duplicate dosing and assesses analgesic response and opioid toxicity."
+   },
+   {
+    "area": "Sickle history",
+    "q": "What is your sickle genotype and usual haemoglobin, and have you had acute chest syndrome, stroke, transfusions or antibodies before?",
+    "why": "Provides baseline and informs emergency transfusion planning."
+   },
+   {
+    "area": "Prevention and context",
+    "q": "Are you taking hydroxyurea or antibiotic prophylaxis, could you be pregnant, and do you have a written crisis plan and haematology contact?",
+    "why": "Identifies treatment, pregnancy and care-coordination issues."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC and reticulocyte count compared with baseline",
+    "why": "Assess anaemia and marrow response.",
+    "positive": "A substantial haemoglobin fall with low reticulocytes suggests aplastic crisis; a fall with reticulocytosis and splenomegaly supports sequestration.",
+    "changes": "Urgent hospital assessment and haematology-directed transfusion planning."
+   },
+   {
+    "test": "Pulse oximetry and chest X-ray for chest symptoms or hypoxia",
+    "why": "Assess for acute chest syndrome.",
+    "positive": "A new pulmonary infiltrate with compatible respiratory symptoms or signs.",
+    "changes": "Urgent hospital treatment; repeat assessment and imaging if early studies are normal but suspicion persists."
+   },
+   {
+    "test": "Blood cultures when febrile",
+    "why": "Identify invasive bacterial infection.",
+    "positive": "Growth of a pathogenic organism.",
+    "changes": "Tailor antibiotics to cultures; do not delay urgent antibiotics while awaiting results."
+   },
+   {
+    "test": "Group and screen, with crossmatch if transfusion likely",
+    "why": "Prior transfusions can lead to red-cell alloantibodies.",
+    "positive": "An antibody screen may identify clinically significant antibodies.",
+    "changes": "Alerts the blood bank and haematologist to arrange appropriately matched blood."
+   },
+   {
+    "test": "Creatinine, electrolytes and urinalysis",
+    "why": "Assess renal function and haematuria.",
+    "positive": "Raised creatinine from baseline or blood on urine microscopy.",
+    "changes": "Adjust medicines and investigate renal injury or haematuria."
+   },
+   {
+    "test": "MRI of a persistently painful focal bone or joint",
+    "why": "Investigate suspected osteomyelitis or avascular necrosis when indicated.",
+    "positive": "Marrow and adjacent soft-tissue inflammatory changes in osteomyelitis; subchondral changes or collapse in avascular necrosis.",
+    "changes": "Directs urgent infection treatment or orthopaedic assessment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Vaso-occlusive Crisis",
+    "features": "Deep bone or joint pain similar to previous episodes, sometimes after cold exposure or dehydration.",
+    "discriminator": "Typical recurrent pain pattern without a new focal or systemic feature.",
+    "tests": "Clinical diagnosis – no routine investigations required for an uncomplicated typical episode.",
+    "expected": "No diagnostic laboratory finding; compare FBC and reticulocytes with baseline if clinically indicated.",
+    "management": "Use the individual pain plan promptly; for a suitable adult, paracetamol 1 g orally up to four times daily and, if needed and prescribed, immediate-release oxycodone 5–10 mg orally every 4–6 hours as required. Drink to thirst and use warmth.",
+    "disposition": "ED now for uncontrolled pain or red flags; if controlled at home, GP review within 24 hours and haematology follow-up."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Osteomyelitis",
+    "features": "Persistent focal bone pain, tenderness or swelling, sometimes with fever.",
+    "discriminator": "One focal site remains disproportionately painful or inflamed.",
+    "tests": "Blood cultures and MRI of the affected site.",
+    "expected": "Blood culture may grow a pathogen; MRI may show marrow inflammation and adjacent soft-tissue infection.",
+    "management": "Prompt hospital assessment, analgesia and empiric IV antibiotics according to local guidance after cultures when feasible; involve infectious diseases and orthopaedics.",
+    "disposition": "Same-day ED assessment, especially with fever or inability to bear weight."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Avascular Necrosis",
+    "features": "Persistent hip or shoulder pain, restricted movement and pain with weight bearing.",
+    "discriminator": "Progressive joint-specific pain between crises.",
+    "tests": "Joint X-ray; MRI if X-ray is normal but suspicion remains.",
+    "expected": "MRI may show osteonecrosis before X-ray changes; later imaging may show subchondral collapse.",
+    "management": "Individualised analgesia, activity modification and physiotherapy; orthopaedic assessment for joint-preserving or replacement options.",
+    "disposition": "GP review within 1–2 weeks; refer to orthopaedics, sooner if rapidly worsening function."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Aplastic Crisis",
+    "features": "Sudden fatigue and pallor, often after parvovirus B19 exposure or illness.",
+    "discriminator": "Haemoglobin falls below baseline with an inappropriately low reticulocyte count.",
+    "tests": "FBC, reticulocytes and parvovirus B19 testing.",
+    "expected": "Marked reticulocytopenia with acute anaemia; parvovirus IgM or PCR may be positive.",
+    "management": "Urgent haematology assessment, supportive care and matched red-cell transfusion if indicated.",
+    "disposition": "Same-day ED assessment for suspected acute symptomatic anaemia."
+   },
+   {
+    "tier": "rare",
+    "condition": "Papillary Necrosis",
+    "features": "Visible haematuria, sometimes with flank pain or passage of tissue.",
+    "discriminator": "Haematuria arising from sickle-related renal medullary injury.",
+    "tests": "Urinalysis and renal function; urinary tract imaging directed by the clinical presentation.",
+    "expected": "Blood on urine microscopy; imaging may show papillary or collecting-system abnormalities.",
+    "management": "Assess haemodynamic stability, provide analgesia and investigate haematuria; avoid nephrotoxins where possible.",
+    "disposition": "Same-day assessment for visible haematuria; ED for clots, retention, severe pain or instability; refer to urology or nephrology."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute Chest Syndrome",
+    "features": "New chest pain, cough, fever, breathlessness or falling oxygen saturation.",
+    "discriminator": "New pulmonary infiltrate with compatible respiratory symptoms or signs.",
+    "tests": "Pulse oximetry and chest X-ray; repeat evaluation if early imaging is normal and suspicion persists.",
+    "expected": "New infiltrate, sometimes with hypoxaemia relative to baseline.",
+    "management": "Urgent hospital oxygen if hypoxaemic, analgesia, incentive spirometry and IV antibiotics per local protocol; haematology to assess transfusion or exchange.",
+    "disposition": "Immediate ED transfer; call 000 for significant breathlessness, hypoxia or deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hyposplenic Sepsis",
+    "features": "Fever or rigors, potentially with rapid deterioration in a person with functional asplenia.",
+    "discriminator": "Temperature 38°C or higher warrants urgent assessment even when the patient initially looks well.",
+    "tests": "Blood cultures, FBC and lactate; other cultures guided by the suspected source.",
+    "expected": "Cultures may grow an invasive bacterial pathogen; lactate may be elevated in shock.",
+    "management": "Urgent empiric IV antibiotics and sepsis resuscitation according to local protocol; obtain cultures first only if this does not delay treatment.",
+    "disposition": "Immediate ED assessment; call 000 for rigors, instability or deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Splenic Sequestration",
+    "features": "Sudden pallor, weakness, tachycardia and enlarging spleen, particularly in young children.",
+    "discriminator": "Acute splenic enlargement with haemoglobin falling from baseline.",
+    "tests": "FBC, reticulocytes and urgent group and crossmatch.",
+    "expected": "Acute haemoglobin fall, usually with reticulocytosis; platelets may also fall.",
+    "management": "Emergency resuscitation and urgent haematology-guided transfusion with careful monitoring.",
+    "disposition": "Call 000 for suspected sequestration, especially with faintness or shock."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Stroke / TIA",
+    "features": "Sudden focal weakness, speech or visual change, facial droop or other acute neurological deficit.",
+    "discriminator": "A sudden focal neurological change, even if symptoms resolve.",
+    "tests": "Urgent brain imaging and stroke assessment.",
+    "expected": "CT may exclude haemorrhage; MRI may show acute ischaemia. Early imaging can be normal.",
+    "management": "Activate the stroke pathway and urgently involve haematology for transfusion or exchange assessment.",
+    "disposition": "Call 000 immediately, including for resolved symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Priapism",
+    "features": "Painful persistent erection, often involving rigid corpora with a relatively soft glans.",
+    "discriminator": "An erection lasting 4 hours or longer is a urological emergency.",
+    "tests": "Clinical assessment; corporal blood gas in hospital if the type is uncertain.",
+    "expected": "Ischaemic priapism produces dark, hypoxic corporal blood.",
+    "management": "Urgent urological treatment with aspiration and intracavernosal therapy as indicated, alongside analgesia and haematology input.",
+    "disposition": "Immediate ED for an erection lasting 4 hours; earlier urgent assessment if severe or prolonged. Refer recurrent shorter episodes to haematology and urology."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Mechanical Back Pain",
+    "features": "Local back pain related to movement or position, often after strain.",
+    "discriminator": "Reproducible movement-related pain without features of spinal cord or cauda equina compression.",
+    "tests": "Clinical diagnosis – no routine investigations required when uncomplicated.",
+    "expected": "Pain reproduced by movement or palpation, without progressive neurological deficit.",
+    "management": "Encourage gentle activity; for a suitable adult, paracetamol 1 g orally up to four times daily if helpful.",
+    "disposition": "GP review in 1–2 weeks if not improving; ED for new bladder or bowel dysfunction, saddle sensory loss or progressive weakness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Opioid Withdrawal",
+    "features": "Diffuse aches with rhinorrhoea, yawning, sweating, diarrhoea or piloerection after opioid reduction or interruption.",
+    "discriminator": "Autonomic withdrawal features and a temporal relationship to reduced opioid use.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Compatible withdrawal symptoms and signs on clinical assessment.",
+    "management": "Provide supportive care and review prescribed opioid use without abruptly stopping treatment; involve the treating clinician or addiction service when appropriate.",
+    "disposition": "Same-day review if significant symptoms or uncertain diagnosis; ED for dehydration, severe deterioration or concurrent red flags."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "paracetamol",
+    "dose": "1 g",
+    "route": "oral",
+    "frequency": "every 6 hours as required; maximum 4 g in 24 hours for a suitable adult",
+    "duration": "short term during pain episode",
+    "adverse": "Liver injury with overdose.",
+    "contraindications": "Hypersensitivity; adjust or seek advice in liver disease, low body weight or malnutrition.",
+    "monitoring": "Total dose from all products and pain response.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "oxycodone",
+    "dose": "5–10 mg immediate release",
+    "route": "oral",
+    "frequency": "every 4–6 hours as required, according to the individual plan",
+    "duration": "short term during acute pain episode",
+    "adverse": "Sedation, constipation, nausea and respiratory depression.",
+    "contraindications": "Significant respiratory depression; use caution with other sedatives.",
+    "monitoring": "Pain, alertness, respiratory rate, bowel function and cumulative opioid dose.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "hydroxyurea",
+    "dose": "15–20 mg/kg initially, adjusted by the treating haematologist",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "long term under specialist supervision",
+    "adverse": "Myelosuppression, gastrointestinal symptoms and skin changes.",
+    "contraindications": "Pregnancy and significant cytopenia require specialist review.",
+    "monitoring": "FBC, reticulocytes, renal and liver function according to the haematology protocol.",
+    "source": "National Heart, Lung, and Blood Institute sickle cell disease guideline, 2014"
+   },
+   {
+    "drug": "phenoxymethylpenicillin",
+    "dose": "250 mg for adults when prophylaxis is indicated",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "as advised by the treating team",
+    "adverse": "Rash, gastrointestinal upset and allergic reactions.",
+    "contraindications": "Serious penicillin hypersensitivity.",
+    "monitoring": "Adherence and adverse reactions; review the prophylaxis plan and vaccination status.",
+    "source": "Australian Immunisation Handbook: asplenia and hyposplenia"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Fever of 38°C or higher: attend ED immediately; call 000 if severely unwell, shocked or deteriorating.",
+    "Call 000 for new chest pain with breathlessness, falling oxygen saturation, sudden neurological symptoms, collapse or suspected splenic sequestration.",
+    "Attend ED immediately for an erection lasting 4 hours or longer, uncontrolled pain, or inability to drink or take prescribed medicines."
+   ],
+   "amber": [
+    "Seek same-day assessment for persistent focal bone or joint pain, visible haematuria, worsening pallor, or pain that differs from the usual crisis.",
+    "If home analgesia is not controlling pain within the timeframe in the individual action plan, attend ED."
+   ],
+   "green": [
+    "For a typical episode controlled at home, follow the written pain plan, drink to thirst, keep warm and arrange GP review within 24 hours.",
+    "Continue preventive treatment as prescribed and maintain regular haematology review."
+   ]
+  },
+  "pearls": [
+   "Give analgesia promptly and reassess; a typical pain pattern does not exclude infection or another complication.",
+   "A normal early chest X-ray or oxygen saturation does not reliably exclude evolving acute chest syndrome.",
+   "Right upper abdominal pain and fever can indicate cholecystitis; assess urgently and use ultrasound to look for gallstones and gallbladder inflammation.",
+   "Diarrhoea and vomiting may reflect gastroenteritis and precipitate dehydration; assess hydration and arrange urgent care if oral intake is inadequate.",
+   "Progressive exertional breathlessness can indicate pulmonary hypertension and warrants haematology-directed cardiac assessment.",
+   "Sinusitis may cause facial pain; persistent localising nasal symptoms and purulent discharge provide clues. Depression can coexist with pain but should not be assumed to explain it.",
+   "Use the Australian Immunisation Handbook hyposplenia recommendations and the patient's specialist plan rather than a fixed vaccine schedule.",
+   "Do not use a stable haemoglobin or reticulocyte count to dismiss pain, and do not assume pain is psychological."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant and young child",
+    "ddx": "Vaso-occlusive Crisis, Splenic Sequestration, Hyposplenic Sepsis",
+    "clue": "Painful swollen hands or feet may be an early VOC; fever, sudden pallor or an enlarging spleen requires urgent emergency assessment."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Stroke / TIA, Aplastic Crisis",
+    "clue": "Sudden neurological change needs an emergency stroke response; marked pallor after parvovirus exposure warrants FBC and reticulocytes."
+   },
+   {
+    "variant": "Adult man or other person with a penis",
+    "ddx": "Priapism",
+    "clue": "Ask about painful prolonged or recurrent erections; an episode lasting 4 hours requires immediate ED care."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Vaso-occlusive Crisis, Acute Chest Syndrome",
+    "clue": "Urgently involve obstetrics and haematology for acute symptoms; review hydroxyurea and analgesic safety with the treating team."
+   }
+  ]
+ }
 }

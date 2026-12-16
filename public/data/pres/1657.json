@@ -343,6 +343,34 @@
   {
    "group": "Adults with Advanced Dementia",
    "advice": "Evaluate cognitive capacity formally. If patient lacks capacity and is subject to neglect by their nominated enduring guardian, lodge an immediate application for Emergency Guardianship with the state tribunal."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Withholding feeds, fluids or care can rapidly cause dehydration, hypoglycaemia and serious illness; arrange urgent assessment and emergency care if the infant is unwell. Follow state or territory child protection reporting requirements."
+  },
+  {
+   "group": "Children",
+   "advice": "Assess growth, hydration, medication access and the child's immediate safety, and speak with the child separately when appropriate. Report suspected neglect in accordance with state or territory requirements."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer a private consultation and assess decision-making capacity, safety, nutrition and access to medicines without assuming the carer can speak for them. Explain confidentiality and its limits, including any applicable child protection reporting duties."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Assess access to food, fluids, pregnancy-related care and prescribed medicines, as well as the safety of the pregnant or breastfeeding person. If an infant may also be receiving inadequate feeds or care, assess the infant urgently."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange a private consultation, including telehealth if safe, and plan access to food, medicines and alternative care without relying on the suspected carer. Consider transport, local service availability and emergency retrieval when urgent assessment is needed."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible communication and supported decision-making, and assess whether dependence on the carer limits access to food, fluids, medicines or personal care. With consent where appropriate, connect the person with independent disability advocacy and relevant safeguarding services."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask privately whether a carer is withholding care or medicines, including gender-affirming treatment, because of the person's identity. Use the person's affirmed name and pronouns, protect confidentiality and offer access to inclusive support services."
   }
  ],
  "patientEducation": [
@@ -702,5 +730,401 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Intentional carer neglect, Systemic service breakdown",
+   "clue": "Inadequate feeds can cause rapid deterioration; assess hydration, glucose and immediate safety urgently, and follow applicable child protection reporting requirements.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child or adolescent",
+   "ddx": "Intentional carer neglect, Carer burnout or carer cognitive decline",
+   "clue": "Assess growth, access to treatment and safety; speak privately when appropriate and follow applicable child protection requirements.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Carer burnout or carer cognitive decline, Severe self-neglect, Advanced terminal cachexia",
+   "clue": "Assess functional dependence, cognition and decision-specific capacity while investigating medical causes and safeguarding concerns.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Aboriginal and Torres Strait Islander people",
+   "ddx": "Intentional carer neglect, Financial exploitation",
+   "clue": "Offer culturally safe support from an Aboriginal health worker or service; assess the person's wishes and access to essentials without assuming kinship practices are abuse.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Intentional carer neglect, Systemic service breakdown",
+   "clue": "Offer a private accredited interpreter rather than relying on the carer; check access to services and medicines.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural or remote",
+   "ddx": "Systemic service breakdown, Carer burnout or carer cognitive decline",
+   "clue": "Check availability of replacement care, transport and emergency retrieval; use telehealth only if privacy is safe.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When did you last have food, fluids and your usual medicines, and can you reach them yourself?",
+    "answers": [
+     {
+      "answer": "No fluids, very little urine, dizziness or confusion",
+      "pointsTo": "Acute dehydration or kidney injury",
+      "why": "Assess urgently; shock or acute confusion requires emergency transfer."
+     },
+     {
+      "answer": "Insulin, corticosteroids or antiseizure medicines have been missed",
+      "pointsTo": "Potentially life-threatening interruption of treatment",
+      "why": "Identify the medicine, last dose and symptoms; arrange urgent assessment and supervised treatment."
+     }
+    ]
+   },
+   {
+    "q": "What happens when you ask for care, and do you feel safe returning home?",
+    "answers": [
+     {
+      "answer": "Care is withheld as punishment or I am threatened",
+      "pointsTo": "Intentional carer neglect",
+      "why": "Assess immediate danger privately and plan support without alerting the suspected abuser."
+     },
+     {
+      "answer": "My carer is trying but cannot manage",
+      "pointsTo": "Carer burnout or cognitive decline",
+      "why": "Arrange independent care and assess the carer separately where appropriate."
+     }
+    ]
+   },
+   {
+    "q": "Do you cough or choke when eating or drinking?",
+    "answers": [
+     {
+      "answer": "Yes, or my voice sounds wet after swallowing",
+      "pointsTo": "Dysphagia",
+      "why": "Requires swallowing assessment and a safe feeding plan."
+     }
+    ]
+   },
+   {
+    "q": "Are there sore or broken areas on your skin, and do you feel feverish or unusually unwell?",
+    "answers": [
+     {
+      "answer": "A deep sore with spreading redness, fever or confusion",
+      "pointsTo": "Sepsis secondary to an infected pressure injury",
+      "why": "Requires emergency assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Urea, electrolytes and creatinine",
+    "why": "Assess suspected dehydration and kidney injury.",
+    "positive": "Creatinine increased from baseline, with possible sodium disturbance.",
+    "changes": "Guides urgency and fluid management; sodium may be normal despite dehydration."
+   },
+   {
+    "test": "Bedside blood glucose and blood or urine ketones when indicated",
+    "why": "Assess illness after interruption of diabetes treatment.",
+    "positive": "Marked hyperglycaemia with elevated ketones suggests diabetic ketoacidosis.",
+    "changes": "Urgent ED transfer for suspected ketoacidosis; do not restart insulin blindly."
+   },
+   {
+    "test": "Phosphate, potassium and magnesium",
+    "why": "Establish baseline in a malnourished person at risk of refeeding syndrome.",
+    "positive": "Low levels before feeding or a fall after feeding begins.",
+    "changes": "Guides monitored nutritional rehabilitation and electrolyte replacement."
+   },
+   {
+    "test": "Weight, weight history and a validated nutrition assessment",
+    "why": "Identify malnutrition and its trajectory.",
+    "positive": "Unintentional weight loss or reduced muscle and fat stores.",
+    "changes": "Prompt dietitian assessment and evaluate refeeding risk; albumin alone does not diagnose malnutrition."
+   },
+   {
+    "test": "Wound examination and cultures when clinically indicated",
+    "why": "Assess pressure injury severity and possible infection.",
+    "positive": "Spreading erythema, purulence or systemic illness; blood cultures may identify an organism in sepsis.",
+    "changes": "Systemic illness requires ED transfer. Swab only when infection is suspected, not for routine colonisation."
+   },
+   {
+    "test": "Medication reconciliation with consent, including dispensing records",
+    "why": "Identify what was prescribed, supplied and actually administered.",
+    "positive": "A discrepancy in supply or administration, or an extended interruption of a critical medicine.",
+    "changes": "Urgently plan safe, medicine-specific reintroduction; a dispensing gap alone does not prove deliberate withholding."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Intentional carer neglect",
+    "features": "Food, fluids, medicines or personal care deliberately withheld or access obstructed.",
+    "discriminator": "The person describes restriction, punishment or threats by the carer.",
+    "tests": "Clinical assessment; no diagnostic laboratory test for intent.",
+    "expected": "Private disclosure or independently corroborated restriction of essential care.",
+    "management": "Assess danger privately; document exact words and objective findings; arrange independent essentials and a confidential safety plan.",
+    "disposition": "ED or 000 for immediate danger or medical instability; otherwise GP review within 24–48 hours and elder abuse service with consent where possible."
+   },
+   {
+    "tier": "common",
+    "condition": "Carer burnout or carer cognitive decline",
+    "features": "Essential care is missed by a carer who appears overwhelmed or increasingly forgetful.",
+    "discriminator": "Carer reports inability to manage tasks, or there is a progressive loss of their own daily function.",
+    "tests": "Clinical assessment of care arrangements and, with the carer's consent, their own cognitive and functional assessment.",
+    "expected": "Care tasks exceed the carer's capacity or assessment identifies cognitive impairment.",
+    "management": "Arrange independent meals, personal care and medication support; offer carer assessment and respite.",
+    "disposition": "Urgent alternative care if needs cannot be met today; GP review within 24–48 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Severe self-neglect",
+    "features": "Inadequate food, hygiene or medical care despite available support.",
+    "discriminator": "The person cannot initiate or organise essential activities, rather than describing another person blocking access.",
+    "tests": "Clinical functional assessment and decision-specific capacity assessment; cognitive testing if indicated.",
+    "expected": "Difficulty organising essential activities, with or without impaired decision-making capacity.",
+    "management": "Identify and treat contributing illness; use supported decision-making and arrange practical assistance.",
+    "disposition": "ED if medically unstable or no safe immediate plan; otherwise GP review within 24–48 hours."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Systemic service breakdown",
+    "features": "Scheduled personal care, meals or medication assistance is not delivered.",
+    "discriminator": "Missed visits or unfilled shifts are confirmed by the person and service records.",
+    "tests": "Clinical and service assessment; no routine investigations required to identify the service failure.",
+    "expected": "Roster or provider records show missed essential care.",
+    "management": "Arrange an alternative provider or urgent respite; support an aged care complaint or report as applicable.",
+    "disposition": "Arrange replacement care today if essential needs are unmet; GP review within 24–48 hours."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Undetected dysphagia or silent aspiration",
+    "features": "Difficulty managing food or fluids, recurrent chest infections or a wet voice after swallowing.",
+    "discriminator": "Swallowing difficulty persists even when food and assistance are reliably available; aspiration may be silent.",
+    "tests": "Speech pathology swallowing assessment; instrumental swallow study if recommended.",
+    "expected": "Impaired swallowing or aspiration demonstrated on assessment.",
+    "management": "Arrange a safe, individualised eating and drinking plan; address reversible causes and oral care.",
+    "disposition": "Urgent speech pathology assessment; ED if unable to maintain hydration or respiratory compromise."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Financial exploitation",
+    "features": "The person lacks money for food or prescriptions despite an income or available funds.",
+    "discriminator": "Unauthorised withdrawals or pressure to hand over cards, funds or financial authority.",
+    "tests": "Clinical and financial history; review records only with appropriate consent or authority.",
+    "expected": "Account or transaction discrepancies consistent with the person's account.",
+    "management": "Offer confidential advocacy, social work and legal or financial advice; arrange immediate access to essentials.",
+    "disposition": "Urgent safeguarding advice if ongoing loss or deprivation; GP review within 24–48 hours."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Chemical restraint",
+    "features": "Sedation limits the person's ability to eat, drink or seek help.",
+    "discriminator": "Drowsiness follows administration or a change in a sedating medicine.",
+    "tests": "Medication reconciliation, examination and targeted tests for other causes of altered consciousness.",
+    "expected": "Sedation temporally associated with a sedating medicine or an unexplained administration discrepancy.",
+    "management": "Review and safely adjust the responsible medicine with the prescriber; do not abruptly stop dependence-forming medicines.",
+    "disposition": "ED or 000 for reduced consciousness or respiratory depression; otherwise urgent same-day review."
+   },
+   {
+    "tier": "rare",
+    "condition": "Factitious disorder imposed on another",
+    "features": "A carer reports or induces illness in the dependent person.",
+    "discriminator": "Repeated illness or abnormal findings occur in the carer's presence and are inconsistent with independently observed care.",
+    "tests": "Clinical assessment and careful review of records; investigations directed by the actual illness.",
+    "expected": "Corroborated discrepancies or evidence of induced illness; no single diagnostic test.",
+    "management": "Protect the person, document observations without assuming motive and involve senior clinicians and safeguarding services.",
+    "disposition": "Urgent hospital assessment if ongoing harm or unsafe return."
+   },
+   {
+    "tier": "rare",
+    "condition": "Motor neuron disease or progressive bulbar palsy",
+    "features": "Progressive dysarthria, dysphagia and weight loss, sometimes with limb weakness.",
+    "discriminator": "Progressive bulbar or limb neurological signs despite adequate care availability.",
+    "tests": "Neurological examination and specialist-directed electromyography and nerve conduction studies.",
+    "expected": "Progressive motor signs and neurophysiology supporting motor neuron disease.",
+    "management": "Arrange swallowing, nutrition and respiratory assessment and supportive multidisciplinary care.",
+    "disposition": "Urgent neurology referral; ED if breathing is impaired or oral intake is unsafe."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis secondary to an infected pressure injury",
+    "features": "Pressure injury with spreading infection and fever, hypothermia, acute confusion or circulatory compromise.",
+    "discriminator": "Systemic illness accompanies an infected wound; a pressure injury alone does not establish neglect.",
+    "tests": "Full wound examination, observations, blood cultures and blood tests in hospital.",
+    "expected": "Infected wound with systemic signs; cultures may identify a pathogen.",
+    "management": "Call 000 for suspected sepsis with instability; hospital treatment includes prompt antibiotics, fluids as appropriate and source control. Protect surrounding skin from moisture.",
+    "disposition": "Immediate ED transfer."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Advanced terminal cachexia",
+    "features": "Progressive weight and muscle loss in advanced cancer or end-stage organ disease.",
+    "discriminator": "Loss of appetite and wasting occur despite adequate food and appropriate assistance.",
+    "tests": "Clinical assessment and weight trajectory; investigations guided by known illness and goals of care.",
+    "expected": "Documented progressive wasting in the context of advanced disease.",
+    "management": "Offer preferred foods, symptom relief and palliative care; avoid burdensome feeding interventions inconsistent with the person's wishes.",
+    "disposition": "GP and palliative care review according to symptoms; urgent review if distress or safety needs are unmet."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Severe depression",
+    "features": "Persistent low mood or loss of interest, impaired self-care and reduced appetite.",
+    "discriminator": "Pervasive depressive symptoms and hopelessness persist across settings, rather than only when care is unavailable.",
+    "tests": "Clinical mental health and suicide-risk assessment; no routine investigation confirms depression.",
+    "expected": "A depressive syndrome on clinical assessment, with possible suicidal thoughts.",
+    "management": "Address immediate safety, offer psychological treatment and consider antidepressant treatment after individual assessment.",
+    "disposition": "Immediate ED or crisis assessment for imminent suicide risk or inability to maintain safety; otherwise prompt GP review."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "zinc oxide",
+    "dose": "Apply a thin layer to clean, dry affected surrounding skin",
+    "route": "Topical",
+    "frequency": "After each incontinence episode or cleansing",
+    "duration": "While moisture exposure persists, with regular skin review",
+    "adverse": "Local irritation or contact dermatitis",
+    "contraindications": "Known hypersensitivity; do not pack into a deep wound",
+    "monitoring": "Inspect skin at each care episode",
+    "source": "RACGP Aged care clinical guide: skin integrity and pressure injury care"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe breathing difficulty, new severe confusion, shock, suspected sepsis or immediate violence.",
+    "Arrange emergency assessment for inability to drink, critical medicine interruption with acute symptoms, or no safe immediate care arrangement."
+   ],
+   "amber": [
+    "Arrange same-day assessment for reduced intake or urine, a worsening wound, repeated missed essential medicines, unsafe swallowing or escalating threats.",
+    "If remaining in the community, arrange independent essential care and GP review within 24–48 hours."
+   ],
+   "green": [
+    "Agree on a safe way to contact the person and a trusted support person; avoid leaving information where it could increase danger.",
+    "Offer 1800 ELDERHelp on 1800 353 374 and OPAN on 1800 700 600 when safe to do so."
+   ]
+  },
+  "pearls": [
+   "Speak with the person privately, using an independent accredited interpreter when needed; explain confidentiality and its limits.",
+   "Assess capacity for the particular decision with communication support. A cognitive screening score alone does not determine capacity.",
+   "A capable adult may decline services. Offer ongoing care and safety planning; consider applicable state or territory reporting duties and aged care provider obligations.",
+   "Document exact words, dates, functional findings and injuries objectively; obtain consent for photographs and secure the record.",
+   "Do not assume intent from malnutrition, a pressure injury or a dispensing gap. Neglect and medical illness can coexist.",
+   "For significant malnutrition, assess refeeding risk and arrange monitored nutrition; do not delay emergency glucose for suspected hypoglycaemia."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Intentional carer neglect, Systemic service breakdown",
+    "clue": "Inadequate feeds can cause rapid deterioration; assess hydration, glucose and immediate safety urgently, and follow applicable child protection reporting requirements."
+   },
+   {
+    "variant": "Child or adolescent",
+    "ddx": "Intentional carer neglect, Carer burnout or carer cognitive decline",
+    "clue": "Assess growth, access to treatment and safety; speak privately when appropriate and follow applicable child protection requirements."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Carer burnout or carer cognitive decline, Severe self-neglect, Advanced terminal cachexia",
+    "clue": "Assess functional dependence, cognition and decision-specific capacity while investigating medical causes and safeguarding concerns."
+   },
+   {
+    "variant": "Aboriginal and Torres Strait Islander people",
+    "ddx": "Intentional carer neglect, Financial exploitation",
+    "clue": "Offer culturally safe support from an Aboriginal health worker or service; assess the person's wishes and access to essentials without assuming kinship practices are abuse."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Intentional carer neglect, Systemic service breakdown",
+    "clue": "Offer a private accredited interpreter rather than relying on the carer; check access to services and medicines."
+   },
+   {
+    "variant": "Rural or remote",
+    "ddx": "Systemic service breakdown, Carer burnout or carer cognitive decline",
+    "clue": "Check availability of replacement care, transport and emergency retrieval; use telehealth only if privacy is safe."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Privacy and immediate safety",
+    "q": "Can we speak alone? Do you feel safe here and safe returning home today?",
+    "why": "Allows disclosure and identifies immediate danger."
+   },
+   {
+    "area": "Onset and pattern",
+    "q": "When did the problems with your care start, and how often have they happened?",
+    "why": "Establishes duration, escalation and urgency."
+   },
+   {
+    "area": "Food access",
+    "q": "What have you eaten in the past day, who prepares it, and can you reach food when hungry?",
+    "why": "Distinguishes access problems from poor appetite."
+   },
+   {
+    "area": "Fluid access",
+    "q": "When did you last drink, can you reach water, and has anyone limited your drinks?",
+    "why": "Identifies dehydration risk and possible restriction."
+   },
+   {
+    "area": "Acute illness",
+    "q": "Have you had dizziness, much less urine, fever, new confusion or worsening weakness?",
+    "why": "Screens for dehydration, infection and acute deterioration."
+   },
+   {
+    "area": "Medicines",
+    "q": "Which prescribed medicines have you missed, when was each last taken, and who holds and gives them?",
+    "why": "Identifies critical interruptions and who controls access."
+   },
+   {
+    "area": "Sedation",
+    "q": "Do you become unusually sleepy after any tablets, drops or injections, and do you know what they are?",
+    "why": "Identifies possible medication-related sedation."
+   },
+   {
+    "area": "Personal care and skin",
+    "q": "How often are you helped to wash, change pads or clothes and move position? Are there painful or wet sores?",
+    "why": "Identifies unmet hygiene needs and pressure injuries."
+   },
+   {
+    "area": "Swallowing and appetite",
+    "q": "Do you want to eat but have trouble chewing or swallowing, cough with drinks, or feel full quickly?",
+    "why": "Identifies dysphagia and other medical barriers to intake."
+   },
+   {
+    "area": "Control and threats",
+    "q": "Has anyone withheld care as punishment, threatened you, or stopped you contacting people or attending appointments?",
+    "why": "Assesses coercion, isolation and risk of retaliation."
+   },
+   {
+    "area": "Finances",
+    "q": "Who controls your money and bank cards? Can you buy food and collect prescriptions when needed?",
+    "why": "Identifies financial exploitation or lack of access to essentials."
+   },
+   {
+    "area": "Function and equipment",
+    "q": "Can you get out of bed, use the toilet and reach your phone, call bell, glasses or walking aid?",
+    "why": "Determines dependence and practical safety needs."
+   },
+   {
+    "area": "Care and services",
+    "q": "Who is supposed to help each day, and have carers or services missed visits or said they cannot cope?",
+    "why": "Identifies carer incapacity or service breakdown."
+   },
+   {
+    "area": "Mood and wishes",
+    "q": "How has this affected your mood? Have you felt hopeless or thought of harming yourself, and what help would you prefer?",
+    "why": "Assesses mental health risk and supports the person's choices."
+   }
+  ]
  }
 }

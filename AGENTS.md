@@ -31,11 +31,10 @@
 - Physical examination sheets: recovered chat modules in drafts/chat-extracts/exam-modules → scripts/build-exam-modules.py (deterministic, with a FIXES list for checked corrections) → public/exam-modules/*.html, fetched by /exam/$slug; module list, plates and findings in src/lib/examModules.ts — why: static, bundle-free, one place to map pictures; owner wants no review flag on these sheets.
 - Run import-exam-studio.py with a directory holding uploads-pool.json (e.g. copy to /tmp/pool) — why: without it the bank rebuilds from drafts only and shrinks.
 - Chat-only content is recovered by scripts/recover-chat-content.py from drafts/chat-extracts/raw/2026-11-30-chat into public/chat-guides (shown at /guide, list in src/lib/chatGuides.ts) and drafts/ai-generated/exam/mcq-chat-recovered.json; trade names stripped except vaccines — why: chat drafts reach the app deterministically, flagged unreviewed.
-- Exam Studio (Part 2, /exam-studio): static chunks in public/exam-studio built only by scripts/import-exam-studio.py from drafts/exam-studio-src/uploads-pool.json (deduped uploaded batches) plus drafts/ai-generated/exam; dev-time gap filling via scripts/generate-exam-items.mjs (loop: scripts/run-exam-batches.sh, openai/gpt-6.1-terra); levels assigned 40/40/20 Moderate/Difficult/Very difficult per format; items marked "AI-drafted, unreviewed"; former Exam Bank units (public/exam) merged in by the importer; /exam-bank redirects to /exam-studio — why: owner targets (MCQ 5000, EMQ 4000 cases, KFP 1500, StAMPS 1000, CCE/OSCE 600) with zero runtime AI.
 - Care plan sheets: list in src/lib/carePlans.ts, static HTML in public/care-plans/<slug>.html written only by scripts/generate-care-plans.mjs (checkCarePlan gate: 10 sections, no brands, retired 721/723 only marked retired), shown at /care-plan with "AI-drafted, unreviewed" — why: Part 1 ends with full care plans, bundle-free and zero runtime AI.
 - AI MCQs rotate question_type 30% diagnosis / 30% management / 25% investigation / 15% treatment (MCQ_ROTATION) — why: owner wants diagnosis questions alongside next-step items.
 - AI exam items pass the quality gates in scripts/generate-exam-items.mjs (plausibleMcq: 45–95-word stem, short similar-length options ≤90 chars; minimum case length for KFP/StAMPS/CCE/OSCE); import-exam-studio.py drops AI MCQs failing the same gate — why: owner wants tricky, non-guessable items.
-- Mock exam: one short mixed paper (MIXED in src/lib/examPractice.ts), browser-only; progress in localStorage gp-atlas-exam-progress-v1; self-ratings update the saved mock — why: owner 6 Dec 2026, zero runtime AI.
+- Mock: free MIXED + subscriber FULL_PAPERS (examPractice.ts), browser-only; progress in localStorage gp-atlas-exam-progress-v1; self-ratings update the saved mock — why: owner 6 Dec 2026, zero runtime AI.
 - Exam item writing follows scripts/exam-style-guide.md (NBME, key-features, RACGP CCE/AKT-KFP, ACRRM StAMPS, check-unit evolving cases), injected into the writer prompt — why: owner wants items built the way real exam items are manufactured.
 - Exam Studio hides item titles (except EMQ themes) until the answer is checked; writers keep titles neutral, options matched to the case's site/nature, KFP cases 3–7 lines (45–130 words); MCQ/EMQ stems 3–5 lines; book-length narratives and options (owner 1 Dec 2026) — why: titles must not give away the diagnosis.
 - FPS stations are example dialogues shown only as the guide page /guide/fps-stations (unchanged HTML), never played or marked as CCE stations; /exam-studio/fps redirects there — why: owner 2 Dec 2026.
@@ -43,21 +42,15 @@
 - generate-exam-items.mjs --hard writes Difficult/Very difficult compound-option MCQs (stricter hardOk gate, flagged hard:true); the importer keeps their level outside the 40/40/20 quota — why: owner asked for a block of hard items; mock papers still draw 40/40/20.
 - generate-exam-items.mjs --upgrade/--trim CCE/OSCE rewrites are OFF: importer ignores replaces_scenario files unless EXAM_UPGRADES=1; new stations 3–5 tasks — why: owner (1 Dec 2026) wants the original CCE/OSCE format kept.
 - Presentation worklist puts numbers in drafts/ai-generated/priority.json first — why: owner-chosen chapters get written next.
-- Guides and the 200 decision pathways: list in src/lib/pathways.ts (built by scripts/build-pathway-list.mjs from the pathway catalogue guide), pages written only by scripts/generate-guides.mjs (checkPage gate: required sections, no brands, no unsafe markup; guides backed up to drafts/chat-extracts/guides-backup and never replaced by shorter text) into public/pathways and public/chat-guides; run scripts/build-pathway-index.mjs after writing so /pathways greys out unwritten ones — why: bundle-free, zero runtime AI, content stays flagged unreviewed.
 - FPS practice stations belong to the FPS chapter (Psychiatry & Mental Health in Book), not Exam Studio — why: owner placement (1 Dec 2026).
-- Drug Safety and Lifestyle guides: scripts/build-drug-safety.py and build-lifestyle-guide.py turn PDFs in drafts/chat-extracts/raw into public/chat-guides, linked from Therapeutics — why: deterministic, bundle-free.
 
 - Highlighting in src/lib/highlight.ts (shared); tab-N colours from src/lib/tabColors.ts; PW#/G# computed from list order — why: one scheme, stable numbers.
-- GP Aids: src/lib/gpAids.ts (tested), /gp-aids — why: static, zero runtime AI.
 - EMQ sets carry question_type + lead_in, rotating ~85% diagnosis/investigation/management and ~15% other domains (EMQ_ROTATION); mixed sets rewritten via --emq-fix; existing sets get lead-ins via generate-exam-items.mjs --emq-leadin (emq-leadin-*.json, merged by importer) — why: owner says EMQs ask diagnosis, investigations and management.
-- MCQ/EMQ stems 35–50 words, results allowed, never a diagnostic giveaway (giveaway check), via --emq-trim/--mcq-trim — why: owner.
+- MCQ/EMQ stems 45–95 words via --lengthen (importer applies it over trims), no giveaways — why: owner 9 Dec.
 
-- Telehealth guides: scripts/build-telehealth-guide.py (owner DOCX → public/chat-guides) — why: deterministic.
 - Emergencies in Primary Care: see public/emergency/AGENTS.md — why: no renumbering, bundle-free, zero runtime AI.
 - /reference-updates: owner yearly reference scan from citation-flags.json — why: zero runtime AI.
 - Illustrated procedures: see public/procedures/AGENTS.md.
-- Medical Pronunciation guide: scripts/build-pronunciation-guide.py (owner PDF → public/chat-guides/medical-pronunciation.html), linked from History Taking — why: deterministic, no S renumbering.
-- PDF chapters: scripts/build-pdf-chapter.py → public/chat-guides; pictures in src/assets/chapters — why: deterministic.
 - Page 1: Step 1 then Step 2; variant ddx on ddx page — why: owner.
 
 - CBD cases: see src/components/studio/AGENTS.md.
@@ -65,5 +58,13 @@
 - Concealment: conceal-station-briefs.mjs → conceal-*.json → apply-concealment.py (keeps original_*) — why: owner standard, IDs/marking unchanged.
 - Procedure delete: owner soft delete, content_overrides kind "procedure" — why: restorable, no renumbering.
 - Book chapters numbered as rendered; imaging inside pathology; EBM own chapter (owner 6 Dec) — why: links stable.
-- Sheets use SheetNav.tsx top/bottom; AI-drafted banners hidden (owner reviews) — why: owner 6 Dec.
+- Sheets use SheetNav.tsx top/bottom; hide visible AI-origin and unreviewed labels across reading pages and public notices, retaining provenance and actual review records — why: owner reviews and edits personally.
 - Readers: no unwritten topics/empty picture slots; S254→atlas; Genetics→genetics-master — why: owner 7 Dec.
+- Option standard: KFP_LADDER in importer; extra distractors via --pad <fmt>, appended — why: keys keep indices.
+- "/" is the Vita Clinical Education hub (cards from hub_projects, owner edits on Owner dashboard); the GP Atlas home lives at /atlas — why: one domain front page for several projects.
+
+- Dedicated ECG chapters: scripts/ecg_chapter_content.py appended by build-ecg-topics.py; tiny ecg-chapters index drives /ecg, existing S numbers unchanged — why: static chapter text stays out of the server bundle.
+- Uploaded plates: prepare-uploaded-plates.py deduplicates archives by SHA256; build-uploaded-plate-index.py packages CDN pointers and an HTTP manifest; ClinicalPlates filters by clinicalPlateGroups — why: original archives stay untouched and procedure diagrams stay excluded.
+
+- Extra upload backups are withdrawn; any existing archive storage stays private and the paid backup dashboard is not exposed — why: owner declined duplicate storage costs.
+- Course subscriptions: prices/lookup keys in src/lib/courses.ts (keyed by hub card title); GP Atlas access ignores course price ids; course apps check /api/public/course-access — why: one subscription gateway per course, never cross-unlocking.

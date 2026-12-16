@@ -120,6 +120,18 @@ describe("tables guarded by roles", () => {
 });
 
 describe("account data", () => {
+  it("only the owner can list, upload or delete original upload backups", async () => {
+    await as(OWNER, `insert into storage.objects (bucket_id,name,owner_id) values ('uploads-archive','backup.zip','${OWNER}')`);
+    expect(await as(OWNER, "select name from storage.objects where bucket_id='uploads-archive'")).toEqual([{ name: "backup.zip" }]);
+    for (const uid of [EDITOR, USER, null]) {
+      expect(await as(uid, "select name from storage.objects where bucket_id='uploads-archive'")).toHaveLength(0);
+      await expect(as(uid, "insert into storage.objects (bucket_id,name) values ('uploads-archive','forbidden.zip')")).rejects.toThrow(/row-level security/);
+      await as(uid, "delete from storage.objects where bucket_id='uploads-archive'");
+    }
+    expect(await as(OWNER, "select name from storage.objects where bucket_id='uploads-archive'")).toHaveLength(1);
+    await as(OWNER, "delete from storage.objects where bucket_id='uploads-archive'");
+    expect(await as(OWNER, "select name from storage.objects where bucket_id='uploads-archive'")).toHaveLength(0);
+  });
   it("practice scores are private and can't be written for someone else", async () => {
     await as(USER, `insert into public.emq_attempts (user_id, set_id) values ('${USER}','s1')`);
     expect(await as(EDITOR, "select * from public.emq_attempts")).toHaveLength(0);
@@ -139,4 +151,11 @@ describe("account data", () => {
   });
   it("saved station attempts are closed to direct access", async () =>
     expect(as(USER, "select * from public.exemplar_station_attempts")).rejects.toThrow(/permission denied/));
+  it("front page projects: everyone reads visible cards, only the owner changes them", async () => {
+    expect((await as(null, "select title from public.hub_projects")).length).toBeGreaterThan(0);
+    await expect(as(EDITOR, "insert into public.hub_projects (title) values ('x')")).rejects.toThrow();
+    await as(OWNER, "insert into public.hub_projects (title, hidden) values ('Secret', true)");
+    expect(await as(USER, "select 1 from public.hub_projects where title = 'Secret'")).toHaveLength(0);
+    expect(await as(OWNER, "select 1 from public.hub_projects where title = 'Secret'")).toHaveLength(1);
+  });
 });

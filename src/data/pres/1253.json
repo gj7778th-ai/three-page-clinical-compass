@@ -403,6 +403,30 @@
   {
    "group": "Athletes / Low BMI (<18.5 kg/m2)",
    "advice": "Screen for RED-S (Relative Energy Deficiency in Sport) and eating disorders. Ovulation induction drugs are contraindicated until nutritional restoration, weight recovery, and psychological clearance are achieved."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Offer a pregnancy test, as ovulation can occur before periods return during breastfeeding. If pregnancy is possible, pelvic pain or heavy bleeding warrants urgent assessment for ectopic pregnancy or miscarriage."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe, non-judgemental care and, if preferred, involve an Aboriginal and Torres Strait Islander health worker or Aboriginal Community Controlled Health Service. Discuss practical barriers to investigations and fertility referrals."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter rather than relying on family members, particularly for sensitive fertility and sexual history. Explain investigations and referral pathways, and check preferences about privacy and examination."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Coordinate blood tests and pelvic imaging locally where possible, and consider telehealth fertility advice. Discuss travel, cost and waiting times early when planning specialist referral."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information, communication support and examination adjustments, and seek the person's informed consent without assuming they lack capacity. Discuss reproductive goals and offer support with arranging investigations and referrals."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and ask about reproductive goals, partners and relevant treatments without assumptions. Testosterone may suppress ovulation but is not reliable contraception; discuss its effects on fertility and pregnancy planning with an experienced clinician."
   }
  ],
  "patientEducation": [
@@ -700,5 +724,456 @@
    "why": "Smoking significantly accelerates oocyte depletion, damages sperm DNA fragmentation, and halves IVF pregnancy success."
   }
  ],
- "n": 1253
+ "n": 1253,
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Adolescent",
+   "ddx": "Polycystic ovary syndrome, Non-classic congenital adrenal hyperplasia",
+   "clue": "Adolescent PCOS diagnosis requires both persistent cycle irregularity defined by time since menarche and hyperandrogenism; ovarian ultrasound is not used for diagnosis.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older reproductive age",
+   "ddx": "Perimenopause, Premature ovarian insufficiency",
+   "clue": "Ask about vasomotor symptoms and arrange early fertility assessment; do not delay investigation of irregular cycles.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy or postpartum",
+   "ddx": "Ectopic pregnancy, Hyperprolactinaemia, including prolactinoma and pituitary macroadenoma",
+   "clue": "Test for pregnancy when possible; lactation can suppress ovulation, but ovulation can occur before periods return.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Endurance or high-intensity sport",
+   "ddx": "Functional hypothalamic amenorrhoea",
+   "clue": "Ask about training load, dietary restriction and stress fractures; assess energy availability even if weight is normal.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Are you pregnant, or could you be pregnant?",
+    "answers": [
+     {
+      "answer": "Yes or unsure",
+      "pointsTo": "Ectopic pregnancy",
+      "why": "Test for pregnancy; pain, bleeding or fainting requires urgent assessment."
+     }
+    ]
+   },
+   {
+    "q": "Have facial hair, acne or scalp hair loss developed or progressed rapidly?",
+    "answers": [
+     {
+      "answer": "Longstanding hirsutism with irregular cycles",
+      "pointsTo": "Polycystic ovary syndrome",
+      "why": "Ovulatory dysfunction and androgen excess are diagnostic features."
+     },
+     {
+      "answer": "Rapid progression or voice deepening",
+      "pointsTo": "Androgen-secreting ovarian or adrenal neoplasm",
+      "why": "Rapid virilisation requires urgent investigation."
+     }
+    ]
+   },
+   {
+    "q": "Have you restricted food, increased training or lost weight?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Functional hypothalamic amenorrhoea",
+      "why": "Low energy availability can suppress ovulation, even without low body weight."
+     }
+    ]
+   },
+   {
+    "q": "Do you have milky nipple discharge, headaches or visual changes?",
+    "answers": [
+     {
+      "answer": "Milky discharge",
+      "pointsTo": "Hyperprolactinaemia",
+      "why": "Raised prolactin can suppress ovulation."
+     },
+     {
+      "answer": "Sudden severe headache or visual loss",
+      "pointsTo": "Pituitary macroadenoma or apoplexy",
+      "why": "Possible pituitary apoplexy needs emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Have you had hot flushes or vaginal dryness?",
+    "answers": [
+     {
+      "answer": "Yes, before age 40",
+      "pointsTo": "Premature ovarian insufficiency",
+      "why": "Oestrogen deficiency with irregular or absent cycles warrants prompt assessment."
+     },
+     {
+      "answer": "Yes, in the usual menopausal age range",
+      "pointsTo": "Perimenopause",
+      "why": "Cycle variation and vasomotor symptoms may reflect the menopausal transition."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Urine or serum hCG",
+    "why": "Check pregnancy status before endocrine testing or treatment.",
+    "positive": "Detectable hCG indicates pregnancy but does not establish its location or viability.",
+    "changes": "If pain, bleeding or instability is present, arrange urgent ectopic pregnancy assessment."
+   },
+   {
+    "test": "FSH and oestradiol",
+    "why": "Assess ovarian insufficiency or hypothalamic suppression after pregnancy is excluded.",
+    "positive": "FSH above 25 IU/L supports POI in the appropriate setting; low oestradiol with low or normal FSH supports hypothalamic suppression.",
+    "changes": "Repeat FSH after 4–6 weeks if POI diagnosis is uncertain; refer according to the pattern and clinical context."
+   },
+   {
+    "test": "TSH and prolactin",
+    "why": "Identify treatable endocrine causes of ovulatory dysfunction.",
+    "positive": "Raised TSH with low free T4 supports overt hypothyroidism; prolactin above the laboratory range indicates hyperprolactinaemia.",
+    "changes": "Treat thyroid disease; repeat a mildly raised prolactin and review medications before considering pituitary imaging."
+   },
+   {
+    "test": "Total and calculated free testosterone or free androgen index",
+    "why": "Assess biochemical androgen excess when PCOS or virilisation is suspected.",
+    "positive": "Androgen concentrations above assay-specific female reference ranges indicate biochemical hyperandrogenism.",
+    "changes": "Rapid virilisation or marked elevation prompts urgent specialist assessment for a tumour. Hormonal contraception can make results difficult to interpret."
+   },
+   {
+    "test": "Morning follicular-phase 17-hydroxyprogesterone",
+    "why": "Screen for non-classic congenital adrenal hyperplasia when androgen excess is present.",
+    "positive": "An elevated basal result raises suspicion; an ACTH stimulation test can confirm the diagnosis.",
+    "changes": "Refer to endocrinology for confirmatory testing and management."
+   },
+   {
+    "test": "Serum progesterone",
+    "why": "Assess ovulation approximately seven days before the expected period, rather than automatically on day 21.",
+    "positive": "A luteal progesterone above the laboratory's ovulatory threshold supports recent ovulation.",
+    "changes": "A low result may reflect mistiming; repeat when appropriate rather than diagnosing anovulation from one sample."
+   },
+   {
+    "test": "Pelvic ultrasound",
+    "why": "Assess pelvic anatomy or abnormal bleeding when indicated; ovarian morphology may support adult PCOS diagnosis.",
+    "positive": "Polycystic ovarian morphology is one adult PCOS criterion; an adnexal mass or concerning endometrial appearance requires separate assessment.",
+    "changes": "Do not use a single endometrial thickness cutoff to diagnose hyperplasia in premenopausal patients. Consider biopsy for persistent abnormal bleeding or risk factors."
+   },
+   {
+    "test": "Semen analysis, where relevant",
+    "why": "Assess sperm contribution in parallel with the patient's ovulatory assessment.",
+    "positive": "Absent sperm or abnormal concentration, motility or morphology suggests a sperm factor.",
+    "changes": "Repeat an abnormal result and arrange fertility or urology assessment as appropriate."
+   },
+   {
+    "test": "75 g oral glucose tolerance test",
+    "why": "Assess glycaemia in people with PCOS planning pregnancy.",
+    "positive": "Glucose values meeting laboratory diagnostic criteria indicate impaired glucose regulation or diabetes.",
+    "changes": "Optimise glycaemia before conception and plan pregnancy-specific follow-up."
+   },
+   {
+    "test": "Preconception screening",
+    "why": "Identify modifiable pregnancy risks and offer reproductive carrier screening.",
+    "positive": "Rubella or varicella non-immunity, relevant infection or carrier status prompts further action.",
+    "changes": "Vaccinate non-immune patients before pregnancy and avoid conception for 28 days after a live vaccine; offer partner testing and counselling for relevant carrier results."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Polycystic ovary syndrome",
+    "features": "Longstanding irregular cycles, hirsutism or biochemical androgen excess.",
+    "discriminator": "In adults, two of ovulatory dysfunction, hyperandrogenism and polycystic ovarian morphology are required after excluding mimics.",
+    "tests": "Testosterone and calculated free testosterone or free androgen index; selected pelvic ultrasound.",
+    "expected": "Androgens may exceed assay-specific female reference ranges; ultrasound may show polycystic ovarian morphology.",
+    "management": "Offer individualised lifestyle and metabolic care. If pregnancy is desired, consider letrozole 2.5 mg orally daily for five days from cycle day 2–6, with an experienced fertility clinician after pregnancy exclusion and assessment of other infertility factors.",
+    "disposition": "GP review in 2–4 weeks; refer early to fertility care for anovulation or other identified infertility factors."
+   },
+   {
+    "tier": "common",
+    "condition": "Functional hypothalamic amenorrhoea",
+    "features": "Cycles stop after restricted intake, increased training, weight loss or significant stress.",
+    "discriminator": "Low energy availability can occur at any body weight; it is a diagnosis of exclusion.",
+    "tests": "FSH and oestradiol after excluding pregnancy and other causes.",
+    "expected": "Low oestradiol with low or normal FSH supports hypothalamic suppression.",
+    "management": "Restore energy availability, reduce excessive exercise and offer dietetic and psychological support; assess bone health when prolonged.",
+    "disposition": "GP review in 2–4 weeks; refer to eating-disorder or endocrine services as indicated. Medically unstable eating disorder requires urgent hospital assessment."
+   },
+   {
+    "tier": "common",
+    "condition": "Post-pill or post-depot amenorrhoea",
+    "features": "Absent or irregular periods after stopping hormonal contraception, particularly depot medroxyprogesterone.",
+    "discriminator": "A temporal relationship with the last depot injection suggests delayed return of ovulation.",
+    "tests": "Pregnancy test; further amenorrhoea assessment if cycles do not return or other symptoms are present.",
+    "expected": "Negative pregnancy test and no alternative cause identified; depot-related return of fertility can be delayed.",
+    "management": "Explain variable recovery and offer preconception care; do not assume contraception is still effective.",
+    "disposition": "GP review in 2–3 months, sooner if red flags or persistent amenorrhoea; investigate without delay when fertility concerns warrant it."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hyperprolactinaemia, including prolactinoma and pituitary macroadenoma",
+    "features": "Oligomenorrhoea or amenorrhoea with galactorrhoea; a large pituitary lesion may cause headache or visual field loss.",
+    "discriminator": "Review dopamine-antagonist medicines and thyroid function; sudden severe headache or visual loss suggests apoplexy.",
+    "tests": "Serum prolactin, TSH and pituitary MRI when indicated.",
+    "expected": "Persistent prolactin above the laboratory range; MRI may show a pituitary lesion.",
+    "management": "Address the cause; endocrinology may start cabergoline 0.25 mg orally once or twice weekly, titrated to prolactin and tolerability.",
+    "disposition": "Refer to endocrinology for persistent unexplained elevation; urgent assessment for visual symptoms and ED immediately for suspected apoplexy."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Premature ovarian insufficiency",
+    "features": "Irregular or absent cycles before age 40, sometimes with hot flushes or vaginal dryness.",
+    "discriminator": "Elevated FSH in the setting of at least four months of disordered cycles supports the diagnosis.",
+    "tests": "FSH, with repeat after 4–6 weeks if the diagnosis is uncertain; pregnancy test.",
+    "expected": "FSH above 25 IU/L supports POI in the appropriate clinical context.",
+    "management": "Discuss fertility options and emotional support; offer oestrogen replacement with endometrial protection when appropriate, usually until the age of natural menopause.",
+    "disposition": "Prompt gynaecology or reproductive endocrinology referral; GP review within 2–4 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Non-classic congenital adrenal hyperplasia",
+    "features": "Hirsutism, acne and irregular cycles, often beginning around adolescence.",
+    "discriminator": "An elevated early-morning follicular-phase 17-hydroxyprogesterone suggests adrenal steroid synthesis dysfunction.",
+    "tests": "Morning 17-hydroxyprogesterone and, if indicated, ACTH stimulation test.",
+    "expected": "Elevated basal and stimulated 17-hydroxyprogesterone.",
+    "management": "Refer for endocrine confirmation and individualised treatment; discuss genetic and fertility implications.",
+    "disposition": "Endocrinology referral; GP review in 2–4 weeks with results."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Perimenopause",
+    "features": "Changing cycle length or flow with hot flushes, sleep disturbance or vaginal dryness in later reproductive life.",
+    "discriminator": "Age and evolving cycle pattern are informative; intermittent ovulation and pregnancy remain possible.",
+    "tests": "Clinical diagnosis in typical presentations; pregnancy test if pregnancy is possible.",
+    "expected": "Clinical diagnosis – no routine investigations required in a typical presentation.",
+    "management": "Discuss declining fertility, pregnancy goals and symptom treatment; investigate concerning bleeding.",
+    "disposition": "Offer early fertility referral if pregnancy is desired; GP review in 2–4 weeks."
+   },
+   {
+    "tier": "rare",
+    "condition": "Cushing's syndrome",
+    "features": "Progressive central weight gain, proximal muscle weakness, easy bruising and broad purple striae.",
+    "discriminator": "Progressive discriminatory physical signs are more suggestive than weight gain alone.",
+    "tests": "Endocrinologist-guided screening with an appropriate cortisol test.",
+    "expected": "Failure of cortisol suppression or raised cortisol on validated screening supports further assessment.",
+    "management": "Review glucocorticoid exposure and arrange endocrine investigation of the cause.",
+    "disposition": "Prompt endocrinology referral; urgent hospital assessment if severe complications are present."
+   },
+   {
+    "tier": "rare",
+    "condition": "Asherman's syndrome",
+    "features": "Scant or absent bleeding and infertility after uterine curettage, surgery or endometritis.",
+    "discriminator": "A clear change to very light or absent periods after uterine instrumentation suggests intrauterine adhesions.",
+    "tests": "Hysteroscopy or specialist uterine cavity imaging.",
+    "expected": "Intrauterine adhesions or cavity distortion.",
+    "management": "Specialist hysteroscopic assessment and possible adhesiolysis.",
+    "disposition": "Refer to gynaecology or a fertility specialist; GP review in 2–4 weeks."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Ectopic pregnancy",
+    "features": "Missed or irregular bleeding with unilateral pelvic pain, vaginal bleeding, shoulder-tip pain or syncope.",
+    "discriminator": "A positive pregnancy test with pain or bleeding requires urgent assessment; a positive test does not locate the pregnancy.",
+    "tests": "Urine or serum hCG and urgent transvaginal ultrasound.",
+    "expected": "Positive hCG with an extrauterine pregnancy or pregnancy of unknown location.",
+    "management": "Arrange emergency assessment; resuscitation and medical or surgical treatment are hospital-directed.",
+    "disposition": "ED immediately for pain or bleeding with possible pregnancy; call 000 for collapse or haemodynamic instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Androgen-secreting ovarian or adrenal neoplasm",
+    "features": "Rapidly progressive hirsutism, voice deepening, clitoromegaly or new androgenic alopecia.",
+    "discriminator": "Rapid virilisation or markedly elevated androgens is atypical for PCOS.",
+    "tests": "Total testosterone, adrenal androgens and urgent specialist-directed pelvic or adrenal imaging.",
+    "expected": "Marked androgen elevation and sometimes an ovarian or adrenal mass.",
+    "management": "Arrange urgent specialist localisation and tumour-directed treatment.",
+    "disposition": "Urgent endocrinology and gynaecology referral."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypothyroidism",
+    "features": "Irregular cycles with cold intolerance, constipation, fatigue or dry skin.",
+    "discriminator": "Thyroid dysfunction can cause anovulation and sometimes raised prolactin.",
+    "tests": "TSH and free T4.",
+    "expected": "Raised TSH with low free T4 in overt primary hypothyroidism.",
+    "management": "Treat overt hypothyroidism with levothyroxine; individualise the starting dose and preconception target to clinical circumstances.",
+    "disposition": "GP review in 4–6 weeks after starting or adjusting treatment; seek endocrine advice for complex disease or pregnancy."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Letrozole",
+    "dose": "2.5 mg",
+    "route": "oral",
+    "frequency": "daily on cycle days 2–6",
+    "duration": "5 days per cycle",
+    "adverse": "Hot flushes, headache, fatigue; multiple pregnancy is possible.",
+    "contraindications": "Pregnancy; assess other contraindications before prescribing.",
+    "monitoring": "Exclude pregnancy before each cycle; specialist-guided ovulation and follicular monitoring as appropriate.",
+    "source": "2023 International evidence-based guideline for PCOS; Australian Medicines Handbook"
+   },
+   {
+    "drug": "Medroxyprogesterone acetate",
+    "dose": "10 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "10–14 days, cyclically when clinically indicated",
+    "adverse": "Bloating, breast tenderness, mood change and irregular bleeding.",
+    "contraindications": "Pregnancy, unexplained vaginal bleeding, active breast cancer or severe liver disease.",
+    "monitoring": "Exclude pregnancy first; review bleeding response and investigate persistent abnormal bleeding.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Cabergoline",
+    "dose": "0.25 mg",
+    "route": "oral",
+    "frequency": "once or twice weekly initially",
+    "duration": "Individualised by endocrinology",
+    "adverse": "Nausea, dizziness, postural hypotension and possible impulse-control symptoms.",
+    "contraindications": "Relevant valvular or fibrotic disease and uncontrolled hypertension.",
+    "monitoring": "Prolactin, symptoms and blood pressure; arrange a pregnancy plan with the treating specialist.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Folic acid",
+    "dose": "500 micrograms; higher dose when indicated",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "From at least one month before conception until 12 weeks of pregnancy",
+    "adverse": "Occasional gastrointestinal upset.",
+    "contraindications": "Assess and treat suspected vitamin B12 deficiency.",
+    "monitoring": "Check adherence and whether individual risk factors require a higher dose.",
+    "source": "Australian preconception guidance; Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe bleeding with fainting, or sudden severe pelvic pain with haemodynamic compromise.",
+    "Attend ED immediately for possible pregnancy with pelvic pain or bleeding, or for sudden severe headache or new visual loss."
+   ],
+   "amber": [
+    "Seek urgent medical review for rapidly progressing facial hair, voice deepening, persistent abnormal bleeding or a new visual field problem.",
+    "During ovulation induction, report severe abdominal pain or bloating promptly; stop clomifene and seek urgent review for visual symptoms."
+   ],
+   "green": [
+    "Book a results review in 2–4 weeks and keep a record of bleeding dates.",
+    "Take a pregnancy test if pregnancy is possible and bleeding is delayed; contact the GP if periods remain absent or concerns change."
+   ]
+  },
+  "pearls": [
+   "Investigate irregular cycles and known anovulation without waiting 12 months; assess any relevant sperm factor in parallel.",
+   "In adults with both irregular cycles and hyperandrogenism, ultrasound is not required to diagnose PCOS after excluding mimics.",
+   "Prolonged anovulation with persistent abnormal bleeding or risk factors may require endometrial sampling; no single ultrasound thickness cutoff reliably excludes pathology in a premenopausal patient.",
+   "Consider coeliac disease testing when unexplained subfertility accompanies iron deficiency, gastrointestinal symptoms or malabsorption.",
+   "Ask specifically about exogenous testosterone, anabolic steroids and supplements in either prospective parent; do not stop prescribed treatment without a shared plan.",
+   "Ovulation can precede the first postpartum period. Pregnancy testing remains relevant during breastfeeding."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Adolescent",
+    "ddx": "Polycystic ovary syndrome, Non-classic congenital adrenal hyperplasia",
+    "clue": "Adolescent PCOS diagnosis requires both persistent cycle irregularity defined by time since menarche and hyperandrogenism; ovarian ultrasound is not used for diagnosis."
+   },
+   {
+    "variant": "Older reproductive age",
+    "ddx": "Perimenopause, Premature ovarian insufficiency",
+    "clue": "Ask about vasomotor symptoms and arrange early fertility assessment; do not delay investigation of irregular cycles."
+   },
+   {
+    "variant": "Pregnancy or postpartum",
+    "ddx": "Ectopic pregnancy, Hyperprolactinaemia, including prolactinoma and pituitary macroadenoma",
+    "clue": "Test for pregnancy when possible; lactation can suppress ovulation, but ovulation can occur before periods return."
+   },
+   {
+    "variant": "Endurance or high-intensity sport",
+    "ddx": "Functional hypothalamic amenorrhoea",
+    "clue": "Ask about training load, dietary restriction and stress fractures; assess energy availability even if weight is normal."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Cycle onset and course",
+    "q": "When was your last period, and what were your shortest and longest cycle lengths over the past year?",
+    "why": "Establishes the pattern and duration of ovulatory dysfunction."
+   },
+   {
+    "area": "Bleeding character",
+    "q": "How heavy and long are your periods, and do you bleed between periods or after sex?",
+    "why": "Identifies abnormal bleeding requiring separate assessment."
+   },
+   {
+    "area": "Pregnancy and red flags",
+    "q": "Could you be pregnant, and have you had one-sided pelvic pain, bleeding, shoulder-tip pain or fainting?",
+    "why": "Identifies possible ectopic pregnancy."
+   },
+   {
+    "area": "Fertility goals",
+    "q": "How long have you been trying to conceive, and are you using intercourse, donor sperm or assisted conception?",
+    "why": "Tailors the timing and type of fertility assessment."
+   },
+   {
+    "area": "Intercourse and function",
+    "q": "Where relevant, how often do you have vaginal intercourse, and are pain, erectile or ejaculation problems affecting it?",
+    "why": "Identifies potentially treatable barriers to conception."
+   },
+   {
+    "area": "Androgen excess",
+    "q": "Have you noticed new facial or body hair, severe acne, scalp hair loss, voice deepening or a rapid change in these symptoms?",
+    "why": "Distinguishes longstanding androgen excess from urgent virilisation."
+   },
+   {
+    "area": "Energy availability",
+    "q": "Have your food intake, weight, exercise or stress changed around the time your periods became irregular?",
+    "why": "Screens for hypothalamic suppression and disordered eating."
+   },
+   {
+    "area": "Prolactin and pituitary symptoms",
+    "q": "Have you had milky nipple discharge, persistent headaches or changes to peripheral vision?",
+    "why": "Identifies hyperprolactinaemia and possible pituitary mass effects."
+   },
+   {
+    "area": "Oestrogen deficiency",
+    "q": "Have you experienced hot flushes, night sweats, vaginal dryness or pain with sex?",
+    "why": "Suggests ovarian insufficiency or perimenopause."
+   },
+   {
+    "area": "Thyroid and systemic symptoms",
+    "q": "Have you noticed cold intolerance, constipation, fatigue, neck swelling or unexplained weight change?",
+    "why": "Screens for thyroid disease."
+   },
+   {
+    "area": "Contraceptive and medicine exposure",
+    "q": "When did you last use hormonal contraception, especially a depot injection, and do you take antipsychotics, metoclopramide, steroids, testosterone or supplements?",
+    "why": "Identifies medication-related cycle disturbance."
+   },
+   {
+    "area": "Pelvic and uterine history",
+    "q": "Have you had pelvic infection, endometriosis, pelvic surgery, uterine curettage, or much lighter periods after a uterine procedure?",
+    "why": "Identifies tubal disease and possible intrauterine adhesions."
+   },
+   {
+    "area": "Ovarian reserve and family history",
+    "q": "Have you had chemotherapy or pelvic radiotherapy, or is there a family history of early menopause or genetic conditions?",
+    "why": "Identifies risk of premature ovarian insufficiency."
+   },
+   {
+    "area": "Partner and sperm factors",
+    "q": "Where relevant, has the sperm-producing partner had testicular surgery, undescended testes, fertility problems or testosterone use?",
+    "why": "Identifies sperm factors that warrant parallel assessment."
+   },
+   {
+    "area": "Impact and support",
+    "q": "How are the irregular periods and fertility concerns affecting your wellbeing, relationships and daily life, and what support would help?",
+    "why": "Guides shared decisions and psychological support."
+   }
+  ]
+ }
 }

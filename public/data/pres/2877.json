@@ -353,6 +353,22 @@
   {
    "group": "Aboriginal & Torres Strait Islander Families",
    "advice": "Co-sleeping and shared family sleeping arrangements may be culturally normative and valued. Adapt settling strategies collaboratively without imposing solitary sleeping mandates."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter and ask about the family’s usual sleep routines and expectations without making assumptions. Provide settling advice and written resources in their preferred language where available."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Offer follow-up by telehealth where available and help families access local child and family health services. Arrange timely in-person assessment for red flags such as breathing pauses during sleep or difficulty breathing."
+  },
+  {
+   "group": "People with disability",
+   "advice": "In toddlers with disability, consider pain, reflux, positioning difficulties and sleep-disordered breathing as contributors to waking. Adapt settling strategies to the child’s communication and support needs, involving caregivers and relevant therapists."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask who is involved in the toddler’s settling and overnight care without assuming parents’ genders or family structure. Include caregivers in the sleep plan with the family’s agreement."
   }
  ],
  "patientEducation": [
@@ -694,5 +710,407 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What does your child need to fall asleep initially and after waking?",
+    "answers": [
+     {
+      "answer": "Feeding, rocking or a parent present each time",
+      "pointsTo": "Behavioural insomnia: sleep-onset association type",
+      "why": "The same association may be sought at each waking."
+     }
+    ]
+   },
+   {
+    "q": "What happens when bedtime is announced?",
+    "answers": [
+     {
+      "answer": "Repeated demands, stalling or leaving bed",
+      "pointsTo": "Behavioural insomnia: limit-setting type",
+      "why": "Bedtime resistance is the dominant difficulty."
+     },
+     {
+      "answer": "Distress mainly when the caregiver leaves",
+      "pointsTo": "Developmental separation anxiety",
+      "why": "Separation is the specific trigger."
+     }
+    ]
+   },
+   {
+    "q": "Does your child snore or struggle to breathe during sleep?",
+    "answers": [
+     {
+      "answer": "Habitual snoring with pauses or gasping",
+      "pointsTo": "Obstructive sleep apnoea",
+      "why": "Suggests sleep-related upper airway obstruction."
+     }
+    ]
+   },
+   {
+    "q": "What does an unusual overnight episode look like?",
+    "answers": [
+     {
+      "answer": "Inconsolable and confused, usually early in the night, with no morning recall",
+      "pointsTo": "Night terrors / confusional arousals",
+      "why": "Typical non-REM arousal pattern."
+     },
+     {
+      "answer": "Brief, highly similar motor spells recurring several times a night",
+      "pointsTo": "Nocturnal frontal lobe epilepsy",
+      "why": "Stereotyped recurrent events warrant neurological assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is there itching, pain or feeding-related distress?",
+    "answers": [
+     {
+      "answer": "Scratching inflamed skin",
+      "pointsTo": "Atopic eczema flare",
+      "why": "Itch can interrupt sleep."
+     },
+     {
+      "answer": "Perianal itching at night",
+      "pointsTo": "Enterobiasis / threadworm infestation",
+      "why": "Nocturnal perianal itching is characteristic."
+     },
+     {
+      "answer": "Fever and recent ear pain",
+      "pointsTo": "Acute otitis media",
+      "why": "An acute painful illness may disrupt sleep."
+     },
+     {
+      "answer": "Recurrent arching or abnormal posturing around feeds",
+      "pointsTo": "Gastro-oesophageal reflux disease with Sandifer syndrome",
+      "why": "Feed-associated posturing suggests reflux-related discomfort."
+     }
+    ]
+   },
+   {
+    "q": "Is your child unusually sleepy or having developmental difficulties during the day?",
+    "answers": [
+     {
+      "answer": "Overwhelming daytime sleep episodes or sudden loss of muscle tone with emotion",
+      "pointsTo": "Paediatric narcolepsy",
+      "why": "Requires paediatric sleep assessment."
+     },
+     {
+      "answer": "Loss of skills or concerns about communication and social interaction",
+      "pointsTo": "Autism spectrum disorder or another developmental condition",
+      "why": "Developmental assessment is needed alongside sleep support."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Two-week 24-hour sleep diary",
+    "why": "Clarifies sleep timing, naps, waking and caregiver responses.",
+    "positive": "A reproducible pattern such as long sleep-onset latency after a late nap or repeated waking requiring the same settling aid.",
+    "changes": "Tailors the schedule and settling plan; it does not by itself diagnose an organic disorder."
+   },
+   {
+    "test": "Full blood count and ferritin",
+    "why": "Consider with restless sleep, restricted diet or excess cow's milk.",
+    "positive": "Low ferritin for the laboratory's age-specific range, with or without microcytic anaemia.",
+    "changes": "Supports treatment of iron deficiency and dietary review. Ferritin may be raised by inflammation; a value below 50 micrograms/L alone does not establish iron deficiency."
+   },
+   {
+    "test": "Paediatric overnight polysomnography",
+    "why": "Objectively assesses suspected obstructive sleep apnoea when indicated.",
+    "positive": "Obstructive respiratory events and associated gas-exchange or sleep disruption interpreted using paediatric criteria.",
+    "changes": "Helps a paediatric sleep or ENT specialist determine severity and management."
+   },
+   {
+    "test": "Morning perianal adhesive tape test",
+    "why": "Useful if threadworm is suspected but worms have not been seen.",
+    "positive": "Enterobius eggs on microscopy; samples on three mornings increase detection.",
+    "changes": "Supports treatment and household reinfection prevention."
+   },
+   {
+    "test": "Specialist-directed EEG, potentially with sleep or video",
+    "why": "Evaluates recurrent stereotyped nocturnal events suspicious for epilepsy.",
+    "positive": "Epileptiform activity or a captured electroclinical seizure.",
+    "changes": "Guides paediatric neurology management; a normal EEG does not exclude epilepsy."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Behavioural insomnia of childhood: sleep-onset association type",
+    "features": "Repeated waking requiring feeding, rocking or caregiver presence.",
+    "discriminator": "The same assistance is needed both at sleep onset and after waking.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Sleep history or diary shows the recurring association.",
+    "management": "Agree on responsive settling or gradual retreat; avoid sedatives.",
+    "disposition": "GP or child health nurse review in 2 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Behavioural insomnia of childhood: limit-setting type",
+    "features": "Bedtime refusal, repeated requests or leaving bed.",
+    "discriminator": "Resistance clusters around bedtime limits and caregiver responses.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Bedtime history shows repeated stalling or resistance.",
+    "management": "Use a predictable routine, age-appropriate boundaries and positive reinforcement.",
+    "disposition": "GP or child health nurse review in 2 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Circadian / schedule mismatch",
+    "features": "Prolonged sleep latency or waking associated with an unsuitable sleep schedule.",
+    "discriminator": "Sleep timing improves when bedtime and naps match the child's sleep needs.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Sleep diary shows a timing mismatch, such as a late nap before a long sleep-onset delay.",
+    "management": "Adjust nap and bedtime gradually to the child's actual sleep pattern; avoid rigid nap cut-offs.",
+    "disposition": "Review diary with GP or child health nurse in 2 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Developmental separation anxiety",
+    "features": "Distress at bedtime when a caregiver leaves, often with daytime separation distress.",
+    "discriminator": "Settles with caregiver reassurance and proximity.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Age-appropriate separation-related distress without developmental regression.",
+    "management": "Provide predictable reassurance and a gradual, family-agreed retreat.",
+    "disposition": "GP or child health nurse review in 2–4 weeks if disruptive."
+   },
+   {
+    "tier": "common",
+    "condition": "Atopic eczema flare",
+    "features": "Dry, inflamed skin with scratching and excoriations.",
+    "discriminator": "Waking coincides with itch over eczema patches.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Characteristic dry, inflamed, itchy skin on examination.",
+    "management": "Apply a bland emollient frequently; for mild inflamed areas use hydrocortisone 1% ointment once or twice daily until the flare settles.",
+    "disposition": "GP review in 1–2 weeks; earlier for painful, rapidly worsening or infected skin."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Enterobiasis / threadworm infestation",
+    "features": "Nocturnal perianal itching and scratching.",
+    "discriminator": "Small white threadworms may be visible around the anus at night.",
+    "tests": "Perianal tape test if uncertain.",
+    "expected": "Enterobius eggs on microscopy or visible worms.",
+    "management": "For children aged 2 years or older, mebendazole 100 mg orally once, repeated after 2 weeks; treat household contacts when appropriate and reinforce hand and linen hygiene. Seek age-specific advice for children under 2.",
+    "disposition": "GP review if symptoms persist or recur after treatment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Otitis media with effusion / recurrent acute otitis media",
+    "features": "Ear discomfort or hearing concerns; acute infection may cause fever and sudden pain.",
+    "discriminator": "Bulging, inflamed tympanic membrane suggests acute infection; effusion alone is not acute infection.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Otoscopy shows middle-ear effusion or, in acute otitis media, a bulging tympanic membrane.",
+    "management": "For pain, paracetamol 15 mg/kg orally every 4–6 hours as needed, maximum 4 doses and 60 mg/kg in 24 hours; assess whether acute infection warrants antibiotics.",
+    "disposition": "Review acute pain or fever within 24–48 hours if not improving; refer for persistent effusion or hearing concerns."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Night terrors / confusional arousals",
+    "features": "Screaming, confusion and difficulty consoling during an incomplete awakening.",
+    "discriminator": "Usually occurs early in the night, with little or no recall afterwards.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Typical history of non-REM arousal; a caregiver video may help.",
+    "management": "Keep the child safe, avoid forcibly waking them and maintain adequate sleep.",
+    "disposition": "GP review if frequent or injurious; refer to paediatrics or sleep specialist if atypical."
+   },
+   {
+    "tier": "rare",
+    "condition": "Gastro-oesophageal reflux disease with Sandifer syndrome",
+    "features": "Recurrent abnormal neck or back posturing associated with reflux symptoms.",
+    "discriminator": "Posturing is temporally related to feeds or regurgitation.",
+    "tests": "Clinical assessment; specialist-directed reflux testing if diagnosis remains uncertain.",
+    "expected": "Reproducible feed-associated posturing; reflux testing may show pathological reflux.",
+    "management": "Assess feeding and growth; arrange specialist-directed reflux management rather than empiric sedatives.",
+    "disposition": "Paediatric referral; urgent assessment for dehydration, bilious vomiting, bleeding or poor growth."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Obstructive sleep apnoea / adenotonsillar hypertrophy",
+    "features": "Habitual snoring, laboured breathing, gasping or witnessed pauses during sleep.",
+    "discriminator": "Obstructed breathing during sleep, sometimes with enlarged tonsils or growth concerns.",
+    "tests": "ENT examination; paediatric polysomnography when indicated.",
+    "expected": "Sleep study demonstrates obstructive respiratory events; tonsil size alone does not establish severity.",
+    "management": "Arrange ENT or paediatric sleep assessment; treat contributing nasal obstruction if identified.",
+    "disposition": "Prompt specialist referral; ED for significant breathing difficulty or concerning recurrent apnoea. Call 000 for cyanosis or unresponsiveness."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Nocturnal frontal lobe epilepsy",
+    "features": "Brief, recurrent stereotyped motor or hypermotor events during sleep.",
+    "discriminator": "Highly similar episodes can occur multiple times per night.",
+    "tests": "Specialist-directed EEG, potentially with sleep and video.",
+    "expected": "Captured epileptiform activity or electroclinical seizure; routine EEG can be normal.",
+    "management": "Protect from injury, record a safe video if possible and arrange neurological assessment.",
+    "disposition": "Prompt paediatric neurology referral; call 000 for a prolonged seizure, breathing compromise or failure to recover."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Iron deficiency without anaemia",
+    "features": "Restless sleep with limited iron intake or excess cow's milk; daytime signs may be subtle.",
+    "discriminator": "Low ferritin can be present despite a normal haemoglobin.",
+    "tests": "Ferritin and full blood count.",
+    "expected": "Ferritin below the age-appropriate laboratory reference range, with or without anaemia.",
+    "management": "Treat confirmed deficiency with elemental iron 3 mg/kg orally once daily and improve dietary iron; continue for at least 3 months after anaemia correction and recheck stores.",
+    "disposition": "GP review in 2–4 weeks for tolerance and response; arrange repeat blood tests and earlier review if anaemic."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "hydrocortisone",
+    "dose": "1% ointment, thin layer to inflamed skin",
+    "route": "topical",
+    "frequency": "once or twice daily",
+    "duration": "until the flare settles",
+    "adverse": "Local stinging; skin thinning with prolonged inappropriate use.",
+    "contraindications": "Hypersensitivity; seek assessment for suspected skin infection.",
+    "monitoring": "Review itch, inflammation and skin integrity in 1–2 weeks.",
+    "source": "Royal Children's Hospital Melbourne: eczema clinical practice guidance"
+   },
+   {
+    "drug": "mebendazole",
+    "dose": "100 mg for children aged 2 years or older",
+    "route": "oral",
+    "frequency": "single dose, repeated after 2 weeks",
+    "duration": "two doses",
+    "adverse": "Abdominal discomfort or diarrhoea.",
+    "contraindications": "Hypersensitivity; seek age-specific advice for children under 2 years and advice before treating pregnant household contacts.",
+    "monitoring": "Check symptom resolution, second dose and household reinfection.",
+    "source": "Royal Children's Hospital Melbourne: worm infection information"
+   },
+   {
+    "drug": "ferrous sulfate",
+    "dose": "3 mg/kg of elemental iron",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "At least 3 months after anaemia correction; confirm replenishment of iron stores.",
+    "adverse": "Constipation, abdominal discomfort, dark stools and tooth staining.",
+    "contraindications": "Iron overload or hypersensitivity.",
+    "monitoring": "Check adherence and tolerance; repeat full blood count and ferritin as clinically indicated. Keep securely out of reach because overdose is dangerous.",
+    "source": "Royal Children's Hospital Melbourne: iron deficiency clinical practice guideline"
+   },
+   {
+    "drug": "paracetamol",
+    "dose": "15 mg/kg; maximum 60 mg/kg and 4 doses in 24 hours",
+    "route": "oral",
+    "frequency": "every 4–6 hours as needed",
+    "duration": "short term for pain",
+    "adverse": "Overdose can cause severe liver injury.",
+    "contraindications": "Hypersensitivity; seek prescribing advice in significant liver disease.",
+    "monitoring": "Check current weight, product concentration and all other paracetamol-containing products.",
+    "source": "Royal Children's Hospital Melbourne: acute pain management guidance"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the sleep problem start, and was it sudden or gradual? What had changed around that time?",
+    "why": "Distinguishes an acute illness or change in routine from a longstanding pattern."
+   },
+   {
+    "area": "Sleep schedule",
+    "q": "Across a usual 24 hours, when does your child go to bed, fall asleep, wake for the day and nap?",
+    "why": "Identifies sleep timing and nap mismatch."
+   },
+   {
+    "area": "Bedtime routine",
+    "q": "Can you walk me through the hour before bed, including screens, feeds and where your child falls asleep?",
+    "why": "Identifies routines and sleep-onset associations."
+   },
+   {
+    "area": "Settling",
+    "q": "What happens when you leave the room or set a bedtime limit, and what have you tried?",
+    "why": "Distinguishes separation distress and bedtime resistance and helps choose an acceptable strategy."
+   },
+   {
+    "area": "Night waking",
+    "q": "How often and for how long does your child wake, and what helps them return to sleep?",
+    "why": "Defines the pattern and the support needed after waking."
+   },
+   {
+    "area": "Breathing",
+    "q": "Do you hear snoring, see breathing pauses, gasping or increased effort, or notice unusual sleep positions?",
+    "why": "Screens for obstructive sleep apnoea and urgent breathing concerns."
+   },
+   {
+    "area": "Unusual events",
+    "q": "During an episode, what movements occur, how long does it last, can your child respond, and do they remember it?",
+    "why": "Helps distinguish parasomnia from possible seizures."
+   },
+   {
+    "area": "Itch",
+    "q": "Does your child scratch dry or inflamed skin, or scratch around their bottom particularly at night?",
+    "why": "Looks for eczema or threadworms."
+   },
+   {
+    "area": "Pain and illness",
+    "q": "Has there been fever, ear pain, constipation, vomiting or any other apparent pain?",
+    "why": "Identifies treatable illness disrupting sleep."
+   },
+   {
+    "area": "Feeding and iron",
+    "q": "What does your child eat and drink, including the amount of cow's milk and any overnight bottles?",
+    "why": "Assesses iron intake and feeding-related waking."
+   },
+   {
+    "area": "Restlessness",
+    "q": "Are the legs or whole body unusually restless in sleep, and is there any discomfort when resting?",
+    "why": "Helps assess restless sleep and whether iron testing is appropriate."
+   },
+   {
+    "area": "Development and daytime impact",
+    "q": "How are daytime alertness, behaviour, growth, communication and skills? Has your child lost any skills?",
+    "why": "Identifies sleep impact and developmental red flags."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "Have you tried antihistamines, cough medicines, melatonin, supplements or other remedies for sleep?",
+    "why": "Identifies potentially harmful sedatives and guides safe advice."
+   },
+   {
+    "area": "Environment and safety",
+    "q": "Where and with whom does your child sleep, and can they climb out of the cot or become trapped?",
+    "why": "Allows a culturally respectful plan that addresses the actual sleep environment."
+   },
+   {
+    "area": "Caregiver wellbeing",
+    "q": "How are you coping, who can give you a break, and have you felt worried you might hurt yourself or your child?",
+    "why": "Identifies exhaustion, mental health needs and immediate safety risks."
+   }
+  ],
+  "ageSexVariants": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for cyanosis, severe breathing difficulty, unresponsiveness or a prolonged seizure.",
+    "If a caregiver may imminently harm the child or themselves, place the child in a safe space, seek immediate help and call 000.",
+    "Attend ED urgently for suspected serious illness, including postauricular swelling with fever, dehydration or bilious vomiting."
+   ],
+   "amber": [
+    "Arrange prompt assessment for habitual snoring with witnessed pauses or gasping, recurrent stereotyped nocturnal events, poor growth or developmental regression.",
+    "Seek earlier review for worsening ear pain, persistent fever, painful or rapidly worsening eczema, or escalating caregiver exhaustion."
+   ],
+   "green": [
+    "Keep a 24-hour sleep diary and agree on a settling approach that the family can sustain.",
+    "Review in approximately 2 weeks; contact the GP or child health nurse sooner if the plan is not working or concerns change."
+   ]
+  },
+  "pearls": [
+   "Brief night arousals are normal; tailor the goal to the family's needs rather than requiring solitary sleep.",
+   "Do not use sedating antihistamines as sleep treatment in toddlers; promethazine is contraindicated under 2 years.",
+   "Melatonin is not routine treatment for behavioural toddler insomnia; seek specialist advice if considering it.",
+   "A ferritin below 50 micrograms/L is not, by itself, diagnostic of iron deficiency; interpret the result with age-specific ranges and inflammation.",
+   "Otitis media with effusion is not the same as acute otitis media and does not routinely require antibiotics.",
+   "Lateral neck X-ray is not a routine first test for suspected paediatric obstructive sleep apnoea.",
+   "Also assess persistent nasal obstruction or allergic rhinitis, developmental concerns and caregiver depression when suggested by the history; provide interpreter or early parenting support as needed."
+  ]
  }
 }

@@ -355,6 +355,38 @@
   {
    "group": "Aboriginal and Torres Strait Islander Peoples",
    "advice": "Involve Aboriginal Health Workers / Liaison Officers early. Explore preferences regarding 'Passing on Country'. Ensure large extended kinship networks are included in goals-of-care meetings to prevent family conflict and unwarranted calls for CPR during collapse."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Aortic aneurysm is rare in infants and may be associated with congenital or genetic conditions. Decisions about resuscitation should involve parents, neonatal and cardiac specialists, and paediatric palliative care, guided by the infant’s best interests."
+  },
+  {
+   "group": "Children",
+   "advice": "Seek paediatric cardiology and palliative care input, including assessment for an underlying genetic condition where appropriate. Discuss resuscitation with the child and parents in a developmentally appropriate way, and document a plan for symptom relief."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Involve the adolescent directly in discussions about prognosis and resuscitation, assessing their capacity to participate in decisions. Address confidentiality and document who should be involved if they lose capacity."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Pregnancy can increase the risk of aortic dissection or rupture; coordinate care with obstetric, cardiology and palliative care specialists. Review symptom-control medicines individually for pregnancy or breastfeeding while prioritising comfort and the patient’s wishes."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified health interpreter for discussions about prognosis, CPR and advance care planning rather than relying on family to interpret. Check understanding and explore the patient’s preferences about family involvement and end-of-life care."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange a locally workable plan with the GP, ambulance service and available community or palliative care providers, accounting for long response times. Ensure the documented resuscitation decision and any prescribed comfort medicines are accessible to those providing care."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and supported decision-making, and assess decision-making capacity individually rather than assuming incapacity. Document the patient’s wishes and involve their nominated supporters or legally appointed substitute decision-maker as appropriate."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask whom the patient wants involved, including a partner or chosen family, without assuming relationships or preferences. Support formal documentation of the appropriate substitute decision-maker under local law and respect privacy."
   }
  ],
  "patientEducation": [
@@ -716,5 +748,184 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify the request",
+    "ask": "What does not being resuscitated mean to you, and what would you like help putting in place?"
+   },
+   {
+    "step": "Understand the situation",
+    "ask": "What have you been told about the aneurysm and the reasons an operation is not being offered?"
+   },
+   {
+    "step": "Agree on priorities",
+    "ask": "What matters most to you if you become seriously unwell?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "When did you decide you would not want CPR, and has your preference changed over time?",
+    "why": "Understands the development and stability of the request."
+   },
+   {
+    "area": "Understanding",
+    "q": "What have you been told about why the aneurysm cannot be operated on, and is there anything you would like clarified?",
+    "why": "Identifies unanswered questions and whether specialist clarification is wanted."
+   },
+   {
+    "area": "CPR",
+    "q": "What do you understand CPR to involve, and what concerns you most about it?",
+    "why": "Clarifies the request without assuming what the patient means."
+   },
+   {
+    "area": "Scope of care",
+    "q": "Apart from CPR, which treatments or types of support would you want or not want if you became seriously unwell?",
+    "why": "Avoids assuming that no CPR means no other care."
+   },
+   {
+    "area": "Values",
+    "q": "What abilities, activities or aspects of dignity and comfort matter most to you?",
+    "why": "Guides care towards the patient's priorities."
+   },
+   {
+    "area": "Emergency preferences",
+    "q": "If you became suddenly very unwell, where would you prefer to be cared for, and would you want an ambulance or hospital care?",
+    "why": "Helps develop a workable crisis plan."
+   },
+   {
+    "area": "Fears and uncertainty",
+    "q": "What worries you most about what might happen, and how much detail about the future would you like?",
+    "why": "Tailors discussion and support."
+   },
+   {
+    "area": "Decision-making support",
+    "q": "Is there anything that would help you understand information, communicate your wishes or make decisions?",
+    "why": "Supports participation and accessible communication."
+   },
+   {
+    "area": "Documents",
+    "q": "Have you already made an advance care directive or resuscitation plan, and where are copies kept?",
+    "why": "Identifies existing instructions and access gaps."
+   },
+   {
+    "area": "Substitute decision-maker",
+    "q": "Who would you trust to speak for you if you could not, and have you formally appointed them?",
+    "why": "Identifies the preferred representative and any appointment needed."
+   },
+   {
+    "area": "Family and supporters",
+    "q": "Who would you like involved in these conversations, and does anyone disagree with or misunderstand your wishes?",
+    "why": "Plans a patient-led discussion and addresses conflict."
+   },
+   {
+    "area": "Home supports",
+    "q": "Who is available to support you at home, and what help or information would they need in a crisis?",
+    "why": "Checks whether the plan is practical for the household."
+   },
+   {
+    "area": "Culture and communication",
+    "q": "Are there cultural, spiritual, language or community preferences you would like included in your care and planning?",
+    "why": "Makes the plan personally and culturally appropriate."
+   },
+   {
+    "area": "Practical goals",
+    "q": "Are there trips, driving needs, family events or other plans you would like us to discuss with your care team?",
+    "why": "Connects advice to the patient's practical priorities."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Unclear scope of a no-CPR request",
+    "need": "Distinguish CPR from other care and explain uncertainty without coercion.",
+    "solution": "Discuss and document preferences for different situations, including comfort-focused care."
+   },
+   {
+    "issue": "Instructions may not be available in an emergency",
+    "need": "A recognisable, locally appropriate plan accessible to responders.",
+    "solution": "Complete relevant documents and agree where copies will be kept and shared."
+   },
+   {
+    "issue": "Family disagreement",
+    "need": "Respect the patient's decisions and clarify who may speak if the patient cannot.",
+    "solution": "With consent, offer a supported family meeting and discuss formal appointment of a substitute decision-maker."
+   },
+   {
+    "issue": "Home crisis planning",
+    "need": "A realistic plan for sudden deterioration, including after-hours contacts.",
+    "solution": "Coordinate a written plan with the patient, GP, palliative care team and local ambulance service."
+   },
+   {
+    "issue": "Existing sheet contains categorical claims",
+    "need": "Avoid presenting uncertain outcomes, driving restrictions or legal processes as universal.",
+    "solution": "Seek individual specialist advice and check current local requirements before relying on those statements."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Support informed decisions",
+    "detail": "Explain options and uncertainty, support communication, and document the patient's decisions without presuming incapacity.",
+    "source": "RACGP: Advance care planning in general practice"
+   },
+   {
+    "duty": "Apply local advance care law",
+    "detail": "Check the relevant state or territory requirements for directives, witnessing and substitute decision-maker appointments; legal effect varies by jurisdiction.",
+    "source": "Advance Care Planning Australia: state and territory resources"
+   },
+   {
+    "duty": "Share appropriately",
+    "detail": "With the patient's consent, provide copies to relevant clinicians and supporters and discuss uploading the directive to My Health Record.",
+    "source": "RACGP: Advance care planning in general practice"
+   },
+   {
+    "duty": "Address driving individually",
+    "detail": "Check current fitness-to-drive standards and applicable local reporting requirements rather than assuming a universal restriction.",
+    "source": "Austroads: Assessing Fitness to Drive"
+   }
+  ],
+  "sampleWording": [
+   "Not wanting CPR does not mean we stop caring for you. We can make a plan for the care and comfort you do want.",
+   "A sudden crisis may be unpredictable. Let us discuss what matters to you and make sure the people responding can find your wishes.",
+   "You can revisit these decisions if your wishes change."
+  ],
+  "documents": [
+   "State or territory advance care directive form, as applicable",
+   "State or territory substitute decision-maker appointment form, as applicable",
+   "Locally recognised resuscitation plan or order",
+   "Written crisis plan and contact list"
+  ],
+  "actions": [
+   {
+    "action": "Confirm the patient's understanding and document the scope of their current wishes.",
+    "who": "GP and patient",
+    "when": "At this consultation"
+   },
+   {
+    "action": "Check local directive, appointment and resuscitation-plan requirements; help make copies accessible.",
+    "who": "GP and patient",
+    "when": "Promptly"
+   },
+   {
+    "action": "With consent, involve the nominated supporter and coordinate a crisis plan with community palliative care and local ambulance services.",
+    "who": "GP, patient and care team",
+    "when": "Promptly"
+   },
+   {
+    "action": "Review the plan, contacts and documents when preferences or circumstances change.",
+    "who": "GP and patient",
+    "when": "At follow-up and as needed"
+   }
+  ],
+  "switchToClinical": [
+   "If sudden severe chest, abdominal or back pain, collapse or major bleeding occurs, call 000 and tell the dispatcher about the aneurysm and any available advance care or resuscitation plan.",
+   "If there is new deterioration or an urgent concern, arrange prompt clinical assessment consistent with the patient's wishes."
+  ]
  }
 }

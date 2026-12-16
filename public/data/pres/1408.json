@@ -456,6 +456,38 @@
   {
    "group": "Mental health",
    "advice": "For anxiety, depression, PTSD, or burnout, certificates should describe functional effects such as concentration, attendance, sleep, and interactions, rather than relying on diagnostic labels alone."
+  },
+  {
+   "group": "Children",
+   "advice": "For a child undertaking permitted work, such as entertainment, assess how the condition affects the specific tasks and hours. Check relevant state or territory rules and involve a parent or guardian appropriately."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Ask about the actual duties, supervision and hours, including how work affects school and recovery. Discuss confidentiality and the young person's capacity to consent before sharing health information."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Assess the person's usual functional capacity and the demands of their role rather than assuming restrictions based on age. Consider whether comorbidities or medicines affect tasks such as driving, lifting or operating machinery."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Ask about the patient's priorities and who they would like involved in care, and offer access to an Aboriginal Community Controlled Health Service where available. Agree on what information can be shared with the employer."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter to clarify work tasks, restrictions and the purpose of the certificate; do not rely on the employer as interpreter. Explain what will be disclosed and obtain consent before contacting the workplace."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider telehealth when clinically appropriate, while arranging an in-person assessment if examination is needed to judge safe duties. Account for travel, local services and access to follow-up when setting the review date."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about usual duties, existing adjustments and changes needed because of the current condition; do not assume disability means inability to work. Describe functional requirements and adjustments, disclosing diagnosis only when appropriate and with consent."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient's affirmed name and discuss privacy before including sensitive information. For recovery after gender-affirming care, specify relevant restrictions, such as lifting limits, without disclosing the procedure unnecessarily."
   }
  ],
  "patientEducation": [
@@ -748,5 +780,192 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify",
+    "ask": "Who needs the certificate, for what purpose, and by when?"
+   },
+   {
+    "step": "Understand the work",
+    "ask": "What are your usual duties and what modified duties are available?"
+   },
+   {
+    "step": "Agree on disclosure",
+    "ask": "What information are you comfortable sharing, and with whom?"
+   },
+   {
+    "step": "Plan",
+    "ask": "What period and review arrangements are needed, subject to a supportable clinical opinion?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Purpose",
+    "q": "Who requested the certificate, and what decision will they use it for?",
+    "why": "Identifies the intended recipient and purpose."
+   },
+   {
+    "area": "Form",
+    "q": "Is there an employer form, workers' compensation certificate, insurer form or Services Australia form?",
+    "why": "Identifies the appropriate document."
+   },
+   {
+    "area": "Timing",
+    "q": "When is the document due, and what dates does the request cover?",
+    "why": "Clarifies urgency and the period requested."
+   },
+   {
+    "area": "Course of request",
+    "q": "Is this a new request, an extension or a change to an existing certificate?",
+    "why": "Identifies previous advice and review needs."
+   },
+   {
+    "area": "Job",
+    "q": "What is your role, and what are its main duties and usual hours?",
+    "why": "Provides context for task-specific wording."
+   },
+   {
+    "area": "Task demands",
+    "q": "Does the job involve lifting, prolonged standing, driving, machinery, heights or other safety-critical tasks?",
+    "why": "Identifies duties needing explicit consideration."
+   },
+   {
+    "area": "Work environment",
+    "q": "Where and how is the work performed, including shifts, travel, supervision and available breaks?",
+    "why": "Clarifies practical demands and exposures."
+   },
+   {
+    "area": "Requested changes",
+    "q": "Which duties or hours would you like changed, and what would you like to continue doing?",
+    "why": "Defines the patient's priorities."
+   },
+   {
+    "area": "Options",
+    "q": "What alternative duties or adjustments has the workplace offered, and are they actually available?",
+    "why": "Helps make recommendations workable."
+   },
+   {
+    "area": "Previous arrangements",
+    "q": "Have modified duties or different hours been tried before, and what was your experience?",
+    "why": "Identifies useful or impractical arrangements."
+   },
+   {
+    "area": "Other advice",
+    "q": "Do you have a current certificate, return-to-work plan or advice from another treating professional?",
+    "why": "Helps reconcile existing recommendations."
+   },
+   {
+    "area": "Claim context",
+    "q": "Is there a work-related injury claim, insurance claim or other process underway, and in which state or territory?",
+    "why": "Identifies jurisdiction-specific requirements."
+   },
+   {
+    "area": "Privacy",
+    "q": "What information are you happy for the certificate to include, and may we contact anyone about the available duties?",
+    "why": "Agrees on disclosure and communication."
+   },
+   {
+    "area": "Impact and support",
+    "q": "Are there workplace, financial, language or access concerns that affect your options or follow-up?",
+    "why": "Identifies barriers and support needs."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Unclear or unavailable duties",
+    "need": "An accurate description of tasks and practical alternatives.",
+    "solution": "Request a job description or duties list; avoid endorsing duties that cannot be adequately characterised."
+   },
+   {
+    "issue": "Certificate exceeds available evidence",
+    "need": "A factual, supportable opinion.",
+    "solution": "Distinguish reported information from the clinician's opinion and arrange further assessment when needed."
+   },
+   {
+    "issue": "Retrospective or open-ended request",
+    "need": "Clear dates and defensible limits.",
+    "solution": "Record the consultation and issue dates accurately; explain the basis and any uncertainty for an earlier period, and set a review plan."
+   },
+   {
+    "issue": "Sensitive information",
+    "need": "Only appropriate disclosure to the intended recipient.",
+    "solution": "Discuss the wording with the patient and describe functional limitations without a diagnosis where appropriate."
+   },
+   {
+    "issue": "Workplace conflict or claim",
+    "need": "An impartial clinical opinion and appropriate administrative support.",
+    "solution": "Document the request without assuming motive; direct workplace or claim questions to the relevant adviser or regulator."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Accuracy and independence",
+    "detail": "Provide an honest, objective certificate within the clinician's knowledge; do not certify unsupported restrictions or dates.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Privacy and consent",
+    "detail": "Discuss what will be disclosed and to whom; obtain consent for workplace contact unless another lawful basis applies.",
+    "source": "Office of the Australian Information Commissioner, Australian Privacy Principles"
+   },
+   {
+    "duty": "Use the correct process",
+    "detail": "Check the relevant state or territory workers' compensation regulator's form and requirements when a claim is involved.",
+    "source": "Relevant state or territory workers' compensation regulator"
+   },
+   {
+    "duty": "Evidence for leave",
+    "detail": "If the request also concerns sick leave, explain that evidence requirements may differ from a modified-duties recommendation.",
+    "source": "Fair Work Ombudsman, evidence of sick or carer's leave"
+   }
+  ],
+  "sampleWording": [
+   "I assessed [patient name] on [date]. In my opinion, they have capacity for modified duties from [start date] to [end date], subject to the following supported restrictions: [specific tasks and limits]. Review is planned for [date].",
+   "The duties available at the workplace have not been confirmed. These recommendations should be considered against the actual duties offered."
+  ],
+  "documents": [
+   "Employer job description, duties list and proposed return-to-work plan",
+   "Existing certificates and relevant correspondence",
+   "Applicable workers' compensation, insurer or Services Australia form"
+  ],
+  "actions": [
+   {
+    "action": "Provide the relevant form, job description and proposed duties.",
+    "who": "Patient",
+    "when": "Before or during the consultation"
+   },
+   {
+    "action": "Establish a supportable capacity opinion and document the basis, limits and agreed disclosure.",
+    "who": "GP",
+    "when": "Before issuing the certificate"
+   },
+   {
+    "action": "Issue the appropriate document with specific restrictions, applicable dates and review arrangements.",
+    "who": "GP",
+    "when": "After the opinion is established"
+   },
+   {
+    "action": "Discuss practical duties with the workplace, with the patient's consent where clinician contact is needed.",
+    "who": "Patient and workplace; GP if agreed",
+    "when": "Before modified duties commence"
+   },
+   {
+    "action": "Review the arrangement and update the certificate if warranted.",
+    "who": "Patient and GP",
+    "when": "By the stated review date or sooner if needed"
+   }
+  ],
+  "switchToClinical": [
+   "A capacity opinion cannot be supported from the information available.",
+   "The patient reports a new or worsening health concern or an immediate work-safety risk.",
+   "Urgent safety concerns require prompt clinical assessment rather than certificate-only discussion."
+  ]
  }
 }

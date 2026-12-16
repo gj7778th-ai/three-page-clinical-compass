@@ -602,6 +602,30 @@
   {
    "group": "Agricultural & Farm Workers",
    "advice": "High risk of atypical polymicrobial and clostridial soil infections (gas gangrene); require immediate aggressive wound debridement, Benzylpenicillin, and early dual-agent tetanus protection."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Pain and compartment syndrome may be difficult to assess; swelling, reduced limb movement or distress warrant urgent hospital assessment. Consider non-accidental injury when the history or findings are inconsistent, and follow child protection requirements."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess for sports, workplace or machinery-related injury and offer confidential discussion where appropriate. Consider the young person’s capacity to consent under applicable law and involve safeguarding services when indicated."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer an Aboriginal and Torres Strait Islander health worker and involvement of family or community supports if the patient wishes. Explain the need for urgent transfer and arrange culturally safe follow-up close to home where possible."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter to establish the injury mechanism, explain urgent treatment and support informed consent; do not rely on children to interpret. Emergency treatment should not be delayed while an interpreter is arranged."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange early retrieval for suspected major crush injury or compartment syndrome, as deterioration and acute kidney injury can occur during prolonged transport. Discuss fluid management, monitoring and destination with the retrieval service."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt communication and examination to the person’s needs, and ask about their usual sensation, movement and pain expression; impaired sensation can make compartment syndrome harder to recognise. Support the person to participate in consent, involving their chosen support person or substitute decision-maker when appropriate."
   }
  ],
  "patientEducation": [
@@ -933,6 +957,36 @@
    "variant": "Closed Morel-Lavallée Internal Degloving from Run-Over Impact",
    "presentation": "Pedestrian knocked down and run over by a truck tire at low speed, presenting with minimal skin lacerations but extensive flank/hip swelling.",
    "clinicalNuance": "Subcutaneous tissue sheared off deep fascia creating a massive potential dead space that fills with litres of liquefying fat, blood, and lymph."
+  },
+  {
+   "variant": "Child",
+   "ddx": "Acute Compartment Syndrome (ACS), Complex Fracture-Dislocation with Soft-Tissue Haematoma",
+   "clue": "Increasing distress, analgesic requirement or reduced limb movement may be the presenting clue; arrange urgent paediatric assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Crush Syndrome / Systemic Traumatic Rhabdomyolysis",
+   "clue": "Ask about a prolonged long lie; check potassium and creatinine and reassess fluid tolerance.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Blunt Torso Crush with Visceral / Aortic Rupture, Hypovolaemic / Haemorrhagic Shock",
+   "clue": "Prioritise maternal trauma resuscitation and urgently involve obstetrics for appropriate fetal assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Farming",
+   "ddx": "Clostridial Myonecrosis (Gas Gangrene), Crush Syndrome / Systemic Traumatic Rhabdomyolysis",
+   "clue": "Ask about prolonged machinery entrapment and soil contamination; arrange urgent retrieval and assess tetanus protection.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Acute Compartment Syndrome (ACS), Crush Syndrome / Systemic Traumatic Rhabdomyolysis",
+   "clue": "Activate retrieval early and agree on monitoring and fluid treatment during transport.",
+   "kind": "age-sex"
   }
  ],
  "drugSexHistory": [
@@ -961,5 +1015,440 @@
    "ask": "Is there any chance you could be pregnant, and when was your last menstrual period?",
    "why": "Dictates urgent obstetric monitoring, positioning (avoid aortocaval compression), and avoidance of contraindicated radiological contrast or medications where possible."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What crushed you, where, and for how long?",
+    "answers": [
+     {
+      "answer": "Prolonged compression of a thigh, calf or buttock",
+      "pointsTo": "Crush Syndrome / Systemic Traumatic Rhabdomyolysis",
+      "why": "Large muscle mass and prolonged compression increase systemic risk."
+     },
+     {
+      "answer": "Chest, abdomen or pelvis compressed",
+      "pointsTo": "Blunt Torso Crush with Visceral / Aortic Rupture",
+      "why": "Major internal injury may be hidden."
+     }
+    ]
+   },
+   {
+    "q": "Is pain increasing, especially when the fingers or toes are moved?",
+    "answers": [
+     {
+      "answer": "Severe worsening pain with passive stretch",
+      "pointsTo": "Acute Compartment Syndrome (ACS)",
+      "why": "Suggests rising pressure in an injured muscle compartment."
+     }
+    ]
+   },
+   {
+    "q": "Is the injured hand or foot cold, pale, numb or weak?",
+    "answers": [
+     {
+      "answer": "Cold or pale with new weakness",
+      "pointsTo": "Traumatic Ischaemia / Arterial Disruption",
+      "why": "Suggests impaired arterial supply."
+     }
+    ]
+   },
+   {
+    "q": "Have you passed urine, and has its colour changed?",
+    "answers": [
+     {
+      "answer": "Little urine or dark brown urine",
+      "pointsTo": "Crush Syndrome / Systemic Traumatic Rhabdomyolysis",
+      "why": "Raises concern for muscle breakdown and kidney injury."
+     }
+    ]
+   },
+   {
+    "q": "Is there a soft, fluid-like swelling over the hip or thigh?",
+    "answers": [
+     {
+      "answer": "Fluctuant swelling after a shearing impact",
+      "pointsTo": "Morel-Lavallée Lesion (Closed Internal Degloving)",
+      "why": "Suggests a closed degloving collection."
+     }
+    ]
+   },
+   {
+    "q": "Was a wound contaminated with soil, and is it rapidly worsening?",
+    "answers": [
+     {
+      "answer": "Rapid swelling, discolouration or foul discharge",
+      "pointsTo": "Clostridial Myonecrosis (Gas Gangrene)",
+      "why": "Devitalised, contaminated muscle can develop fulminant infection."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Mechanism",
+    "q": "What object caused the injury, which body parts were trapped, and was there a fall, run-over or shearing force?",
+    "why": "Identifies potentially hidden limb and torso injury."
+   },
+   {
+    "area": "Time course",
+    "q": "When did compression start and end, and has pain or swelling worsened since release?",
+    "why": "Prolonged compression and progressive symptoms increase concern."
+   },
+   {
+    "area": "Rescue",
+    "q": "Are you still trapped, and were fluids or other treatment given before or after release?",
+    "why": "Guides immediate rescue coordination and handover."
+   },
+   {
+    "area": "Pain",
+    "q": "Where is the pain, how severe is it, and does passive movement of the fingers or toes worsen it?",
+    "why": "Progressive stretch pain can indicate compartment syndrome."
+   },
+   {
+    "area": "Nerve and circulation",
+    "q": "Have you developed tingling, numbness, weakness, coldness or a colour change beyond the injury?",
+    "why": "Identifies nerve or arterial compromise."
+   },
+   {
+    "area": "Urine",
+    "q": "When did you last pass urine, how much was there, and was it red or brown?",
+    "why": "Oliguria or dark urine can accompany rhabdomyolysis or kidney injury."
+   },
+   {
+    "area": "Systemic symptoms",
+    "q": "Have you felt faint, confused, unusually weak, breathless or aware of an irregular heartbeat?",
+    "why": "May indicate shock or electrolyte-related cardiac toxicity."
+   },
+   {
+    "area": "Other trauma",
+    "q": "Were your head, neck, chest, abdomen or pelvis struck or compressed, and is there pain or difficulty breathing?",
+    "why": "Major associated injury can be concealed."
+   },
+   {
+    "area": "Wounds and contamination",
+    "q": "Is the skin broken, and did soil, manure, water or machinery debris enter the wound?",
+    "why": "Changes wound and infection management."
+   },
+   {
+    "area": "Tetanus",
+    "q": "Have you completed your tetanus vaccinations, and when was your last dose?",
+    "why": "Determines prophylaxis for a tetanus-prone wound."
+   },
+   {
+    "area": "Long lie",
+    "q": "Were you unable to move for a prolonged period, and were alcohol, sedatives or other drugs involved?",
+    "why": "Body-weight compression may cause occult rhabdomyolysis."
+   },
+   {
+    "area": "Health and medicines",
+    "q": "Do you have kidney or heart disease, and do you take anticoagulants, anti-inflammatories or other regular medicines?",
+    "why": "Changes bleeding risk, fluid tolerance and medication decisions."
+   },
+   {
+    "area": "Function and baseline",
+    "q": "What movement and sensation were normal for you before the injury, and can you use the limb now?",
+    "why": "Helps identify new deficits and document functional impact."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Could you be pregnant, and if so, how many weeks pregnant are you?",
+    "why": "Guides obstetric assessment alongside maternal resuscitation."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "ECG and continuous cardiac monitoring",
+    "why": "Detect cardiac effects of hyperkalaemia.",
+    "positive": "Peaked T waves, QRS widening or arrhythmia.",
+    "changes": "Treat suspected hyperkalaemic cardiac toxicity immediately; a normal ECG does not exclude hyperkalaemia."
+   },
+   {
+    "test": "Potassium, creatinine, urea and blood gas",
+    "why": "Detect electrolyte disturbance, kidney injury and acidosis.",
+    "positive": "Elevated potassium or creatinine, or metabolic acidosis.",
+    "changes": "Urgent emergency treatment; involve intensive care or nephrology for refractory abnormalities."
+   },
+   {
+    "test": "Serial creatine kinase",
+    "why": "Assess muscle injury when rhabdomyolysis is suspected.",
+    "positive": "Elevated and potentially rising creatine kinase.",
+    "changes": "Supports serial renal and electrolyte monitoring; the initial value may be normal."
+   },
+   {
+    "test": "Urine dipstick and microscopy",
+    "why": "Look for pigment from muscle breakdown.",
+    "positive": "Dipstick positive for blood with few red cells on microscopy suggests myoglobinuria.",
+    "changes": "Supports rhabdomyolysis assessment but does not confirm it or exclude other causes."
+   },
+   {
+    "test": "Compartment pressure measurement",
+    "why": "Assist assessment when the examination is unreliable or equivocal.",
+    "positive": "Elevated compartment pressure, including a low diastolic-to-compartment pressure difference.",
+    "changes": "Supports urgent surgical decision-making; do not delay surgery for measurement when clinical suspicion is high."
+   },
+   {
+    "test": "Limb radiographs",
+    "why": "Identify fracture or dislocation.",
+    "positive": "Fracture line, displacement or joint incongruity.",
+    "changes": "Guides immobilisation and orthopaedic treatment."
+   },
+   {
+    "test": "Vascular imaging",
+    "why": "Define suspected arterial injury when the patient is stable and imaging will not delay care.",
+    "positive": "Arterial occlusion, contrast extravasation or loss of flow.",
+    "changes": "Guides vascular repair; immediate vascular consultation is required for an ischaemic limb."
+   },
+   {
+    "test": "Trauma imaging",
+    "why": "Identify occult torso injury in an appropriate trauma setting.",
+    "positive": "Free fluid, visceral injury, haemorrhage or aortic injury.",
+    "changes": "Directs urgent operative or endovascular management."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Complex Fracture-Dislocation with Soft-Tissue Haematoma",
+    "features": "Focal bony tenderness, deformity and painful loss of function.",
+    "discriminator": "Deformity or joint incongruity localises the structural injury.",
+    "tests": "Limb radiographs",
+    "expected": "Fracture, displacement or dislocation.",
+    "management": "Immobilise and document neurovascular findings; paracetamol 1 g orally if appropriate for an adult.",
+    "disposition": "ED for urgent orthopaedic assessment; immediate ambulance transfer for open injury or neurovascular compromise."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Morel-Lavallée Lesion (Closed Internal Degloving)",
+    "features": "Fluctuant swelling over the lateral hip or thigh after shearing trauma.",
+    "discriminator": "A mobile fluid collection over fascia, sometimes with reduced skin sensation.",
+    "tests": "Soft-tissue ultrasound",
+    "expected": "Fluid collection between subcutaneous tissue and fascia.",
+    "management": "Protect the overlying skin; specialist assessment for compression, drainage or debridement as appropriate.",
+    "disposition": "Same-day ED or trauma assessment for a new significant collection; surgical follow-up for recurrence."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Traumatic Deep Vein Thrombosis (DVT)",
+    "features": "New unilateral limb swelling and tenderness after injury or immobilisation.",
+    "discriminator": "Persistent or delayed swelling along the venous drainage territory.",
+    "tests": "Compression venous ultrasound",
+    "expected": "A non-compressible vein or demonstrable thrombus.",
+    "management": "Arrange anticoagulation after bleeding risk and operative plans are assessed.",
+    "disposition": "Same-day ED or acute assessment; emergency transfer for breathlessness or chest pain."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Traumatic Peripheral Nerve Neuropraxia / Axonotmesis",
+    "features": "Sensory loss or weakness in a specific peripheral nerve distribution.",
+    "discriminator": "Deficit follows an injured nerve territory.",
+    "tests": "Clinical diagnosis – no routine investigations required initially.",
+    "expected": "Documented focal motor or sensory deficit.",
+    "management": "Protect and splint an affected limb; arrange rehabilitation and serial nerve examination.",
+    "disposition": "Urgent ED assessment for a new deficit after significant crush; specialist review if persistent."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Fat Embolism Syndrome (FES)",
+    "features": "Hypoxaemia and confusion developing after a long-bone or pelvic fracture, sometimes with petechiae.",
+    "discriminator": "Delayed respiratory and neurological deterioration after fracture.",
+    "tests": "Pulse oximetry, blood gas and chest imaging",
+    "expected": "Hypoxaemia and potentially bilateral pulmonary opacities.",
+    "management": "Provide oxygen and respiratory support; arrange fracture stabilisation.",
+    "disposition": "Immediate ED or inpatient escalation to trauma and intensive care."
+   },
+   {
+    "tier": "rare",
+    "condition": "Traumatic Rhabdomyolysis-Induced Disseminated Intravascular Coagulation (DIC)",
+    "features": "Diffuse bleeding or oozing after severe tissue injury.",
+    "discriminator": "Bleeding from multiple sites with consumptive coagulopathy.",
+    "tests": "Full blood count, coagulation profile, fibrinogen and D-dimer",
+    "expected": "Low platelets or fibrinogen, prolonged clotting times and elevated D-dimer.",
+    "management": "Treat the underlying injury and provide blood components guided by bleeding and laboratory results.",
+    "disposition": "Immediate trauma, haematology and intensive care management."
+   },
+   {
+    "tier": "rare",
+    "condition": "Systemic Capillary Leak Syndrome",
+    "features": "Recurrent unexplained shock with generalised oedema.",
+    "discriminator": "Haemoconcentration and low albumin without albuminuria suggest this alternative diagnosis.",
+    "tests": "Full blood count, serum albumin and urine protein",
+    "expected": "High haematocrit, low albumin and no significant albuminuria.",
+    "management": "Careful haemodynamic support under intensive care guidance.",
+    "disposition": "Immediate ED and intensive care assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute Compartment Syndrome (ACS)",
+    "features": "Progressive severe pain, tense compartment and pain on passive stretch; altered sensation may occur.",
+    "discriminator": "Symptoms progress within a defined muscle compartment; pulses may remain present.",
+    "tests": "Clinical assessment; compartment pressure if examination is equivocal or unreliable",
+    "expected": "Tense painful compartment or elevated pressure with a low pressure difference.",
+    "management": "Remove constrictive dressings, keep limb at heart level and arrange immediate surgical decompression; give titrated analgesia.",
+    "disposition": "Call 000 and obtain immediate orthopaedic or trauma surgical assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Crush Syndrome / Systemic Traumatic Rhabdomyolysis",
+    "features": "Prolonged muscle compression, swelling, weakness, dark urine or reduced urine output.",
+    "discriminator": "Systemic muscle breakdown can develop even when external injury looks limited.",
+    "tests": "Serial creatine kinase, potassium, creatinine, blood gas, urine and ECG",
+    "expected": "Rising creatine kinase; possible hyperkalaemia, kidney injury or pigment-positive urine.",
+    "management": "Give IV sodium chloride 0.9% titrated to perfusion and fluid tolerance; treat hyperkalaemic ECG changes with calcium gluconate under emergency protocol.",
+    "disposition": "Call 000; urgent trauma-centre transfer with cardiac monitoring and early retrieval consultation."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Traumatic Ischaemia / Arterial Disruption",
+    "features": "Cold or pale limb, reduced pulses and new motor or sensory loss.",
+    "discriminator": "An acutely ischaemic limb after injury requires immediate vascular action.",
+    "tests": "Bedside Doppler; CT angiography if stable and it will not delay intervention",
+    "expected": "Absent distal flow, arterial occlusion or contrast extravasation.",
+    "management": "Protect the limb, control bleeding and arrange urgent vascular repair; anticoagulation is a specialist decision.",
+    "disposition": "Call 000 and obtain immediate vascular and trauma surgical assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Clostridial Myonecrosis (Gas Gangrene)",
+    "features": "Rapidly worsening pain, swelling, skin discolouration and systemic toxicity in a contaminated wound.",
+    "discriminator": "Rapid muscle necrosis with possible crepitus or foul discharge.",
+    "tests": "Blood cultures and operative tissue sampling; imaging only if it does not delay surgery",
+    "expected": "Necrotic muscle, potentially tissue gas or clostridial organisms.",
+    "management": "Immediate surgical debridement and IV benzylpenicillin plus clindamycin according to local emergency guidance.",
+    "disposition": "Call 000; immediate surgical and intensive care assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hypovolaemic / Haemorrhagic Shock",
+    "features": "Tachycardia, poor perfusion or hypotension after major crush trauma.",
+    "discriminator": "Evidence of external or concealed blood loss with circulatory compromise.",
+    "tests": "Haemoglobin, blood gas, crossmatch and trauma imaging as appropriate",
+    "expected": "Elevated lactate or identified haemorrhage; early haemoglobin may be normal.",
+    "management": "Control bleeding, keep warm and activate trauma and blood transfusion protocols.",
+    "disposition": "Call 000 for immediate trauma-centre transfer."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Necrotising Fasciitis Post-Blunt Crush",
+    "features": "Rapidly spreading severe pain and swelling with systemic illness after injury.",
+    "discriminator": "Pain extending beyond visible skin changes and rapidly progressive toxicity.",
+    "tests": "Urgent surgical exploration and tissue sampling",
+    "expected": "Necrotic fascia or tissue identified at exploration.",
+    "management": "Immediate surgical debridement and broad-spectrum IV antibiotics according to local guidance; do not delay surgery for imaging.",
+    "disposition": "Call 000; immediate surgical and intensive care assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Blunt Torso Crush with Visceral / Aortic Rupture",
+    "features": "Chest, abdominal or back pain, bruising, respiratory distress or shock after torso compression.",
+    "discriminator": "High-energy torso compression can cause major internal injury without an obvious wound.",
+    "tests": "Trauma CT with contrast when stable; bedside ultrasound as directed by the trauma team",
+    "expected": "Visceral injury, free fluid, haemorrhage or aortic disruption.",
+    "management": "Resuscitate and arrange immediate trauma surgery or vascular intervention as indicated.",
+    "disposition": "Call 000 for immediate major-trauma transfer."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Malignant Hyperthermia-like Exertional/Crush Crisis",
+    "features": "Hypercarbia, muscle rigidity and rising temperature during or after exposure to a triggering anaesthetic.",
+    "discriminator": "Anaesthetic-trigger exposure suggests malignant hyperthermia; crush injury alone does not establish it.",
+    "tests": "Blood gas, end-tidal carbon dioxide and creatine kinase",
+    "expected": "Rising carbon dioxide, acidosis and elevated creatine kinase.",
+    "management": "Stop triggering agents and give dantrolene under the malignant hyperthermia emergency protocol.",
+    "disposition": "Immediate anaesthetic and intensive care emergency response."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "sodium chloride 0.9%",
+    "dose": "Individualise to perfusion, injury pattern and fluid tolerance",
+    "route": "IV",
+    "frequency": "As directed by emergency or retrieval team",
+    "duration": "During acute resuscitation",
+    "adverse": "Fluid overload and hyperchloraemic acidosis",
+    "contraindications": "Use caution in heart failure, oliguria and pulmonary oedema",
+    "monitoring": "Blood pressure, respiratory status, electrolytes, creatinine and urine output",
+    "source": "Australian Resuscitation Council; local trauma and retrieval protocol"
+   },
+   {
+    "drug": "calcium gluconate",
+    "dose": "10 mL of 10% solution",
+    "route": "IV",
+    "frequency": "Slowly over 3–5 minutes for hyperkalaemic ECG changes; follow local emergency protocol",
+    "duration": "Acute treatment",
+    "adverse": "Bradycardia, hypotension and tissue injury with extravasation",
+    "contraindications": "Hypercalcaemia; seek specialist advice with suspected digoxin toxicity",
+    "monitoring": "Continuous ECG and IV site",
+    "source": "Australian Medicines Handbook; local hyperkalaemia protocol"
+   },
+   {
+    "drug": "paracetamol",
+    "dose": "1 g for an adult",
+    "route": "oral",
+    "frequency": "Every 4–6 hours as needed; maximum 4 g in 24 hours",
+    "duration": "Short term",
+    "adverse": "Liver injury in overdose",
+    "contraindications": "Severe hepatic impairment; dose adjustment may be needed with low body weight or liver disease",
+    "monitoring": "Total daily intake from all products",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for significant entrapment, severe or increasing pain, a tense limb, new numbness or weakness, a cold or pale extremity, or major bleeding.",
+    "Call 000 for dark urine or markedly reduced urine after significant compression, collapse, palpitations, chest pain or breathlessness.",
+    "Do not wait for test results or absent pulses before escalating suspected compartment syndrome."
+   ],
+   "amber": [
+    "After a minor injury assessed as safe for outpatient care, seek same-day reassessment for increasing swelling, pain, bruising, wound redness or difficulty using the limb.",
+    "Follow the hospital's arranged renal, wound and rehabilitation reviews after significant injury."
+   ],
+   "green": [
+    "Only a minor injury without concerning findings should be managed at home after clinical assessment; use the agreed analgesia and wound-care plan.",
+    "Arrange GP review within 24–48 hours if symptoms persist, or sooner if they worsen."
+   ]
+  },
+  "pearls": [
+   "Ensure scene safety, call 000 and follow emergency-service instructions. Do not delay rescue or release solely to establish IV access; trained teams may start fluids before extrication when feasible.",
+   "A normal initial ECG, creatine kinase or peripheral pulse does not rule out evolving crush complications.",
+   "Routine urine alkalinisation or forced diuresis is not established renal protection; discuss bicarbonate with the emergency or retrieval team for specific indications.",
+   "Fluid needs differ in haemorrhage, kidney injury and heart failure; avoid a fixed high infusion rate without reassessment.",
+   "The existing sheet's claimed examination accuracy figures and MESS amputation threshold should not be used as definitive rules.",
+   "A crush injury alone is not malignant hyperthermia, and treatment with dantrolene is not routine for traumatic rhabdomyolysis.",
+   "Check tetanus vaccination and immunoglobulin requirements against the Australian Immunisation Handbook.",
+   "Avoid nephrotoxic medicines during acute kidney injury; decisions about restarting them should be individualised rather than based on a fixed blanket interval."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Acute Compartment Syndrome (ACS), Complex Fracture-Dislocation with Soft-Tissue Haematoma",
+    "clue": "Increasing distress, analgesic requirement or reduced limb movement may be the presenting clue; arrange urgent paediatric assessment."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Crush Syndrome / Systemic Traumatic Rhabdomyolysis",
+    "clue": "Ask about a prolonged long lie; check potassium and creatinine and reassess fluid tolerance."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Blunt Torso Crush with Visceral / Aortic Rupture, Hypovolaemic / Haemorrhagic Shock",
+    "clue": "Prioritise maternal trauma resuscitation and urgently involve obstetrics for appropriate fetal assessment."
+   },
+   {
+    "variant": "Farming",
+    "ddx": "Clostridial Myonecrosis (Gas Gangrene), Crush Syndrome / Systemic Traumatic Rhabdomyolysis",
+    "clue": "Ask about prolonged machinery entrapment and soil contamination; arrange urgent retrieval and assess tetanus protection."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Acute Compartment Syndrome (ACS), Crush Syndrome / Systemic Traumatic Rhabdomyolysis",
+    "clue": "Activate retrieval early and agree on monitoring and fluid treatment during transport."
+   }
+  ]
+ }
 }

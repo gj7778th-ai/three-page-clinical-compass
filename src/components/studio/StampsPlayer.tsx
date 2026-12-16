@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { PictureBanner } from "@/components/PictureBanner";
 import { Button } from "@/components/ui/button";
 import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, MapPin, XCircle } from "lucide-react";
 import { scoreStampsParts } from "@/lib/exam-engine";
@@ -95,7 +96,7 @@ export function StampsPlayer({ item, itemNumber, totalCount, onRecord, onPrev, o
 
       {item.illustration && (
         <figure className="rounded-md border border-border bg-background p-3 max-w-md">
-          <img src={item.illustration.src} alt={submitted ? item.title : `Station ${itemNumber} image`} className="w-full rounded object-contain max-h-64" />
+          <PictureBanner title={item.title} hideTitle={!submitted} /><img src={item.illustration.src} alt={submitted ? item.title : `Station ${itemNumber} image`} className="w-full rounded object-contain max-h-64" />
           <figcaption className="mt-2 text-xs text-muted-foreground">{item.illustration.caption}</figcaption>
         </figure>
       )}

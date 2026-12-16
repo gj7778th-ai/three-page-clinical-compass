@@ -387,6 +387,38 @@
   {
    "group": "Pregnancy",
    "advice": "Consult 'MotherSafe' or specialized databases for drug safety in pregnancy/lactation."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Review weight-based doses, recent dose changes and medicines given by caregivers, including exposure through breastmilk. Poor feeding, unusual drowsiness, breathing difficulty or a widespread rash warrants urgent assessment."
+  },
+  {
+   "group": "Children",
+   "advice": "Check the dose against current weight and confirm the formulation and measuring device used. Ask about over-the-counter medicines and involve the child and caregiver in describing the reaction."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer confidential discussion where appropriate and assess the young person's capacity to consent. Ask non-judgementally about prescribed medicines, supplements, alcohol and other drugs that may contribute to symptoms or interactions."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care, including involvement of an Aboriginal or Torres Strait Islander health worker if the patient wishes. Ask respectfully about all medicines and any traditional remedies, and agree on a practical follow-up plan."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter rather than relying on family to explain symptoms, risks or treatment changes. Ask about medicines obtained overseas and traditional remedies, and check understanding of the agreed plan."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider local access to pathology, pharmacies and follow-up when investigating a suspected adverse reaction or changing treatment. Arrange urgent transfer for severe reactions rather than relying on delayed review."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible communication and allow extra time to identify changes from the person's usual functioning. With consent, involve a support person or carer and check whether administration difficulties could be contributing to the problem."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask sensitively about all medicines, including gender-affirming hormones or HIV prevention and treatment medicines, when assessing interactions or adverse effects. Protect confidentiality and avoid assumptions about anatomy, partners or medicine use."
   }
  ],
  "patientEducation": [
@@ -683,6 +715,363 @@
    "topic": "Over-the-counter / Herbal",
    "ask": "Are you taking any supplements or shop-bought remedies like St John's Wort or anti-inflammatories?",
    "why": "Potential CYP450 interactions (St John's Wort) or increased bleeding risk (NSAIDs + SSRIs/Anticoagulants)."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the symptom begin, and has it been constant, intermittent or worsening?",
+    "why": "Establishes the clinical course."
+   },
+   {
+    "area": "Medicine timeline",
+    "q": "When did you start each medicine, change its dose or formulation, or miss doses?",
+    "why": "Assesses temporal plausibility and withdrawal effects."
+   },
+   {
+    "area": "Symptom character",
+    "q": "What exactly happens, where is it, and how severe is it?",
+    "why": "Characterises the reaction and its severity."
+   },
+   {
+    "area": "Dose relationship",
+    "q": "Does it occur after each dose, with meals, or at a particular time of day?",
+    "why": "May identify a dose-related or administration-related effect."
+   },
+   {
+    "area": "Dechallenge and prior reactions",
+    "q": "Have symptoms changed after a missed dose or stopping the medicine, and has this happened with it before?",
+    "why": "Helps assess causality without deliberately re-exposing the patient."
+   },
+   {
+    "area": "Airway and circulation",
+    "q": "Have you had tongue or throat swelling, wheeze, faintness or collapse?",
+    "why": "Screens for anaphylaxis or angioedema."
+   },
+   {
+    "area": "Skin and systemic features",
+    "q": "Have you developed a painful rash, blisters, peeling, mouth or eye sores, fever or facial swelling?",
+    "why": "Screens for severe cutaneous drug reactions."
+   },
+   {
+    "area": "Neurological and mental health",
+    "q": "Have you noticed confusion, severe drowsiness, tremor, muscle stiffness, agitation or thoughts of suicide?",
+    "why": "Identifies potentially serious neurological or psychiatric effects."
+   },
+   {
+    "area": "Bleeding and organ injury",
+    "q": "Have you had black stools, unusual bleeding, dark urine, yellow eyes or reduced urine output?",
+    "why": "Screens for bleeding, liver injury and kidney injury."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "What prescribed medicines, over-the-counter products, supplements, traditional remedies, alcohol or other drugs do you use?",
+    "why": "Identifies unrecorded agents and interactions."
+   },
+   {
+    "area": "Administration",
+    "q": "How do you take the medicine, and have there been any dispensing, measuring or accidental extra-dose errors?",
+    "why": "Identifies preventable toxicity or dosing errors."
+   },
+   {
+    "area": "Patient susceptibility",
+    "q": "Do you have kidney or liver disease, could you be pregnant, or have you had a similar drug allergy before?",
+    "why": "Identifies susceptibility and treatment constraints."
+   },
+   {
+    "area": "Sexual function",
+    "q": "Have desire, arousal or orgasm changed since starting or changing the medicine?",
+    "why": "Identifies an often-undisclosed antidepressant adverse effect."
+   },
+   {
+    "area": "Impact and alternatives",
+    "q": "How is this affecting sleep, work, driving or taking your medicines, and did similar symptoms occur before treatment?",
+    "why": "Assesses functional impact and competing explanations."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Is there breathing difficulty, tongue swelling or collapse?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Anaphylaxis or angioedema",
+      "why": "Airway or circulatory compromise requires immediate emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is there a painful blistering rash or mouth or eye involvement?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "SJS/TEN",
+      "why": "Skin pain and mucosal involvement are warning signs."
+     }
+    ]
+   },
+   {
+    "q": "Was a medicine started or its dose changed before symptoms began?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible adverse drug reaction",
+      "why": "A plausible sequence supports but does not prove causality."
+     }
+    ]
+   },
+   {
+    "q": "Is there fever or a sore throat while taking clozapine or carbimazole?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Agranulocytosis",
+      "why": "Infection symptoms can herald severe neutropenia."
+     }
+    ]
+   },
+   {
+    "q": "Were fatigue and weight gain present before the suspected medicine?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Hypothyroidism",
+      "why": "A pre-existing course suggests an alternative diagnosis."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC with differential",
+    "why": "Investigate fever, bruising or a suspected severe drug eruption.",
+    "positive": "Severe neutropenia in agranulocytosis; eosinophilia may occur in DRESS.",
+    "changes": "Severe neutropenia with fever needs emergency care; organ assessment is needed for suspected DRESS."
+   },
+   {
+    "test": "Electrolytes, urea and creatinine",
+    "why": "Assess suspected hyponatraemia, kidney injury or impaired drug clearance.",
+    "positive": "Low sodium or a rise in creatinine.",
+    "changes": "Guides urgency, medicine adjustment and fluid management."
+   },
+   {
+    "test": "Liver function tests",
+    "why": "Assess jaundice or suspected systemic drug hypersensitivity.",
+    "positive": "Raised aminotransferases, alkaline phosphatase or bilirubin.",
+    "changes": "Significant injury prompts urgent assessment and review of the suspected drug."
+   },
+   {
+    "test": "Creatine kinase and renal function",
+    "why": "Assess significant muscle pain or weakness during statin treatment.",
+    "positive": "Raised creatine kinase; kidney injury may accompany rhabdomyolysis.",
+    "changes": "Marked elevation, dark urine or weakness warrants urgent assessment and stopping the statin."
+   },
+   {
+    "test": "ECG",
+    "why": "Assess syncope, palpitations or suspected cardiotoxicity.",
+    "positive": "Bradycardia, conduction block, arrhythmia or prolonged QTc.",
+    "changes": "Significant abnormalities require urgent hospital assessment."
+   },
+   {
+    "test": "Drug concentration, when applicable",
+    "why": "Assess suspected toxicity from medicines such as lithium or digoxin; record dose and sampling time.",
+    "positive": "A concentration above the applicable therapeutic range, interpreted with timing and clinical findings.",
+    "changes": "Suspected toxicity requires withholding the drug and urgent advice; toxicity can occur despite a reported therapeutic concentration."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Investigate fatigue or weight gain not clearly explained by a medicine.",
+    "positive": "Raised TSH with low free T4 in primary hypothyroidism.",
+    "changes": "Supports thyroid treatment rather than attributing symptoms solely to medicines."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Metformin gastrointestinal intolerance",
+    "features": "Nausea or loose stools after starting metformin or increasing its dose.",
+    "discriminator": "Symptoms relate to metformin initiation or titration and may improve with dose reduction.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "A compatible dose and symptom timeline.",
+    "management": "Take metformin with food; consider slower titration or modified-release metformin 500 mg orally with the evening meal, if appropriate.",
+    "disposition": "GP review in 1–2 weeks; review sooner for dehydration or persistent symptoms."
+   },
+   {
+    "tier": "common",
+    "condition": "ACE inhibitor-induced cough",
+    "features": "Persistent dry, tickling cough after starting an ACE inhibitor.",
+    "discriminator": "No sputum or fever; cough may begin weeks or months after initiation.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Cough improves after withdrawal, although resolution may take several weeks.",
+    "management": "Discuss stopping the ACE inhibitor; consider candesartan 8 mg orally daily when an angiotensin receptor blocker is appropriate.",
+    "disposition": "GP review in 2–4 weeks; check blood pressure, potassium and kidney function after starting the replacement."
+   },
+   {
+    "tier": "common",
+    "condition": "Amlodipine-associated peripheral oedema",
+    "features": "Gradual bilateral ankle swelling, often worse later in the day.",
+    "discriminator": "Dependent oedema follows amlodipine initiation or dose increase without other evidence of fluid overload.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Dependent oedema with a compatible medicine timeline.",
+    "management": "Consider reducing amlodipine from 10 mg to 5 mg orally daily or changing antihypertensive treatment.",
+    "disposition": "GP review in 1–2 weeks for oedema and blood pressure."
+   },
+   {
+    "tier": "common",
+    "condition": "Statin-associated muscle symptoms",
+    "features": "Bilateral muscle aching or weakness after starting or increasing a statin.",
+    "discriminator": "Symptoms improve after withdrawal; a recent interacting medicine may increase risk.",
+    "tests": "Creatine kinase and renal function if significant muscle symptoms.",
+    "expected": "Creatine kinase may be normal or elevated.",
+    "management": "Withhold the suspected statin if clinically indicated; once symptoms resolve, consider a lower dose or a different statin according to cardiovascular risk.",
+    "disposition": "GP review in 2–4 weeks; urgent assessment for severe weakness, dark urine or markedly elevated creatine kinase."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Medicine-associated hyponatraemia",
+    "features": "Nausea, headache, confusion or falls after starting an SSRI or thiazide.",
+    "discriminator": "Low sodium with a compatible medicine timeline, particularly in an older person.",
+    "tests": "Serum electrolytes and renal function; serum and urine osmolality and urine sodium when indicated.",
+    "expected": "Low serum sodium; urine findings depend on the mechanism and volume status.",
+    "management": "Review and withhold the suspected drug when appropriate; manage fluid and sodium correction according to severity and cause.",
+    "disposition": "Same-day assessment for symptomatic hyponatraemia; ED for confusion, seizures or severe symptoms."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Anticoagulant-associated bleeding",
+    "features": "New bruising, prolonged bleeding, haematuria or black stools while taking an anticoagulant.",
+    "discriminator": "Bleeding coincides with anticoagulant use, an interacting medicine or a dosing error.",
+    "tests": "FBC and renal function; INR for warfarin-associated bleeding.",
+    "expected": "Haemoglobin may be low; INR may be elevated with warfarin.",
+    "management": "Assess bleeding severity and haemodynamic status; withhold the anticoagulant for significant active bleeding and arrange urgent reversal in hospital when indicated.",
+    "disposition": "ED for significant bleeding, black stools, syncope or head injury; same-day GP assessment for minor unexplained bleeding."
+   },
+   {
+    "tier": "rare",
+    "condition": "Drug reaction with eosinophilia and systemic symptoms (DRESS)",
+    "features": "Delayed widespread eruption with fever, facial oedema or lymphadenopathy after a new medicine.",
+    "discriminator": "Systemic organ involvement differentiates it from a simple localised eruption; eosinophilia may not be present initially.",
+    "tests": "FBC with differential, liver function and renal function.",
+    "expected": "Eosinophilia and liver or kidney abnormalities may be present.",
+    "management": "Stop the suspected culprit; do not rechallenge. Hospital specialists should direct systemic treatment.",
+    "disposition": "Immediate ED assessment for suspected DRESS."
+   },
+   {
+    "tier": "rare",
+    "condition": "Fluoroquinolone-associated tendon injury",
+    "features": "New focal tendon pain or swelling, commonly at the Achilles tendon, during or after fluoroquinolone treatment.",
+    "discriminator": "A sudden pop or loss of push-off suggests rupture.",
+    "tests": "Clinical examination including calf squeeze test for suspected Achilles rupture; ultrasound if diagnosis is uncertain.",
+    "expected": "Reduced plantar flexion on calf squeeze or a tendon defect on ultrasound in rupture.",
+    "management": "Stop the fluoroquinolone, avoid exercise and protect the affected tendon; arrange an alternative antibiotic if needed.",
+    "disposition": "Same-day assessment; urgent ED or orthopaedic assessment for suspected rupture."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anaphylaxis",
+    "features": "Rapid onset airway swelling, wheeze, hypotension or collapse after a medicine; skin signs may be absent.",
+    "discriminator": "Acute airway, breathing or circulatory compromise.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Compatible acute clinical findings; treatment must not wait for tests.",
+    "management": "Stop exposure, call 000, lay the patient flat unless breathing is difficult, and give adrenaline 0.5 mg intramuscularly into the outer mid-thigh in adults; repeat after 5 minutes if needed.",
+    "disposition": "Immediate ambulance transfer to ED; arrange allergy specialist follow-up."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Stevens–Johnson syndrome / toxic epidermal necrolysis",
+    "features": "Painful dusky or blistering rash with skin detachment and mouth, eye or genital mucosal involvement.",
+    "discriminator": "Skin pain and mucosal erosions following a new medicine are particularly concerning.",
+    "tests": "Clinical assessment; skin biopsy may be undertaken in hospital.",
+    "expected": "Epidermal necrosis on biopsy when performed.",
+    "management": "Stop the suspected culprit immediately, avoid re-exposure and arrange emergency supportive care.",
+    "disposition": "Call 000 for immediate ED transfer and hospital specialist management."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Drug-induced agranulocytosis",
+    "features": "Fever, sore throat or mouth ulcers while taking clozapine or carbimazole.",
+    "discriminator": "A low neutrophil count with a compatible medicine exposure, especially with infection symptoms.",
+    "tests": "Urgent FBC with differential.",
+    "expected": "Markedly reduced absolute neutrophil count.",
+    "management": "Withhold the suspected medicine and urgently contact the prescribing team; arrange prompt assessment and treatment of suspected infection.",
+    "disposition": "Immediate ED assessment for fever or illness; urgent same-day specialist advice for a markedly low neutrophil count."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Primary hypothyroidism",
+    "features": "Fatigue, cold intolerance, constipation and weight gain.",
+    "discriminator": "Symptoms predate the suspected medicine or persist despite an appropriate withdrawal trial.",
+    "tests": "TSH and free T4.",
+    "expected": "Raised TSH and low free T4 in overt primary hypothyroidism.",
+    "management": "Treat confirmed hypothyroidism with individualised levothyroxine dosing and thyroid function monitoring.",
+    "disposition": "GP review of results and treatment within 1–2 weeks."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "adrenaline",
+    "dose": "0.5 mg of 1 mg/mL solution for adults",
+    "route": "Intramuscular, outer mid-thigh",
+    "frequency": "Repeat after 5 minutes if symptoms persist",
+    "duration": "Emergency treatment until ambulance care",
+    "adverse": "Transient palpitations, tremor and pallor",
+    "contraindications": "No absolute contraindication in anaphylaxis",
+    "monitoring": "Airway, breathing, circulation and response; do not delay transfer",
+    "source": "ASCIA acute management of anaphylaxis guidelines"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for breathing difficulty, tongue or throat swelling, collapse, or suspected anaphylaxis.",
+    "Call 000 for painful blistering or peeling skin with mouth or eye involvement.",
+    "Go to ED for significant bleeding, black stools, severe weakness with dark urine, seizures, or rapidly worsening confusion.",
+    "Fever or severe illness while taking clozapine or carbimazole requires immediate assessment and an urgent blood count.",
+    "Agitation with fever, clonus or rigidity, or immediate risk of self-harm, requires emergency assessment."
+   ],
+   "amber": [
+    "Arrange same-day assessment for a new widespread rash, fever, facial swelling, jaundice, reduced urine output or suspected tendon injury.",
+    "Seek prompt advice for new bruising, falls, persistent vomiting or diarrhoea, or troublesome adverse effects.",
+    "Do not independently stop essential treatment for mild symptoms; contact the prescriber or pharmacist."
+   ],
+   "green": [
+    "Keep a current medicine list and record symptom timing, doses and any changes.",
+    "Follow the agreed review and blood-test plan; check with a pharmacist before adding non-prescription products."
+   ]
+  },
+  "pearls": [
+   "Assess timing, dose, dechallenge, interactions and alternative causes; the Naranjo score supports but does not establish causality.",
+   "Do not deliberately rechallenge after anaphylaxis, SJS/TEN or another severe drug reaction.",
+   "Record the drug, reaction, severity and date distinctly from an unverified allergy; communicate changes to the patient, pharmacist and other prescribers.",
+   "Report significant or unexpected suspected adverse events to the TGA; proof of causation is not required.",
+   "A planned antidepressant dose reduction or switch may help sexual dysfunction; avoid unsupervised drug holidays.",
+   "Reassess other sheet diagnoses when relevant, including sedation, constipation, photosensitivity, gingival hyperplasia, osteonecrosis of the jaw, depression, anxiety, menopause and iron deficiency anaemia.",
+   "The existing sheet contains unverified diagnostic accuracy figures and over-simplified Naranjo actions; do not rely on these without checking a source."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Hyponatraemia (SSRIs, Diuretics - SIADH), Bruising / Bleeding (Anticoagulants, Antiplatelets, SSRIs), Sedation / Dizziness (Benzodiazepines, Anticonvulsants)",
+   "clue": "Falls, confusion or bleeding warrant prompt assessment; check electrolytes, renal function and FBC as indicated.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "SJS / TEN (Allopurinol, Lamotrigine, Sulfonamides)",
+   "clue": "Children have a higher risk of serious rash with lamotrigine. A blistering rash or mucosal involvement requires urgent hospital assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Specific ethnic groups: Han Chinese, Thai or Korean ancestry",
+   "ddx": "SJS / TEN (Allopurinol, Lamotrigine, Sulfonamides)",
+   "clue": "HLA-B*58:01 is associated with severe allopurinol reactions; consider testing before starting allopurinol. Suspected SJS/TEN requires urgent hospital assessment, not delayed testing.",
+   "kind": "age-sex"
   }
  ]
 }

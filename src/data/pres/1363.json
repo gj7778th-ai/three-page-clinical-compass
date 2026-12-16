@@ -331,6 +331,22 @@
   {
    "group": "People with disability",
    "advice": "Provide communication supports, accessible information, extra time, and decision-making assistance before concluding that the person cannot understand."
+  },
+  {
+   "group": "Children",
+   "advice": "Assess the child’s decision-specific capacity rather than assuming that a parent decides what they may be told. Explain the diagnosis in an age-appropriate way and ask how they would like their family involved."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Speak with the adolescent privately, assess their capacity to understand the diagnosis, and ask whom they want involved. Explain the limits of confidentiality, including any applicable legal obligations, before discussing sensitive information."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange a private discussion with the patient, recognising that confidentiality may be difficult in a small community. Offer a confidential telehealth consultation if suitable private space or support is unavailable locally."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask the patient privately whom they consider family and want involved, including chosen family. Do not disclose their sexuality or gender identity to relatives without consent."
   }
  ],
  "patientEducation": [
@@ -521,5 +537,190 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Receive the request",
+    "ask": "Listen to the family’s concerns without promising secrecy or confirming confidential information without authority."
+   },
+   {
+    "step": "Speak with the patient privately",
+    "ask": "Ask how much they wish to know and whom they want involved, using communication support if needed."
+   },
+   {
+    "step": "Agree on a plan",
+    "ask": "Respect the patient’s informed preferences, communicate sensitively and arrange follow-up."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What are you asking me not to tell the patient, and for how long?",
+    "why": "Clarifies the scope and timing of the request."
+   },
+   {
+    "area": "Information already shared",
+    "q": "What do you understand about the diagnosis, and what do you believe the patient has already been told?",
+    "why": "Identifies possible misunderstandings and gaps."
+   },
+   {
+    "area": "Patient’s prior wishes",
+    "q": "Has the patient personally said whether they want to know serious results? When and to whom?",
+    "why": "Distinguishes the patient’s preference from the family’s."
+   },
+   {
+    "area": "Authority",
+    "q": "Has the patient authorised anyone to receive information or speak on their behalf?",
+    "why": "Clarifies the basis for family involvement."
+   },
+   {
+    "area": "Family concerns",
+    "q": "What are you most worried might happen if the patient is told?",
+    "why": "Identifies the concern behind the request."
+   },
+   {
+    "area": "Urgency",
+    "q": "Is there an immediate safety concern, or an upcoming decision that depends on the patient having this information?",
+    "why": "Helps prioritise safety and timely communication."
+   },
+   {
+    "area": "Hopes",
+    "q": "What are you hoping will be achieved by withholding the information?",
+    "why": "Allows concerns to be addressed without promising secrecy."
+   },
+   {
+    "area": "Culture and values",
+    "q": "Are there cultural, spiritual or family practices you would like us to understand when planning the conversation?",
+    "why": "Supports a culturally safe approach without assuming the patient’s wishes."
+   },
+   {
+    "area": "Communication needs",
+    "q": "What language and communication supports does the patient prefer, and would a professional interpreter help?",
+    "why": "Supports private, informed communication."
+   },
+   {
+    "area": "Patient’s preference",
+    "q": "To the patient: How much would you like to know about your results, and would you prefer information in stages?",
+    "why": "Establishes the patient’s own information preferences."
+   },
+   {
+    "area": "Support people",
+    "q": "To the patient: Who, if anyone, would you like present or told about your health information?",
+    "why": "Guides consent for family involvement and disclosure."
+   },
+   {
+    "area": "Voluntariness",
+    "q": "To the patient, privately: Do you feel able to decide how information is shared, or is anyone putting pressure on you?",
+    "why": "Identifies possible coercion or safeguarding needs."
+   },
+   {
+    "area": "Practical arrangements",
+    "q": "To the patient: When, where and in what format would a conversation be easiest for you?",
+    "why": "Makes the discussion accessible and manageable."
+   },
+   {
+    "area": "Review",
+    "q": "To the patient: If you prefer not to know some details now, may we revisit that preference later, and whom may we contact?",
+    "why": "Clarifies the scope of the preference and a review plan."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Family requests secrecy",
+    "need": "Respect the competent patient’s own preferences and informed decision-making.",
+    "solution": "Explore the family’s fears; do not agree to conceal the diagnosis solely at their request."
+   },
+   {
+    "issue": "Patient may prefer limited information",
+    "need": "Respect an informed choice not to receive some details.",
+    "solution": "Clarify and document what the patient declines, what they do want to know and whether they nominate someone to receive information."
+   },
+   {
+    "issue": "Confidentiality",
+    "need": "Avoid unauthorised sharing with relatives.",
+    "solution": "Confirm the patient’s permission and its scope before sharing information, subject to applicable legal exceptions."
+   },
+   {
+    "issue": "Cultural or language differences",
+    "need": "Support communication without assuming preferences from cultural background.",
+    "solution": "Offer a professional interpreter and ask the patient privately about family involvement."
+   },
+   {
+    "issue": "Possible coercion or exceptional disclosure concerns",
+    "need": "Protect the patient and resolve uncertainty promptly.",
+    "solution": "Arrange private discussion, follow safeguarding procedures where needed and seek advice from a senior colleague or medical defence organisation."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Put the patient at the centre",
+    "detail": "Communicate honestly and support the patient to participate in decisions according to their preferences.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Respect confidentiality",
+    "detail": "Obtain the patient’s consent before sharing health information with family unless disclosure is otherwise authorised or required by law.",
+    "source": "Office of the Australian Information Commissioner, Australian Privacy Principles, APP 6"
+   },
+   {
+    "duty": "Support informed consent",
+    "detail": "Provide relevant information in an understandable way, while respecting a capable patient’s choice to decline information.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Document and seek advice",
+    "detail": "Record the request, patient’s preferences, consent, discussions and plan; seek jurisdiction-specific advice if legal authority is unclear.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   }
+  ],
+  "sampleWording": [
+   "I can hear how worried you are. Can you tell me what you fear might happen?",
+   "I cannot promise to keep information from the patient just because the family asks. I would like to understand how they want information shared.",
+   "Some people want all the details; others prefer less or want someone they trust involved. What would you prefer?",
+   "We can share information gradually, pause for questions and include someone you choose."
+  ],
+  "documents": [
+   "Record of the family’s request and stated concerns, without treating it as the patient’s preference.",
+   "Patient’s stated information preferences, consent to share, nominated people and any limits.",
+   "Communication plan, interpreter or support arrangements, advice sought and follow-up."
+  ],
+  "actions": [
+   {
+    "action": "Hear the family’s concerns without promising non-disclosure or sharing confidential details without authority.",
+    "who": "GP",
+    "when": "At the initial request"
+   },
+   {
+    "action": "Arrange a private conversation with the patient and offer a professional interpreter or other communication support.",
+    "who": "GP and practice team",
+    "when": "Promptly"
+   },
+   {
+    "action": "Clarify the patient’s wishes and plan a sensitive discussion and any family involvement.",
+    "who": "GP and patient",
+    "when": "Before disclosure or information sharing, where practicable"
+   },
+   {
+    "action": "Document the discussion and arrange a further conversation.",
+    "who": "GP",
+    "when": "After the discussion"
+   },
+   {
+    "action": "Seek medico-legal or senior advice if obligations or authority remain unclear.",
+    "who": "GP",
+    "when": "Promptly, without unnecessary delay"
+   }
+  ],
+  "switchToClinical": [
+   "Immediate danger of self-harm or violence: arrange urgent help; call 000 if there is imminent danger.",
+   "Acute confusion or uncertainty about decision-making capacity: move to the appropriate clinical and capacity pathway.",
+   "A time-critical health decision or acute deterioration: arrange urgent clinical review."
+  ]
  }
 }

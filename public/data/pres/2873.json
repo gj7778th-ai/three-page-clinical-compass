@@ -345,6 +345,26 @@
   {
    "group": "Elderly Drivers",
    "advice": "Increased susceptibility to medication-induced daytime somnolence from polypharmacy, altered drug clearance, and neurodegenerative causes of fragmented nocturnal sleep. Regular driving ability reviews."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess sleep duration, delayed sleep phase, substance use and sedating medicines; sudden sleep episodes or cataplexy warrant assessment for narcolepsy. Advise learner or provisional drivers not to drive until the sleepiness has been assessed and controlled."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Ask about disrupted sleep, fatigue and symptoms of sleep apnoea without assuming pregnancy or infant care is the sole cause. Advise against driving while sleepy and discuss practical alternatives for transport and sharing overnight care."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter to discuss sleep symptoms, driving safety and licensing requirements. Ask about work patterns and practical barriers to stopping driving or accessing assessment."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Long distances and limited transport alternatives can make avoiding driving difficult. Discuss a safe transport plan and consider telehealth, local sleep testing where available and travel assistance for specialist assessment."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and assess disability-related sleep disruption, breathing problems and sedating medicines where relevant. Include a support person with the patient's consent and make an individualised plan for safe transport and assessment."
   }
  ],
  "patientEducation": [
@@ -736,5 +756,456 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Adolescent",
+   "ddx": "Delayed Sleep Phase Syndrome, Insufficient Sleep Syndrome, Narcolepsy",
+   "clue": "Ask about school-day versus holiday sleep timing and emotion-triggered weakness; advise learner or provisional drivers not to drive while sleepy.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Medication-Induced Somnolence, Central Sleep Apnoea, Syncope",
+   "clue": "Reconcile sedating medicines and ask about heart failure, palpitations and abrupt loss of consciousness.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Occupation or activity: night or rotating shifts",
+   "ddx": "Shift Work Sleep Disorder, Insufficient Sleep Syndrome",
+   "clue": "Map sleep and commuting against the roster and arrange a safe post-shift trip home.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Occupation or activity: commercial driving",
+   "ddx": "Obstructive Sleep Apnoea, Insufficient Sleep Syndrome",
+   "clue": "Establish the driving task and licence category; apply the relevant commercial standard and arrange safe alternative duties.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What happened immediately before, during and after the event?",
+    "answers": [
+     {
+      "answer": "Heavy eyelids and yawning before drifting out of lane",
+      "pointsTo": "Driver fatigue and sleep-related microsleep",
+      "why": "Warning drowsiness and a monotonous drive support sleep onset, but do not establish its cause."
+     },
+     {
+      "answer": "Abrupt loss of consciousness without drowsiness, especially with palpitations",
+      "pointsTo": "Syncope",
+      "why": "A cardiovascular cause needs urgent assessment under the relevant driving standard."
+     },
+     {
+      "answer": "Witnessed convulsions, tongue injury or prolonged confusion",
+      "pointsTo": "Seizure",
+      "why": "These features suggest an epileptic event rather than ordinary sleep."
+     }
+    ]
+   },
+   {
+    "q": "Has anyone noticed snoring, pauses in breathing or gasping during sleep?",
+    "answers": [
+     {
+      "answer": "Habitual snoring with witnessed breathing pauses",
+      "pointsTo": "Obstructive Sleep Apnoea",
+      "why": "Witnessed apnoeas support a sleep-breathing disorder and the need for diagnostic testing."
+     }
+    ]
+   },
+   {
+    "q": "Do your knees, jaw or head suddenly go weak when you laugh or feel strong emotion?",
+    "answers": [
+     {
+      "answer": "Yes, briefly, while remaining aware",
+      "pointsTo": "Narcolepsy",
+      "why": "Emotion-triggered loss of muscle tone suggests cataplexy and narcolepsy type 1."
+     }
+    ]
+   },
+   {
+    "q": "How much sleep do you get on workdays and days off?",
+    "answers": [
+     {
+      "answer": "Short workday sleep with longer recovery sleep and improved alertness on days off",
+      "pointsTo": "Insufficient Sleep Syndrome",
+      "why": "A reproducible relationship with restricted sleep suggests a sleep debt."
+     },
+     {
+      "answer": "Sleepiness and insomnia coincide with night or rotating shifts",
+      "pointsTo": "Shift Work Sleep Disorder",
+      "why": "The timing suggests circadian misalignment."
+     }
+    ]
+   },
+   {
+    "q": "Did the sleepiness begin after a medicine change or alcohol or other substance use?",
+    "answers": [
+     {
+      "answer": "Yes, after starting or increasing a sedating medicine",
+      "pointsTo": "Medication-Induced Somnolence",
+      "why": "A temporal relationship identifies a potentially reversible contributor."
+     }
+    ]
+   },
+   {
+    "q": "Are headache or drowsiness worse in one vehicle, and is anyone else affected?",
+    "answers": [
+     {
+      "answer": "Yes, especially with a suspected exhaust leak",
+      "pointsTo": "Carbon Monoxide Toxicity",
+      "why": "A shared, vehicle-related exposure warrants emergency assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Epworth Sleepiness Scale",
+    "why": "Quantify reported sleep propensity and establish a baseline.",
+    "positive": "A score above 10 suggests excessive daytime sleepiness.",
+    "changes": "Supports assessment and follow-up; a low score does not override a sleep-related driving incident."
+   },
+   {
+    "test": "OSA50 or STOP-Bang",
+    "why": "Screen for obstructive sleep apnoea before selecting the diagnostic pathway.",
+    "positive": "An elevated score increases suspicion but does not diagnose OSA.",
+    "changes": "Supports sleep-study referral; check current MBS eligibility and item requirements."
+   },
+   {
+    "test": "Diagnostic polysomnography",
+    "why": "Characterise suspected sleep-disordered breathing and distinguish obstructive from central events.",
+    "positive": "Recurrent obstructive or central respiratory events, with reported apnoea-hypopnoea index and oxygenation.",
+    "changes": "Guides treatment and specialist assessment; an attended study may be appropriate for suspected hypoventilation or complex disease."
+   },
+   {
+    "test": "Sleep diary, with actigraphy if indicated",
+    "why": "Document sleep duration and timing across workdays and days off.",
+    "positive": "Habitually restricted sleep, a delayed schedule or a shift-related pattern.",
+    "changes": "Directs sleep extension or circadian management and helps prepare for specialist testing."
+   },
+   {
+    "test": "Specialist overnight polysomnography followed by multiple sleep latency test",
+    "why": "Assess suspected narcolepsy or idiopathic hypersomnia after addressing inadequate sleep and relevant medicine effects.",
+    "positive": "Short mean sleep latency with sleep-onset REM periods supports narcolepsy; interpretation depends on the complete clinical and sleep-study context.",
+    "changes": "Supports specialist diagnosis and treatment; does not independently establish driving fitness."
+   },
+   {
+    "test": "Serum bicarbonate and arterial blood gas when hypoventilation is suspected",
+    "why": "Look for chronic compensation and confirm awake hypercapnia.",
+    "positive": "Elevated bicarbonate can prompt blood gas testing; awake arterial PaCO2 above 45 mmHg supports hypoventilation.",
+    "changes": "Expedites respiratory assessment; acute deterioration requires emergency care."
+   },
+   {
+    "test": "ECG",
+    "why": "Assess an event that may have been syncope rather than sleep.",
+    "positive": "A conduction abnormality, significant arrhythmia or ischaemic change may indicate a cardiac cause.",
+    "changes": "Abnormal findings or concerning history prompt urgent ED or cardiac assessment."
+   },
+   {
+    "test": "Full blood count, ferritin and thyroid function",
+    "why": "Investigate selected mimics or contributors: anaemia, iron deficiency with restless legs, and hypothyroidism.",
+    "positive": "Low haemoglobin or ferritin, or raised TSH with low free T4, respectively.",
+    "changes": "Directs treatment and investigation of the underlying cause; abnormal results do not exclude a concurrent sleep disorder."
+   },
+   {
+    "test": "Blood carboxyhaemoglobin",
+    "why": "Assess suspected carbon monoxide exposure.",
+    "positive": "Elevated carboxyhaemoglobin supports exposure; a normal result after delay or oxygen does not exclude it.",
+    "changes": "Supports emergency treatment and removal from the source; do not delay oxygen or ED transfer while awaiting testing."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Obstructive Sleep Apnoea",
+    "features": "Habitual snoring, witnessed apnoeas, gasping and unrefreshing sleep.",
+    "discriminator": "Recurrent obstructive events during sleep; body habitus alone cannot diagnose or exclude it.",
+    "tests": "Diagnostic polysomnography.",
+    "expected": "Obstructive respiratory events with an elevated apnoea-hypopnoea index, sometimes with oxygen desaturation.",
+    "management": "Offer CPAP according to severity and symptoms; consider a custom mandibular advancement device when appropriate, alongside weight and alcohol management.",
+    "disposition": "Do not drive while sleepiness is uncontrolled; expedite sleep assessment after a driving incident and review results and treatment response within 1–2 weeks of availability."
+   },
+   {
+    "tier": "common",
+    "condition": "Insufficient Sleep Syndrome",
+    "features": "Habitually curtailed sleep with longer sleep and better alertness when opportunity permits.",
+    "discriminator": "Sleepiness improves with sustained adequate sleep opportunity.",
+    "tests": "Sleep diary over at least 2 weeks; actigraphy if needed.",
+    "expected": "Short habitual sleep with extension on unrestricted days.",
+    "management": "Arrange adequate sleep opportunity and a practical sleep-extension plan; address competing work and social demands.",
+    "disposition": "No driving while sleepy; GP review in 1–2 weeks and investigate further if sleepiness persists."
+   },
+   {
+    "tier": "common",
+    "condition": "Medication-Induced Somnolence",
+    "features": "Sleepiness after starting or increasing a sedating medicine, such as a benzodiazepine, opioid or sedating antihistamine.",
+    "discriminator": "Temporal relationship to the medicine or dose, with improvement after a safe adjustment.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Medication history and timing support the association.",
+    "management": "Review all prescribed and non-prescribed medicines; reduce or substitute the causative drug safely. Do not abruptly stop a dependent patient's benzodiazepine.",
+    "disposition": "No driving while impaired; GP review within 1–2 weeks or sooner during a high-risk medicine change."
+   },
+   {
+    "tier": "common",
+    "condition": "Shift Work Sleep Disorder",
+    "features": "Sleepiness during required wakefulness and difficulty sleeping at the scheduled time in association with shift work.",
+    "discriminator": "Symptoms track the shift roster and improve when a conventional schedule is sustained.",
+    "tests": "Sleep diary covering work and non-work days.",
+    "expected": "Sleep-wake timing and symptoms correspond to the shift pattern.",
+    "management": "Plan protected sleep, roster changes where feasible and safe transport after shifts; consider specialist circadian advice.",
+    "disposition": "Do not drive sleepy after a shift; GP review in 1–2 weeks and refer to a sleep physician if persistent."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Restless Legs Syndrome",
+    "features": "Urge to move the legs, often with uncomfortable sensations, when resting.",
+    "discriminator": "Symptoms are worse in the evening or night and relieved by movement.",
+    "tests": "Clinical assessment and ferritin.",
+    "expected": "Characteristic symptom pattern; ferritin may be low.",
+    "management": "Correct iron deficiency and its cause; review aggravating medicines. Seek specialist advice for persistent severe symptoms, considering sedation and driving risks of treatment.",
+    "disposition": "GP review in 2–4 weeks; sleep specialist referral if diagnosis is uncertain or symptoms persist."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Delayed Sleep Phase Syndrome",
+    "features": "Habitually late sleep onset and difficulty waking for required morning activities.",
+    "discriminator": "Sleep is more satisfactory when the person can follow their preferred later schedule.",
+    "tests": "Sleep diary, with actigraphy if needed.",
+    "expected": "Consistently delayed sleep and wake times across unrestricted days.",
+    "management": "Use a consistent wake time and appropriately timed morning light; consider specialist-guided melatonin timing.",
+    "disposition": "No driving while sleepy; GP review in 2–4 weeks and refer to sleep services if persistent."
+   },
+   {
+    "tier": "rare",
+    "condition": "Narcolepsy",
+    "features": "Recurrent irresistible sleep episodes; cataplexy, sleep paralysis or sleep-related hallucinations may occur.",
+    "discriminator": "Emotion-triggered weakness with preserved awareness suggests type 1; type 2 lacks cataplexy.",
+    "tests": "Specialist overnight polysomnography followed by multiple sleep latency test.",
+    "expected": "Short mean sleep latency and sleep-onset REM periods in the appropriate clinical context.",
+    "management": "Specialist-directed scheduled naps and wake-promoting treatment; address cataplexy when present.",
+    "disposition": "Do not drive; urgent sleep physician referral after a driving event or suspected cataplexy."
+   },
+   {
+    "tier": "rare",
+    "condition": "Idiopathic Hypersomnia",
+    "features": "Persistent excessive sleepiness, prolonged unrefreshing naps and marked difficulty waking.",
+    "discriminator": "Severe sleep inertia despite adequate or prolonged sleep, without characteristic cataplexy.",
+    "tests": "Specialist polysomnography, multiple sleep latency test and documented sleep duration.",
+    "expected": "Objective excessive sleepiness or prolonged sleep time without the REM pattern required for narcolepsy.",
+    "management": "Specialist-directed sleep scheduling and wake-promoting treatment where appropriate.",
+    "disposition": "Do not drive while sleepiness is uncontrolled; expedite sleep physician referral."
+   },
+   {
+    "tier": "rare",
+    "condition": "Central Sleep Apnoea",
+    "features": "Sleep fragmentation and recurrent breathing pauses, particularly in people with heart failure, stroke or opioid exposure.",
+    "discriminator": "Respiratory events occur without respiratory effort; a waxing and waning breathing pattern may be observed.",
+    "tests": "Attended polysomnography.",
+    "expected": "Predominantly central apnoeas, sometimes with Cheyne–Stokes respiration.",
+    "management": "Optimise the underlying condition and review opioids; ventilatory treatment requires specialist selection.",
+    "disposition": "Expedite respiratory or sleep physician referral; ED for acute respiratory deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Obesity Hypoventilation Syndrome",
+    "features": "Obesity with daytime somnolence, morning headache and possible hypoxaemia or signs of right heart strain.",
+    "discriminator": "Awake hypercapnia in a person with obesity after other causes of hypoventilation are excluded.",
+    "tests": "Serum bicarbonate and arterial blood gas.",
+    "expected": "Awake PaCO2 above 45 mmHg; bicarbonate is often elevated.",
+    "management": "Arrange specialist positive airway pressure treatment and address weight; manage acute respiratory failure in hospital.",
+    "disposition": "Urgent respiratory or sleep physician assessment; call 000 for confusion, severe breathlessness or suspected acute respiratory failure."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Syncope",
+    "features": "Transient loss of consciousness with spontaneous recovery; palpitations, exertion or chest pain may precede a cardiac event.",
+    "discriminator": "Loss of consciousness without a preceding tendency to fall asleep, particularly during exertion or with palpitations.",
+    "tests": "ECG and targeted cardiac assessment.",
+    "expected": "An arrhythmia or conduction abnormality may be present; a normal ECG does not exclude a cardiac cause.",
+    "management": "Assess for an arrhythmic or other serious cause and treat according to findings.",
+    "disposition": "ED assessment after unexplained loss of consciousness at the wheel, especially with cardiac features; apply the relevant Austroads standard."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Seizure",
+    "features": "Witnessed rhythmic jerking, lateral tongue injury or prolonged post-event confusion.",
+    "discriminator": "Stereotyped motor activity and a postictal period favour seizure over ordinary sleep.",
+    "tests": "Witness account and specialist-directed EEG and brain imaging.",
+    "expected": "Epileptiform EEG activity or a relevant brain lesion may be found; normal tests do not exclude seizure.",
+    "management": "Protect from injury and manage an active or prolonged seizure as an emergency; specialist-directed antiseizure treatment when indicated.",
+    "disposition": "ED assessment after a suspected first seizure; no driving pending assessment under the seizure driving standard."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Carbon Monoxide Toxicity",
+    "features": "Headache, dizziness, nausea or confusion associated with vehicle exhaust exposure.",
+    "discriminator": "Symptoms occur in a particular vehicle or affect other occupants.",
+    "tests": "Blood carboxyhaemoglobin.",
+    "expected": "Elevated carboxyhaemoglobin supports exposure; it may fall before sampling.",
+    "management": "Leave the exposure, call 000 and give high-concentration oxygen if available; do not re-enter the vehicle.",
+    "disposition": "Immediate ED assessment; arrange inspection of the vehicle before further use."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Severe Primary Hypothyroidism",
+    "features": "Cold intolerance, constipation, dry skin and slowed reflex relaxation with fatigue.",
+    "discriminator": "Systemic hypothyroid features and biochemical thyroid hormone deficiency.",
+    "tests": "TSH and free T4.",
+    "expected": "Raised TSH with low free T4.",
+    "management": "Start levothyroxine with an individualised dose, considering age and cardiac disease; monitor thyroid function.",
+    "disposition": "GP review in 1–2 weeks; ED for suspected myxoedema coma or severe acute deterioration."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Major Depressive Disorder with atypical features",
+    "features": "Persistent low mood or anhedonia with increased sleep and impaired functioning.",
+    "discriminator": "Mood symptoms and loss of interest persist beyond tiredness; depression can coexist with a sleep disorder.",
+    "tests": "Clinical assessment, including suicide risk assessment.",
+    "expected": "A depressive symptom pattern with functional impairment.",
+    "management": "Offer psychological treatment and consider antidepressant treatment according to severity and patient preference; avoid assuming all sleepiness is psychiatric.",
+    "disposition": "GP review within 1–2 weeks, sooner if risk is elevated; emergency mental health assessment for imminent suicide risk."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "modafinil",
+    "dose": "200 mg",
+    "route": "oral",
+    "frequency": "once daily in the morning",
+    "duration": "Specialist-directed, with ongoing review",
+    "adverse": "Headache, nausea, insomnia, anxiety, palpitations; rare serious rash.",
+    "contraindications": "Avoid in pregnancy; check cardiovascular contraindications and interactions before prescribing.",
+    "monitoring": "Blood pressure, heart rate, mood, rash, sleepiness and contraceptive interactions.",
+    "source": "Australian Medicines Handbook: modafinil monograph"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 after a crash with injury, persistent confusion, chest pain, severe breathlessness, new neurological symptoms or a prolonged seizure.",
+    "For suspected carbon monoxide exposure, leave the vehicle, call 000 and do not re-enter it.",
+    "Unexplained loss of consciousness or a suspected first seizure at the wheel requires emergency assessment."
+   ],
+   "amber": [
+    "Do not drive or operate safety-critical machinery after this sleep-related driving incident while sleepiness is uncontrolled; arrange safe transport.",
+    "Seek urgent review for new cataplexy, recurrent sleep attacks, worsening daytime sleepiness or witnessed severe breathing pauses.",
+    "Contact the GP promptly if a prescribed medicine appears to cause sedation; do not abruptly stop a dependent medicine."
+   ],
+   "green": [
+    "Record sleep and wake times, naps and episodes of drowsiness until review.",
+    "Attend the planned GP and sleep-study appointments and bring medicine and device-use records.",
+    "Agree on a practical transport and work plan while driving is unsafe."
+   ]
+  },
+  "pearls": [
+   "A sleep-related near miss is important even with a normal Epworth score; do not use a score alone to determine fitness to drive.",
+   "Document the event, licence and driving category, verbal and written advice, transport plan and review arrangements. Check current Austroads standards and state or territory reporting obligations.",
+   "The licensing authority makes the licensing decision. Conditional licensing and review depend on the applicable standard, clinical control and supporting evidence; a CPAP usage threshold alone is not clearance.",
+   "Check current MBS Online item descriptors and referral requirements rather than assuming questionnaire scores alone guarantee funding.",
+   "Breaks and short naps can reduce fatigue but do not make it safe to drive with uncontrolled sleepiness.",
+   "Microsleep describes an event rather than its cause; assess sleep restriction, sleep disorders, medicines and substances.",
+   "Anaemia and substance use can contribute to fatigue or somnolence; investigate according to the history without assuming they exclude a concurrent sleep disorder."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Adolescent",
+    "ddx": "Delayed Sleep Phase Syndrome, Insufficient Sleep Syndrome, Narcolepsy",
+    "clue": "Ask about school-day versus holiday sleep timing and emotion-triggered weakness; advise learner or provisional drivers not to drive while sleepy."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Medication-Induced Somnolence, Central Sleep Apnoea, Syncope",
+    "clue": "Reconcile sedating medicines and ask about heart failure, palpitations and abrupt loss of consciousness."
+   },
+   {
+    "variant": "Occupation or activity: night or rotating shifts",
+    "ddx": "Shift Work Sleep Disorder, Insufficient Sleep Syndrome",
+    "clue": "Map sleep and commuting against the roster and arrange a safe post-shift trip home."
+   },
+   {
+    "variant": "Occupation or activity: commercial driving",
+    "ddx": "Obstructive Sleep Apnoea, Insufficient Sleep Syndrome",
+    "clue": "Establish the driving task and licence category; apply the relevant commercial standard and arrange safe alternative duties."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Event and immediate safety",
+    "q": "When and where did the event occur, how long had you been driving, and did the vehicle drift, strike anything or cause injury?",
+    "why": "Establishes severity, crash risk and need for emergency care."
+   },
+   {
+    "area": "Warning and recovery",
+    "q": "Were you yawning or struggling to keep your eyes open beforehand, or did you lose consciousness without warning? How quickly did you recover?",
+    "why": "Distinguishes likely sleep onset from syncope or another transient loss of consciousness."
+   },
+   {
+    "area": "Witness and seizure features",
+    "q": "Did anyone see the event, jerking or unusual movements? Was there tongue injury, incontinence or prolonged confusion afterwards?",
+    "why": "Identifies possible seizure and provides collateral detail."
+   },
+   {
+    "area": "Cardiac red flags",
+    "q": "Before the event did you have palpitations, chest pain, breathlessness or lightheadedness, or did it happen during exertion?",
+    "why": "Identifies possible cardiac syncope."
+   },
+   {
+    "area": "Sleep schedule",
+    "q": "What time do you go to bed, fall asleep and wake on workdays and days off, and how much of that time are you actually asleep?",
+    "why": "Identifies insufficient sleep and delayed sleep timing."
+   },
+   {
+    "area": "Work and shift pattern",
+    "q": "Do you work nights, rotating shifts or long overtime, and is drowsiness worse on the commute after particular shifts?",
+    "why": "Links symptoms to circadian misalignment or sleep restriction."
+   },
+   {
+    "area": "Sleep-breathing symptoms",
+    "q": "Has anyone noticed loud snoring, breathing pauses, gasping or choking? Do you wake with headache, dry mouth or unrefreshing sleep?",
+    "why": "Assesses obstructive sleep apnoea and possible hypoventilation."
+   },
+   {
+    "area": "Daytime sleepiness and impact",
+    "q": "Do you fall asleep reading, watching television, talking or at work? Have there been previous near misses, and are naps refreshing?",
+    "why": "Characterises sleep propensity, functional impact and recurrence."
+   },
+   {
+    "area": "Narcolepsy symptoms",
+    "q": "Have laughter or surprise caused brief knee buckling, head dropping or jaw weakness while you remained aware? Have you had sleep paralysis or dream-like visions when falling asleep?",
+    "why": "Screens for cataplexy and associated narcolepsy symptoms."
+   },
+   {
+    "area": "Restless legs",
+    "q": "When resting in the evening, do you have uncomfortable legs and an urge to move that improves with walking?",
+    "why": "Identifies the characteristic symptom pattern of restless legs syndrome."
+   },
+   {
+    "area": "Medicines and substances",
+    "q": "What prescribed medicines, sleep aids, allergy tablets and pain medicines do you take, including recent dose changes? How much alcohol or cannabis do you use, and when?",
+    "why": "Identifies reversible sedation and interactions."
+   },
+   {
+    "area": "Exposure",
+    "q": "Do headache or drowsiness occur particularly in one vehicle, is there an exhaust smell or fault, and has anyone else travelling with you felt unwell?",
+    "why": "Screens for vehicle-related carbon monoxide exposure."
+   },
+   {
+    "area": "Medical and mood symptoms",
+    "q": "Have you had cold intolerance, constipation, low mood, loss of interest, exertional breathlessness or symptoms of heart failure?",
+    "why": "Assesses relevant mimics and contributors."
+   },
+   {
+    "area": "Driving and practical needs",
+    "q": "What licence and driving duties do you have, including heavy vehicle, taxi, bus or rideshare work? How can you travel safely and manage work without driving for now?",
+    "why": "Determines the applicable assessment pathway and supports an achievable safety plan."
+   }
+  ]
  }
 }

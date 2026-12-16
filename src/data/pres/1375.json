@@ -467,6 +467,18 @@
   {
    "group": "Rural and remote patients",
    "advice": "Resource constraints may be more pronounced; use local pathways, telehealth, and retrieval thresholds. Document why the chosen pathway is safe and practical."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Discuss options with parents or guardians, guided by the infant’s best interests and the urgency of care. Explain any limits on local services and arrange timely referral when required."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and reasonable adjustments, and support the patient to make their own decisions wherever possible. Do not use disability alone as a reason to deny or deprioritise care."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Discuss preferences confidentially and without assumptions about identity, anatomy or family relationships. Explain available referral pathways and waiting times, including any barriers to relevant services."
   }
  ],
  "patientEducation": [
@@ -641,5 +653,188 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify the request",
+    "ask": "What are you asking for, and what outcome matters most to you?"
+   },
+   {
+    "step": "Understand the constraints",
+    "ask": "What costs, waiting times or other barriers are affecting your choice?"
+   },
+   {
+    "step": "Compare options",
+    "ask": "Which benefits, burdens and trade-offs are most important to you?"
+   },
+   {
+    "step": "Agree on a plan",
+    "ask": "What feels workable, and when should we revisit the decision?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What specific service or outcome are you seeking, and what do you hope it will achieve?",
+    "why": "Separates the requested service from the underlying goal."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did you first consider this request, and has what you want changed over time?",
+    "why": "Clarifies how the preference developed."
+   },
+   {
+    "area": "Expectations",
+    "q": "What do you expect the requested option to offer that other options may not?",
+    "why": "Identifies perceived benefits and assumptions."
+   },
+   {
+    "area": "Triggers and influences",
+    "q": "Did a previous experience, another person's advice or information online influence your request?",
+    "why": "Identifies relevant experiences and information sources without assuming misinformation."
+   },
+   {
+    "area": "Previous steps",
+    "q": "What options have already been discussed or tried, and what was helpful or unhelpful?",
+    "why": "Avoids repeating unsuitable approaches."
+   },
+   {
+    "area": "Values",
+    "q": "How do you weigh speed, certainty, privacy, convenience, cost and possible burden?",
+    "why": "Makes the patient's priorities and trade-offs explicit."
+   },
+   {
+    "area": "Access",
+    "q": "Are fees, transport, distance, work, caring responsibilities or waiting times shaping your preference?",
+    "why": "Distinguishes access barriers from a freely chosen preference."
+   },
+   {
+    "area": "Time sensitivity",
+    "q": "Is there a deadline or consequence if a decision or service is delayed?",
+    "why": "Identifies practical urgency and planning needs."
+   },
+   {
+    "area": "Understanding",
+    "q": "What have you been told about the available options, their uncertainties and any costs?",
+    "why": "Identifies gaps in information needed for a decision."
+   },
+   {
+    "area": "Alternatives",
+    "q": "Which alternatives would you consider, and what would make each one acceptable or unacceptable?",
+    "why": "Supports a workable shared plan."
+   },
+   {
+    "area": "Refusal",
+    "q": "If you do not want a suggested option, what concerns or past experiences are most important to that decision?",
+    "why": "Explores refusal without assuming it is uninformed."
+   },
+   {
+    "area": "Autonomy and pressure",
+    "q": "Do you feel free to make this decision, or is anyone putting pressure on you?",
+    "why": "Identifies possible coercion or third-party influence."
+   },
+   {
+    "area": "Communication and support",
+    "q": "Would an accredited interpreter, accessible information or a support person help you decide?",
+    "why": "Enables meaningful participation."
+   },
+   {
+    "area": "Impact and follow-up",
+    "q": "How is this situation affecting your daily life, and what support or follow-up would make the plan manageable?",
+    "why": "Identifies practical needs and a feasible review arrangement."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Patient preference and professional judgment differ",
+    "need": "Respect the patient's goals without offering a service the GP considers inappropriate.",
+    "solution": "Explain the reasons and uncertainty, discuss reasonable alternatives and offer a second opinion when helpful."
+   },
+   {
+    "issue": "Access barriers shape the apparent preference",
+    "need": "Avoid treating cost, location or disability-related barriers as simple personal choice.",
+    "solution": "Explore locally available public, community and accessible options, including likely fees and waits."
+   },
+   {
+    "issue": "Funding or eligibility is uncertain",
+    "need": "Give accurate information without promising coverage or access.",
+    "solution": "Check current program rules and local availability; explain any out-of-pocket costs before proceeding."
+   },
+   {
+    "issue": "Refusal or disagreement",
+    "need": "Respect an informed decision by a patient with capacity, even if the GP disagrees.",
+    "solution": "Discuss consequences and alternatives, document the decision and keep a pathway open for follow-up. Urgency alone does not override a capable patient's refusal."
+   },
+   {
+    "issue": "Decision-making support or safety concerns",
+    "need": "Avoid assuming incapacity or coercion from an unconventional choice.",
+    "solution": "Provide communication support, speak privately where safe, and seek relevant legal or senior advice if a genuine concern remains."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Shared decision-making and informed consent",
+    "detail": "Explain reasonable options, benefits, risks, uncertainty and costs in a way the patient can understand; support questions and voluntary decisions.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Fair and respectful care",
+    "detail": "Consider equitable access and responsible use of resources without discriminatory assumptions or abandoning the patient.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Respect refusal",
+    "detail": "Respect a capable patient's informed refusal and document the discussion; seek advice when capacity or the applicable law is uncertain.",
+    "source": "Australian Commission on Safety and Quality in Health Care, Australian Charter of Healthcare Rights"
+   },
+   {
+    "duty": "Privacy and records",
+    "detail": "Keep an accurate record and protect personal information; explain any applicable limits to confidentiality.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   }
+  ],
+  "sampleWording": [
+   "I can see why you want this. What matters most to you about getting it?",
+   "I do not think that option is appropriate in your circumstances. Let us discuss why and what else may meet your goal.",
+   "We can check the likely cost and availability before you decide. I cannot promise a particular waiting time or funding outcome.",
+   "You can decline the option we have discussed. We can document your decision and agree on how to stay in touch."
+  ],
+  "documents": [
+   "Consultation record: request, goals, options, reasoning, decision and follow-up.",
+   "Written summary of agreed options, expected costs or uncertainties and contact arrangements.",
+   "Referral or second-opinion request if agreed, with relevant information shared appropriately."
+  ],
+  "actions": [
+   {
+    "action": "Clarify goals, trade-offs and communication needs.",
+    "who": "GP and patient",
+    "when": "During the consultation"
+   },
+   {
+    "action": "Check current funding rules, likely fees and local availability before making commitments.",
+    "who": "GP or practice team",
+    "when": "Before arranging the option"
+   },
+   {
+    "action": "Offer an interpreter, accessibility adjustments or a second opinion where appropriate.",
+    "who": "GP and practice team",
+    "when": "As needed"
+   },
+   {
+    "action": "Record the agreed plan or informed refusal and arrange a practical review point.",
+    "who": "GP",
+    "when": "At the end of the consultation"
+   }
+  ],
+  "switchToClinical": [
+   "A new or worsening health concern requires clinical assessment.",
+   "An immediate safety concern or urgent health need emerges; use the appropriate urgent-care pathway."
+  ]
  }
 }

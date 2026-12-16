@@ -261,6 +261,38 @@
   {
    "group": "Aboriginal & Torres Strait Islander",
    "advice": "Melanoma is less common but often diagnosed at a later stage; check palms, soles, and nails."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Congenital melanocytic naevi should be documented and assessed according to size, location and appearance. Refer large or giant congenital naevi early to a paediatric dermatologist."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Naevi may increase in number or change during adolescence, but a distinctly different or rapidly changing lesion warrants assessment. Discuss sun protection and seek the young person's consent, considering their maturity and capacity."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Do not attribute a suspicious changing lesion to pregnancy or delay its assessment. Skin biopsy under local anaesthetic can generally be performed during pregnancy and breastfeeding."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Melanoma risk increases with age and cumulative sun exposure. Examine the scalp and other difficult-to-see areas, and assess any new or changing pigmented lesion promptly."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter for assessment, consent and follow-up discussions. Melanoma can occur in all skin tones, including on palms, soles and beneath nails."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider teledermatology with clinical and dermoscopic images where available, and arrange a clear pathway for biopsy or specialist review. Suspicious lesions need timely in-person assessment rather than prolonged remote monitoring."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information, communication support and examination adjustments as needed. Speak directly to the patient and obtain their consent, involving a support person according to their wishes."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient's name and pronouns and explain each part of the skin examination, offering a chaperone and respecting preferences for privacy. Obtain consent before examining any sensitive area."
   }
  ],
  "patientEducation": [
@@ -438,5 +470,404 @@
    "ask": "\"Have you ever used a tanning bed or solarium, even just a few times?\"",
    "reason": "Solarium use before age 35 increases melanoma risk by 59%."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Spitz naevus, Halo naevus",
+   "clue": "A rapidly appearing pink papule may be a Spitz naevus; an atypical or changing lesion needs specialist assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Dysplastic naevus, Superficial spreading melanoma",
+   "clue": "Do not attribute a suspicious evolving lesion to pregnancy or delay biopsy.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Lentigo maligna, Seborrhoeic keratosis, Pigmented basal cell carcinoma",
+   "clue": "Examine sun-damaged facial skin and scalp; assess a new or changing pigmented lesion promptly.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Aboriginal and Torres Strait Islander people",
+   "ddx": "Acral lentiginous melanoma",
+   "clue": "Melanoma can occur on palms, soles and beneath nails; examine these sites with consent.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Superficial spreading melanoma, Nodular melanoma",
+   "clue": "Use clinical and dermoscopic images for specialist advice where available, but arrange timely in-person biopsy of suspicious lesions.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Has one spot changed or become noticeably different from your other moles?",
+    "answers": [
+     {
+      "answer": "Yes: it is changing or is an ugly duckling",
+      "pointsTo": "Melanoma",
+      "why": "A new or evolving outlier warrants prompt assessment and possible excision."
+     },
+     {
+      "answer": "No: several similar atypical moles have remained stable",
+      "pointsTo": "Dysplastic naevus",
+      "why": "A stable, repeating pattern supports a benign diagnosis but does not exclude melanoma."
+     }
+    ]
+   },
+   {
+    "q": "Is the spot raised, firm and growing?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Nodular melanoma",
+      "why": "Nodular melanoma may not show the usual ABCD features."
+     }
+    ]
+   },
+   {
+    "q": "Is the mark under a nail, and is it moving out as the nail grows?",
+    "answers": [
+     {
+      "answer": "It appeared after trauma and is moving distally",
+      "pointsTo": "Subungual haematoma",
+      "why": "Blood trapped in the nail plate moves with nail growth."
+     },
+     {
+      "answer": "A new or widening band persists at the nail base",
+      "pointsTo": "Acral lentiginous melanoma",
+      "why": "Persistent or widening nail pigmentation needs prompt specialist assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is the spot waxy and stuck on?",
+    "answers": [
+     {
+      "answer": "Yes, with a stable appearance",
+      "pointsTo": "Seborrhoeic keratosis",
+      "why": "A stuck-on surface and typical dermoscopic features support this diagnosis."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Full-skin examination and dermoscopy",
+    "why": "Compare lesions with each other and identify outliers or suspicious structures.",
+    "positive": "An asymmetric lesion with an atypical pigment network, blue-white veil or suspicious vessels.",
+    "changes": "Promptly excise a lesion suspicious for melanoma rather than monitoring it."
+   },
+   {
+    "test": "Excisional biopsy and histopathology",
+    "why": "Diagnose and accurately stage a lesion suspicious for melanoma.",
+    "positive": "Melanoma on histology, with Breslow thickness and ulceration reported if invasive.",
+    "changes": "Arrange definitive excision and appropriate specialist referral; track and communicate the result."
+   },
+   {
+    "test": "Serial digital dermoscopy",
+    "why": "Assess a selected equivocal lesion that is not sufficiently suspicious to require immediate biopsy.",
+    "positive": "Interval change in colour, structure or size.",
+    "changes": "Arrange prompt reassessment and biopsy if concerning change is present."
+   },
+   {
+    "test": "Total-body photography",
+    "why": "Provide a baseline for detecting new or changing lesions in a patient with many naevi.",
+    "positive": "A new or changing lesion compared with the baseline.",
+    "changes": "Assess the individual lesion with dermoscopy and biopsy if suspicious."
+   },
+   {
+    "test": "Regional lymph node examination",
+    "why": "Assess for possible regional spread when melanoma is suspected or confirmed.",
+    "positive": "A firm, enlarged regional node.",
+    "changes": "Arrange urgent specialist assessment; a normal examination does not exclude melanoma."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Common acquired naevus",
+    "features": "Symmetrical, evenly coloured macule or papule.",
+    "discriminator": "Similar in pattern to the patient's other benign naevi.",
+    "tests": "Clinical examination and dermoscopy.",
+    "expected": "Symmetrical, regular pigment network or globules.",
+    "management": "Reassure if confidently benign; advise sun protection and self-examination.",
+    "disposition": "Risk-based routine skin review; return promptly if changing."
+   },
+   {
+    "tier": "common",
+    "condition": "Dysplastic naevus",
+    "features": "Often larger, with an irregular outline and variable brown pigmentation.",
+    "discriminator": "May share a recognisable pattern with other atypical naevi and remain stable.",
+    "tests": "Dermoscopy; excisional biopsy if suspicious or an outlier.",
+    "expected": "Histology, when biopsied, shows an atypical melanocytic naevus.",
+    "management": "Do not routinely excise every atypical naevus; photograph selected stable lesions and excise suspicious outliers.",
+    "disposition": "High-risk patients generally need skin checks every 6–12 months; consider dermatology referral."
+   },
+   {
+    "tier": "common",
+    "condition": "Solar lentigo",
+    "features": "Flat, well-demarcated tan or brown macule on sun-exposed skin.",
+    "discriminator": "Typically multiple and stable on chronically sun-exposed sites.",
+    "tests": "Clinical examination and dermoscopy.",
+    "expected": "Uniform pigmentation with a regular pattern.",
+    "management": "Reassure if confidently benign; advise sun protection.",
+    "disposition": "Routine risk-based review; assess promptly if changing."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Blue naevus",
+    "features": "Small, well-defined blue-grey papule or macule.",
+    "discriminator": "A stable, homogeneous blue colour reflects deep dermal pigment.",
+    "tests": "Dermoscopy; excisional biopsy if new, changing or diagnostically uncertain.",
+    "expected": "Homogeneous blue-grey pigmentation without other suspicious structures.",
+    "management": "Observe a confidently diagnosed stable lesion; excise if suspicious.",
+    "disposition": "Routine review if stable; prompt dermatology assessment or biopsy if changing."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Halo naevus",
+    "features": "A naevus surrounded by a depigmented rim.",
+    "discriminator": "The central naevus is usually symmetrical and the halo is relatively even.",
+    "tests": "Clinical examination and dermoscopy of the central lesion.",
+    "expected": "A symmetrical central naevus without suspicious structures.",
+    "management": "Observe if confidently benign; biopsy a suspicious central lesion.",
+    "disposition": "Routine review if typical; prompt dermatology review if atypical or newly appearing in an adult."
+   },
+   {
+    "tier": "rare",
+    "condition": "Spitz naevus",
+    "features": "Usually a rapidly appearing pink, red or brown papule in a child.",
+    "discriminator": "May show a symmetrical starburst pattern on dermoscopy.",
+    "tests": "Dermoscopy; histopathology when excised.",
+    "expected": "A symmetrical starburst pattern or characteristic Spitz naevus histology.",
+    "management": "Seek specialist advice for a growing or atypical lesion; excision may be required.",
+    "disposition": "Refer to dermatology, particularly if changing, asymmetric or occurring in an adult."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Superficial spreading melanoma",
+    "features": "An evolving pigmented lesion with asymmetry and variable colours.",
+    "discriminator": "An ugly duckling with disordered dermoscopic structures.",
+    "tests": "Excisional biopsy with a narrow margin and histopathology.",
+    "expected": "Melanoma on histology; Breslow thickness is reported if invasive.",
+    "management": "Arrange prompt complete excision where feasible, followed by definitive excision according to pathology.",
+    "disposition": "Review and communicate pathology within about 1 week; urgently refer confirmed invasive melanoma for surgical management. Concerning nodes or systemic symptoms require urgent assessment for metastatic melanoma."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Nodular melanoma",
+    "features": "An elevated, firm and progressively growing nodule, sometimes without pigment.",
+    "discriminator": "EFG: elevated, firm and growing; may lack classic ABCD features.",
+    "tests": "Prompt excisional biopsy and histopathology.",
+    "expected": "Invasive melanoma with Breslow thickness reported.",
+    "management": "Do not monitor a clinically suspicious growing nodule; arrange prompt complete excision where feasible.",
+    "disposition": "Urgent biopsy or specialist referral; track and review pathology within about 1 week."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Lentigo maligna",
+    "features": "Slowly enlarging, irregularly pigmented patch on chronically sun-damaged skin, often the face.",
+    "discriminator": "Asymmetric pigmentation around facial follicular openings on dermoscopy.",
+    "tests": "Biopsy for histopathology; specialist-directed sampling may be needed for a large facial lesion.",
+    "expected": "Melanoma in situ of lentigo maligna type.",
+    "management": "Arrange histological confirmation and definitive excision with appropriate margin assessment.",
+    "disposition": "Prompt dermatology or skin cancer surgery referral."
+   },
+   {
+    "tier": "rare",
+    "condition": "Acral lentiginous melanoma",
+    "features": "Irregular pigmented lesion on a palm, sole or nail unit.",
+    "discriminator": "Parallel ridge pattern on acral skin or a new widening nail band.",
+    "tests": "Dermoscopy and biopsy; specialist-directed biopsy for a nail-unit lesion.",
+    "expected": "Melanoma on histopathology.",
+    "management": "Arrange prompt tissue diagnosis; do not assume nail pigment is trauma without supportive evolution.",
+    "disposition": "Urgent dermatology or skin cancer surgery referral."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Amelanotic melanoma",
+    "features": "Persistent, growing pink, red or skin-coloured lesion with little or no pigment.",
+    "discriminator": "A changing lesion with atypical vessels may be overlooked because it is not dark.",
+    "tests": "Dermoscopy and excisional biopsy where feasible.",
+    "expected": "Melanoma on histopathology, potentially with little melanin.",
+    "management": "Biopsy a suspicious growing lesion rather than treating it repeatedly as a benign rash or wart.",
+    "disposition": "Urgent biopsy or dermatology referral; review pathology within about 1 week."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pigmented basal cell carcinoma",
+    "features": "Pearly papule or plaque with pigment and surface vessels, sometimes ulcerated.",
+    "discriminator": "Arborising vessels and blue-grey ovoid nests or leaf-like areas without a pigment network.",
+    "tests": "Dermoscopy and biopsy or excision for histopathology.",
+    "expected": "Basal cell carcinoma on histology.",
+    "management": "Arrange definitive treatment according to site, size and histological subtype.",
+    "disposition": "Arrange timely excision or dermatology referral; expedite for high-risk sites or rapidly growing lesions."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Seborrhoeic keratosis",
+    "features": "Waxy, verrucous or stuck-on tan-to-dark lesion.",
+    "discriminator": "Milia-like cysts and comedo-like openings on dermoscopy.",
+    "tests": "Clinical examination and dermoscopy.",
+    "expected": "Typical keratin features in a symmetrical lesion.",
+    "management": "Reassure if confidently benign; remove if symptomatic or diagnostically uncertain.",
+    "disposition": "Routine review; biopsy if concerning features prevent a confident diagnosis."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Dermatofibroma",
+    "features": "Firm, brown or pink papule, often on a limb.",
+    "discriminator": "Dimpling on lateral compression and a central white scar-like area.",
+    "tests": "Clinical examination and dermoscopy.",
+    "expected": "Central white area with a delicate peripheral pigment network.",
+    "management": "Reassure if typical; biopsy if atypical or changing.",
+    "disposition": "Routine review if confidently benign."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Subungual haematoma",
+    "features": "Red-brown or black nail discoloration, often after trauma.",
+    "discriminator": "Pigment moves distally as the nail grows.",
+    "tests": "Clinical examination and documented serial nail photography.",
+    "expected": "The pigmented area moves away from the proximal nail fold with growth.",
+    "management": "Observe documented distal migration if the history and appearance are typical; investigate persistent or suspicious pigment.",
+    "disposition": "Review nail growth within 4–6 weeks; promptly refer if pigment does not migrate or a suspicious band persists."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Arrange urgent assessment and biopsy for a rapidly growing, firm nodule or a strongly suspicious changing lesion; do not wait for routine surveillance.",
+    "Urgently assess a new suspicious regional lump or significant systemic symptoms in a person with melanoma.",
+    "Seek emergency care for severe acute neurological symptoms, such as a seizure, in a person with known melanoma."
+   ],
+   "amber": [
+    "Return promptly for a new or changing spot, bleeding, persistent crusting, or a new or widening nail band.",
+    "If a biopsy result has not been communicated as planned, contact the practice; the practice should actively track outstanding results."
+   ],
+   "green": [
+    "Check your own skin regularly, including soles and nails, and keep the agreed professional review appointment.",
+    "Use sun protection when the UV index is 3 or above and avoid solariums."
+   ]
+  },
+  "pearls": [
+   "Most atypical naevi do not become melanoma, but multiple atypical naevi can indicate increased melanoma risk.",
+   "Compare each lesion with the patient's own pattern; an ugly duckling deserves particular attention.",
+   "Melanoma can be small, pink or occur on skin not usually exposed to sun.",
+   "Prefer complete excisional biopsy with a narrow margin for suspected melanoma when feasible. Partial sampling of large or difficult-site lesions may require specialist planning.",
+   "Digital monitoring is for selected equivocal lesions, not a substitute for biopsy of a highly suspicious lesion.",
+   "Nicotinamide is not established as melanoma prevention; it is not routinely indicated solely for atypical naevi.",
+   "Australian reference points: RACGP Red Book and Cancer Council Australia melanoma guidelines."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Spitz naevus, Halo naevus",
+    "clue": "A rapidly appearing pink papule may be a Spitz naevus; an atypical or changing lesion needs specialist assessment."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Dysplastic naevus, Superficial spreading melanoma",
+    "clue": "Do not attribute a suspicious evolving lesion to pregnancy or delay biopsy."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Lentigo maligna, Seborrhoeic keratosis, Pigmented basal cell carcinoma",
+    "clue": "Examine sun-damaged facial skin and scalp; assess a new or changing pigmented lesion promptly."
+   },
+   {
+    "variant": "Aboriginal and Torres Strait Islander people",
+    "ddx": "Acral lentiginous melanoma",
+    "clue": "Melanoma can occur on palms, soles and beneath nails; examine these sites with consent."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Superficial spreading melanoma, Nodular melanoma",
+    "clue": "Use clinical and dermoscopic images for specialist advice where available, but arrange timely in-person biopsy of suspicious lesions."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Presenting concern",
+    "q": "Which spots worry you most, and what prompted you to seek review now?",
+    "why": "Identifies the patient's outlier and reason for presentation."
+   },
+   {
+    "area": "Onset and evolution",
+    "q": "When did you first notice the concerning spot, and has it changed in size, shape or colour?",
+    "why": "Evolution increases concern for melanoma."
+   },
+   {
+    "area": "Rate of growth",
+    "q": "Has any spot become raised, firm or noticeably larger over weeks to months?",
+    "why": "Rapid progressive growth can indicate nodular melanoma."
+   },
+   {
+    "area": "Symptoms",
+    "q": "Has a spot bled without injury, crusted, ulcerated, itched or become painful?",
+    "why": "Persistent symptoms can identify a lesion requiring assessment."
+   },
+   {
+    "area": "Comparison",
+    "q": "Does one spot look or feel different from your other moles?",
+    "why": "Identifies an ugly duckling."
+   },
+   {
+    "area": "Distribution",
+    "q": "Have you noticed new or changing marks on your scalp, palms, soles, between your toes or under a nail?",
+    "why": "Targets easily missed melanoma sites."
+   },
+   {
+    "area": "Nail change",
+    "q": "If pigment is under a nail, was there an injury, and has the mark moved out with nail growth?",
+    "why": "Helps distinguish a haematoma from persistent nail-unit pigmentation."
+   },
+   {
+    "area": "Personal history",
+    "q": "Have you had melanoma, another skin cancer or a mole removed? What did the pathology show?",
+    "why": "Previous melanoma and pathology inform risk and follow-up."
+   },
+   {
+    "area": "Family history",
+    "q": "Have any close relatives had melanoma, at what ages, and did anyone have more than one?",
+    "why": "Clarifies familial melanoma risk."
+   },
+   {
+    "area": "Ultraviolet exposure",
+    "q": "Have you had blistering sunburns, intense intermittent sun exposure or used a solarium?",
+    "why": "Assesses important ultraviolet risk exposures."
+   },
+   {
+    "area": "Surveillance",
+    "q": "Have you had skin checks, dermoscopy or total-body photographs, and have any lesions been monitored?",
+    "why": "Prior images and review plans help establish change."
+   },
+   {
+    "area": "Immune status",
+    "q": "Have you had an organ transplant or do you take medicines that suppress your immune system?",
+    "why": "Immunosuppression changes skin cancer risk and surveillance needs."
+   },
+   {
+    "area": "Regional and systemic symptoms",
+    "q": "Have you noticed a new lump near a concerning spot, unexplained weight loss, persistent headache or other new symptoms?",
+    "why": "Concerning symptoms may require assessment for melanoma spread."
+   },
+   {
+    "area": "Impact and access",
+    "q": "Are the spots causing distress or interfering with checking your skin, and can you return for results and follow-up?",
+    "why": "Supports an achievable surveillance and result-tracking plan."
+   }
+  ]
+ }
 }

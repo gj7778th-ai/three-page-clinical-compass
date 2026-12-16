@@ -336,6 +336,18 @@
   {
    "group": "Rural and remote settings",
    "advice": "Have a backup roster and escalation plan because workforce scarcity increases the temptation to ‘work through’ impairment."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Do not equate a clinician’s age with impairment; assess observed performance and patient risk objectively. Where relevant, consider acute illness, cognition and medication effects in a confidential assessment."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Do not mistake language or communication differences for impairment. Offer a confidential, independent interpreter for assessment or support where needed."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Offer confidential, inclusive support, recognising that fear of discrimination may deter a clinician from seeking help. Do not attribute impairment to sexual orientation or gender identity."
   }
  ],
  "patientEducation": [
@@ -738,5 +750,179 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Establish the request",
+    "ask": "Are you seeking help with immediate safety, workplace escalation, reporting obligations, or support for the clinician?"
+   },
+   {
+    "step": "Clarify roles",
+    "ask": "Are you a colleague, employer, supervisor or treating practitioner, and in which state or territory is the clinician practising?"
+   },
+   {
+    "step": "Agree on next steps",
+    "ask": "Who can take responsibility for patient safety, advice and follow-up today?"
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Immediate patient safety",
+    "need": "Prevent further unsafe care without waiting for proof of a cause.",
+    "solution": "Arrange urgent senior help, pause relevant duties and hand over patients through the workplace process."
+   },
+   {
+    "issue": "Uncertain observations",
+    "need": "Distinguish direct observations from reports and assumptions.",
+    "solution": "Record factual observations, timing, witnesses and affected work; preserve records under workplace policy."
+   },
+   {
+    "issue": "Possible mandatory notification",
+    "need": "Apply the correct threshold and jurisdictional rules.",
+    "solution": "Seek prompt regulator or indemnity advice; workplace escalation does not replace a required notification."
+   },
+   {
+    "issue": "Confidentiality and support",
+    "need": "Protect privacy while managing safety and legal obligations.",
+    "solution": "Share information only with appropriate people and offer confidential independent practitioner-health support."
+   },
+   {
+    "issue": "Continuity and return to work",
+    "need": "Ensure affected patients and outstanding work are covered.",
+    "solution": "Assign handover and incident review; use an appropriate independent fitness-for-work process and any applicable regulator requirements."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Act on patient safety",
+    "detail": "Take prompt steps within your role to protect patients and escalate concerns through appropriate governance channels.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Consider mandatory notification",
+    "detail": "Registered practitioners and employers must consider whether they have a reasonable belief of notifiable conduct. Impairment is notifiable when it places the public at substantial risk of harm; other forms of notifiable conduct have their own thresholds.",
+    "source": "Health Practitioner Regulation National Law; Ahpra and National Boards, Guidelines for mandatory notifications"
+   },
+   {
+    "duty": "Check treating-practitioner and jurisdictional rules",
+    "detail": "Different rules or exemptions can apply to treating practitioners and across states and territories. Obtain jurisdiction-specific advice rather than assuming a notification is required or exempt.",
+    "source": "Ahpra and National Boards, Guidelines for mandatory notifications"
+   },
+   {
+    "duty": "Respect confidentiality",
+    "detail": "Limit disclosure to what is appropriate for safety, consent or legal obligations, and use secure channels.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   }
+  ],
+  "sampleWording": [
+   "I’m concerned about what I observed during patient care today. Let’s arrange a handover and involve the senior clinician now.",
+   "I will record what I directly observed and seek advice about our safety and reporting obligations.",
+   "We want to support you as well as protect patients. An independent practitioner-health service can provide confidential support."
+  ],
+  "documents": [
+   "Contemporaneous factual notes, including dates, times and witnesses",
+   "Workplace incident report and relevant handover record",
+   "Local clinical governance and escalation policy",
+   "Ahpra and National Boards mandatory notification guidance"
+  ],
+  "actions": [
+   {
+    "action": "Pause at-risk patient care, arrange cover and escalate through the local governance pathway.",
+    "who": "Observing GP and responsible senior clinician or manager",
+    "when": "Immediately if there is a current safety risk"
+   },
+   {
+    "action": "Securely document observations and identify patients and outstanding work requiring handover or review.",
+    "who": "Observing GP and responsible manager",
+    "when": "As soon as practicable"
+   },
+   {
+    "action": "Seek regulator or medical indemnity advice about notification, including the applicable jurisdiction and role.",
+    "who": "GP and employer, each considering their own obligations",
+    "when": "Promptly; do not delay immediate safety action"
+   },
+   {
+    "action": "Offer independent, confidential support and arrange a governed fitness-for-work pathway.",
+    "who": "Manager or designated senior clinician",
+    "when": "After immediate safety is secured"
+   }
+  ],
+  "switchToClinical": [
+   "If the clinician or a patient has an acute medical emergency, arrange urgent clinical care and call 000 when emergency assistance is needed.",
+   "If there is an immediate threat of violence or serious harm, move to safety and call 000 when emergency assistance is needed."
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What decision or assistance do you need from me today?",
+    "why": "Clarifies the purpose and scope of advice."
+   },
+   {
+    "area": "Role and location",
+    "q": "What is your relationship to the clinician, and where are they practising?",
+    "why": "Identifies responsibilities and jurisdiction."
+   },
+   {
+    "area": "Immediate exposure",
+    "q": "Are they working now, and are any patients or staff currently exposed to a safety risk?",
+    "why": "Identifies whether urgent action is needed."
+   },
+   {
+    "area": "Specific observations",
+    "q": "What did you personally observe in their work or conduct, and what have others reported?",
+    "why": "Separates direct evidence from hearsay."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did the concern first arise, and was it a single event or a recurring pattern?",
+    "why": "Establishes timing and persistence."
+   },
+   {
+    "area": "Context",
+    "q": "What work was underway, and were there workload, staffing or system pressures relevant to the event?",
+    "why": "Identifies contributing workplace factors without assuming a cause."
+   },
+   {
+    "area": "Impact",
+    "q": "Which patient encounters, procedures, prescriptions or outstanding tasks may need review or handover?",
+    "why": "Defines potential patient impact."
+   },
+   {
+    "area": "Evidence",
+    "q": "Are there contemporaneous records or witnesses, and where can relevant material be preserved securely?",
+    "why": "Supports an accurate governance review."
+   },
+   {
+    "area": "Actions taken",
+    "q": "What has already been done, by whom, and what was the outcome?",
+    "why": "Avoids duplication and identifies unresolved risks."
+   },
+   {
+    "area": "Escalation",
+    "q": "Who is the responsible senior clinician or manager, and what local policy applies?",
+    "why": "Identifies a practical escalation route."
+   },
+   {
+    "area": "Reporting",
+    "q": "Has anyone sought regulator or indemnity advice, and are you acting as a colleague, employer or treating practitioner?",
+    "why": "Helps identify applicable notification rules."
+   },
+   {
+    "area": "Support and barriers",
+    "q": "What support does the clinician need, and are there concerns about confidentiality, retaliation or access to independent help?",
+    "why": "Addresses barriers to safe escalation and support."
+   },
+   {
+    "area": "Follow-up",
+    "q": "Who will confirm patient handover, review outstanding concerns and update you on the next steps?",
+    "why": "Assigns accountability for continuity and follow-up."
+   }
+  ]
  }
 }

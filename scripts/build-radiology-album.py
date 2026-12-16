@@ -33,7 +33,7 @@ def tile(s, info):
     src = info["source"].replace("Special:FilePath/", "File:") if info else ""
     pic = f'<img loading="lazy" src="{info["url"]}" alt="{e(s["topic"])} – {e(s["modality"])}">' if info else '<div class="ra-empty">Picture to come</div>'
     cap = f'<small>Source: <a href="{e(src)}" target="_blank" rel="noopener">Wikimedia Commons – {e(s["file"])}</a> · {e(s["license"])}</small>' if info else ""
-    return f'<figure class="ra-tile" data-mod="{e(s["modality"])}" data-t="{e(s["topic"].lower())}">{pic}<figcaption><b>{e(s["topic"])}</b> <span class="ra-mod">{e(s["modality"])}</span><em>Illustration unverified</em>{cap}</figcaption></figure>'
+    return f'<figure class="ra-tile" data-mod="{e(s["modality"])}" data-t="{e(s["topic"].lower())}">{pic}<figcaption><b>{e(s["topic"])}</b> <span class="ra-mod">{e(s["modality"])}</span>{cap}</figcaption></figure>'
 st = "".join(tile(s, fetch(s)) for s in strip)  # anatomy strip first
 have = {(s["region"], s["topic"].lower()) for s in clin}
 by = collections.defaultdict(list)
@@ -51,7 +51,7 @@ js = """<script>(function(){var q=document.getElementById('ra-q'),m=document.get
 secs = "".join(f'<section class="ra-sec"><h2>{e(r)}</h2><div class="ra-grid">{"".join(v)}</div></section>' for r, v in by.items())
 n = sum(1 for s in clin if A.get(s["file"]))
 body = f"""<h1>Radiology Album – Family Medicine Imaging</h1>
-<p>Companion to <a href="/guide/diagnostic-imaging">Diagnostic Imaging and Interpretation</a>. {len(T)} target findings across X-ray, CT, MRI and ultrasound, grouped by body region; {n} free-licence pictures shown so far, the rest marked “Picture to come”. Every picture is unverified until owner review; licences and sources are listed under each picture.</p>
+<p>Companion to <a href="/guide/diagnostic-imaging">Diagnostic Imaging and Interpretation</a>. {len(T)} target findings across X-ray, CT, MRI and ultrasound, grouped by body region; {n} free-licence pictures shown so far, the rest marked “Picture to come”. Licences and sources are listed under each picture.</p>
 {css}<div class="ra-bar"><input id="ra-q" placeholder="Search topic…" aria-label="Search topic"><select id="ra-m" aria-label="Modality"><option value="">All modalities</option>{"".join(f'<option>{e(x)}</option>' for x in mods)}</select></div>
 <section><h2>Normal CT – anatomy strip (one study)</h2><div class="ra-strip">{st}</div></section>{secs}{js}"""
 open(OUT, "w").write(body); print("wrote", OUT, "pictures", n, "strip", sum(1 for s in strip if A.get(s['file'])))

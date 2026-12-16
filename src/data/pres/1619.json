@@ -292,6 +292,26 @@
   {
    "group": "Reservists and older veterans",
    "advice": "Check the individual's service and eligibility rather than assuming entitlements; consider hearing, mobility, frailty, polypharmacy and carer needs as relevant."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "For a young person leaving service, assess their capacity to consent and explain confidentiality; involve family only with their agreement where appropriate."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and explain confidentiality when discussing service history and civilian care. Check service and entitlement details rather than making assumptions based on migration status."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Plan continuity of medicines, referrals and rehabilitation before separation, allowing for local service availability. Discuss telehealth and relevant travel support where available."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about communication, mobility and access needs, and arrange accessible appointments. Coordinate transfer of rehabilitation, equipment and support arrangements with the person's consent."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person's affirmed name and pronouns and ask about their care needs without assumptions. Discuss any service-related discrimination only if they wish, and keep disclosures confidential."
   }
  ],
  "patientEducation": [
@@ -563,6 +583,326 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Returned traveller or deployed person",
+   "ddx": "Deployment-acquired malaria",
+   "clue": "Ask about locations and timing; fever after exposure to a malaria-endemic area requires urgent testing.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Occupation or activity involving high noise exposure",
+   "ddx": "Noise-related hearing loss",
+   "clue": "Ask about functional hearing and tinnitus; offer audiometry and compare prior results.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What matters most in your transition, and is anything time-critical?",
+    "answers": [
+     {
+      "answer": "I need records, referrals or coverage information.",
+      "pointsTo": "Transition without a new diagnosis",
+      "why": "The immediate need may be continuity rather than diagnosis."
+     },
+     {
+      "answer": "An essential medicine will run out.",
+      "pointsTo": "Interrupted essential treatment",
+      "why": "A lapse may cause rapid harm."
+     }
+    ]
+   },
+   {
+    "q": "Are there symptoms or experiences you would like help with?",
+    "answers": [
+     {
+      "answer": "I have hearing difficulty after noise exposure.",
+      "pointsTo": "Noise-related hearing loss",
+      "why": "Exposure and functional hearing difficulty warrant audiometry."
+     },
+     {
+      "answer": "I have intrusive memories and avoid reminders.",
+      "pointsTo": "Post-traumatic stress disorder",
+      "why": "These symptoms warrant a patient-led assessment."
+     },
+     {
+      "answer": "I am not safe or might act on suicidal thoughts.",
+      "pointsTo": "Immediate suicide risk",
+      "why": "Intent, means and immediate safety require urgent assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "ADF and specialist record reconciliation",
+    "why": "With consent, identify established treatment, immunisations and outstanding results.",
+    "positive": "A treatment gap, unreviewed result or discrepancy between records.",
+    "changes": "Assign a named clinician to resolve each discrepancy and follow up results."
+   },
+   {
+    "test": "Audiometry",
+    "why": "Assess reported hearing difficulty, tinnitus or significant noise exposure.",
+    "positive": "Sensorineural hearing loss, often affecting high frequencies.",
+    "changes": "Guide hearing rehabilitation and further assessment; compare with previous audiograms."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Investigate fatigue or concentration problems when hypothyroidism is clinically suspected.",
+    "positive": "Elevated TSH with low free T4 in primary overt hypothyroidism.",
+    "changes": "Supports thyroid-specific treatment and monitoring."
+   },
+   {
+    "test": "Sleep study",
+    "why": "Investigate suspected obstructive sleep apnoea.",
+    "positive": "Recurrent obstructive breathing events during sleep.",
+    "changes": "Guides sleep specialist assessment and treatment."
+   },
+   {
+    "test": "Malaria blood films or rapid diagnostic test",
+    "why": "Urgently investigate fever after travel to a malaria-endemic area.",
+    "positive": "Malaria parasites on blood film or a positive malaria antigen test.",
+    "changes": "Urgent hospital assessment and species-directed treatment; repeat testing if suspicion remains despite an initial negative result."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Transition without a new diagnosis",
+    "features": "Records, prescriptions, referrals or coverage need transferring without a new clinical complaint.",
+    "discriminator": "The patient's main concern is continuity of established care.",
+    "tests": "Clinical assessment; reconcile available records with consent.",
+    "expected": "A documented continuity gap or verified ongoing care plan.",
+    "management": "Agree a patient-owned plan, reconcile treatment and assign responsibility for results and referrals.",
+    "disposition": "GP review within 2–4 weeks; address time-critical gaps the same day."
+   },
+   {
+    "tier": "common",
+    "condition": "Mechanical low back pain",
+    "features": "Back pain varies with movement or load and may restrict function.",
+    "discriminator": "Mechanical pattern without progressive neurological deficit or other concerning features.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Reproducible movement-related pain without a focal progressive neurological deficit.",
+    "management": "Encourage tolerable activity and individualised exercise or physiotherapy.",
+    "disposition": "GP review within 2–4 weeks; urgent assessment for new bladder or bowel dysfunction, saddle sensory loss or progressive weakness."
+   },
+   {
+    "tier": "common",
+    "condition": "Noise-related hearing loss",
+    "features": "Difficulty hearing speech, particularly in background noise, sometimes with tinnitus.",
+    "discriminator": "Relevant noise exposure with gradual hearing difficulty.",
+    "tests": "Formal audiometry.",
+    "expected": "Sensorineural hearing loss, often greatest at high frequencies.",
+    "management": "Discuss hearing protection and hearing rehabilitation according to audiology findings.",
+    "disposition": "Routine audiology referral and GP review after results; sudden hearing loss requires urgent ENT assessment."
+   },
+   {
+    "tier": "common",
+    "condition": "Depression",
+    "features": "Persistent low mood or loss of interest with impaired function.",
+    "discriminator": "Symptoms occur across settings and affect daily activities.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Clinical assessment identifies depressive symptoms and functional impairment.",
+    "management": "Assess safety and offer psychological treatment and a shared treatment plan.",
+    "disposition": "GP review within 1–2 weeks, sooner according to risk; urgent assessment if unable to remain safe."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Post-traumatic stress disorder",
+    "features": "Intrusive recollections or nightmares, avoidance, altered mood or thinking, and heightened arousal after trauma.",
+    "discriminator": "Trauma-related symptoms persist and impair function; service alone does not establish the diagnosis.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A clinical assessment identifies the characteristic symptom pattern and impairment.",
+    "management": "Offer trauma-focused psychological treatment and assess safety without requiring a detailed trauma narrative at the first visit.",
+    "disposition": "Arrange GP follow-up within 1–2 weeks and psychological referral; urgent mental health assessment if safety is at risk."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Traumatic brain injury",
+    "features": "Head impact followed by cognitive, headache, balance or other neurological symptoms.",
+    "discriminator": "A clear temporal relationship to head injury and its acute features.",
+    "tests": "Targeted neurological assessment; imaging when clinically indicated.",
+    "expected": "Documented injury-related neurological or cognitive findings; imaging may be normal after concussion.",
+    "management": "Review function, sleep and symptoms; arrange individualised rehabilitation and avoid further head injury.",
+    "disposition": "GP review within 1–2 weeks; urgent ED assessment for worsening headache, repeated vomiting, confusion or progressive neurological deficit."
+   },
+   {
+    "tier": "rare",
+    "condition": "Deployment-acquired malaria",
+    "features": "Fever or systemic illness after travel or deployment to a malaria-endemic area.",
+    "discriminator": "Compatible exposure can be relevant even after return.",
+    "tests": "Urgent malaria blood films or rapid diagnostic test.",
+    "expected": "Parasites on blood film or a positive malaria antigen test.",
+    "management": "Arrange urgent hospital assessment and species-directed treatment; do not exclude malaria solely on one negative test if suspicion remains.",
+    "disposition": "Same-day ED assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Immediate suicide risk",
+    "features": "Current suicidal intent, a recent attempt or inability to remain safe.",
+    "discriminator": "Intent, plan, access to means and immediate circumstances determine urgency.",
+    "tests": "Clinical safety assessment – no routine investigations required.",
+    "expected": "Imminent intent, accessible means or inability to maintain safety.",
+    "management": "Remain with the person, reduce access to means where safe and arrange emergency assistance.",
+    "disposition": "Call 000 for imminent danger or a recent attempt; otherwise arrange same-day crisis or ED assessment when safety is uncertain."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Interrupted essential treatment",
+    "features": "An essential medicine or time-critical specialist treatment is unavailable or about to lapse.",
+    "discriminator": "A verified supply or appointment gap with potential for rapid deterioration.",
+    "tests": "Medication and treatment reconciliation with the patient and, with consent, previous prescribers or pharmacy.",
+    "expected": "Insufficient supply, an unverified regimen or a missed time-critical treatment.",
+    "management": "Verify the regimen and arrange a safe supply or specialist bridge plan; do not abruptly stop dependence-forming medicines.",
+    "disposition": "Resolve or escalate the same day; review within 24–48 hours if unresolved, sooner according to risk."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Severe alcohol withdrawal",
+    "features": "After reduction or cessation of heavy alcohol use, tremor and autonomic symptoms may progress to confusion or seizures.",
+    "discriminator": "Symptoms follow a reduction in alcohol intake; confusion or seizures indicate severe withdrawal.",
+    "tests": "Clinical assessment; observations and targeted investigations for complications.",
+    "expected": "Withdrawal signs such as tremor, tachycardia or agitation; severe cases may have delirium or seizures.",
+    "management": "Arrange monitored withdrawal treatment; do not attempt unsupported outpatient withdrawal in a severely affected person.",
+    "disposition": "Immediate ED assessment; call 000 for seizure, severe confusion or other immediate danger."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Obstructive sleep apnoea",
+    "features": "Loud snoring, witnessed breathing pauses, unrefreshing sleep or daytime sleepiness.",
+    "discriminator": "Sleep-related breathing symptoms may account for fatigue and concentration difficulty.",
+    "tests": "Sleep study.",
+    "expected": "Recurrent obstructive breathing events during sleep.",
+    "management": "Discuss sleep positioning, relevant weight management and treatment options such as positive airway pressure when indicated.",
+    "disposition": "Refer routinely for sleep assessment; expedite if severe sleepiness creates a driving or occupational safety risk."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypothyroidism",
+    "features": "Fatigue, cold intolerance, constipation or dry skin.",
+    "discriminator": "A compatible symptom pattern may explain apparent low mood or cognitive slowing.",
+    "tests": "TSH and free T4.",
+    "expected": "Elevated TSH with low free T4 in primary overt hypothyroidism.",
+    "management": "Confirm the biochemical diagnosis and arrange thyroid hormone replacement when indicated.",
+    "disposition": "GP review after results; arrange earlier assessment if clinically deteriorating."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for immediate danger, a suicide attempt, imminent suicidal intent, seizure, collapse, stroke symptoms or severe chest pain.",
+    "Do not leave a person at immediate suicide risk alone."
+   ],
+   "amber": [
+    "Arrange same-day assessment for escalating suicidal thoughts, uncertain safety, severe withdrawal or rapidly worsening symptoms.",
+    "Contact the practice the same day if an essential medicine may run out or a time-critical treatment or result is at risk."
+   ],
+   "green": [
+    "For a stable transition, review records, results and the agreed care plan within 2–4 weeks.",
+    "Return sooner if symptoms, function or access to treatment worsen."
+   ]
+  },
+  "pearls": [
+   "Transition is a process, not a diagnosis; do not assume conditions are service-related.",
+   "Obtain consent before requesting or sharing routine records, and assign a named clinician to each pending result.",
+   "Check current MBS eligibility and prior claiming for the former-serving ADF health assessment; do not assume a five-year deadline.",
+   "Confirm DVA card, coverage and non-liability health care eligibility with DVA; do not promise claim acceptance or immediate coverage.",
+   "Deployment alone does not justify a fixed pathology panel."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Returned traveller or deployed person",
+    "ddx": "Deployment-acquired malaria",
+    "clue": "Ask about locations and timing; fever after exposure to a malaria-endemic area requires urgent testing."
+   },
+   {
+    "variant": "Occupation or activity involving high noise exposure",
+    "ddx": "Noise-related hearing loss",
+    "clue": "Ask about functional hearing and tinnitus; offer audiometry and compare prior results."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Priorities",
+    "q": "What would you most like help with today, and what feels most urgent about leaving ADF healthcare?",
+    "why": "Sets a patient-directed agenda."
+   },
+   {
+    "area": "Timing",
+    "q": "When did you leave or when will you leave, and have you relocated or changed services?",
+    "why": "Identifies the transition timeline and potential gaps."
+   },
+   {
+    "area": "Current concerns",
+    "q": "Are there symptoms or health concerns you would like to discuss? When did they start and how have they changed?",
+    "why": "Identifies problems needing targeted assessment."
+   },
+   {
+    "area": "Character and triggers",
+    "q": "How would you describe the concern, what triggers or eases it, and what has helped previously?",
+    "why": "Helps distinguish causes and effective care."
+   },
+   {
+    "area": "Function",
+    "q": "How are your concerns affecting sleep, work, mobility, relationships and daily activities?",
+    "why": "Establishes impact and treatment goals."
+   },
+   {
+    "area": "Medicines",
+    "q": "What prescribed, non-prescribed and complementary medicines do you take, at what doses, and how much remains?",
+    "why": "Identifies discrepancies and imminent supply gaps."
+   },
+   {
+    "area": "Adverse effects and withdrawal",
+    "q": "Have you missed doses, changed a medicine or noticed sedation, side effects or withdrawal symptoms?",
+    "why": "Identifies medication-related harm."
+   },
+   {
+    "area": "Records and results",
+    "q": "What discharge documents, immunisation records and test results do you have, and are any investigations still awaiting follow-up?",
+    "why": "Prevents lost information and missed results."
+   },
+   {
+    "area": "Ongoing care",
+    "q": "Which specialists, rehabilitation services, devices or time-critical appointments need to continue?",
+    "why": "Supports transfer of established care."
+   },
+   {
+    "area": "Service and exposures",
+    "q": "What roles, deployments, injuries, noise, head impacts or hazardous exposures would you like us to know about?",
+    "why": "Directs assessment without assuming causation."
+   },
+   {
+    "area": "Sleep and mental health",
+    "q": "With your permission, how are sleep, mood and coping? Are there experiences or memories affecting you that you would like help with?",
+    "why": "Invites a trauma-informed assessment without requiring a detailed narrative."
+   },
+   {
+    "area": "Immediate safety",
+    "q": "Have you had thoughts of suicide or self-harm, made a plan, or had access to anything you might use? Can you stay safe now?",
+    "why": "Identifies urgent safety needs."
+   },
+   {
+    "area": "Alcohol and other drugs",
+    "q": "Would you be comfortable discussing alcohol and other drugs, including any recent reduction, withdrawal or overdose?",
+    "why": "Identifies dependence and acute harm."
+   },
+   {
+    "area": "Practical supports",
+    "q": "How are housing, income, transport, work and relationships, and is there anyone you would like involved in your care?",
+    "why": "Identifies barriers and support preferences."
+   },
+   {
+    "area": "Consent and coverage",
+    "q": "Which records may we request, what should not be shared, and would you like help checking Medicare or DVA arrangements?",
+    "why": "Supports informed information sharing and avoids assumptions about eligibility."
+   }
+  ]
+ }
 }

@@ -1,7 +1,10 @@
+import { SafeTop } from "@/components/SafeTop";
 import formats from "@/data/refs/admin-formats.json";
+import { TemplateDetails } from "@/components/TemplateDetails";
 import type { Presentation } from "@/lib/presentations";
 import type { AdminKind } from "@/lib/nonClinical";
 import { Ticks } from "@/components/Sheets";
+import { AdminOpening } from "@/components/AdminOpening";
 import { ConsultDomains } from "@/components/ConsultDomains";
 
 type Color = "blue" | "red" | "green" | "orange" | "purple" | "teal";
@@ -13,6 +16,7 @@ export function AdminSheets({ p, kind }: { p: Presentation; kind: AdminKind }) {
   const steps = f.pages.flatMap(pg => pg.steps);
   return (
     <article className="mx-auto w-full max-w-5xl px-4 text-base leading-relaxed">
+      <SafeTop><AdminOpening p={p} kind={kind} /></SafeTop>
       <header className="border-b pb-5">
         <p className="font-semibold text-primary">{f.label}</p>
         <h1 className="mt-2 font-display text-2xl font-bold">{p.presentation}</h1>
@@ -32,6 +36,7 @@ function SpecificPage({ p }: { p: Presentation }) {
       <>
         {points.map(([title, items]) => items?.length ? <section key={title} className="border-b py-5"><h2 className="mb-3 font-display text-xl font-bold">{title}</h2><Ticks items={items} /></section> : null)}
         <ConsultDomains p={p} />
+        <TemplateDetails t={(p as any).template} withHistory />
       </>
   );
 }

@@ -28,8 +28,7 @@ const EMERGENCIES = [
 
 const EXAMS = [
   { to: "/exam-studio", t: "Question bank", d: "MCQ, EMQ, KFP, CCE, OSCE and StAMPS practice with explanations" },
-  { to: "/exam-studio/kfp", t: "KFP practice", d: "Key-feature cases with multiple answers and partial marks" },
-  { to: "/exam-studio/mock", t: "Timed mock exam", d: "A full timed paper with scoring and review" },
+    { to: "/exam-studio/mock", t: "Timed mock exam", d: "A full timed paper with scoring and review" },
 ] as const;
 
 function Card({ t, d }: { t: string; d: string }) {
@@ -45,7 +44,7 @@ function Card({ t, d }: { t: string; d: string }) {
 function Preview() {
   return (
     <div className="mx-auto max-w-4xl p-6">
-      <Link to="/" className="text-sm underline">← GP Atlas</Link>
+      <Link to="/atlas" className="text-sm underline">← GP Atlas</Link>
       <h1 className="mt-4 font-display text-4xl font-bold text-navy">Preview</h1>
       <p className="mt-2 text-muted-foreground">Open a few sample sheets, emergencies and exam practice to see how GP Atlas works.</p>
       <div className="mt-6 grid gap-4 sm:grid-cols-3">

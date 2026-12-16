@@ -332,6 +332,34 @@
   {
    "group": "Renal Impairment",
    "advice": "Tenofovir DF dose must be adjusted or switched to Tenofovir AF if CrCl <60."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "For a young worker or student on placement, assess the exposure promptly and arrange post-exposure prophylaxis when indicated. Assess capacity to consent, explain confidentiality and involve a parent or guardian when appropriate under local law."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Review renal function, comorbidities and medicines when selecting HIV post-exposure prophylaxis. Check hepatitis B vaccination and documented immunity, as vaccine response may be reduced with age."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe, confidential care and, if the person wishes, involvement of an Aboriginal or Torres Strait Islander health worker. Assess the actual exposure and vaccination history without assumptions about infection risk."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter for exposure assessment, consent and follow-up; do not rely on a colleague or family member to interpret sensitive information. Check documented hepatitis B vaccination and immunity rather than assuming protection or infection risk from country of origin."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange urgent local or telehealth support and access to post-exposure prophylaxis without waiting for specialist review or source test results. HIV prophylaxis should be started as soon as possible, ideally within hours and no later than 72 hours after exposure."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and communication support, and make reasonable adjustments for assessment, blood tests and follow-up. Do not assume impaired decision-making capacity; support the person to give informed consent."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive, non-judgmental language and protect confidentiality when discussing exposure, testing and follow-up. Assess risk from the exposure itself rather than making assumptions based on sexual orientation, gender identity or HIV status."
   }
  ],
  "patientEducation": [
@@ -565,6 +593,365 @@
    "topic": "Sexual activity (Exposed)",
    "ask": "Until we get the final clearance tests, would you be comfortable using condoms to protect your partners? We want to ensure there is no chance of passing anything on while we wait.",
    "why": "Prevents secondary transmission during the 'window period' of diagnostic testing."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Timing",
+    "q": "Exactly when did the exposure occur, and has the source or worker had any testing since?",
+    "why": "Determines the PEP window and interpretation of tests."
+   },
+   {
+    "area": "Mechanism",
+    "q": "Was this a puncture, cut, bite, or splash to the eye, mouth or skin?",
+    "why": "Determines whether a transmission route exists."
+   },
+   {
+    "area": "Device",
+    "q": "Was the sharp hollow-bore, and had it just been used in a vein or artery?",
+    "why": "A recently used vascular needle may transfer more blood."
+   },
+   {
+    "area": "Injury",
+    "q": "How deep was the injury, was there visible blood on the device, and did the wound bleed?",
+    "why": "Helps assess the inoculum and wound care."
+   },
+   {
+    "area": "Fluid",
+    "q": "What fluid was involved, and was it visibly blood-stained?",
+    "why": "Blood carries different BBV risk from non-bloody urine or saliva."
+   },
+   {
+    "area": "Contact site",
+    "q": "If splashed, did fluid reach an eye, mouth or broken skin, or only intact skin?",
+    "why": "Intact skin is not a BBV transmission route."
+   },
+   {
+    "area": "First aid",
+    "q": "What first aid was performed, and have you reported the incident?",
+    "why": "Identifies outstanding immediate care and reporting needs."
+   },
+   {
+    "area": "Source",
+    "q": "Is the source known and available for confidential, consented HIV, hepatitis B and hepatitis C testing?",
+    "why": "Source results can clarify the need for PEP and follow-up."
+   },
+   {
+    "area": "Source infection",
+    "q": "Is the source known to have HIV, hepatitis B or hepatitis C, and are current viral load or treatment results available?",
+    "why": "Infectiousness and resistance may alter management."
+   },
+   {
+    "area": "HBV immunity",
+    "q": "Have you completed hepatitis B vaccination, and is there a documented post-vaccination anti-HBs result?",
+    "why": "Documented response and vaccination history guide HBV PEP."
+   },
+   {
+    "area": "Worker health",
+    "q": "Have you previously had HIV, hepatitis B or hepatitis C, prior exposures or relevant baseline tests?",
+    "why": "Pre-existing infection changes test interpretation and treatment."
+   },
+   {
+    "area": "Medicines and pregnancy",
+    "q": "What medicines and supplements do you take, do you have kidney disease, and could you be pregnant or breastfeeding?",
+    "why": "Guides PEP choice, interactions and counselling."
+   },
+   {
+    "area": "Symptoms",
+    "q": "Since the exposure, have you developed fever, rash, sore throat, jaundice or worsening pain or redness at the wound?",
+    "why": "Identifies possible infection or wound complications."
+   },
+   {
+    "area": "Impact and context",
+    "q": "How is this affecting your sleep, work and safety, and was the exposure accidental or an assault?",
+    "why": "Identifies support needs and safeguarding concerns."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Was there a percutaneous injury with a recently used hollow-bore needle containing blood?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Potential significant HIV, HBV and HCV exposure",
+      "why": "A blood-containing device can inoculate infectious material."
+     },
+     {
+      "answer": "Only intact skin contacted fluid",
+      "pointsTo": "Negligible BBV exposure",
+      "why": "Intact skin is an effective barrier."
+     }
+    ]
+   },
+   {
+    "q": "Is there documented protective hepatitis B vaccine response?",
+    "answers": [
+     {
+      "answer": "No or unknown",
+      "pointsTo": "Possible HBV susceptibility",
+      "why": "Urgent assessment for vaccine and HBIG is needed if the source is positive or unknown."
+     },
+     {
+      "answer": "Yes, documented anti-HBs at least 10 mIU/mL after vaccination",
+      "pointsTo": "Documented vaccine responder",
+      "why": "A previously documented response generally indicates protection in an immunocompetent person."
+     }
+    ]
+   },
+   {
+    "q": "Is the source known to have HIV or possibly infectious HIV?",
+    "answers": [
+     {
+      "answer": "Yes or unknown after a significant exposure",
+      "pointsTo": "Urgent HIV PEP assessment",
+      "why": "Start indicated PEP immediately, without waiting for source results."
+     }
+    ]
+   },
+   {
+    "q": "Is the source HCV antibody positive?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Check source HCV RNA",
+      "why": "Antibody alone does not establish current viraemia."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Source HIV antigen/antibody, HBsAg and HCV antibody with reflex RNA if positive",
+    "why": "Clarifies infectious source status; obtain informed consent and follow local policy.",
+    "positive": "HIV Ag/Ab reactive, HBsAg positive, or HCV RNA detected.",
+    "changes": "Guides PEP and follow-up; do not delay indicated PEP while awaiting results."
+   },
+   {
+    "test": "Worker baseline HIV Ag/Ab, HBsAg, anti-HBs, anti-HBc and HCV antibody",
+    "why": "Documents pre-existing infection and HBV immunity; baseline testing cannot exclude infection from today's exposure.",
+    "positive": "HBsAg or anti-HBc may indicate HBV infection; documented post-vaccine anti-HBs at least 10 mIU/mL indicates response; reactive HIV or HCV antibody requires confirmation.",
+    "changes": "Changes prophylaxis, interpretation and specialist referral."
+   },
+   {
+    "test": "Worker HCV RNA after significant exposure",
+    "why": "Detects early infection before antibody seroconversion.",
+    "positive": "HCV RNA detected.",
+    "changes": "Refer promptly for confirmation and treatment; arrange follow-up testing per local protocol."
+   },
+   {
+    "test": "Renal function, liver function and pregnancy test when relevant before HIV PEP",
+    "why": "Supports safe regimen selection without delaying the first dose.",
+    "positive": "Reduced renal function, abnormal liver enzymes or positive pregnancy test.",
+    "changes": "Seek specialist advice about regimen and monitoring; pregnancy is not a reason to withhold indicated PEP."
+   },
+   {
+    "test": "Follow-up HIV Ag/Ab and HBV/HCV testing",
+    "why": "Detects infection acquired after baseline testing.",
+    "positive": "New reactive HIV Ag/Ab, HBsAg or HCV RNA, confirmed as appropriate.",
+    "changes": "Arrange urgent specialist care; use current local protocol for timing and final clearance."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Low-risk solid-needle injury",
+    "features": "Superficial puncture from a solid needle without visible blood.",
+    "discriminator": "Assess actual source and contact; a solid needle is lower risk, not automatically risk-free.",
+    "tests": "Exposure assessment; source BBV tests if indicated.",
+    "expected": "A source with negative HIV Ag/Ab, HBsAg and HCV RNA has no evidence of those infections at testing.",
+    "management": "Wash with soap and water; assess tetanus status and need for BBV prophylaxis.",
+    "disposition": "Report to occupational health promptly; GP follow-up as determined by risk assessment."
+   },
+   {
+    "tier": "common",
+    "condition": "Splash to intact skin",
+    "features": "Blood or body fluid contacts intact skin without mucosal contact.",
+    "discriminator": "No break in the skin at the contact site.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Skin remains intact.",
+    "management": "Wash with soap and water; BBV PEP is not indicated for intact-skin contact alone.",
+    "disposition": "Report and document; return if skin damage or another exposure route is identified."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Human bite",
+    "features": "Bite with puncture or torn skin, potentially involving blood in the biter's mouth.",
+    "discriminator": "Non-bloody saliva alone is not a usual HIV transmission risk; a bleeding bite wound also risks bacterial infection.",
+    "tests": "Clinical wound assessment; source and worker BBV tests if blood exposure warrants them.",
+    "expected": "Broken skin, with or without visible blood.",
+    "management": "Irrigate, assess tetanus and need for bite antibiotics; assess HBV and HIV PEP individually.",
+    "disposition": "Same-day review for broken skin; ED for deep injury, hand involvement or serious infection."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "High-risk HIV exposure, including resistant source virus",
+    "features": "Deep injury from a blood-filled hollow-bore needle or blood splash to mucosa from a potentially infectious source.",
+    "discriminator": "Source HIV viral load, treatment and resistance history inform risk and regimen.",
+    "tests": "Source and worker HIV Ag/Ab; source viral load and resistance history if available.",
+    "expected": "Source HIV Ag/Ab reactive or known HIV infection; baseline worker test may be negative.",
+    "management": "Start indicated HIV PEP as soon as possible, ideally within hours and no later than 72 hours; do not await results. Seek urgent advice if resistance is suspected.",
+    "disposition": "Immediate ED or sexual health service for PEP access; urgent infectious diseases review."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hepatitis B exposure in a susceptible worker",
+    "features": "Blood or mucosal exposure to an HBsAg-positive or unknown source without documented protection.",
+    "discriminator": "Documented vaccine response, prior infection and vaccine non-response determine prophylaxis.",
+    "tests": "Source HBsAg; worker HBsAg, anti-HBc and anti-HBs, with vaccination records.",
+    "expected": "Source HBsAg positive; worker lacks documented vaccine response or evidence of immunity.",
+    "management": "Arrange hepatitis B vaccine and HBIG promptly when indicated under the Australian Immunisation Handbook; known vaccine non-responders need specialist-directed prophylaxis.",
+    "disposition": "Same-day occupational health or ED assessment; follow vaccination and serology schedule."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hepatitis C exposure",
+    "features": "Percutaneous or mucosal blood exposure from a source with current HCV infection.",
+    "discriminator": "Source HCV RNA positivity indicates current infection; antibody positivity alone does not.",
+    "tests": "Source HCV antibody with reflex RNA; worker baseline antibody and follow-up HCV RNA.",
+    "expected": "Source HCV RNA detected; worker may have negative baseline testing.",
+    "management": "No HCV PEP is recommended; arrange early RNA testing and treatment if infection is confirmed.",
+    "disposition": "Occupational health follow-up; prompt hepatitis specialist referral if worker RNA is detected."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute HIV infection",
+    "features": "Fever, rash and sore throat after a potential exposure, sometimes with lymphadenopathy.",
+    "discriminator": "A recent exposure with a compatible illness warrants HIV RNA testing even if initial Ag/Ab is negative.",
+    "tests": "HIV Ag/Ab and HIV RNA with confirmatory testing.",
+    "expected": "HIV RNA detected, with Ag/Ab possibly negative or reactive early.",
+    "management": "Arrange urgent specialist assessment and initiation of HIV treatment if confirmed.",
+    "disposition": "Same-day infectious diseases or sexual health assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Blood-borne malaria transmission",
+    "features": "Fever after blood exposure from a source with malaria or relevant recent travel.",
+    "discriminator": "Exposure to parasitaemic blood can transmit malaria without a mosquito bite.",
+    "tests": "Urgent malaria blood film and rapid antigen test; repeat films if initially negative and suspicion remains.",
+    "expected": "Malaria parasites seen on blood film or antigen detected.",
+    "management": "Urgent species-specific antimalarial treatment with infectious diseases advice.",
+    "disposition": "Immediate ED assessment for fever with plausible exposure."
+   },
+   {
+    "tier": "rare",
+    "condition": "Blood-borne syphilis transmission",
+    "features": "Unusual blood exposure from a source with infectious syphilis, followed by a compatible lesion or rash.",
+    "discriminator": "Occupational blood-borne transmission is very uncommon; assess the specific exposure with a specialist.",
+    "tests": "Syphilis serology with treponemal and non-treponemal tests; lesion PCR if present.",
+    "expected": "Reactive serology or lesion PCR positive for Treponema pallidum.",
+    "management": "Stage-specific penicillin treatment in consultation with sexual health.",
+    "disposition": "Prompt sexual health referral if suspected or tests are reactive."
+   },
+   {
+    "tier": "rare",
+    "condition": "Intentional needle-stick assault",
+    "features": "Deliberate puncture with a needle, often with an unknown source.",
+    "discriminator": "Assess actual depth, visible blood and device use rather than assuming transmission.",
+    "tests": "Clinical wound assessment; baseline BBV serology if exposure is significant.",
+    "expected": "Puncture wound; baseline serology may be negative.",
+    "management": "Wash, assess tetanus and BBV PEP, document objectively and offer safeguarding and psychological support.",
+    "disposition": "Same-day ED or occupational health assessment; urgent PEP assessment if within 72 hours."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Non-occupational sexual or community exposure",
+    "features": "Exposure occurred outside work through sex or a discarded sharp.",
+    "discriminator": "Route and timing, rather than workplace status, determine BBV risk and prophylaxis.",
+    "tests": "Exposure-specific baseline HIV, HBV and HCV tests; STI tests if sexual exposure warrants them.",
+    "expected": "Tests may be negative immediately after exposure despite possible recent acquisition.",
+    "management": "Assess HIV PEP urgently, HBV protection and exposure-specific prevention; offer sexual assault care if relevant.",
+    "disposition": "Same-day sexual health or ED assessment when PEP may be indicated."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Anxiety or acute stress after exposure",
+    "features": "Intrusive thoughts, poor sleep or avoidance after the incident, including after a low-risk exposure.",
+    "discriminator": "Distress and functional impairment persist despite an exposure-specific risk assessment; do not assume a formal disorder immediately.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Distress temporally related to the incident, with possible sleep or work impairment.",
+    "management": "Explain the actual risk and follow-up plan; offer psychological support and assess suicide risk when indicated.",
+    "disposition": "GP review within 1–2 weeks if distress persists; immediate crisis or ED care for suicidal intent or inability to remain safe."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "tenofovir disoproxil/emtricitabine",
+    "dose": "tenofovir disoproxil 300 mg (equivalent to 245 mg tenofovir disoproxil) / emtricitabine 200 mg",
+    "route": "oral",
+    "frequency": "once daily with a third antiretroviral",
+    "duration": "28 days",
+    "adverse": "Nausea; renal adverse effects.",
+    "contraindications": "Regimen selection requires specialist advice in significant renal impairment.",
+    "monitoring": "Baseline renal and liver function; review adherence, adverse effects and repeat tests according to protocol.",
+    "source": "ASHM Australian HIV PEP Guidelines"
+   },
+   {
+    "drug": "raltegravir",
+    "dose": "400 mg",
+    "route": "oral",
+    "frequency": "twice daily with two nucleoside reverse transcriptase inhibitors",
+    "duration": "28 days",
+    "adverse": "Nausea, headache and insomnia.",
+    "contraindications": "Hypersensitivity.",
+    "monitoring": "Review adherence and interactions, including polyvalent-cation antacids; assess muscle symptoms.",
+    "source": "ASHM Australian HIV PEP Guidelines"
+   },
+   {
+    "drug": "hepatitis B immunoglobulin",
+    "route": "intramuscular",
+    "frequency": "as directed by exposure and vaccination history",
+    "adverse": "Injection-site pain; rare hypersensitivity.",
+    "monitoring": "Observe for immediate adverse reactions; coordinate subsequent HBV testing.",
+    "source": "Australian Immunisation Handbook: hepatitis B"
+   },
+   {
+    "drug": "hepatitis B vaccine",
+    "route": "intramuscular",
+    "frequency": "commence or complete a course according to vaccination history and product",
+    "adverse": "Injection-site pain, transient fever.",
+    "contraindications": "Anaphylaxis to a previous dose or relevant vaccine component.",
+    "monitoring": "Check post-vaccination anti-HBs according to the Australian Immunisation Handbook.",
+    "source": "Australian Immunisation Handbook: hepatitis B"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Attend ED immediately for major injury, uncontrolled bleeding, severe allergic reaction or inability to stay safe.",
+    "If HIV PEP may be indicated, seek immediate treatment; do not wait for test results or the 72-hour deadline.",
+    "Seek urgent assessment for fever after a plausible malaria exposure."
+   ],
+   "amber": [
+    "Seek prompt review for fever, rash, sore throat, jaundice or a worsening wound.",
+    "Contact the PEP service promptly if doses are missed or adverse effects threaten completion.",
+    "Follow up outstanding source results and scheduled worker tests."
+   ],
+   "green": [
+    "Wash punctures with soap and water; flush eyes or mouth with water or saline.",
+    "Report and document the incident and keep occupational health follow-up appointments.",
+    "Discuss temporary precautions, including condoms and avoiding blood donation, according to the individual risk and follow-up plan."
+   ]
+  },
+  "pearls": [
+   "Correct the existing sheet: dolutegravir 500 mg daily is an error; do not prescribe that dose.",
+   "A previously documented protective post-vaccination anti-HBs response generally remains protective in an immunocompetent person even if the current titre has fallen.",
+   "HCV antibody positivity does not by itself establish current infection; check RNA.",
+   "Do not use the sheet's unsupported sensitivity, specificity or likelihood-ratio figures for exposure findings.",
+   "Follow current ASHM and local protocols for HIV test timing and final clearance; HCV and HBV follow-up may have different schedules.",
+   "A source with sustained undetectable HIV viral load may substantially change PEP assessment; seek specialist advice rather than relying on serostatus alone."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Healthcare worker",
+   "ddx": "High-risk percutaneous injury (hollow-bore, visible blood), Hepatitis B exposure in non-immune HCW",
+   "clue": "Assess the device, source and hepatitis B immunity urgently. If indicated, start HIV post-exposure prophylaxis as soon as possible, within 72 hours.",
+   "kind": "age-sex"
   }
  ]
 }

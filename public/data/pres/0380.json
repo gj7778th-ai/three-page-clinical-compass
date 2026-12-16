@@ -380,6 +380,38 @@
   {
    "group": "Addison's / Adrenal insufficiency",
    "advice": "Total loss of steroids is a medical emergency; do not delay replacement."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Confirm the medicine, formulation and current weight-based dose with the caregiver and, where possible, the usual prescriber or pharmacy. Arrange urgent replacement of time-critical medicines and assess for illness if doses have been missed."
+  },
+  {
+   "group": "Children",
+   "advice": "Confirm the dose, formulation and indication with the child’s caregiver and usual prescriber or pharmacy. Consider the urgency of replacement, particularly for medicines such as insulin or antiseizure medicines."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess the young person’s capacity to consent and discuss confidentiality when confirming their medicines and arranging a replacement. Ask privately about medicines they may not wish to disclose to family."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Check pregnancy or breastfeeding status, the indication and the safety of the proposed replacement and formulation. Avoid interruption of essential treatment, such as insulin or antiseizure medicines, and seek specialist advice if the regimen is uncertain."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care and an Aboriginal or Torres Strait Islander health worker if available and desired. Check eligibility for relevant PBS support and help arrange access to a pharmacy, particularly when the person is away from their usual community."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a professional interpreter where needed and check foreign packaging, prescriptions or pharmacy records to identify the active ingredient, strength and formulation. Discuss the likely cost and availability of replacement medicines in Australia."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use the person’s preferred communication method and provide accessible instructions for obtaining and taking the replacement. Support the person to make their own decisions, involving a supporter or substitute decision-maker only as appropriate."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask about medicines confidentially and without assumptions, including gender-affirming hormones or HIV treatment or prevention medicines. Arrange timely replacement and check that follow-up and pharmacy access are acceptable to the person."
   }
  ],
  "patientEducation": [
@@ -620,6 +652,390 @@
    "topic": "Medication Escalation",
    "ask": "\"How often are you actually taking the tablets compared to what is written on the box?\" - screens for overuse/tolerance.",
    "reason": "Clarifies if 'lost' medication is actually early depletion due to tolerance."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Circumstances",
+    "q": "What happened to your medicines: were they lost, stolen, left behind or used up?",
+    "why": "Distinguishes replacement needs and possible access problems."
+   },
+   {
+    "area": "Travel",
+    "q": "Where are you travelling, when do you return, and can you reach an open pharmacy?",
+    "why": "Establishes the required bridge and practical access."
+   },
+   {
+    "area": "Medicine reconciliation",
+    "q": "For each medicine, what is the generic name, strength, formulation, dose and reason for taking it?",
+    "why": "Avoids replacing the wrong medicine or formulation."
+   },
+   {
+    "area": "Last dose",
+    "q": "When did you last take each medicine, and how many doses have you missed?",
+    "why": "Identifies interruption and restart risks."
+   },
+   {
+    "area": "Usual use",
+    "q": "How have you actually been taking each medicine compared with the prescribed instructions?",
+    "why": "Identifies dose changes, missed doses or early depletion without assumptions."
+   },
+   {
+    "area": "Verification",
+    "q": "Do you have packaging, a medication list or electronic prescription, and may I contact your usual GP and pharmacy?",
+    "why": "Supports verification of the current regimen and last supply."
+   },
+   {
+    "area": "Time-critical medicines",
+    "q": "Do you use insulin, seizure medicines, steroids for adrenal insufficiency, anticoagulants or transplant medicines?",
+    "why": "Identifies potentially dangerous interruptions."
+   },
+   {
+    "area": "Current illness",
+    "q": "Have you had vomiting, severe thirst, abdominal pain, faintness, a seizure, chest pain or difficulty breathing?",
+    "why": "Screens for acute deterioration needing emergency assessment."
+   },
+   {
+    "area": "Withdrawal",
+    "q": "Since your last dose, have you developed tremor, sweating, diarrhoea, agitation, confusion or unusual sensations?",
+    "why": "Assesses possible withdrawal and its severity."
+   },
+   {
+    "area": "Mental health",
+    "q": "Have your mood, sleep or thoughts changed, or have you felt unsafe or considered harming yourself?",
+    "why": "Assesses relapse and immediate safety."
+   },
+   {
+    "area": "Substances",
+    "q": "What alcohol, non-prescribed medicines or other drugs have you used, and when was the last use?",
+    "why": "Identifies withdrawal and sedative interaction risks."
+   },
+   {
+    "area": "Previous interruptions",
+    "q": "Have you missed this medicine before, and did you experience withdrawal, seizures or another complication?",
+    "why": "Helps assess individual interruption risk."
+   },
+   {
+    "area": "Practical needs",
+    "q": "Can you identify and take the medicines yourself, and do you need an interpreter or support person?",
+    "why": "Supports safe, accessible treatment."
+   },
+   {
+    "area": "Other clinical factors",
+    "q": "Are you pregnant or breastfeeding, or have your kidney function or other medical conditions changed?",
+    "why": "May alter medicine choice, dose and urgency."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Which medicines are missing, and when was each last taken?",
+    "answers": [
+     {
+      "answer": "Insulin, with vomiting or abdominal pain",
+      "pointsTo": "Possible diabetic ketoacidosis",
+      "why": "Insulin interruption can cause rapid metabolic deterioration."
+     },
+     {
+      "answer": "Long-term steroid replacement, with vomiting or faintness",
+      "pointsTo": "Possible adrenal crisis",
+      "why": "Unable to retain replacement and haemodynamic symptoms are emergency clues."
+     }
+    ]
+   },
+   {
+    "q": "What symptoms followed the interruption?",
+    "answers": [
+     {
+      "answer": "Tremor, agitation or a seizure after stopping regular benzodiazepines",
+      "pointsTo": "Benzodiazepine withdrawal",
+      "why": "Withdrawal can be severe and seizures may occur."
+     },
+     {
+      "answer": "Rhinorrhoea, yawning, diarrhoea and dilated pupils after stopping opioids",
+      "pointsTo": "Opioid withdrawal",
+      "why": "This pattern supports opioid withdrawal, not necessarily diversion."
+     }
+    ]
+   },
+   {
+    "q": "Can we contact your usual prescriber or pharmacy?",
+    "answers": [
+     {
+      "answer": "Yes; they confirm the medicine, dose and recent supply",
+      "pointsTo": "Verified treatment interruption",
+      "why": "Supports a tailored bridge where clinically and legally appropriate."
+     },
+     {
+      "answer": "Records are unavailable",
+      "pointsTo": "Unverified regimen",
+      "why": "Assess urgency and seek specialist or pharmacy advice; record the limitations."
+     }
+    ]
+   },
+   {
+    "q": "Have you had trouble remembering where medicines are or managing them?",
+    "answers": [
+     {
+      "answer": "Repeated losses with difficulty managing other daily tasks",
+      "pointsTo": "Possible cognitive impairment",
+      "why": "Loss may reflect impaired medication management rather than an isolated mishap."
+     }
+    ]
+   },
+   {
+    "q": "Why were medicines discarded?",
+    "answers": [
+     {
+      "answer": "The person believes they were poisoned",
+      "pointsTo": "Possible psychosis",
+      "why": "Assess mental state, capacity and immediate safety."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Usual GP and pharmacy verification",
+    "why": "Confirm indication, formulation, current dose and last supply.",
+    "positive": "Independent confirmation of the requested regimen and dispensing date.",
+    "changes": "Enables a safer bridge; discrepancies prompt reconciliation rather than an automatic refusal."
+   },
+   {
+    "test": "My Health Record and jurisdictional real-time prescription monitoring",
+    "why": "Supplement verification and identify relevant monitored-medicine supply.",
+    "positive": "A matching dispense or a recent overlapping supply or alert.",
+    "changes": "Clarify discrepancies with the prescriber or pharmacy and check local legal obligations. An absent record does not prove non-use."
+   },
+   {
+    "test": "Capillary glucose and blood ketones when insulin interruption or illness warrants",
+    "why": "Detect hyperglycaemia and ketosis.",
+    "positive": "Elevated glucose and ketones, particularly with vomiting or abdominal pain.",
+    "changes": "Urgent ED assessment for suspected ketoacidosis; do not delay transfer for testing."
+   },
+   {
+    "test": "INR in a person taking warfarin, when clinically indicated",
+    "why": "Assess anticoagulation after missed doses or interacting medicines.",
+    "positive": "INR below the person's target range.",
+    "changes": "Contact the anticoagulation prescriber for a dose and repeat-test plan; do not empirically double doses."
+   },
+   {
+    "test": "Electrolytes, glucose and renal function in suspected adrenal crisis",
+    "why": "Assess metabolic disturbance and complications.",
+    "positive": "Hyponatraemia, hyperkalaemia, hypoglycaemia or acute kidney injury may occur.",
+    "changes": "Give emergency treatment and arrange transfer without waiting for results; normal results do not exclude crisis."
+   },
+   {
+    "test": "Mental state examination and focused cognitive assessment",
+    "why": "Assess reported psychosis or difficulty managing medicines.",
+    "positive": "Delusions, disorganisation or impaired recall and function.",
+    "changes": "Psychosis with immediate risk requires urgent assessment; cognitive concerns need follow-up and medication support."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Accidental loss or interruption of an established prescription",
+    "features": "Medicine left behind, stolen, forgotten, expired or insufficient for an extended trip.",
+    "discriminator": "Packaging, dispensing history or usual prescriber confirms the regimen and timing.",
+    "tests": "Clinical assessment and medication reconciliation.",
+    "expected": "A credible, consistent account and, where available, a matching prescription or dispensing record.",
+    "management": "Replace the verified generic medicine at the established dose for the minimum clinically appropriate bridge, subject to local law.",
+    "disposition": "Confirm pharmacy access today; usual GP review when home or sooner if the supply will run out."
+   },
+   {
+    "tier": "common",
+    "condition": "Type 1 diabetes with interrupted insulin",
+    "features": "Missed basal or mealtime insulin; thirst, polyuria or rising glucose may follow.",
+    "discriminator": "Ketones, vomiting or abdominal pain suggest ketoacidosis rather than uncomplicated loss.",
+    "tests": "Capillary glucose and blood ketones if available.",
+    "expected": "Hyperglycaemia; elevated ketones suggest insulin deficiency.",
+    "management": "Urgently verify and arrange the person's usual insulin, devices and monitoring supplies; do not guess the dose. Suspected ketoacidosis requires emergency treatment.",
+    "disposition": "Same-day replacement and diabetes-team advice if stable; ED now for ketones with illness, vomiting or suspected ketoacidosis."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Epilepsy with interrupted antiseizure treatment",
+    "features": "Missed regular antiseizure doses, a recent breakthrough seizure or prior seizures after interruption.",
+    "discriminator": "A witnessed stereotyped seizure and known epilepsy support seizure recurrence.",
+    "tests": "Clinical assessment and verification of medicine, formulation and last dose; drug level when relevant and clinically indicated.",
+    "expected": "A confirmed antiseizure regimen; a low drug level may support missed treatment for a medicine with interpretable levels.",
+    "management": "Arrange the verified usual antiseizure medicine promptly; seek specialist advice if several doses were missed or the restart regimen is uncertain.",
+    "disposition": "Same-day GP or specialist advice; call 000 for a prolonged or repeated seizure or failure to recover."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Atrial fibrillation with interrupted anticoagulation",
+    "features": "A person prescribed anticoagulation for atrial fibrillation has missed doses while travelling.",
+    "discriminator": "The exact anticoagulant, indication and last dose determine the replacement and monitoring plan.",
+    "tests": "Verify the prescription; INR if taking warfarin and clinically indicated.",
+    "expected": "Confirmed anticoagulant regimen; INR may be below the individual's target after missed warfarin.",
+    "management": "Arrange the verified anticoagulant at the established dose; obtain a warfarin dosing and INR plan if needed. Do not double missed doses.",
+    "disposition": "Same-day GP or anticoagulation service contact; ED immediately for stroke symptoms or major bleeding."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Opioid dependence with possible withdrawal or early depletion",
+    "features": "Regular opioid use followed by yawning, rhinorrhoea, mydriasis, abdominal cramps or diarrhoea after cessation.",
+    "discriminator": "The withdrawal pattern and verified use history support dependence; an early request alone does not establish diversion.",
+    "tests": "Clinical assessment, vital signs and verification with the usual prescriber, pharmacy and relevant monitoring system.",
+    "expected": "Objective withdrawal signs or a confirmed discrepancy between prescribed and actual use.",
+    "management": "Assess dehydration and safety; seek addiction or usual-prescriber advice. Prescribe opioids only after appropriate assessment and legal checks; do not assume a fixed emergency quantity is permissible.",
+    "disposition": "Same-day review if symptomatic; ED for severe dehydration, significant instability or inability to manage safely."
+   },
+   {
+    "tier": "rare",
+    "condition": "Factitious disorder",
+    "features": "A persistent pattern of apparent illness or treatment history that is inconsistent with independently obtained information.",
+    "discriminator": "Evidence of deliberate falsification without an evident external reward; a single unverifiable loss does not establish the diagnosis.",
+    "tests": "Clinical assessment and corroboration with relevant records.",
+    "expected": "A documented pattern of falsification after careful assessment.",
+    "management": "Provide necessary care, avoid confrontation, coordinate with usual clinicians and consider psychiatric assessment.",
+    "disposition": "GP follow-up within 1–2 weeks; urgent mental health assessment if immediate safety concerns."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Adrenal crisis",
+    "features": "Known adrenal insufficiency or long-term glucocorticoid exposure with vomiting, severe weakness, hypotension or collapse.",
+    "discriminator": "Acute illness and inability to retain steroid replacement with circulatory compromise.",
+    "tests": "Clinical diagnosis; glucose and electrolytes if immediately available.",
+    "expected": "Hypotension and possibly hypoglycaemia, hyponatraemia or hyperkalaemia; normal initial tests do not exclude crisis.",
+    "management": "Give hydrocortisone 100 mg intramuscularly or intravenously immediately and arrange emergency transfer; provide resuscitation and fluids as appropriate. Do not delay for blood tests.",
+    "disposition": "Call 000 and transfer to ED."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Benzodiazepine withdrawal",
+    "features": "Abrupt interruption after regular use, followed by tremor, anxiety, insomnia, perceptual disturbance or seizure.",
+    "discriminator": "Recent cessation of a regularly used benzodiazepine with a compatible withdrawal course.",
+    "tests": "Clinical diagnosis and vital signs; verify the prescribed regimen where possible.",
+    "expected": "Tremor, autonomic activation or confusion; seizures indicate severe withdrawal.",
+    "management": "Do not abruptly discontinue established dependent use; seek urgent specialist advice about a supervised benzodiazepine regimen rather than guessing a replacement dose.",
+    "disposition": "Same-day assessment; ED or call 000 for seizure, confusion, severe agitation or instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute psychosis",
+    "features": "Disorganised behaviour or a fixed belief that medicines have been poisoned, sometimes with medication disposal.",
+    "discriminator": "Delusions, hallucinations or thought disorder on mental state assessment.",
+    "tests": "Mental state examination and assessment for medical or substance-related causes.",
+    "expected": "Psychotic symptoms or disorganisation affecting safety or treatment.",
+    "management": "Maintain a safe, low-stimulation setting; obtain urgent mental health assessment and verify any existing antipsychotic regimen before restarting.",
+    "disposition": "Urgent mental health team or ED assessment; call 000 for immediate danger or severe agitation."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Cognitive impairment",
+    "features": "Repeated medication losses, difficulty recalling doses and difficulty managing other daily activities.",
+    "discriminator": "Corroborated decline in memory or function beyond a single travel mishap.",
+    "tests": "Focused cognitive assessment and collateral history with consent.",
+    "expected": "Impaired recall or function compared with the person's baseline.",
+    "management": "Reconcile medicines, involve a nominated supporter if appropriate and arrange pharmacy packing or other accessible supports.",
+    "disposition": "GP review within 1–2 weeks; same-day assessment if an acute change suggests delirium."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Depression",
+    "features": "Persistent low mood or loss of interest with poor sleep, low motivation and neglect of medication routines.",
+    "discriminator": "Symptoms persist beyond distress about the lost medicines and impair function.",
+    "tests": "Clinical mental health and suicide-risk assessment.",
+    "expected": "Depressive symptoms with functional impairment; ask directly about suicidal thoughts.",
+    "management": "Arrange psychological support and review established treatment; verify the antidepressant and consult the prescriber if restarting after a prolonged interruption.",
+    "disposition": "GP review within 1 week or sooner according to risk; urgent mental health or ED assessment for immediate suicide risk."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Alcohol use disorder",
+    "features": "Heavy or dependent alcohol use, blackouts or difficulty recalling events around medication loss.",
+    "discriminator": "A history of impaired control or withdrawal after reducing alcohol use, rather than loss alone.",
+    "tests": "Clinical alcohol-use and withdrawal assessment.",
+    "expected": "Reported impaired control or objective withdrawal signs such as tremor and autonomic activation.",
+    "management": "Assess withdrawal risk and sedative co-use; arrange a supervised withdrawal plan when indicated and avoid unsupervised sedative prescribing.",
+    "disposition": "Same-day assessment if withdrawal is developing; ED for confusion, seizure, severe withdrawal or instability."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "hydrocortisone",
+    "dose": "100 mg",
+    "route": "intramuscular or intravenous",
+    "frequency": "once immediately for suspected adrenal crisis",
+    "duration": "Emergency dose pending ED treatment",
+    "adverse": "Hyperglycaemia",
+    "contraindications": "Do not withhold emergency treatment for suspected adrenal crisis while awaiting tests.",
+    "monitoring": "Airway, circulation, blood pressure and glucose; arrange emergency transfer.",
+    "source": "Therapeutic Guidelines: adrenal crisis management"
+   },
+   {
+    "drug": "insulin glargine",
+    "dose": "Patient's verified established dose; do not guess",
+    "route": "subcutaneous",
+    "frequency": "As verified for the individual",
+    "duration": "Bridge until usual care is restored",
+    "adverse": "Hypoglycaemia",
+    "contraindications": "Current hypoglycaemia requires treatment and individual dose advice.",
+    "monitoring": "Glucose and, during illness or hyperglycaemia, ketones as directed by the diabetes team.",
+    "source": "Australian Medicines Handbook: insulin glargine"
+   },
+   {
+    "drug": "levetiracetam",
+    "dose": "Patient's verified established dose; obtain advice if restart is uncertain",
+    "route": "oral",
+    "frequency": "As verified for the individual",
+    "duration": "Bridge until usual care is restored",
+    "adverse": "Somnolence, dizziness, irritability",
+    "contraindications": "Hypersensitivity",
+    "monitoring": "Seizures, mood and renal function when clinically indicated.",
+    "source": "Australian Medicines Handbook: levetiracetam"
+   },
+   {
+    "drug": "apixaban",
+    "dose": "Patient's verified established dose for the indication and clinical circumstances",
+    "route": "oral",
+    "frequency": "As verified for the individual",
+    "duration": "Bridge until usual care is restored",
+    "adverse": "Bleeding",
+    "contraindications": "Active major bleeding",
+    "monitoring": "Bleeding, renal function and interacting medicines.",
+    "source": "Australian Medicines Handbook: apixaban"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for a prolonged or repeated seizure, collapse, severe breathing difficulty, suspected stroke or severe agitation with immediate danger.",
+    "Go to ED now for suspected adrenal crisis, diabetic ketoacidosis, severe withdrawal, major bleeding or inability to keep essential medicines down."
+   ],
+   "amber": [
+    "Seek same-day review for emerging withdrawal, rising glucose or ketones, a missed time-critical medicine, or inability to verify a high-risk regimen.",
+    "Contact the clinic promptly if the pharmacy cannot supply the prescribed medicine or the bridge will run out."
+   ],
+   "green": [
+    "Confirm what was dispensed and take only the agreed dose; do not double missed doses.",
+    "Reconcile the temporary supply with the usual GP and pharmacy on return, or earlier if needed."
+   ]
+  },
+  "pearls": [
+   "A request for an opioid or benzodiazepine, travel from another area, or an incomplete record does not by itself prove misuse or diversion.",
+   "Prioritise urgent continuity of insulin, antiseizure medicines, steroid replacement and transplant immunosuppression; seek immediate specialist or ED help when the regimen cannot be verified safely.",
+   "Check jurisdiction-specific prescribing, authority, monitoring and pharmacist emergency-supply rules; neither a three-day supply nor an S8 bridge is automatically permissible.",
+   "My Health Record and real-time monitoring can be incomplete and do not replace clinical assessment or confirmation with the usual prescriber and pharmacy.",
+   "After interruptions of clonidine, antidepressants, antipsychotics or other medicines, assess withdrawal and obtain restart advice when the appropriate dose is uncertain.",
+   "For lost asthma medicines, assess current breathing and arrange the verified inhaler regimen; severe breathlessness requires emergency assessment.",
+   "Consider anxiety, hypothyroidism or other medical causes when forgetfulness or distress is disproportionate or persistent; investigate based on clinical findings.",
+   "Document verification attempts, clinical urgency, legal checks, the agreed bridge and follow-up. Avoid unsupported diagnostic-test performance figures."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Cognitive impairment/Dementia causing confusion about supply",
+   "clue": "Seek collateral history about medication management; assess cognition when appropriate. Acute confusion warrants urgent assessment for delirium.",
+   "kind": "age-sex"
   }
  ]
 }

@@ -509,6 +509,30 @@
   {
    "group": "Healthcare workers",
    "advice": "Needlestick, mucosal splash, and transmissible disease exposure may require immediate occupational health and public health input, baseline serology, and post-exposure prophylaxis."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Suspected pertussis, measles or invasive meningococcal disease warrants urgent clinical assessment and public health advice; congenital infections may also be notifiable. Check local requirements for notification and maternal or household contact management."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Explain confidentiality and its legal limits when discussing sexual health or other notifiable infections. Assess the young person’s capacity to consent, but do not delay a notification required by law."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter and explain what information must be shared with public health, why, and how it will be handled. Consider relevant exposures and vaccination history without assuming risk based on country of origin."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Contact the local public health unit promptly when notification or outbreak status is uncertain; do not wait for specimen transport or results if immediate notification is required. Plan specimen collection, treatment and any transfer around local access and transport delays."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible communication and support the person’s decision-making, involving a substitute decision-maker where legally appropriate. Discuss possible clusters in shared accommodation with the public health unit and check local notification requirements."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive, confidential questions about relevant exposures and discuss notification and partner notification for infections such as syphilis, HIV or mpox according to local requirements. Explain what information is legally required rather than assuming sexual orientation or gender identity must be reported."
   }
  ],
  "patientEducation": [
@@ -701,5 +725,423 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Syphilis, Hepatitis B, HIV",
+   "clue": "A positive antenatal result requires prompt obstetric coordination and assessment of transmission prevention.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Infant",
+   "ddx": "Pertussis, Meningococcal disease",
+   "clue": "Apnoea or rapid deterioration warrants urgent paediatric assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller",
+   "ddx": "Measles, Hepatitis A, Imported viral haemorrhagic fever",
+   "clue": "Record countries, dates and specific exposures; isolate and phone public health immediately if a high-consequence infection is plausible.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Farming or abattoir work",
+   "ddx": "Q fever",
+   "clue": "Ask about livestock and birth-product exposure; request organism-specific testing when clinically compatible.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Healthcare work",
+   "ddx": "HIV, Hepatitis B",
+   "clue": "After a significant blood exposure, perform first aid and arrange immediate occupational assessment and time-sensitive prophylaxis.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What diagnosis, result or event prompted the question, and in which state or territory?",
+    "answers": [
+     {
+      "answer": "A suspected or confirmed infection",
+      "pointsTo": "Local disease-specific notification requirements",
+      "why": "The reporting trigger, notifier and timeframe vary by jurisdiction and condition."
+     },
+     {
+      "answer": "Linked cases or a common exposure",
+      "pointsTo": "Possible outbreak",
+      "why": "Public health action may be needed before an organism is identified."
+     },
+     {
+      "answer": "A needlestick or body-fluid exposure",
+      "pointsTo": "Urgent exposure assessment and workplace reporting",
+      "why": "An exposure is not automatically a notifiable disease, but time-critical prophylaxis may be needed."
+     }
+    ]
+   },
+   {
+    "q": "Is anyone severely unwell, or is an immediately notifiable infection suspected?",
+    "answers": [
+     {
+      "answer": "Rapid deterioration, shock, altered consciousness or breathing difficulty",
+      "pointsTo": "Emergency transfer",
+      "why": "Treatment and transfer take priority; notification must not delay care."
+     },
+     {
+      "answer": "Suspected measles or meningococcal disease",
+      "pointsTo": "Immediate infection control and public health contact",
+      "why": "Early public health action can protect contacts before confirmation."
+     }
+    ]
+   },
+   {
+    "q": "Has a laboratory, hospital or clinician already notified?",
+    "answers": [
+     {
+      "answer": "Yes or unsure",
+      "pointsTo": "Check the applicable notifier's obligation and confirm what was reported",
+      "why": "A laboratory report does not necessarily discharge a clinician's separate duty."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What are you being asked to report, and who asked you to check?",
+    "why": "Distinguishes a case, exposure, outbreak, referral or workplace incident."
+   },
+   {
+    "area": "Jurisdiction",
+    "q": "Where is the patient receiving care, and where did the exposure or diagnosis occur?",
+    "why": "Identifies the relevant state or territory pathway and potential cross-border advice."
+   },
+   {
+    "area": "Diagnosis",
+    "q": "What condition or organism is suspected or confirmed, and what evidence supports it?",
+    "why": "Notification may be triggered by suspicion or a specific result."
+   },
+   {
+    "area": "Result",
+    "q": "What specimen and test were used, when were they collected, and is the result preliminary or confirmed?",
+    "why": "Determines interpretation and whether further testing is needed."
+   },
+   {
+    "area": "Timing",
+    "q": "When did exposure, symptoms, testing and diagnosis occur, and has the illness progressed rapidly?",
+    "why": "Informs urgency, infectious period and contact assessment."
+   },
+   {
+    "area": "Immediate safety",
+    "q": "Is there severe breathlessness, confusion, collapse, a rapidly spreading purpuric rash or other rapid deterioration?",
+    "why": "Identifies the need for emergency care."
+   },
+   {
+    "area": "Transmission",
+    "q": "What relevant respiratory, sexual, blood, food, water, animal or travel exposures occurred?",
+    "why": "Helps identify a source and people potentially exposed."
+   },
+   {
+    "area": "Contacts",
+    "q": "Who had relevant close contact, and are any contacts pregnant, newborn, immunocompromised or unvaccinated?",
+    "why": "Contacts may need urgent assessment or prevention."
+   },
+   {
+    "area": "Cluster",
+    "q": "Are there other linked cases, when did they become ill, and is there a shared venue, meal or exposure?",
+    "why": "Supports early outbreak assessment and a case line list."
+   },
+   {
+    "area": "Setting",
+    "q": "Does anyone affected attend or work in childcare, healthcare, aged care or food handling?",
+    "why": "The setting may change exclusion and outbreak-control advice."
+   },
+   {
+    "area": "Exposure response",
+    "q": "If blood or body fluid exposure occurred, when and how did it happen, and what first aid and source assessment have been completed?",
+    "why": "Determines urgency of HIV and hepatitis B post-exposure management."
+   },
+   {
+    "area": "Reporting status",
+    "q": "Who has already contacted public health, when, and what advice or reference number was given?",
+    "why": "Clarifies outstanding duties without assuming another notifier has fulfilled them."
+   },
+   {
+    "area": "Privacy and needs",
+    "q": "What privacy, safety, language or support concerns should be considered when explaining reporting and contact tracing?",
+    "why": "Supports safe communication while meeting legal requirements."
+   },
+   {
+    "area": "Impact and follow-through",
+    "q": "Can the person isolate or follow exclusion advice, access care and respond promptly to public health contact?",
+    "why": "Identifies practical barriers to control and follow-up."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Review the original pathology report",
+    "why": "Identify the organism, specimen, method, date and confirmation status before applying the local reporting rule.",
+    "positive": "A disease-specific positive result, interpreted in its clinical context.",
+    "changes": "Triggers condition-specific care and a check of clinician and laboratory notification duties."
+   },
+   {
+    "test": "Respiratory and urine specimens for measles PCR",
+    "why": "Investigate suspected measles using specimens advised by the laboratory or public health unit.",
+    "positive": "Measles virus RNA detected.",
+    "changes": "Supports diagnosis and contact management; do not wait for the result to isolate or notify if suspected."
+   },
+   {
+    "test": "Blood cultures and meningococcal PCR",
+    "why": "Investigate suspected invasive meningococcal disease when collection will not delay treatment.",
+    "positive": "Neisseria meningitidis detected by culture or PCR.",
+    "changes": "Supports organism-directed care and public health contact management."
+   },
+   {
+    "test": "Syphilis serology",
+    "why": "Assess suspected syphilis and establish a quantitative baseline for treatment follow-up.",
+    "positive": "Reactive treponemal test with a reactive quantitative non-treponemal test, interpreted with prior results and treatment history.",
+    "changes": "Guides staging, treatment, notification checks and partner assessment."
+   },
+   {
+    "test": "Hepatitis A IgM",
+    "why": "Investigate a compatible acute hepatitis presentation or relevant exposure.",
+    "positive": "Hepatitis A IgM detected in a compatible clinical context.",
+    "changes": "Supports acute hepatitis A diagnosis and public health contact assessment."
+   },
+   {
+    "test": "Pregnancy test when pregnancy status is relevant and unknown",
+    "why": "Pregnancy can change treatment and the urgency of perinatal assessment.",
+    "positive": "Urine or serum hCG detected.",
+    "changes": "Promptly coordinate pregnancy-safe treatment and obstetric advice when indicated."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Chlamydia",
+    "features": "Often asymptomatic; may cause dysuria, urethral discharge or cervicitis.",
+    "discriminator": "Sexual exposure with a positive site-specific nucleic acid amplification test.",
+    "tests": "First-catch urine or site-appropriate swab for chlamydia NAAT.",
+    "expected": "Chlamydia trachomatis DNA or RNA detected.",
+    "management": "For uncomplicated infection in a non-pregnant adult, doxycycline 100 mg orally twice daily for 7 days; arrange partner notification and check local reporting duties.",
+    "disposition": "GP or sexual health review after treatment; arrange retesting and partner follow-up according to local guidance."
+   },
+   {
+    "tier": "common",
+    "condition": "Gonorrhoea",
+    "features": "Urethral discharge and dysuria, cervicitis, proctitis or an asymptomatic pharyngeal infection.",
+    "discriminator": "Site-specific gonococcal infection; antimicrobial resistance and acquisition location affect treatment.",
+    "tests": "NAAT from exposed sites; culture for susceptibility where feasible.",
+    "expected": "Neisseria gonorrhoeae detected by NAAT or culture.",
+    "management": "Treat promptly using current local gonorrhoea guidance, including resistance considerations; arrange partner notification and check reporting duties.",
+    "disposition": "GP or sexual health follow-up for results, treatment response and test of cure when indicated."
+   },
+   {
+    "tier": "common",
+    "condition": "Pertussis",
+    "features": "Prolonged paroxysmal cough, post-tussive vomiting or inspiratory whoop; infants may have apnoea.",
+    "discriminator": "Paroxysmal cough or apnoea after contact with a coughing person.",
+    "tests": "Nasopharyngeal pertussis PCR, particularly early in the illness.",
+    "expected": "Bordetella pertussis DNA detected.",
+    "management": "Azithromycin 500 mg orally on day 1, then 250 mg daily on days 2–5 for an adult when indicated; check exclusion and contact prophylaxis advice.",
+    "disposition": "Urgent paediatric assessment for apnoea or an unwell infant; otherwise GP review within 1–2 days if worsening or contact management is unresolved."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hepatitis A",
+    "features": "Acute nausea, malaise, jaundice, dark urine and sometimes right upper quadrant discomfort.",
+    "discriminator": "Acute hepatitis after a relevant food, travel or close-contact exposure.",
+    "tests": "Hepatitis A IgM and liver function tests.",
+    "expected": "Hepatitis A IgM detected with elevated aminotransferases.",
+    "management": "Support hydration and avoid hepatotoxic exposures; contact public health promptly for notification and time-sensitive contact prevention advice.",
+    "disposition": "GP review within 24–48 hours; ED for confusion, bleeding, severe dehydration or clinical deterioration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Tuberculosis",
+    "features": "Persistent cough, weight loss, night sweats and sometimes haemoptysis.",
+    "discriminator": "A compatible illness with epidemiological exposure or imaging suggestive of pulmonary TB.",
+    "tests": "Chest X-ray and sputum for mycobacterial microscopy, culture and TB molecular testing.",
+    "expected": "Pulmonary abnormalities and Mycobacterium tuberculosis complex detected on sputum testing.",
+    "management": "Separate the patient using airborne precautions and urgently consult the TB service; do not start an incomplete drug regimen.",
+    "disposition": "Urgent TB service assessment and public health notification according to local requirements; ED if severely unwell."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Q fever",
+    "features": "Acute febrile illness with severe headache, hepatitis or pneumonia after exposure to livestock or animal birth products.",
+    "discriminator": "Animal or abattoir exposure, including aerosol exposure, with a compatible illness.",
+    "tests": "Coxiella burnetii PCR early in illness and paired serology as advised.",
+    "expected": "Coxiella burnetii DNA detected or a diagnostic serological response.",
+    "management": "Treat suspected acute infection according to current local guidance; check notification requirements and discuss relevant animal exposure.",
+    "disposition": "GP review within 1–2 days if stable; refer urgently for severe illness or suspected endocarditis."
+   },
+   {
+    "tier": "rare",
+    "condition": "Imported viral haemorrhagic fever",
+    "features": "Fever after relevant travel or exposure, sometimes with gastrointestinal symptoms, bleeding or shock.",
+    "discriminator": "Compatible illness with a specific epidemiological exposure in a potentially affected area.",
+    "tests": "Discuss testing with public health and the reference laboratory before specimen collection or transport.",
+    "expected": "Pathogen-specific viral RNA detected on reference laboratory testing.",
+    "management": "Isolate, minimise staff exposure and use PPE according to public health and infection-control advice; provide supportive care.",
+    "disposition": "Immediately phone public health and arrange emergency assessment and transfer under their direction."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Meningococcal disease",
+    "features": "Rapidly progressive fever, severe illness, meningism, purpura, shock or altered consciousness.",
+    "discriminator": "A rapidly evolving petechial or purpuric rash with systemic illness; rash may initially be absent.",
+    "tests": "Blood cultures and meningococcal PCR if feasible without delaying antibiotics or transfer.",
+    "expected": "Neisseria meningitidis detected by culture or PCR.",
+    "management": "Call 000; give ceftriaxone 2 g IV or IM immediately to an adult if feasible without delaying transfer. Contact public health urgently for close-contact management.",
+    "disposition": "Immediate ambulance transfer to ED; notification must not delay treatment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Measles",
+    "features": "Fever, cough, coryza and conjunctivitis followed by a spreading maculopapular rash; Koplik spots may occur.",
+    "discriminator": "Compatible febrile rash after exposure or travel, particularly without documented immunity.",
+    "tests": "Measles PCR on appropriate respiratory and urine specimens, with serology as advised.",
+    "expected": "Measles RNA detected.",
+    "management": "Isolate immediately using airborne precautions, notify public health urgently on suspicion and provide supportive care; public health assesses exposed contacts.",
+    "disposition": "ED for severe illness, after advance notification to the receiving service; otherwise same-day public health advice and GP follow-up."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Syphilis",
+    "features": "A painless genital ulcer, generalised rash including palms and soles, or no symptoms; infection in pregnancy can affect the fetus.",
+    "discriminator": "A compatible lesion or rash, or reactive screening serology in pregnancy.",
+    "tests": "Treponemal and quantitative non-treponemal serology; lesion PCR where available.",
+    "expected": "Reactive treponemal serology with a reactive non-treponemal titre, or syphilis DNA detected from a lesion.",
+    "management": "For confirmed early syphilis in an adult, benzathine benzylpenicillin 2.4 million units IM once; stage carefully, arrange partner assessment and check local notification duties.",
+    "disposition": "Prompt sexual health advice for uncertain stage; same-day obstetric and specialist advice in pregnancy. Arrange serial quantitative serology."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "HIV",
+    "features": "May be asymptomatic or initially resemble a glandular fever-like illness with fever, rash and lymphadenopathy.",
+    "discriminator": "A compatible acute syndrome or positive screening result after a relevant exposure.",
+    "tests": "Laboratory HIV antigen/antibody test with confirmatory testing; HIV RNA when acute infection is suspected.",
+    "expected": "Confirmed reactive HIV testing or HIV RNA detected in acute infection.",
+    "management": "Arrange confirmatory testing and prompt HIV specialist care; explain confidentiality, local notification requirements and supported partner notification.",
+    "disposition": "Urgent HIV service referral; same-day specialist advice in pregnancy or suspected acute infection."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hepatitis B",
+    "features": "Often asymptomatic; acute infection may cause jaundice, while chronic infection may be found on antenatal screening.",
+    "discriminator": "Hepatitis B surface antigen positivity, interpreted with other hepatitis B markers.",
+    "tests": "Hepatitis B surface antigen, surface antibody and core antibody; further testing if surface antigen is positive.",
+    "expected": "Hepatitis B surface antigen detected, with other markers clarifying infection status.",
+    "management": "Assess liver disease and household or sexual contacts; check local notification requirements and arrange specialist input when indicated.",
+    "disposition": "Prompt obstetric coordination in pregnancy for newborn prevention; GP or specialist follow-up for confirmed infection."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "doxycycline",
+    "dose": "100 mg",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "7 days for uncomplicated chlamydia in a non-pregnant adult",
+    "adverse": "Nausea, photosensitivity, oesophageal irritation.",
+    "contraindications": "Tetracycline hypersensitivity; avoid in pregnancy.",
+    "monitoring": "Adherence, symptoms and partner management; separate from iron, calcium and antacids.",
+    "source": "Australian STI Management Guidelines"
+   },
+   {
+    "drug": "azithromycin",
+    "dose": "500 mg on day 1, then 250 mg daily",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "5 days for adult pertussis",
+    "adverse": "Gastrointestinal upset; QT prolongation.",
+    "contraindications": "Macrolide hypersensitivity; assess QT risk and interacting medicines.",
+    "monitoring": "Clinical response and adverse effects.",
+    "source": "Communicable Diseases Network Australia pertussis guidance"
+   },
+   {
+    "drug": "ceftriaxone",
+    "dose": "2 g",
+    "route": "IV or IM",
+    "frequency": "once immediately for suspected meningococcal disease in an adult",
+    "duration": "One pre-transfer dose",
+    "adverse": "Hypersensitivity, injection-site pain.",
+    "contraindications": "Severe cephalosporin hypersensitivity; assess serious beta-lactam allergy.",
+    "monitoring": "Clinical status and hypersensitivity while arranging emergency transfer.",
+    "source": "Therapeutic Guidelines: Antibiotic"
+   },
+   {
+    "drug": "benzathine benzylpenicillin",
+    "dose": "2.4 million units",
+    "route": "IM",
+    "frequency": "once for adult early syphilis",
+    "duration": "Single dose",
+    "adverse": "Injection pain, allergy and Jarisch–Herxheimer reaction.",
+    "contraindications": "Serious penicillin hypersensitivity; seek specialist advice, particularly in pregnancy.",
+    "monitoring": "Quantitative non-treponemal serology, treatment response and partner management.",
+    "source": "Australian STI Management Guidelines"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for shock, collapse, altered consciousness, severe breathing difficulty or rapidly progressive illness.",
+    "Suspected meningococcal disease: treat and transfer immediately; do not delay for notification or specimens.",
+    "Suspected measles: isolate immediately and contact public health urgently; warn the receiving service before transfer.",
+    "A significant blood or body-fluid exposure requires immediate first aid and urgent same-day PEP assessment; it does not by itself require an ambulance."
+   ],
+   "amber": [
+    "Phone public health promptly for an uncertain urgent notification, linked cases or a high-consequence exposure.",
+    "Pregnancy, a newborn or a vulnerable contact may require same-day specialist and public health advice.",
+    "If HIV exposure is possible, seek urgent PEP assessment without waiting for source results."
+   ],
+   "green": [
+    "Confirm the responsible notifier, required timeframe and reporting method using the relevant state or territory list.",
+    "Record whom you contacted, when, what was reported and the advice received.",
+    "Arrange results review, contact follow-up and practical support for any exclusion advice."
+   ]
+  },
+  "pearls": [
+   "National surveillance lists do not replace the applicable state or territory legal requirements; check the condition, trigger, notifier and timeframe locally.",
+   "A laboratory notification does not necessarily fulfil a clinician's separate legal obligation.",
+   "Explain mandatory disclosure to the patient where practicable and share the information required by law; public health notification is distinct from partner notification and routine referrals.",
+   "A suspected outbreak, an occupational exposure and a contaminated food, water, blood-product or equipment event require assessment on their own merits; contact the relevant public health or workplace service even if no diagnosis is confirmed.",
+   "For hepatitis C, influenza, COVID-19, varicella and shingles, check the local case- or outbreak-specific notification criteria rather than assuming every case is reportable.",
+   "For suspected novel respiratory pathogens, unusual deliberate-release events or imported high-consequence infections, isolate appropriately and seek immediate public health advice before routine specimen handling.",
+   "For perinatal infection, coordinate maternal and newborn care with obstetrics, paediatrics and public health as indicated; reporting requirements depend on the infection and jurisdiction."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Syphilis, Hepatitis B, HIV",
+    "clue": "A positive antenatal result requires prompt obstetric coordination and assessment of transmission prevention."
+   },
+   {
+    "variant": "Infant",
+    "ddx": "Pertussis, Meningococcal disease",
+    "clue": "Apnoea or rapid deterioration warrants urgent paediatric assessment."
+   },
+   {
+    "variant": "Returned traveller",
+    "ddx": "Measles, Hepatitis A, Imported viral haemorrhagic fever",
+    "clue": "Record countries, dates and specific exposures; isolate and phone public health immediately if a high-consequence infection is plausible."
+   },
+   {
+    "variant": "Farming or abattoir work",
+    "ddx": "Q fever",
+    "clue": "Ask about livestock and birth-product exposure; request organism-specific testing when clinically compatible."
+   },
+   {
+    "variant": "Healthcare work",
+    "ddx": "HIV, Hepatitis B",
+    "clue": "After a significant blood exposure, perform first aid and arrange immediate occupational assessment and time-sensitive prophylaxis."
+   }
+  ]
  }
 }

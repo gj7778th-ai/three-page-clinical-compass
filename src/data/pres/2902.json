@@ -401,6 +401,18 @@
   {
    "group": "Later gestation or complex medical needs",
    "advice": "Arrange prompt specialist referral; legal requirements, procedural options and service availability vary by jurisdiction and gestation."
+  },
+  {
+   "group": "Children",
+   "advice": "Urgently involve paediatric and safeguarding services, assess for sexual abuse and follow jurisdictional mandatory-reporting requirements. Explain confidentiality limits and support developmentally appropriate participation in decisions."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Assess gestation and the possibility of ectopic pregnancy; urgent assessment is needed for severe pain, fainting or heavy bleeding. If breastfeeding, discuss the chosen treatment and any medicine-specific breastfeeding advice."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient’s name, pronouns and preferred anatomical terms without assuming gender identity or sexual practices. Explain that testosterone is not contraception and that pregnancy can occur despite its use."
   }
  ],
  "patientEducation": [
@@ -721,6 +733,450 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Unplanned intrauterine pregnancy",
+   "clue": "Urgently involve paediatric and safeguarding services; assess for sexual abuse and follow jurisdictional reporting requirements.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy after assisted reproduction",
+   "ddx": "Heterotopic pregnancy",
+   "clue": "Pelvic pain requires adnexal assessment even if an intrauterine pregnancy is seen.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What would you like to happen with this pregnancy?",
+    "answers": [
+     {
+      "answer": "I want an abortion",
+      "pointsTo": "Abortion care",
+      "why": "Arrange the preferred available method promptly, subject to clinical suitability and gestation."
+     },
+     {
+      "answer": "I am unsure",
+      "pointsTo": "Pregnancy decision support",
+      "why": "Offer non-directive information and review within a few days if wanted."
+     },
+     {
+      "answer": "I want to continue",
+      "pointsTo": "Antenatal care",
+      "why": "Arrange early antenatal care and adoption information if requested."
+     }
+    ]
+   },
+   {
+    "q": "Do you have severe pain, shoulder-tip pain, fainting or heavy bleeding?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Ectopic pregnancy or haemorrhage",
+      "why": "Arrange emergency assessment; call 000 for collapse, severe pain or significant blood loss."
+     }
+    ]
+   },
+   {
+    "q": "Has an ultrasound shown where the pregnancy is?",
+    "answers": [
+     {
+      "answer": "No pregnancy was seen",
+      "pointsTo": "Pregnancy of unknown location",
+      "why": "Serial hCG and imaging follow-up are needed until location or resolution is established."
+     }
+    ]
+   },
+   {
+    "q": "Have you recently had a pregnancy or abortion?",
+    "answers": [
+     {
+      "answer": "Yes, and the test remains positive",
+      "pointsTo": "Persistent hCG, ongoing pregnancy or retained pregnancy tissue",
+      "why": "Interpret the result against timing, symptoms and the service's completion protocol."
+     }
+    ]
+   },
+   {
+    "q": "Was an intrauterine device in place when you became pregnant?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Ectopic pregnancy",
+      "why": "Pregnancy with an intrauterine device warrants timely assessment of location."
+     }
+    ]
+   },
+   {
+    "q": "Is anyone pressuring you about the pregnancy or interfering with contraception?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Reproductive coercion or violence",
+      "why": "Discuss immediate safety, confidential support and a safe way to contact the patient."
+     }
+    ]
+   },
+   {
+    "q": "Is the pain sudden and severe, especially with vomiting or pain on the right?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Ovarian torsion or appendicitis",
+      "why": "These acute surgical causes require emergency assessment even when pregnancy is confirmed."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Urine pregnancy test",
+    "why": "Confirm pregnancy if not already reliably established.",
+    "positive": "Urine hCG detected.",
+    "changes": "Enables gestation assessment and options care; does not establish location or viability."
+   },
+   {
+    "test": "Transvaginal pelvic ultrasound",
+    "why": "Assess uncertain dates, pain, bleeding or suspected ectopic pregnancy when imaging will guide care.",
+    "positive": "Intrauterine gestational sac, extrauterine pregnancy or no pregnancy visualised.",
+    "changes": "Guides dating and referral; a pregnancy of unknown location needs a documented follow-up plan."
+   },
+   {
+    "test": "Quantitative serum hCG, repeated as advised",
+    "why": "Follow pregnancy of unknown location or assess abortion completion under a local protocol.",
+    "positive": "Detectable hCG with a serial trend interpreted alongside symptoms and ultrasound.",
+    "changes": "Supports decisions about repeat imaging or specialist review; no single value excludes ectopic pregnancy."
+   },
+   {
+    "test": "Full blood count",
+    "why": "Assess heavy bleeding, suspected anaemia or systemic infection.",
+    "positive": "Low haemoglobin or an abnormal white cell count.",
+    "changes": "Informs urgency and management; an initially normal haemoglobin does not exclude acute haemorrhage."
+   },
+   {
+    "test": "Blood group and antibody screen",
+    "why": "Assess transfusion needs or anti-D requirements when relevant to gestation, bleeding or procedure.",
+    "positive": "RhD-negative blood group or clinically significant red-cell antibodies.",
+    "changes": "Apply current local anti-D and transfusion guidance without delaying emergency care."
+   },
+   {
+    "test": "Urine culture",
+    "why": "Assess urinary symptoms in pregnancy.",
+    "positive": "Growth of a urinary pathogen with susceptibility results.",
+    "changes": "Guides pregnancy-appropriate antibiotic selection."
+   },
+   {
+    "test": "Chlamydia and gonorrhoea nucleic acid amplification tests",
+    "why": "Offer according to symptoms, exposure and consent.",
+    "positive": "Chlamydia trachomatis or Neisseria gonorrhoeae detected.",
+    "changes": "Guides treatment and partner management; testing should not unnecessarily delay abortion."
+   },
+   {
+    "test": "Validated low-sensitivity urine pregnancy test or paired serum hCG after medical abortion",
+    "why": "Confirm completion using the service's protocol.",
+    "positive": "A low-sensitivity test remains positive or serum hCG does not fall adequately.",
+    "changes": "Arrange provider assessment for ongoing pregnancy, retained tissue or ectopic pregnancy."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Unplanned intrauterine pregnancy",
+    "features": "Positive pregnancy test after a missed period; the patient may want abortion, continuation or more time.",
+    "discriminator": "The patient's preference and gestation guide the pathway; pregnancy intentions cannot be inferred from circumstances.",
+    "tests": "Urine hCG; ultrasound if dating or location needs clarification.",
+    "expected": "Positive urine hCG; intrauterine pregnancy on ultrasound when visible.",
+    "management": "Offer non-directive options. If eligible and abortion is chosen, mifepristone 200 mg orally once followed 36–48 hours later by misoprostol 800 micrograms buccally under the approved protocol, or arrange procedural care. If continuing, folic acid 500 micrograms orally daily through 12 weeks.",
+    "disposition": "Arrange the preferred service promptly; if undecided, offer GP review within a few days."
+   },
+   {
+    "tier": "common",
+    "condition": "Normal early pregnancy cramping or spotting",
+    "features": "Mild, short-lived cramping or light spotting without progressive pain or systemic illness.",
+    "discriminator": "Symptoms are mild and stable, but symptoms alone do not establish a normal intrauterine pregnancy.",
+    "tests": "Clinical assessment; ultrasound or serial hCG if location, viability or symptoms warrant it.",
+    "expected": "A viable intrauterine pregnancy may be seen on appropriately timed ultrasound.",
+    "management": "Provide reassurance only after appropriate assessment; paracetamol 500–1000 mg orally every 4–6 hours as needed, maximum 4 g daily for an adult.",
+    "disposition": "GP review if symptoms persist or change; ED for severe pain, syncope or heavy bleeding."
+   },
+   {
+    "tier": "common",
+    "condition": "Early pregnancy loss",
+    "features": "Vaginal bleeding and cramping, sometimes with passage of tissue.",
+    "discriminator": "Ultrasound may show nonviability or retained tissue; bleeding alone does not distinguish loss from ectopic pregnancy.",
+    "tests": "Transvaginal ultrasound; serial serum hCG if findings are inconclusive; FBC if bleeding is significant.",
+    "expected": "Ultrasound findings diagnostic of pregnancy loss or retained tissue, or falling hCG with appropriate follow-up.",
+    "management": "Discuss expectant, medical or procedural management with the early pregnancy service; give paracetamol 500–1000 mg orally every 4–6 hours as needed, maximum 4 g daily for an adult.",
+    "disposition": "Early pregnancy service review promptly; ED for heavy bleeding, severe pain, fever or instability."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pregnancy of unknown location",
+    "features": "Positive pregnancy test with no intrauterine or ectopic pregnancy identified on ultrasound.",
+    "discriminator": "A temporary classification that may represent a very early intrauterine pregnancy, completed loss or ectopic pregnancy.",
+    "tests": "Quantitative serum hCG repeated as advised and repeat transvaginal ultrasound.",
+    "expected": "No pregnancy visualised initially; subsequent hCG trend and imaging help establish location or resolution.",
+    "management": "Arrange a documented serial testing plan with ectopic precautions; do not give presumptive ectopic treatment in GP care without specialist direction.",
+    "disposition": "Same-day early pregnancy service advice; ED immediately if severe symptoms or instability."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Urinary tract infection",
+    "features": "Dysuria, frequency or urgency; fever and flank pain suggest upper-tract infection.",
+    "discriminator": "Urinary symptoms with a positive urine culture support infection rather than pregnancy-related cramping.",
+    "tests": "Midstream urine microscopy and culture.",
+    "expected": "Pyuria and growth of a urinary pathogen.",
+    "management": "Treat with a pregnancy-appropriate antibiotic guided by local recommendations and culture; arrange reassessment of response.",
+    "disposition": "GP review within 48 hours if not improving; same-day hospital assessment for fever, flank pain or systemic illness."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pelvic inflammatory disease",
+    "features": "Pelvic pain with abnormal discharge, dyspareunia or cervical motion tenderness.",
+    "discriminator": "Cervical or adnexal tenderness and STI exposure support the diagnosis; pregnancy makes specialist assessment important.",
+    "tests": "Chlamydia and gonorrhoea nucleic acid tests; pregnancy-location assessment if indicated.",
+    "expected": "A positive STI test may identify a pathogen; negative tests do not exclude pelvic inflammatory disease.",
+    "management": "Arrange urgent specialist-directed antibiotics and offer STI and partner management.",
+    "disposition": "Same-day hospital or gynaecology assessment in pregnancy; ED if severely unwell."
+   },
+   {
+    "tier": "rare",
+    "condition": "Heterotopic pregnancy",
+    "features": "Pelvic pain or bleeding despite an identified intrauterine pregnancy; risk is increased after assisted reproduction.",
+    "discriminator": "An intrauterine pregnancy does not exclude a simultaneous ectopic pregnancy.",
+    "tests": "Urgent transvaginal ultrasound with adnexal assessment.",
+    "expected": "Intrauterine pregnancy plus a separate extrauterine gestational sac or suspicious adnexal mass.",
+    "management": "Urgent gynaecology-directed treatment; resuscitation if unstable.",
+    "disposition": "ED immediately for severe pain, syncope or instability; otherwise urgent same-day gynaecology assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Gestational trophoblastic disease",
+    "features": "Bleeding in early pregnancy, sometimes with marked nausea or uterine size greater than expected.",
+    "discriminator": "Characteristic abnormal placental tissue on ultrasound raises suspicion of molar pregnancy.",
+    "tests": "Pelvic ultrasound and quantitative serum hCG.",
+    "expected": "Abnormal cystic placental tissue and often markedly elevated hCG.",
+    "management": "Refer for specialist uterine evacuation and serial hCG surveillance under a trophoblastic disease protocol.",
+    "disposition": "Prompt gynaecology referral; ED for heavy bleeding or instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Ectopic pregnancy",
+    "features": "Unilateral pelvic pain or bleeding; shoulder-tip pain, syncope or collapse suggest rupture.",
+    "discriminator": "An extrauterine pregnancy or suspicious adnexal mass on ultrasound is concerning; risk factors may be absent.",
+    "tests": "Urgent transvaginal ultrasound and quantitative serum hCG; FBC and group and screen if bleeding or unstable.",
+    "expected": "Extrauterine gestational sac or adnexal mass, sometimes with free fluid; hCG is positive.",
+    "management": "Arrange emergency transfer and resuscitation if unstable; treatment is specialist-directed. Mifepristone and misoprostol do not treat ectopic pregnancy.",
+    "disposition": "Call 000 for collapse, severe pain or suspected haemorrhage; otherwise same-day ED or gynaecology assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Septic pregnancy loss or abortion",
+    "features": "Fever, worsening pelvic pain, offensive discharge or systemic illness after pregnancy loss or abortion.",
+    "discriminator": "Infection associated with pregnancy tissue can progress rapidly to sepsis.",
+    "tests": "FBC, blood cultures and pelvic ultrasound as directed by the receiving team.",
+    "expected": "Inflammatory abnormalities or positive cultures; ultrasound may show retained tissue.",
+    "management": "Urgent hospital resuscitation, intravenous antibiotics and assessment for uterine evacuation.",
+    "disposition": "Immediate ED; call 000 for confusion, collapse or rapidly worsening illness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Ongoing pregnancy after abortion",
+    "features": "Persistent pregnancy symptoms, little or no bleeding after misoprostol, or a positive completion test.",
+    "discriminator": "Bleeding after treatment does not by itself confirm completion.",
+    "tests": "Service-validated low-sensitivity urine test or paired serum hCG; ultrasound if indicated.",
+    "expected": "Positive completion test, inadequate hCG decline or an ongoing pregnancy on ultrasound.",
+    "management": "Arrange specialist assessment and non-directive counselling about available options; discuss potential fetal risk after misoprostol exposure if pregnancy continues.",
+    "disposition": "Contact the abortion provider within 24 hours; ED for severe pain, syncope or heavy bleeding."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "False-positive hCG from assay interference",
+    "features": "Persistently positive serum hCG without a corresponding pregnancy on appropriate assessment.",
+    "discriminator": "A discordant negative urine test or different assay result can suggest serum assay interference.",
+    "tests": "Repeat serum hCG with laboratory advice, urine hCG and an alternative assay if recommended.",
+    "expected": "Persistent low positive serum result with negative urine hCG or discordant alternative assay.",
+    "management": "Discuss results with the laboratory and gynaecology before pregnancy-directed treatment.",
+    "disposition": "Prompt GP or specialist review; do not use suspected interference to dismiss symptoms of ectopic pregnancy."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "mifepristone",
+    "dose": "200 mg",
+    "route": "oral",
+    "frequency": "once, followed by misoprostol 36–48 hours later",
+    "duration": "single dose",
+    "adverse": "Bleeding, cramping and nausea; serious haemorrhage or infection is uncommon.",
+    "contraindications": "Suspected ectopic pregnancy, chronic adrenal failure, long-term systemic corticosteroids or relevant allergy; check the full product information.",
+    "monitoring": "Confirm eligibility, emergency access and a documented completion test.",
+    "source": "Australian product information; Therapeutic Guidelines"
+   },
+   {
+    "drug": "misoprostol",
+    "dose": "800 micrograms",
+    "route": "buccal",
+    "frequency": "once, 36–48 hours after mifepristone",
+    "duration": "single dose under the approved early medical abortion protocol",
+    "adverse": "Cramping, bleeding, nausea, diarrhoea, chills and transient fever.",
+    "contraindications": "Relevant prostaglandin allergy; assess contraindications to the combined regimen.",
+    "monitoring": "Bleeding, pain and completion; prompt specialist counselling if pregnancy continues.",
+    "source": "Australian product information; Therapeutic Guidelines"
+   },
+   {
+    "drug": "paracetamol",
+    "dose": "500–1000 mg; maximum 4 g in 24 hours for an adult",
+    "route": "oral",
+    "frequency": "every 4–6 hours as needed",
+    "duration": "shortest necessary time",
+    "adverse": "Overdose can cause severe liver injury.",
+    "contraindications": "Hypersensitivity; use caution with liver disease, malnutrition or low body weight.",
+    "monitoring": "Total daily dose, including combination products, and pain response.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "ibuprofen",
+    "dose": "400 mg; maximum 1200 mg in 24 hours without specialist direction",
+    "route": "oral",
+    "frequency": "every 6–8 hours as needed with food",
+    "duration": "short-term use for abortion-related cramping",
+    "adverse": "Dyspepsia, gastrointestinal bleeding, renal impairment and bronchospasm in susceptible patients.",
+    "contraindications": "Active peptic ulcer or bleeding, significant renal impairment, NSAID hypersensitivity or dehydration.",
+    "monitoring": "Pain relief, bleeding and hydration; avoid routine use if pregnancy may continue unless specifically advised.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "folic acid",
+    "dose": "500 micrograms",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Through the first 12 weeks if pregnancy continues",
+    "adverse": "Usually well tolerated.",
+    "contraindications": "Hypersensitivity; investigate suspected vitamin B12 deficiency.",
+    "monitoring": "Check whether a higher dose is indicated.",
+    "source": "Therapeutic Guidelines; Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, fainting, severe abdominal or shoulder-tip pain, severe weakness or rapidly worsening illness.",
+    "Attend ED immediately for soaking at least two large pads per hour for two consecutive hours, or sooner with dizziness, fainting or significant ongoing blood loss.",
+    "Seek emergency help for immediate threat of serious violence or imminent self-harm."
+   ],
+   "amber": [
+    "Seek same-day assessment for worsening pain, offensive discharge, feeling increasingly unwell, or fever of 38°C or more that persists or occurs more than 24 hours after misoprostol.",
+    "Contact the abortion provider within 24 hours for little or no bleeding after misoprostol, persistent pregnancy symptoms, or a positive or uncertain completion test.",
+    "If no completion test or appointment has been arranged, contact the GP or provider within 24 hours."
+   ],
+   "green": [
+    "Mild cramping and bleeding can be expected after medical abortion; use the agreed analgesia and keep emergency contact details available.",
+    "Complete the agreed follow-up test even if bleeding has occurred.",
+    "Fertility can return before the next period; contraception is optional and can be discussed whenever wanted."
+   ]
+  },
+  "pearls": [
+   "An unplanned pregnancy is not automatically unwanted; the patient's voluntary preference guides care.",
+   "Speak privately, use a qualified interpreter if needed, and explain confidentiality and applicable reporting limits.",
+   "Estimate gestation and check local legal and service requirements without imposing unnecessary investigations or delay.",
+   "An intrauterine device does not exclude pregnancy; assess pregnancy location promptly if pregnancy occurs with one in place.",
+   "A high-sensitivity urine test can remain positive for weeks after a pregnancy; use the service's validated completion protocol.",
+   "Retained tissue can cause ongoing bleeding or infection after abortion; arrange assessment rather than assuming a positive test proves an ongoing pregnancy.",
+   "Offer contraception, STI testing and emotional support without making them conditions of abortion care."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Unplanned intrauterine pregnancy",
+    "clue": "Urgently involve paediatric and safeguarding services; assess for sexual abuse and follow jurisdictional reporting requirements."
+   },
+   {
+    "variant": "Pregnancy after assisted reproduction",
+    "ddx": "Heterotopic pregnancy",
+    "clue": "Pelvic pain requires adnexal assessment even if an intrauterine pregnancy is seen."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Pregnancy confirmation",
+    "q": "When was your pregnancy test positive, and have you had an ultrasound or blood tests?",
+    "why": "Establishes confirmation and whether location has been assessed."
+   },
+   {
+    "area": "Gestation",
+    "q": "What was the first day of your last normal period, and are your cycles regular?",
+    "why": "Estimates gestation and identifies uncertain dates."
+   },
+   {
+    "area": "Patient preference",
+    "q": "How do you feel about this pregnancy, and what would you like to happen?",
+    "why": "Starts with the patient's own priorities without assuming an outcome."
+   },
+   {
+    "area": "Options and access",
+    "q": "Would you like information about parenting, adoption or abortion, and do you prefer medicines or a procedure if available?",
+    "why": "Supports a timely, informed and voluntary choice."
+   },
+   {
+    "area": "Pain",
+    "q": "When did any pain start, where is it, is it one-sided, and is it cramping, sharp or constant?",
+    "why": "Characterises symptoms that may indicate ectopic pregnancy or another acute cause."
+   },
+   {
+    "area": "Severity and triggers",
+    "q": "How severe is the pain, is it worsening, what makes it better or worse, and can you carry out usual activities?",
+    "why": "Assesses trajectory, impact and urgency."
+   },
+   {
+    "area": "Bleeding",
+    "q": "When did bleeding start, how many pads are you soaking, and have you passed clots or tissue?",
+    "why": "Assesses blood loss and possible pregnancy loss."
+   },
+   {
+    "area": "Emergency symptoms",
+    "q": "Have you had shoulder-tip pain, dizziness, fainting or severe weakness?",
+    "why": "Identifies possible internal bleeding or significant haemorrhage."
+   },
+   {
+    "area": "Infection and urinary symptoms",
+    "q": "Have you had fever, offensive discharge, burning when passing urine, frequency or flank pain?",
+    "why": "Distinguishes possible genital or urinary infection and systemic illness."
+   },
+   {
+    "area": "Ectopic risk",
+    "q": "Have you had an ectopic pregnancy, pelvic infection, tubal surgery or assisted reproduction, or was an intrauterine device in place?",
+    "why": "Identifies factors that increase concern about pregnancy outside the uterus."
+   },
+   {
+    "area": "Previous pregnancy",
+    "q": "Have you recently given birth, miscarried or had an abortion, and was a completion test arranged?",
+    "why": "Helps interpret persistent hCG and assess complications."
+   },
+   {
+    "area": "Medicines and health",
+    "q": "What medicines and supplements do you take, including steroids, anticoagulants or antiseizure medicines, and do you have allergies, anaemia or adrenal disease?",
+    "why": "Identifies abortion-medicine contraindications, interactions and bleeding risk."
+   },
+   {
+    "area": "Sexual health and consent",
+    "q": "With your permission, could we discuss STI exposure and whether sex was consensual?",
+    "why": "Offers relevant testing and support without assumptions."
+   },
+   {
+    "area": "Coercion and safety",
+    "q": "When we speak privately, is anyone pressuring you about the pregnancy or contraception, and do you feel safe at home?",
+    "why": "Identifies reproductive coercion, violence and immediate safety needs."
+   },
+   {
+    "area": "Practical support",
+    "q": "Is it safe to call or leave a message, and do cost, transport, privacy, language or access to emergency care affect your options?",
+    "why": "Allows a confidential and workable care and follow-up plan."
+   }
+  ]
+ }
 }

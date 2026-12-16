@@ -379,6 +379,18 @@
   {
    "group": "Families facing access barriers",
    "advice": "Offer interpreter services, help with referrals, transport or telehealth where suitable, and ask which supports the family prefers."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange local child health or physiotherapy assessment where available, and use telehealth to support review when travel delays care. Escalate concerns about regression or abnormal tone without waiting for a routine outreach appointment."
+  },
+  {
+   "group": "People with disability",
+   "advice": "For an infant with a known disability, assess motor development against their individual history and offer early intervention support. Do not attribute loss of previously acquired skills to the existing disability; arrange urgent assessment."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language about parents and caregivers, and establish who can consent to the infant’s assessment without making assumptions about family structure."
   }
  ],
  "patientEducation": [
@@ -639,6 +651,382 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Preterm infant",
+   "ddx": "Variation in developmental timing, including age correction for prematurity, Cerebral palsy",
+   "clue": "Calculate corrected age; neonatal brain injury or abnormal tone lowers the threshold for referral.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Infant under 12 months",
+   "ddx": "Spinal muscular atrophy, Infant botulism",
+   "clue": "Progressive weakness, poor feeding or weak cry requires urgent assessment of breathing and swallowing.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "How old is your baby, and how many weeks early were they born?",
+    "answers": [
+     {
+      "answer": "Born preterm; skills are appropriate for corrected age",
+      "pointsTo": "Developmental variation with age correction",
+      "why": "Chronological age can overstate the delay."
+     }
+    ]
+   },
+   {
+    "q": "Have any previously established skills been lost?",
+    "answers": [
+     {
+      "answer": "Definite loss, particularly if rapid",
+      "pointsTo": "Neurological or neurodegenerative disease",
+      "why": "Regression requires urgent assessment."
+     }
+    ]
+   },
+   {
+    "q": "Does your baby use both sides equally?",
+    "answers": [
+     {
+      "answer": "Persistent early hand preference or reduced movement on one side",
+      "pointsTo": "Cerebral palsy or perinatal stroke",
+      "why": "Persistent asymmetry suggests unilateral motor impairment."
+     }
+    ]
+   },
+   {
+    "q": "Is your baby getting weaker or having trouble feeding, crying or breathing?",
+    "answers": [
+     {
+      "answer": "Progressive weakness, weak cry or choking",
+      "pointsTo": "Spinal muscular atrophy or another neuromuscular disorder",
+      "why": "Bulbar or respiratory involvement can be time-critical."
+     }
+    ]
+   },
+   {
+    "q": "Does your baby always look one way or resist turning their head?",
+    "answers": [
+     {
+      "answer": "Head tilt with restricted neck rotation",
+      "pointsTo": "Congenital muscular torticollis",
+      "why": "Restricted neck movement can interfere with rolling."
+     }
+    ]
+   },
+   {
+    "q": "Does movement seem painful, or is a limb being moved less?",
+    "answers": [
+     {
+      "answer": "Fever or distress with joint movement",
+      "pointsTo": "Septic arthritis or other serious musculoskeletal pathology",
+      "why": "A painful, poorly moving limb requires same-day assessment."
+     }
+    ]
+   },
+   {
+    "q": "Does your baby fix on your face and follow a toy?",
+    "answers": [
+     {
+      "answer": "Poor fixation or tracking",
+      "pointsTo": "Visual impairment",
+      "why": "Poor vision can reduce reaching and exploration."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Developmental surveillance using corrected age",
+    "why": "Assess progression and other domains, rather than relying on rolling alone.",
+    "positive": "Absent rolling in either direction around 7 months corrected age, loss of skills, or other domain concerns.",
+    "changes": "Prompt paediatric and physiotherapy assessment; regression needs urgent assessment."
+   },
+   {
+    "test": "Trained infant neurological and motor assessment",
+    "why": "Clarify abnormal tone, movement and cerebral palsy risk.",
+    "positive": "Persistent asymmetry or an abnormal age-appropriate HINE or General Movements Assessment.",
+    "changes": "Supports early paediatric assessment, intervention and consideration of brain MRI."
+   },
+   {
+    "test": "Creatine kinase",
+    "why": "Consider when true weakness suggests muscle disease.",
+    "positive": "CK elevated above the age-specific laboratory range.",
+    "changes": "Discuss possible muscle disease with paediatrics; normal CK does not exclude spinal muscular atrophy."
+   },
+   {
+    "test": "SMN1 testing",
+    "why": "Suspected spinal muscular atrophy needs urgent disease-specific testing.",
+    "positive": "Biallelic pathogenic SMN1 alterations.",
+    "changes": "Urgent neuromuscular specialist management; do not wait for testing if breathing or swallowing is compromised."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Consider when growth, feeding or examination suggests hypothyroidism.",
+    "positive": "Raised TSH with low free T4 for age in primary hypothyroidism.",
+    "changes": "Urgent paediatric endocrinology advice and thyroid replacement."
+   },
+   {
+    "test": "Brain MRI",
+    "why": "Paediatrics may arrange imaging for abnormal neurological findings or suspected cerebral palsy.",
+    "positive": "Prior brain injury, perinatal stroke or a structural abnormality.",
+    "changes": "Helps clarify cause and guide specialist assessment; normal MRI does not exclude cerebral palsy."
+   },
+   {
+    "test": "Targeted hearing and vision assessment",
+    "why": "Investigate abnormal sensory responses or concerns across developmental domains.",
+    "positive": "Abnormal age-appropriate audiology or ophthalmological findings.",
+    "changes": "Arrange relevant sensory intervention and developmental support."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Variation in developmental timing",
+    "features": "Symmetric movement and steady progress in other skills.",
+    "discriminator": "Rolling is emerging without regression or abnormal tone.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Reassuring age-appropriate developmental and neurological assessment.",
+    "management": "Encourage supervised awake floor play and document current skills.",
+    "disposition": "GP review in 2–4 weeks; refer if progress remains absent or examination becomes concerning."
+   },
+   {
+    "tier": "common",
+    "condition": "Limited opportunity for supervised awake floor play",
+    "features": "Little awake floor or tummy play, with otherwise symmetric movement.",
+    "discriminator": "Developmental practice has been limited by prolonged time in seats or carriers.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Reassuring strength, tone and progression across other domains.",
+    "management": "Offer brief, frequent supervised awake floor and tummy play; avoid blame and keep back-to-sleep positioning.",
+    "disposition": "GP review in 2–4 weeks; investigate persistent delay rather than attributing it to opportunity alone."
+   },
+   {
+    "tier": "common",
+    "condition": "Congenital muscular torticollis",
+    "features": "Persistent head tilt and preference for looking to one side.",
+    "discriminator": "Restricted passive neck rotation, sometimes with positional plagiocephaly.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Consistent head posture and restricted neck range on examination.",
+    "management": "Refer for infant physiotherapy and individualised positioning and play advice.",
+    "disposition": "Prompt paediatric physiotherapy; GP review in 2–4 weeks and earlier paediatric assessment if atypical or worsening."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Cerebral palsy",
+    "features": "Persistent asymmetry, abnormal posture or tone, or delayed head control.",
+    "discriminator": "Early hand preference or persistent asymmetric motor function.",
+    "tests": "Trained HINE or age-appropriate General Movements Assessment; brain MRI may be arranged by paediatrics.",
+    "expected": "Abnormal motor assessment; MRI may show prior brain injury.",
+    "management": "Start developmental support and paediatric physiotherapy without waiting for a definitive diagnosis.",
+    "disposition": "Prompt paediatric and physiotherapy referral; urgent assessment for acute neurological change."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Brachial plexus birth injury",
+    "features": "Reduced movement of one arm noticed from birth.",
+    "discriminator": "Persistent unilateral arm weakness following a birth injury, rather than generalised weakness.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Asymmetric spontaneous movement and weakness in the affected arm.",
+    "management": "Arrange specialist assessment and guided infant physiotherapy.",
+    "disposition": "Prompt paediatric and paediatric physiotherapy referral."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hypothyroidism",
+    "features": "Motor delay with poor feeding, constipation, prolonged jaundice or poor growth.",
+    "discriminator": "Systemic and growth features accompany hypotonia or developmental delay.",
+    "tests": "TSH and free T4; check newborn screening result.",
+    "expected": "Raised TSH and low free T4 for age in primary hypothyroidism.",
+    "management": "Discuss thyroid replacement promptly with paediatrics or paediatric endocrinology.",
+    "disposition": "Urgent paediatric endocrinology advice for abnormal results; do not rely on screening alone."
+   },
+   {
+    "tier": "rare",
+    "condition": "Congenital myopathy",
+    "features": "Early hypotonia and reduced antigravity movement, sometimes with feeding weakness.",
+    "discriminator": "Persistent generalised weakness with reduced or absent tendon reflexes.",
+    "tests": "CK and specialist genetic testing.",
+    "expected": "CK may be normal or elevated; genetic testing may identify a causative variant.",
+    "management": "Assess feeding and breathing; arrange neuromuscular and developmental support.",
+    "disposition": "Urgent paediatric assessment; ED today for swallowing or breathing compromise."
+   },
+   {
+    "tier": "rare",
+    "condition": "Infant botulism",
+    "features": "Constipation followed by poor feeding, weak cry and descending weakness.",
+    "discriminator": "Acquired bulbar weakness and progressive hypotonia in an infant.",
+    "tests": "Stool testing for botulinum toxin or organism, arranged by hospital.",
+    "expected": "Botulinum toxin or toxigenic organism detected.",
+    "management": "Support airway and feeding; hospital specialists arrange antitoxin when indicated without delaying care for results.",
+    "disposition": "Emergency transfer today; call 000 for respiratory compromise."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Spinal muscular atrophy",
+    "features": "Progressive symmetric weakness, reduced antigravity movement, poor feeding or weak cough.",
+    "discriminator": "Hypotonia and weakness with diminished reflexes; bulbar or respiratory involvement may develop.",
+    "tests": "Urgent SMN1 testing in discussion with paediatrics.",
+    "expected": "Biallelic pathogenic SMN1 alterations; CK may be normal.",
+    "management": "Assess breathing and swallowing and urgently discuss disease-specific treatment with a paediatric neuromuscular specialist.",
+    "disposition": "Urgent paediatric assessment; ED today for rapid progression or feeding difficulty; call 000 for respiratory compromise."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Septic arthritis",
+    "features": "Painful joint movement, reduced use of a limb and possibly fever.",
+    "discriminator": "Marked pain or resistance when the affected joint is moved.",
+    "tests": "Hospital assessment with inflammatory markers, joint imaging and, when indicated, joint aspirate for microscopy and culture.",
+    "expected": "Inflammatory joint fluid; culture may identify a pathogen.",
+    "management": "Urgent hospital management with joint drainage and empiric antibiotics selected by the treating team.",
+    "disposition": "ED today; emergency transfer if systemically unwell."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Prematurity without correction for gestational age",
+    "features": "Apparent delay when skills are compared with chronological age.",
+    "discriminator": "Motor skills are appropriate for corrected age and progress is steady.",
+    "tests": "Calculate corrected age and perform developmental surveillance.",
+    "expected": "Skills consistent with corrected age across domains.",
+    "management": "Explain corrected age and support supervised awake play; continue surveillance.",
+    "disposition": "GP review in 2–4 weeks if rolling remains a concern; refer promptly for abnormal tone, asymmetry or regression."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Visual impairment",
+    "features": "Poor fixation or tracking with reduced reaching and exploration.",
+    "discriminator": "Visual response remains abnormal despite an otherwise attentive infant.",
+    "tests": "Age-appropriate visual assessment and paediatric ophthalmology examination.",
+    "expected": "Abnormal fixation, tracking or ocular examination.",
+    "management": "Arrange vision-specific intervention and developmental support.",
+    "disposition": "Prompt ophthalmology referral; urgent assessment for a white pupil or other acute ocular abnormality."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "cholecalciferol",
+    "dose": "400 international units",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "For prevention in at-risk infants, following local guidance; treatment of deficiency requires a separate regimen.",
+    "adverse": "Excess dosing can cause hypercalcaemia, vomiting and poor feeding.",
+    "contraindications": "Hypercalcaemia or vitamin D toxicity; seek specialist advice for disorders of vitamin D metabolism.",
+    "monitoring": "Check concentration and dose per drop or mL and avoid duplicate products; monitor calcium and vitamin D when clinically indicated.",
+    "source": "Royal Children's Hospital Melbourne, Vitamin D deficiency clinical practice guideline."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for apnoea, severe breathing difficulty, blue colour, unresponsiveness or an ongoing seizure.",
+    "Attend ED today for rapid loss of skills, increasing weakness, weak cough or cry, choking, or difficulty swallowing.",
+    "Attend ED today for a painful, poorly moving limb, especially with fever."
+   ],
+   "amber": [
+    "Seek urgent paediatric assessment for definite regression or progressive weakness, even if breathing and feeding appear normal.",
+    "Contact the GP within 24 hours for new asymmetry or a clear deterioration that is not rapidly progressive.",
+    "Refer promptly for persistent abnormal tone, absent progress or rolling in neither direction around 7 months corrected age."
+   ],
+   "green": [
+    "For a mild isolated concern and reassuring examination, review development within 2–4 weeks.",
+    "Use supervised awake floor play and place the baby on their back to sleep.",
+    "Return sooner if concerned or if progress stops."
+   ]
+  },
+  "pearls": [
+   "Correct for prematurity, generally until 2 years, but do not dismiss abnormal tone, asymmetry or regression.",
+   "No single rolling age or persistent primitive reflex alone diagnoses cerebral palsy.",
+   "A normal CK or newborn screening result does not exclude spinal muscular atrophy.",
+   "Start early developmental support while diagnostic assessment is underway."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Preterm infant",
+    "ddx": "Variation in developmental timing, including age correction for prematurity, Cerebral palsy",
+    "clue": "Calculate corrected age; neonatal brain injury or abnormal tone lowers the threshold for referral."
+   },
+   {
+    "variant": "Infant under 12 months",
+    "ddx": "Spinal muscular atrophy, Infant botulism",
+    "clue": "Progressive weakness, poor feeding or weak cry requires urgent assessment of breathing and swallowing."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Concern and onset",
+    "q": "What have you noticed about rolling, and when did you first become concerned?",
+    "why": "Establishes the caregiver's concern and timeline."
+   },
+   {
+    "area": "Age and birth",
+    "q": "How old is your baby, when were they due, and were there complications during pregnancy, birth or the neonatal stay?",
+    "why": "Allows age correction and identifies neurological risk."
+   },
+   {
+    "area": "Rolling character",
+    "q": "Can your baby roll either way, start the movement or get stuck? Can you show me a video?",
+    "why": "Clarifies the observed skill and usual performance."
+   },
+   {
+    "area": "Course and regression",
+    "q": "Are movements progressing, staying the same or getting weaker? Has your baby lost any established skill?",
+    "why": "Regression and progressive weakness need urgent assessment."
+   },
+   {
+    "area": "Symmetry",
+    "q": "Does your baby move and reach with both arms and legs equally, or consistently prefer one hand or side?",
+    "why": "Persistent asymmetry can indicate unilateral motor impairment."
+   },
+   {
+    "area": "Other motor skills",
+    "q": "How is head control, lifting the head and propping on forearms, reaching and supported sitting?",
+    "why": "Places rolling in the broader motor pattern."
+   },
+   {
+    "area": "Tone and strength",
+    "q": "Does your baby seem unusually floppy or stiff, or struggle to lift their limbs against gravity?",
+    "why": "Distinguishes possible weakness or abnormal tone."
+   },
+   {
+    "area": "Feeding and growth",
+    "q": "How are feeding and weight gain? Is there choking, coughing, tiring during feeds or fewer wet nappies?",
+    "why": "Identifies swallowing difficulty, poor growth or dehydration."
+   },
+   {
+    "area": "Breathing and cry",
+    "q": "Is the cry or cough weak? Have you noticed unusual breathing, pauses or recurrent chest infections?",
+    "why": "Screens for respiratory involvement."
+   },
+   {
+    "area": "Pain and neck position",
+    "q": "Does your baby cry when moved, avoid a limb, tilt their head or always look to one side?",
+    "why": "Identifies painful pathology or torticollis."
+   },
+   {
+    "area": "Other development",
+    "q": "Does your baby follow faces or toys, respond to sounds, smile and make sounds as expected?",
+    "why": "Identifies sensory concerns or delay across domains."
+   },
+   {
+    "area": "Play and positioning",
+    "q": "How much supervised awake floor and tummy play does your baby have, and how much time is spent in seats or carriers?",
+    "why": "Identifies opportunities for movement without attributing blame."
+   },
+   {
+    "area": "Associated symptoms and exposures",
+    "q": "Has there been fever, constipation, seizures or a change in alertness? Has your baby been given honey or any medicines or supplements?",
+    "why": "Guides assessment for infection, neurological disease, botulism and dosing errors."
+   },
+   {
+    "area": "Family and care context",
+    "q": "Is there a family history of muscle disease, developmental disability or unexplained infant death? What support or barriers might affect follow-up?",
+    "why": "Guides inherited disease assessment and a workable care plan."
+   }
+  ]
+ }
 }

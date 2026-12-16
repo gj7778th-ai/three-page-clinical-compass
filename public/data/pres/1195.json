@@ -401,7 +401,7 @@
    "evidence": "Therapeutic Guidelines: Antibiotic - Wound infections & immersion injuries (Level II)",
    "medicines": "Copious irrigation with potable water. Tetanus toxoid booster (dTpa 0.5 mL IM) if >5 years since last dose. For contaminated floodwater lacerations: Amoxicillin + Clavulanic Acid 875/125 mg PO BD for 5-7 days (covers Aeromonas, Vibrio, coliforms) OR Doxycycline 100 mg PO BD if penicillin allergic.",
    "sideEffects": "Gastrointestinal upset, diarrhoea, rash, candidiasis; photosensitivity (doxycycline).",
-   "contraindications": "Immediate severe penicillin hypersensitivity (for augmentin); age <8 years or pregnancy (for doxycycline).",
+   "contraindications": "Immediate severe penicillin hypersensitivity (for amoxicillin–clavulanate); age <8 years or pregnancy (for doxycycline).",
    "monitoring": "Daily wound inspection for ascending erythema, lymphangitis, purulence, or systemic fever."
   }
  ],
@@ -463,7 +463,7 @@
    "indication": "Prophylaxis and treatment of contaminated floodwater or debris puncture wounds",
    "dose": "Adult: 875/125 mg PO BD (amoxicillin-clavulanate Duo Forte) for 5-7 days. Child: 22.5/3.2 mg/kg PO BD (up to 45/6.4 mg/kg/day in divided doses). IV formulation: 1000/200 mg IV Q8H. Pregnancy: Category B1 (widely used; safe).",
    "sideEffects": "Diarrhoea, nausea, candidiasis, maculopapular rash, cholestatic jaundice (clavulanate-induced).",
-   "contraindications": "True immediate hypersensitivity (anaphylaxis) to penicillins; history of augmentin-associated cholestatic jaundice.",
+   "contraindications": "True immediate hypersensitivity (anaphylaxis) to penicillins; history of amoxicillin–clavulanate-associated cholestatic jaundice.",
    "interactions": "Increases methotrexate toxicity; enhances anticoagulant effect of warfarin.",
    "monitoring": "Wound healing progress, signs of hypersensitivity, LFTs if prolonged course.",
    "pbs": "PBS General (Restricted)"
@@ -514,6 +514,38 @@
   {
    "group": "Electricity-Dependent Life-Support Patients",
    "advice": "Mandatory formal registration with state electricity distribution networks (e.g. Ausgrid, Energex, Powercor). Maintain minimum 24-48 hour certified backup battery power and backup oxygen cylinder cylinders with non-electric mechanical regulators."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Plan for feeding during power and water outages: support breastfeeding where possible, and stock ready-to-feed infant formula if formula is needed. Include nappies, safe drinking water and a plan for urgent assessment if the infant develops fever, poor feeding or fewer wet nappies."
+  },
+  {
+   "group": "Children",
+   "advice": "Document weight-based medicines and doses, allergies, emergency contacts and a reunification plan with schools or carers. Include familiar comfort items and explain the plan in age-appropriate language."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Involve the young person in planning, including how they will contact trusted adults and manage their own medicines if separated from family. Discuss confidential care and consent according to their maturity and applicable state or territory law."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Ask about preferred involvement of family, kin and community, and offer planning with an Aboriginal Community Controlled Health Service or Aboriginal health worker. Respect cultural and language needs and identify safe evacuation and communication options that maintain community connections where possible."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter rather than relying on children or family for complex planning, and provide the plan in the person's preferred language where available. Check understanding of local emergency alerts, evacuation arrangements and how to access medicines and care."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Plan early evacuation thresholds, alternative transport and communication if roads, mobile coverage or power fail. Arrange an appropriate reserve of essential medicines and identify the nearest available emergency and outreach services."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Co-design the plan with the person and, with their consent, their supporters, covering accessible transport, communication, personal care and replacement equipment. Include backup arrangements for assistive devices, power-dependent equipment and support-worker disruption."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask about the person's chosen emergency contacts and support network, and document their name and pronouns with attention to privacy. Plan continuity of any essential medicines, including gender-affirming treatment, and identify services where they feel safe seeking care."
   }
  ],
  "patientEducation": [
@@ -591,6 +623,24 @@
   {
    "variant": "Primary Addison's disease patient facing extended rural infrastructure failure",
    "keyDifferentiator": "Lethal susceptibility to cardiovascular collapse under disaster stress; requires injectable hydrocortisone and sick-day double-dosing training."
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Heat exhaustion or heat stroke, Anticholinergic toxicity",
+   "clue": "Check cooling access, medication burden, thirst and ability to relocate; confusion during heat requires urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Thunderstorm asthma",
+   "clue": "Ask about seasonal rhinitis, school and carer access to a reliever and spacer, and a written asthma plan.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural or remote",
+   "ddx": "Life-support power interruption, Adrenal crisis",
+   "clue": "Plan earlier departure, alternative communications, transport and access to device backup or emergency hydrocortisone.",
+   "kind": "age-sex"
   }
  ],
  "homeRemedies": [
@@ -720,5 +770,398 @@
    "ask": "Do you take any medications that you feel uncomfortable discussing in an evacuation centre, such as hormone therapies or psychotropic medicines?",
    "why": "Ensuring discreet, waterproof, clearly labelled packaging protects patient privacy while ensuring clinical accuracy if handed to volunteer emergency shelter medics."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which hazards are most likely where you live, and what would prompt you to leave?",
+    "answers": [
+     {
+      "answer": "Bushfire smoke or spring thunderstorms",
+      "pointsTo": "Bushfire smoke–related asthma or COPD exacerbation, thunderstorm asthma",
+      "why": "Airway plans and early relocation may be needed."
+     },
+     {
+      "answer": "Heatwave or loss of cooling",
+      "pointsTo": "Heat exhaustion or heat stroke",
+      "why": "Cooling and an accessible refuge need to be planned."
+     }
+    ]
+   },
+   {
+    "q": "Does any essential medical device need mains power?",
+    "answers": [
+     {
+      "answer": "Yes, and there is no reliable backup",
+      "pointsTo": "Life-support power interruption",
+      "why": "A power outage may rapidly become life-threatening."
+     },
+     {
+      "answer": "I have an LVAD or an intrathecal baclofen pump",
+      "pointsTo": "LVAD controller or battery failure, intrathecal baclofen pump depletion",
+      "why": "Device-specific backup and specialist contacts are essential."
+     }
+    ]
+   },
+   {
+    "q": "Which medicines cannot safely be interrupted, and which need refrigeration?",
+    "answers": [
+     {
+      "answer": "Insulin or an SGLT2 inhibitor",
+      "pointsTo": "Euglycaemic diabetic ketoacidosis",
+      "why": "Illness, interrupted insulin or reduced intake can precipitate ketoacidosis."
+     },
+     {
+      "answer": "Adrenal replacement steroids",
+      "pointsTo": "Adrenal crisis",
+      "why": "An individual sick-day and injection plan is needed."
+     }
+    ]
+   },
+   {
+    "q": "Would you use a generator or other fuel-burning equipment during a blackout?",
+    "answers": [
+     {
+      "answer": "Yes, possibly indoors or near the house",
+      "pointsTo": "Carbon monoxide poisoning",
+      "why": "Exhaust can enter enclosed spaces and cause poisoning."
+     }
+    ]
+   },
+   {
+    "q": "Could floodwater reach your home or interrupt travel and supplies?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Floodwater-associated wound infection",
+      "why": "Contaminated wounds need prompt assessment and may involve unusual organisms."
+     }
+    ]
+   },
+   {
+    "q": "Could stress or a previous disaster make it difficult to carry out the plan?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Disaster-related acute stress reaction",
+      "why": "Practical support and a trusted contact can help maintain safety and function."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Medication, device and backup-power audit",
+    "why": "Planning requires an accurate list of essential treatments and actual equipment runtime.",
+    "positive": "Insufficient battery runtime, missing consumables or no safe relocation destination.",
+    "changes": "Arrange urgent device-team support and a tested backup and early-evacuation plan."
+   },
+   {
+    "test": "Shared health summary and immunisation review",
+    "why": "Identify missing information needed during displacement.",
+    "positive": "Outdated medicines, allergies, diagnoses or indicated vaccinations.",
+    "changes": "Correct the summary, provide a paper copy and offer vaccines according to current Australian guidance."
+   },
+   {
+    "test": "Capillary glucose and blood ketones during illness in diabetes",
+    "why": "Detect hypoglycaemia or ketoacidosis, including with an SGLT2 inhibitor.",
+    "positive": "Elevated blood ketones can occur despite normal or only moderately elevated glucose.",
+    "changes": "Arrange urgent assessment for suspected ketoacidosis; withhold the SGLT2 inhibitor during acute illness."
+   },
+   {
+    "test": "Venous blood gas and carboxyhaemoglobin after suspected carbon monoxide exposure",
+    "why": "Confirm exposure and assess acidosis.",
+    "positive": "Elevated carboxyhaemoglobin; a normal pulse oximeter reading does not exclude poisoning.",
+    "changes": "Give oxygen and arrange emergency assessment; discuss hyperbaric treatment when indicated."
+   },
+   {
+    "test": "Electrolytes, urea and creatinine when clinically indicated",
+    "why": "Assess suspected dehydration, kidney injury or adrenal crisis.",
+    "positive": "Creatinine above baseline, hyperkalaemia or hyponatraemia.",
+    "changes": "Guide urgency, fluids and individual medication decisions; do not use a blanket medication-holding rule."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Bushfire smoke–related asthma or COPD exacerbation",
+    "features": "Wheeze, cough or increased breathlessness after smoke exposure in a person with asthma or COPD.",
+    "discriminator": "Symptoms worsen with smoke and may improve after leaving the exposure or using prescribed reliever.",
+    "tests": "Clinical assessment; pulse oximetry and peak flow when feasible.",
+    "expected": "Reduced oxygen saturation or peak flow from the person's baseline may be present.",
+    "management": "Leave smoke exposure; follow the individual action plan. For asthma first aid, salbutamol 100 micrograms per puff: give 4 puffs by spacer, one puff at a time.",
+    "disposition": "Call 000 for severe symptoms, deterioration or failure to improve; repeat 4 puffs every 4 minutes while awaiting help. GP review after an exacerbation."
+   },
+   {
+    "tier": "common",
+    "condition": "Heat exhaustion or heat stroke",
+    "features": "Heat exposure with weakness, dizziness and heavy sweating; confusion or collapse suggests heat stroke.",
+    "discriminator": "New altered mental state after heat exposure is an emergency; sweating may still be present.",
+    "tests": "Core temperature when available; electrolytes and creatinine if significant illness.",
+    "expected": "Heat stroke may show markedly elevated core temperature and kidney injury.",
+    "management": "Move to shade, remove excess clothing and actively cool with water and airflow; give oral fluids only if alert and able to swallow.",
+    "disposition": "Call 000 for confusion, collapse or suspected heat stroke; otherwise arrange same-day assessment if symptoms persist or intake is inadequate."
+   },
+   {
+    "tier": "common",
+    "condition": "Floodwater-associated wound infection",
+    "features": "A wound exposed to floodwater followed by spreading redness, swelling, pain or fever.",
+    "discriminator": "Rapid progression, severe pain, bullae or necrosis after water exposure suggests a serious infection with possible water-associated organisms.",
+    "tests": "Clinical wound assessment; deep cultures if infected and samples are obtainable.",
+    "expected": "Purulence or spreading inflammation; culture may identify a water-associated organism.",
+    "management": "Irrigate with clean water; assess tetanus prophylaxis and seek antibiotic advice tailored to exposure and severity.",
+    "disposition": "Same-day assessment for infection; ED immediately for severe pain, bullae, systemic illness or rapid progression."
+   },
+   {
+    "tier": "common",
+    "condition": "Disaster-related acute stress reaction",
+    "features": "Fear, insomnia, intrusive memories or difficulty functioning after a disaster.",
+    "discriminator": "Symptoms follow a distressing event and interfere with carrying out daily activities or the evacuation plan.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Distress and functional impairment linked to the event.",
+    "management": "Provide psychological first aid, practical support and connection with trusted people; avoid routine sedatives that impair evacuation.",
+    "disposition": "GP review within 1–2 weeks if symptoms persist; urgent mental health assessment for suicidality, psychosis or inability to remain safe."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Thunderstorm asthma",
+    "features": "Abrupt wheeze and breathlessness around a pollen-season thunderstorm, sometimes in someone with seasonal allergic rhinitis and no previous asthma diagnosis.",
+    "discriminator": "Sudden onset during a thunderstorm in pollen season, potentially affecting multiple people.",
+    "tests": "Clinical assessment; pulse oximetry and peak flow if feasible without delaying treatment.",
+    "expected": "Wheeze or reduced peak flow may be present; severe obstruction can produce a quiet chest.",
+    "management": "Move indoors away from pollen; give salbutamol 100 micrograms per puff, 4 puffs via spacer, one puff at a time.",
+    "disposition": "Call 000 for severe symptoms or failure to improve; repeat 4 puffs every 4 minutes while awaiting help. Arrange GP assessment after recovery."
+   },
+   {
+    "tier": "rare",
+    "condition": "LVAD controller or battery failure",
+    "features": "LVAD alarm, damaged controller or depleted batteries during an outage.",
+    "discriminator": "Device alarm or loss of power in a person dependent on an LVAD.",
+    "tests": "Check controller display, connections and battery status using the device-specific plan.",
+    "expected": "Power or controller alarm, disconnected lead or depleted battery.",
+    "management": "Use charged backup batteries and follow the LVAD team's device-specific instructions; contact the LVAD team immediately.",
+    "disposition": "Call 000 for unresolved failure, collapse or deterioration; advise responders that the patient has an LVAD."
+   },
+   {
+    "tier": "rare",
+    "condition": "Intrathecal baclofen pump depletion",
+    "features": "Return of severe spasticity, itching, fever or agitation after a missed refill or pump malfunction.",
+    "discriminator": "Symptoms occur in a person receiving intrathecal baclofen, especially after a pump alarm or missed refill.",
+    "tests": "Pump interrogation and clinical assessment.",
+    "expected": "Low reservoir, pump malfunction or interruption of delivery may be identified.",
+    "management": "Urgently contact the pump specialist; restore baclofen delivery under specialist supervision.",
+    "disposition": "ED immediately for suspected withdrawal; severe withdrawal requires emergency and specialist care."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Life-support power interruption",
+    "features": "Loss of power to essential ventilation, oxygen delivery or another device needed to sustain life.",
+    "discriminator": "Device failure or battery depletion without an effective, immediately available alternative.",
+    "tests": "Check device function, alarms, power connections and battery runtime.",
+    "expected": "Power failure, depleted battery or equipment alarm.",
+    "management": "Activate the device-specific backup and relocation plan; use backup equipment only as trained.",
+    "disposition": "Call 000 for failure of essential life support without immediate effective backup; contact the equipment provider and treating team urgently."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Adrenal crisis",
+    "features": "Known adrenal insufficiency with vomiting, marked weakness, hypotension or collapse during illness.",
+    "discriminator": "Inability to retain replacement steroid or sudden deterioration in a person at risk of adrenal insufficiency.",
+    "tests": "Electrolytes, glucose and renal function if available without delaying treatment.",
+    "expected": "Hyponatraemia, hyperkalaemia or hypoglycaemia may be present; normal results do not exclude crisis.",
+    "management": "For an adult, give hydrocortisone 100 mg IM immediately if available and trained; emergency clinicians provide IV fluids and further hydrocortisone.",
+    "disposition": "Call 000 and transfer to ED immediately; do not delay treatment for tests."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Euglycaemic diabetic ketoacidosis",
+    "features": "Nausea, vomiting, abdominal pain or rapid breathing during illness or reduced intake in a person taking an SGLT2 inhibitor.",
+    "discriminator": "Ketoacidosis can occur without markedly elevated blood glucose.",
+    "tests": "Blood ketones, glucose, venous blood gas and electrolytes.",
+    "expected": "Elevated ketones and metabolic acidosis despite normal or moderately elevated glucose.",
+    "management": "Withhold the SGLT2 inhibitor and seek emergency care; continue insulin unless a treating clinician directs otherwise.",
+    "disposition": "ED immediately for suspected ketoacidosis; call 000 for collapse, altered consciousness or severe breathing difficulty."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Carbon monoxide poisoning",
+    "features": "Headache, nausea, dizziness or confusion after generator or other combustion exposure.",
+    "discriminator": "Several household members become unwell after a generator is used indoors, in a garage or near openings.",
+    "tests": "Blood carboxyhaemoglobin and blood gas.",
+    "expected": "Elevated carboxyhaemoglobin; a normal pulse oximeter reading does not exclude poisoning.",
+    "management": "Leave the exposure without endangering rescuers; give high-flow oxygen when available.",
+    "disposition": "Call 000 for suspected significant exposure or symptoms; emergency clinicians assess need for hyperbaric consultation."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Anticholinergic toxicity",
+    "features": "Delirium, hot dry skin, dilated pupils, urinary retention and tachycardia after anticholinergic medicine exposure.",
+    "discriminator": "Anticholinergic examination findings and medication exposure distinguish it from uncomplicated heat illness.",
+    "tests": "Clinical assessment, ECG and temperature.",
+    "expected": "Anticholinergic signs; ECG may show conduction abnormalities with some agents.",
+    "management": "Stop further exposure, cool and provide supportive care; seek toxicology advice.",
+    "disposition": "ED immediately for delirium, hyperthermia or suspected significant poisoning; call 000 if severely unwell."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Salbutamol",
+    "dose": "100 micrograms per puff; 4 puffs, one at a time through a spacer",
+    "route": "Inhaled",
+    "frequency": "For severe asthma symptoms, repeat every 4 minutes while awaiting an ambulance",
+    "duration": "Until emergency help arrives or directed otherwise",
+    "adverse": "Tremor, palpitations, tachycardia",
+    "contraindications": "Known hypersensitivity; do not delay emergency treatment for severe asthma",
+    "monitoring": "Breathing, response and pulse",
+    "source": "National Asthma Council Australia: asthma first aid"
+   },
+   {
+    "drug": "Hydrocortisone",
+    "dose": "Adult: 100 mg immediately for suspected adrenal crisis",
+    "route": "Intramuscular",
+    "frequency": "Once before emergency transfer",
+    "duration": "Further dosing in hospital",
+    "adverse": "Hyperglycaemia, fluid retention",
+    "contraindications": "No absolute contraindication when treating a life-threatening adrenal crisis",
+    "monitoring": "Blood pressure, glucose, electrolytes and clinical response",
+    "source": "Australian clinical guidance for adrenal crisis management"
+   },
+   {
+    "drug": "Glucagon",
+    "dose": "Adult: 1 mg",
+    "route": "Intramuscular or subcutaneous",
+    "frequency": "Once for severe hypoglycaemia when unable to swallow",
+    "duration": "Single emergency dose",
+    "adverse": "Nausea and vomiting",
+    "contraindications": "Known phaeochromocytoma; emergency treatment should not be delayed",
+    "monitoring": "Recovery, airway and blood glucose; place on side and call 000",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathing difficulty, collapse, new confusion, suspected heat stroke, adrenal crisis or essential life-support failure without effective backup.",
+    "Call 000 for suspected significant carbon monoxide exposure; leave the contaminated area without putting rescuers at risk.",
+    "Go to ED immediately for suspected ketoacidosis, baclofen withdrawal or rapidly progressive floodwater wound infection."
+   ],
+   "amber": [
+    "Seek same-day advice for worsening breathing, inability to maintain fluid or medicine intake, an infected wound, or loss of access to essential treatment.",
+    "Contact the treating team urgently if backup device power, dialysis, insulin supply or an essential pump refill is at risk.",
+    "Healthdirect: 1800 022 222 for non-emergency advice."
+   ],
+   "green": [
+    "Keep a written plan, current medicine list, emergency contacts, accessible supplies and copies of key records in a waterproof kit.",
+    "Review the plan before the local hazard season, after major treatment changes and after a disaster.",
+    "Practise the evacuation and communication plan with nominated supporters."
+   ]
+  },
+  "pearls": [
+   "Life-support registration provides protections and planned-outage notification, but does not guarantee uninterrupted supply or priority restoration. Confirm registration with the electricity retailer or distributor and maintain a device-specific backup plan.",
+   "Agree an individual reserve with the prescriber and pharmacist; prescription quantities and emergency supply depend on clinical need and applicable rules.",
+   "Store each temperature-sensitive medicine according to its product instructions; prevent freezing and do not assume all insulin products have the same room-temperature stability.",
+   "Give individual written sick-day instructions; do not automatically stop all medicines in a mnemonic. Insulin should not routinely be stopped during illness.",
+   "Floodwater wounds may involve organisms not reliably covered by amoxicillin–clavulanate alone. Do not prescribe routine antibiotics or leptospirosis prophylaxis without an appropriate clinical indication.",
+   "Use generators outdoors and away from doors, windows and vents. Potassium iodide is not routine disaster prophylaxis; use it only on public health direction for a relevant radiation emergency.",
+   "Other existing sheet hazards, including anticoagulant interruption, hazardous chemical exposure, radiation exposure and neuroleptic malignant syndrome, require plans tailored to the patient's actual exposures and treatments."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Heat exhaustion or heat stroke, Anticholinergic toxicity",
+    "clue": "Check cooling access, medication burden, thirst and ability to relocate; confusion during heat requires urgent assessment."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Thunderstorm asthma",
+    "clue": "Ask about seasonal rhinitis, school and carer access to a reliever and spacer, and a written asthma plan."
+   },
+   {
+    "variant": "Rural or remote",
+    "ddx": "Life-support power interruption, Adrenal crisis",
+    "clue": "Plan earlier departure, alternative communications, transport and access to device backup or emergency hydrocortisone."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Hazards and timing",
+    "q": "Which hazards affect your home, workplace or usual travel routes, and when is the local risk season?",
+    "why": "Tailors the plan to plausible local events."
+   },
+   {
+    "area": "Previous experience",
+    "q": "Have you previously lost power, been isolated or evacuated, and what worked or failed?",
+    "why": "Identifies practical gaps and prior distress."
+   },
+   {
+    "area": "Medical priorities",
+    "q": "Which conditions or treatments would become dangerous if interrupted for a day or longer?",
+    "why": "Prioritises time-critical care."
+   },
+   {
+    "area": "Medicines and prescriptions",
+    "q": "What medicines and doses do you use, how much is available, and which require refrigeration or special prescribing arrangements?",
+    "why": "Plans continuity and safe storage."
+   },
+   {
+    "area": "Devices and power",
+    "q": "Which devices need power, what alarms and backup batteries do they have, and how long will the backup actually run?",
+    "why": "Identifies equipment failure and evacuation thresholds."
+   },
+   {
+    "area": "Consumables",
+    "q": "What oxygen, dialysis, feeding, wound, catheter or device supplies do you use, and who can replace them if roads close?",
+    "why": "Prevents interruption of specialised care."
+   },
+   {
+    "area": "Evacuation and transfers",
+    "q": "Can you pack, transfer, leave the building and travel independently, including at night?",
+    "why": "Identifies transport and manual-handling needs."
+   },
+   {
+    "area": "Destination",
+    "q": "Where would you go, and can that location support your equipment, medicines, personal care and assistance animal?",
+    "why": "Checks that relocation is medically and practically safe."
+   },
+   {
+    "area": "Support network",
+    "q": "Who can help locally and outside the area, and what is the backup if your usual carer cannot reach you?",
+    "why": "Avoids relying on one person."
+   },
+   {
+    "area": "Communication",
+    "q": "How will you receive warnings and contact help if mobile coverage, hearing aids or internet access fail?",
+    "why": "Establishes accessible, redundant communication."
+   },
+   {
+    "area": "Disease-specific actions",
+    "q": "Do you have written asthma, diabetes, adrenal, dialysis or other sick-day instructions, and can you demonstrate the emergency steps?",
+    "why": "Reveals training and supply gaps."
+   },
+   {
+    "area": "Heat and smoke",
+    "q": "Can you keep cool and reduce smoke exposure at home, and what symptoms or warning will make you leave early?",
+    "why": "Sets a practical personal trigger before conditions deteriorate."
+   },
+   {
+    "area": "Records and preferences",
+    "q": "Where are your medication list, allergies, specialist contacts and advance care documents, and who may receive copies?",
+    "why": "Supports safe care and respects privacy."
+   },
+   {
+    "area": "Stress and substance continuity",
+    "q": "Could anxiety, previous trauma, alcohol withdrawal or interruption of opioid treatment affect evacuation, and what support would help?",
+    "why": "Plans mental health support and continuity of treatment."
+   },
+   {
+    "area": "Review and access",
+    "q": "What language, format, interpreter or other access support would make this plan usable, and when should we practise and review it?",
+    "why": "Makes the plan understandable and actionable."
+   }
+  ]
+ }
 }

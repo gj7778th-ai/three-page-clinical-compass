@@ -579,6 +579,22 @@
   {
    "group": "Overseas-born children and travellers",
    "advice": "Interpret written records using Australian minimum ages and intervals; plan catch-up and destination-specific vaccines, allowing time for specialist advice."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter and review written overseas vaccination records against Australian minimum ages and intervals. Offer a catch-up plan when records are incomplete or vaccines are missing."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Plan appointments around vaccine availability and travel, and discuss outreach or local vaccination services. Arrange reminders and catch-up doses if distance or service disruptions delay vaccination."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt communication and the vaccination environment to the child’s needs, involving carers while seeking the child’s assent where possible. Check whether an underlying condition warrants additional vaccines or specialist advice."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language with LGBTIQ+ young people and families. Offer routine HPV vaccination regardless of gender or sexuality, and assess hepatitis A and B vaccination needs in sexually active adolescents."
   }
  ],
  "patientEducation": [
@@ -846,6 +862,454 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Routine vaccines due, Intussusception, Perinatal hepatitis B exposure",
+   "clue": "Check rotavirus age limits, prior intussusception and maternal hepatitis B status; assess fever of at least 38°C urgently in an infant under 3 months.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Routine vaccines due, Vasovagal syncope",
+   "clue": "Check adolescent vaccine eligibility and vaccinate seated or lying down to reduce injury from fainting.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Aboriginal and Torres Strait Islander children",
+   "ddx": "Routine vaccines due",
+   "clue": "Offer culturally safe care and check additional funded meningococcal B, pneumococcal and jurisdiction-specific hepatitis A recommendations.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee child",
+   "ddx": "Delayed or incomplete vaccination",
+   "clue": "Reconcile written overseas records against Australian minimum ages and intervals; offer an interpreter.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned or prospective traveller",
+   "ddx": "Routine vaccines due, Delayed or incomplete vaccination",
+   "clue": "Check destination, departure date and exposure history for destination-specific vaccination and catch-up priorities.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnant adolescent",
+   "ddx": "Routine vaccines due",
+   "clue": "Avoid live vaccines during pregnancy and check current maternal vaccine recommendations.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What vaccines has your child received, and do you have their records?",
+    "answers": [
+     {
+      "answer": "Doses are missing or records are incomplete.",
+      "pointsTo": "Delayed or incomplete vaccination",
+      "why": "AIR and written records guide an individual catch-up plan."
+     },
+     {
+      "answer": "Vaccines were given overseas.",
+      "pointsTo": "Delayed or incomplete vaccination",
+      "why": "Check documented doses against Australian minimum ages and intervals."
+     }
+    ]
+   },
+   {
+    "q": "What happened after the previous vaccine, and how soon?",
+    "answers": [
+     {
+      "answer": "Wheeze, throat swelling or collapse within minutes.",
+      "pointsTo": "Anaphylaxis",
+      "why": "Immediate respiratory or cardiovascular compromise requires emergency treatment if current and specialist assessment before re-exposure."
+     },
+     {
+      "answer": "Pallor and a brief faint around the injection, with rapid recovery lying down.",
+      "pointsTo": "Vasovagal syncope",
+      "why": "The timing and prompt recovery are characteristic."
+     },
+     {
+      "answer": "Local soreness and redness without systemic illness.",
+      "pointsTo": "Expected injection-site reaction",
+      "why": "A limited local reaction is usually self-limiting."
+     }
+    ]
+   },
+   {
+    "q": "Does your child have an immune condition or take medicines that suppress immunity?",
+    "answers": [
+     {
+      "answer": "Yes, or a significant immune deficiency is being investigated.",
+      "pointsTo": "Significant immunocompromise",
+      "why": "Live-vaccine safety and additional vaccine needs require assessment."
+     }
+    ]
+   },
+   {
+    "q": "Has your baby ever had intussusception?",
+    "answers": [
+     {
+      "answer": "Yes.",
+      "pointsTo": "Intussusception",
+      "why": "Previous intussusception contraindicates rotavirus vaccination."
+     }
+    ]
+   },
+   {
+    "q": "What worries you most about vaccination?",
+    "answers": [
+     {
+      "answer": "I am unsure about safety or need more information.",
+      "pointsTo": "Vaccine concern or hesitancy",
+      "why": "A tailored discussion supports informed, voluntary consent."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Agenda",
+    "q": "What would you most like advice about today, and which vaccines are you considering?",
+    "why": "Sets a shared agenda."
+   },
+   {
+    "area": "Age and schedule",
+    "q": "What is your child's date of birth, and when were their last vaccinations?",
+    "why": "Determines vaccines due and age-limited opportunities."
+   },
+   {
+    "area": "Records",
+    "q": "Can we review the AIR statement, child health record and any written records from overseas?",
+    "why": "Identifies documented doses and discrepancies."
+   },
+   {
+    "area": "Missed doses",
+    "q": "Have any appointments or doses been missed, and what made attendance difficult?",
+    "why": "Guides catch-up and practical access support."
+   },
+   {
+    "area": "Previous reactions",
+    "q": "After any vaccine, what happened, how soon did it start, how long did it last and which vaccine was given?",
+    "why": "Distinguishes immediate allergy from delayed or expected reactions."
+   },
+   {
+    "area": "Reaction severity",
+    "q": "Was there wheeze, throat swelling, collapse, a seizure or treatment with adrenaline or in hospital?",
+    "why": "Identifies potentially serious adverse events."
+   },
+   {
+    "area": "Current illness",
+    "q": "Is your child unwell today: are they feeding, drinking, breathing and behaving normally?",
+    "why": "Assesses illness severity rather than deferring for a mild cold alone."
+   },
+   {
+    "area": "Allergy",
+    "q": "Has your child had anaphylaxis to a vaccine or a known vaccine ingredient?",
+    "why": "Identifies a vaccine-specific contraindication."
+   },
+   {
+    "area": "Immune function",
+    "q": "Does your child have an immune deficiency, cancer, transplant or absent or poorly functioning spleen?",
+    "why": "May alter live-vaccine safety and additional vaccine recommendations."
+   },
+   {
+    "area": "Medicines and blood products",
+    "q": "Has your child received steroids, biologics, chemotherapy, immunoglobulin or a blood transfusion; if so, when?",
+    "why": "May affect vaccine timing, safety or response."
+   },
+   {
+    "area": "Infant-specific risks",
+    "q": "Was your baby premature, exposed to hepatitis B at birth, or exposed before birth to immunosuppressive medicines?",
+    "why": "Identifies modified infant prevention and live-vaccine considerations."
+   },
+   {
+    "area": "Rotavirus",
+    "q": "Has your baby ever had intussusception or a significant bowel abnormality?",
+    "why": "May contraindicate rotavirus vaccine."
+   },
+   {
+    "area": "Exposure",
+    "q": "Is there planned travel, an outbreak exposure or a household contact with particular infection risks?",
+    "why": "May change vaccine priorities or prompt exposure-specific advice."
+   },
+   {
+    "area": "Concerns and consent",
+    "q": "What have you heard about vaccines, what concerns you most, and what information or support would help your decision?",
+    "why": "Supports respectful informed consent and tailored communication."
+   },
+   {
+    "area": "Child and family needs",
+    "q": "How does your child cope with injections, and would an interpreter, accessibility adjustment or additional support help?",
+    "why": "Improves comfort, participation and access."
+   },
+   {
+    "area": "Adolescent context",
+    "q": "For an adolescent, would they like a confidential discussion, and could pregnancy be possible before a live vaccine?",
+    "why": "Supports appropriate involvement and identifies a live-vaccine contraindication."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "AIR and written immunisation records",
+    "why": "Establish previous valid doses and catch-up needs.",
+    "positive": "A missing, undocumented or invalid dose, or a discrepancy between records.",
+    "changes": "Reconcile reliable records and plan vaccine-specific catch-up; do not restart a series solely because of delay."
+   },
+   {
+    "test": "Australian Immunisation Handbook catch-up guidance",
+    "why": "Check minimum ages, intervals and vaccine-specific upper age limits.",
+    "positive": "An overdue dose that can validly be given, or an age limit that prevents a dose.",
+    "changes": "Book valid doses and do not administer rotavirus vaccine outside the permitted age limits."
+   },
+   {
+    "test": "Hepatitis B serology in an exposed infant",
+    "why": "Assess infection and vaccine response after the recommended infant series.",
+    "positive": "HBsAg indicates infection; anti-HBs indicates the antibody response.",
+    "changes": "Interpret and time testing according to the Handbook; arrange specialist follow-up for infection or an inadequate response."
+   },
+   {
+    "test": "Abdominal ultrasound in a symptomatic infant",
+    "why": "Assess suspected intussusception in hospital.",
+    "positive": "An intussusception, typically with a target appearance.",
+    "changes": "Urgent paediatric and surgical management; do not delay ED referral for outpatient imaging."
+   },
+   {
+    "test": "Full blood count and blood film for suspected thrombocytopenia",
+    "why": "Assess unexplained petechiae or bruising.",
+    "positive": "Low platelet count, with the film helping assess the cause.",
+    "changes": "Arrange urgent paediatric assessment according to bleeding severity and results."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Routine vaccines due",
+    "features": "A well child presents at a scheduled immunisation age.",
+    "discriminator": "Age and documented doses identify the vaccines due.",
+    "tests": "AIR and written immunisation record",
+    "expected": "A scheduled dose is due or not documented.",
+    "management": "Offer indicated vaccines after consent and product-specific checks; for example, an eligible infant's scheduled hexavalent vaccine is typically 0.5 mL intramuscularly.",
+    "disposition": "Observe for at least 15 minutes, report to AIR and book the next scheduled dose."
+   },
+   {
+    "tier": "common",
+    "condition": "Delayed or incomplete vaccination",
+    "features": "Missed appointments, uncertain records or overseas doses that need validation.",
+    "discriminator": "Documented dates and products determine which doses are valid.",
+    "tests": "AIR, written records and Handbook catch-up guidance",
+    "expected": "One or more missing, overdue or invalid doses.",
+    "management": "Create an individual catch-up plan using minimum ages and intervals; do not restart solely because of delay.",
+    "disposition": "Give eligible doses with consent and book the next catch-up appointment at the appropriate interval."
+   },
+   {
+    "tier": "common",
+    "condition": "Vaccine concern or hesitancy",
+    "features": "Parent or young person seeks clarification or expresses a specific safety concern.",
+    "discriminator": "Concern alone is not a biological contraindication.",
+    "tests": "Clinical assessment – no routine investigations required",
+    "expected": "A stated concern or information need.",
+    "management": "Listen without coercion, discuss benefits and risks, provide reliable written information and use teach-back.",
+    "disposition": "Offer vaccination with valid consent or arrange a dated follow-up discussion if deferred."
+   },
+   {
+    "tier": "common",
+    "condition": "Expected injection-site reaction",
+    "features": "Brief soreness, redness or swelling at the vaccination site.",
+    "discriminator": "Local symptoms without progressive systemic illness.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Local tenderness or redness at the injection site.",
+    "management": "Offer a cool damp cloth and fluids; for discomfort, paracetamol 15 mg/kg orally every 4–6 hours as needed, maximum four doses in 24 hours.",
+    "disposition": "GP review within 24 hours if redness or pain increases or the child becomes unwell."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Significant immunocompromise",
+    "features": "Known immune deficiency, malignancy, transplant or significant immunosuppressive treatment.",
+    "discriminator": "Live vaccines may be unsafe; the degree of immune dysfunction and specific vaccine matter.",
+    "tests": "Clinical history and treating-team records; immune investigations individualised by a specialist",
+    "expected": "Documented immune deficiency or immunosuppressive treatment.",
+    "management": "Check each live vaccine before administration; coordinate indicated non-live and additional risk-based vaccines with the treating team.",
+    "disposition": "Discuss promptly with the paediatric or specialist immunisation team, particularly if a rotavirus age limit is approaching."
+   },
+   {
+    "tier": "rare",
+    "condition": "Disseminated infection following a live vaccine",
+    "features": "Severe or persistent illness after a live vaccine in a child with significant immune deficiency.",
+    "discriminator": "A compatible illness after live vaccination plus evidence of impaired immunity raises concern.",
+    "tests": "Urgent specialist-directed testing for the relevant vaccine organism and immune function",
+    "expected": "Evidence of disseminated vaccine-organism infection.",
+    "management": "Arrange urgent hospital assessment and organism-specific treatment with infectious diseases advice.",
+    "disposition": "ED immediately; involve paediatric infectious diseases and immunology."
+   },
+   {
+    "tier": "rare",
+    "condition": "Thrombocytopenia after measles-containing vaccination",
+    "features": "New petechiae, purpura or unusual bruising after a measles-containing vaccine.",
+    "discriminator": "A low platelet count supports thrombocytopenia; timing alone does not establish vaccine causation.",
+    "tests": "Full blood count and blood film",
+    "expected": "Low platelet count.",
+    "management": "Assess bleeding and arrange paediatric-directed treatment; report a suspected significant adverse event.",
+    "disposition": "ED immediately for significant bleeding or an unwell child; otherwise urgent same-day paediatric assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anaphylaxis",
+    "features": "Rapid onset of breathing difficulty, airway swelling or collapse after vaccination, with or without skin signs.",
+    "discriminator": "Persistent respiratory or cardiovascular compromise is an emergency.",
+    "tests": "Clinical diagnosis – do not delay treatment for investigations",
+    "expected": "Acute compatible airway, breathing or circulatory compromise.",
+    "management": "Give adrenaline 1 mg/mL, 0.01 mg/kg intramuscularly into the mid-outer thigh, maximum 0.5 mg; repeat every 5 minutes if needed. Lay flat or sit with legs outstretched if breathing is difficult; do not allow standing or walking.",
+    "disposition": "Call 000 and transfer to hospital even if improved. For a historical suspected reaction, refer to a specialist immunisation or allergy service before re-exposure to the implicated vaccine."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Intussusception",
+    "features": "Episodic severe abdominal pain, vomiting, pallor or unusual floppiness, sometimes with blood in stool.",
+    "discriminator": "Can occur after rotavirus vaccination; previous intussusception contraindicates further rotavirus vaccine.",
+    "tests": "Urgent hospital abdominal ultrasound",
+    "expected": "Intussusception, often with a target sign.",
+    "management": "Do not give further rotavirus vaccine; arrange urgent hospital assessment and paediatric management.",
+    "disposition": "ED immediately for current symptoms; call 000 if collapsed or severely unwell."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Perinatal hepatitis B exposure",
+    "features": "Infant born to a mother with hepatitis B.",
+    "discriminator": "Maternal hepatitis B status and birth records identify the need for timely neonatal prevention.",
+    "tests": "Maternal hepatitis B results, infant birth record and later HBsAg and anti-HBs serology",
+    "expected": "Maternal hepatitis B infection or a documented exposure; infant serology determines infection and response.",
+    "management": "Arrange hepatitis B vaccine and hepatitis B immunoglobulin promptly after birth as recommended; complete the vaccine series and arrange post-vaccination serology.",
+    "disposition": "Urgent neonatal or paediatric advice if prophylaxis is incomplete or uncertain; follow up serology with the GP or paediatric team."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Vasovagal syncope",
+    "features": "Pallor, nausea and brief loss of consciousness around an injection.",
+    "discriminator": "Prompt recovery when supine without persistent breathing or circulatory compromise.",
+    "tests": "Clinical diagnosis – no routine investigations required if typical and fully recovered",
+    "expected": "Brief faint with rapid improvement lying flat.",
+    "management": "Lay the child flat, prevent injury and monitor recovery; plan future vaccination seated or lying down.",
+    "disposition": "Observe until fully recovered; arrange urgent assessment if recovery is incomplete, symptoms recur or the diagnosis is uncertain."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Coincidental viral infection",
+    "features": "Fever, coryza, cough or rash occurring around the time of vaccination.",
+    "discriminator": "A compatible infectious illness may be unrelated to the vaccine; assess the child rather than relying on timing.",
+    "tests": "Clinical diagnosis – no routine investigations required for an uncomplicated mild illness",
+    "expected": "Clinical features of a mild viral illness.",
+    "management": "Offer fluids and comfort care; mild illness alone generally does not require vaccine deferral.",
+    "disposition": "Review if worsening or not improving within 48 hours; an infant under 3 months with temperature at least 38°C needs urgent assessment today."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Adrenaline",
+    "dose": "0.01 mg/kg of 1 mg/mL solution; maximum 0.5 mg per dose",
+    "route": "Intramuscular, mid-outer thigh",
+    "frequency": "Repeat every 5 minutes if symptoms persist",
+    "duration": "Emergency treatment while awaiting ambulance and hospital care",
+    "adverse": "Transient pallor, tremor and palpitations.",
+    "contraindications": "No absolute contraindication in anaphylaxis.",
+    "monitoring": "Monitor airway, breathing, circulation and response; call 000.",
+    "source": "ASCIA Guidelines for Acute Management of Anaphylaxis"
+   },
+   {
+    "drug": "Paracetamol",
+    "dose": "15 mg/kg; maximum four doses in 24 hours",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed for discomfort",
+    "duration": "Short term; reassess persistent symptoms",
+    "adverse": "Overdose can cause serious liver injury.",
+    "contraindications": "Hypersensitivity; individualise use in significant liver disease.",
+    "monitoring": "Check weight, liquid concentration and other paracetamol-containing products.",
+    "source": "Australian Immunisation Handbook; Australian Medicines Handbook"
+   },
+   {
+    "drug": "Diphtheria-tetanus-acellular pertussis-hepatitis B-inactivated poliomyelitis-Haemophilus influenzae type b vaccine",
+    "dose": "Typically 0.5 mL; verify the current product and schedule",
+    "route": "Intramuscular",
+    "frequency": "According to the infant schedule or individual catch-up plan",
+    "duration": "As scheduled",
+    "adverse": "Local pain, fever and irritability; rare anaphylaxis.",
+    "contraindications": "Anaphylaxis to a previous dose or relevant component; seek specialist advice after a serious neurological event following a pertussis-containing vaccine.",
+    "monitoring": "Observe for at least 15 minutes and report administration to AIR.",
+    "source": "Australian Immunisation Handbook; National Immunisation Program Schedule"
+   },
+   {
+    "drug": "Rotavirus vaccine",
+    "dose": "One oral dose of the scheduled product; verify product-specific administration",
+    "route": "Oral",
+    "frequency": "According to the infant schedule and product-specific age limits",
+    "duration": "Scheduled infant course",
+    "adverse": "Transient irritability, vomiting or diarrhoea; small increased risk of intussusception.",
+    "contraindications": "Previous intussusception, severe combined immunodeficiency, relevant uncorrected gastrointestinal malformation or anaphylaxis to a previous dose or component.",
+    "monitoring": "Explain symptoms of intussusception and the need for immediate assessment.",
+    "source": "Australian Immunisation Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for breathing difficulty, throat swelling, collapse, unresponsiveness or suspected anaphylaxis.",
+    "Attend ED immediately for severe episodic abdominal pain, repeated vomiting, blood in stool, pallor or unusual floppiness after rotavirus vaccination.",
+    "Seek urgent assessment today for an infant under 3 months with temperature at least 38°C."
+   ],
+   "amber": [
+    "Contact the GP within 24 hours for persistent or worsening fever, increasing injection-site redness or swelling, or an unexpected reaction.",
+    "Seek reassessment if symptoms are not improving within 48 hours; do not assume a new illness is caused by vaccination.",
+    "If vaccination is deferred, arrange review within 1–2 weeks or sooner when an age limit is approaching."
+   ],
+   "green": [
+    "Brief local soreness, redness, mild fever or irritability can occur; offer fluids and comfort.",
+    "Observe for at least 15 minutes after vaccination and book the next due dose before leaving.",
+    "Keep written vaccine records and use the agreed reminder or catch-up plan."
+   ]
+  },
+  "pearls": [
+   "Check the current Australian Immunisation Handbook, NIP and state schedule rather than relying on the sheet's historical product list.",
+   "A mild intercurrent illness alone generally does not require deferral.",
+   "A delayed vaccine series usually continues without restarting; rotavirus has strict age limits.",
+   "A serious event after vaccination is not automatically caused by it; assess the clinical syndrome and report suspected significant adverse events through the local pathway.",
+   "For children under 2 years receiving meningococcal B vaccine, prophylactic paracetamol is recommended: give the first dose just before or as soon as practicable after vaccination, then two further doses 6 hours apart.",
+   "Document valid consent, product, batch, dose, route, site and administrator, and report vaccination to AIR."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Routine vaccines due, Intussusception, Perinatal hepatitis B exposure",
+    "clue": "Check rotavirus age limits, prior intussusception and maternal hepatitis B status; assess fever of at least 38°C urgently in an infant under 3 months."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Routine vaccines due, Vasovagal syncope",
+    "clue": "Check adolescent vaccine eligibility and vaccinate seated or lying down to reduce injury from fainting."
+   },
+   {
+    "variant": "Aboriginal and Torres Strait Islander children",
+    "ddx": "Routine vaccines due",
+    "clue": "Offer culturally safe care and check additional funded meningococcal B, pneumococcal and jurisdiction-specific hepatitis A recommendations."
+   },
+   {
+    "variant": "Migrant or refugee child",
+    "ddx": "Delayed or incomplete vaccination",
+    "clue": "Reconcile written overseas records against Australian minimum ages and intervals; offer an interpreter."
+   },
+   {
+    "variant": "Returned or prospective traveller",
+    "ddx": "Routine vaccines due, Delayed or incomplete vaccination",
+    "clue": "Check destination, departure date and exposure history for destination-specific vaccination and catch-up priorities."
+   },
+   {
+    "variant": "Pregnant adolescent",
+    "ddx": "Routine vaccines due",
+    "clue": "Avoid live vaccines during pregnancy and check current maternal vaccine recommendations."
+   }
+  ]
+ }
 }

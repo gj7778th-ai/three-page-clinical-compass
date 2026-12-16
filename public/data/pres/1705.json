@@ -354,6 +354,22 @@
   {
    "group": "Older people or impaired capacity",
    "advice": "Assess decision-specific capacity, support decision-making and involve a legally authorised substitute decision-maker when required by local law."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Persistent or worsening nonspecific symptoms, such as poor feeding, pallor or an abdominal mass, warrant reassessment and consideration of urgent paediatric referral. Listen to caregivers’ concerns about changes from the infant’s usual behaviour."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange timely investigations and specialist review, accounting for travel, transport and telehealth access. Make a clear follow-up plan for results and worsening symptoms, with responsibility for each step documented."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Avoid attributing persistent symptoms to a pre-existing disability without reassessment. Provide accessible communication and supported decision-making, and involve carers with the patient’s consent where possible."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask about relevant anatomy and symptoms without assumptions based on gender identity or sexual orientation. Discuss any concerns about previous dismissal or discrimination, and offer inclusive care and involvement of a chosen support person."
   }
  ],
  "patientEducation": [
@@ -571,6 +587,320 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What symptoms or concerns need attention today?",
+    "answers": [
+     {
+      "answer": "New weakness, difficulty walking or bladder dysfunction",
+      "pointsTo": "Possible metastatic spinal cord compression",
+      "why": "Neurological deterioration needs immediate emergency assessment."
+     },
+     {
+      "answer": "Fever during systemic anticancer treatment",
+      "pointsTo": "Possible neutropenic sepsis",
+      "why": "Serious infection can deteriorate before a blood count is available."
+     },
+     {
+      "answer": "New breathlessness or pleuritic chest pain",
+      "pointsTo": "Possible pulmonary embolism",
+      "why": "Cancer increases thromboembolic risk and urgent assessment is needed."
+     }
+    ]
+   },
+   {
+    "q": "What happened between your first consultation and diagnosis?",
+    "answers": [
+     {
+      "answer": "A result or referral was not received or acted on",
+      "pointsTo": "An unclosed diagnostic loop",
+      "why": "The immediate priority is to retrieve and act on the outstanding item."
+     },
+     {
+      "answer": "The symptom persisted despite a reassuring test",
+      "pointsTo": "Need to reconsider the diagnostic pathway",
+      "why": "A negative test may not exclude the relevant condition."
+     },
+     {
+      "answer": "I felt dismissed or not listened to",
+      "pointsTo": "Patient experience and open disclosure",
+      "why": "Listen, acknowledge the experience and agree on what should happen next."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Patient priorities",
+    "q": "What concerns you most about the time before your diagnosis, and what would you like help with today?",
+    "why": "Establishes the patient's account and priorities."
+   },
+   {
+    "area": "Original symptom",
+    "q": "What was the first symptom, where was it, and when did it start?",
+    "why": "Establishes the starting point of the timeline."
+   },
+   {
+    "area": "Course",
+    "q": "Was it constant, intermittent or progressive, and what changed before each consultation?",
+    "why": "Identifies evolving features that may have changed the clinical assessment."
+   },
+   {
+    "area": "Character and triggers",
+    "q": "What did the symptom feel or look like, what triggered or relieved it, and did any treatment help?",
+    "why": "Helps reassess the symptom and response to prior treatment."
+   },
+   {
+    "area": "Associated features",
+    "q": "Did you notice bleeding, a lump, weight change, fatigue or another symptom alongside it?",
+    "why": "Identifies site-specific clues and symptoms still requiring assessment."
+   },
+   {
+    "area": "Consultations",
+    "q": "When and where did you seek help, and what were you told or asked to do after each visit?",
+    "why": "Reconstructs decisions and safety-netting without assuming error."
+   },
+   {
+    "area": "Tests and referrals",
+    "q": "Which tests and referrals were arranged, completed and communicated, and is anything still outstanding?",
+    "why": "Identifies steps needing immediate closure."
+   },
+   {
+    "area": "Diagnosis and care",
+    "q": "What cancer type and stage have you been told, who is your treating specialist, and what is the current plan?",
+    "why": "Confirms diagnosis and ownership of treatment."
+   },
+   {
+    "area": "Current symptoms",
+    "q": "Which symptoms remain, and are any new, worsening or different from the original symptom?",
+    "why": "Avoids assuming every symptom has the same cause."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Have you developed severe back pain, leg weakness, difficulty walking, altered sensation or bladder or bowel changes?",
+    "why": "Screens for possible spinal cord compression."
+   },
+   {
+    "area": "Infection and treatment",
+    "q": "When was your last cancer treatment, and have you had fever, chills, diarrhoea, breathlessness or a wound problem?",
+    "why": "Identifies possible infection or treatment toxicity."
+   },
+   {
+    "area": "Bleeding and breathlessness",
+    "q": "Have you had heavy bleeding, coughing up blood, sudden breathlessness, chest pain or a swollen painful leg?",
+    "why": "Identifies haemorrhage or thromboembolism requiring escalation."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "What cancer treatments, anticoagulants, other medicines and supplements are you taking, and have any changed recently?",
+    "why": "Supports reconciliation and assessment of treatment-related harm."
+   },
+   {
+    "area": "Impact and safety",
+    "q": "How has this affected your sleep, mood, daily activities and ability to manage at home? If relevant, have you had thoughts of harming yourself?",
+    "why": "Identifies distress, functional needs and immediate safety concerns."
+   },
+   {
+    "area": "Support and communication",
+    "q": "Would you like a support person, interpreter or Aboriginal and Torres Strait Islander health worker involved, and how should we contact you with updates?",
+    "why": "Supports accessible, patient-directed follow-up."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Existing pathology, imaging and specialist letters",
+    "why": "Confirm the cancer diagnosis, current plan and outstanding actions.",
+    "positive": "Pathology confirms malignancy, or a report contains an unresolved abnormal finding or recommendation.",
+    "changes": "Assign a named clinician to act on outstanding findings and confirm specialist follow-up."
+   },
+   {
+    "test": "FBC when clinically indicated",
+    "why": "Assess anaemia or treatment-related neutropenia.",
+    "positive": "Haemoglobin or neutrophil count below the laboratory reference interval.",
+    "changes": "Investigate anaemia in context; suspected neutropenic sepsis requires emergency escalation without waiting for the result."
+   },
+   {
+    "test": "Renal function, electrolytes, liver function and calcium when indicated",
+    "why": "Assess dehydration, organ dysfunction or cancer-related metabolic complications.",
+    "positive": "Elevated calcium, creatinine or liver enzymes, or abnormal electrolytes.",
+    "changes": "Escalate significant abnormalities and investigate their cause with the treating team."
+   },
+   {
+    "test": "Symptom-directed imaging or tissue sampling",
+    "why": "Assess a new focal symptom or unresolved finding using the relevant cancer pathway.",
+    "positive": "A suspicious lesion on imaging or malignant cells on tissue examination.",
+    "changes": "Arrange urgent site-specific specialist review and track the result to completion."
+   },
+   {
+    "test": "Prior referral and appointment records",
+    "why": "Confirm that a referral was received and an appointment occurred or is booked.",
+    "positive": "Referral not received, appointment missed or no clinician assigned to follow up.",
+    "changes": "Contact the service, assign ownership and update the patient by an agreed date."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Progression or recurrence of the established cancer",
+    "features": "Progressive site-specific symptoms, new focal pain, bleeding or functional decline.",
+    "discriminator": "Symptoms or findings correspond to the known tumour or a plausible recurrence site.",
+    "tests": "Site-directed imaging and, when indicated, biopsy.",
+    "expected": "New or enlarging tumour on imaging; biopsy confirms malignancy when required.",
+    "management": "Discuss symptom control and urgent reassessment with the treating cancer team.",
+    "disposition": "Urgent oncology review; ED immediately for severe bleeding, acute neurological deficit or other instability."
+   },
+   {
+    "tier": "common",
+    "condition": "Anticancer treatment-related diarrhoea",
+    "features": "Loose stools beginning during or after anticancer treatment.",
+    "discriminator": "Temporal relationship to a treatment known to cause diarrhoea; severity may increase rapidly.",
+    "tests": "Clinical assessment; electrolytes and stool testing when indicated.",
+    "expected": "Clinical diarrhoea, potentially with electrolyte disturbance; tests help assess severity and competing causes.",
+    "management": "Assess hydration and contact the oncology team for treatment-specific advice; avoid assuming diarrhoa is benign.",
+    "disposition": "Same-day oncology advice for significant diarrhoea; ED for severe dehydration, fever or inability to maintain fluids."
+   },
+   {
+    "tier": "common",
+    "condition": "Iron deficiency",
+    "features": "Fatigue, reduced exercise tolerance or pallor, sometimes with restless legs.",
+    "discriminator": "Low iron stores rather than fatigue alone; investigate the cause even when cancer is known.",
+    "tests": "FBC and ferritin.",
+    "expected": "Low ferritin, with or without microcytic anaemia.",
+    "management": "If appropriate, replace iron, for example elemental iron 60 mg orally on alternate days in adults, and investigate the cause.",
+    "disposition": "GP review within 1–2 weeks; urgency of investigation depends on symptoms and bleeding."
+   },
+   {
+    "tier": "common",
+    "condition": "Adjustment-related distress",
+    "features": "Distress and impaired coping following diagnosis or concerns about care.",
+    "discriminator": "Distress relates to the identifiable experience; assess separately for depression and immediate safety risk.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Clinical assessment identifies distress and its functional impact.",
+    "management": "Listen, offer practical and psychological support, and assess self-harm risk when indicated.",
+    "disposition": "Agree on GP review within 1 week or sooner; immediate emergency assistance for imminent self-harm risk."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pulmonary embolism",
+    "features": "New sudden breathlessness, pleuritic chest pain, haemoptysis or unexplained tachycardia.",
+    "discriminator": "Acute respiratory symptoms, sometimes with unilateral leg swelling, in a patient with increased thrombotic risk.",
+    "tests": "Urgent hospital assessment and CT pulmonary angiography when appropriate.",
+    "expected": "Pulmonary arterial filling defect on CT pulmonary angiography.",
+    "management": "Arrange emergency assessment; anticoagulation is guided by bleeding risk and the receiving team.",
+    "disposition": "ED immediately; call 000 for severe breathlessness, collapse or instability."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Immune checkpoint inhibitor-associated hypophysitis",
+    "features": "New headache, profound fatigue, nausea, dizziness or hypotension during or after immunotherapy.",
+    "discriminator": "Compatible symptoms after immune checkpoint inhibitor exposure, particularly with adrenal hormone deficiency.",
+    "tests": "Urgent electrolytes and endocrine blood tests, including cortisol, guided by the treating team.",
+    "expected": "Low cortisol with inappropriately low or normal ACTH; sodium may be low.",
+    "management": "Contact oncology urgently; suspected adrenal crisis requires immediate emergency treatment without waiting for results.",
+    "disposition": "Same-day oncology or endocrine assessment; ED immediately if acutely unwell, hypotensive or vomiting."
+   },
+   {
+    "tier": "rare",
+    "condition": "Paraneoplastic SIADH",
+    "features": "Nausea, headache, confusion or seizures associated with hyponatraemia.",
+    "discriminator": "Inappropriately concentrated urine despite low serum osmolality, after excluding other causes.",
+    "tests": "Serum sodium and osmolality, urine osmolality and urine sodium; assess adrenal and thyroid function as indicated.",
+    "expected": "Low serum sodium and osmolality with inappropriately concentrated urine and elevated urine sodium.",
+    "management": "Treat according to severity and cause with specialist guidance; avoid rapid unmonitored sodium correction.",
+    "disposition": "ED immediately for confusion, seizures or severe symptoms; urgent specialist review otherwise."
+   },
+   {
+    "tier": "rare",
+    "condition": "Cancer-associated hypercalcaemia",
+    "features": "Thirst, constipation, nausea, confusion or dehydration.",
+    "discriminator": "Elevated calcium with symptoms in the setting of malignancy.",
+    "tests": "Calcium, albumin, renal function and electrolytes.",
+    "expected": "Elevated corrected or ionised calcium, potentially with renal impairment.",
+    "management": "Assess hydration and arrange urgent treatment with the cancer team; severe cases require monitored hospital treatment.",
+    "disposition": "ED immediately for confusion, marked dehydration or severe illness; urgent same-day assessment for significant hypercalcaemia."
+   },
+   {
+    "tier": "rare",
+    "condition": "Tumour lysis syndrome",
+    "features": "Nausea, weakness, reduced urine output or arrhythmia around cancer treatment.",
+    "discriminator": "Rapid metabolic abnormalities after treatment of a susceptible, rapidly proliferating malignancy.",
+    "tests": "Urgent potassium, phosphate, calcium, urate and renal function.",
+    "expected": "Elevated potassium, phosphate and urate, with low calcium or rising creatinine.",
+    "management": "Immediate hospital assessment and specialist-directed fluid and metabolic management.",
+    "disposition": "ED immediately; notify the treating oncology or haematology service."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Neutropenic sepsis",
+    "features": "Fever or acute illness during or after systemic anticancer treatment; focal infection signs may be subtle.",
+    "discriminator": "Treatment-related infection risk; neutropenia need not be confirmed before escalation.",
+    "tests": "Urgent hospital FBC, blood cultures and other infection tests as indicated.",
+    "expected": "Neutropenia and possibly positive cultures; early tests may not confirm the diagnosis.",
+    "management": "Arrange immediate emergency assessment and prompt empiric intravenous antibiotics under the receiving service's protocol.",
+    "disposition": "Contact the oncology emergency service and attend ED immediately; call 000 if unsafe to travel."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Metastatic spinal cord compression",
+    "features": "New or progressive back pain, weakness, gait change, sensory change or bladder or bowel dysfunction.",
+    "discriminator": "Cancer history with progressive spinal pain or new neurological symptoms.",
+    "tests": "Emergency neurological assessment and MRI arranged by the receiving service.",
+    "expected": "MRI showing epidural tumour compressing the spinal cord or cauda equina.",
+    "management": "Arrange immediate emergency assessment and urgent oncology or spinal specialist advice, including steroid treatment where appropriate.",
+    "disposition": "ED immediately; call 000 if the patient cannot travel safely."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Second primary malignancy",
+    "features": "A new persistent symptom or lesion anatomically or temporally inconsistent with the established cancer.",
+    "discriminator": "A separate lesion with pathology distinct from the known primary.",
+    "tests": "Site-specific imaging and biopsy as indicated.",
+    "expected": "Tissue pathology identifies a malignancy distinct from the established cancer.",
+    "management": "Investigate the new symptom on its own merits and coordinate assessment with the relevant cancer team.",
+    "disposition": "Urgent site-specific specialist referral; confirm receipt and review with the GP within 1 week."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Elemental iron",
+    "dose": "60 mg elemental iron",
+    "route": "Oral",
+    "frequency": "Alternate days",
+    "duration": "Individualise to response and iron-store replacement",
+    "adverse": "Nausea, constipation, abdominal discomfort and dark stools.",
+    "contraindications": "Iron overload or anaemia not caused by iron deficiency.",
+    "monitoring": "Review tolerance, haemoglobin and ferritin; investigate the cause of deficiency.",
+    "source": "Australian Red Cross Lifeblood, iron deficiency guidance"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe breathlessness, major uncontrolled bleeding, new stroke-like symptoms or immediate danger of self-harm.",
+    "Attend ED immediately for new leg weakness, difficulty walking, bladder or bowel dysfunction, or severe progressive back pain.",
+    "During systemic anticancer treatment, fever of 38°C or higher or acute illness requires immediate oncology emergency advice and emergency assessment; do not wait for an outpatient blood count."
+   ],
+   "amber": [
+    "Contact the GP or cancer team within 24 hours for worsening pain, new bleeding, poor fluid intake or a significant new symptom; seek emergency care sooner if severe.",
+    "Contact the named GP if a promised result or referral update has not arrived by the agreed date; the practice should also actively check."
+   ],
+   "green": [
+    "Agree on a named GP contact and review within 1 week, sooner if symptoms, distress or pending actions require it.",
+    "Keep the oncology contact number, medicine list and written plan accessible."
+   ]
+  },
+  "pearls": [
+   "Reassess persistent or changing symptoms at any visit; do not wait for a third consultation.",
+   "A diagnostic delay alone does not establish that an error occurred or that the outcome changed.",
+   "Offer open disclosure and an apology for the patient's experience; explain known facts and uncertainties without delaying care.",
+   "A referral or test is not closed until receipt, interpretation, action and patient communication have been confirmed.",
+   "Use the current tumour-specific Cancer Council Optimal Care Pathway and verify local access arrangements."
+  ],
+  "ageSexVariants": []
+ }
 }

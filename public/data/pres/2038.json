@@ -442,6 +442,26 @@
   {
    "group": "Language and access needs",
    "advice": "Use a professional interpreter, culturally safe communication and a realistic follow-up plan; check transport and financial barriers."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "A fever of 38°C or higher in an infant under 3 months requires urgent hospital assessment. Obtain travel, maternal and exposure histories from caregivers, and consider malaria if exposure was possible."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer confidential time to discuss travel exposures, including sexual contacts and substance use, without assuming parents know all details. Assess capacity to consent and explain any limits to confidentiality."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care and, if wanted, involvement of an Aboriginal and Torres Strait Islander health worker or trusted support person. Ask about overseas travel and exposures without assumptions, and plan follow-up around access to care."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about the person's usual communication, baseline function and preferred supports, as changes may help identify deterioration. Make information and follow-up accessible, and seek the person's consent directly wherever possible."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Take a confidential, non-judgmental sexual and exposure history without assumptions about partners or practices. Where relevant, discuss consented testing for acute HIV and other sexually transmitted infections as possible causes of fever."
   }
  ],
  "patientEducation": [
@@ -780,6 +800,410 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Malaria",
+   "clue": "Malaria can deteriorate rapidly in pregnancy; arrange urgent hospital assessment and involve obstetrics and infectious diseases.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Infant",
+   "ddx": "Meningococcal disease, Malaria",
+   "clue": "Fever of 38°C or higher in an infant under 3 months requires urgent hospital assessment; obtain caregiver travel and maternal exposure history.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller",
+   "ddx": "Malaria, Dengue, Enteric fever, Rickettsiosis, Leptospirosis, Acute schistosomiasis, Viral haemorrhagic fever",
+   "clue": "Record every destination, stopover, exposure and date; arrange same-day malaria testing after plausible exposure.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Occupation or activity: freshwater swimming or flood exposure",
+   "ddx": "Leptospirosis, Acute schistosomiasis",
+   "clue": "Ask where and when contact occurred; calf pain and red eyes suggest leptospirosis, while later eosinophilia supports acute schistosomiasis.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Where did you travel, including stopovers, and when did you return?",
+    "answers": [
+     {
+      "answer": "Malaria-endemic area, even briefly",
+      "pointsTo": "Malaria",
+      "why": "Arrange same-day testing even if prophylaxis was taken."
+     },
+     {
+      "answer": "Relevant outbreak area with contact with a case or body fluids",
+      "pointsTo": "Viral haemorrhagic fever",
+      "why": "Isolate and urgently discuss exposure and timing with public health."
+     }
+    ]
+   },
+   {
+    "q": "What symptoms or exposures accompanied the fever?",
+    "answers": [
+     {
+      "answer": "Retro-orbital pain, myalgia, rash or bleeding",
+      "pointsTo": "Dengue",
+      "why": "Assess for warning signs, particularly as fever settles."
+     },
+     {
+      "answer": "Tick or mite exposure with a dark scab",
+      "pointsTo": "Rickettsiosis",
+      "why": "An eschar is a useful clue in a compatible setting."
+     },
+     {
+      "answer": "Floodwater or animal urine exposure with calf pain and red eyes",
+      "pointsTo": "Leptospirosis",
+      "why": "Check for renal and liver involvement."
+     },
+     {
+      "answer": "Unilateral leg swelling or pleuritic chest pain after prolonged travel",
+      "pointsTo": "Pulmonary embolism",
+      "why": "Requires urgent assessment."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Itinerary",
+    "q": "Which countries, regions, rural areas and stopovers did you visit, and on what dates?",
+    "why": "Maps geographically plausible exposures, including brief malaria exposure."
+   },
+   {
+    "area": "Timing",
+    "q": "When did you leave, return and first develop fever? Has it been continuous or intermittent?",
+    "why": "Relates onset to exposure and incubation; malaria can present months later."
+   },
+   {
+    "area": "Fever character",
+    "q": "Was the temperature measured? Have you had rigors, sweats or episodes as the fever settles?",
+    "why": "Describes the course without assuming a cyclical fever is required for malaria."
+   },
+   {
+    "area": "Severity",
+    "q": "Are you faint, confused, breathless, very weak, passing less urine or unable to drink?",
+    "why": "Identifies possible shock, organ dysfunction or dehydration."
+   },
+   {
+    "area": "Neurological",
+    "q": "Have you had severe headache, neck stiffness, confusion or a seizure?",
+    "why": "Flags meningitis or severe malaria."
+   },
+   {
+    "area": "Dengue clues",
+    "q": "Any pain behind the eyes, severe muscle or joint pain, rash, bleeding, abdominal pain or persistent vomiting?",
+    "why": "Identifies dengue and its warning signs."
+   },
+   {
+    "area": "Focal symptoms",
+    "q": "Any cough, chest pain, breathlessness, diarrhoea, constipation, abdominal pain, dysuria or loin pain?",
+    "why": "Identifies respiratory, enteric or urinary sources."
+   },
+   {
+    "area": "Bites and skin",
+    "q": "Were you bitten by mosquitoes, ticks, fleas or mites? Have you noticed a rash or dark scab?",
+    "why": "Prioritises vector-borne infections and examination for an eschar."
+   },
+   {
+    "area": "Water and animals",
+    "q": "Did you swim in freshwater, encounter floods or wet soil, or have contact with animals or their urine?",
+    "why": "Helps identify leptospirosis and acute schistosomiasis exposure."
+   },
+   {
+    "area": "Food and living conditions",
+    "q": "What food and drinking water did you use, and were sanitation, crowding or sick companions concerns?",
+    "why": "Assesses enteric exposure and shared infection."
+   },
+   {
+    "area": "High-consequence exposure",
+    "q": "Did you have contact with a known outbreak case, body fluids, an affected healthcare facility or ill animals?",
+    "why": "May require immediate isolation and public-health advice."
+   },
+   {
+    "area": "Medicines and prevention",
+    "q": "Which vaccines, malaria tablets, antibiotics and other medicines did you take, start or stop, and were any prophylaxis doses missed?",
+    "why": "Assesses prevention, prior treatment and possible drug fever; prophylaxis does not exclude malaria."
+   },
+   {
+    "area": "Private exposures",
+    "q": "With your permission, were there sexual contacts, injecting, tattoos or medical procedures during travel?",
+    "why": "Guides confidential testing for blood-borne and sexually transmitted infections."
+   },
+   {
+    "area": "Host factors and access",
+    "q": "Could you be pregnant, are you immunosuppressed or without a spleen, and can you return promptly for tests and review?",
+    "why": "Changes the threshold for hospital assessment and determines whether follow-up is safe."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Urgent thick and thin malaria films and rapid antigen test where available",
+    "why": "Fever after plausible malaria exposure requires same-day exclusion.",
+    "positive": "Parasites on film; report species and parasitaemia urgently.",
+    "changes": "Positive results require urgent infectious diseases advice and treatment; if suspicion persists after negative testing, repeat films at 12–24-hour intervals until three sets are examined."
+   },
+   {
+    "test": "FBC, renal and liver function",
+    "why": "Assesses cytopenias and organ involvement.",
+    "positive": "Thrombocytopenia, anaemia, raised creatinine, bilirubin or transaminases; findings are not specific.",
+    "changes": "Organ dysfunction or worsening counts can prompt ED referral and serial monitoring."
+   },
+   {
+    "test": "Blood cultures",
+    "why": "Detects enteric fever or other bacteraemia; collect before antibiotics if this does not delay urgent treatment.",
+    "positive": "Salmonella Typhi or Paratyphi growth supports enteric fever.",
+    "changes": "Guides susceptibility-based antibiotics and public-health action."
+   },
+   {
+    "test": "Dengue PCR or NS1 early; serology later as advised by the laboratory",
+    "why": "Test choice depends on the day of illness.",
+    "positive": "Dengue RNA or NS1 detected, or supportive serology interpreted with timing and cross-reactivity.",
+    "changes": "Supports dengue-specific fluid monitoring, avoidance of NSAIDs and notification; an early negative test may not exclude infection."
+   },
+   {
+    "test": "Targeted respiratory PCR and chest X-ray",
+    "why": "Investigates a compatible respiratory syndrome.",
+    "positive": "Respiratory viral RNA detected or focal consolidation on chest X-ray.",
+    "changes": "Guides isolation, pneumonia treatment and disposition."
+   },
+   {
+    "test": "High-consequence pathogen testing",
+    "why": "A compatible outbreak exposure requires a controlled diagnostic pathway.",
+    "positive": "Pathogen RNA detected by an authorised laboratory.",
+    "changes": "Isolate and contact public health and the receiving service first; collect and transport specimens only under their instructions."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Malaria",
+    "features": "Fever after endemic-area exposure, sometimes with rigors; vivax or ovale may present months later.",
+    "discriminator": "Exposure remains relevant despite completed prophylaxis.",
+    "tests": "Urgent thick and thin films and rapid antigen test where available; repeat films if suspicion persists.",
+    "expected": "Parasites on film, with species and parasitaemia reported.",
+    "management": "Same-day specialist-directed treatment. Severe malaria requires hospital IV artesunate; for patients at least 20 kg, 2.4 mg/kg at 0, 12 and 24 hours, then daily.",
+    "disposition": "Same-day testing and review; ED if severely ill or urgent testing and review cannot be guaranteed. Discuss positive tests urgently with infectious diseases."
+   },
+   {
+    "tier": "common",
+    "condition": "Dengue",
+    "features": "Fever, severe myalgia, retro-orbital headache and sometimes rash after mosquito exposure.",
+    "discriminator": "Abdominal pain, persistent vomiting or bleeding as fever settles may indicate progression.",
+    "tests": "Dengue PCR or NS1 early; later serology as advised; serial FBC and haematocrit when indicated.",
+    "expected": "Dengue RNA or NS1 detected; falling platelets with rising haematocrit can suggest plasma leakage.",
+    "management": "Careful oral or IV fluids according to severity; adult paracetamol 500 mg–1 g orally every 4–6 hours, maximum 4 g/day. Avoid aspirin and NSAIDs.",
+    "disposition": "ED for warning signs, bleeding or inability to drink; otherwise arrange clinical review and results follow-up within 24 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Community-acquired pneumonia",
+    "features": "Fever with cough, breathlessness, pleuritic pain or focal chest signs.",
+    "discriminator": "Focal respiratory findings support a pulmonary source.",
+    "tests": "Chest X-ray and respiratory pathogen testing when indicated.",
+    "expected": "Focal consolidation on chest X-ray in bacterial pneumonia.",
+    "management": "For suitable low-severity adult outpatient bacterial pneumonia, amoxicillin 1 g orally every 8 hours for 5 days; adjust for allergy and clinical circumstances.",
+    "disposition": "ED for hypoxia, respiratory distress or instability; otherwise GP review within 24–48 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Enteric fever",
+    "features": "Prolonged fever, headache and abdominal discomfort, with diarrhoea or constipation after food or water exposure.",
+    "discriminator": "Compatible endemic exposure with systemic illness; gastrointestinal symptoms may be subtle.",
+    "tests": "Blood cultures before antibiotics if this does not delay urgent treatment.",
+    "expected": "Salmonella Typhi or Paratyphi growth, with susceptibility results.",
+    "management": "Arrange specialist-guided antibiotics based on severity, travel and resistance; do not assume fluoroquinolone susceptibility.",
+    "disposition": "Same-day ED or infectious diseases discussion; ED immediately for severe illness, bleeding or peritonism. Notify public health as required."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Chikungunya",
+    "features": "Acute fever, rash and prominent joint pain after mosquito exposure.",
+    "discriminator": "Severe, often bilateral joint pain may persist after the fever.",
+    "tests": "Chikungunya PCR early or serology later, according to illness timing and laboratory advice.",
+    "expected": "Chikungunya RNA detected or supportive serology.",
+    "management": "Fluids and adult paracetamol 500 mg–1 g orally every 4–6 hours, maximum 4 g/day; avoid NSAIDs until dengue is excluded.",
+    "disposition": "GP review within 24–48 hours for results and hydration; earlier assessment for deterioration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Rickettsiosis",
+    "features": "Fever and headache after tick, flea or mite exposure, sometimes with rash.",
+    "discriminator": "An eschar at a bite site is a useful clue but may be absent.",
+    "tests": "Eschar PCR if present or paired serology as advised.",
+    "expected": "Rickettsial DNA detected or a diagnostic rise in antibody titre.",
+    "management": "If clinically suspected, discuss early treatment rather than waiting for confirmation; adult doxycycline 100 mg orally twice daily, with duration guided by diagnosis and specialist advice.",
+    "disposition": "Same-day assessment and specialist discussion if significant systemic illness; ED for organ dysfunction."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Leptospirosis",
+    "features": "Fever with severe myalgia after floodwater, freshwater or animal urine exposure.",
+    "discriminator": "Calf tenderness and conjunctival suffusion, sometimes followed by jaundice or renal dysfunction.",
+    "tests": "Leptospira PCR or serology according to illness timing; renal and liver function.",
+    "expected": "Leptospira DNA detected or supportive serology; creatinine and bilirubin may be elevated.",
+    "management": "Arrange prompt antibiotics with specialist advice, guided by severity and organ function; provide hydration.",
+    "disposition": "Same-day review and results plan; ED for jaundice, reduced urine, bleeding or other organ dysfunction."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Acute schistosomiasis",
+    "features": "Fever after freshwater exposure in an endemic area, sometimes with cough, rash or diarrhoea.",
+    "discriminator": "Freshwater contact weeks before illness with eosinophilia is a helpful clue.",
+    "tests": "FBC and schistosomiasis serology; stool or urine microscopy as advised by infectious diseases.",
+    "expected": "Eosinophilia or positive serology; eggs may not yet be detectable early.",
+    "management": "Seek infectious diseases advice on timing and choice of antiparasitic treatment.",
+    "disposition": "Prompt infectious diseases referral; ED for severe systemic illness or neurological symptoms."
+   },
+   {
+    "tier": "rare",
+    "condition": "Viral haemorrhagic fever",
+    "features": "Fever after a compatible outbreak or case exposure; bleeding may be absent early.",
+    "discriminator": "Contact with a case, body fluids or affected healthcare setting within the relevant incubation period.",
+    "tests": "Pathogen-specific testing only under public-health and receiving-laboratory instructions.",
+    "expected": "Pathogen RNA detected by an authorised laboratory.",
+    "management": "Isolate immediately, use instructed precautions and contact public health and infectious diseases; do not routinely collect or dispatch specimens.",
+    "disposition": "Urgent coordinated transfer to a designated service; notify ambulance and receiving service before transfer."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Meningococcal disease",
+    "features": "Rapidly progressive fever with severe headache, meningism, shock or petechial/purpuric rash.",
+    "discriminator": "A rapidly evolving non-blanching rash or shock is particularly concerning; rash may initially be absent.",
+    "tests": "Blood cultures and meningococcal PCR; hospital-directed lumbar puncture only when safe.",
+    "expected": "Neisseria meningitidis detected in blood or cerebrospinal fluid.",
+    "management": "Call 000; give urgent parenteral antibiotics under the local emergency pathway without delaying transfer. Adult ceftriaxone 2 g IV is a possible initial dose.",
+    "disposition": "Immediate ambulance transfer to ED; urgent public-health notification and contact management."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Pulmonary embolism",
+    "features": "Dyspnoea, pleuritic chest pain, syncope or unilateral leg swelling after prolonged travel.",
+    "discriminator": "Pleuritic symptoms or unilateral leg swelling may suggest venous thromboembolism rather than an infectious cause of fever.",
+    "tests": "Clinical probability assessment followed by D-dimer or CT pulmonary angiography as appropriate.",
+    "expected": "Pulmonary arterial filling defect on CT pulmonary angiography.",
+    "management": "Arrange urgent assessment; anticoagulation is guided by clinical probability, bleeding risk and the receiving service.",
+    "disposition": "Immediate ED assessment; call 000 for collapse, severe breathlessness or instability."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Drug fever",
+    "features": "Fever temporally associated with a newly started medicine, including an antibiotic or antimalarial.",
+    "discriminator": "Fever resolves after withdrawal of the responsible medicine, once serious infection has been assessed.",
+    "tests": "No single diagnostic test; review medicine timing and investigate plausible infections.",
+    "expected": "Resolution after withdrawal supports the diagnosis but is not specific.",
+    "management": "Review and, where safe, stop the suspected medicine with prescribing advice; do not attribute fever to medication before assessing serious infection.",
+    "disposition": "Same-day review if unwell or malaria exposure is plausible; otherwise reassess within 24 hours and escalate for deterioration."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "paracetamol",
+    "dose": "Adult: 500 mg–1 g; maximum 4 g/day",
+    "route": "oral",
+    "frequency": "every 4–6 hours as needed",
+    "duration": "short term while fever or pain persists",
+    "adverse": "Hepatotoxicity in overdose.",
+    "contraindications": "Hypersensitivity; use caution and consider a lower maximum with liver disease, low body weight, malnutrition or heavy alcohol use.",
+    "monitoring": "Total daily dose, including combination products.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "doxycycline",
+    "dose": "Adult: 100 mg",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "Diagnosis-dependent; seek specialist advice.",
+    "adverse": "Nausea, photosensitivity and oesophageal irritation.",
+    "contraindications": "Hypersensitivity; pregnancy and young children require individual risk–benefit assessment.",
+    "monitoring": "Clinical response and tolerance; take with water and remain upright.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "ceftriaxone",
+    "dose": "Adult: 2 g as a possible initial dose for suspected meningococcal disease under the local emergency pathway",
+    "route": "IV",
+    "frequency": "initial dose; subsequent regimen hospital-directed",
+    "duration": "Hospital-directed.",
+    "adverse": "Allergy, diarrhoea and biliary complications.",
+    "contraindications": "Serious cephalosporin allergy; neonatal restrictions apply.",
+    "monitoring": "Allergy, clinical response and culture results.",
+    "source": "Therapeutic Guidelines: Sepsis"
+   },
+   {
+    "drug": "artesunate",
+    "dose": "At least 20 kg: 2.4 mg/kg; under 20 kg: 3 mg/kg",
+    "route": "IV",
+    "frequency": "at 0, 12 and 24 hours, then daily",
+    "duration": "Until oral therapy is possible, followed by a complete effective oral regimen.",
+    "adverse": "Delayed haemolysis, anaemia, liver enzyme abnormalities and hypersensitivity.",
+    "contraindications": "Known serious hypersensitivity; do not delay life-saving treatment without specialist advice.",
+    "monitoring": "Parasitaemia, glucose, FBC, renal and liver function; monitor for delayed haemolysis for at least 4 weeks.",
+    "source": "Therapeutic Guidelines: Malaria"
+   },
+   {
+    "drug": "amoxicillin",
+    "dose": "Adult: 1 g",
+    "route": "oral",
+    "frequency": "every 8 hours",
+    "duration": "5 days for suitable low-severity outpatient community-acquired pneumonia",
+    "adverse": "Rash, diarrhoea and hypersensitivity.",
+    "contraindications": "Serious penicillin hypersensitivity.",
+    "monitoring": "Clinical response and allergy; reassess if worsening.",
+    "source": "Therapeutic Guidelines: Antibiotic"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, confusion, seizure, severe breathlessness, uncontrolled bleeding or rapid deterioration.",
+    "Attend ED immediately for severe abdominal pain, persistent vomiting, fainting, inability to drink or markedly reduced urine.",
+    "For a compatible high-consequence exposure, isolate and telephone public health and the receiving service before transfer."
+   ],
+   "amber": [
+    "If fever persists, obtain clinical reassessment within 24 hours, sooner if worsening; a first negative malaria test may need repeating.",
+    "If the promised urgent malaria result or callback has not occurred the same day, contact the practice or attend ED."
+   ],
+   "green": [
+    "Drink regularly if able, use paracetamol within the recommended dose and avoid NSAIDs until dengue is excluded.",
+    "Use mosquito repellent and screens while a mosquito-borne infection is possible; keep the written results and review plan."
+   ]
+  },
+  "pearls": [
+   "Malaria prophylaxis and travel vaccines reduce risk but do not exclude infection.",
+   "A negative rapid malaria test alone does not exclude malaria; repeat films when suspicion persists.",
+   "Dengue may deteriorate as fever settles, so reassess warning signs and hydration.",
+   "Document who will check each result and contact the patient; notify relevant infections under local requirements."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Malaria",
+    "clue": "Malaria can deteriorate rapidly in pregnancy; arrange urgent hospital assessment and involve obstetrics and infectious diseases."
+   },
+   {
+    "variant": "Infant",
+    "ddx": "Meningococcal disease, Malaria",
+    "clue": "Fever of 38°C or higher in an infant under 3 months requires urgent hospital assessment; obtain caregiver travel and maternal exposure history."
+   },
+   {
+    "variant": "Returned traveller",
+    "ddx": "Malaria, Dengue, Enteric fever, Rickettsiosis, Leptospirosis, Acute schistosomiasis, Viral haemorrhagic fever",
+    "clue": "Record every destination, stopover, exposure and date; arrange same-day malaria testing after plausible exposure."
+   },
+   {
+    "variant": "Occupation or activity: freshwater swimming or flood exposure",
+    "ddx": "Leptospirosis, Acute schistosomiasis",
+    "clue": "Ask where and when contact occurred; calf pain and red eyes suggest leptospirosis, while later eosinophilia supports acute schistosomiasis."
+   }
+  ]
+ }
 }

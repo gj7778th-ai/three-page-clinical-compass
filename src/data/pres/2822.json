@@ -322,6 +322,18 @@
   {
    "group": "Disability, language or communication needs",
    "advice": "Provide accessible information, supported decision-making and a qualified interpreter as needed; verify understanding without assuming reduced capacity."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Listen to parents’ or carers’ concerns and review the infant’s history and examination; seek paediatric input when needed. Do not delay urgent assessment of an unwell infant while arranging a second opinion."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Discuss telehealth or visiting specialist options and potential travel costs or delays. With consent, share relevant records and agree on local follow-up while the opinion is pending."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask whether previous experiences of discrimination or assumptions have affected confidence in the diagnosis. Use the person’s chosen name and pronouns, and agree on what sensitive information will be shared with the second-opinion clinician."
   }
  ],
  "patientEducation": [
@@ -596,6 +608,319 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What question would you like the second opinion to answer?",
+    "answers": [
+     {
+      "answer": "Whether the diagnosis is correct",
+      "pointsTo": "Independent diagnostic reassessment",
+      "why": "Clarifies the evidence and alternatives to review."
+     },
+     {
+      "answer": "Whether the proposed treatment is right for me",
+      "pointsTo": "Treatment decision and informed consent",
+      "why": "The decision may be time-sensitive even if the diagnosis is accepted."
+     }
+    ]
+   },
+   {
+    "q": "Has anything changed since the original assessment?",
+    "answers": [
+     {
+      "answer": "Symptoms or function are rapidly worsening",
+      "pointsTo": "Urgent reassessment",
+      "why": "A routine second opinion must not delay emergency care."
+     },
+     {
+      "answer": "The expected response to treatment has not occurred",
+      "pointsTo": "Reassessment of diagnosis and treatment",
+      "why": "Check adherence, treatment effects and competing explanations."
+     }
+    ]
+   },
+   {
+    "q": "Have all results and referrals been followed up?",
+    "answers": [
+     {
+      "answer": "A result or referral is outstanding",
+      "pointsTo": "Result and referral tracking",
+      "why": "Assign a clinician to check it and communicate the outcome."
+     },
+     {
+      "answer": "I was told tests were normal but remain concerned",
+      "pointsTo": "Review of original reports and test limitations",
+      "why": "A normal result does not exclude every condition."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What diagnosis have you been given, and what would you most like a second opinion to clarify?",
+    "why": "Defines the patient's question."
+   },
+   {
+    "area": "Understanding",
+    "q": "What were you told supports the diagnosis, and how certain did the clinician say it was?",
+    "why": "Separates established findings from assumptions."
+   },
+   {
+    "area": "Concerns",
+    "q": "What does not fit your experience, or what worries you most about the diagnosis?",
+    "why": "Identifies discordant evidence and unmet concerns."
+   },
+   {
+    "area": "Timeline",
+    "q": "When did the problem begin, when was the diagnosis suggested, and how has it changed since?",
+    "why": "Reconstructs the course independently."
+   },
+   {
+    "area": "Current problem",
+    "q": "What symptoms or changes are present now, where are they, and are they constant or episodic?",
+    "why": "Guides a focused reassessment."
+   },
+   {
+    "area": "Triggers and response",
+    "q": "What makes the problem better or worse, including activity, medicines and previous treatment?",
+    "why": "Identifies useful discriminators and possible treatment effects."
+   },
+   {
+    "area": "Associated features",
+    "q": "What other changes have occurred, such as fever, weight change, bleeding or symptoms in another body system?",
+    "why": "Directs the review towards relevant alternatives."
+   },
+   {
+    "area": "Urgency",
+    "q": "Is anything new or rapidly worsening, such as severe chest pain, breathlessness, collapse, weakness, confusion or bleeding?",
+    "why": "Identifies a need for emergency assessment."
+   },
+   {
+    "area": "Function",
+    "q": "How has the problem affected sleep, daily activities, work and your ability to manage at home?",
+    "why": "Establishes impact and progression."
+   },
+   {
+    "area": "Investigations",
+    "q": "Which tests were done and when, what results were explained, and are any results still outstanding?",
+    "why": "Identifies missing evidence and follow-up gaps."
+   },
+   {
+    "area": "Treatment",
+    "q": "What prescribed, non-prescribed or complementary medicines have you taken, and did symptoms change after starting, changing or stopping any?",
+    "why": "Identifies adverse effects, interactions and withdrawal."
+   },
+   {
+    "area": "Prior opinions",
+    "q": "What have the clinicians agreed or disagreed about, and is there a treatment decision or deadline approaching?",
+    "why": "Defines the disputed decision and its urgency."
+   },
+   {
+    "area": "Context and exposures",
+    "q": "Is there a relevant family history, travel, work or other exposure you think has not been considered?",
+    "why": "May identify an overlooked cause when relevant to the actual problem."
+   },
+   {
+    "area": "Safety and support",
+    "q": "In private, is distress affecting your safety, or is anyone pressuring your healthcare decisions?",
+    "why": "Identifies immediate safety concerns and support needs."
+   },
+   {
+    "area": "Records and access",
+    "q": "May we obtain your original reports and contact previous clinicians, and what cost, travel, language or other barriers might affect the plan?",
+    "why": "Supports consent, coordination and realistic follow-up."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Original reports, images and specialist correspondence",
+    "why": "Check the evidence, dates, test limitations and whether abnormal findings were acted on.",
+    "positive": "A finding that supports or contradicts the stated diagnosis, or an unreviewed actionable result.",
+    "changes": "Directs targeted reassessment and assigns responsibility for outstanding results."
+   },
+   {
+    "test": "Targeted repeat or confirmatory test",
+    "why": "Consider when a result is discordant, borderline, outdated or technically limited and confirmation would change a decision.",
+    "positive": "A reproducible abnormality or a condition-specific confirmatory finding.",
+    "changes": "May support, revise or refute the working diagnosis; interpretation depends on the test and timing."
+   },
+   {
+    "test": "ECG and serial troponin when acute coronary syndrome is suspected",
+    "why": "Assess a time-critical cardiac cause of compatible symptoms.",
+    "positive": "New ischaemic ECG changes and/or a rise or fall in troponin consistent with myocardial injury.",
+    "changes": "Requires emergency assessment and management; an initial normal result does not exclude acute coronary syndrome."
+   },
+   {
+    "test": "TSH and free T4 when hypothyroidism is clinically plausible",
+    "why": "Investigate compatible unexplained symptoms or findings.",
+    "positive": "Elevated TSH with low free T4 supports primary hypothyroidism.",
+    "changes": "Supports thyroid-specific treatment and monitoring in context."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "An established diagnosis with incomplete explanation or residual symptoms",
+    "features": "Some findings fit the established diagnosis, but a symptom or functional limitation remains unexplained.",
+    "discriminator": "Identify which specific findings the diagnosis does and does not explain.",
+    "tests": "Review original diagnostic evidence and condition-specific assessment.",
+    "expected": "Previously documented findings supporting the established diagnosis; residual symptoms may need separate evaluation.",
+    "management": "Optimise existing condition-specific care and assess the unexplained symptom rather than assuming treatment failure.",
+    "disposition": "GP review within 1–2 weeks if stable; refer to the relevant specialty if the residual problem remains unexplained."
+   },
+   {
+    "tier": "common",
+    "condition": "Diagnostic uncertainty due to early disease or limited information",
+    "features": "An evolving or non-specific problem without enough evidence for a firm diagnosis.",
+    "discriminator": "A short disease course or missing reports limits the certainty of the current conclusion.",
+    "tests": "Focused assessment and targeted tests determined by the actual symptoms.",
+    "expected": "No single expected finding; an initially non-diagnostic result may change as the condition evolves.",
+    "management": "Explain uncertainty, obtain missing information and agree on what change would trigger reassessment.",
+    "disposition": "GP review within 1–2 weeks if stable; sooner or ED according to deterioration."
+   },
+   {
+    "tier": "common",
+    "condition": "Coexisting condition alongside the original diagnosis",
+    "features": "A new symptom pattern or finding is not explained by the established condition.",
+    "discriminator": "The new finding has a separate onset or course from the original illness.",
+    "tests": "Focused examination and tests selected for the new finding.",
+    "expected": "A condition-specific finding independent of the original diagnosis; no universal positive test.",
+    "management": "Assess and treat the additional condition on its own evidence while continuing appropriate existing care.",
+    "disposition": "GP review within 1–2 weeks if stable; urgency depends on the new finding."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Incorrect initial diagnosis or diagnostic error",
+    "features": "Key findings or the subsequent course are inconsistent with the original diagnosis.",
+    "discriminator": "The original conclusion depended on an unsupported assumption or overlooked contradictory evidence.",
+    "tests": "Review original history, examination, reports and diagnostic criteria; investigate plausible alternatives selectively.",
+    "expected": "A discrepancy between the recorded evidence and the criteria or reasoning used for the initial diagnosis.",
+    "management": "Reassess independently, discuss uncertainty without blame and revise the plan with the patient.",
+    "disposition": "GP review within 1–2 weeks if stable; seek a relevant specialist opinion urgently if delay could cause harm."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "False or misinterpreted test result",
+    "features": "A result conflicts with the clinical picture, was obtained at an unsuitable time or has technical limitations.",
+    "discriminator": "The original report reveals a sample, timing, interpretation or identity issue.",
+    "tests": "Review the original report and, when appropriate, repeat or use a condition-specific confirmatory test.",
+    "expected": "A discordant repeat result, documented technical issue or confirmatory finding that changes interpretation.",
+    "management": "Correct the interpretation and any resulting treatment decision; avoid unnecessary duplicate testing.",
+    "disposition": "Assign a result owner and review date; act urgently on a critical or clinically significant result."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Functional neurological disorder",
+    "features": "Neurological symptoms with positive examination findings showing altered function.",
+    "discriminator": "For appropriate unilateral leg weakness, a positive Hoover sign shows improvement in hip extension with contralateral hip flexion.",
+    "tests": "Neurological examination for positive signs; targeted investigations only when indicated.",
+    "expected": "A reproducible positive functional sign consistent with the symptom pattern; normal tests alone do not establish the diagnosis.",
+    "management": "Explain the positive findings and diagnosis respectfully; offer rehabilitation and psychological support appropriate to the presentation.",
+    "disposition": "Refer to neurology when diagnostic confirmation is needed; GP follow-up within 1–2 weeks if stable."
+   },
+   {
+    "tier": "rare",
+    "condition": "Rare genetic disease",
+    "features": "An unexplained phenotype with a suggestive family history or characteristic pattern of findings.",
+    "discriminator": "A consistent phenotype or inheritance pattern makes a specific inherited disorder plausible.",
+    "tests": "Clinical genetics assessment and phenotype-directed genetic testing when indicated.",
+    "expected": "A pathogenic or likely pathogenic variant consistent with the phenotype and inheritance; testing may be non-diagnostic.",
+    "management": "Offer genetic counselling and condition-specific care if a diagnosis is established.",
+    "disposition": "Refer routinely to clinical genetics when plausible after appropriate initial assessment; urgency depends on the suspected disorder."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute coronary syndrome",
+    "features": "New severe or persistent chest pressure, possibly with sweating, nausea or breathlessness.",
+    "discriminator": "Symptoms suggest acute myocardial ischaemia rather than a stable diagnostic question.",
+    "tests": "ECG and serial troponin in emergency care.",
+    "expected": "Ischaemic ECG changes and/or a dynamic troponin rise or fall; initial tests can be normal.",
+    "management": "Call 000 for suspected acute coronary syndrome with severe or persistent symptoms; arrange emergency assessment without waiting for records.",
+    "disposition": "Emergency ambulance and ED."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Immediate suicide risk",
+    "features": "Current intent or a plan for self-harm, especially with access to means or inability to remain safe.",
+    "discriminator": "Immediate intent and inability to maintain safety require emergency action.",
+    "tests": "Clinical assessment of intent, plan, means and immediate safety; no routine investigation establishes risk.",
+    "expected": "Disclosure or assessment findings indicating imminent danger.",
+    "management": "Stay with the person, involve emergency services and support safe removal from immediate means where feasible.",
+    "disposition": "Call 000 for immediate danger when the person cannot be kept safe; emergency mental health assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medication adverse effect or withdrawal",
+    "features": "Symptoms begin or change after a medicine is started, altered or stopped.",
+    "discriminator": "The timing and known effect of the medicine fit the symptom pattern.",
+    "tests": "Medicine reconciliation and clinical assessment; targeted monitoring according to the medicine.",
+    "expected": "A compatible temporal relationship or medicine-specific abnormality; improvement after a supervised adjustment may support causation.",
+    "management": "Review necessity, interactions and alternatives; adjust or withdraw under supervision, avoiding abrupt cessation when tapering is required.",
+    "disposition": "GP review within 24 hours for a significant adverse effect; ED for severe or rapidly progressive reactions."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypothyroidism",
+    "features": "Fatigue, cold intolerance, constipation or dry skin developing over time.",
+    "discriminator": "Compatible symptoms with elevated TSH and low free T4 support primary hypothyroidism.",
+    "tests": "TSH and free T4.",
+    "expected": "Elevated TSH and low free T4 in primary hypothyroidism.",
+    "management": "Consider levothyroxine when indicated; an initial 25 micrograms orally once daily may be appropriate for an older adult or a person with cardiac disease, with individualised titration.",
+    "disposition": "GP follow-up of TSH after a dose change, generally in 6–8 weeks; seek earlier specialist advice for pregnancy or complex disease."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "New physical illness attributed to an existing mental health or functional diagnosis",
+    "features": "A new objective finding or a meaningful change from the previously established symptom pattern.",
+    "discriminator": "The new finding is not accounted for by the existing diagnosis or expected course.",
+    "tests": "Focused examination and investigations guided by the new finding.",
+    "expected": "A finding specific to the new illness; there is no universal positive test.",
+    "management": "Assess the new problem on its own merits while continuing appropriate support for the existing condition.",
+    "disposition": "Same-day assessment for serious or rapidly progressive changes; otherwise arrange a dated GP review."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "levothyroxine",
+    "dose": "25 micrograms initially may be appropriate for an older adult or a person with cardiac disease; individualise and titrate",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Long term when indicated; review response",
+    "adverse": "Excess replacement may cause palpitations, tremor and other hyperthyroid symptoms.",
+    "contraindications": "Assess cardiac disease and adrenal insufficiency before treatment; check current prescribing guidance.",
+    "monitoring": "TSH generally 6–8 weeks after starting or changing the dose, then periodically once stable.",
+    "source": "Australian Medicines Handbook; verify current patient-specific dosing."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe breathing difficulty, severe or persistent chest pain, sudden stroke symptoms, or immediate danger of self-harm when safety cannot be maintained.",
+    "Seek emergency assessment today for rapidly worsening symptoms, new confusion, severe bleeding or another serious new symptom."
+   ],
+   "amber": [
+    "Contact the GP within 24 hours for worsening symptoms, a significant medicine adverse effect or inability to follow the agreed plan.",
+    "Contact the practice within one business day if a result or referral acknowledgement has not arrived by the agreed date."
+   ],
+   "green": [
+    "For stable uncertainty, attend the agreed GP review, usually within 1–2 weeks.",
+    "Keep a symptom and treatment timeline and bring the current medicine list and relevant reports."
+   ]
+  },
+  "pearls": [
+   "A request for a second opinion is reasonable and does not itself imply the first diagnosis was wrong.",
+   "Communication mismatch, differing risk tolerance and anxiety or trauma-related distress can coexist with physical illness; clarify the patient's understanding without dismissing symptoms.",
+   "Consider atypical common disease, a rare treatment complication or more than one uncommon condition when the actual findings support them.",
+   "Check for an unreviewed critical result or missed referral, and assign a named clinician to each outstanding item.",
+   "No medicine is indicated solely for diagnostic uncertainty; the listed levothyroxine is relevant only if hypothyroidism is established and treatment is appropriate.",
+   "With consent, coordinate the second opinion and reconcile recommendations without delaying urgent care."
+  ],
+  "ageSexVariants": []
+ }
 }

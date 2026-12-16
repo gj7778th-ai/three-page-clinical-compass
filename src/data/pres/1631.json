@@ -352,6 +352,30 @@
   {
    "group": "Temporary Visa Holders",
    "advice": "Perpetrators frequently use visa cancellation threats as coercive control. Clarify that under the Australian Family Violence Provisions in migration law, victims of DV may be eligible for permanent residency independent of their sponsoring partner."
+  },
+  {
+   "group": "Children",
+   "advice": "A child may experience sexual violence in a dating relationship or forced marriage. Arrange urgent specialist paediatric sexual assault assessment and follow the mandatory reporting requirements in your jurisdiction."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess consent capacity and explain confidentiality and its limits, including any reporting obligations. Offer time-sensitive care where relevant, including HIV post-exposure prophylaxis within 72 hours and emergency contraception within 5 days."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified independent interpreter, not the partner or a family member, and ask about language and cultural preferences privately. Explain confidentiality and reporting choices, recognising that visa threats may be used to control the patient."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange access to a sexual assault service, forensic examination and time-sensitive treatment, using telehealth or transfer where needed. Discuss privacy risks in small communities and safe ways to contact the patient."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and offer supported decision-making without assuming lack of capacity. Speak with the patient privately, as a partner or carer may be the perpetrator, and obtain the patient's own consent wherever possible."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient's affirmed name and pronouns and ask about partners and sexual contact without assumptions. Tailor examination, STI testing and pregnancy risk assessment to anatomy and exposures, and offer an inclusive sexual assault service."
   }
  ],
  "patientEducation": [
@@ -714,5 +738,426 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy or postpartum",
+   "ddx": "Physical domestic violence with anogenital trauma, including severe pelvic floor laceration, Reproductive coercion",
+   "clue": "Abdominal trauma, pain or bleeding warrants urgent obstetric assessment; choose infection treatment compatible with pregnancy.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child or adolescent",
+   "ddx": "Intimate partner sexual assault, Chronic sexual coercion within coercive control",
+   "clue": "Assess capacity and immediate safety; arrange specialist paediatric or adolescent sexual assault care and apply local reporting law.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Are you safe here now, and is your partner able to monitor your phone or records?",
+    "answers": [
+     {
+      "answer": "Immediate threat or partner nearby",
+      "pointsTo": "Immediate safety risk",
+      "why": "Offer a private room and call 000 if there is imminent danger."
+     },
+     {
+      "answer": "Phone or records may be monitored",
+      "pointsTo": "Digital surveillance",
+      "why": "Agree on a safe way to communicate and check record-sharing settings together."
+     }
+    ]
+   },
+   {
+    "q": "When did the most recent assault occur, and what contact happened?",
+    "answers": [
+     {
+      "answer": "Within 72 hours with a significant HIV exposure",
+      "pointsTo": "HIV post-exposure prophylaxis",
+      "why": "Start PEP as soon as possible after risk assessment; do not wait for test results."
+     },
+     {
+      "answer": "Pregnancy risk within 5 days",
+      "pointsTo": "Emergency contraception",
+      "why": "Offer an appropriate oral method or urgent copper IUD assessment."
+     }
+    ]
+   },
+   {
+    "q": "Did anyone put pressure on your neck or stop you breathing?",
+    "answers": [
+     {
+      "answer": "Yes, especially with voice change, swallowing difficulty, loss of consciousness or weakness",
+      "pointsTo": "Non-fatal strangulation",
+      "why": "Airway or vascular injury can occur without visible marks; urgent ED assessment is needed."
+     }
+    ]
+   },
+   {
+    "q": "Are you having heavy bleeding, severe pelvic or rectal pain, or trouble passing urine?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Significant anogenital injury",
+      "why": "Requires urgent assessment for bleeding, deep injury or urinary retention."
+     }
+    ]
+   },
+   {
+    "q": "Would you like to discuss an examination or forensic evidence collection?",
+    "answers": [
+     {
+      "answer": "Yes or unsure",
+      "pointsTo": "Specialist sexual assault service",
+      "why": "Time-sensitive options vary by exposure and jurisdiction; washing does not exclude examination."
+     },
+     {
+      "answer": "No",
+      "pointsTo": "Patient-directed medical care",
+      "why": "Treatment and support remain available without a forensic examination or police report."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Urine or serum pregnancy test",
+    "why": "Assess existing pregnancy when conception is possible; a test may be negative after a recent exposure.",
+    "positive": "Positive hCG indicates pregnancy but cannot establish conception from a recent assault.",
+    "changes": "Offer pregnancy options and assess for ectopic pregnancy if pain or bleeding; a negative result does not remove the need for emergency contraception."
+   },
+   {
+    "test": "Chlamydia and gonorrhoea NAAT at exposed genital, rectal or pharyngeal sites",
+    "why": "Identify infection and guide treatment, with patient consent.",
+    "positive": "Organism-specific NAAT detected at a sampled site.",
+    "changes": "Treat according to Australian STI guidelines and arrange follow-up; an early negative test may need repeating."
+   },
+   {
+    "test": "Baseline HIV, hepatitis B, hepatitis C and syphilis serology",
+    "why": "Establish baseline infection and hepatitis B immunity; do not delay indicated PEP.",
+    "positive": "Reactive pathogen-specific test or hepatitis B surface antibody at a protective level.",
+    "changes": "Confirm reactive results and arrange treatment; tailor hepatitis B vaccination and immunoglobulin to exposure and immune status."
+   },
+   {
+    "test": "Renal function and liver tests when HIV PEP is indicated",
+    "why": "Guide safe selection and monitoring of antiretrovirals.",
+    "positive": "Reduced eGFR or elevated liver enzymes.",
+    "changes": "Seek specialist advice on regimen or monitoring; start PEP promptly where indicated."
+   },
+   {
+    "test": "CT angiography of neck vessels when clinically indicated after strangulation",
+    "why": "Assess for vascular injury in a patient with concerning features.",
+    "positive": "Arterial dissection, occlusion or pseudoaneurysm.",
+    "changes": "Urgent stroke and vascular specialist management; imaging decisions belong in the emergency assessment."
+   },
+   {
+    "test": "Specialist forensic examination and toxicology, if chosen",
+    "why": "Document findings and collect time-sensitive evidence; samples and windows depend on the circumstances.",
+    "positive": "Injury documentation, biological material or a relevant substance detected.",
+    "changes": "May support a patient's forensic choices; neither a negative result nor absence of injury excludes assault."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Intimate partner sexual assault",
+    "features": "Sexual contact without freely given consent, including penetration or contact under force or fear.",
+    "discriminator": "The patient's account establishes the clinical concern; visible injury is not required.",
+    "tests": "Clinical diagnosis – no routine investigations required; offer exposure-specific pregnancy and STI testing and forensic options.",
+    "expected": "Tests may identify pregnancy, infection or injury, but can all be normal.",
+    "management": "Validate the disclosure; offer time-sensitive HIV PEP, emergency contraception and hepatitis B prophylaxis according to exposure and informed choice.",
+    "disposition": "Offer same-day sexual assault service contact; arrange GP safety review within 24–48 hours by an agreed safe method."
+   },
+   {
+    "tier": "common",
+    "condition": "Chronic sexual coercion within coercive control",
+    "features": "Repeated sexual compliance because of threats, fear, dependency or punishment.",
+    "discriminator": "A pattern of restricted choice rather than a single isolated encounter.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Disclosure of a recurring pattern of pressure or threats.",
+    "management": "Validate, assess immediate safety and co-design a plan; offer specialist family violence advocacy without pressuring the patient to leave.",
+    "disposition": "GP review within 24–48 hours if safe; urgent crisis service or 000 for immediate danger."
+   },
+   {
+    "tier": "common",
+    "condition": "Reproductive coercion",
+    "features": "Contraceptive sabotage, forced conception or pressure about continuing or ending a pregnancy.",
+    "discriminator": "Partner controls contraception or pregnancy decisions.",
+    "tests": "Pregnancy test if pregnancy is possible.",
+    "expected": "Positive hCG indicates pregnancy; a negative test may be too early after recent intercourse.",
+    "management": "Offer emergency contraception when indicated and discuss contraception privately, including benefits, detectability and risks of discovery; use standard insertion techniques.",
+    "disposition": "Arrange prompt contraception or pregnancy-options care; GP review within 1–2 weeks or sooner for safety concerns."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Non-fatal strangulation or suffocation",
+    "features": "Neck pressure or blocked breathing, with possible hoarseness, dysphagia, neck pain, amnesia or loss of consciousness.",
+    "discriminator": "A normal neck examination does not exclude serious injury.",
+    "tests": "Clinical assessment of airway, voice, swallowing and neurological function; ED-directed CT angiography when indicated.",
+    "expected": "Possible airway swelling or vascular injury; imaging and external examination may be normal.",
+    "management": "Call 000 for airway compromise or neurological deficit; avoid delaying transfer for imaging.",
+    "disposition": "Urgent same-day ED assessment for concerning symptoms or significant strangulation history; reassess safety."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Physical domestic violence with anogenital trauma, including severe pelvic floor laceration",
+    "features": "Anogenital pain, bleeding, difficulty voiding or deep laceration after physical assault.",
+    "discriminator": "Heavy bleeding, peritonism, urinary retention or suspected penetrating injury suggests major trauma.",
+    "tests": "Consented examination and haemodynamic assessment; ED-directed blood tests and imaging when indicated.",
+    "expected": "A laceration, active bleeding or evidence of deeper injury may be identified.",
+    "management": "Control external bleeding, provide resuscitation as needed and arrange urgent surgical or gynaecological assessment.",
+    "disposition": "ED immediately for major bleeding, severe pain or suspected deep injury; otherwise prompt specialist assessment and GP review within 24–48 hours."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Drug- or alcohol-facilitated sexual assault",
+    "features": "Unexpected sedation, confusion or memory gaps disproportionate to known substance use.",
+    "discriminator": "Rapid unexplained impairment or amnesia around the event.",
+    "tests": "Clinical assessment; offer urgent specialist forensic urine or blood toxicology with consent.",
+    "expected": "A relevant substance may be detected; a negative result does not exclude exposure.",
+    "management": "Treat intoxication supportively and arrange prompt forensic advice; collection should not delay emergency care.",
+    "disposition": "ED for reduced consciousness or other acute toxicity; otherwise same-day sexual assault service referral."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Acute post-traumatic stress reaction or acute dissociative disorder",
+    "features": "Intrusive memories, hyperarousal, emotional numbing or dissociation after assault.",
+    "discriminator": "Symptoms arise in relation to the traumatic event; assess functioning and suicidal thoughts without assuming a diagnosis.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Trauma-related symptoms on a sensitive mental health assessment.",
+    "management": "Provide psychological first aid, grounding and choice; avoid compulsory retelling and offer trauma-informed support.",
+    "disposition": "Review within 1 week or sooner if deteriorating; ED or 000 for imminent suicide risk."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Stalking and post-separation sexual violation",
+    "features": "Unwanted surveillance, repeated contact or sexual violation following separation.",
+    "discriminator": "Persistent monitoring or threats despite attempts to end contact.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Patient describes unwanted surveillance or repeated contact.",
+    "management": "Discuss safe communication, specialist advocacy and legal options; do not contact the partner without the patient's agreement.",
+    "disposition": "Urgent family violence service referral; call 000 for immediate threat and arrange a safe GP check within 24–48 hours."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Sexually transmitted infection transmission",
+    "features": "Exposure to genital, anal or oral contact; infection may be asymptomatic or cause discharge, dysuria or lesions.",
+    "discriminator": "Organism-specific testing at exposed sites identifies infection but does not establish when or by whom it was acquired.",
+    "tests": "Site-specific chlamydia and gonorrhoea NAAT; HIV, syphilis and hepatitis serology as indicated.",
+    "expected": "Organism-specific NAAT or serology is positive.",
+    "management": "Treat confirmed infection according to Australian STI guidelines; discuss empiric treatment individually and plan partner notification safely.",
+    "disposition": "Review results within 1 week; sexual health specialist promptly for complex infection or treatment uncertainty."
+   },
+   {
+    "tier": "rare",
+    "condition": "Traumatic rectovaginal or vesicovaginal fistula",
+    "features": "Continuous urine leakage through the vagina or passage of stool or flatus through the vagina after severe trauma.",
+    "discriminator": "Persistent leakage through an abnormal route rather than episodic urinary urgency.",
+    "tests": "Specialist pelvic examination and directed dye test or imaging.",
+    "expected": "Demonstration of an abnormal communication between organs.",
+    "management": "Protect skin, manage infection if present and arrange specialist repair assessment.",
+    "disposition": "Urgent gynaecology, urology or colorectal referral; ED for sepsis, severe pain or acute major injury."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Carotid or vertebral artery dissection after strangulation",
+    "features": "Neck or head pain with transient or persistent focal neurological symptoms, visual disturbance or Horner syndrome.",
+    "discriminator": "New neurological symptoms following neck trauma may represent vascular injury or stroke.",
+    "tests": "Emergency CT angiography or MR angiography of neck vessels.",
+    "expected": "Dissection, arterial narrowing, occlusion or pseudoaneurysm.",
+    "management": "Activate emergency stroke pathway; antithrombotic or procedural treatment is directed by specialists after imaging.",
+    "disposition": "Call 000 and transfer immediately to ED for suspected stroke or dissection."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Chronic pelvic pain",
+    "features": "Persistent or recurrent pelvic pain, sometimes presenting as repeated consultations without disclosure of ongoing violence.",
+    "discriminator": "Ask privately about safety and sexual coercion; do not assume pain is psychological or caused by assault.",
+    "tests": "Clinical assessment; pregnancy test, infection testing or pelvic imaging according to symptoms and consent.",
+    "expected": "Investigations may be normal or identify a separate pelvic condition.",
+    "management": "Validate pain, assess for treatable causes and offer trauma-informed pelvic pain care and violence support.",
+    "disposition": "GP review within 1–2 weeks; urgent ED assessment for severe acute pain, haemodynamic instability or suspected ectopic pregnancy."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Ulipristal acetate",
+    "dose": "30 mg",
+    "route": "oral",
+    "frequency": "once",
+    "duration": "single dose as soon as possible within 120 hours",
+    "adverse": "Nausea, headache, abdominal discomfort and menstrual change.",
+    "contraindications": "Known hypersensitivity; not indicated for an established pregnancy.",
+    "monitoring": "Discuss interactions and delay starting or restarting progestogen contraception for 5 days; arrange pregnancy testing 3 weeks after the exposure.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "Levonorgestrel",
+    "dose": "1.5 mg",
+    "route": "oral",
+    "frequency": "once",
+    "duration": "single dose as soon as possible, preferably within 72 hours",
+    "adverse": "Nausea, headache and irregular bleeding.",
+    "contraindications": "Known hypersensitivity; not effective for an established pregnancy.",
+    "monitoring": "Check enzyme-inducing medicines and arrange pregnancy testing 3 weeks after exposure.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "Tenofovir disoproxil and emtricitabine",
+    "dose": "Tenofovir disoproxil 245 mg and emtricitabine 200 mg",
+    "route": "oral",
+    "frequency": "once daily with dolutegravir",
+    "duration": "28 days for HIV PEP",
+    "adverse": "Nausea, headache and renal adverse effects.",
+    "contraindications": "Hypersensitivity; seek specialist advice for impaired renal function or known HIV infection.",
+    "monitoring": "Start as soon as possible within 72 hours when indicated; check baseline HIV, hepatitis B and renal function without delaying treatment, and review adherence and follow-up testing.",
+    "source": "ASHM Australian HIV PEP guidelines"
+   },
+   {
+    "drug": "Dolutegravir",
+    "dose": "50 mg",
+    "route": "oral",
+    "frequency": "once daily with tenofovir disoproxil and emtricitabine",
+    "duration": "28 days for HIV PEP",
+    "adverse": "Insomnia, headache and nausea.",
+    "contraindications": "Hypersensitivity or concurrent dofetilide.",
+    "monitoring": "Check interactions, including polyvalent cation supplements and antacids; review tolerability and adherence.",
+    "source": "ASHM Australian HIV PEP guidelines"
+   },
+   {
+    "drug": "Doxycycline",
+    "dose": "100 mg",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "7 days",
+    "adverse": "Nausea, oesophageal irritation and photosensitivity.",
+    "contraindications": "Pregnancy or tetracycline hypersensitivity; seek an appropriate alternative.",
+    "monitoring": "For chlamydia treatment when appropriate; take with water and remain upright after dosing.",
+    "source": "Australian STI Management Guidelines"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for immediate danger, difficulty breathing, a rapidly enlarging neck swelling, new weakness, facial droop or other stroke symptoms.",
+    "Attend ED urgently for heavy bleeding, severe abdominal or pelvic pain, inability to pass urine, or fever with severe illness.",
+    "Call 000 or attend ED for immediate suicidal intent or inability to remain safe."
+   ],
+   "amber": [
+    "After neck pressure, seek urgent same-day medical assessment for hoarseness, painful or difficult swallowing, neck pain, or loss of consciousness.",
+    "Contact the sexual assault service promptly about forensic options, even if you have washed or changed clothes.",
+    "Seek advice immediately if HIV PEP is indicated and the exposure was within 72 hours, or pregnancy is possible and the exposure was within 5 days."
+   ],
+   "green": [
+    "Agree on a safe contact method and a GP review within 24–48 hours where possible.",
+    "Take a pregnancy test 3 weeks after the exposure if pregnancy is possible, even if bleeding has occurred.",
+    "For confidential support, contact 1800RESPECT on 1800 737 732 using a safe device."
+   ]
+  },
+  "pearls": [
+   "Sexual assault can occur within a relationship; absence of injury does not imply consent.",
+   "Ask permission before each examination or test; the patient may pause or decline any step.",
+   "Forensic examination, medical treatment and police reporting are separate choices, subject to applicable reporting laws.",
+   "Do not delay emergency treatment or indicated PEP while arranging forensic care or waiting for results.",
+   "Forensic collection windows vary; seek specialist advice even beyond 5 days or after washing.",
+   "Discuss confidentiality and its legal limits, including jurisdiction-specific child protection duties; do not promise absolute secrecy.",
+   "Avoid assuming digital records are private: agree on communication and review access settings with the patient.",
+   "Do not alter implant placement or routinely cut IUD strings flush to conceal contraception; discuss standard options and safety with the patient."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy or postpartum",
+    "ddx": "Physical domestic violence with anogenital trauma, including severe pelvic floor laceration, Reproductive coercion",
+    "clue": "Abdominal trauma, pain or bleeding warrants urgent obstetric assessment; choose infection treatment compatible with pregnancy."
+   },
+   {
+    "variant": "Child or adolescent",
+    "ddx": "Intimate partner sexual assault, Chronic sexual coercion within coercive control",
+    "clue": "Assess capacity and immediate safety; arrange specialist paediatric or adolescent sexual assault care and apply local reporting law."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Immediate safety",
+    "q": "Are you safe here now, and does your partner know where you are?",
+    "why": "Identifies immediate danger and the need for private care."
+   },
+   {
+    "area": "Timing and course",
+    "q": "When did the most recent event happen, and has anything similar happened before?",
+    "why": "Guides time-sensitive care and identifies an ongoing pattern."
+   },
+   {
+    "area": "Contact and exposure",
+    "q": "Only as much as you are comfortable telling me: what contact occurred, and was a condom used?",
+    "why": "Guides pregnancy, HIV and site-specific STI assessment."
+   },
+   {
+    "area": "Strangulation",
+    "q": "Was pressure put on your neck, or were your mouth or nose covered? Did you pass out or lose memory?",
+    "why": "Identifies potentially occult airway, brain or vascular injury."
+   },
+   {
+    "area": "Current red flags",
+    "q": "Do you have difficulty breathing or swallowing, a changed voice, weakness, severe pain or heavy bleeding?",
+    "why": "Identifies the need for emergency transfer."
+   },
+   {
+    "area": "Anogenital injury",
+    "q": "Are you sore or bleeding around your genitals or anus, or having trouble passing urine or stool?",
+    "why": "Assesses injury and urinary or bowel complications."
+   },
+   {
+    "area": "Pregnancy and contraception",
+    "q": "Is pregnancy possible, when was your last normal period, and what contraception are you using?",
+    "why": "Guides pregnancy testing and emergency contraception."
+   },
+   {
+    "area": "Reproductive coercion",
+    "q": "Has your partner interfered with contraception or pressured you about pregnancy?",
+    "why": "Identifies reproductive control and helps tailor safe choices."
+   },
+   {
+    "area": "Substances and memory",
+    "q": "Were alcohol, medicines or other substances involved, or did you feel unexpectedly sedated or have gaps in memory?",
+    "why": "Identifies intoxication and time-sensitive toxicology options."
+   },
+   {
+    "area": "Forensic preferences",
+    "q": "Would you like information about forensic examination? Have you washed, changed clothes or used the toilet since the event?",
+    "why": "Helps a specialist advise about evidence without excluding care after washing."
+   },
+   {
+    "area": "Threats and escalation",
+    "q": "Has your partner threatened to kill or hurt you, children or pets, used weapons, stalked you or recently escalated their behaviour?",
+    "why": "Identifies high-risk violence and informs a collaborative safety plan."
+   },
+   {
+    "area": "Dependants",
+    "q": "Are children or other dependants safe, and were they present or harmed?",
+    "why": "Assesses their immediate needs and relevant reporting obligations."
+   },
+   {
+    "area": "Mental health and impact",
+    "q": "How are you coping, sleeping and managing day to day? Have you had thoughts of harming yourself?",
+    "why": "Identifies trauma-related distress and suicide risk."
+   },
+   {
+    "area": "Support and privacy",
+    "q": "Who can support you, where could you stay safely, and how may we contact you without your partner seeing?",
+    "why": "Enables practical safety planning and confidential follow-up."
+   },
+   {
+    "area": "Relevant medical history",
+    "q": "Do you have medication allergies, current medicines, known HIV or hepatitis B infection, or hepatitis B vaccination records?",
+    "why": "Guides safe prophylaxis and immunisation."
+   }
+  ]
  }
 }

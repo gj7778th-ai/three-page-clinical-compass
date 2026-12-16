@@ -422,6 +422,14 @@
   {
    "group": "Disability or communication barriers",
    "advice": "Offer an accredited interpreter, communication aids and reasonable adjustments; seek baseline information from a trusted person with consent."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange urgent local assessment and use telehealth or retrieval services when specialist care is unavailable. If there is immediate danger, call 000 and follow local emergency procedures."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient’s name and pronouns, protect confidentiality and ask whom they want involved in their care. Consider discrimination or trauma as possible contributors without assuming their identity explains the agitation."
   }
  ],
  "patientEducation": [
@@ -715,6 +723,377 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
+  "*",
+  "specialPopulations"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Immediate safety",
+    "q": "Do you feel at risk of harming yourself or someone else? Have you made a plan or got access to a weapon or other means?",
+    "why": "Identifies immediate danger and the need for emergency assistance."
+   },
+   {
+    "area": "Onset and baseline",
+    "q": "When did this change start? Was it sudden, and is this different from your usual behaviour?",
+    "why": "An acute change raises concern for a medical or substance-related cause."
+   },
+   {
+    "area": "Course and cognition",
+    "q": "Does your awareness or ability to concentrate come and go? May we ask someone who knows you about your usual baseline?",
+    "why": "Fluctuating inattention supports delirium; collateral can clarify the change."
+   },
+   {
+    "area": "Experience and behaviour",
+    "q": "What are you feeling or experiencing right now, and what have others noticed you doing differently?",
+    "why": "Characterises distress without assuming a diagnosis."
+   },
+   {
+    "area": "Triggers and supports",
+    "q": "Did anything happen immediately beforehand? What makes you feel safer, and is there someone you want with you?",
+    "why": "Identifies triggers and individual de-escalation strategies."
+   },
+   {
+    "area": "Psychotic symptoms",
+    "q": "Have you heard or seen things others do not, or felt someone is trying to harm you? Do you feel you need to act on this?",
+    "why": "Explores psychosis and associated immediate risk without endorsing beliefs."
+   },
+   {
+    "area": "Mood and sleep",
+    "q": "How much have you slept? Have you felt unusually energised, irritable or low, or had racing thoughts despite little sleep?",
+    "why": "Reduced need for sleep and mood change can suggest mania or depression."
+   },
+   {
+    "area": "Substances",
+    "q": "What alcohol, stimulants, cannabis or other substances have you used, how much, and when was the last use?",
+    "why": "Timing and exposure help identify intoxication and withdrawal."
+   },
+   {
+    "area": "Medicines and withdrawal",
+    "q": "Have you recently started, increased, missed or stopped any prescribed medicines, especially antipsychotics, steroids or benzodiazepines?",
+    "why": "Identifies adverse effects, withdrawal and treatment interruption."
+   },
+   {
+    "area": "Inner restlessness",
+    "q": "Do you feel an uncomfortable inner need to move, and did it begin after a medicine change?",
+    "why": "Supports recognition of akathisia."
+   },
+   {
+    "area": "Medical red flags",
+    "q": "Have you had fever, severe headache, a seizure, head injury, weakness, breathing difficulty, severe pain or trouble passing urine?",
+    "why": "Identifies urgent neurological, infectious and other physical causes."
+   },
+   {
+    "area": "Pregnancy and postpartum",
+    "q": "Could you be pregnant, or have you recently given birth? Have there been rapid changes in sleep, mood or unusual beliefs since birth?",
+    "why": "Postpartum psychosis requires emergency assessment and infant safeguarding."
+   },
+   {
+    "area": "Function and vulnerability",
+    "q": "Can you sleep, eat, drink and manage at home? Are children or other dependants currently safe and supported?",
+    "why": "Assesses ability to care for self and dependants."
+   },
+   {
+    "area": "Communication and environment",
+    "q": "Is pain, noise, difficulty hearing or understanding, or something about this setting making things worse? Would an interpreter or communication aid help?",
+    "why": "Identifies treatable unmet needs and reasonable adjustments."
+   },
+   {
+    "area": "Previous episodes and care",
+    "q": "Has this happened before? What helped or made it worse, and is there an existing crisis plan?",
+    "why": "Guides individualised care while avoiding assumptions about the current cause."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Has attention or awareness changed suddenly and fluctuated?",
+    "answers": [
+     {
+      "answer": "Yes, compared with usual baseline",
+      "pointsTo": "Delirium",
+      "why": "Acute fluctuating inattention is a key discriminator; seek an underlying cause."
+     }
+    ]
+   },
+   {
+    "q": "Is there an uncomfortable inner need to move after a medicine change?",
+    "answers": [
+     {
+      "answer": "Yes, especially after a dopamine-blocking medicine was started or increased",
+      "pointsTo": "Akathisia",
+      "why": "Subjective restlessness with observable movement can be mistaken for worsening psychosis."
+     }
+    ]
+   },
+   {
+    "q": "Have you needed much less sleep while feeling unusually energised or irritable?",
+    "answers": [
+     {
+      "answer": "Yes, with racing thoughts or increased activity",
+      "pointsTo": "Mania",
+      "why": "Reduced need for sleep and increased energy distinguish mania from insomnia alone."
+     }
+    ]
+   },
+   {
+    "q": "Have you recently stopped or reduced heavy alcohol use?",
+    "answers": [
+     {
+      "answer": "Yes, with tremor, sweating or a racing heart",
+      "pointsTo": "Alcohol withdrawal",
+      "why": "The timing and autonomic features support withdrawal, which can progress to seizures or delirium."
+     }
+    ]
+   },
+   {
+    "q": "Have you recently given birth and developed unusual beliefs, confusion or marked mood and sleep changes?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Postpartum psychosis",
+      "why": "Rapid deterioration can threaten parent and infant safety and requires emergency assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Capillary glucose",
+    "why": "Hypoglycaemia can present as agitation or confusion.",
+    "positive": "Glucose below 4.0 mmol/L.",
+    "changes": "Treat promptly if safe and reassess; arrange emergency transfer for severe impairment or failure to recover."
+   },
+   {
+    "test": "4AT and collateral history",
+    "why": "Supports assessment of acute change, attention and cognition.",
+    "positive": "Acute change or fluctuation with impaired attention supports delirium.",
+    "changes": "Seek an underlying cause and arrange urgent medical assessment; the tool does not replace clinical assessment."
+   },
+   {
+    "test": "Electrolytes, renal function, calcium, FBC and CRP when indicated",
+    "why": "Investigates selected metabolic, renal and infectious contributors to delirium.",
+    "positive": "A marked electrolyte or calcium abnormality, renal impairment or inflammatory abnormality may identify a contributor.",
+    "changes": "Directs cause-specific treatment, usually during hospital assessment if the patient is acutely disturbed."
+   },
+   {
+    "test": "ECG",
+    "why": "Assesses cardiac risk when feasible, particularly with overdose, electrolyte disturbance or QT-prolonging medicines.",
+    "positive": "QTc above 500 ms indicates substantial torsades risk.",
+    "changes": "Review QT-prolonging medicines and electrolytes; do not delay emergency transfer to obtain an ECG."
+   },
+   {
+    "test": "Pregnancy test with consent when relevant",
+    "why": "Informs assessment and treatment choices when pregnancy is possible.",
+    "positive": "Positive urine or serum pregnancy test.",
+    "changes": "Consider pregnancy-related causes and involve obstetric and specialist services as indicated."
+   },
+   {
+    "test": "Targeted toxicology",
+    "why": "Selected testing can guide treatment after a suspected exposure or overdose.",
+    "positive": "A clinically significant paracetamol concentration interpreted against time since ingestion, or another relevant confirmed exposure.",
+    "changes": "Guides emergency treatment; a urine drug screen alone does not establish the cause of agitation."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Acute panic or stress response",
+    "features": "Abrupt fear or distress, palpitations and rapid breathing, often in a threatening or triggering situation.",
+    "discriminator": "The person can describe intense fear and may settle with safety and reassurance; new confusion or abnormal observations require assessment for other causes.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A recognisable episode of fear with associated physical symptoms and an appropriate clinical assessment.",
+    "management": "Use calm, trauma-informed communication, reduce stimulation and offer choices.",
+    "disposition": "If safe and improving, arrange GP review within 24 hours; ED if risk or concerning physical symptoms cannot be safely managed."
+   },
+   {
+    "tier": "common",
+    "condition": "Stimulant intoxication",
+    "features": "Agitation after stimulant use, with dilated pupils, sweating, tachycardia or elevated temperature.",
+    "discriminator": "A temporal relationship to stimulant exposure and sympathetic overactivity supports intoxication.",
+    "tests": "Clinical assessment, temperature, pulse and ECG when safe and indicated.",
+    "expected": "Tachycardia, hyperthermia or an ECG abnormality may be present; tests are not required to establish exposure.",
+    "management": "Reduce stimulation, avoid confrontation and arrange monitored emergency care for severe toxicity; emergency clinicians use sedation and cooling as indicated.",
+    "disposition": "Call 000 for hyperthermia, chest pain, seizure, collapse or severe agitation; otherwise arrange same-day assessment according to severity."
+   },
+   {
+    "tier": "common",
+    "condition": "Alcohol withdrawal",
+    "features": "Tremor, sweating, anxiety and tachycardia after reduction or cessation of sustained heavy drinking.",
+    "discriminator": "Symptoms follow a reduction in alcohol intake and may progress to hallucinations, seizures or delirium.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Withdrawal symptoms and autonomic signs in a compatible exposure history.",
+    "management": "Use a supervised withdrawal protocol; give thiamine when indicated and assess nutrition and concurrent sedative use.",
+    "disposition": "ED for confusion, seizure, severe autonomic symptoms or inability to manage safely; otherwise arrange same-day withdrawal assessment."
+   },
+   {
+    "tier": "common",
+    "condition": "Psychotic disorder",
+    "features": "Delusions, hallucinations or disorganised thought or behaviour causing distress or impaired function.",
+    "discriminator": "Psychotic symptoms persist beyond a single panic episode; assess cognition and substance exposure because psychosis can coexist with medical illness.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Characteristic psychotic symptoms on mental state assessment; investigations are directed by suspected causes.",
+    "management": "Use non-confrontational communication; if necessary and accepted, olanzapine 5 mg orally may be considered with monitoring and reassessment.",
+    "disposition": "Same-day crisis-team or psychiatric assessment for significant risk or impaired self-care; call 000 if immediate danger cannot be managed safely."
+   },
+   {
+    "tier": "common",
+    "condition": "Mania",
+    "features": "Elevated or irritable mood, increased energy, rapid speech and reduced need for sleep.",
+    "discriminator": "The person feels rested despite markedly less sleep, often with racing thoughts or risky activity.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A characteristic change in mood, energy and sleep on history and mental state assessment.",
+    "management": "Reduce stimulation and arrange urgent psychiatric assessment; if necessary and accepted, olanzapine 5 mg orally may be considered with monitoring and reassessment.",
+    "disposition": "Same-day crisis-team or psychiatric assessment for severe symptoms; ED if unsafe or unable to care for self."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Depression with agitation or psychotic features",
+    "features": "Persistent low mood or loss of pleasure with marked restlessness, guilt or mood-congruent delusions.",
+    "discriminator": "Agitation occurs within a depressive syndrome rather than sustained elevated energy and reduced need for sleep.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Depressive symptoms on history and mental state assessment, with psychotic features when present.",
+    "management": "Ask directly about suicidal intent, plan and means; arrange urgent psychiatric assessment for psychosis or significant risk.",
+    "disposition": "Same-day crisis assessment for psychotic depression or significant suicide risk; call 000 for imminent harm."
+   },
+   {
+    "tier": "rare",
+    "condition": "Autoimmune encephalitis",
+    "features": "Subacute behavioural or psychiatric change with memory impairment, seizures, abnormal movements or altered consciousness.",
+    "discriminator": "Rapidly evolving psychiatric symptoms plus new neurological signs suggest an encephalitic process.",
+    "tests": "Hospital assessment with MRI brain, EEG, cerebrospinal fluid studies and neuronal antibody testing when indicated.",
+    "expected": "Inflammatory cerebrospinal fluid, compatible EEG or MRI abnormalities, or disease-specific antibodies may be found; normal initial tests do not exclude it.",
+    "management": "Arrange urgent hospital assessment; specialist teams investigate and initiate immunotherapy when indicated.",
+    "disposition": "Immediate ED transfer; call 000 for seizure, reduced consciousness or unsafe transport."
+   },
+   {
+    "tier": "rare",
+    "condition": "Neuroleptic malignant syndrome",
+    "features": "Fever, severe rigidity, altered mental state and autonomic instability after exposure to a dopamine-blocking medicine.",
+    "discriminator": "Rigidity and fever following a recent antipsychotic change are particularly concerning.",
+    "tests": "Creatine kinase, renal function, electrolytes and urine assessment in hospital.",
+    "expected": "Creatine kinase is often elevated and renal injury may occur; neither finding alone establishes the diagnosis.",
+    "management": "Stop the suspected dopamine-blocking medicine and arrange emergency supportive care; hospital specialists direct further treatment.",
+    "disposition": "Call 000 for immediate ED transfer."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Delirium",
+    "features": "Acute change in attention and awareness, often fluctuating, with disorientation or altered sleep–wake pattern.",
+    "discriminator": "New inattention and fluctuation from baseline distinguish delirium from many primary psychiatric presentations.",
+    "tests": "4AT and collateral history; capillary glucose, observations and targeted blood tests when safely obtainable.",
+    "expected": "Acute change with impaired attention supports delirium; targeted tests may identify an underlying cause.",
+    "management": "Treat as a medical emergency, address immediate reversible causes and avoid routine sedation; use a calm, familiar environment.",
+    "disposition": "Urgent ED assessment; call 000 if severely unwell, unsafe or unable to travel safely."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hypoglycaemia",
+    "features": "Sweating, tremor, hunger, confusion or behavioural change, particularly in a person using insulin or a sulfonylurea.",
+    "discriminator": "Low bedside glucose during symptoms and improvement after glucose support the diagnosis.",
+    "tests": "Capillary glucose.",
+    "expected": "Glucose below 4.0 mmol/L.",
+    "management": "If awake and able to swallow safely, give 15 g fast-acting oral carbohydrate and recheck glucose after 15 minutes; repeat if still below 4.0 mmol/L. Do not give oral intake if swallowing is unsafe.",
+    "disposition": "Call 000 for reduced consciousness, seizure, unsafe swallowing or failure to recover; arrange urgent review of the cause and diabetes treatment after recovery."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Postpartum psychosis",
+    "features": "Rapid onset after birth of unusual beliefs or hallucinations, severe mood change, confusion and disrupted sleep.",
+    "discriminator": "New psychotic or markedly disorganised symptoms in the postpartum period require emergency assessment even if risk is not readily apparent.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "New psychotic symptoms or marked behavioural disturbance in the postpartum period; targeted tests assess possible medical contributors.",
+    "management": "Arrange emergency psychiatric and obstetric assessment; ensure the infant is cared for by a safe adult and involve the person's chosen supports where possible.",
+    "disposition": "Immediate ED assessment, with ambulance if safe transport or supervision cannot otherwise be arranged."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medication-induced akathisia",
+    "features": "Distressing inner restlessness with pacing, shifting weight or inability to remain seated after a medicine change.",
+    "discriminator": "The subjective urge to move after starting or increasing a dopamine-blocking medicine can distinguish it from worsening psychosis.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Subjective inner restlessness accompanied by observable movement in a compatible medication history.",
+    "management": "Urgently review the suspected medicine with the prescriber; consider dose reduction or an alternative rather than automatically increasing the antipsychotic.",
+    "disposition": "Same-day GP or treating-psychiatrist review; ED if severe distress, suicidality or safety cannot be maintained."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Olanzapine",
+    "dose": "5 mg initially in an adult; reassess before further treatment. Consider 2.5 mg in a frail or older adult.",
+    "route": "Oral",
+    "frequency": "Single initial dose when clinically indicated and accepted",
+    "duration": "Acute use pending reassessment",
+    "adverse": "Sedation, postural hypotension and anticholinergic effects.",
+    "contraindications": "Hypersensitivity; use particular caution in dementia, Parkinson disease and Lewy body dementia.",
+    "monitoring": "Reassess consciousness, respiratory rate, oxygen saturation, blood pressure and pulse.",
+    "source": "Therapeutic Guidelines: Psychotropic; Australian Medicines Handbook. Verify against current local guidance."
+   },
+   {
+    "drug": "Glucose",
+    "dose": "15 g fast-acting carbohydrate",
+    "route": "Oral, only if awake and able to swallow safely",
+    "frequency": "Recheck glucose after 15 minutes and repeat if still below 4.0 mmol/L",
+    "duration": "Until hypoglycaemia resolves or emergency care takes over",
+    "adverse": "Aspiration if given to a person unable to swallow safely.",
+    "contraindications": "Do not give orally if consciousness or swallowing is impaired.",
+    "monitoring": "Capillary glucose and clinical recovery.",
+    "source": "RACGP, Management of type 2 diabetes: hypoglycaemia management."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for imminent harm, a weapon, collapse, seizure, breathing difficulty, suspected overdose or severe confusion.",
+    "Arrange immediate ED assessment for fever with rigidity, suspected delirium, severe withdrawal, or new postpartum psychotic symptoms.",
+    "After sedation, seek emergency help for reduced consciousness, slow breathing or inability to monitor safely."
+   ],
+   "amber": [
+    "Arrange same-day crisis-team or GP assessment for returning agitation, markedly reduced sleep, significant medication-related restlessness or failing supports.",
+    "If the agreed review cannot occur within 24 hours, contact the practice or local crisis service the same day for an alternative."
+   ],
+   "green": [
+    "When safe, use the agreed calming and safety plan, reduce stimulation and involve a trusted person with consent.",
+    "Arrange GP review within 24 hours or sooner according to risk; after discharge, contact the patient within 1–2 days where practicable."
+   ]
+  },
+  "pearls": [
+   "Safety and verbal de-escalation come first; do not force an examination in an unsafe setting.",
+   "Agitation is a symptom: medical, substance-related and psychiatric causes may coexist.",
+   "Capacity is decision-specific; involuntary assessment or treatment requires a lawful jurisdiction-specific basis.",
+   "If immediate danger cannot be safely managed, withdraw to safety and call 000; request police only when needed for immediate safety.",
+   "After any sedating medicine, monitor consciousness and breathing and hand over the dose, time and observations."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Pain, fear, communication difficulty or unmet needs, Delirium, also called acute confusional state, due to infection, medicines, dehydration or another medical cause, Autism, intellectual disability or neurocognitive disorder with distress in an overwhelming environment",
+   "clue": "Ask caregivers about baseline behaviour and recent illness; check observations and blood glucose.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Alcohol or other drug intoxication, including stimulant or cannabis intoxication, Psychotic disorder, including schizophrenia-spectrum illness or substance-induced psychosis, Autoimmune encephalitis, including anti-NMDA receptor encephalitis",
+   "clue": "Ask privately about substance use; seizures, abnormal movements or rapidly progressive confusion warrant urgent medical assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Postpartum psychosis, Mania or mixed affective episode in bipolar disorder, Depression with agitation or psychotic features",
+   "clue": "After a recent birth, ask about sleep, mood and psychotic symptoms. Suspected postpartum psychosis needs same-day emergency psychiatric assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Delirium, also called acute confusional state, due to infection, medicines, dehydration or another medical cause, Pain, fear, communication difficulty or unmet needs, including in dementia, Hypoglycaemia, hypoxia, pain or urinary retention presenting as behavioural disturbance",
+   "clue": "Establish baseline cognition and assess attention, observations, pain, medicines and urinary retention; urgent hospital evaluation if delirium is suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Acute stress response, trauma-related distress, panic or anxiety, Hearing impairment, language mismatch or trauma response mistaken for non-cooperation",
+   "clue": "Offer a professional interpreter and a trauma-informed assessment; do not assume distress excludes physical illness.",
+   "kind": "age-sex"
+  }
  ]
 }

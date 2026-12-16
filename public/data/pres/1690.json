@@ -354,6 +354,22 @@
   {
    "group": "Culturally & Linguistically Diverse (CALD)",
    "advice": "Use accredited independent professional interpreters rather than family members or carers to prevent coercion and maintain strict confidentiality."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Consider sexual abuse or reproductive coercion as possible causes of pregnancy. Offer pregnancy, STI and perinatal care as appropriate, with informed consent and attention to the person's communication needs."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Consider elder abuse and neglect, including financial exploitation and withholding care or medication. Assess decision-making capacity for the specific decision rather than assuming incapacity because of age or intellectual disability."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Limited local services and overlapping community relationships can compromise privacy and access to support. Offer confidential referral or telehealth options where available, checking that the person has a safe, private way to use them."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person's affirmed name and pronouns, and ask privately about relationships and safety without assumptions. Be alert to threats of outing or withholding access to identity-affirming care as forms of coercion."
   }
  ],
  "patientEducation": [
@@ -723,5 +739,183 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify the request",
+    "ask": "Who is raising the concern, what do they want help with, and what has the adult said or requested?"
+   },
+   {
+    "step": "Speak with the adult",
+    "ask": "Can we talk privately in a way that works for you, with an independent supporter or interpreter if you choose?"
+   },
+   {
+    "step": "Plan together",
+    "ask": "What would help you feel safe, and who may we involve?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What are you concerned may have happened, and what would you like help with today?",
+    "why": "Clarifies the concern and desired outcome."
+   },
+   {
+    "area": "Source",
+    "q": "What did you see or hear yourself, and what were you told by someone else?",
+    "why": "Distinguishes direct observations from second-hand information."
+   },
+   {
+    "area": "Timeline",
+    "q": "When did the concern first arise, what happened most recently, and has it happened before?",
+    "why": "Establishes urgency and any pattern."
+   },
+   {
+    "area": "Person's account",
+    "q": "What has the adult said or communicated about what happened, using their own words or communication method?",
+    "why": "Centres their account without assuming its meaning."
+   },
+   {
+    "area": "Communication",
+    "q": "How does the person prefer to communicate, and would they like an independent interpreter, communication aid or supporter?",
+    "why": "Supports accessible participation."
+   },
+   {
+    "area": "Immediate safety",
+    "q": "Is the person safe now, and is the person they are worried about nearby or likely to return?",
+    "why": "Identifies immediate danger."
+   },
+   {
+    "area": "Living and support arrangements",
+    "q": "Where does the person live, who supports them, and does the concern involve a disability service or someone at home?",
+    "why": "Identifies context and possible reporting pathways."
+   },
+   {
+    "area": "Control and access",
+    "q": "Can the person contact others, leave or move around freely, and access food, personal belongings and money?",
+    "why": "Identifies possible coercion, neglect or financial exploitation."
+   },
+   {
+    "area": "Restrictive practices",
+    "q": "Has anyone restricted the person's movement, isolated them or used physical restraint, and what explanation was given?",
+    "why": "Identifies possible restrictive practices requiring review."
+   },
+   {
+    "area": "Impact and needs",
+    "q": "How has the situation affected the person's daily life, relationships or access to support, and what do they need now?",
+    "why": "Guides practical support."
+   },
+   {
+    "area": "Preferences and consent",
+    "q": "What does the person want to happen, and whom do they agree we can contact or share information with?",
+    "why": "Supports choice and confidential planning."
+   },
+   {
+    "area": "Decision-making",
+    "q": "What support helps the person understand and make this particular decision, and is there a legally appointed decision-maker with relevant authority?",
+    "why": "Avoids assuming incapacity or a supporter's authority."
+   },
+   {
+    "area": "Previous action",
+    "q": "Has anyone already raised the concern with the provider, police, an advocate or another agency, and what happened?",
+    "why": "Avoids duplication and identifies unresolved risks."
+   },
+   {
+    "area": "Safe follow-up",
+    "q": "Who is a trusted person, and what is a safe way and time to contact the adult without alerting someone they fear?",
+    "why": "Reduces the risk of unsafe contact."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Immediate danger",
+    "need": "A safe response that does not increase exposure to the alleged perpetrator.",
+    "solution": "Call 000 for immediate danger; involve the adult in safe arrangements wherever possible."
+   },
+   {
+    "issue": "Autonomy and communication",
+    "need": "Private, accessible discussion and support for the specific decision.",
+    "solution": "Use the person's preferred communication method and offer an independent advocate; do not assume intellectual disability means lack of capacity."
+   },
+   {
+    "issue": "Confidentiality and reporting",
+    "need": "Clarity about consent, lawful disclosure and applicable obligations.",
+    "solution": "Check the jurisdiction, service context and reporter's role; explain confidentiality limits and share only necessary information."
+   },
+   {
+    "issue": "Existing sheet contains unsafe certainty",
+    "need": "A verified, jurisdiction-specific safeguarding pathway.",
+    "solution": "Do not rely on the named risk matrix, numerical accuracy claims or universal reporting deadlines in the existing sheet; verify obligations and pathways with the relevant authority."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Privacy",
+    "detail": "Seek consent for disclosure where appropriate; assess any legal authority or requirement to disclose without consent and document the basis.",
+    "source": "Office of the Australian Information Commissioner: Australian Privacy Principles"
+   },
+   {
+    "duty": "NDIS incident obligations",
+    "detail": "Registered NDIS providers have reportable incident obligations. A GP is not automatically subject to the provider's reporting duty; check the GP's role and applicable rules. Concerns can also be raised with the Commission.",
+    "source": "NDIS Quality and Safeguards Commission: Reportable incidents"
+   },
+   {
+    "duty": "Local legal obligations",
+    "detail": "Check state or territory law and relevant agency guidance; adult safeguarding and reporting requirements vary by jurisdiction and circumstances.",
+    "source": "Relevant state or territory legislation and safeguarding authority"
+   },
+   {
+    "duty": "Records",
+    "detail": "Record the person's own words where possible, the source of information, decisions, consent, disclosures and safety arrangements objectively.",
+    "source": "RACGP: Standards for general practices"
+   }
+  ],
+  "sampleWording": [
+   "I am concerned about your safety. What would you like me to understand?",
+   "You can choose someone independent to support you. Is there someone you trust?",
+   "I will explain before sharing information, unless the law or an urgent safety situation requires otherwise."
+  ],
+  "documents": [
+   "Accessible record of the person's account, communication preferences and agreed safety plan.",
+   "Relevant guardianship or administration order, if available, to check its scope.",
+   "Copies or details of prior complaints and service responses, with appropriate consent."
+  ],
+  "actions": [
+   {
+    "action": "Arrange a private conversation and communication support chosen by the adult.",
+    "who": "GP and adult",
+    "when": "Now"
+   },
+   {
+    "action": "Call 000 if there is immediate danger; otherwise agree on a practical safety plan and safe contact method.",
+    "who": "GP and adult, with a trusted supporter if chosen",
+    "when": "Now"
+   },
+   {
+    "action": "Offer independent disability advocacy and discuss a complaint to the NDIS Commission or relevant local authority, as appropriate.",
+    "who": "GP with the adult",
+    "when": "As soon as possible"
+   },
+   {
+    "action": "Check applicable reporting duties and make any required disclosure; record the rationale and inform the adult where safe and appropriate.",
+    "who": "GP or responsible provider",
+    "when": "Promptly, according to applicable requirements"
+   },
+   {
+    "action": "Review safety, referrals and the person's wishes using the agreed safe contact method.",
+    "who": "GP and adult",
+    "when": "At an agreed time, sooner if safety changes"
+   }
+  ],
+  "switchToClinical": [
+   "Immediate danger, serious injury or acute deterioration: call 000 and arrange urgent clinical care.",
+   "Recent sexual assault or suspected neck compression: arrange urgent clinical assessment and specialist support; do not impose a fixed time limit for referral."
+  ]
  }
 }

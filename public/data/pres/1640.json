@@ -323,6 +323,22 @@
   {
    "group": "People with Disabilities",
    "advice": "Perpetrators may misappropriate National Disability Insurance Scheme (NDIS) funds or Disability Support Pension (DSP). Screen for deprivation of support aids or personal care. Contact NDIS Quality and Safeguards Commission."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "A family member may take the young person's wages or benefits or restrict access to their bank account. Speak with the adolescent alone where safe, explain confidentiality and its limits, and consider child protection obligations under local law."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Financial control may prevent access to antenatal care, transport, food or infant-feeding supplies. Ask privately about safety and practical needs, and offer a confidential referral to maternity social work or a family violence service."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Distance, limited transport and concerns about confidentiality in a small community can make it harder to access support. Offer telephone or online services where feasible, checking first whether the person's device and contact details are safe to use."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "A family member may use threats of outing or financial withdrawal to control the person's identity or relationships. Ask privately about safe contact methods and offer an LGBTIQ+-inclusive family violence or advocacy service."
   }
  ],
  "patientEducation": [
@@ -681,5 +697,198 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Speak privately",
+    "ask": "Is it safe to talk here, and could anyone hear or monitor this conversation?"
+   },
+   {
+    "step": "Agree on the goal",
+    "ask": "What would you most like help with today?"
+   },
+   {
+    "step": "Explain confidentiality",
+    "ask": "May I explain how your information is recorded and the limits to confidentiality?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What prompted you to seek help now, and what outcome are you hoping for?",
+    "why": "Identifies priorities and urgency."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did the financial control or concerns begin, and have they changed recently?",
+    "why": "Identifies escalation and time-sensitive needs."
+   },
+   {
+    "area": "Relationship",
+    "q": "Who is involved, and do you live with or depend on them for care, housing or transport?",
+    "why": "Guides safe and practical options."
+   },
+   {
+    "area": "Control",
+    "q": "What happens with your income, accounts or spending, and which arrangements did you freely agree to?",
+    "why": "Distinguishes assistance from unwanted control."
+   },
+   {
+    "area": "Triggers",
+    "q": "What happens if you ask for money, question a transaction or decline a request?",
+    "why": "Identifies retaliation and safety concerns."
+   },
+   {
+    "area": "Documents and assets",
+    "q": "Have you been pressured to sign anything or change property, banking authority, a power of attorney or a will?",
+    "why": "Identifies need for independent legal advice."
+   },
+   {
+    "area": "Debt and identity",
+    "q": "Are there loans, bills or accounts in your name that you did not agree to or felt pressured to accept?",
+    "why": "Identifies potential coerced debt or identity misuse."
+   },
+   {
+    "area": "Essentials",
+    "q": "Can you currently access money for food, housing, transport and other essentials?",
+    "why": "Identifies immediate practical needs."
+   },
+   {
+    "area": "Threats and safety",
+    "q": "Has anyone threatened, intimidated or harmed you or someone you care about over money? Do you feel safe returning home?",
+    "why": "Guides immediate safety planning."
+   },
+   {
+    "area": "Dependants",
+    "q": "Are children or other dependent people affected by what is happening or by a lack of essentials?",
+    "why": "Identifies additional safety and protection needs."
+   },
+   {
+    "area": "Digital access",
+    "q": "Can the family member access your phone, messages, location, email or bank notifications?",
+    "why": "Helps avoid unsafe communication or referrals."
+   },
+   {
+    "area": "Existing arrangements",
+    "q": "Does anyone have authority to manage your finances or receive payments for you, and do you want advice about that arrangement?",
+    "why": "Targets legal and Services Australia support."
+   },
+   {
+    "area": "Support and access",
+    "q": "Is there someone you trust, or would you prefer an independent advocate, interpreter or culturally appropriate service?",
+    "why": "Supports informed choices and accessible care."
+   },
+   {
+    "area": "Impact and preferences",
+    "q": "How is this affecting your housing, work or daily life, and what steps would feel safe and acceptable to you?",
+    "why": "Shapes a patient-led plan."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Immediate safety or loss of essentials",
+    "need": "A private discussion of danger, shelter, food and safe contact.",
+    "solution": "Offer a specialist family violence safety plan; call 000 for immediate danger."
+   },
+   {
+    "issue": "Restricted access to money or coerced debt",
+    "need": "Independent, confidential financial and legal advice.",
+    "solution": "Offer the National Debt Helpline and a community legal centre or Legal Aid; do not assume the patient is liable for disputed debts."
+   },
+   {
+    "issue": "Pressure over assets or authority documents",
+    "need": "Advice independent of the family member.",
+    "solution": "Offer legal or elder-abuse advocacy referral before any changes or confrontation."
+   },
+   {
+    "issue": "Surveillance or retaliation",
+    "need": "A safe way to communicate and access support.",
+    "solution": "Agree on contact and device safety with the patient; do not routinely advise deleting histories, which may alert the other person."
+   },
+   {
+    "issue": "Dependence on the person involved",
+    "need": "Options that preserve care, housing and autonomy.",
+    "solution": "With consent, involve a social worker, disability or older-person advocate, or appropriate community service."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Support autonomy and safety",
+    "detail": "Listen without blame, discuss options privately and respect the person's decisions; avoid contacting or confronting the family member without a safe, agreed plan.",
+    "source": "RACGP, Abuse and violence: Working with our patients in general practice (White Book)"
+   },
+   {
+    "duty": "Protect confidentiality",
+    "detail": "Explain privacy limits, obtain consent for referrals where appropriate, and agree on safe contact. Do not promise that records can never be accessed or disclosed.",
+    "source": "RACGP White Book; Office of the Australian Information Commissioner, Guide to health privacy"
+   },
+   {
+    "duty": "Document objectively",
+    "detail": "Record relevant disclosures in the person's own words, concerns, agreed actions and consent; consider who may have access to records and messages.",
+    "source": "RACGP White Book"
+   },
+   {
+    "duty": "Consider reporting obligations",
+    "detail": "Check applicable state or territory law and service-specific duties, especially where a child is at risk. Explain any required disclosure and seek advice if uncertain; do not assume all adult financial abuse must be reported.",
+    "source": "RACGP White Book; applicable state or territory legislation"
+   },
+   {
+    "duty": "Support decision-making",
+    "detail": "Do not presume incapacity because of age, disability or an apparently unwise choice. Provide accessible information and seek appropriate advice if a specific decision-making concern arises.",
+    "source": "RACGP White Book"
+   }
+  ],
+  "sampleWording": [
+   "Thank you for telling me. This is not your fault, and we can work at a pace that feels safe for you.",
+   "Would you like me to explain some confidential legal and financial support options? You do not have to decide today.",
+   "Before we contact anyone or write down a plan, what would be safe for you?"
+  ],
+  "documents": [
+   "Offer to help the person identify relevant statements, debt notices or authority documents for independent advice, only if safe.",
+   "Do not ask the person to retrieve or store documents where doing so could increase danger."
+  ],
+  "actions": [
+   {
+    "action": "Agree on a safe way to communicate and record any contact restrictions.",
+    "who": "GP and patient",
+    "when": "During this consultation"
+   },
+   {
+    "action": "Offer 1800RESPECT, 1800 737 732, for family violence support and safety planning.",
+    "who": "GP, with patient consent",
+    "when": "Today if safe and wanted"
+   },
+   {
+    "action": "Offer 1800 ELDERHelp, 1800 353 374, if the person is an older Australian.",
+    "who": "GP, with patient consent",
+    "when": "Today if appropriate and wanted"
+   },
+   {
+    "action": "Offer National Debt Helpline, 1800 007 007, and independent legal assistance for disputed debts or documents.",
+    "who": "GP or social worker, with patient consent",
+    "when": "Promptly; urgently if housing or a financial deadline is at risk"
+   },
+   {
+    "action": "Offer connection to a Services Australia social worker about income support and payment arrangements.",
+    "who": "GP or patient",
+    "when": "As needed and safe"
+   },
+   {
+    "action": "Arrange a follow-up using the agreed safe contact method.",
+    "who": "GP and patient",
+    "when": "At an agreed time"
+   }
+  ],
+  "switchToClinical": [
+   "Immediate danger, serious violence or an imminent threat: call 000.",
+   "Disclosure of recent physical or sexual violence, including neck pressure: offer urgent clinical assessment in a safe setting.",
+   "Thoughts of self-harm or suicide, or inability to access essential food or shelter: arrange prompt assessment and support appropriate to urgency."
+  ]
  }
 }

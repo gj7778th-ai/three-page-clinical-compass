@@ -317,6 +317,34 @@
   {
    "group": "Doctors experiencing burnout or illness",
    "advice": "Temporary reduction of duties, occupational health input, and colleague support may be needed to protect patients and the doctor."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Seek early paediatric supervision when assessment or management exceeds your competence, as deterioration can be rapid. Use local neonatal or paediatric retrieval pathways when timely specialist care is unavailable."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Seek supervision on confidentiality and decision-making capacity when these are uncertain, and involve the adolescent in referral decisions. Consider access to youth-friendly services and whether private communication is safe."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Seek support for cases involving frailty, multiple conditions, polypharmacy or uncertain decision-making capacity. Consider geriatric or multidisciplinary input and the person’s goals when planning referral."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer referral to an Aboriginal Community Controlled Health Service or involvement of an Aboriginal and Torres Strait Islander health worker where available and desired. Discuss cultural safety, family involvement and practical barriers when agreeing on the plan."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Arrange a qualified interpreter for supervision-supported discussions, consent and referral rather than relying on family members. Check the person’s understanding and address access barriers, including unfamiliarity with the health system."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about communication, accessibility and support needs, and make reasonable adjustments during assessment and referral. Seek specialist or multidisciplinary input when needed, while supporting the person to participate in decisions."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person’s affirmed name and pronouns, and ask about confidentiality and preferences for referral. Seek supervision or refer to an appropriate inclusive service when the required care is outside your competence."
   }
  ],
  "patientEducation": [
@@ -639,5 +667,359 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Rural or remote",
+   "ddx": "System failure, Local policy, credentialling or equipment constraint",
+   "clue": "Check retrieval time and remote senior support early; transfer before local observation becomes unsafe.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Infant",
+   "ddx": "Immediate patient instability, Knowledge gap or new procedure requiring guided practice",
+   "clue": "Rapid deterioration or limited paediatric expertise warrants early paediatric review and retrieval planning.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy or postpartum",
+   "ddx": "Immediate patient instability, Knowledge gap or new procedure requiring guided practice",
+   "clue": "If an acute obstetric concern exceeds local expertise, contact obstetric services early and arrange transfer according to urgency.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is the patient unstable, deteriorating or at risk from delay?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Immediate patient instability",
+      "why": "Emergency escalation and stabilisation take priority over supervision or training."
+     },
+     {
+      "answer": "No",
+      "pointsTo": "Scope and supervision assessment",
+      "why": "There is time to establish the competence, support and resource gaps."
+     }
+    ]
+   },
+   {
+    "q": "What specific task exceeds your current competence or authority?",
+    "answers": [
+     {
+      "answer": "An unfamiliar decision or procedure",
+      "pointsTo": "Knowledge gap or new procedure requiring guided practice",
+      "why": "The task may be suitable for supervision if the patient can safely wait."
+     },
+     {
+      "answer": "A task outside local privileges or available resources",
+      "pointsTo": "Local policy, credentialling or equipment constraint",
+      "why": "Confidence alone does not establish authority or a safe setting."
+     }
+    ]
+   },
+   {
+    "q": "Can an appropriate senior supervise or take over in the required timeframe?",
+    "answers": [
+     {
+      "answer": "Yes, and the setting is safe",
+      "pointsTo": "Supervised management",
+      "why": "Agree the supervisor's role, stop points and review time before proceeding."
+     },
+     {
+      "answer": "No",
+      "pointsTo": "System failure",
+      "why": "Arrange another service or transfer rather than relying on unavailable support."
+     }
+    ]
+   },
+   {
+    "q": "Are fatigue, illness, substances or distress affecting safe performance?",
+    "answers": [
+     {
+      "answer": "Yes or uncertain",
+      "pointsTo": "Fatigue or doctor impairment",
+      "why": "Stop unsafe duties, arrange cover and obtain independent assessment."
+     }
+    ]
+   },
+   {
+    "q": "Are there immediate safeguarding concerns or unresolved consent issues?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Safeguarding or legal risk",
+      "why": "The patient may need immediate protection and jurisdiction-specific advice."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Patient observations and focused assessment",
+    "why": "Determine whether escalation is time-critical.",
+    "positive": "Abnormal observations or rapid deterioration.",
+    "changes": "Emergency response, stabilisation within competence and urgent transfer."
+   },
+   {
+    "test": "Senior case review",
+    "why": "Test whether the proposed assessment and management can safely be supervised.",
+    "positive": "Supervisor identifies an unsafe plan or need for direct review.",
+    "changes": "Revise the plan, arrange direct supervision or transfer care."
+   },
+   {
+    "test": "Credentialling, policy and equipment check",
+    "why": "Establish whether the task is authorised and safely supported locally.",
+    "positive": "Missing privilege, required equipment or monitoring capacity.",
+    "changes": "Do not proceed independently; arrange an authorised service."
+   },
+   {
+    "test": "Independent fitness-for-work assessment",
+    "why": "Assess suspected clinician impairment without relying on self-assessment alone.",
+    "positive": "Health or performance concerns affecting safe practice.",
+    "changes": "Arrange cover, appropriate duty restrictions and practitioner-health follow-up."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Knowledge gap or new procedure requiring guided practice",
+    "features": "An unfamiliar diagnosis, decision or procedural step in an otherwise stable case.",
+    "discriminator": "The exact gap is identifiable and an appropriate supervisor can review it in time.",
+    "tests": "Senior case review and review of training record.",
+    "expected": "A specific knowledge or skill gap with a feasible supervised plan.",
+    "management": "Agree the supervisor's role and stop points; use observation, simulation and graded supervised practice before independent work.",
+    "disposition": "Supervisor review now; set a competency review date. Refer if timely safe supervision is unavailable."
+   },
+   {
+    "tier": "common",
+    "condition": "Local policy, credentialling or equipment constraint",
+    "features": "The proposed task requires a privilege, equipment or monitoring not available locally.",
+    "discriminator": "The limiting factor is authorisation or the setting, even if the clinician knows the task.",
+    "tests": "Check local privileges, protocol and required equipment.",
+    "expected": "A missing authorisation or resource needed for the task.",
+    "management": "Do not perform the unauthorised or unsupported task; arrange an appropriately equipped and credentialled service.",
+    "disposition": "Refer with urgency based on patient risk; confirm acceptance and interim responsibility."
+   },
+   {
+    "tier": "common",
+    "condition": "Excess workload or fatigue reducing performance",
+    "features": "Extended work, insufficient sleep, slowing or repeated errors during the current shift.",
+    "discriminator": "Performance concern follows workload or sleep loss and affects current duties.",
+    "tests": "Review recent sleep, hours worked and current performance with a senior.",
+    "expected": "Fatigue or workload sufficient to make current duties unsafe.",
+    "management": "Stop unsafe work, arrange immediate cover and address rest and rostering; do not rely on caffeine to restore fitness.",
+    "disposition": "Senior review now; review fitness before resuming duties and arrange occupational health input if persistent."
+   },
+   {
+    "tier": "common",
+    "condition": "Communication barriers or poor handover",
+    "features": "Unclear history, consent discussion, pending results or responsibility after transfer.",
+    "discriminator": "A language barrier, culturally unsafe communication or incomplete handover prevents a reliable shared plan.",
+    "tests": "Teach-back and structured handover check; assess need for a qualified interpreter.",
+    "expected": "Important information or responsibility cannot be accurately confirmed.",
+    "management": "Use a qualified interpreter where needed, clarify the patient's preferences, and repeat the handover with explicit ownership.",
+    "disposition": "Resolve before the patient leaves where possible; confirm who will review results and when."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Doctor impairment from illness, distress or substance use",
+    "features": "Illness, mental health symptoms, medication effects or substance use with concern about clinical performance.",
+    "discriminator": "A health issue may be compromising safe practice, rather than a single unfamiliar task.",
+    "tests": "Independent clinical and fitness-for-work assessment.",
+    "expected": "Health or functional concerns affecting safe duties.",
+    "management": "Stop unsafe duties, arrange cover and confidential practitioner-health assessment; seek advice about notification obligations without assuming every illness is notifiable.",
+    "disposition": "Senior support immediately; urgent health assessment if safety is at risk. Call 000 for imminent danger."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Conflict of interest or boundary issue",
+    "features": "A personal, financial or close relationship may affect independent clinical judgement.",
+    "discriminator": "The concern arises from the clinician's relationship or competing interest in this case.",
+    "tests": "Review the relationship and relevant professional guidance with a senior.",
+    "expected": "A conflict or boundary concern that cannot be adequately managed in the existing arrangement.",
+    "management": "Disclose the relevant conflict, seek senior advice and arrange an independent clinician where appropriate.",
+    "disposition": "Arrange alternative care without avoidable delay; document the handover and follow-up."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "System failure",
+    "features": "No senior cover, inadequate staffing or a retrieval delay despite an identified need for escalation.",
+    "discriminator": "The required escalation pathway cannot deliver help within the patient's safe timeframe.",
+    "tests": "Contact the on-call service and retrieval coordination pathway.",
+    "expected": "Required support or transport is unavailable or delayed beyond the safe window.",
+    "management": "Escalate to the next available senior or retrieval service, arrange an alternative destination and document the service failure.",
+    "disposition": "Urgent transfer if the patient cannot safely remain; review the incident through clinical governance."
+   },
+   {
+    "tier": "rare",
+    "condition": "Serious performance issue requiring formal remediation",
+    "features": "Repeated significant errors or concerns across cases despite feedback or support.",
+    "discriminator": "A sustained pattern suggests a broader performance issue rather than one isolated knowledge gap.",
+    "tests": "Structured case review and independent assessment under clinical governance.",
+    "expected": "A documented pattern of significant performance concerns.",
+    "management": "Protect current patients, arrange appropriate supervision or duty restrictions, and develop a formal remediation plan; seek regulatory advice where relevant.",
+    "disposition": "Clinical governance review promptly; set documented assessment and progress-review dates."
+   },
+   {
+    "tier": "rare",
+    "condition": "High-risk ethical conflict",
+    "features": "A serious disagreement about consent, capacity or competing duties prevents a safe agreed plan.",
+    "discriminator": "The unresolved ethical question itself blocks a time-sensitive decision.",
+    "tests": "Decision-specific capacity assessment and senior ethics or legal review as relevant.",
+    "expected": "An unresolved capacity, authority or competing-duty question.",
+    "management": "Support decision-making, seek senior and jurisdiction-specific advice, and provide necessary urgent care within applicable law.",
+    "disposition": "Immediate senior review when time-critical; otherwise arrange prompt ethics or legal consultation and document interim responsibility."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Immediate patient instability",
+    "features": "Abnormal airway, breathing or circulation, reduced consciousness or rapid deterioration.",
+    "discriminator": "The patient cannot safely wait for routine supervision, teaching or referral.",
+    "tests": "Immediate ABCDE assessment and vital signs.",
+    "expected": "A threatened vital function or deteriorating observations.",
+    "management": "Call for emergency help, stabilise within competence and give a structured handover; do not delay transfer for upskilling.",
+    "disposition": "Call 000 or activate local emergency retrieval; transfer to emergency care."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Safeguarding or legal risk",
+    "features": "Possible abuse, immediate family violence danger, sexual assault or a child at risk of significant harm.",
+    "discriminator": "A specific safety concern requires protection and potentially jurisdiction-specific reporting.",
+    "tests": "Private safety assessment and review of local safeguarding and reporting requirements.",
+    "expected": "An identified immediate danger or reportable concern.",
+    "management": "Arrange a safe setting, involve senior and specialist safeguarding services, and report when required by local law.",
+    "disposition": "Call 000 for immediate danger; otherwise contact the relevant protection or specialist service urgently."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Lack of confidence",
+    "features": "A stable case feels unfamiliar despite relevant training and a workable plan.",
+    "discriminator": "The clinician can explain the task and limits, and a supervisor can confirm safe management.",
+    "tests": "Supervisor review of the proposed plan and current competence.",
+    "expected": "A safe plan within competence, with no missing required privilege or resource.",
+    "management": "Use an agreed level of supervision and feedback; do not equate reassurance alone with competence.",
+    "disposition": "Review with the supervisor during the case; set a targeted learning review if confidence remains limited."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 or activate retrieval for instability, rapid deterioration or immediate danger; stabilise within competence.",
+    "Stop unsafe clinical duties and arrange cover immediately if impairment may put patients at risk.",
+    "Escalate immediately if the agreed supervisor or transfer is unavailable within the safe timeframe."
+   ],
+   "amber": [
+    "Seek senior review before proceeding when competence, consent, privileges, equipment or follow-up responsibility is uncertain.",
+    "Confirm referral acceptance and identify who owns care and pending results while the patient waits.",
+    "Seek jurisdiction-specific safeguarding or notification advice when obligations are unclear."
+   ],
+   "green": [
+    "For a stable, low-risk case, agree a supervised plan, stop points and review time.",
+    "Document the advice, decision, handover and follow-up; arrange a learning debrief and competency review."
+   ]
+  },
+  "pearls": [
+   "Supervision must be available at the level and speed the patient needs; an unreachable supervisor is not a safe plan.",
+   "A competent clinician can still be working in an unsafe setting.",
+   "Do not delay emergency care to complete documentation or training.",
+   "A health concern does not automatically meet the threshold for mandatory notification; seek current jurisdiction-specific advice."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Rural or remote",
+    "ddx": "System failure, Local policy, credentialling or equipment constraint",
+    "clue": "Check retrieval time and remote senior support early; transfer before local observation becomes unsafe."
+   },
+   {
+    "variant": "Infant",
+    "ddx": "Immediate patient instability, Knowledge gap or new procedure requiring guided practice",
+    "clue": "Rapid deterioration or limited paediatric expertise warrants early paediatric review and retrieval planning."
+   },
+   {
+    "variant": "Pregnancy or postpartum",
+    "ddx": "Immediate patient instability, Knowledge gap or new procedure requiring guided practice",
+    "clue": "If an acute obstetric concern exceeds local expertise, contact obstetric services early and arrange transfer according to urgency."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Immediate risk",
+    "q": "What is the patient's current condition, latest observations and trajectory, and what harm could occur if care is delayed?",
+    "why": "Determines whether emergency escalation is needed now."
+   },
+   {
+    "area": "Requested help",
+    "q": "What decision, treatment, procedure or follow-up task do you need help with right now?",
+    "why": "Defines the scope question precisely."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did you recognise the gap, and has the patient's condition or the required task changed since then?",
+    "why": "Identifies deterioration or a new escalation need."
+   },
+   {
+    "area": "Competence",
+    "q": "What training and recent experience do you have with this task, and have you been assessed as competent?",
+    "why": "Distinguishes supervised learning from safe independent practice."
+   },
+   {
+    "area": "Authority",
+    "q": "Are you credentialled or otherwise authorised to perform the task in this setting?",
+    "why": "Identifies a formal scope restriction."
+   },
+   {
+    "area": "Oversight",
+    "q": "Who can supervise or take over, at what level, and how quickly can they attend or review remotely?",
+    "why": "Tests whether supervision is actually available in time."
+   },
+   {
+    "area": "Resources",
+    "q": "Are the required staff, equipment, investigations and post-treatment monitoring available here?",
+    "why": "Identifies setting limitations that may require transfer."
+   },
+   {
+    "area": "Patient preferences and consent",
+    "q": "What does the patient understand and prefer, and are there concerns about capacity, privacy or informed consent?",
+    "why": "Supports shared decisions and identifies issues needing senior advice."
+   },
+   {
+    "area": "Communication",
+    "q": "Is a qualified interpreter, communication support person or culturally appropriate liaison needed and available?",
+    "why": "Enables a reliable assessment, consent discussion and handover."
+   },
+   {
+    "area": "Safeguarding",
+    "q": "Is there an immediate safety concern involving abuse, violence, a child at risk or another vulnerable person?",
+    "why": "May require urgent protection and reporting advice."
+   },
+   {
+    "area": "Clinician wellbeing",
+    "q": "How much have you slept, how long have you been working, and are illness, distress, medicines or substances affecting your performance?",
+    "why": "Identifies a possible need to stop work and arrange cover."
+   },
+   {
+    "area": "Referral and transfer",
+    "q": "Which service can provide the needed care, what is the likely wait or retrieval time, and has it accepted the patient?",
+    "why": "Tests whether the escalation plan can be delivered safely."
+   },
+   {
+    "area": "Continuity",
+    "q": "Who is responsible for the patient, pending results and reassessment while supervision or transfer is arranged?",
+    "why": "Prevents gaps in ownership."
+   },
+   {
+    "area": "Learning needs",
+    "q": "If the patient is safe now, what recurring skill or knowledge gap would benefit from simulation, supervised practice or formal assessment?",
+    "why": "Turns the experience into a targeted upskilling plan."
+   }
+  ]
  }
 }

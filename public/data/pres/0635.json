@@ -354,6 +354,34 @@
   {
    "group": "Diving",
    "advice": "No flying for 12 hours after a single no-decompression dive, or 18-24 hours after multiple dives/decompression stops."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Infants cannot reliably describe dizziness; pallor, unusual drowsiness, poor feeding or breathing difficulty during a flight warrants prompt assessment. Alert cabin crew immediately if the infant is difficult to wake or has breathing difficulty."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Vasovagal symptoms, dehydration and, where relevant, heavy menstrual bleeding may contribute to faintness. Offer confidential assessment and involve a parent or carer with the adolescent’s agreement, taking their capacity to consent into account."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer a culturally safe, non-judgemental assessment and ask whether the patient would like an Aboriginal health worker or support person involved. Explore barriers to follow-up after travel rather than assuming access to local services."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter to clarify the symptoms, explain red flags and support informed consent; do not assume a family member can interpret. Provide translated or clearly explained instructions for seeking help during and after the flight."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Plan follow-up before travel where local assessment or transport may be limited, using telehealth when appropriate. During a flight, advise the patient to alert cabin crew promptly if symptoms are severe or do not resolve."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask how the person communicates symptoms and what assistance they need to move safely, hydrate or access care during travel. Consider mobility limitations, autonomic conditions and medicines when assessing faintness, and involve a support person with consent."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and ask without assumptions about relevant medicines, including gender-affirming oestrogen, and pregnancy possibility. Fainting with chest pain or breathlessness requires emergency assessment, including consideration of pulmonary embolism."
   }
  ],
  "patientEducation": [
@@ -625,6 +653,399 @@
    "topic": "Oral Contraceptive Pill",
    "ask": "\"Are you taking the contraceptive pill or HRT?\"",
    "reason": "Increases VTE risk on long-haul flights; influences advice on stockings and movement."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did symptoms start relative to boarding, take-off, turbulence, descent or landing, and how long did they last?",
+    "why": "Links symptoms to motion, pressure change or another trigger."
+   },
+   {
+    "area": "Symptom character",
+    "q": "Was it spinning, feeling faint, imbalance or a vague lightheadedness? Did you lose consciousness?",
+    "why": "Distinguishes vertigo from presyncope and syncope."
+   },
+   {
+    "area": "Motion triggers",
+    "q": "Do turbulence, reading, screens or head movement provoke nausea or cold sweating?",
+    "why": "Suggests motion sickness."
+   },
+   {
+    "area": "Positional vertigo",
+    "q": "Does rolling over, looking up or tilting your head cause brief spinning, including when you are not flying?",
+    "why": "Identifies a positional vestibular pattern."
+   },
+   {
+    "area": "Ear and sinus symptoms",
+    "q": "During ascent or descent, did you have ear pain, popping, hearing loss, tinnitus, discharge or facial pain?",
+    "why": "Identifies pressure injury and urgent hearing symptoms."
+   },
+   {
+    "area": "Syncope circumstances",
+    "q": "Did symptoms occur on standing, after prolonged sitting or with pain? Was there nausea, warmth, sweating or rapid recovery when lying down?",
+    "why": "Assesses orthostatic and vasovagal patterns."
+   },
+   {
+    "area": "Cardiorespiratory red flags",
+    "q": "Was there chest pressure, breathlessness, palpitations or fainting during exertion or while seated?",
+    "why": "Identifies possible cardiac disease, hypoxia or pulmonary embolism."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Was there double vision, difficulty speaking or swallowing, weakness, numbness, severe headache or inability to walk?",
+    "why": "Identifies possible posterior circulation stroke."
+   },
+   {
+    "area": "VTE exposures",
+    "q": "How long was the flight? Have you had unilateral leg swelling, previous clots, recent surgery, cancer, pregnancy or oestrogen treatment?",
+    "why": "Assesses venous thromboembolism risk."
+   },
+   {
+    "area": "Baseline health",
+    "q": "Do symptoms also occur on the ground? Do you have heart or lung disease, anaemia, migraine or diabetes?",
+    "why": "Identifies susceptibility and non-flight-specific causes."
+   },
+   {
+    "area": "Food, fluids and medicines",
+    "q": "What did you eat and drink, including alcohol? Do you take insulin, diabetes medicines, blood-pressure medicines or sedating travel tablets?",
+    "why": "Identifies hypoglycaemia, volume depletion and medicine effects."
+   },
+   {
+    "area": "Anxiety and impact",
+    "q": "Do fear, rapid breathing or tingling occur around flying, and has this caused you to avoid travel or affected your work?",
+    "why": "Assesses flight anxiety and its functional impact."
+   },
+   {
+    "area": "Recent exposures",
+    "q": "Have you had a cold, nasal congestion, a recent dive, ear surgery or trauma before flying?",
+    "why": "Identifies pressure-related risks and recent diving exposure."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "What did the dizziness feel like?",
+    "answers": [
+     {
+      "answer": "Nausea and cold sweating during turbulence or reading",
+      "pointsTo": "Motion sickness",
+      "why": "Symptoms are linked to perceived motion."
+     },
+     {
+      "answer": "Brief spinning when rolling or tilting the head",
+      "pointsTo": "BPPV",
+      "why": "Brief positional attacks are characteristic."
+     },
+     {
+      "answer": "Nearly blacking out on standing, with warmth and sweating",
+      "pointsTo": "Vasovagal or orthostatic presyncope",
+      "why": "Posture and prodrome help distinguish the cause."
+     }
+    ]
+   },
+   {
+    "q": "Were there associated ear symptoms?",
+    "answers": [
+     {
+      "answer": "Ear pain and fullness during descent",
+      "pointsTo": "Middle ear barotrauma",
+      "why": "Pressure change can injure the middle ear."
+     },
+     {
+      "answer": "Sudden hearing loss with severe vertigo after pressure change",
+      "pointsTo": "Inner ear injury",
+      "why": "Requires urgent ENT assessment."
+     }
+    ]
+   },
+   {
+    "q": "Were there dangerous associated symptoms?",
+    "answers": [
+     {
+      "answer": "Chest pain, severe breathlessness or fainting",
+      "pointsTo": "Cardiac event, pulmonary embolism or hypoxia",
+      "why": "These require emergency assessment."
+     },
+     {
+      "answer": "Double vision, weakness, speech difficulty or inability to walk",
+      "pointsTo": "Stroke",
+      "why": "Posterior circulation stroke can present with dizziness."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "12-lead ECG",
+    "why": "Assess syncope, palpitations or suspected cardiac ischaemia.",
+    "positive": "A relevant arrhythmia, conduction abnormality or ischaemic change.",
+    "changes": "Prompt emergency or cardiology assessment; a normal ECG does not exclude intermittent arrhythmia or acute coronary syndrome."
+   },
+   {
+    "test": "Otoscopy and audiometry",
+    "why": "Assess pressure-related ear symptoms or persistent hearing loss.",
+    "positive": "Retracted or haemorrhagic tympanic membrane suggests barotrauma; audiometry may demonstrate hearing loss.",
+    "changes": "Sudden sensorineural hearing loss or severe vertigo warrants urgent ENT assessment."
+   },
+   {
+    "test": "Dix–Hallpike manoeuvre",
+    "why": "Assess brief, triggered positional vertigo when safe to perform.",
+    "positive": "Reproduction of vertigo with characteristic positional nystagmus.",
+    "changes": "Supports BPPV and guides a canalith-repositioning manoeuvre."
+   },
+   {
+    "test": "Orthostatic blood pressure and pulse",
+    "why": "Assess symptoms provoked by standing.",
+    "positive": "A significant postural blood-pressure fall with reproduced symptoms.",
+    "changes": "Supports orthostatic hypotension and prompts review of fluid status and medicines."
+   },
+   {
+    "test": "Blood glucose",
+    "why": "Assess altered consciousness or suspected hypoglycaemia, particularly with diabetes medicines or missed meals.",
+    "positive": "Low glucose at the time of symptoms.",
+    "changes": "Treat hypoglycaemia immediately and reassess."
+   },
+   {
+    "test": "FBC and targeted iron studies",
+    "why": "Assess suspected anaemia, including fatigue, pallor or bleeding.",
+    "positive": "Low haemoglobin; iron studies may show iron deficiency.",
+    "changes": "Investigate and treat the cause; assess flight suitability individually."
+   },
+   {
+    "test": "VTE assessment and imaging",
+    "why": "Assess suspected pulmonary embolism using clinical probability and the appropriate diagnostic pathway.",
+    "positive": "CT pulmonary angiography shows a pulmonary arterial filling defect; leg ultrasound may show a non-compressible vein.",
+    "changes": "Confirmed VTE requires urgent treatment; D-dimer is interpreted according to clinical probability."
+   },
+   {
+    "test": "Pulse oximetry and respiratory assessment",
+    "why": "Assess breathlessness or suspected hypoxaemia.",
+    "positive": "Reduced oxygen saturation relative to the patient's baseline.",
+    "changes": "Acute hypoxaemia requires urgent assessment; stable patients with lung disease may need specialist altitude assessment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Motion sickness",
+    "features": "Nausea, pallor and cold sweats during turbulence or reading in a moving aircraft.",
+    "discriminator": "Symptoms improve when motion stops or visual input is stabilised.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Typical motion-linked symptoms without focal neurological signs.",
+    "management": "Look at the horizon, avoid screens and sit near the wing. For adults, hyoscine hydrobromide 300 micrograms orally before travel can be considered.",
+    "disposition": "GP review before further travel if recurrent or treatment is ineffective."
+   },
+   {
+    "tier": "common",
+    "condition": "Middle ear barotrauma",
+    "features": "Ear pain, fullness and muffled hearing during descent.",
+    "discriminator": "Symptoms closely track cabin pressure change.",
+    "tests": "Otoscopy",
+    "expected": "Retracted tympanic membrane, effusion or haemorrhage.",
+    "management": "Swallow, chew or gently equalise pressure; avoid forceful Valsalva.",
+    "disposition": "GP review if symptoms persist beyond 48 hours; urgent ENT assessment for sudden hearing loss or severe vertigo."
+   },
+   {
+    "tier": "common",
+    "condition": "Dehydration and orthostatic hypotension",
+    "features": "Lightheadedness on standing after poor fluid intake or alcohol.",
+    "discriminator": "Symptoms improve on lying down and may recur on standing.",
+    "tests": "Orthostatic blood pressure and pulse",
+    "expected": "Postural blood-pressure fall with reproduced symptoms.",
+    "management": "Lie down, replace fluids orally if safe, stand slowly and review contributing medicines.",
+    "disposition": "GP review within 1–2 days if symptoms persist; ED for ongoing collapse or inability to hydrate."
+   },
+   {
+    "tier": "common",
+    "condition": "Vasovagal syncope",
+    "features": "Warmth, nausea and sweating before transient loss of consciousness, followed by prompt recovery.",
+    "discriminator": "A recognisable prodrome and trigger such as pain or prolonged upright posture.",
+    "tests": "ECG and clinical assessment after syncope",
+    "expected": "ECG usually without a causative cardiac abnormality.",
+    "management": "Lie flat with legs raised when symptoms begin; discuss trigger avoidance and hydration.",
+    "disposition": "Prompt GP assessment after syncope; ED for exertional or seated syncope, injury, chest pain or incomplete recovery."
+   },
+   {
+    "tier": "common",
+    "condition": "Flight anxiety with hyperventilation",
+    "features": "Fear of flying, rapid breathing and tingling around the mouth or in the hands.",
+    "discriminator": "Symptoms occur with flight-related fear and settle as anxiety and breathing slow.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "A reproducible anxiety-related pattern after medical causes are assessed.",
+    "management": "Use reassurance and slow breathing; offer exposure-based cognitive behavioural therapy. Do not routinely use sedatives for flying.",
+    "disposition": "GP review within a few weeks; refer to psychology if travel avoidance or distress persists."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Benign paroxysmal positional vertigo",
+    "features": "Brief spinning triggered by rolling over or looking up.",
+    "discriminator": "Attacks are positional and usually last less than a minute.",
+    "tests": "Dix–Hallpike manoeuvre",
+    "expected": "Triggered vertigo with characteristic positional nystagmus.",
+    "management": "Perform a canalith-repositioning manoeuvre appropriate to the affected canal.",
+    "disposition": "GP review within 1–2 weeks; vestibular physiotherapy or ENT referral if persistent or atypical."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Vestibular migraine",
+    "features": "Recurrent vertigo or motion sensitivity in a person with migraine, sometimes with light or sound sensitivity.",
+    "discriminator": "Episodes may occur without headache and are not restricted to flying.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Recurrent vestibular episodes with migraine features after assessment for alternatives.",
+    "management": "Identify triggers, maintain sleep and meals, and treat migraine according to the patient's established plan.",
+    "disposition": "GP review within 2–4 weeks; neurology referral if diagnosis is uncertain or episodes are disabling."
+   },
+   {
+    "tier": "rare",
+    "condition": "Perilymph fistula or other inner ear barotrauma",
+    "features": "Sudden vertigo and hearing loss after a marked pressure change.",
+    "discriminator": "Acute auditory and vestibular symptoms immediately after pressure injury.",
+    "tests": "Urgent ear examination and audiometry",
+    "expected": "Audiometry may show sensorineural hearing loss; otoscopy can be normal.",
+    "management": "Avoid straining and further pressure exposure; arrange urgent specialist assessment.",
+    "disposition": "Same-day ED or urgent ENT assessment, especially for sudden hearing loss or severe vertigo."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pulmonary embolism",
+    "features": "New breathlessness, pleuritic chest pain, syncope or unilateral leg swelling after travel.",
+    "discriminator": "Acute respiratory or pleuritic symptoms with VTE risk factors.",
+    "tests": "Clinical probability assessment and appropriate VTE imaging",
+    "expected": "CT pulmonary angiography may show a pulmonary arterial filling defect.",
+    "management": "Call 000 for severe symptoms; provide oxygen if hypoxaemic and arrange urgent anticoagulation assessment.",
+    "disposition": "Immediate ED assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute myocardial ischaemia",
+    "features": "Chest pressure, diaphoresis, breathlessness or unexplained faintness.",
+    "discriminator": "Ischaemia can present without chest pain, particularly in older people and those with diabetes.",
+    "tests": "Serial ECGs and troponin",
+    "expected": "Ischaemic ECG changes and/or a dynamic troponin rise.",
+    "management": "Call 000, stop exertion and arrange acute coronary syndrome treatment in ED.",
+    "disposition": "Immediate ED assessment; do not fly until medically assessed."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hypoxaemia related to cardiorespiratory disease",
+    "features": "Breathlessness, confusion or faintness in a person with significant lung or heart disease.",
+    "discriminator": "Symptoms may worsen at cabin altitude and may be accompanied by low oxygen saturation.",
+    "tests": "Pulse oximetry and clinical respiratory assessment",
+    "expected": "Reduced oxygen saturation relative to baseline.",
+    "management": "Alert cabin crew, provide oxygen if available and assess for the underlying cause.",
+    "disposition": "ED for acute symptoms; respiratory specialist assessment before future flights when altitude tolerance is uncertain."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Posterior circulation stroke or TIA",
+    "features": "Acute vertigo with double vision, dysarthria, limb weakness or severe gait difficulty.",
+    "discriminator": "New focal neurological signs or inability to walk suggest a central cause.",
+    "tests": "Urgent neurological assessment and brain/vascular imaging",
+    "expected": "Imaging may show posterior circulation ischaemia or arterial occlusion; early imaging can be normal.",
+    "management": "Call 000 and document the time last known well.",
+    "disposition": "Immediate ED stroke assessment, including when symptoms have resolved."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Anaemia",
+    "features": "Fatigue, pallor, exertional breathlessness or dizziness, including on the ground.",
+    "discriminator": "Symptoms are not necessarily tied to motion or pressure change.",
+    "tests": "FBC and targeted iron studies",
+    "expected": "Low haemoglobin; iron deficiency may be present.",
+    "management": "Investigate and treat the cause of anaemia; assess fitness to fly individually.",
+    "disposition": "GP review within days; ED for syncope, chest pain, severe breathlessness or suspected significant bleeding."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypoglycaemia",
+    "features": "Sweating, tremor, hunger, confusion or faintness after missed meals, especially with insulin or sulfonylureas.",
+    "discriminator": "Low glucose during symptoms and improvement after glucose.",
+    "tests": "Capillary blood glucose",
+    "expected": "Low glucose during the episode.",
+    "management": "If conscious and able to swallow, give 15 g fast-acting carbohydrate and recheck glucose after 15 minutes; repeat if still low.",
+    "disposition": "ED or 000 if unconscious, unable to swallow, recurrent or not recovering; GP diabetes review promptly."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Sinus barotrauma",
+    "features": "Focal facial or forehead pain during ascent or descent, sometimes with nasal congestion or bleeding.",
+    "discriminator": "Pain is centred over a sinus and linked to pressure change rather than spinning.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Localised pressure-related facial pain, often with nasal congestion.",
+    "management": "Avoid further flying while acutely congested where possible; use saline and simple analgesia as appropriate.",
+    "disposition": "GP review within 1–2 days if pain persists; urgent assessment for facial swelling, visual symptoms or severe headache."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Hyoscine hydrobromide",
+    "dose": "300 micrograms for adults",
+    "route": "Oral",
+    "frequency": "Before travel",
+    "duration": "Single preventive dose; check the specific product instructions before any repeat dose",
+    "adverse": "Drowsiness, dry mouth, blurred vision and urinary retention.",
+    "contraindications": "Glaucoma or urinary retention; check individual product information and comorbidities.",
+    "monitoring": "Sedation and anticholinergic effects; avoid alcohol and driving if affected.",
+    "source": "Australian consumer medicine information for the specific hyoscine hydrobromide product; Australian Medicines Handbook."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for chest pain, severe breathlessness, collapse, new focal neurological symptoms or inability to walk.",
+    "Seek emergency assessment for sudden hearing loss with severe vertigo or for hypoglycaemia with impaired consciousness.",
+    "In flight, alert cabin crew immediately and lie flat if feeling faint."
+   ],
+   "amber": [
+    "Arrange prompt assessment after any unexplained loss of consciousness, even if recovered.",
+    "See a GP if ear pain or fullness persists beyond 48 hours, or sooner if worsening.",
+    "Seek prompt assessment for new unilateral leg swelling after travel."
+   ],
+   "green": [
+    "For typical motion sickness, look at a stable horizon, avoid reading and consider a seat near the wing.",
+    "Drink to thirst, limit alcohol and move or exercise the legs regularly during long flights.",
+    "Review recurrent symptoms before the next flight and agree on a travel plan."
+   ]
+  },
+  "pearls": [
+   "HINTS is appropriate only in continuous acute vestibular syndrome with spontaneous nystagmus and when performed by a trained clinician; it is not a general test for all dizziness.",
+   "A normal ECG does not exclude intermittent arrhythmia, and absence of focal signs does not reliably exclude posterior circulation stroke.",
+   "Promethazine is sedating, not a non-sedating motion-sickness medicine. Avoid combining sedating travel medicines with alcohol.",
+   "Routine nasal decongestants are not necessary for every passenger with a cold; evidence for preventing ear barotrauma is limited and suitability varies.",
+   "Fitness to fly depends on stability, function, the condition and airline requirements; do not rely on a single haemoglobin threshold or fixed interval alone. Arrange specialist or airline clearance when needed.",
+   "After a recent dive, consider decompression illness as well as ear injury and seek urgent specialist advice if symptoms occur.",
+   "Do not use aspirin solely for travel-related VTE prevention; assess prevention individually."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Motion Sickness, Barotitis Media",
+   "clue": "Nausea with head movement suggests motion sickness; ear pain or popping during descent suggests barotitis.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Pulmonary Embolism, Vasovagal Syncope",
+   "clue": "Pregnancy and the postpartum period increase VTE risk. Sudden breathlessness, chest pain or hypoxia requires urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "BPPV, TIA, Silent Myocardial Ischaemia",
+   "clue": "Brief spinning with head movement suggests BPPV; focal neurological symptoms or unexplained faintness require urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Long-haul traveller",
+   "ddx": "Pulmonary Embolism",
+   "clue": "Prolonged travel increases VTE risk, especially with other risk factors. Sudden breathlessness, chest pain or hypoxia warrants urgent assessment.",
+   "kind": "age-sex"
   }
  ]
 }

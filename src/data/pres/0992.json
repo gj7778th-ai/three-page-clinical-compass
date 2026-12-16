@@ -373,6 +373,30 @@
    "presentation": "Arriving on remand; reports morning nausea, mild uterine cramping, fear of miscarriage from withdrawal.",
    "discriminator": "Opioid withdrawal induces fetal distress, hypoxia, and spontaneous abortion.",
    "management": "Verify last dose urgently with community pharmacy. Administer full verified dose under DOT immediately; do NOT attempt opioid reduction during pregnancy."
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Verified chronic opioid agonist treatment requiring seamless continuation, Type 1 diabetes",
+   "clue": "Urgently coordinate OAT and insulin continuity with obstetric and addiction services; avoid unplanned opioid withdrawal.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Alcohol dependence and withdrawal, Sedative-hypnotic dependence and withdrawal",
+   "clue": "Assess withdrawal and overdose risk, capacity and confidentiality; verify doses with the prescriber and involve a guardian where appropriate.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Injecting drug use",
+   "ddx": "HIV infection requiring uninterrupted antiretroviral treatment, Verified chronic opioid agonist treatment requiring seamless continuation",
+   "clue": "Ask privately about recent use and offer consented blood-borne virus testing; fever or rigors require urgent assessment for infection.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Sedative-hypnotic dependence and withdrawal",
+   "clue": "Assess falls, cognition and respiratory status carefully because sedative toxicity and withdrawal can coexist.",
+   "kind": "age-sex"
   }
  ],
  "conditionMgmt": [
@@ -545,6 +569,30 @@
   {
    "group": "Remand / High-Turnover Detainees",
    "advice": "High risk of unexpected release to court without medications. Ensure 3-day takeaway bridge scripts and naloxone distribution upon departure."
+  },
+  {
+   "group": "Children",
+   "advice": "For children in youth detention, verify medicines and weight-based doses with the prescriber and, where appropriate, a parent or guardian. Assess the child’s capacity and applicable consent requirements, and avoid interrupting essential treatment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess capacity to consent and explain confidentiality and its limits in custody. Verify regular prescriptions, including medicines for ADHD or mental health conditions, and assess for withdrawal if treatment has been interrupted."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter rather than another detainee or family member to obtain the medication history and explain treatment. Check overseas medicine names, formulations and doses, and arrange culturally safe continuity of care."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Contact the usual remote clinic or Aboriginal Community Controlled Health Service, with consent, to verify treatment and arrange follow-up. Plan medicine supply and access to a prescriber before transfer or release, particularly where pharmacies and transport are limited."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible communication and reasonable adjustments, and involve a support person or substitute decision-maker where appropriate. Check the person can access and take their medicines in custody, including any required administration aids or support."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask privately and without assumptions about regular treatment, including gender-affirming hormones, HIV treatment or prevention medicines. Verify prescriptions and support continuity while protecting sensitive health information from unnecessary disclosure."
   }
  ],
  "patientEducation": [
@@ -727,5 +775,399 @@
    "ask": "Did you swallow or insert any balloons, packages, or drugs into your body before coming into the cells?",
    "why": "Rupture of concealed drug packages inside custody causes catastrophic, rapidly fatal overdose requiring emergency laparotomy."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What is each medicine, formulation, dose and last administration time?",
+    "answers": [
+     {
+      "answer": "Methadone or buprenorphine treatment",
+      "pointsTo": "Verified chronic opioid agonist treatment requiring seamless continuation",
+      "why": "The last administered dose and missed doses determine safe continuation."
+     },
+     {
+      "answer": "Clozapine missed for more than 48 hours",
+      "pointsTo": "Acute neuroleptic withdrawal catatonia following abrupt cessation of clozapine",
+      "why": "The previous dose must not be restarted without specialist retitration."
+     }
+    ]
+   },
+   {
+    "q": "Have you used alcohol or sedatives daily, and when was your last use?",
+    "answers": [
+     {
+      "answer": "Daily alcohol with tremor and sweating after stopping",
+      "pointsTo": "Alcohol dependence and withdrawal",
+      "why": "Withdrawal can progress to seizures or delirium."
+     },
+     {
+      "answer": "Regular benzodiazepine use with worsening tremor",
+      "pointsTo": "Sedative-hypnotic dependence and withdrawal",
+      "why": "Abrupt cessation can cause seizures, even when use was unprescribed."
+     }
+    ]
+   },
+   {
+    "q": "Do you have type 1 diabetes, and when did you last receive insulin?",
+    "answers": [
+     {
+      "answer": "Missed insulin with vomiting or rapid breathing",
+      "pointsTo": "Diabetic ketoacidosis",
+      "why": "Check glucose and ketones immediately and arrange emergency transfer."
+     }
+    ]
+   },
+   {
+    "q": "Have you had a seizure, or missed an antiseizure medicine?",
+    "answers": [
+     {
+      "answer": "Epilepsy with missed doses or a recent seizure",
+      "pointsTo": "Epilepsy with interrupted antiseizure treatment",
+      "why": "Prompt continuation and a seizure plan reduce harm."
+     }
+    ]
+   },
+   {
+    "q": "Have you stopped smoking since admission?",
+    "answers": [
+     {
+      "answer": "Craving, irritability and insomnia after smoking stopped",
+      "pointsTo": "Severe untreated nicotine withdrawal",
+      "why": "Nicotine withdrawal can be mistaken for worsening psychiatric symptoms."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Community pharmacy, usual prescriber and available state or territory real-time prescription monitoring",
+    "why": "Reconcile formulation, dose, dispensing history and, for supervised OAT, the last observed administration.",
+    "positive": "A pharmacy administration record identifies the actual last supervised OAT dose; a dispensing record alone does not prove ingestion.",
+    "changes": "Guides safe continuation or restart and prevents duplicate dosing. If records are unavailable, urgently assess and seek an individualised bridging plan rather than abandoning care."
+   },
+   {
+    "test": "Capillary glucose and blood or urine ketones",
+    "why": "Assess a person with diabetes, missed insulin or symptoms of ketoacidosis.",
+    "positive": "Hyperglycaemia with elevated ketones raises concern for diabetic ketoacidosis; glucose may occasionally be lower, including with an SGLT2 inhibitor.",
+    "changes": "Vomiting, illness or raised ketones requires urgent clinical assessment and possible ED transfer; do not wait for all confirmatory results."
+   },
+   {
+    "test": "Targeted urine drug testing, with confirmatory testing when appropriate",
+    "why": "Supplement a non-judgemental substance history when the result will affect care and consent or applicable policy permits testing.",
+    "positive": "A detected drug or metabolite indicates exposure within the assay's detection window.",
+    "changes": "Consider intoxication and interactions; a positive result does not establish dose or adherence, and a negative result does not prove diversion."
+   },
+   {
+    "test": "12-lead ECG",
+    "why": "Assess methadone-associated QT risk when clinically indicated, including interacting medicines, syncope or known cardiac disease.",
+    "positive": "A prolonged QTc increases concern for ventricular arrhythmia.",
+    "changes": "Correct reversible risks and seek specialist advice about methadone; an ECG should not automatically delay essential treatment."
+   },
+   {
+    "test": "HIV viral load, CD4 count and renal function",
+    "why": "Assess known HIV and the safety and effectiveness of its verified antiretroviral regimen.",
+    "positive": "Detectable HIV RNA suggests viraemia; reduced kidney function may require regimen adjustment.",
+    "changes": "Arrange HIV specialist review and preserve an effective complete regimen; do not delay established treatment solely for results."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Verified chronic opioid agonist treatment requiring seamless continuation",
+    "features": "Established methadone or buprenorphine treatment; missed doses may cause yawning, rhinorrhoea, cramps and diarrhoea.",
+    "discriminator": "The pharmacy or program record identifies the formulation, dose and last observed administration.",
+    "tests": "Pharmacy or opioid treatment program administration record; clinical withdrawal and sedation assessment.",
+    "expected": "A verified recent dose supports continuation; objective withdrawal may be present after interruption.",
+    "management": "Continue the verified methadone or buprenorphine regimen under an appropriate supervised plan if clinically safe. After missed or uncertain doses, seek same-day addiction advice for an individualised restart; withhold a dose during significant intoxication or sedation and reassess urgently.",
+    "disposition": "Medical review on reception and at least daily while unstable; urgent addiction-service advice for uncertainty, missed doses or polysubstance use."
+   },
+   {
+    "tier": "common",
+    "condition": "Alcohol dependence and withdrawal",
+    "features": "Heavy regular alcohol use followed by tremor, sweating, nausea and anxiety after cessation.",
+    "discriminator": "A previous withdrawal seizure or delirium predicts a complicated withdrawal course.",
+    "tests": "Clinical diagnosis and monitored withdrawal assessment; glucose and electrolytes when clinically indicated.",
+    "expected": "Tremor and autonomic activation after cessation support withdrawal; low glucose or electrolyte abnormalities may coexist.",
+    "management": "Arrange monitored withdrawal treatment with diazepam under the local protocol and assess sedation; give thiamine according to nutritional risk and local guidance.",
+    "disposition": "Same-day medical assessment; ED for seizure, confusion, hallucinations, marked instability or inability to provide adequate monitoring."
+   },
+   {
+    "tier": "common",
+    "condition": "Sedative-hypnotic dependence and withdrawal",
+    "features": "Regular benzodiazepine or z-drug use followed by anxiety, insomnia, tremor and perceptual disturbance after interruption.",
+    "discriminator": "Withdrawal can occur after prescribed or unprescribed use, and a negative prescription-monitoring record does not exclude dependence.",
+    "tests": "Clinical diagnosis and serial withdrawal and sedation assessment; verify medicines with pharmacy and prescriber.",
+    "expected": "Objective tremor or autonomic symptoms after interruption supports withdrawal.",
+    "management": "Avoid abrupt cessation; develop an individualised supervised diazepam stabilisation and gradual taper with addiction advice, balancing concurrent opioid or alcohol sedation.",
+    "disposition": "Same-day clinician review with observations appropriate to risk; ED for seizure, delirium or unstable vital signs."
+   },
+   {
+    "tier": "common",
+    "condition": "Schizophrenia on maintenance antipsychotic treatment",
+    "features": "Established schizophrenia treated with oral or long-acting antipsychotic medication; interruption may precede recurrent hallucinations or delusions.",
+    "discriminator": "The dispensing or injection record identifies the actual formulation and last administration date.",
+    "tests": "Clinical mental state examination and verification of the antipsychotic regimen.",
+    "expected": "A documented maintenance regimen and, if relapsing, characteristic psychotic symptoms.",
+    "management": "Continue the verified antipsychotic and dose when safe; check the product-specific missed-dose instructions for long-acting injections.",
+    "disposition": "Mental health review promptly; same-day urgent psychiatric assessment for acute psychosis, suicidality or inability to care for self."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Chronic non-cancer pain previously managed on long-term opioids",
+    "features": "Persistent pain with established functional limitations and a history of regular prescribed opioid analgesia.",
+    "discriminator": "The indication and analgesic regimen differ from opioid agonist treatment for opioid dependence.",
+    "tests": "Clinical pain and functional assessment; confirm the analgesic, formulation and dispensing history.",
+    "expected": "A reproducible pain history with a documented analgesic regimen.",
+    "management": "Continue or adjust verified treatment according to clinical risk, sedation and function; use an individualised gradual taper if indicated, not automatic abrupt cessation.",
+    "disposition": "GP review within 48 hours; pain or addiction specialist review for complex dosing or dependence."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "HIV infection requiring uninterrupted antiretroviral treatment",
+    "features": "Known HIV treated with a complete antiretroviral regimen; an interruption may be asymptomatic initially.",
+    "discriminator": "The exact combination and possible interactions must be confirmed; partial continuation can compromise treatment.",
+    "tests": "Verify the complete regimen; HIV viral load, CD4 count and renal function.",
+    "expected": "Records confirm the regimen; detectable viral load indicates viraemia.",
+    "management": "Continue the verified complete antiretroviral regimen at the prescribed doses; check interactions and consult the treating HIV service if supply is uncertain.",
+    "disposition": "Same-day HIV prescriber or specialist contact if interruption is imminent; arrange ongoing confidential follow-up."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Type 1 diabetes",
+    "features": "Known type 1 diabetes requiring basal insulin even when not eating; missed doses may cause thirst and polyuria.",
+    "discriminator": "Insulin dependence and the last basal dose distinguish this from a routine prescription request.",
+    "tests": "Capillary glucose; blood ketones if unwell, hyperglycaemic or insulin has been missed.",
+    "expected": "Elevated glucose or ketones may indicate insufficient insulin.",
+    "management": "Urgently verify and continue individualised basal and meal insulin, with glucose monitoring and access to hypoglycaemia treatment; seek immediate clinical advice if the regimen cannot be verified.",
+    "disposition": "Same-day medical review; ED for vomiting, raised ketones or suspected ketoacidosis."
+   },
+   {
+    "tier": "rare",
+    "condition": "Adrenal insufficiency",
+    "features": "Known adrenal insufficiency or long-term glucocorticoid replacement; missed hydrocortisone may cause weakness, vomiting and hypotension.",
+    "discriminator": "A steroid emergency card or specialist record identifies replacement and sick-day requirements.",
+    "tests": "Clinical assessment, glucose and electrolytes; verify the replacement regimen.",
+    "expected": "Hypoglycaemia, hyponatraemia or hyperkalaemia may accompany adrenal crisis, but normal results do not exclude it.",
+    "management": "Continue verified hydrocortisone replacement. If adrenal crisis is suspected, give hydrocortisone 100 mg IM or IV immediately and arrange emergency treatment without waiting for tests.",
+    "disposition": "Immediate ED transfer for suspected crisis; same-day clinician review and supply for missed replacement."
+   },
+   {
+    "tier": "rare",
+    "condition": "Acute neuroleptic withdrawal catatonia following abrupt cessation of clozapine",
+    "features": "Abrupt clozapine interruption followed by mutism, posturing, immobility or marked withdrawal from interaction.",
+    "discriminator": "An established clozapine regimen with recent interruption points to a treatment-related emergency.",
+    "tests": "Clinical examination for catatonia and urgent verification of the last clozapine dose and blood-monitoring status.",
+    "expected": "Characteristic catatonic signs after interruption; no single routine blood test confirms catatonia.",
+    "management": "Do not restart the previous clozapine dose after an interruption exceeding 48 hours; urgently consult psychiatry and the clozapine service for retitration and catatonia treatment.",
+    "disposition": "Same-day emergency psychiatric assessment; ED if medically unstable, unable to eat or drink, or timely psychiatric care is unavailable."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Diabetic ketoacidosis",
+    "features": "Vomiting, abdominal pain, dehydration and deep or rapid breathing after missed insulin.",
+    "discriminator": "Raised ketones with illness and metabolic acidosis indicate ketoacidosis rather than uncomplicated withdrawal.",
+    "tests": "Immediate capillary glucose and blood ketones; hospital venous blood gas and electrolytes.",
+    "expected": "Elevated ketones with metabolic acidosis; glucose is usually elevated but may be lower in some cases.",
+    "management": "Arrange emergency transfer and begin resuscitation according to local protocol; hospital treatment requires fluids, insulin and potassium monitoring.",
+    "disposition": "ED immediately; do not wait for a blood gas or pharmacy verification before transfer."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Epilepsy with interrupted antiseizure treatment",
+    "features": "Known epilepsy with missed antiseizure doses, recurrent stereotyped events or a recent seizure.",
+    "discriminator": "The usual medicine, formulation, last dose and prior seizure pattern guide safe continuation.",
+    "tests": "Clinical seizure assessment and medication verification; drug level when useful for the specific medicine and timing.",
+    "expected": "A verified antiseizure regimen; a low level may support inadequate exposure but does not alone predict an imminent seizure.",
+    "management": "Continue the verified antiseizure medicine and dose promptly; obtain urgent specialist advice about restarting medicines requiring retitration, including lamotrigine.",
+    "disposition": "Same-day medical review; emergency response and ED for prolonged, repeated or atypical seizures or persistent impaired consciousness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Severe untreated nicotine withdrawal",
+    "features": "Craving, irritability, restlessness and difficulty sleeping after smoking stops on entry to custody.",
+    "discriminator": "The timing follows nicotine cessation and prominent craving is reported.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Symptoms begin after nicotine cessation and are accompanied by craving.",
+    "management": "Offer nicotine replacement with an individualised patch and/or short-acting preparation, plus behavioural support.",
+    "disposition": "GP or nursing review within 48 hours to assess cravings, sleep and treatment access."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Methadone",
+    "dose": "Continue the individually verified maintenance dose only if safe; missed or uncertain doses require an individualised restart.",
+    "route": "Oral",
+    "frequency": "As verified, usually daily",
+    "duration": "Ongoing while indicated",
+    "adverse": "Sedation, respiratory depression, constipation and QT prolongation.",
+    "contraindications": "Significant respiratory depression or acute intoxication requires urgent assessment before dosing.",
+    "monitoring": "Last administered dose, sedation, respiratory status, withdrawal, interactions and ECG when indicated.",
+    "source": "Australian national guidelines for medication-assisted treatment of opioid dependence; relevant state or territory OAT guidance"
+   },
+   {
+    "drug": "Diazepam",
+    "dose": "Individualised to withdrawal severity, tolerance and local protocol; avoid a fixed taper for all patients.",
+    "route": "Oral",
+    "frequency": "According to the supervised withdrawal plan",
+    "duration": "Individualised gradual reduction",
+    "adverse": "Sedation, falls and respiratory depression, particularly with opioids or alcohol.",
+    "contraindications": "Severe respiratory depression; use specialist advice in myasthenia gravis.",
+    "monitoring": "Sedation, respiratory rate, vital signs and withdrawal symptoms.",
+    "source": "RACGP guidance on prescribing drugs of dependence; Australian Medicines Handbook"
+   },
+   {
+    "drug": "Hydrocortisone",
+    "dose": "100 mg for suspected adrenal crisis.",
+    "route": "Intramuscular or intravenous",
+    "frequency": "Immediately as an initial emergency dose",
+    "duration": "Further treatment in hospital under the emergency protocol.",
+    "adverse": "Hyperglycaemia and fluid retention.",
+    "contraindications": "Do not delay emergency treatment for suspected adrenal crisis because of a precaution.",
+    "monitoring": "Blood pressure, glucose, electrolytes and clinical response.",
+    "source": "Australian Medicines Handbook; Australian adrenal crisis emergency guidance"
+   },
+   {
+    "drug": "Clozapine",
+    "dose": "If interrupted for more than 48 hours, specialist-directed retitration; the initial restart dose is generally 12.5 mg once or twice on the first day.",
+    "route": "Oral",
+    "frequency": "As directed by the clozapine service",
+    "duration": "Ongoing when clinically indicated",
+    "adverse": "Sedation, hypotension, seizures, severe constipation and blood dyscrasias.",
+    "contraindications": "Do not restart the previous maintenance dose after a prolonged interruption.",
+    "monitoring": "Mandatory blood monitoring, pulse, blood pressure, sedation and bowel function.",
+    "source": "Australian Medicines Handbook; Australian clozapine product information and local clozapine service"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call the emergency response or 000 for reduced consciousness, slow or absent breathing, or suspected overdose; support ventilation and give naloxone according to the emergency protocol.",
+    "Immediate ED transfer for a prolonged or repeated seizure, delirium, severe withdrawal, or suspected Wernicke encephalopathy.",
+    "Immediate ED transfer for vomiting or rapid breathing with raised ketones, suspected adrenal crisis, or severe hypoglycaemia.",
+    "Urgently assess fever and rigors for sepsis, and headache or fluctuating consciousness after injury for intracranial bleeding; do not assume withdrawal.",
+    "Obtain urgent mental health assessment for suicidal intent, severe psychosis or catatonia."
+   ],
+   "amber": [
+    "Same-day review for missed insulin, antiseizure medicines, steroid replacement, antiretrovirals or clozapine.",
+    "Same-day review for increasing tremor, sweating, diarrhoea, cravings, pain or sedation, or an uncertain OAT last dose.",
+    "Privately assess threats, standover or inability to access medicines; arrange a safe administration plan."
+   ],
+   "green": [
+    "Explain the agreed medicines, observations and how to contact health staff at any hour.",
+    "Reconcile medicines again at transfer and release; arrange prescriptions, community follow-up and take-home naloxone where appropriate."
+   ]
+  },
+  "pearls": [
+   "A dispensing record is not proof of ingestion, and urine drug testing cannot establish diversion by itself.",
+   "Do not label an unverified request as malingering: assess withdrawal, pain, safety and access to verification without judgement.",
+   "Urgent clinical treatment may be needed before external verification is available; document the assessment, attempts to verify and senior advice.",
+   "Formulary restrictions and supervised administration are jurisdiction-specific; do not automatically stop pregabalin, quetiapine or other medicines.",
+   "Offer blood-borne virus testing with informed consent and appropriate confidentiality; testing is not universally mandatory.",
+   "After release, reduced opioid tolerance increases overdose risk. Plan continuity of OAT and naloxone access before departure."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Verified chronic opioid agonist treatment requiring seamless continuation, Type 1 diabetes",
+    "clue": "Urgently coordinate OAT and insulin continuity with obstetric and addiction services; avoid unplanned opioid withdrawal."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Alcohol dependence and withdrawal, Sedative-hypnotic dependence and withdrawal",
+    "clue": "Assess withdrawal and overdose risk, capacity and confidentiality; verify doses with the prescriber and involve a guardian where appropriate."
+   },
+   {
+    "variant": "Injecting drug use",
+    "ddx": "HIV infection requiring uninterrupted antiretroviral treatment, Verified chronic opioid agonist treatment requiring seamless continuation",
+    "clue": "Ask privately about recent use and offer consented blood-borne virus testing; fever or rigors require urgent assessment for infection."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Sedative-hypnotic dependence and withdrawal",
+    "clue": "Assess falls, cognition and respiratory status carefully because sedative toxicity and withdrawal can coexist."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Complete regimen",
+    "q": "Which prescribed, over-the-counter and complementary medicines do you take, including inhalers, injections and patches?",
+    "why": "Identifies medicines that may otherwise be omitted."
+   },
+   {
+    "area": "Timing",
+    "q": "For each medicine, what dose and formulation do you use, when was the last dose, and have any doses been missed?",
+    "why": "Determines urgency and safe restart."
+   },
+   {
+    "area": "Verification",
+    "q": "Which pharmacy, GP, specialist or treatment program can confirm your regimen and supervised doses?",
+    "why": "Identifies the best reconciliation sources."
+   },
+   {
+    "area": "Critical illness",
+    "q": "Do you have diabetes, epilepsy, adrenal insufficiency, a transplant or another condition where missing treatment has made you acutely unwell?",
+    "why": "Prioritises time-critical treatment."
+   },
+   {
+    "area": "Opioid treatment",
+    "q": "Are you receiving methadone or buprenorphine, including a depot injection, and where and when was it last administered?",
+    "why": "Avoids duplicate dosing and unsafe restarting."
+   },
+   {
+    "area": "Alcohol and sedatives",
+    "q": "How much alcohol, benzodiazepine or sleeping medicine have you used regularly, prescribed or otherwise, and when was your last use?",
+    "why": "Estimates withdrawal and sedation risk."
+   },
+   {
+    "area": "Other substance exposure",
+    "q": "Have you recently used opioids, stimulants or other substances, and by what route?",
+    "why": "Identifies intoxication, interactions and withdrawal risk."
+   },
+   {
+    "area": "Withdrawal symptoms",
+    "q": "Since your last dose or substance use, have you developed tremor, sweating, vomiting, diarrhoea, hallucinations or seizures?",
+    "why": "Detects evolving withdrawal and emergencies."
+   },
+   {
+    "area": "Previous complications",
+    "q": "Have you previously had withdrawal seizures, delirium, overdose or needed hospital care during withdrawal?",
+    "why": "Identifies risk of a complicated course."
+   },
+   {
+    "area": "Psychiatric medicines",
+    "q": "Do you take clozapine, lithium or a long-acting antipsychotic, and when was your last dose or injection?",
+    "why": "Identifies medicines needing specific monitoring or restart plans."
+   },
+   {
+    "area": "Mental state and safety",
+    "q": "Are you hearing or seeing things others do not, feeling unsafe, or having thoughts of harming yourself?",
+    "why": "Identifies urgent mental health needs."
+   },
+   {
+    "area": "Acute physical symptoms",
+    "q": "Do you have fever, a severe headache, confusion, thirst, abdominal pain, rapid breathing or recent head injury?",
+    "why": "Detects illness that could be mistaken for withdrawal."
+   },
+   {
+    "area": "Nicotine",
+    "q": "Were you smoking or using nicotine before custody, and are cravings or irritability affecting you now?",
+    "why": "Identifies treatable nicotine withdrawal."
+   },
+   {
+    "area": "Access and coercion",
+    "q": "Can you access and take your medicines safely here, and is anyone pressuring you to request or give them medication?",
+    "why": "Identifies administration barriers and standover risk."
+   },
+   {
+    "area": "Continuity and communication",
+    "q": "Are transfer, court or release expected soon, and do you need an interpreter or support person to help with your care?",
+    "why": "Supports an accessible, uninterrupted transfer plan."
+   }
+  ]
+ }
 }
