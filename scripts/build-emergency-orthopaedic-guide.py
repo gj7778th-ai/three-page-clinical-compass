@@ -17,7 +17,7 @@ HTML = r"""<!-- Written by scripts/build-emergency-orthopaedic-guide.py; origina
 <li>No blind forceful reduction, no repeated failed attempts and no routine office procedural sedation. Threatened skin or perfusion requires immediate action by a competent clinician in an appropriate emergency setting while urgent transfer is arranged.</li>
 <li>Palpable pulses do not exclude arterial injury or compartment syndrome. Normal initial imaging does not exclude every fracture or ligament injury.</li>
 </ul>
-<nav aria-label="Orthopaedic guide contents"><strong>On this page:</strong> <a href="#dislocations">Dislocations</a> · <a href="#upper-matrix">Upper-limb immobilisation</a> · <a href="#lower-matrix">Lower-limb immobilisation</a> · <a href="#splint-cast">Splint versus cast</a> · <a href="#plaster-layers">Plaster layers and padding</a> · <a href="#cast-review-removal">Review and removal</a> · <a href="#referral-tiers">Referral tiers</a> · <a href="#equipment">Equipment</a> · <a href="#procedure-cards">Procedure cards</a> · <a href="#cm-australian">Australian primary references</a> · <a href="#casting-manual">Illustrated splinting and casting manual</a> · <a href="#special-groups">Adults, children and rural practice</a> · <a href="#practice-questions">Practice questions</a> · <a href="#atlas-links">Related Atlas sheets and procedures</a> · <a href="#references">References</a></nav>
+<nav aria-label="Orthopaedic guide contents"><strong>On this page:</strong> <a href="#dislocations">Dislocations</a> · <a href="#dislocation-gallery">Dislocation pictures: real X-rays and photographs</a> · <a href="#upper-matrix">Upper-limb immobilisation</a> · <a href="#lower-matrix">Lower-limb immobilisation</a> · <a href="#splint-cast">Splint versus cast</a> · <a href="#plaster-layers">Plaster layers and padding</a> · <a href="#cast-review-removal">Review and removal</a> · <a href="#referral-tiers">Referral tiers</a> · <a href="#equipment">Equipment</a> · <a href="#procedure-cards">Procedure cards</a> · <a href="#cm-australian">Australian primary references</a> · <a href="#casting-manual">Illustrated splinting and casting manual</a> · <a href="#special-groups">Adults, children and rural practice</a> · <a href="#practice-questions">Practice questions</a> · <a href="#atlas-links">Related Atlas sheets and procedures</a> · <a href="#references">References</a></nav>
 
 <section id="dislocations">
 <h2>1. Dislocations: recognition, safe first response and scope</h2>
@@ -97,6 +97,8 @@ HTML = r"""<!-- Written by scripts/build-emergency-orthopaedic-guide.py; origina
 <p class="refs">Sources: <a href="https://aci.health.nsw.gov.au/ecat/adult/isolated-limb-injury">NSW ACI adult limb injury</a>; <a href="https://www.rch.org.au/clinicalguide/guideline_index/fractures/Phalangeal_Finger_Fractures/">RCH phalangeal finger fractures (paediatric only)</a>; existing <a href="/emergency/EMG-192">shoulder source-linked sheet</a>.</p>
 </article>
 </section>
+
+<!--DISLOCATION_GALLERY-->
 
 <section id="upper-matrix">
 <h2>2. Upper-limb fracture immobilisation matrix</h2>
@@ -300,7 +302,8 @@ HTML = r"""<!-- Written by scripts/build-emergency-orthopaedic-guide.py; origina
 
 from emergency_fracture_rows import SRC  # noqa: E402
 from emergency_casting_manual import manual  # noqa: E402
-HTML = (HTML.replace("<!--CASTING_MANUAL-->", manual()).replace("<!--UPPER_ROWS-->", render(UPPER)).replace("<!--LOWER_ROWS-->", render(LOWER))
+from emergency_dislocation_gallery import gallery  # noqa: E402
+HTML = (HTML.replace("<!--CASTING_MANUAL-->", manual()).replace("<!--DISLOCATION_GALLERY-->", gallery()).replace("<!--UPPER_ROWS-->", render(UPPER)).replace("<!--LOWER_ROWS-->", render(LOWER))
         .replace("<!--FX_REFS-->", "<ul>" + "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in SRC.values()) + "</ul>"))
 old = OUT.read_text() if OUT.exists() else None
 if old != HTML:

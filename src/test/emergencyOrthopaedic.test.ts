@@ -116,7 +116,8 @@ describe("orthopaedic guide and links", () => {
 
   it("shows only registered real photographs, each stored in the app with author, licence and source", () => {
     const reg = JSON.parse(fs.readFileSync("scripts/emergency-casting-photos.json", "utf8")) as Record<string, { url: string; licence: string; author: string; source: string; change: string; pointer: string; width: number; height: number }>;
-    const urls = new Map(Object.entries(reg).map(([k, v]) => [v.url, k]));
+    const dx = JSON.parse(fs.readFileSync("scripts/emergency-dislocation-images.json", "utf8")) as typeof reg;
+    const urls = new Map([...Object.entries(reg), ...Object.entries(dx)].map(([k, v]) => [v.url, k]));
     const imgs = [...guide.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
     expect(imgs.length).toBeGreaterThanOrEqual(35);
     for (const img of imgs) {
@@ -134,7 +135,7 @@ describe("orthopaedic guide and links", () => {
       expect(JSON.parse(fs.readFileSync(v.pointer, "utf8")).url, key).toBe(v.url);
       expect(guide, key).toContain(`data-cast-photo="${key}"`);
     }
-    const figs = [...guide.matchAll(/<figure class="cast-photo"[\s\S]*?<\/figure>/g)].map((m) => m[0]);
+    const figs = [...guide.matchAll(/<figure class="cast-photo" data-cast-photo[\s\S]*?<\/figure>/g)].map((m) => m[0]);
     for (const f of figs) { expect(f).toContain("Photograph: "); expect(f).toContain("Licence: "); expect(f).toContain(">Source file</a>"); expect(f).toContain("Change made: "); }
   });
 
@@ -272,5 +273,51 @@ describe("fracture-specific immobilisation rows (owner specification 15 Dec 2026
     expect((guide.match(/data-state-links/g) ?? []).length).toBe(2);
     expect(row("fx-distal-radius-adult")).toContain("sandwich slab");
     expect(row("fx-scaphoid-confirmed")).toContain("flagged for review");
+  });
+  it("shows a gallery of real dislocation photographs and X-rays, each stored, credited and never presented as a shared patient without a source", () => {
+    type Img = { url: string; licence: string; author: string; source: string; change: string; pointer: string; width: number; height: number; file: string };
+    const dx = JSON.parse(fs.readFileSync("scripts/emergency-dislocation-images.json", "utf8")) as Record<string, Img>;
+    const start = guide.indexOf('data-testid="dislocation-gallery"');
+    expect(start).toBeGreaterThan(guide.indexOf('id="dislocations"'));
+    const sec = guide.slice(start, guide.indexOf('id="upper-matrix"'));
+    expect(sec).toContain("AI-drafted, unreviewed. Not clinician approved.");
+    expect(sec).not.toMatch(/<svg\b/);
+    const figs = [...sec.matchAll(/<figure class="cast-photo" data-dx-image="([^"]+)" data-dx-kind="([^"]+)">([\s\S]*?)<\/figure>/g)];
+    expect(figs.length).toBeGreaterThanOrEqual(38);
+    expect(new Set(figs.map((f) => f[1])).size).toBe(figs.length);
+    for (const [, key, kind, body] of figs) {
+      const r = dx[key!]!;
+      expect(r, key).toBeTruthy();
+      expect(r.licence, key).toMatch(/^(Public domain|CC0|CC BY(-SA)? [234]\.[05])$/);
+      expect(r.url, key).toMatch(/^\/__l5e\/assets-v1\//);
+      expect(fs.existsSync(r.pointer), key).toBe(true);
+      expect(r.source, key).toMatch(/^https:\/\/(commons\.wikimedia\.org\/wiki\/File:|pmc\.ncbi\.nlm\.nih\.gov\/articles\/PMC)/);
+      expect(r.source + r.file, key).not.toMatch(/radiopaedia|PosteriorKneeDIsclocation|Lateral-knee-dislocation/i);
+      expect(kind, key).toMatch(/^(X-ray|CT|CT and X-ray|Clinical photograph|Clinical photograph with inset X-ray)$/);
+      expect(body, key).toContain(`src="${r.url}"`);
+      expect(body, key).toMatch(/<em>Case [A-Z]{1,2}\b/);
+      for (const w of ["Source: ", "Licence: ", "Original</a>", "Change made: "]) expect(body, key).toContain(w);
+    }
+    const group = (id: string) => sec.slice(sec.indexOf(`<article id="${id}"`), sec.indexOf("</article>", sec.indexOf(`<article id="${id}"`)));
+    for (const [id, emg] of [["dx-shoulder-anterior", "EMG-192"], ["dx-shoulder-posterior", "EMG-192"], ["dx-shoulder-inferior", "EMG-192"], ["dx-ac-joint", "EMG-192"], ["dx-hip-native", "EMG-204"], ["dx-hip-prosthetic", "EMG-204"], ["dx-knee-true", "EMG-205"], ["dx-patella", "EMG-206"], ["dx-elbow", "EMG-209"], ["dx-wrist", "EMG-210"], ["dx-ankle", "EMG-207"], ["dx-finger-thumb", "EMG-210"], ["dx-toe", "EMG-210"], ["dx-tmj", "EMG-203"]] as const) {
+      expect(group(id), id).toContain(`href="/emergency/${emg}"`);
+      expect(sec, id).toContain(`href="#${id}"`);
+    }
+    expect(group("dx-knee-true")).toContain('data-photo-status="none"');
+    expect(group("dx-knee-true")).not.toMatch(/<img\b/);
+    expect(group("dx-knee-true")).toContain("https://commons.wikimedia.org/wiki/File:PosteriorKneeDIsclocation.jpg");
+    expect(group("dx-patella")).toContain("Subluxation, not a full dislocation.");
+    expect(group("dx-hip-native")).toMatch(/No verified reusable picture of an <strong>anterior<\/strong> native hip dislocation/);
+    expect(group("dx-ankle")).toContain("No verified reusable picture of a subtalar dislocation");
+    expect(group("dx-ac-joint")).toContain("earlier, unrelated injury");
+    expect(group("dx-tmj")).toContain("chronic, not acute");
+    expect(group("dx-finger-thumb")).toContain("not independently confirmed");
+    for (const href of ["/guide/radiology-album", "/guide/radiology-interpretation", "/signs"]) expect(sec).toContain(`href="${href}"`);
+    for (const id of ["EMG-192", "EMG-203", "EMG-204", "EMG-205", "EMG-206", "EMG-207", "EMG-208", "EMG-209", "EMG-210"]) {
+      const link = load(id).crosslinks!.find((c) => c.href.startsWith("/guide/emergency-orthopaedic-care#dx-"));
+      expect(link, id).toBeTruthy();
+      expect(guide, id).toContain(`id="${link!.href.split("#")[1]}"`);
+      expect(load(id).review, id).toBe("AI-drafted, unreviewed");
+    }
   });
 });

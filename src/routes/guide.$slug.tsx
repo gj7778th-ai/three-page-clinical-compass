@@ -49,6 +49,13 @@ function GuideSheet() {
   }, [slug]);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => { if (html && ref.current) { highlight(ref.current); bannerImages(ref.current); } }, [html]);
+  // A link such as /guide/<slug>#section arrives before the guide text has loaded, so move to the section once it is on the page.
+  useEffect(() => {
+    if (!html || !ref.current || window.location.hash.length < 2) return;
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    const timer = window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: "start" }), 50);
+    return () => window.clearTimeout(timer);
+  }, [html]);
   // The guide body is fetched HTML, so inline scripts would not run through PageEditor.
   // Load only the fixed, first-party EBM runtime when its chapter is displayed.
   useEffect(() => {
