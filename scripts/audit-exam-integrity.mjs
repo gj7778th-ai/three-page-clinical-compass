@@ -58,5 +58,21 @@ for (const item of kfpRows.filter(x => ["KFP-00501", "KFP-00502", "KFP-00503", "
   if (JSON.stringify(keyed) !== JSON.stringify([...(item.answer_texts ?? [])].sort())) failures.push(`${item.sid}: answer text mismatch`);
   if (item.option_by_option_v4?.length !== item.options.length) failures.push(`${item.sid}: option feedback count mismatch`);
 }
+const osceSource = JSON.parse(readFileSync("public/studio-original/osce.json", "utf8"));
+const osceIds = new Set(osceSource.map(row => row.id));
+const oscePatches = JSON.parse(readFileSync(join(root, "osce-scenario-expansions.json"), "utf8"));
+const postgraduateBatch = ["OSCE-S004", "OSCE-S005", "OSCE-S016", "OSCE-S019", "OSCE-S025"];
+for (const id of postgraduateBatch) {
+  const patch = oscePatches[id];
+  if (!osceIds.has(id) || !patch) { failures.push(`${id}: missing source or expansion`); continue; }
+  if (!patch.scenario?.trim() || !patch.candidateTask?.trim() || !patch.modelAnswer?.trim() || !patch.criticalErrors?.trim()) failures.push(`${id}: incomplete scenario`);
+  if (!patch.references?.length || patch.references.some(url => !url.startsWith("https://"))) failures.push(`${id}: invalid references`);
+  if (!patch.reviewNote?.includes("review")) failures.push(`${id}: missing review status`);
+  for (const group of ["Task 1", "Task 2", "Task 3", "Task 4"]) {
+    const points = (patch.checklist ?? []).filter(point => point.group === group);
+    if (points.length < 2 || points.some(point => !point.criterion?.trim() || !(point.marks > 0))) failures.push(`${id}: invalid ${group}`);
+  }
+}
+report.osce = { postgraduateExpansionsChecked: postgraduateBatch.length };
 console.log(JSON.stringify({ report, failures, note: "Structural checks do not establish clinical accuracy." }, null, 2));
 if (failures.length) process.exitCode = 1;
