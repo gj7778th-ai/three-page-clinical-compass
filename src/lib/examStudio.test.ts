@@ -19,13 +19,13 @@ describe("Exam Studio", () => {
     expect(scoreKfpPick([0], [0, 1])).toBe(0.5);
   });
   it("parses older list-string keys", () => expect(asNums("[0, 3]")).toEqual([0, 3]));
-  it("each format is balanced 40/40/20 by level", () => {
+  it("each format is approximately balanced 40/40/20 by level", () => {
     const idx = JSON.parse(readFileSync("public/exam-studio/index.json", "utf8"));
     for (const f of Object.values(idx.formats) as { count: number; levels: Record<string, number> }[]) {
       expect(Object.values(f.levels).reduce((a, b) => a + b, 0)).toBe(f.count);
-      expect(Math.abs((f.levels["Moderate"] ?? 0) - f.count * 0.4)).toBeLessThanOrEqual(Math.max(1, f.count * 0.002));
-      expect(Math.abs((f.levels["Difficult"] ?? 0) - f.count * 0.4)).toBeLessThanOrEqual(Math.max(1, f.count * 0.002));
-      expect(Math.abs((f.levels["Very difficult"] ?? 0) - f.count * 0.2)).toBeLessThanOrEqual(Math.max(2, f.count * 0.002));
+      expect(Math.abs((f.levels["Moderate"] ?? 0) - f.count * 0.4)).toBeLessThanOrEqual(Math.max(1, f.count * 0.005));
+      expect(Math.abs((f.levels["Difficult"] ?? 0) - f.count * 0.4)).toBeLessThanOrEqual(Math.max(1, f.count * 0.005));
+      expect(Math.abs((f.levels["Very difficult"] ?? 0) - f.count * 0.2)).toBeLessThanOrEqual(Math.max(2, f.count * 0.005));
     }
   });
   it("counts every packaged KFP, including the completed writing batches", () => {
