@@ -253,4 +253,24 @@ describe("fracture-specific immobilisation rows (owner specification 15 Dec 2026
     expect(guide).toContain("Queensland Health Clinical Prioritisation Criteria");
     expect(guide).toContain("nothing in this guide is drawn from it");
   });
+  it("adds the remote, Queensland ambulance and NSW sources as labelled links, each kept to its own scope (owner 16 Dec 2026)", () => {
+    const start = guide.indexOf('data-testid="australian-primary-references"');
+    const sec = guide.slice(start, guide.indexOf("</article>", start));
+    for (const url of ["https://remotephcmanuals.com.au/download/resources/manuals/Clinical_Procedures_Manual_for_remote_and_rural_practice_5th_Edition.pdf#page=351", "https://www.crana.org.au/resource/resource-title-2/", "https://www.ambulance.qld.gov.au/__data/assets/pdf_file/0029/219296/CPP_Orthopaedic-splinting-Upper-limb-casting.pdf", "https://aci.health.nsw.gov.au/networks/eci/clinical/tools/orthopaedic-and-musculoskeletal/upper-limb-injuries", "https://aci.health.nsw.gov.au/networks/eci/clinical/tools/orthopaedic-and-musculoskeletal/lower-limb-injuries", "https://aci.health.nsw.gov.au/networks/eci/clinical/tools/smiths-fracture", "https://aci.health.nsw.gov.au/networks/eci/clinical/tools/femur-splints", "https://aci.health.nsw.gov.au/ecat/adult/isolated-limb-injury", "https://www.clinicalexcellence.qld.gov.au/improvement-exchange/ed-reference-guideline-for-common-adult-orthopaedic-limb-injuries", "https://www.health.qld.gov.au/cpc/orthopaedics", "https://qte.csds.qld.edu.au/resources/ankle-fracture/"]) expect(sec, url).toContain(url);
+    for (const w of ["5–10 layers", "never more than 20", "two-thirds of the limb circumference", "Paramedics before hospital only", "Nursing scope", "Adults in a NSW emergency department", "not read", "not copied"]) expect(sec, w).toContain(w);
+    expect(guide).not.toMatch(/<img[^>]*(remotephcmanuals|crana\.org|ambulance\.qld|aci\.health\.nsw|qte\.csds)/i);
+    const cut = guide.slice(guide.indexOf('data-testid="cutting-by-source"'), guide.indexOf('id="cm-slabs"'));
+    expect((cut.match(/data-cut-card/g) ?? []).length).toBe(10);
+    expect((cut.match(/<strong>Scope:<\/strong>/g) ?? []).length).toBe(10);
+    for (const w of ["palmar crease to three finger widths from the elbow crease; 20 cm bandage", "10 (five sheets doubled over)", "15 cm bandage", "one-third of the circumference uncovered", "Add about 10%", "For review"]) expect(cut, w).toContain(w);
+    expect(cut).not.toMatch(/<img\b|<svg\b/);
+    const layers = guide.slice(guide.indexOf('data-testid="layer-table"'));
+    expect(layers.indexOf("Clinical Procedures Manual for remote and rural practice")).toBeLessThan(layers.indexOf("United States sources"));
+    expect(guide).toContain('id="cm-crutches"');
+    expect(guide).toContain("Remote clinic method — Clinical Procedures Manual");
+    expect((guide.match(/data-au-note/g) ?? []).length).toBe(11);
+    expect((guide.match(/data-state-links/g) ?? []).length).toBe(2);
+    expect(row("fx-distal-radius-adult")).toContain("sandwich slab");
+    expect(row("fx-scaphoid-confirmed")).toContain("flagged for review");
+  });
 });

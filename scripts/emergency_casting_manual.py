@@ -23,6 +23,25 @@ REF = {
     "pch-thumb": ("Perth Children's Hospital — Thumb splint, instructional video (paediatric; link only)", "https://pch.health.wa.gov.au/For-health-professionals/Emergency-Department-Guidelines/Plaster-application/Thumb-splint"),
     "pch-gutter": ("Perth Children's Hospital — Volar ulnar gutter backslab, instructional video (paediatric; link only)", "https://pch.health.wa.gov.au/For-health-professionals/Emergency-Department-Guidelines/Plaster-application/Vular-ulnar-gutter-backslab"),
     "ajgp": ("RACGP, Australian Journal of General Practice, November 2025 — Basic fracture management in general practice (link only)", "https://ajgp.racgp.org.au/issues/november-2025/professional-basic-fracture-management-in-general-practice"),
+    "cpm": ("Remote Primary Health Care Manuals (CRANAplus, CARPA, Central Australian Aboriginal Congress, Flinders University) — Clinical Procedures Manual for remote and rural practice, 5th edition 2022, Plaster of Paris slabs, printed pages 337–342 (remote and rural Australia; CC BY-NC, link only)", "https://remotephcmanuals.com.au/download/resources/manuals/Clinical_Procedures_Manual_for_remote_and_rural_practice_5th_Edition.pdf#page=351"),
+    "cpm-removal": ("Clinical Procedures Manual for remote and rural practice, 5th edition 2022 — Taking off a cast, printed pages 343–344 (CC BY-NC, link only)", "https://remotephcmanuals.com.au/download/resources/manuals/Clinical_Procedures_Manual_for_remote_and_rural_practice_5th_Edition.pdf#page=357"),
+    "cpm-crutches": ("Clinical Procedures Manual for remote and rural practice, 5th edition 2022 — Using crutches, printed pages 345–346 (CC BY-NC, link only)", "https://remotephcmanuals.com.au/download/resources/manuals/Clinical_Procedures_Manual_for_remote_and_rural_practice_5th_Edition.pdf#page=359"),
+    "crana": ("CRANAplus — Clinical Procedures Manual for remote and rural practice, resource page", "https://www.crana.org.au/resource/resource-title-2/"),
+    "qas-cast": ("Queensland Ambulance Service — Clinical Practice Procedure: Orthopaedic splinting, upper limb casting, June 2025, review June 2028 (prehospital paramedic scope; CC BY-NC-ND, link only)", "https://www.ambulance.qld.gov.au/__data/assets/pdf_file/0029/219296/CPP_Orthopaedic-splinting-Upper-limb-casting.pdf"),
+    "qas-proc": ("Queensland Ambulance Service — Clinical Practice Procedures index", "https://www.ambulance.qld.gov.au/clinical/cpm/procedures"),
+    "qld-ed-guide": ("Queensland Clinical Excellence — ED Reference Guideline for Common Adult Orthopaedic Limb Injuries, public description published 16 September 2024 (the guideline itself is on the Queensland Health intranet and was not read)", "https://www.clinicalexcellence.qld.gov.au/improvement-exchange/ed-reference-guideline-for-common-adult-orthopaedic-limb-injuries"),
+    "qld-cpc": ("Queensland Health — Clinical Prioritisation Criteria, Orthopaedics (public referral criteria; page blocked automated reading, not read)", "https://www.health.qld.gov.au/cpc/orthopaedics"),
+    "qld-ed-res": ("Queensland Health — Emergency department resources for health professionals (page blocked automated reading, not read)", "https://www.health.qld.gov.au/clinical-practice/guidelines-procedures/clinical-resources/emergency-department-resources-for-health-professionals"),
+    "qte-ankle": ("Queensland Trauma Education — Ankle fracture case discussion resource kit, last updated 23 April 2026", "https://qte.csds.qld.edu.au/resources/ankle-fracture/"),
+    "eci-tools": ("NSW Agency for Clinical Innovation, Emergency Care Institute — Clinical tools index", "https://aci.health.nsw.gov.au/networks/eci/clinical/tools"),
+    "eci-upper": ("NSW Emergency Care Institute — Upper limb injuries, published November 2024 (adult emergency department)", "https://aci.health.nsw.gov.au/networks/eci/clinical/tools/orthopaedic-and-musculoskeletal/upper-limb-injuries"),
+    "eci-lower": ("NSW Emergency Care Institute — Lower limb injuries, published October 2025 (adult emergency department)", "https://aci.health.nsw.gov.au/networks/eci/clinical/tools/orthopaedic-and-musculoskeletal/lower-limb-injuries"),
+    "eci-colles": ("NSW Emergency Care Institute — Colles fracture, revised August 2025 (adult emergency department)", "https://aci.health.nsw.gov.au/networks/eci/clinical/tools/colles-fracture"),
+    "eci-smith": ("NSW Emergency Care Institute — Smith's fracture, revised August 2025 (adult emergency department)", "https://aci.health.nsw.gov.au/networks/eci/clinical/tools/smiths-fracture"),
+    "eci-hand": ("NSW Emergency Care Institute — Metacarpals and phalanges, revised August 2025 (adult emergency department)", "https://aci.health.nsw.gov.au/networks/eci/clinical/tools/metacarpals-phalanges"),
+    "eci-femur": ("NSW Emergency Care Institute — Femur splints, with training video, revised August 2025", "https://aci.health.nsw.gov.au/networks/eci/clinical/tools/femur-splints"),
+    "eci-castcare": ("NSW Emergency Care Institute — Care of temporary casts, patient fact sheet (linked from the NSW fracture pages; not read line by line)", "https://aci.health.nsw.gov.au/networks/eci/clinical/ed-factsheets/care-of-temporary-casts"),
+    "ecat-limb": ("NSW Emergency Care Assessment and Treatment protocol — Isolated limb injury, adult, October 2026 (nurse-initiated protocol for registered and enrolled nurses, 16 years and over)", "https://aci.health.nsw.gov.au/ecat/adult/isolated-limb-injury"),
     "msd-cast": ("MSD Manual — How To Apply a Cast", "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-do-casting-procedures/how-to-apply-a-cast"),
     "msd-arm": ("MSD Manual — How To Apply a Short Arm Cast", "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-do-casting-procedures/how-to-apply-a-short-arm-cast"),
     "msd-leg": ("MSD Manual — How To Apply a Short Leg Cast", "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-do-casting-procedures/how-to-apply-a-short-leg-cast"),
@@ -219,18 +238,18 @@ PHOTO_NOTE = {
 }
 # External demonstrations: (REF key, what to look at). These photographs are not reproduced here.
 DEMO = {
-    "plate-volar-below-elbow": [("pccm", "short arm backslab diagram"), ("pch-be", "below elbow backslab video (children)"), ("jposna-upper", "Figures 6–9, short arm splint (children)"), ("afp-methods", "volar splint photographs")],
-    "plate-dorsal-below-elbow": [("pch-be", "below elbow backslab video (children)"), ("afp-methods", "forearm splint photographs")],
+    "plate-volar-below-elbow": [("cpm", "lower arm slab, radial or universal: drawings of measuring, layering, wetting and thumb cuts (remote clinics)"), ("pccm", "short arm backslab diagram"), ("pch-be", "below elbow backslab video (children)"), ("jposna-upper", "Figures 6–9, short arm splint (children)"), ("afp-methods", "volar splint photographs")],
+    "plate-dorsal-below-elbow": [("cpm", "lower arm slab laid on the back of the forearm for Colles and distal forearm fractures (remote clinics)"), ("qas-cast", "radial trauma half cast, step photographs (paramedic scope)"), ("pch-be", "below elbow backslab video (children)"), ("afp-methods", "forearm splint photographs")],
     "plate-sugar-tong": [("kansas", "Appendix C, sugar tong, step photographs"), ("jposna-upper", "Figures 13–16 (children)")],
-    "plate-above-elbow-posterior": [("pccm", "long arm backslab diagram"), ("pch-ae", "above elbow dorsal cast video (children)"), ("pch-ae34", "above elbow three-quarter cast video (children)"), ("jposna-upper", "Figures 10–12, long arm splint (children)"), ("rch-videos", "above-elbow backslab videos (children)")],
-    "plate-thumb-spica": [("pch-thumb", "thumb splint video (children)"), ("kansas", "Appendix C, thumb spica, step photographs"), ("afp-methods", "thumb spica photographs")],
-    "plate-radial-gutter": [("pch", "gutter splint photograph and plaster widths (children)"), ("afp-methods", "radial gutter splint photograph"), ("jposna-upper", "Figures 1–5, hand fracture splints (children)")],
-    "plate-ulnar-gutter": [("pch-gutter", "volar ulnar gutter backslab video (children)"), ("kansas", "Appendix C, ulnar gutter, step photographs"), ("afp-methods", "ulnar gutter splint photograph")],
+    "plate-above-elbow-posterior": [("cpm", "full arm slab drawings, printed pages 341–342 (remote clinics)"), ("pccm", "long arm backslab diagram"), ("pch-ae", "above elbow dorsal cast video (children)"), ("pch-ae34", "above elbow three-quarter cast video (children)"), ("jposna-upper", "Figures 10–12, long arm splint (children)"), ("rch-videos", "above-elbow backslab videos (children)")],
+    "plate-thumb-spica": [("qas-cast", "scaphoid or first metacarpal half cast with thumb reinforcement, step photographs (paramedic scope)"), ("cpm", "lower arm slab for scaphoid, printed pages 340–341 (remote clinics)"), ("pch-thumb", "thumb splint video (children)"), ("kansas", "Appendix C, thumb spica, step photographs"), ("afp-methods", "thumb spica photographs")],
+    "plate-radial-gutter": [("qas-cast", "radial gutter half cast for second and third metacarpals, step photographs (paramedic scope)"), ("pch", "gutter splint photograph and plaster widths (children)"), ("afp-methods", "radial gutter splint photograph"), ("jposna-upper", "Figures 1–5, hand fracture splints (children)")],
+    "plate-ulnar-gutter": [("qas-cast", "ulnar gutter half cast for fourth and fifth metacarpals, step photographs (paramedic scope)"), ("pch-gutter", "volar ulnar gutter backslab video (children)"), ("kansas", "Appendix C, ulnar gutter, step photographs"), ("afp-methods", "ulnar gutter splint photograph")],
     "plate-coaptation": [("jposna-upper", "Figures 17–20, coaptation splint (children)")],
-    "plate-posterior-below-knee": [("pccm", "short leg backslab diagram"), ("pch-bk", "below knee backslab video (children)"), ("kansas", "Appendix C, lower leg splint, step photographs"), ("jposna-lower", "short leg splint figures (children)")],
+    "plate-posterior-below-knee": [("cpm", "lower leg slab drawings, printed page 342 (remote clinics)"), ("pccm", "short leg backslab diagram"), ("pch-bk", "below knee backslab video (children)"), ("kansas", "Appendix C, lower leg splint, step photographs"), ("jposna-lower", "short leg splint figures (children)")],
     "plate-ankle-stirrup": [("pch-bk", "below knee backslab with stirrups video (children)"), ("kansas", "Appendix C, posterior leg splint with stirrup"), ("jposna-lower", "stirrup figures (children)")],
     "plate-posterior-plus-stirrup": [("pch-bk", "below knee backslab with stirrups video (children)"), ("kansas", "Appendix C, posterior leg splint with stirrup"), ("jposna-lower", "posterior slab with stirrup (children)")],
-    "plate-posterior-long-leg": [("pccm", "long leg backslab diagram"), ("pch-ak", "above knee backslab video (children)"), ("jposna-lower", "long leg splint figures (children)")],
+    "plate-posterior-long-leg": [("eci-femur", "femur traction splint training video (suspected femoral shaft fracture; not a plaster technique)"), ("pccm", "long leg backslab diagram"), ("pch-ak", "above knee backslab video (children)"), ("jposna-lower", "long leg splint figures (children)")],
     "plate-short-arm-cast": [("jposna-ucast", "short arm cast figures (children)"), ("msd-arm", "short arm cast video and steps"), ("rch-videos", "below-elbow complete cast video (children)")],
     "plate-long-arm-cast": [("peds-cast", "Figures 1–5, long arm cast (children)"), ("jposna-ucast", "long arm cast figures (children)"), ("rch-videos", "above-elbow complete cast video (children)")],
     "plate-short-leg-cast": [("jposna-lcast", "short leg cast figures (children)"), ("msd-leg", "short leg cast video and steps"), ("rch-videos", "below-knee complete cast video (children)")],
@@ -279,6 +298,104 @@ CARE = [
 ]
 
 
+def _cut_cards():
+    def card(title, scope, items, keys):
+        lis = "".join(f"<li><strong>{a}:</strong> {b}</li>" for a, b in items)
+        return f'<section class="cast-plate" data-cut-card><h4>{title}</h4><p class="cast-status"><strong>Scope:</strong> {scope}</p><ul>{lis}</ul><p class="refs">Source:{cite(*keys)}</p></section>'
+    Q = "Queensland Ambulance paramedics before hospital; non-displaced fracture only, authorised case by case by the service's medical officer; half cast, never circumferential. Not a general practice or adult emergency department protocol."
+    C = "Remote and rural clinic; temporary slab for a fracture that has not moved out of alignment, or a soft tissue injury, until review. Remote Primary Health Care Manuals."
+    return "".join([
+        card("Preparing any plaster slab — Clinical Procedures Manual", C, [
+            ("Width", "wide enough to cup the limb like a shallow bowl, covering no more than two-thirds of the circumference. Rolls: 5 cm for hands, 7.5 cm for lower arms, 10 cm for upper arms and legs."),
+            ("Measure", "with a crepe bandage or tape measure; measure the uninjured limb if the injured one is too painful. Add about 10% because plaster shrinks when wet."),
+            ("Layer", "lay the dry bandage on a flat surface to the measured length and fold it back and forth to 5–10 layers, by age and size."),
+            ("Widen only if needed", "layers can be fanned out when the roll is too narrow. Fanning weakens the slab, so more layers are needed, but never more than 20 because of burns."),
+            ("Thumb", "fold down one corner, or cut the slab, to make room for the thumb. Hold the dry slab against the limb to check size before wetting."),
+            ("Water", "cool or tepid. Hot water sets too fast and can burn; very cold water sets too slowly. Hold the slab under water until bubbles stop, lift it upright and run two fingers down it."),
+            ("Apply", "the slab goes on the side of the break. Lay it from the fingers or toes toward the body, shape and smooth with the flat of the hands, never the fingertips. Warn that it will feel hot."),
+            ("Finish", "fold the underlay back over the slab ends, wrap with crepe from the far end toward the body, hold the position for 3–5 minutes, then sling or elevate. Full strength takes 24–48 hours."),
+            ("Check", "colour, warmth, sensation, movement, capillary refill and pulses after application. If any is abnormal, or the person returns with pain or poor circulation or sensation, take the slab off straight away."),
+        ], ["cpm"]),
+        card("Lower arm slab, radial or universal (Colles and distal forearm) — Clinical Procedures Manual", C, [
+            ("Underlay", "middle of the fingers to the middle of the elbow, 2 extra layers around the wrist and thumb."),
+            ("Length", "base of the knuckles to three finger widths below the elbow crease; the elbow must move freely."),
+            ("Placement", "on the back of the forearm, cut or folded for the thumb."),
+            ("Finished check", "thumb moves freely and can touch the little finger; all fingers bend."),
+        ], ["cpm"]),
+        card("Lower arm slab for scaphoid or first metacarpal — Clinical Procedures Manual", C, [
+            ("Underlay", "around the thumb, across the palm to the middle of the elbow, 2 extra layers around the thumb."),
+            ("Length", "centre of the palm, along the inside of the arm, to three finger widths below the elbow crease."),
+            ("Position", "the joint at the base of the thumb held still, the middle thumb joint free; thumb and third finger just meet. <strong>For review:</strong> this manual's text says to flex the wrist 20°, while the Queensland Ambulance procedure states 20° of wrist extension for the same injury. The difference is not resolved here."),
+        ], ["cpm"]),
+        card("Full arm slab — Clinical Procedures Manual", C + " For the middle and upper thirds of the radius or ulna, or the lower humerus.", [
+            ("Underlay", "fingers to three finger widths below the armpit, with a second layer from the fingertips to the elbow; an extra layer around the elbow and 2 around the wrist."),
+            ("Length", "centre of the palm, around the outside of the elbow, to three finger widths below the armpit."),
+            ("Position", "sitting, a helper holding the elbow at 90° with the fingers pointing up."),
+        ], ["cpm"]),
+        card("Lower leg slab — Clinical Procedures Manual", C + " For the distal tibia, fibula, tarsus or proximal metatarsals.", [
+            ("Underlay", "tips of the toes to the middle of the knee, 2 extra layers around the ankle."),
+            ("Length", "back of the leg from the base of the toes to three finger widths below the base of the knee."),
+            ("Position", "lying face down with knee and ankle at 90°, or sitting with the foot over the edge of the bed, ankle at 90° and a rolled towel bending the knee 15–20°. Hold the ankle at 90° until set."),
+        ], ["cpm"]),
+        card("Radial trauma half cast — Queensland Ambulance Service", Q, [
+            ("Length and width", "palmar crease to three finger widths from the elbow crease; 20 cm bandage."),
+            ("Layers", "10 (five sheets doubled over), prepared on a firm flat surface."),
+            ("Cut", "fold in two lengthways and cut a small triangle from the folded corner to make the thumb opening."),
+            ("Position", "elbow at 90°, forearm in neutral rotation, wrist in slight extension."),
+            ("Padding", "over the thumb, around the hand and down to the elbow crease with 50% overlap; an extra split strip around the base of the thumb."),
+            ("Apply", "wet briefly in room-temperature tap water and gather gently to shed water. Thumb through the opening, slab along the radial side. Leave at least one-third of the circumference uncovered. Mould with flat palms, turn the padding edges out, apply the conforming bandage before it sets, hold about 5 minutes, then crepe."),
+        ], ["qas-cast"]),
+        card("Scaphoid or first metacarpal half cast — Queensland Ambulance Service", Q, [
+            ("Length and width", "thumb nail bed to three finger widths from the elbow crease; 20 cm bandage."),
+            ("Layers", "10 (five sheets doubled over), with the same triangular thumb opening."),
+            ("Thumb reinforcement", "either a 10 cm by 10 cm piece of 8 layers with a T-shaped cut, placed on the inner side of the thumb base, or a 25 cm by 5 cm strip of 5 layers wrapped around the thumb base. Do not close the plaster into a complete ring around the thumb."),
+            ("Position", "elbow at 90°, forearm neutral, wrist in 20° of extension, thumb opposed toward the middle finger, as if holding a drink can."),
+            ("Padding", "as for the radial trauma half cast, with an extra strip around the thumb."),
+        ], ["qas-cast"]),
+        card("Radial gutter half cast (second and third metacarpals) — Queensland Ambulance Service", Q, [
+            ("Length and width", "far finger joint of the index finger to three finger widths from the elbow crease; 20 cm bandage."),
+            ("Layers", "10 (five sheets doubled over)."),
+            ("Cut", "folded lengthways, with a long narrow triangle removed from the open edge, a small corner triangle and a thumb opening marked against the clinician's own hand; fitted dry before wetting."),
+            ("Position", "elbow at 90°, forearm neutral, wrist extended 20–30°, knuckle joints flexed 70–90°, finger joints fully straight."),
+            ("Padding", "50% overlap over the palmar crease and knuckles to the elbow crease; strips between the enclosed fingers so that no skin touches skin."),
+        ], ["qas-cast"]),
+        card("Ulnar gutter half cast (fourth and fifth metacarpals) — Queensland Ambulance Service", Q, [
+            ("Length and width", "base of the ring finger nail to three finger widths from the elbow crease; 15 cm bandage."),
+            ("Layers", "15. <strong>For review:</strong> the procedure describes this as five sheets doubled over twice, which does not obviously make 15; the stated number is reproduced here and not re-interpreted."),
+            ("Cut", "folded lengthways, a long triangle removed from the open edge and a small corner triangle."),
+            ("Position", "arm held vertical and slightly back; the hand in the position of safe immobilisation."),
+            ("Mould", "light pressure across the fourth and fifth knuckles with the little finger fully straight, held until set."),
+            ("Padding", "50% overlap to the elbow crease; strips between the middle, ring and little fingers."),
+        ], ["qas-cast"]),
+        card("After any Queensland Ambulance half cast", Q, [
+            ("Four checks", "circulation, sensation and movement of the fingers; an adequate uncovered gap; the fracture and the joints above and below held still; no unexplained pain."),
+            ("Setting", "solid in about 5 minutes; the procedure gives 36–48 hours in one place and up to 72 hours in another to dry fully."),
+            ("Emergency removal", "blunt-ended shears along the uncovered gap between the plaster edges."),
+        ], ["qas-cast"]),
+    ])
+
+
+CUTTING = f"""<article id="cm-cutting" data-testid="cutting-by-source">
+<h3>Measuring, cutting and moulding — Australian source by source</h3>
+<p>Each card below belongs to one source, one setting and one group of clinicians. The wording is our own summary; the drawings and photographs stay on the source's own pages. Do not mix the numbers from one card into another, and do not use a paramedic or remote-clinic card as an adult emergency department or general practice standard. Fibreglass and pre-padded products follow their own product instructions.</p>
+{_cut_cards()}
+</article>
+"""
+
+CRUTCHES = f"""<article id="cm-crutches">
+<h3>Crutches after a leg slab or cast</h3>
+<ul>
+<li><strong>Fit:</strong> standing straight on the good leg, the top of each crutch sits 2–3 finger widths below the armpit; hand grips level with the top of the hip; elbows slightly bent (about 15°).</li>
+<li><strong>Weight goes through the hands, not the armpits.</strong> Crutches that are too long press on the nerves in the armpit and can cause weak, dropped hands.</li>
+<li><strong>Check:</strong> all bolts and pins secure, non-slip rubber tips, shoes with good grip.</li>
+<li><strong>Stairs:</strong> going up, the good foot goes first; going down, the crutches and the injured foot go first. One step at a time.</li>
+<li><strong>Turning:</strong> small steps in a circle; no pivoting on the good foot.</li>
+</ul>
+<p class="refs">Source:{cite("cpm-crutches")} Weight-bearing status is set by the treating clinician, not by this card.</p>
+</article>
+"""
+
+
 def manual():
     idx = " · ".join(f'<a href="#{s["id"]}">{escape(s["name"])}</a>' for s in PLATES)
     care = "".join(f"<li><strong>{t}.</strong> {txt}</li>" for t, txt in CARE)
@@ -288,7 +405,7 @@ def manual():
     return f'''<section id="casting-manual">
 <h2>Plaster and fibreglass splinting and casting manual with real photographs</h2>
 <aside role="note" data-testid="casting-manual-review-status"><strong>AI-drafted, unreviewed. Not clinician approved.</strong> For trained staff only. Every picture in this manual is a real photograph or a still from a real training video; nothing is drawn or computer-generated. Each one names its photographer, licence, source and any change made. Where no photograph with a reusable licence was found, the manual says so and links to an external demonstration instead. A photograph shows the practice of one clinician on one patient or model: the written steps, the product instructions for use and local policy decide what is done. Lengths, roll widths and layer counts are worked examples, never fixed requirements.</aside>
-<nav aria-label="Casting manual contents"><strong>In this manual:</strong> <a href="#cm-australian">Australian primary references</a> · <a href="#cm-materials">Materials and layers</a> · <a href="#cm-checklist">Application checklist</a> · <a href="#cm-slabs">Splint plates</a> · <a href="#cm-casts">Complete cast plates</a> · <a href="#cm-three-point">Three-point moulding</a> · <a href="#cm-examples">Worked examples</a> · <a href="#cm-care-card">Cast care card</a> · <a href="#cm-removal">Removal and bivalving</a> · <a href="#cm-videos">Videos</a> · <a href="#cm-links">Related sheets</a> · <a href="#cm-refs">Sources</a></nav>
+<nav aria-label="Casting manual contents"><strong>In this manual:</strong> <a href="#cm-australian">Australian primary references</a> · <a href="#cm-materials">Materials and layers</a> · <a href="#cm-cutting">Measuring and cutting by source</a> · <a href="#cm-crutches">Crutches</a> · <a href="#cm-checklist">Application checklist</a> · <a href="#cm-slabs">Splint plates</a> · <a href="#cm-casts">Complete cast plates</a> · <a href="#cm-three-point">Three-point moulding</a> · <a href="#cm-examples">Worked examples</a> · <a href="#cm-care-card">Cast care card</a> · <a href="#cm-removal">Removal and bivalving</a> · <a href="#cm-videos">Videos</a> · <a href="#cm-links">Related sheets</a> · <a href="#cm-refs">Sources</a></nav>
 
 <article id="cm-australian" data-testid="australian-primary-references">
 <h3>Australian primary references — start here</h3>
@@ -298,7 +415,13 @@ def manual():
 <tr><td><a href="{REF["pch"][1]}"><strong>Perth Children's Hospital — Plaster application</strong>, Emergency Department guideline, endorsed March 2025, review March 2028</a></td><td><strong>Children only</strong>; plaster backslabs in a paediatric emergency department. A local guideline, not an adult standard.</td><td>Stockinette measured with extra length to roll over the slab end; padding rolled from the far end with <strong>one-third overlap</strong> and extra over prominent points; basic slab <strong>10 layers</strong> (five sheets measured to length and doubled over). Plaster width: arm slabs 20 cm for big arms, 15 cm for small arms; leg back slab 20 cm (big leg) or 15 cm (small leg and baby) plus <strong>two stirrups of 5 layers</strong>, 10 cm wide, or 5 cm for a baby; gutter splint 15 cm (big arm) or 10 cm (small arm). Real photographs of each step and instructional videos.</td><td>Opened and read 16 December 2026. Western Australian Government copyright: link only. Videos: <a href="{REF["pch-be"][1]}">below elbow backslab</a> · <a href="{REF["pch-ae"][1]}">above elbow dorsal cast</a> · <a href="{REF["pch-ae34"][1]}">above elbow three-quarter cast</a> · <a href="{REF["pch-bk"][1]}">below knee backslab</a> · <a href="{REF["pch-ak"][1]}">above knee backslab</a> · <a href="{REF["pch-thumb"][1]}">thumb splint</a> · <a href="{REF["pch-gutter"][1]}">volar ulnar gutter backslab</a></td></tr>
 <tr><td><a href="{REF["rch-videos"][1]}"><strong>Royal Children's Hospital Melbourne — Fracture casting videos</strong></a> and <a href="{REF["rch-cast"][1]}"><strong>Cast Care nursing guideline</strong></a></td><td><strong>Children only</strong>; one hospital's technique and local protocol</td><td>Videos of fibreglass above- and below-elbow backslabs, complete plaster casts, leg casts and splitting a cast. Cast Care: backslab of padded fibreglass, or 10–12 layers if plaster is used; assessment, removal and family advice.</td><td>Opened 15–16 December 2026. Link only.</td></tr>
 <tr><td><a href="{REF["ajgp"][1]}"><strong>RACGP, Australian Journal of General Practice, November 2025 — Basic fracture management in general practice</strong></a></td><td>Australian general practice; low-risk fractures managed without surgery</td><td>Examine the injury, the joint above and below and neurovascular status; two X-ray views; written cast care handout; <strong>first review usually at 7–14 days</strong> with X-ray; further review at three or more weeks (upper limb) or four or more weeks (lower limb); orthopaedic involvement for open, displaced or neurovascularly compromised fractures, proximal pole of scaphoid, talus, calcaneus and Salter–Harris III to V; refer if not healed by 10 weeks. No layer counts.</td><td>Opened and read 16 December 2026. RACGP copyright: link only.</td></tr>
+<tr><td><a href="{REF["cpm"][1]}"><strong>Clinical Procedures Manual for remote and rural practice</strong>, 5th edition 2022 (CRANAplus, CARPA, Central Australian Aboriginal Congress, Flinders University) — “Plaster of Paris slabs” printed pages 337–342, “Taking off a cast” 343–344, “Using crutches” 345–346</a> · <a href="{REF["crana"][1]}">CRANAplus page</a></td><td>Remote and rural clinics in Australia; temporary plaster slabs for transport, while waiting for X-ray, until swelling lessens, or as the main support for a soft tissue injury</td><td>Slab no wider than <strong>two-thirds of the limb circumference</strong>; rolls 5 cm for hands, 7.5 cm for lower arms, 10 cm for upper arms and legs; <strong>5–10 layers</strong> by age and size; fanned (widened) slabs need more layers but <strong>never more than 20</strong> because of burns; underlay overlapped by half, usually 2 layers on the arm and 3–4 on the leg, 2 extra over joints; add 10% to the measured length; tepid water, never hot; hold 3–5 minutes; full strength at 24–48 hours</td><td>Read in full on 16 December 2026. Creative Commons Attribution-NonCommercial: its drawings are <strong>not copied</strong>; link only.</td></tr>
+<tr><td><a href="{REF["qas-cast"][1]}"><strong>Queensland Ambulance Service — Clinical Practice Procedure: Orthopaedic splinting, upper limb casting</strong>, June 2025, review June 2028</a></td><td><strong>Paramedics before hospital only.</strong> Temporary half casts for non-displaced upper limb fractures, each one authorised by the service's medical officer. Not for open fractures, fractures needing reduction or any neurovascular compromise. Complete (circumferential) casts are never applied.</td><td>Four half casts: radial trauma, scaphoid or first metacarpal, radial gutter (second and third metacarpals), ulnar gutter (fourth and fifth metacarpals). Measured lengths, 20 cm or 15 cm bandage, 10 or 15 layers, thumb-hole cuts, limb positions and a one-third circumference gap — see <a href="#cm-cutting">measuring and cutting</a>.</td><td>Read in full on 16 December 2026. Creative Commons Attribution-NonCommercial-NoDerivatives: its step photographs are <strong>not copied</strong>; link only.</td></tr>
+<tr><td><a href="{REF["eci-upper"][1]}"><strong>NSW Emergency Care Institute — Upper limb injuries</strong></a> and <a href="{REF["eci-lower"][1]}"><strong>Lower limb injuries</strong></a> (<a href="{REF["eci-tools"][1]}">clinical tools index</a>); <a href="{REF["eci-colles"][1]}">Colles</a>, <a href="{REF["eci-smith"][1]}">Smith's</a>, <a href="{REF["eci-hand"][1]}">metacarpals and phalanges</a>, <a href="{REF["eci-femur"][1]}">femur splints</a></td><td><strong>Adults in a NSW emergency department.</strong> Fracture-by-fracture assessment, referral and follow-up; not a plastering manual.</td><td>Which fractures need orthopaedic review in the department, which go to fracture clinic and when. Used line by line in the <a href="#upper-matrix">fracture tables</a>. No layer counts.</td><td>Read on 15–16 December 2026. No reuse licence stated on the pages; X-rays and diagrams are <strong>not copied</strong>.</td></tr>
+<tr><td><a href="{REF["ecat-limb"][1]}"><strong>NSW Emergency Care Assessment and Treatment protocol — Isolated limb injury (adult)</strong>, October 2026, next review 2030</a></td><td><strong>Nursing scope:</strong> written for registered and enrolled nurses starting care in a NSW emergency department, patients 16 years and over, excluding fractured neck of femur. Not a medical management guideline.</td><td>Red flags that mean escalate: compartment syndrome features, haemorrhage, open fracture, skin tenting, gross deformity, neurovascular compromise, a white, pale or cool limb, suspected neck of femur fracture.</td><td>Read on 16 December 2026; link only.</td></tr>
+<tr><td><a href="{REF["qld-ed-guide"][1]}"><strong>Queensland — ED Reference Guideline for Common Adult Orthopaedic Limb Injuries</strong></a>; <a href="{REF["qld-cpc"][1]}">Clinical Prioritisation Criteria, Orthopaedics</a>; <a href="{REF["qld-ed-res"][1]}">emergency department resources</a>; <a href="{REF["qte-ankle"][1]}">Queensland Trauma Education — ankle fracture</a>; <a href="{REF["qas-proc"][1]}">ambulance procedures index</a></td><td>Queensland adult emergency departments, referral to public orthopaedic clinics, trauma education</td><td>Links for local pathways only. <strong>No clinical detail from these pages is used in this guide.</strong></td><td>The adult guideline is on the Queensland Health intranet and was <strong>not read</strong>; only its public description was. The referral criteria and resources pages blocked automated reading and were <strong>not read</strong>. The trauma education page was read (overview only).</td></tr>
 </tbody></table></div>
+<p><strong>Five Australian sources, five numbers:</strong> Clinical Procedures Manual 5–10 layers (remote clinics, by age and size); Queensland Ambulance 10 layers for three upper limb half casts and 15 for the ulnar gutter (paramedics); Queensland Primary Clinical Care Manual 10–12; Perth Children's Hospital 10 (children); Royal Children's Hospital 10–12 (children). Each belongs to its own setting, patient group and product. None is a rule for another setting.</p>
 <p><strong>How the numbers differ:</strong> the Queensland manual (10–12 layers, any age, rural plaster backslab), Perth Children's Hospital (10 layers, children) and the Royal Children's Hospital (10–12 layers, children, local) describe <strong>plaster</strong>. United States figures further down (6–10 upper limb, 12–15 lower limb) come from a different source and patient group. <strong>Fibreglass</strong> is never counted from these figures: follow the product instructions for use. Review timing also differs by setting: next day in the Queensland rural pathway, 7–14 days for the first fracture review in the RACGP article; follow the pathway that applies to the patient.</p>
 </article>
 
@@ -318,6 +441,8 @@ def manual():
 <h4>Layer ranges by material, construct and age</h4>
 <div style="overflow-x:auto"><table data-testid="layer-table"><thead><tr><th>Material and construct</th><th>Adult (examples)</th><th>Child (examples)</th><th>What decides the number</th></tr></thead><tbody>
 <tr><td><strong>Plaster backslab — Queensland Primary Clinical Care Manual</strong> (rural and remote Australia)</td><td colspan="2">10–12 layers of 15–20 cm plaster bandage folded to the measured length; the manual does not give separate adult and child numbers (owner-checked){cite("pccm")}</td><td>Measured length on the patient; limb size</td></tr>
+<tr><td><strong>Plaster slab — Clinical Procedures Manual for remote and rural practice</strong> (remote and rural Australia)</td><td colspan="2">5–10 layers depending on age and size, "support but keep light"; if the bandage is fanned out to widen the slab use more layers, never more than 20 (burn risk){cite("cpm")}</td><td>Age, limb size, roll width available</td></tr>
+<tr><td><strong>Plaster half cast — Queensland Ambulance Service</strong> (paramedics, selected non-displaced upper limb fractures)</td><td colspan="2">10 layers of 20 cm bandage for the radial trauma, scaphoid and radial gutter half casts; 15 layers of 15 cm bandage for the ulnar gutter half cast. The procedure applies to all ages unless stated.{cite("qas-cast")}</td><td>The named half cast</td></tr>
 <tr><td><strong>Plaster backslab — Perth Children's Hospital</strong> (paediatric)</td><td>Not applicable</td><td>10 layers (five sheets doubled); stirrups 5 layers each; widths by limb size{cite("pch")}</td><td>Size of the child's limb</td></tr>
 <tr><td>Plaster slab, upper limb — United States sources</td><td>6–10 layers; forearm commonly 6–8{cite("afp-principles")}</td><td>About 10; do not exceed about 10{cite("jposna-upper")}</td><td>Limb size, plaster brand, heat</td></tr>
 <tr><td>Plaster slab, lower limb — United States sources</td><td>12–15 layers (owner's working range 10–15: below knee commonly 10–12, long leg 12–15){cite("afp-principles")}</td><td>10–12 for a short-leg slab or U-slab{cite("jposna-lower")}</td><td>Limb size, load, heat</td></tr>
@@ -326,7 +451,7 @@ def manual():
 <tr><td>Complete fibreglass cast (rolls)</td><td>Typically 2–4 layers{cite("msd-cast")}</td><td>No separate figure in the checked sources</td><td>Product instructions, load, limb size</td></tr>
 <tr><td>Fibreglass slab cut from roll material</td><td colspan="2">No number in the checked sources. Do not carry cast layer numbers across to splints.</td><td>Product instructions</td></tr>
 <tr><td>Pre-padded fibreglass splint</td><td colspan="2">One strip cut to the measured length. Do not stack extra pre-padded strips.</td><td>Product instructions</td></tr>
-<tr><td>Padding under any of these</td><td colspan="2">Queensland manual: 2–3 layers, 7.5–10 cm wide, 25–50% overlap{cite("pccm")} Perth Children's Hospital: one-third overlap (children){cite("pch")} United States sources: 2–4 layers, with extra over bony points{cite("afp-principles", "msd-cast")}</td><td>Local guidance</td></tr>
+<tr><td>Padding under any of these</td><td colspan="2">Queensland manual: 2–3 layers, 7.5–10 cm wide, 25–50% overlap{cite("pccm")} Clinical Procedures Manual: overlap by about half, usually 2 layers on the arm and 3–4 on the leg, 2 extra over joints and bony points, carried 5 cm past the slab to fold back{cite("cpm")} Queensland Ambulance: 7.5 cm cotton under-bandage, 50% overlap, to the elbow crease{cite("qas-cast")} Perth Children's Hospital: one-third overlap (children){cite("pch")} United States sources: 2–4 layers, with extra over bony points{cite("afp-principles", "msd-cast")}</td><td>Local guidance</td></tr>
 </tbody></table></div>
 <p><strong>Counting layers versus passes:</strong> a slab is counted strip by strip. On a roll, each turn covers half of the last, so one pass lays two layers; count thickness, not turns.{cite("msd-cast")}</p>
 <p><strong>Pre-padded fibreglass:</strong> one strip cut to the measured length, padding covering the cut ends, unused roll resealed, no stacking. These handling steps come from product instructions, not from an opened source; no reusable photograph was found.</p>
@@ -348,6 +473,7 @@ def manual():
 <p class="refs">Sources:{cite("afp-principles", "msd-cast", "jposna-upper", "jposna-lower")}</p>
 </article>
 
+{CUTTING}
 <article id="cm-slabs">
 <h3>M3. Splints (slabs): steps, photographs and demonstrations</h3>
 <p><strong>Jump to a technique:</strong> {idx}</p>
@@ -395,9 +521,11 @@ def manual():
 <tr><td><strong>Same-day assessment</strong></td><td>A wet, cracked, soft, damaged or loose cast; rubbing, burning or a sore under the cast; fever, a bad smell or discharge; calf pain or swelling in an immobilised leg.</td></tr>
 <tr><td><strong>For the clinician</strong></td><td>Assess venous thromboembolism risk for lower-limb immobilisation according to local policy. Do not tell a patient that present pulses exclude compartment syndrome.</td></tr>
 </tbody></table></div>
+<p><strong>Australian patient and remote-clinic points:</strong> a plaster slab reaches full strength at 24–48 hours, so nothing rests on it before then; keep the arm in a sling or the leg raised on pillows.{cite("cpm")} Never push knitting needles, chopsticks, rulers or pencils under the plaster.{cite("qas-cast")} NSW gives patients the <a href="{REF["eci-castcare"][1]}">Care of temporary casts fact sheet</a> and advises watching for increasing pain or rising need for pain relief as a warning of pressure or compartment problems.{cite("eci-colles")}</p>
 <p class="refs">Sources:{cite("orthoinfo", "rch-cast", "msd-leg")} The patient information source says fibreglass takes about one hour and plaster two to three days to harden enough for a walking cast; follow the product and the treating clinician.</p>
 </article>
 
+{CRUTCHES}
 <article id="cm-removal">
 <h3>M8. Removal and bivalving (clinicians)</h3>
 {_fig(["saw-leg", "saw-arm", "la-02"])}
@@ -411,6 +539,17 @@ def manual():
 <li><strong>After removal:</strong> inspect skin, repeat the neurovascular check, assess healing and arrange re-imaging as the treatment plan states.</li>
 </ol>
 <p><strong>Burns and lacerations happen</strong> with poor technique. <strong>Suspected compartment syndrome:</strong> split or remove the cast and every layer of padding down to skin at once, keep the limb at heart level and escalate as an emergency. <strong>Patients and families must never cut off a rigid cast themselves.</strong></p>
+<h4>Remote clinic method — Clinical Procedures Manual</h4>
+<ul>
+<li><strong>Fibreglass</strong> comes off only with a plaster saw. <strong>Plaster</strong> comes off with a saw (best), plaster cutters (harder), or by soaking for 10–20 minutes and tearing it away piece by piece.</li>
+<li><strong>Cuts:</strong> one cut down the back of the limb for plaster; two cuts, one down each side, for fibreglass. Keep away from bony points such as the ankle and wrist.</li>
+<li><strong>Saw:</strong> brace the hand holding the saw on the cast; short movements down, up, then forward; never push or drag the blade. The blade gets very hot: stop every few minutes and cool it with a cold wet towel. Keep asking about heat. Stop when the plaster gives slightly and the underlay shows.</li>
+<li><strong>Plaster cutters:</strong> start at the hand or foot end.</li>
+<li><strong>Open:</strong> spreaders, then blunt-ended scissors through the underlay; check the skin and wash the limb.</li>
+<li><strong>Protection:</strong> hearing protection, goggles and masks for the clinician and the person; outside or in a well-ventilated area.</li>
+<li><strong>Tight cast that cannot be replaced locally:</strong> saw down one side for the whole length, open it with spreaders but leave it around the limb, cut the underlay, pad the gap so it cannot close, bandage, and send for replastering and review.</li>
+</ul>
+<p class="refs">Source:{cite("cpm-removal")} A Queensland Ambulance half cast is removed in an emergency with blunt-ended shears along its uncovered gap.{cite("qas-cast")}</p>
 <p class="refs">Sources:{cite("cfp-removal", "rch-cast", "orthoinfo")}</p>
 </article>
 
@@ -431,7 +570,7 @@ def manual():
 
 <article id="cm-refs">
 <h3>M11. Sources for this manual and what is still unverified</h3>
-<p>The Australian primary references are listed first. The Queensland manual could not be opened by automated reading; its figures are as checked by the owner. All other links were opened 15–16 December 2026. United States, Canadian and paediatric sources are labelled and do not replace Australian adult protocols or product instructions.</p>
+<p>The Australian primary references are listed first. The Queensland Primary Clinical Care Manual could not be opened by automated reading; its figures are as checked by the owner. The Clinical Procedures Manual for remote and rural practice (printed pages 337–346), the Queensland Ambulance upper limb casting procedure and the NSW Emergency Care Institute pages were read in full on 16 December 2026. The Queensland adult emergency department guideline (intranet), the Queensland orthopaedic referral criteria and the Queensland emergency department resources page were not read and contribute links only. All other links were opened 15–16 December 2026. United States, Canadian and paediatric sources are labelled and do not replace Australian adult protocols or product instructions.</p>
 <ul>{refs}</ul>
 <h4>Photographs stored in the Atlas</h4>
 <p>Each file was opened and checked on 16 December 2026. Only public domain, CC0, CC BY and CC BY-SA files were stored. Articles under CC BY-NC-ND and the AAFP articles are linked, not copied.</p>

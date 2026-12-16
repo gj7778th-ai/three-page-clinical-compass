@@ -36,6 +36,23 @@ describe("wound, corneal foreign body and motor vehicle collision sheets", () =>
     expect(text(load("EMG-213").references)).toContain("aci.health.nsw.gov.au/ecat/adult/traumatic-injury");
   });
 
+  it("links the NSW sources added on 16 December 2026 and labels nursing-scope protocols", () => {
+    expect(text(load("EMG-211").references)).toContain("aci.health.nsw.gov.au/networks/eci/clinical/tools/wound-care");
+    expect(text(load("EMG-212").references)).toContain("ACI-Eye-Emergency-Manual.pdf#page=104");
+    expect(text(load("EMG-212").references)).toContain("linked, not copied");
+    expect(text(load("EMG-213").references)).toContain("aci.health.nsw.gov.au/ecat/adult/isolated-limb-injury");
+    expect(text(load("EMG-213").references)).toContain("aci.health.nsw.gov.au/networks/eci/clinical/tools/femur-splints");
+    for (const id of NEW) {
+      expect(text(load(id).references), id).toContain("nurse-initiated protocol");
+      expect(text(load(id)["management"]), id).toMatch(/nurs|supervis/i);
+      expect(text(load(id)["sourceCheck"]), id).toContain("Not clinician approved");
+    }
+    const eye = text(load("EMG-212")["management"]);
+    expect(eye).toContain("tangential to the cornea");
+    expect(eye).toContain("outside the central 5 mm");
+    expect(eye).not.toMatch(/\d\s*%|\bqid\b|\bbd\b/);
+  });
+
   it("add no drug doses", () => {
     for (const id of NEW) for (const m of load(id).medications) {
       expect(m["adult"], id).not.toMatch(/\d/);

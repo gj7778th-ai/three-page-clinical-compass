@@ -42,6 +42,12 @@ SRC = {
     "aci-ankle": ("NSW ACI — Distal tibia and fibula (adult; revised March 2026)", "https://aci.health.nsw.gov.au/networks/eci/clinical/tools/distal-tibia-fibula"),
     "aci-lisfranc": ("NSW ACI — Lisfranc injuries (adult; revised March 2026)", "https://aci.health.nsw.gov.au/networks/eci/clinical/tools/lisfranc-injuries"),
     "aci-5mt": ("NSW ACI — 5th metatarsal (adult; revised March 2026)", "https://aci.health.nsw.gov.au/networks/eci/clinical/tools/5th-metatarsal"),
+    "aci-smith": ("NSW ACI — Smith's fracture (adult; revised August 2025)", "https://aci.health.nsw.gov.au/networks/eci/clinical/tools/smiths-fracture"),
+    "aci-femur-splint": ("NSW ACI — Femur splints, with training video (revised August 2025)", "https://aci.health.nsw.gov.au/networks/eci/clinical/tools/femur-splints"),
+    "ecat-limb": ("NSW Emergency Care Assessment and Treatment protocol — Isolated limb injury, adult, October 2026 (nurse-initiated protocol, 16 years and over)", "https://aci.health.nsw.gov.au/ecat/adult/isolated-limb-injury"),
+    "qas-cast": ("Queensland Ambulance Service — Upper limb casting procedure, June 2025 (paramedic scope; link only)", "https://www.ambulance.qld.gov.au/__data/assets/pdf_file/0029/219296/CPP_Orthopaedic-splinting-Upper-limb-casting.pdf"),
+    "cpm-slab": ("Clinical Procedures Manual for remote and rural practice, 5th edition 2022 — Plaster of Paris slabs, printed pages 337–342 (remote clinics; link only)", "https://remotephcmanuals.com.au/download/resources/manuals/Clinical_Procedures_Manual_for_remote_and_rural_practice_5th_Edition.pdf#page=351"),
+    "qte-ankle": ("Queensland Trauma Education — Ankle fracture case discussion resource kit (updated 23 April 2026)", "https://qte.csds.qld.edu.au/resources/ankle-fracture/"),
     "afp-forearm": ("AAFP 2021 — Common Fractures of the Radius and Ulna (US)", "https://www.aafp.org/afp/2021/0315/p345"),
     "afp-finger": ("AAFP 2022 — Common Finger Fractures and Dislocations (US)", "https://www.aafp.org/afp/2022/0600/p631"),
     "afp-foot16": ("AAFP 2016 — Diagnosis and Management of Common Foot Fractures (US)", "https://www.aafp.org/afp/2016/0201/p183"),
@@ -390,6 +396,9 @@ LOWER = [
 ]
 
 
+AU = {'fx-distal-radius-adult': (['aci-smith', 'qas-cast', 'cpm-slab'], '<strong>Smith\'s fracture (volar angulation) — NSW:</strong> non-displaced and extra-articular: dorsal plaster slab, or a sandwich slab if thought unstable, with fracture clinic within 1 week; significant displacement or a fracture reaching the joint surface: orthopaedic review, closed reduction and slab, next-day follow-up if orthopaedic review is not available at first presentation; Barton pattern or joint involvement: orthopaedic advice. Queensland Ambulance (paramedics before hospital, non-displaced fracture only, authorised case by case): radial trauma half cast. Clinical Procedures Manual (remote clinics, fracture not out of alignment): lower arm slab on the back of the forearm, knuckles to three finger widths below the elbow crease. Details in <a href="#cm-cutting">measuring and cutting by source</a>.'), 'fx-scaphoid-confirmed': (['qas-cast', 'cpm-slab'], 'Queensland Ambulance (paramedics before hospital, non-displaced fracture only, authorised case by case): scaphoid half cast with thumb reinforcement, wrist in 20° of extension. Clinical Procedures Manual (remote clinics, fracture not out of alignment): lower arm scaphoid slab, thumb base held still and middle thumb joint free; its text says wrist flexed 20°, which differs from the ambulance procedure and is flagged for review. See <a href="#cm-cutting">measuring and cutting by source</a>.'), 'fx-thumb-base': (['qas-cast', 'cpm-slab'], 'Queensland Ambulance (paramedics before hospital, non-displaced fracture only, authorised case by case): the same half cast as for a scaphoid fracture is used for a first metacarpal fracture. Clinical Procedures Manual (remote clinics, fracture not out of alignment): the scaphoid lower arm slab is also used for a first metacarpal fracture. See <a href="#cm-cutting">measuring and cutting by source</a>.'), 'fx-metacarpal': (['qas-cast'], 'Queensland Ambulance (paramedics before hospital, non-displaced fracture only, authorised case by case): radial gutter half cast for the second and third metacarpals, ulnar gutter half cast for the fourth and fifth; wrist extended 20–30°, knuckle joints flexed 70–90°, finger joints straight. See <a href="#cm-cutting">measuring and cutting by source</a>.'), 'fx-both-bone': (['cpm-slab'], 'Clinical Procedures Manual (remote clinics, fracture not out of alignment): full arm slab for the middle and upper thirds of the radius or ulna, elbow at 90°, palm to three finger widths below the armpit. Monteggia, Galeazzi and displaced patterns are outside that use.'), 'fx-hip-femur': (['aci-femur-splint'], '<strong>NSW femur splints page:</strong> patients may arrive with a traction splint already on; circulation, sensation and movement of the leg must still be checked and the skin watched for pressure injury from the splint. The splint may be changed in hospital under local protocol. Every confirmed or strongly suspected femoral fracture is considered early for a regional nerve block, and lower limb injuries are assessed for clot prevention. The page carries an ambulance training video of traction splint application.'), 'fx-tibial-shaft': (['cpm-slab'], 'Clinical Procedures Manual (remote clinics, fracture not out of alignment): its lower leg slab is described for the <em>distal</em> tibia only; a tibial shaft fracture needs the above-knee support in the lines above.'), 'fx-fibula': (['cpm-slab'], 'Clinical Procedures Manual (remote clinics, fracture not out of alignment): lower leg slab, ankle at 90°, base of the toes to three finger widths below the knee.'), 'fx-ankle-stable': (['cpm-slab', 'qte-ankle'], 'Clinical Procedures Manual (remote clinics, fracture not out of alignment): lower leg slab, ankle at 90°, base of the toes to three finger widths below the knee. Queensland Trauma Education has an ankle fracture teaching kit on classification and on recognising adequate reduction and immobilisation (education resource, link only).'), 'fx-ankle-unstable': (['qte-ankle'], "Queensland Trauma Education's ankle fracture teaching kit covers classification, procedural sedation and recognising adequate reduction; its overview stresses wound care, neurovascular assessment and joint alignment in whatever splint is chosen (education resource, link only)."), 'fx-metatarsal': (['cpm-slab'], 'Clinical Procedures Manual (remote clinics, fracture not out of alignment): its lower leg slab is described for <em>proximal</em> metatarsal and tarsal fractures as temporary support until review.')}
+
+
 def _card(r):
     rows = "".join(f"<tr><th scope=\"row\">{label}</th><td>{r[key]}</td></tr>" for key, label in FIELDS)
     if r["src"]:
@@ -397,10 +406,21 @@ def _card(r):
         srcs = f'<p class="refs">Sources: {links}.</p>'
     else:
         srcs = '<p class="refs"><strong>No fracture-specific source was opened for this row.</strong> Device choice follows the original brief; timings are deliberately left to the treating service. Flagged for clinician review.</p>'
+    au = ""
+    if r["id"] in AU:
+        keys, text = AU[r["id"]]
+        links = "; ".join(f'<a href="{escape(SRC[k][1])}">{escape(SRC[k][0])}</a>' for k in keys)
+        au = f'<p class="fx-au" data-au-note><strong>Other Australian sources, each in its own setting:</strong> {text} <span class="refs">[{links}]</span></p>'
     return (f'<article id="{r["id"]}" data-fracture-row><h4>{escape(r["name"])}</h4>'
-            f'<table class="fx-row"><tbody>{rows}</tbody></table>{srcs}</article>')
+            f'<table class="fx-row"><tbody>{rows}</tbody></table>{au}{srcs}</article>')
 
 
 def render(rows):
+    upper = rows[0]["id"] == UPPER[0]["id"]
+    idx_url = "https://aci.health.nsw.gov.au/networks/eci/clinical/tools/orthopaedic-and-musculoskeletal/" + ("upper-limb-injuries" if upper else "lower-limb-injuries")
+    state = (f'<p class="fx-state" data-state-links><strong>State indexes:</strong> <a href="{idx_url}">NSW Emergency Care Institute — {"upper" if upper else "lower"} limb injuries</a> (adults, emergency department) · '
+             f'<a href="{SRC["ecat-limb"][1]}">NSW isolated limb injury protocol</a> (nurse-initiated, 16 years and over) · '
+             '<a href="https://www.health.qld.gov.au/cpc/orthopaedics">Queensland orthopaedic referral criteria</a> and '
+             '<a href="https://www.clinicalexcellence.qld.gov.au/improvement-exchange/ed-reference-guideline-for-common-adult-orthopaedic-limb-injuries">Queensland adult emergency department limb injury guideline (public description)</a> — these two Queensland pages were not read and no detail from them is used below.</p>\n')
     index = " · ".join(f'<a href="#{r["id"]}">{escape(r["name"])}</a>' for r in rows)
-    return f'<p><strong>Jump to:</strong> {index}</p>\n' + "\n".join(_card(r) for r in rows)
+    return state + f'<p><strong>Jump to:</strong> {index}</p>\n' + "\n".join(_card(r) for r in rows)
