@@ -190,5 +190,13 @@ Clinical references are recorded in the case overlays. Reviewed source material 
 - [x] Expand postgraduate OSCE-S030 through S034: ruptured ectopic pregnancy, stroke, adult ketoacidosis, severe preeclampsia and anaphylaxis.
 - [x] Add staged tasks, specific findings, targeted marking, critical errors and source links. Include adrenaline dosing and a monitored magnesium protocol example.
 - [x] Extend the structural audit to these five cases.
-- [ ] Confirm inventory, audit, tests and build for this batch.
+- [x] Inventory, audit, tests and build passed in [run 122](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49704995604).
 - [ ] Obtain independent physician review, including medication protocols and the clinical level of all remaining stations.
+
+## Batch 17 continuation
+
+- [x] Add case specific StAMPS marking, model guidance and references for STAMPS-010 through 014: DKA, upper GI bleeding, anaphylaxis, ectopic pregnancy and meningitis.
+- [x] Extend structural checks to the five StAMPS rubrics.
+- [ ] Confirm inventory, audit, tests and build for this batch.
+- [x] Add an OSCE review queue grouped by target level, with flags for missing expansions, references and generic marking. Publish it as a CI artifact.
+- [ ] Review remaining cases and validate clinical recommendations and examination level with physicians.
