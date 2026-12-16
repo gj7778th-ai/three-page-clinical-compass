@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const root = "public/exam-studio";
-const reviewed = new Set(["CBD-001", "CBD-002", "CBD-003", "CBD-004", "CBD-005", "CBD-006", "CBD-007", "CBD-008", "CBD-009", "PESCI-003", "PESCI-004", "PESCI-005", "PESCI-006", "PESCI-007", "PESCI-008", "CBD-010", "CBD-011", "CBD-012", "CBD-013", "CBD-014", "PESCI-011", "PESCI-012", "PESCI-013", "PESCI-014", "PESCI-015", "PESCI-098"]);
+const reviewed = new Set(["CBD-001", "CBD-002", "CBD-003", "CBD-004", "CBD-005", "CBD-006", "CBD-007", "CBD-008", "CBD-009", "PESCI-003", "PESCI-004", "PESCI-005", "PESCI-006", "PESCI-007", "PESCI-008", "CBD-010", "CBD-011", "CBD-012", "CBD-013", "CBD-014", "PESCI-011", "PESCI-012", "PESCI-013", "PESCI-014", "PESCI-015", "CBD-015", "CBD-016", "CBD-017", "CBD-018", "CBD-019", "PESCI-098"]);
 const failures = [];
 const report = {};
 for (const bank of ["cbd", "pesci"]) {
