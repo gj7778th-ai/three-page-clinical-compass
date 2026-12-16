@@ -2,7 +2,8 @@ import { KfpQuestions } from "@/components/KfpQuestions";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { loadStudioIndex, loadFormat, asList, asNums, text, scoreKfpPick } from "@/lib/examStudio";
-import { MIXED_PAPER, MIXED_SECTIONS, FULL_PAPERS, drawFullPaper, CLINICAL, drawMixedPaper, scoreMcq, scoreEmq, recordAttempt, recordMock, updateMock, topicOf, domainOf, type Paper, type MixedItem } from "@/lib/examPractice";
+import { MIXED_PAPER, MIXED_SECTIONS, FULL_PAPERS, drawFullPaper, paperPool, CLINICAL, drawMixedPaper, scoreMcq, scoreEmq, recordAttempt, recordMock, updateMock, topicOf, domainOf, type Paper, type MixedItem } from "@/lib/examPractice";
+import { bankById, inBank } from "@/lib/examBanks";
 import type { Format } from "@/lib/examStudio";
 import { useExamAccess } from "@/lib/examAccess";
 
@@ -26,6 +27,7 @@ function Mock() {
   const [now, setNow] = useState(0);
   const [submitted, setSubmitted] = useState<number | null>(null);
   const [short, setShort] = useState<number | null>(null);
+  const [basis, setBasis] = useState<"exam" | "general" | null>(null);
 
   const start = async (p: Paper) => {
     setPaper(p); setShort(null); setItems(null); setError(null); setAnswers({}); setAt(0); setSubmitted(null);
@@ -33,7 +35,13 @@ function Mock() {
       const idx = await loadStudioIndex();
       const fmts = ["mcq", "kfp", "emq", ...CLINICAL] as Format[];
       const banks = Object.fromEntries(await Promise.all(fmts.map(async (f) => [f, await loadFormat(f, idx.formats[f].chunks)] as const)));
-      { const seed = Date.now() & 0xffffffff; const full = FULL_PAPERS.find((x) => x.id === p.id); setItems(full ? drawFullPaper(full, banks, seed) : drawMixedPaper(banks, seed)); } setStarted(Date.now()); setNow(Date.now());
+      { const seed = Date.now() & 0xffffffff; const full = FULL_PAPERS.find((x) => x.id === p.id);
+        if (full) {
+          // A named exam paper draws only from that exam's own questions; with too few, it is drawn from general practice and says so.
+          const b = bankById(full.bank); const need = full.mix.mcq ?? full.mix.kfp ?? 0;
+          const pool = paperPool(need, banks[full.format] ?? [], (it) => !!b && inBank(b, full.format, it));
+          setBasis(pool.basis); setItems(drawFullPaper(full, { ...banks, [full.format]: pool.items }, seed));
+        } else { setBasis(null); setItems(drawMixedPaper(banks, seed)); } } setStarted(Date.now()); setNow(Date.now());
     } catch { setError("Could not load questions for this paper. Check your connection and try again."); }
   };
   useEffect(() => { if (!items || submitted) return; const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, [items, submitted]);
@@ -63,7 +71,7 @@ function Mock() {
       <p className="mt-2 text-sm text-muted-foreground">One short mixed paper, drawn fresh each time: {MIXED_SECTIONS.map((x) => `${x.label} (${x.minutes} min)`).join(" → ")}. Each section is drawn from the bank with 40% Moderate, 40% Difficult and 20% Very difficult items and a spread of topics. Answers stay hidden until you submit.</p>
       <button onClick={() => start(MIXED_PAPER)} className="mt-4 w-full rounded-lg border bg-card p-4 text-left hover:border-primary hover:bg-secondary sm:max-w-md"><span className="block font-display font-bold">{MIXED_PAPER.label}</span><span className="text-sm text-muted-foreground">{MIXED_PAPER.note}</span></button>
       <h2 className="mt-8 font-display text-xl font-bold">Full college papers {access.allowed ? "" : "🔒"}</h2>
-      <p className="mt-1 text-sm text-muted-foreground">{access.allowed ? "Real exam length and timing, with a question map showing unanswered items." : "Full-length papers are for subscribers. The short paper above stays free."}</p>
+      <p className="mt-1 text-sm text-muted-foreground">{access.allowed ? "Each paper is drawn from the questions belonging to that exam. Length and timing follow the official exam where that was checked; papers marked practice are not official mocks. Scoring is practice scoring, not an official pass mark." : "Full-length papers are for subscribers. The short paper above stays free."}</p>
       <div className="mt-3 grid gap-2 sm:grid-cols-2">{FULL_PAPERS.map((p) => access.allowed
         ? <button key={p.id} onClick={() => start(p)} className="rounded-lg border bg-card p-4 text-left hover:border-primary hover:bg-secondary"><span className="block font-display font-bold">{p.label}</span><span className="text-sm text-muted-foreground">{p.note}</span></button>
         : <div key={p.id} aria-disabled="true" className="rounded-lg border bg-muted p-4 opacity-70"><span className="block font-display font-bold">🔒 {p.label}</span><span className="text-sm text-muted-foreground">{p.note}</span></div>)}</div>
@@ -86,6 +94,7 @@ function Mock() {
   return (
     <>{short != null && <p role="status" className="mx-auto max-w-5xl px-4 pt-3 text-sm text-muted-foreground">This area has {short} questions, so the paper uses all of them.</p>}
     <main className="mx-auto max-w-4xl px-4 py-6">
+      {basis && <p role="note" className="mb-2 rounded-md border bg-card px-3 py-2 text-sm">{basis === "exam" ? "Practice paper drawn from this exam's own tagged questions. Original practice material, not an official paper." : "General practice paper: this exam does not yet have enough of its own questions, so the paper is drawn from the shared general practice bank. It is not a mock of this exam."}</p>}
       <div className="sticky top-0 z-10 mb-3 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-md border bg-card p-3">
         <span className="min-w-0 truncate font-semibold">{section.label} · Question {at + 1} of {items.length} · {answered} answered</span>
         <span className={`shrink-0 font-mono text-lg ${left < 300 ? "text-destructive" : ""}`} aria-label="Time left">{Math.floor(left / 3600)}:{String(Math.floor((left % 3600) / 60)).padStart(2, "0")}:{String(left % 60).padStart(2, "0")}</span>

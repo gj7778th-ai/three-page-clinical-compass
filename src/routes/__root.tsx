@@ -2,6 +2,7 @@ import { SelectionToolbar } from "@/components/SelectionToolbar";
 import { PictureTools } from "@/components/PictureTools";
 import { HeadingPictureSpaces } from "@/components/PictureSpaces";
 import { useIsOwner } from "@/lib/owner";
+import { SiteHeader } from "@/components/SiteHeader";
 import { useSiteStatus, showOffline } from "@/lib/siteStatus";
 import { useRouterState } from "@tanstack/react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -150,8 +151,9 @@ function RootComponent() {
       <HeadingPictureSpaces />
       <OwnerLink />
       <OfflineGate>
+      <SiteHeader />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <div id="main-content" tabIndex={-1} className="outline-hidden"><Outlet /></div>
       </OfflineGate>
       <p role="note" data-testid="accuracy-notice" className="border-t bg-secondary/60 px-4 py-3 pb-14 text-center text-xs text-muted-foreground print:hidden">
         ⚠ Please note: there may be inaccuracies in statistics, text, doses, images and other content. We are working on them continuously to provide correct information. Always check doses and clinical decisions against current guidelines.

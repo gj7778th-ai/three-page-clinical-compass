@@ -12,16 +12,23 @@ export const MIXED_SECTIONS = [
   { fmt: "mcq", label: "MCQs", minutes: 14 }, { fmt: "kfp", label: "KFP cases", minutes: 20 },
   { fmt: "emq", label: "EMQ cases", minutes: 10 }, { fmt: "clinical", label: "Clinical cases", minutes: 16 },
 ] as const;
-/** Full-length college papers (owner standard 9 Dec 2026), subscribers only. */
-export type FullPaper = Paper & { mix: { mcq?: number; kfp?: number; emqCases?: number } };
+/** Full-length papers (subscribers). Length and time come from the exam profile (examProfiles.ts); a paper whose figures were not
+ *  read from the official page, or whose exam has too few tagged questions, is labelled a practice paper, never an official mock. */
+export type FullPaper = Paper & { mix: { mcq?: number; kfp?: number; emqCases?: number }; bank: string; profile: string };
 export const FULL_PAPERS: FullPaper[] = [
-  { id: "akt", label: "FRACGP – AKT", format: "mcq", count: 150, minutes: 240, note: "150 MCQs · 4 hours", mix: { mcq: 150 } },
-  { id: "kfp", label: "FRACGP – KFP", format: "kfp", count: 70, minutes: 240, note: "70 KFP cases · 4 hours", mix: { kfp: 70 } },
-  { id: "facrrm", label: "FACRRM – MCQ", format: "mcq", count: 125, minutes: 180, note: "125 MCQs · 3 hours", mix: { mcq: 125 } },
-  { id: "mrcgp", label: "MRCGP (UK) – AKT", format: "mcq", count: 160, minutes: 160, note: "120 single best answer + 40 EMQ cases · 2 h 40 min", mix: { mcq: 120, emqCases: 40 } },
-  { id: "amc", label: "AMC CAT (MCQ)", format: "mcq", count: 150, minutes: 210, note: "150 MCQs · 3 h 30 min", mix: { mcq: 150 } },
-  { id: "plab", label: "PLAB 1", format: "mcq", count: 180, minutes: 180, note: "180 single best answer questions · 3 hours", mix: { mcq: 180 } },
+  { id: "akt", bank: "fracgp", profile: "fracgp-akt", label: "FRACGP – AKT practice paper", format: "mcq", count: 150, minutes: 240, note: "150 single-best-answer questions · 4 hours (practice length; not re-checked against the RACGP guide)", mix: { mcq: 150 } },
+  { id: "kfp", bank: "fracgp", profile: "fracgp-kfp", label: "FRACGP – KFP", format: "kfp", count: 70, minutes: 240, note: "70 KFP cases · 4 hours", mix: { kfp: 70 } },
+  { id: "facrrm", bank: "facrrm", profile: "facrrm-mcq", label: "FACRRM – MCQ practice paper", format: "mcq", count: 125, minutes: 180, note: "125 MCQs · 3 hours (practice length; not re-checked against ACRRM)", mix: { mcq: 125 } },
+  { id: "mrcgp", bank: "mrcgp", profile: "mrcgp-akt", label: "MRCGP (UK) – AKT", format: "mcq", count: 160, minutes: 160, note: "160 questions · 160 minutes", mix: { mcq: 160 } },
+  { id: "amc", bank: "amc", profile: "amc-cat", label: "AMC CAT (MCQ)", format: "mcq", count: 150, minutes: 210, note: "150 MCQs · 3 h 30 min", mix: { mcq: 150 } },
+  { id: "plab", bank: "plab2", profile: "plab-1", label: "PLAB 1", format: "mcq", count: 180, minutes: 180, note: "180 single best answer questions · 3 hours", mix: { mcq: 180 } },
 ];
+/** Which questions a full paper may draw from. "exam" = enough questions belonging to that exam; "general" = too few, so the
+ *  paper is drawn from the general practice pool and must be shown as a general practice paper, not that exam's mock. */
+export function paperPool(need: number, items: Item[], belongs: (it: Item) => boolean): { items: Item[]; basis: "exam" | "general" } {
+  const own = items.filter(belongs);
+  return own.length >= need ? { items: own, basis: "exam" } : { items, basis: "general" };
+}
 /** Draw a full paper from its mix; EMQ sets are split into one-mark cases. */
 export function drawFullPaper(p: FullPaper, banks: Partial<Record<Format, Item[]>>, seed: number): MixedItem[] {
   const tag = (f: Format) => (it: Item): MixedItem => ({ ...it, _fmt: f });
@@ -78,10 +85,11 @@ export function rng(seed: number) {
   let a = seed >>> 0;
   return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
-const LEVEL_SHARE: [string, number][] = [["Moderate", 0.4], ["Difficult", 0.4], ["Very difficult", 0.2]];
+/** Default mix of the stored levels. The stored levels are bank labels shared 40/40/20, not a calibrated or official difficulty. */
+const DEFAULT_SHARE: [string, number][] = [["Moderate", 0.4], ["Difficult", 0.4], ["Very difficult", 0.2]];
 
-/** Draw n items keeping 40/40/20 by level and spreading topics (round-robin across topics within a level). */
-export function drawPaper(items: Item[], n: number, seed: number): Item[] {
+/** Draw n items by level share (default 40/40/20) and spreading topics (round-robin across topics within a level). */
+export function drawPaper(items: Item[], n: number, seed: number, LEVEL_SHARE: [string, number][] = DEFAULT_SHARE): Item[] {
   const r = rng(seed);
   const shuffle = <T,>(a: T[]) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [b[i], b[j]] = [b[j]!, b[i]!]; } return b; };
   const want = LEVEL_SHARE.map(([, s]) => Math.round(n * s)); want[2] = n - want[0]! - want[1]!;
