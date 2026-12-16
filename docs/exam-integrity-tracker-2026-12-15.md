@@ -212,5 +212,12 @@ Clinical references are recorded in the case overlays. Reviewed source material 
 
 - [x] Add specific marking and references for STAMPS-025 through 029 covering heat stroke, asthma, paediatric sepsis, hyperkalaemia and snake envenomation.
 - [x] Extend structural checks through STAMPS-029.
-- [ ] Confirm inventory, audit, tests and build for batches 18 and 19.
+- [x] Inventory, audit, tests and build passed in [run 49785397396](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49785397396).
 - [ ] Continue remaining cases and obtain independent physician review.
+
+## Verification follow-up
+
+- [x] Resolve regression failures in KFP overlay checks, diagnostic findings, emergency review status and source synchronisation.
+- [x] Synchronise generic medicine names in seven presentation sheets and their published assets.
+- [x] Check approximate difficulty distribution while retaining exact count validation.
+- [ ] Continue case by case clinical review and independent physician review.
