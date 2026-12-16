@@ -68,3 +68,10 @@ Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only
 - [x] Third batch (15 Dec): all 81 structural flags cleared (0 broken in six formats). 23 MCQ choice sets evened + 2 Exam Bank MCQs restored/explained (manual-fixes.json), 10 original EMQ sets given stage sentences (overlay), 22 StAMPS instruction lines and 42 reading-time sentences removed, 24 original StAMPS rows given three viva questions (overlay). Full-length original KFP cases (kfp-original-rewrite.json, deleted by an earlier import) restored; importer now keeps it. All wording authored at development time, pending expert review.
 - [ ] Apply difficulty targets only after items are calibrated; current levels remain bank labels, not an official blueprint.
 - [x] Owner 15 Dec: focused responsive redesign of the home page and shared navigation (clear hierarchy, teal/navy accents, consistent cards, prominent existing search, links to clinical sheets, Exam Studio, GP aids; keyboard focus and mobile menu; no invented statistics; routes, content and permissions unchanged; do not publish).
+
+## Part 5 specialty monographs (16 Dec 2026) — parked at owner's wrap-up
+- 268 source topics reconciled in scripts/specialty-conditions/reconcile.json: 81 link to existing monographs, 20 covered by the 22 earlier records, 3 merged, 164 to write (149 new, 15 under existing unbuilt numbers).
+- 164 full records written and saved in drafts/specialty-conditions/incoming/NN.txt (format: scripts/specialty-conditions/FORMAT.md). NOT yet loaded into Part 5.
+- Next: copy incoming files into scripts/specialty-conditions, run build-specialty-conditions.py --refresh, import-conditions.mjs --write, pack and upload the private conditions bundle, add tests, check /c/<n> and Questions tab, spot-check high-risk records (envenomation, toxicology, palliative medicines).
+- 95 older thin sheets C4659–C4753 (from GitHub PR 43) are in src/data/cond but not in the condition list; the refresh step replaces them (C4753 retired, concept goes under C1221).
+- Owner 16 Dec: count builds in GitHub and in the app and report what is new — not started.
