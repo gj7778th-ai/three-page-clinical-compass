@@ -31,7 +31,7 @@ for (const bank of ["cbd", "pesci"]) {
   report[bank] = { indexed: ids.size, reviewedChecked: checked };
 }
 const stamps = JSON.parse(readFileSync(join(root, "stamps-original-rewrite.json"), "utf8"));
-for (const id of ["STAMPS-B45-045", "STAMPS-165", "STAMPS-010", "STAMPS-011", "STAMPS-012", "STAMPS-013", "STAMPS-014", "STAMPS-015", "STAMPS-016", "STAMPS-017", "STAMPS-018", "STAMPS-019"]) {
+for (const id of ["STAMPS-B45-045", "STAMPS-165", "STAMPS-010", "STAMPS-011", "STAMPS-012", "STAMPS-013", "STAMPS-014", "STAMPS-015", "STAMPS-016", "STAMPS-017", "STAMPS-018", "STAMPS-019", "STAMPS-020", "STAMPS-021", "STAMPS-022", "STAMPS-023", "STAMPS-024"]) {
   const item = stamps[id];
   if (!item || item.tasks?.length !== 3 || item.marking?.length !== 9) {
     failures.push(`${id}: missing StAMPS tasks or marking`);
@@ -43,7 +43,7 @@ for (const id of ["STAMPS-B45-045", "STAMPS-165", "STAMPS-010", "STAMPS-011", "S
     if (points.length !== 3 || points.some(p => !p.criterion?.trim() || !p.detail?.trim() || p.marks !== 1)) failures.push(`${id}: invalid ${group}`);
   }
 }
-report.stamps = { authoredRubricsChecked: 12 };
+report.stamps = { authoredRubricsChecked: 17 };
 const kfp = JSON.parse(readFileSync(join(root, "kfp-003.json"), "utf8")).items.find(x => x.sid === "KFP-00501");
 if (!kfp || !Array.isArray(kfp.selection_groups)) failures.push("KFP-00501: missing stage groups");
 else {
