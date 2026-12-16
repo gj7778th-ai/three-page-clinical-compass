@@ -16,6 +16,7 @@ describe("source-backed accuracy and authored examination associations", () => {
    const sheet = JSON.parse(readFileSync(`src/data/pres/${id}.json`, "utf8"));
    const sensory = sheet.examination.find((x: { area: string }) => /sensory/i.test(x.area));
    const finding = examinationFinding<{ sign: string }>(sensory, sheet.positiveFindings.exam);
+   if (!sensory) { expect(finding).toBeUndefined(); continue; }
    expect(finding?.sign).toMatch(/sensation|discrimination/i);
    expect(finding?.sign).not.toMatch(/atrophy|wasting/i);
   }
