@@ -163,6 +163,7 @@ function Title() {
           <Link to="/book" className={quiet}>Full contents &amp; skills</Link>
           <Link to="/foreword" className={quiet}>Foreword</Link>
           <Link to="/cce-stations" className={quiet}>CCE Objective Stations</Link>
+          <Link to="/signs" hash="volume-vi" className={quiet}>Grand Illustrated Medical Atlas of Signs — Volume VI</Link>
           <Link to="/atlas-dashboard" className={quiet}>Sheet coverage</Link>
           <Link to="/freebies" className={quiet}>Freebies: free supplementary apps</Link>
         </nav>
