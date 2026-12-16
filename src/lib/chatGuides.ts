@@ -201,5 +201,6 @@ export const CHAT_GUIDES: ChatGuide[] = [
   {slug: "haematology-atlas", title: "Illustrated Haematology Atlas – blood dyscrasias and bone marrow disorders", group: "Blood & Bone Marrow", owner: true},
   {slug: "microbiology-parasitology-virology", title: "Illustrated Microbiology, Parasitology and Virology – diagnostic tests", group: "Infections & Immunology", owner: true},
   {slug: "drug-classification-prescribing", title: "Drug Classification and Prescribing Atlas – adult and paediatric doses", group: "Prescribing", owner: true},
+  { slug: "medicolegal-ethics-international", title: "Medical Ethics & Law – Consent, Confidentiality, Safeguarding, Mandatory Reporting and Controlled Drugs", group: "Insurance & Medicolegal" },
 ];
 export const chatGuide = (slug: string) => CHAT_GUIDES.find((g) => g.slug === slug);
