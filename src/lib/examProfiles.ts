@@ -133,6 +133,22 @@ export const EXAM_PROFILES: ExamProfile[] = [
     sourceUrl: U.rcgp, sourceTitle: "RCGP MRCGP exams", verified: false }),
 ];
 
+// Supplemental written revision has no official paper length or timing.
+for (const bank of new Set(EXAM_PROFILES.map(profile => profile.bank))) {
+  const base = EXAM_PROFILES.find(profile => profile.bank === bank)!;
+  for (const format of ["mcq", "emq"] as const) {
+    if (EXAM_PROFILES.some(profile => profile.bank === bank && profile.format === format)) continue;
+    EXAM_PROFILES.push(p({
+      id: bank + "-" + format + "-practice", bank, format, region: base.region,
+      label: format.toUpperCase() + " practice", standard: base.standard, level: base.level,
+      status: "supplemental", verified: false,
+      structure: format === "emq" ? "Extended matching with a shared option list." : "Single-best-answer knowledge practice.",
+      practiceNote: "Supplemental GP Atlas revision only. This exercise does not simulate the official assessment.",
+      sourceUrl: base.sourceUrl, sourceTitle: base.sourceTitle,
+    }));
+  }
+}
+
 export const profilesForBank = (bank: string) => EXAM_PROFILES.filter((x) => x.bank === bank);
 export const profileById = (id: string) => EXAM_PROFILES.find((x) => x.id === id);
 /** The part of an exam that a format is practised under (first match in list order). */
