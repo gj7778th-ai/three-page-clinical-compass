@@ -518,6 +518,26 @@
   {
    "group": "Pregnancy",
    "advice": "If the decision concerns pregnancy, consider urgency, fetal implications, and the patient's autonomy. Medicines such as sodium valproate are generally inappropriate; seek urgent specialist advice when needed."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "A parent or legal guardian generally makes treatment decisions in the infant’s best interests. Seek paediatric and legal advice if there is serious disagreement or the proposed treatment requires special authorisation; urgent treatment may be provided under applicable law."
+  },
+  {
+   "group": "Children",
+   "advice": "Assess the child’s understanding in a developmentally appropriate way; a sufficiently mature child may be able to consent to the specific decision, subject to jurisdictional law. Otherwise, involve a parent or legal guardian and seek specialist advice for disputes or treatments requiring special authorisation."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess capacity for the specific decision rather than assuming incapacity because of age. Offer a confidential discussion and ask whom the adolescent wants involved, while explaining any legal limits on consent and confidentiality."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Use telehealth to access specialist capacity assessment or ethics advice where available, but arrange in-person assessment or transfer when acute confusion, safety concerns or urgent treatment make this necessary."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient’s name and pronouns and ask privately whom they want involved in discussions. Do not assume a partner or chosen support person has legal authority to make substitute decisions; check the applicable law and any appointed decision-maker."
   }
  ],
  "patientEducation": [
@@ -687,5 +707,193 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify",
+    "ask": "What treatment decision is required, and who is requesting the discussion?"
+   },
+   {
+    "step": "Establish urgency",
+    "ask": "When is a decision needed, and can it safely be deferred?"
+   },
+   {
+    "step": "Support participation",
+    "ask": "What communication assistance and people would the patient like involved?"
+   },
+   {
+    "step": "Check authority",
+    "ask": "Are there relevant advance care documents or an appointed substitute decision-maker, and which state or territory law applies?"
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Capacity is in doubt",
+    "need": "A decision-specific assessment, with support to participate",
+    "solution": "Explain options in an accessible way and record the patient's understanding, ability to retain and weigh information, and communication of a choice."
+   },
+   {
+    "issue": "Others disagree with the patient's choice",
+    "need": "Respect for autonomy",
+    "solution": "An unwise or changing choice alone does not establish incapacity. Explore the patient's reasons without presuming incapacity."
+   },
+   {
+    "issue": "Potential substitute decision-making",
+    "need": "A lawful decision-maker and applicable directions",
+    "solution": "Verify documents and authority under local law; involve the patient as far as possible and consider their known wishes and values."
+   },
+   {
+    "issue": "Urgent decision",
+    "need": "Prompt action within the applicable legal framework",
+    "solution": "Establish urgency, check for an applicable directive or refusal and seek local legal or senior advice where practicable. Document the basis for any urgent action."
+   },
+   {
+    "issue": "Existing sheet overstates certainty",
+    "need": "Accurate interpretation",
+    "solution": "Do not require a permanently stable choice as proof of capacity. The sheet's qualitative sensitivity and specificity labels are unsupported and should be removed or verified."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Support informed consent",
+    "detail": "Explain material risks, benefits and alternatives in a way the patient can understand; respect a capable patient's decision.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Assess capacity for the particular decision",
+    "detail": "Do not infer incapacity solely from disability, diagnosis, age or disagreement. Use appropriate communication supports and document the assessment.",
+    "source": "NSW Government, Capacity Toolkit"
+   },
+   {
+    "duty": "Protect confidentiality",
+    "detail": "Ask the patient whom they want involved and obtain consent to share information where required, subject to applicable legal exceptions.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Apply local substitute-decision law",
+    "detail": "Check the validity, scope and applicability of any directive or appointment and identify the authorised decision-maker under the relevant jurisdiction.",
+    "source": "NSW Government, Capacity Toolkit"
+   },
+   {
+    "duty": "Keep a defensible record",
+    "detail": "Record the decision, information and supports provided, patient's responses, conclusion, authority consulted and reasons for the plan.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What decision is being requested, and what would the proposed treatment involve?",
+    "why": "Defines the specific decision."
+   },
+   {
+    "area": "Timing",
+    "q": "When does the decision need to be made, and who has advised that it cannot wait?",
+    "why": "Clarifies urgency and scope for reassessment."
+   },
+   {
+    "area": "Concern",
+    "q": "What has made you concerned that the patient may not understand the consequences?",
+    "why": "Identifies the reason for the request."
+   },
+   {
+    "area": "Course",
+    "q": "When was this concern first noticed, and has the patient's participation changed since then?",
+    "why": "Establishes the course of the concern."
+   },
+   {
+    "area": "Previous discussion",
+    "q": "What information about benefits, risks, alternatives and doing nothing has already been explained?",
+    "why": "Identifies gaps in the consent discussion."
+   },
+   {
+    "area": "Patient perspective",
+    "q": "What does the patient say matters most to them about this decision?",
+    "why": "Keeps their preferences central."
+   },
+   {
+    "area": "Communication",
+    "q": "What language, format or communication method does the patient prefer, and would an interpreter or aid help?",
+    "why": "Supports meaningful participation."
+   },
+   {
+    "area": "Decision setting",
+    "q": "Would more time, a quieter setting or a different time of day help the patient participate?",
+    "why": "Identifies practical supports."
+   },
+   {
+    "area": "Support people",
+    "q": "Who would the patient like present, and whom do they consent to us updating?",
+    "why": "Supports participation and confidentiality."
+   },
+   {
+    "area": "Prior wishes",
+    "q": "Has the patient previously discussed or recorded preferences relevant to this particular treatment?",
+    "why": "Identifies relevant values and directions."
+   },
+   {
+    "area": "Documents",
+    "q": "Is there an advance care directive, guardianship order or appointment document, and can we obtain a copy?",
+    "why": "Enables verification of applicable documents."
+   },
+   {
+    "area": "Authority",
+    "q": "Who believes they can make a substitute decision, and what is the basis for that authority?",
+    "why": "Avoids assuming a family member has authority."
+   },
+   {
+    "area": "Pressure or conflict",
+    "q": "Does the patient feel free to choose, or is anyone pressuring them or disputing their wishes?",
+    "why": "Identifies coercion or conflict."
+   },
+   {
+    "area": "Next steps",
+    "q": "What decision or assistance is needed from the GP, and who is coordinating with the treating team?",
+    "why": "Clarifies responsibilities and follow-up."
+   }
+  ],
+  "sampleWording": [
+   "I would like to understand what matters to you and help you take part in this decision.",
+   "A choice others disagree with does not by itself mean you cannot make it.",
+   "With your permission, we can involve someone you trust. We will also check whether any document gives someone legal authority to decide."
+  ],
+  "documents": [
+   "Relevant advance care directive or other recorded wishes",
+   "Appointment of a substitute decision-maker or guardian, if available",
+   "Treatment information and the documented consent discussion",
+   "Decision-specific capacity assessment and record of supports used"
+  ],
+  "actions": [
+   {
+    "action": "Clarify the decision, deadline and communication supports; speak directly with the patient.",
+    "who": "GP and treating clinician",
+    "when": "Before a non-urgent decision"
+   },
+   {
+    "action": "Obtain and verify relevant documents and identify the authorised decision-maker under local law if needed.",
+    "who": "GP or treating team",
+    "when": "Before substitute consent where practicable"
+   },
+   {
+    "action": "Seek a second opinion or local legal or guardianship advice if capacity, authority or a directive remains disputed.",
+    "who": "GP or treating team",
+    "when": "Before proceeding where time permits"
+   },
+   {
+    "action": "Document the discussion, assessment, decision, reasons and follow-up responsibility.",
+    "who": "Treating clinician",
+    "when": "At the time of the decision"
+   }
+  ],
+  "switchToClinical": [
+   "A sudden or fluctuating change in the patient's ability to participate requires prompt clinical assessment.",
+   "Immediate danger or a time-critical treatment need requires urgent escalation under local emergency procedures."
+  ]
  }
 }

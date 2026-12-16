@@ -343,6 +343,38 @@
   {
    "group": "Aboriginal & Torres Strait Islander Peoples",
    "advice": "Engage Aboriginal Health Workers or Community Liaison Officers; involve extended kinship networks and assess access to culturally safe home support programs."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Infants depend entirely on caregivers for hygiene and nappy care; assess skin, growth and the caregiver’s capacity and access to supplies. Consider neglect if care is persistently inadequate, and follow local child-safety procedures."
+  },
+  {
+   "group": "Children",
+   "advice": "Assess care needs against the child’s developmental stage and disability, and speak with the child separately where appropriate. If neglect is suspected, follow local child-protection and mandatory-reporting requirements."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer a private discussion about hygiene, toileting, safety and preferences for assistance. Assess the young person’s capacity to consent and involve caregivers appropriately, while following child-safety obligations."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "During pregnancy or after birth, assess whether pain, mobility limitations or lack of support are preventing personal care. Urgently assess new leg weakness or urinary retention, particularly after childbirth or neuraxial anaesthesia."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Assess mobility, cognition, falls risk, continence and the availability of reliable personal care. Discuss possible neglect privately and consider referral for aged-care assessment and support."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Ask about workforce shortages, travel distances and whether carers can attend consistently. Help arrange local outreach or home-care services; telehealth can support assessment but cannot provide hands-on care."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask the person directly about their preferred routine, communication needs and control over who provides intimate care. Review equipment and support-worker availability, and assist with NDIS access or plan review where eligible."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask privately about preferences for carers, privacy and respectful assistance with intimate care. Avoid assumptions about gender, bodies or relationships, and offer culturally safe services."
   }
  ],
  "patientEducation": [
@@ -716,5 +748,379 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Executive dysfunction or dementia with self-neglect, Acute delirium, Functional decline outstripping current support",
+   "clue": "Establish baseline cognition and transfers; an abrupt change warrants delirium assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Intentional neglect with coercive control or financial elder abuse, Unintentional caregiver strain or burnout",
+   "clue": "Assess needs against developmental stage and disability; follow local child-safety and mandatory-reporting requirements.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural and remote",
+   "ddx": "Aged care provider breakdown",
+   "clue": "Ask whether travel distance or workforce shortages prevent reliable hands-on visits; arrange local backup care.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Who helps you with personal care, and what has changed?",
+    "answers": [
+     {
+      "answer": "My carer wants to help but can no longer manage.",
+      "pointsTo": "Unintentional caregiver strain or burnout",
+      "why": "The carer's capacity may no longer match the physical care required."
+     },
+     {
+      "answer": "The scheduled workers do not arrive.",
+      "pointsTo": "Aged care provider breakdown",
+      "why": "Missed visits identify a service-delivery gap."
+     },
+     {
+      "answer": "I now need more help than my current visits provide.",
+      "pointsTo": "Functional decline outstripping current support",
+      "why": "Increasing dependence may exceed the existing care plan."
+     }
+    ]
+   },
+   {
+    "q": "Can we speak privately? Do you feel safe asking for help?",
+    "answers": [
+     {
+      "answer": "I am threatened or deliberately left without help.",
+      "pointsTo": "Intentional neglect and coercive control",
+      "why": "Threats and deliberate deprivation require an immediate safety assessment."
+     },
+     {
+      "answer": "Someone controls my money and will not buy the supplies I need.",
+      "pointsTo": "Financial elder abuse",
+      "why": "Restricted access to resources can prevent essential care."
+     }
+    ]
+   },
+   {
+    "q": "Has your ability to manage changed suddenly?",
+    "answers": [
+     {
+      "answer": "Yes, with new confusion or unusual sleepiness.",
+      "pointsTo": "Acute delirium",
+      "why": "An acute change in attention or awareness needs urgent medical assessment."
+     },
+     {
+      "answer": "No, it has become harder gradually, and I forget the steps.",
+      "pointsTo": "Executive dysfunction or dementia with self-neglect",
+      "why": "Progressive loss of sequencing or insight may interfere with personal care."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Consented skin examination",
+    "why": "Identify moisture damage, pressure injury or infection and guide care.",
+    "positive": "Diffuse moisture-associated erythema or non-blanching redness over a pressure point; spreading erythema or purulence suggests infection.",
+    "changes": "Arrange cleansing and barrier care or pressure relief; escalate urgently for suspected deep infection or systemic illness."
+   },
+   {
+    "test": "4AT and collateral history when acute confusion is suspected",
+    "why": "Screen for delirium and establish change from baseline.",
+    "positive": "Acute or fluctuating change with impaired attention or altered alertness.",
+    "changes": "Urgent assessment for underlying causes; a screening result alone does not establish or exclude delirium."
+   },
+   {
+    "test": "Electrolytes, urea and creatinine when dehydration or acute illness is suspected",
+    "why": "Assess renal function and electrolyte disturbance.",
+    "positive": "Creatinine above baseline or abnormal sodium.",
+    "changes": "Guide fluid management and urgency; severe disturbance or inability to drink safely may require ED care."
+   },
+   {
+    "test": "Wound culture when an open wound has clinical signs of infection",
+    "why": "Help target treatment of suspected infection, not routine colonisation.",
+    "positive": "Growth of a clinically relevant organism, interpreted alongside the examination.",
+    "changes": "Adjust antimicrobial treatment if indicated; do not delay urgent treatment for an unwell patient."
+   },
+   {
+    "test": "Urine microscopy and culture when urinary infection is clinically suspected",
+    "why": "Investigate compatible urinary or systemic features rather than screen for asymptomatic bacteriuria.",
+    "positive": "Pyuria and significant bacterial growth in a patient with compatible symptoms or signs.",
+    "changes": "Guide antibiotic selection; bacteriuria alone does not establish the cause of confusion."
+   },
+   {
+    "test": "RUDAS or another suitable cognitive assessment after acute illness is addressed",
+    "why": "Explore persistent cognitive impairment affecting care and decision-making.",
+    "positive": "Impairment in relevant cognitive domains compared with the person's baseline and context.",
+    "changes": "Arrange further assessment and supports; the score alone does not determine decision-making capacity."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Unintentional caregiver strain or burnout",
+    "features": "A willing carer is exhausted, ill or physically unable to assist with transfers and hygiene.",
+    "discriminator": "Care gaps coincide with the carer's declining capacity rather than an expressed wish to withhold care.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Carer reports burden or inability to perform specific tasks.",
+    "management": "With the person's agreement, arrange replacement care, equipment and respite; offer Carer Gateway support.",
+    "disposition": "Arrange care today if essential needs are unmet; GP review within 48–72 hours to confirm support has started."
+   },
+   {
+    "tier": "common",
+    "condition": "Aged care provider breakdown",
+    "features": "Rostered personal-care visits are missed, cancelled or too short to deliver the agreed care.",
+    "discriminator": "The person or provider can identify specific unfilled visits or tasks.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Rosters or collateral history confirm a mismatch between agreed and delivered care.",
+    "management": "With consent, contact the provider for immediate replacement visits and a contingency plan; offer OPAN advocacy or a Commission complaint.",
+    "disposition": "Escalate today if essential care is unavailable; GP review within 48–72 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Functional decline outstripping current support",
+    "features": "Increasing difficulty transferring, reaching the bathroom or dressing despite visits occurring.",
+    "discriminator": "Observed task performance shows that current support or equipment no longer matches needs.",
+    "tests": "Observed transfers and task-based functional assessment",
+    "expected": "The person requires more assistance or equipment than the current plan provides.",
+    "management": "Arrange occupational therapy, equipment and urgent aged-care reassessment; establish interim hands-on support.",
+    "disposition": "Review within 48–72 hours; urgent assessment or ED if safe transfers or essential care cannot be arranged."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Intentional neglect with coercive control or financial elder abuse",
+    "features": "A trusted person deliberately withholds essential care or supplies, restricts money or blocks help.",
+    "discriminator": "Private disclosure of threats, restricted access to funds or deliberate refusal of necessary assistance.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Person describes coercion or deprivation; record their words and observations without presuming intent.",
+    "management": "Speak privately, assess immediate safety and capacity, document objectively and offer independent advocacy and social work. Consider jurisdiction-specific safeguarding or reporting duties.",
+    "disposition": "Immediate safe-care plan; call 000 for immediate danger. Arrange same-day safeguarding support when unsafe."
+   },
+   {
+    "tier": "rare",
+    "condition": "Caregiver substance abuse crisis or acute psychiatric illness",
+    "features": "A normally present carer becomes intoxicated, acutely unwell or absent, leaving dependent care undone.",
+    "discriminator": "The care gap follows a sudden change in the carer's functioning or availability.",
+    "tests": "Clinical assessment – no routine investigations required",
+    "expected": "Collateral history or direct assessment identifies an incapacitated or absent carer.",
+    "management": "Secure alternative care immediately; offer the carer their own urgent assessment where appropriate.",
+    "disposition": "Same-day replacement care or crisis respite; ED if the dependent person is medically unsafe or no safe care can be arranged."
+   },
+   {
+    "tier": "rare",
+    "condition": "Diogenes syndrome",
+    "features": "Severe self-neglect and domestic squalor, often with hoarding and limited insight.",
+    "discriminator": "Persistent extreme environmental and personal neglect despite available resources or offers of help.",
+    "tests": "Clinical assessment including home assessment and cognition",
+    "expected": "Marked self-neglect and unsafe living conditions; assess for coexisting cognitive or psychiatric illness.",
+    "management": "Use a non-judgemental, multidisciplinary approach with occupational therapy, social work and assessment of decision-specific capacity.",
+    "disposition": "Urgent home safety assessment; GP review within 48–72 hours if essential care is unreliable."
+   },
+   {
+    "tier": "rare",
+    "condition": "Factitious disorder imposed on another",
+    "features": "A caregiver may fabricate or induce illness in the dependent person.",
+    "discriminator": "Credible discrepancies between observed findings and the caregiver's account, or evidence of induced illness.",
+    "tests": "Clinical assessment and review of independent records",
+    "expected": "Documented discrepancies or evidence of induction; no single routine test establishes the diagnosis.",
+    "management": "Protect the person, document objective evidence and seek senior safeguarding advice without confronting a suspected perpetrator in a way that increases risk.",
+    "disposition": "Same-day hospital and safeguarding assessment if harm is suspected; 000 for immediate danger."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute delirium",
+    "features": "New or fluctuating confusion, inattention, altered alertness or sudden loss of toileting ability.",
+    "discriminator": "An acute change from usual cognition or behaviour, established with collateral history.",
+    "tests": "4AT and targeted assessment including electrolytes and renal function",
+    "expected": "Impaired attention or alertness with acute change; tests may reveal dehydration or another precipitant.",
+    "management": "Identify and treat the cause, review medicines and provide hydration and orientation as clinically appropriate.",
+    "disposition": "Same-day urgent assessment; ED for severe delirium, suspected sepsis or inability to remain safe."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Infected deep pressure injury with possible osteomyelitis",
+    "features": "Deep pressure wound with increasing pain, spreading erythema, purulence or systemic illness.",
+    "discriminator": "Deep tissue loss or exposed bone beneath a pressure-site wound raises concern for deeper infection.",
+    "tests": "Wound examination; culture when clinically infected; imaging guided by the treating team",
+    "expected": "Clinical infection; imaging may show bone involvement, but normal early imaging does not exclude osteomyelitis.",
+    "management": "Relieve pressure, cover the wound and arrange urgent wound and medical assessment; treat systemic infection promptly.",
+    "disposition": "ED immediately for systemic illness or suspected deep infection."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Executive dysfunction or dementia with self-neglect",
+    "features": "Progressive difficulty sequencing bathing, dressing or toileting, sometimes with limited insight.",
+    "discriminator": "Functional difficulties and collateral history persist despite the person's belief that no assistance is needed.",
+    "tests": "Cognitive assessment and collateral history after delirium is considered",
+    "expected": "Persistent cognitive impairment affecting everyday tasks.",
+    "management": "Arrange a dementia assessment and practical support; assess capacity for the particular decision rather than assuming incapacity.",
+    "disposition": "GP review within 48–72 hours if essential care is unmet; refer to geriatrics or a memory service as indicated."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Severe major depressive disorder",
+    "features": "Loss of interest, low mood, reduced initiation and possible psychomotor slowing interfere with self-care.",
+    "discriminator": "Persistent anhedonia or hopelessness accompanies the decline; ask directly about suicide.",
+    "tests": "Clinical mental health and suicide risk assessment",
+    "expected": "Symptoms and functional impairment consistent with depression, with or without suicidal thoughts.",
+    "management": "Develop a safety plan, address immediate care needs and arrange psychological or psychiatric treatment according to severity.",
+    "disposition": "Same-day urgent mental health assessment for suicidal intent or inability to maintain safety; otherwise prompt GP review."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Polymyalgia rheumatica",
+    "features": "Bilateral shoulder or hip girdle pain and prolonged morning stiffness make dressing or bathing difficult.",
+    "discriminator": "Prominent proximal stiffness and pain rather than a primary lack of available assistance.",
+    "tests": "Inflammatory markers and clinical assessment",
+    "expected": "ESR or CRP is often elevated, although a normal result does not exclude the diagnosis.",
+    "management": "Assess for alternative causes and features of giant cell arteritis; arrange appropriate treatment after clinical assessment.",
+    "disposition": "Prompt GP assessment; same-day emergency specialist assessment for new visual symptoms or suspected giant cell arteritis."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "zinc oxide",
+    "dose": "Apply a thin layer to clean, dry affected skin after each incontinence episode",
+    "route": "topical",
+    "frequency": "After each incontinence episode",
+    "adverse": "Local irritation or contact dermatitis",
+    "contraindications": "Hypersensitivity to the preparation",
+    "monitoring": "Inspect skin regularly for worsening erythema, erosion or infection.",
+    "source": "Australian Medicines Handbook; product information"
+   },
+   {
+    "drug": "clotrimazole",
+    "dose": "1% cream, applied thinly to affected skin",
+    "route": "topical",
+    "frequency": "Twice daily",
+    "duration": "2–4 weeks",
+    "adverse": "Local stinging or irritation",
+    "contraindications": "Hypersensitivity to clotrimazole or the preparation",
+    "monitoring": "Review response and reconsider the diagnosis if not improving.",
+    "source": "Australian Medicines Handbook; product information"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for immediate violence or danger, collapse, or if stranded without access to essential help.",
+    "Attend ED urgently for new severe confusion, suspected sepsis, or a deep infected wound.",
+    "Do not return to an unsafe setting without a workable plan for essential care."
+   ],
+   "amber": [
+    "Contact the GP or urgent care the same day for a new open sore, worsening skin redness, reduced intake or a sudden loss of mobility.",
+    "Escalate a missed essential care visit immediately to the provider and the agreed backup contact."
+   ],
+   "green": [
+    "Review within 48–72 hours to confirm that personal care, supplies and a backup plan are in place.",
+    "Offer OPAN on 1800 700 600 and 1800 ELDERHelp on 1800 353 374."
+   ]
+  },
+  "pearls": [
+   "Speak with the person privately using their preferred communication method and a professional interpreter when needed.",
+   "Poor hygiene or a wound alone does not prove neglect; distinguish observed facts from conclusions.",
+   "Capacity is decision-specific. Respect a capable person's choices while offering support and a safety plan.",
+   "Reporting obligations and adult safeguarding pathways vary by jurisdiction and care setting; check current local requirements.",
+   "My Aged Care assessment may help eligible older people access services, but urgent interim care must not wait for reassessment.",
+   "Albumin is not a stand-alone test for malnutrition; assess intake, weight change and function."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Executive dysfunction or dementia with self-neglect, Acute delirium, Functional decline outstripping current support",
+    "clue": "Establish baseline cognition and transfers; an abrupt change warrants delirium assessment."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Intentional neglect with coercive control or financial elder abuse, Unintentional caregiver strain or burnout",
+    "clue": "Assess needs against developmental stage and disability; follow local child-safety and mandatory-reporting requirements."
+   },
+   {
+    "variant": "Rural and remote",
+    "ddx": "Aged care provider breakdown",
+    "clue": "Ask whether travel distance or workforce shortages prevent reliable hands-on visits; arrange local backup care."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Immediate needs",
+    "q": "Which tasks can you not manage today: washing, dressing, changing pads, using the toilet or transferring?",
+    "why": "Identifies essential tasks needing immediate assistance."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did the problem start, and was the change sudden or gradual?",
+    "why": "A sudden change may indicate acute illness or carer collapse."
+   },
+   {
+    "area": "Care schedule",
+    "q": "Who is supposed to help, when were they last there, and have visits been missed or too short?",
+    "why": "Identifies provider and roster gaps."
+   },
+   {
+    "area": "Overnight safety",
+    "q": "Who can help tonight if you cannot get to the toilet, transfer, eat or drink?",
+    "why": "Establishes whether a safe immediate plan exists."
+   },
+   {
+    "area": "Continence and skin",
+    "q": "How long are you left wet or soiled, and have you noticed pain, raw skin, blisters or sores?",
+    "why": "Identifies moisture damage and pressure injury."
+   },
+   {
+    "area": "Acute illness",
+    "q": "Have you had fever, shaking chills, new confusion, unusual sleepiness, reduced drinking or much less urine?",
+    "why": "Screens for serious infection, delirium or dehydration."
+   },
+   {
+    "area": "Mobility and pain",
+    "q": "Have pain, stiffness, weakness or a fall made it harder to stand, reach or dress?",
+    "why": "Identifies a potentially treatable cause of functional decline."
+   },
+   {
+    "area": "Cognition",
+    "q": "Are you forgetting the steps of washing or dressing, and has anyone noticed a change in memory or attention?",
+    "why": "Distinguishes cognitive difficulty from a lack of available help."
+   },
+   {
+    "area": "Private safety",
+    "q": "When we speak alone, can you tell me whether you feel safe asking for help or whether anyone threatens or hurts you?",
+    "why": "Offers an opportunity to disclose abuse without the carer present."
+   },
+   {
+    "area": "Intimate care and dignity",
+    "q": "Does anyone providing personal care touch you in a way you do not want or make you feel uncomfortable?",
+    "why": "Identifies boundary violations and preferences for intimate care."
+   },
+   {
+    "area": "Money and supplies",
+    "q": "Can you access your own money and obtain continence products, medicines and care when you need them?",
+    "why": "Identifies financial barriers or possible coercive control."
+   },
+   {
+    "area": "Carer capacity",
+    "q": "Has the person helping you become unwell, exhausted, absent or affected by alcohol or other drugs?",
+    "why": "Identifies carer strain or sudden incapacity requiring replacement care."
+   },
+   {
+    "area": "Medicines",
+    "q": "Have any medicines changed, particularly sleeping medicines, strong pain medicines or fluid tablets?",
+    "why": "Sedation, urgency or other medicine effects may worsen toileting and transfers."
+   },
+   {
+    "area": "Preferences and impact",
+    "q": "What matters most to you about how, when and by whom care is provided, and what are you worried might happen if you ask for more help?",
+    "why": "Supports a dignified, acceptable plan and identifies barriers to disclosure."
+   }
+  ]
  }
 }

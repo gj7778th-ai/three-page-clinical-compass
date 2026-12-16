@@ -647,6 +647,30 @@
   {
    "group": "Pregnancy",
    "advice": "Avoid unnecessary ototoxic medicines; urgent ENT review still applies for sudden hearing loss."
+  },
+  {
+   "group": "Children",
+   "advice": "For a child exposed to military noise or a blast, arrange age-appropriate audiology and examine for middle-ear disease. Hearing loss can affect speech, learning and development."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Ask about cadet activities, firearm use and other recreational noise as well as military exposure. Discuss hearing protection and assess the young person’s capacity to consent to care."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Consider coexisting middle-ear disease as well as noise injury, and offer culturally safe audiology and ENT pathways. With the patient’s agreement, involve an Aboriginal or Torres Strait Islander health worker."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter and ask sensitively about blast or conflict-related noise exposure without assuming a trauma history. Explain hearing test results and care options in the patient’s preferred language."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Plan access to audiology and ENT services, including outreach or telehealth where available. Arrange same-day assessment for sudden hearing loss rather than waiting for a routine audiology appointment."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible communication and hearing assessment accommodations, such as written information or an Auslan interpreter. Support the person to make decisions and obtain their consent directly wherever possible."
   }
  ],
  "closingQuestions": [
@@ -736,5 +760,390 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Eustachian tube dysfunction or middle ear effusion",
+   "clue": "Middle-ear disease can affect speech and learning; arrange age-appropriate audiology.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Aboriginal and Torres Strait Islander people",
+   "ddx": "Chronic suppurative otitis media, Eustachian tube dysfunction or middle ear effusion",
+   "clue": "Consider coexisting middle-ear disease and offer culturally safe audiology and ENT pathways.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Military or other hazardous-noise occupation",
+   "ddx": "Noise-induced sensorineural hearing loss, Tympanic membrane perforation, Temporal bone fracture",
+   "clue": "Distinguish cumulative noise exposure from a single blast; document timing, protection and immediate symptoms.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "How quickly did the hearing change occur?",
+    "answers": [
+     {
+      "answer": "Over hours to three days",
+      "pointsTo": "Sudden sensorineural hearing loss",
+      "why": "Time-critical assessment is needed, even if the ear feels blocked."
+     },
+     {
+      "answer": "Gradually after repeated noise exposure",
+      "pointsTo": "Noise-induced sensorineural hearing loss",
+      "why": "A gradual high-frequency loss with difficulty hearing speech in noise is typical."
+     }
+    ]
+   },
+   {
+    "q": "Was there an immediate change after a blast?",
+    "answers": [
+     {
+      "answer": "Yes, with ear pain or bleeding",
+      "pointsTo": "Tympanic membrane perforation or temporal bone fracture",
+      "why": "Blast pressure can injure the middle ear and temporal bone."
+     }
+    ]
+   },
+   {
+    "q": "Is the tinnitus in time with your heartbeat?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Carotid or dural arteriovenous fistula",
+      "why": "Pulse-synchronous tinnitus warrants assessment for a vascular cause."
+     }
+    ]
+   },
+   {
+    "q": "Is one ear persistently worse?",
+    "answers": [
+     {
+      "answer": "Yes, with gradual loss or unilateral tinnitus",
+      "pointsTo": "Vestibular schwannoma",
+      "why": "Asymmetric sensorineural loss or persistent unilateral tinnitus warrants ENT assessment."
+     }
+    ]
+   },
+   {
+    "q": "Are there episodes of spinning vertigo?",
+    "answers": [
+     {
+      "answer": "Recurrent attacks with fluctuating hearing and ear fullness",
+      "pointsTo": "Menière disease",
+      "why": "The combination is more characteristic than stable noise-related hearing loss."
+     },
+     {
+      "answer": "Sudden severe vertigo with weakness, ataxia or dysarthria",
+      "pointsTo": "Stroke/TIA or other central lesion",
+      "why": "Associated focal neurological signs require emergency assessment."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did you last hear normally, and did the change develop over hours, days or years?",
+    "why": "Identifies time-critical sudden loss."
+   },
+   {
+    "area": "Laterality",
+    "q": "Is the hearing change or tinnitus in one ear or both, and is either side worsening?",
+    "why": "Unilateral or asymmetric symptoms need further assessment."
+   },
+   {
+    "area": "Noise exposure",
+    "q": "What weapons, artillery, aircraft, vehicles or machinery were involved, and for how long and how often?",
+    "why": "Characterises cumulative and peak noise exposure."
+   },
+   {
+    "area": "Blast",
+    "q": "Was there a single blast, and did you immediately notice a pop, pain, bleeding, hearing loss, dizziness or head injury?",
+    "why": "Identifies acute structural or inner-ear injury."
+   },
+   {
+    "area": "Hearing protection",
+    "q": "What hearing protection was available and worn, and did it fit properly during the exposure?",
+    "why": "Documents exposure and guides future protection."
+   },
+   {
+    "area": "Tinnitus character",
+    "q": "Is the sound ringing, buzzing or roaring; constant or intermittent; and does it beat in time with your pulse?",
+    "why": "Pulse-synchronous tinnitus suggests a vascular cause."
+   },
+   {
+    "area": "Functional impact",
+    "q": "Can you follow speech in crowds, on the phone, at work or during radio communication?",
+    "why": "Defines communication impairment and rehabilitation needs."
+   },
+   {
+    "area": "Vestibular symptoms",
+    "q": "Have you had spinning vertigo, imbalance or falls, and how long do episodes last?",
+    "why": "Helps distinguish episodic inner-ear disease from acute neurological illness."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Have you noticed facial weakness or numbness, double vision, difficulty speaking, limb weakness or severe headache?",
+    "why": "Identifies possible stroke or other neurological pathology."
+   },
+   {
+    "area": "Ear symptoms",
+    "q": "Is there fullness, pain, discharge, fever or a history of recurrent infections, perforation or ear surgery?",
+    "why": "Identifies conductive disease and affects safe wax removal."
+   },
+   {
+    "area": "Medicines",
+    "q": "Have you recently started or changed aminoglycosides, cisplatin, loop diuretics, high-dose salicylates or other potentially ototoxic medicines?",
+    "why": "Identifies a potentially modifiable contributor."
+   },
+   {
+    "area": "Sleep and mental health",
+    "q": "How has tinnitus affected sleep, concentration and mood; have you had trauma-related symptoms or thoughts of self-harm?",
+    "why": "Assesses distress and immediate safety."
+   },
+   {
+    "area": "Triggers",
+    "q": "Does the sound change with jaw or neck movement, head position, quiet surroundings or stress?",
+    "why": "May reveal somatic modulation or a positional vascular clue."
+   },
+   {
+    "area": "Service history",
+    "q": "When and where did the exposure occur, and are prior service audiograms or hearing-protection records available?",
+    "why": "Supports comparison over time and service-related documentation."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Otoscopy",
+    "why": "Identify obstruction, infection or traumatic injury before assigning symptoms to noise.",
+    "positive": "Occluding wax, middle-ear effusion, perforation or haemotympanum, depending on cause.",
+    "changes": "Directs treatment, safe wax removal and urgency of referral."
+   },
+   {
+    "test": "Pure tone and speech audiometry",
+    "why": "Confirm hearing thresholds, type, laterality and functional speech perception.",
+    "positive": "A bilateral high-frequency sensorineural notch around 3–6 kHz supports noise injury; asymmetry needs further assessment.",
+    "changes": "Guides hearing rehabilitation and ENT investigation; do not delay urgent referral for suspected sudden loss."
+   },
+   {
+    "test": "Tympanometry",
+    "why": "Assess suspected middle-ear dysfunction alongside otoscopy and audiometry.",
+    "positive": "A flat tympanogram with appropriate canal volume supports middle-ear effusion.",
+    "changes": "Supports management of a conductive cause."
+   },
+   {
+    "test": "MRI internal auditory meatus",
+    "why": "Investigate concerning asymmetric sensorineural hearing loss or persistent unilateral tinnitus as directed by ENT.",
+    "positive": "An enhancing internal auditory canal or cerebellopontine angle lesion may indicate vestibular schwannoma.",
+    "changes": "Enables specialist management of a retrocochlear lesion."
+   },
+   {
+    "test": "CT temporal bone",
+    "why": "Assess significant temporal bone trauma when clinically indicated.",
+    "positive": "Fracture line or ossicular disruption.",
+    "changes": "Guides urgent trauma and ENT management."
+   },
+   {
+    "test": "Vascular imaging",
+    "why": "Investigate persistent pulse-synchronous tinnitus after clinical assessment; modality depends on suspected cause.",
+    "positive": "Abnormal vascular connection or arterial lesion.",
+    "changes": "Directs urgent specialist vascular or neurovascular assessment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Noise-induced sensorineural hearing loss",
+    "features": "Gradual hearing difficulty after repeated weapons or machinery noise; speech is difficult to understand in crowds.",
+    "discriminator": "Typically bilateral high-frequency sensorineural loss, sometimes with tinnitus.",
+    "tests": "Pure tone and speech audiometry.",
+    "expected": "High-frequency sensorineural loss, often with a 3–6 kHz notch.",
+    "management": "Reduce hazardous exposure, use correctly fitted hearing protection and offer hearing rehabilitation or hearing aids.",
+    "disposition": "Audiology referral; GP review after results, usually within 2–6 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Eustachian tube dysfunction or middle ear effusion",
+    "features": "Muffled hearing and fullness, sometimes after an upper respiratory illness or pressure change.",
+    "discriminator": "Conductive hearing loss with a retracted or fluid-containing tympanic membrane.",
+    "tests": "Otoscopy and tympanometry.",
+    "expected": "Middle-ear fluid or retraction; reduced compliance or a flat tympanogram with effusion.",
+    "management": "Observe and manage associated nasal disease where present; avoid assuming persistent unilateral adult effusion is benign.",
+    "disposition": "GP review in 2–6 weeks; ENT referral for persistent or unexplained unilateral adult effusion."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Medication-related ototoxicity",
+    "features": "New tinnitus or hearing deterioration after exposure to an ototoxic medicine, particularly aminoglycosides or cisplatin.",
+    "discriminator": "Temporal relationship to the medicine, often with bilateral high-frequency loss.",
+    "tests": "Medication review and audiometry.",
+    "expected": "Relevant exposure with new or progressive sensorineural threshold loss.",
+    "management": "Discuss stopping, substituting or adjusting the suspected medicine with its prescriber; do not stop essential treatment independently.",
+    "disposition": "Prompt prescriber and audiology review; same-day ENT or ED assessment if hearing loss is sudden."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Tympanic membrane perforation",
+    "features": "Ear pain, a pop, bleeding or discharge and hearing change immediately after pressure injury.",
+    "discriminator": "A visible defect in the tympanic membrane.",
+    "tests": "Otoscopy and audiometry.",
+    "expected": "Tympanic membrane perforation, often with conductive hearing loss.",
+    "management": "Keep the ear dry; avoid irrigation and potentially ototoxic ear drops. For adult pain, paracetamol 1 g orally every 4–6 hours as needed, maximum 4 g/day.",
+    "disposition": "Prompt audiology and ENT review; ED for significant blast trauma, severe vertigo, facial weakness or suspected skull fracture."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Menière disease",
+    "features": "Recurrent spontaneous vertigo attacks with fluctuating hearing loss, tinnitus and aural fullness.",
+    "discriminator": "Episodic vertigo with fluctuating, often initially low-frequency, sensorineural loss.",
+    "tests": "Audiometry.",
+    "expected": "Fluctuating sensorineural hearing loss, often affecting low frequencies early.",
+    "management": "Discuss attack management and hearing rehabilitation; avoid driving during vertigo.",
+    "disposition": "ENT referral for diagnostic assessment; ED if acute vertigo is accompanied by focal neurological signs."
+   },
+   {
+    "tier": "rare",
+    "condition": "Vestibular schwannoma",
+    "features": "Gradually progressive unilateral hearing loss or persistent unilateral tinnitus, sometimes with imbalance.",
+    "discriminator": "Asymmetric sensorineural hearing loss or disproportionately poor speech discrimination.",
+    "tests": "Audiometry and MRI internal auditory meatus.",
+    "expected": "Asymmetric sensorineural loss and an enhancing internal auditory canal or cerebellopontine angle lesion.",
+    "management": "ENT-directed surveillance or specialist treatment according to tumour features and patient preference.",
+    "disposition": "ENT referral for persistent unilateral tinnitus or asymmetric sensorineural loss; expedite if neurological signs develop."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sudden sensorineural hearing loss",
+    "features": "Hearing drops over hours to three days, often unilaterally, sometimes with tinnitus or fullness.",
+    "discriminator": "Sudden loss without an adequate conductive explanation on examination.",
+    "tests": "Urgent audiometry; MRI internal auditory meatus as directed by ENT.",
+    "expected": "New sensorineural hearing loss on audiometry.",
+    "management": "Discuss immediate corticosteroid treatment with ENT; prednisolone 1 mg/kg orally daily, commonly 50–60 mg daily, for 7–14 days under ENT direction.",
+    "disposition": "Same-day ENT assessment or ED if ENT is unavailable; do not wait for routine audiometry."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Stroke/TIA or other central lesion",
+    "features": "Abrupt hearing or vestibular symptoms with ataxia, dysarthria, diplopia, weakness or sensory change.",
+    "discriminator": "Acute focal neurological signs or inability to walk normally.",
+    "tests": "Urgent neurological assessment and brain/vascular imaging in ED.",
+    "expected": "Focal neurological findings and, depending on timing and modality, evidence of a central vascular lesion.",
+    "management": "Activate the emergency stroke pathway; record time last known well.",
+    "disposition": "Call 000 for emergency transfer to ED."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Temporal bone fracture",
+    "features": "Hearing loss after significant blast or head trauma, with possible haemotympanum, ear bleeding, facial weakness or vertigo.",
+    "discriminator": "Major trauma with haemotympanum or other signs of skull-base injury.",
+    "tests": "Trauma assessment and CT temporal bone as indicated.",
+    "expected": "Temporal bone fracture, potentially with ossicular or inner-ear injury.",
+    "management": "Stabilise and assess associated head and blast injuries; keep the ear dry and avoid irrigation.",
+    "disposition": "ED immediately; call 000 for significant trauma, neurological deficit or instability."
+   },
+   {
+    "tier": "rare",
+    "condition": "Carotid or dural arteriovenous fistula",
+    "features": "Pulse-synchronous tinnitus, sometimes after head trauma.",
+    "discriminator": "A bruit near the ear or a positional change in the pulse-synchronous sound may be present.",
+    "tests": "Clinical vascular examination and specialist-directed vascular imaging.",
+    "expected": "Imaging shows an abnormal arteriovenous connection.",
+    "management": "Arrange specialist neurovascular assessment for definitive treatment.",
+    "disposition": "Urgent ENT or neurovascular assessment; ED immediately for acute severe headache or neurological symptoms."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Cerumen impaction",
+    "features": "Blocked, muffled hearing, sometimes with itching or fullness.",
+    "discriminator": "Wax obstructs the canal and may produce conductive hearing loss.",
+    "tests": "Otoscopy.",
+    "expected": "Cerumen occluding the ear canal.",
+    "management": "Remove safely by an appropriate technique; avoid irrigation when perforation, prior ear surgery or active infection makes it unsafe.",
+    "disposition": "GP review after removal; arrange audiology if hearing remains impaired."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "PTSD/anxiety-related tinnitus distress",
+    "features": "Intrusive tinnitus accompanied by hyperarousal, sleep disruption, avoidance or marked anxiety.",
+    "discriminator": "Distress and functional impairment are prominent; this does not exclude coexisting ear disease.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Clinical assessment identifies trauma-related or anxiety symptoms and their effect on functioning.",
+    "management": "Offer trauma-informed psychological care, including tinnitus-focused strategies, and treat a diagnosed mental health condition.",
+    "disposition": "GP review within 1–2 weeks or sooner according to distress; urgent mental health or ED assessment for immediate self-harm risk."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "prednisolone",
+    "dose": "1 mg/kg/day; commonly 50–60 mg daily",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "7–14 days, under ENT direction",
+    "adverse": "Insomnia, mood change, hyperglycaemia, dyspepsia and infection risk.",
+    "contraindications": "Caution with diabetes, active infection, psychosis or peptic ulcer disease.",
+    "monitoring": "Glucose when relevant, mood, blood pressure and hearing response.",
+    "source": "Therapeutic Guidelines: ear, nose and throat; confirm regimen with ENT."
+   },
+   {
+    "drug": "paracetamol",
+    "dose": "Adult 1 g; maximum 4 g/day",
+    "route": "oral",
+    "frequency": "every 4–6 hours as needed",
+    "duration": "Short term for pain",
+    "adverse": "Hepatotoxicity in overdose.",
+    "contraindications": "Caution with significant liver disease or heavy alcohol use.",
+    "monitoring": "Pain relief and total daily intake from all products.",
+    "source": "Australian Medicines Handbook."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Same-day ENT assessment or ED for hearing loss developing suddenly over hours to three days; do not wait for routine audiology.",
+    "Call 000 for sudden neurological symptoms, severe blast or head injury, or pulse-synchronous tinnitus with acute severe headache or neurological symptoms.",
+    "Seek emergency mental health help or attend ED for immediate risk of self-harm."
+   ],
+   "amber": [
+    "Arrange prompt assessment for new persistent unilateral tinnitus, asymmetric hearing loss or pulse-synchronous tinnitus without acute neurological symptoms.",
+    "Seek prompt review for worsening ear pain, discharge, fever, mastoid swelling or new vertigo.",
+    "Contact the prescriber promptly if hearing worsens after a potentially ototoxic medicine; do not stop essential treatment independently."
+   ],
+   "green": [
+    "For stable symptoms, attend audiology and review results with the GP, usually within 2–6 weeks.",
+    "Use properly fitted hearing protection in hazardous noise and consider hearing aids and communication strategies.",
+    "Low-level background sound and tinnitus-focused psychological support may reduce distress."
+   ]
+  },
+  "pearls": [
+   "A normal-looking ear does not exclude sudden sensorineural hearing loss.",
+   "A high-frequency notch supports noise injury but does not prove that military exposure was the sole cause.",
+   "No medicine reliably reverses chronic noise-induced cochlear injury or cures tinnitus.",
+   "Document service exposures, timing, hearing protection, prior audiograms and functional effects with the patient's consent."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Eustachian tube dysfunction or middle ear effusion",
+    "clue": "Middle-ear disease can affect speech and learning; arrange age-appropriate audiology."
+   },
+   {
+    "variant": "Aboriginal and Torres Strait Islander people",
+    "ddx": "Chronic suppurative otitis media, Eustachian tube dysfunction or middle ear effusion",
+    "clue": "Consider coexisting middle-ear disease and offer culturally safe audiology and ENT pathways."
+   },
+   {
+    "variant": "Military or other hazardous-noise occupation",
+    "ddx": "Noise-induced sensorineural hearing loss, Tympanic membrane perforation, Temporal bone fracture",
+    "clue": "Distinguish cumulative noise exposure from a single blast; document timing, protection and immediate symptoms."
+   }
+  ]
  }
 }

@@ -379,6 +379,26 @@
   {
    "group": "Families facing access barriers",
    "advice": "Arrange an interpreter, culturally safe care and transport support; check whether the family can reach urgent review."
+  },
+  {
+   "group": "Children",
+   "advice": "In babies aged 3 months or older, assess alertness, breathing, hydration and feeding rather than relying on temperature alone. Urgently assess a baby who is difficult to wake, has breathing difficulty or has a non-blanching rash."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Continue breastfeeding during a baby's febrile illness and offer feeds frequently. Arrange prompt assessment if feeding is reduced, especially if there are fewer wet nappies."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer involvement of an Aboriginal and Torres Strait Islander health worker and an interpreter where preferred. Ask the family about concerns and practical barriers when planning assessment and follow-up."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange urgent retrieval or transfer for a febrile baby under 3 months or a baby with signs of serious illness, and consult the local paediatric or retrieval service. Consider travel time and access to follow-up when deciding where the baby should be assessed."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask caregivers about the baby's usual behaviour and feeding, particularly if disability affects communication or examination. Provide accessible communication and reasonable adjustments for caregivers with disability."
   }
  ],
  "patientEducation": [
@@ -689,6 +709,409 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant younger than 3 months",
+   "ddx": "Neonatal sepsis or bacteraemia, Urinary tract infection, including pyelonephritis",
+   "clue": "A measured temperature of at least 38.0°C requires urgent hospital assessment, even if well appearing or recently immunised.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller",
+   "ddx": "Malaria after relevant travel or exposure",
+   "clue": "Fever after travel to a malaria-risk area warrants urgent malaria testing and ED assessment.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "How old is your baby, and what was the highest measured temperature?",
+    "answers": [
+     {
+      "answer": "Younger than 3 months and temperature at least 38.0°C",
+      "pointsTo": "Neonatal sepsis or other serious infection",
+      "why": "Urgent hospital assessment is needed even if the baby looks well."
+     }
+    ]
+   },
+   {
+    "q": "Is your baby difficult to wake, floppy or developing spots that do not fade under pressure?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Meningococcal disease or sepsis",
+      "why": "These can indicate rapidly progressive illness; call 000."
+     }
+    ]
+   },
+   {
+    "q": "Is your baby coughing, breathing quickly or pulling in around the ribs?",
+    "answers": [
+     {
+      "answer": "Runny nose followed by cough and noisy breathing",
+      "pointsTo": "Bronchiolitis",
+      "why": "A preceding upper respiratory illness and increased work of breathing are typical."
+     },
+     {
+      "answer": "Fever and cough with focal chest findings",
+      "pointsTo": "Bacterial pneumonia",
+      "why": "Focal signs increase suspicion of pneumonia."
+     }
+    ]
+   },
+   {
+    "q": "Is there fever without an obvious source, with vomiting or reduced feeding?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Urinary tract infection, including pyelonephritis",
+      "why": "Infants often have no localising urinary symptoms."
+     }
+    ]
+   },
+   {
+    "q": "Has your baby had vomiting or frequent loose stools, and how many wet nappies?",
+    "answers": [
+     {
+      "answer": "Vomiting and watery diarrhoea",
+      "pointsTo": "Viral gastroenteritis",
+      "why": "Fluid loss and reduced intake can cause dehydration."
+     }
+    ]
+   },
+   {
+    "q": "When were the last immunisations, and when did the fever begin?",
+    "answers": [
+     {
+      "answer": "Fever began soon after immunisation",
+      "pointsTo": "Post-immunisation fever",
+      "why": "Timing may be suggestive but does not exclude infection or change the urgent assessment threshold for a baby younger than 3 months."
+     }
+    ]
+   },
+   {
+    "q": "How many days has the fever lasted, and are there red eyes, cracked lips, a rash or swollen hands or feet?",
+    "answers": [
+     {
+      "answer": "Fever for 5 days or more with mucocutaneous changes",
+      "pointsTo": "Kawasaki disease",
+      "why": "Infants can have incomplete presentations and need urgent paediatric assessment."
+     }
+    ]
+   },
+   {
+    "q": "Has your baby travelled to a malaria-risk area or been exposed to maternal malaria?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Malaria after relevant travel or exposure",
+      "why": "Fever after exposure requires urgent testing and specialist assessment."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Age and temperature",
+    "q": "How old is your baby in days or weeks, and what was the highest temperature, measured how and when?",
+    "why": "Establishes the age-specific emergency threshold and reliability of the reading."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did the fever begin, has it continued or returned, and is your baby getting worse?",
+    "why": "Clarifies progression and duration."
+   },
+   {
+    "area": "Behaviour",
+    "q": "Is your baby waking, looking at you, crying and settling as usual, or unusually sleepy, floppy or inconsolable?",
+    "why": "A change from baseline may indicate serious illness."
+   },
+   {
+    "area": "Feeding",
+    "q": "How much breastmilk or usual formula has your baby taken compared with normal, and when was the last feed?",
+    "why": "Reduced intake can signal illness and dehydration."
+   },
+   {
+    "area": "Urine and hydration",
+    "q": "How many wet nappies have there been in the past 24 hours, and when was the last one?",
+    "why": "Assesses urine output and fluid status."
+   },
+   {
+    "area": "Breathing",
+    "q": "Is there a runny nose, cough, fast breathing, grunting, rib recession, pauses in breathing or colour change?",
+    "why": "Identifies respiratory infection and emergency features."
+   },
+   {
+    "area": "Gastrointestinal symptoms",
+    "q": "Has your baby vomited or had diarrhoea, and can feeds be kept down?",
+    "why": "Assesses gastrointestinal illness and ongoing fluid losses."
+   },
+   {
+    "area": "Skin and neurological red flags",
+    "q": "Is there a new rash, especially spots that do not fade with pressure, a bulging fontanelle or a seizure?",
+    "why": "May identify invasive infection or neurological compromise."
+   },
+   {
+    "area": "Localising symptoms",
+    "q": "Is there ear discharge, an inflamed umbilicus, a swollen joint, reduced movement of a limb or a painful skin area?",
+    "why": "Looks for a focal bacterial source."
+   },
+   {
+    "area": "Prolonged fever",
+    "q": "If fever has lasted several days, have you noticed red eyes, cracked lips, rash, swollen hands or feet, or a neck lump?",
+    "why": "Screens for Kawasaki disease."
+   },
+   {
+    "area": "Perinatal and medical background",
+    "q": "Was your baby premature or unwell after birth, and were there pregnancy or birth infections, including herpes exposure?",
+    "why": "Changes the risk and hospital assessment of neonatal infection."
+   },
+   {
+    "area": "Exposures",
+    "q": "Has anyone around the baby been ill, or has the baby travelled or been exposed to malaria?",
+    "why": "Identifies infectious contacts and exposure-specific causes."
+   },
+   {
+    "area": "Immunisation and medicines",
+    "q": "Which immunisations were recently given, and what medicines, strengths, amounts and times has your baby received?",
+    "why": "Assesses timing and prevents dosing errors without attributing fever to vaccination prematurely."
+   },
+   {
+    "area": "Environment and access",
+    "q": "Has your baby been heavily wrapped or in a hot environment, and can you reach urgent care and return for review?",
+    "why": "Identifies possible overheating and barriers to safe assessment."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Temperature with a validated digital thermometer",
+    "why": "Confirm and document fever, method and time; a credible measured fever at home remains relevant.",
+    "positive": "Temperature at least 38.0°C.",
+    "changes": "If younger than 3 months, arrange urgent hospital assessment even if now afebrile."
+   },
+   {
+    "test": "Age-appropriate observations and bedside glucose when indicated",
+    "why": "Assess breathing, oxygenation, perfusion and consciousness; check glucose for altered consciousness or seizure.",
+    "positive": "Hypoxaemia, significant respiratory distress, poor perfusion or low glucose.",
+    "changes": "Escalate immediately and manage according to the local paediatric emergency pathway."
+   },
+   {
+    "test": "Urine microscopy and culture",
+    "why": "Assess for urinary tract infection, particularly when fever has no clear focus.",
+    "positive": "Pyuria and a urinary pathogen on culture from an appropriately collected specimen.",
+    "changes": "Start or adjust antibiotics to age, illness and susceptibility; actively follow up the result."
+   },
+   {
+    "test": "Blood culture and inflammatory markers in hospital",
+    "why": "Assess young or unwell infants for invasive infection according to the local pathway.",
+    "positive": "A pathogen isolated from blood; inflammatory markers may be elevated.",
+    "changes": "Guide antimicrobial treatment; normal early markers do not exclude serious infection."
+   },
+   {
+    "test": "Lumbar puncture in hospital when safe and indicated",
+    "why": "Investigate neonatal fever or suspected meningitis.",
+    "positive": "Cerebrospinal fluid pleocytosis or detection of a pathogen.",
+    "changes": "Guide meningitis treatment; do not delay urgent antibiotics for an unsafe or delayed procedure."
+   },
+   {
+    "test": "Chest X-ray when clinically indicated",
+    "why": "Assess suspected pneumonia or complications when imaging will change care.",
+    "positive": "Focal consolidation in a compatible clinical setting.",
+    "changes": "Supports pneumonia management and assessment of complications."
+   },
+   {
+    "test": "Malaria blood films and rapid diagnostic test",
+    "why": "Urgently investigate fever with relevant travel or exposure.",
+    "positive": "Malaria parasites on blood film or a positive rapid test.",
+    "changes": "Arrange urgent specialist-directed treatment; repeat films as advised if initial testing is negative but suspicion remains."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Viral upper respiratory tract infection or viral syndrome",
+    "features": "Runny nose, cough and fever; the infant may remain interactive and feed reasonably.",
+    "discriminator": "Upper respiratory symptoms without focal bacterial findings.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Not applicable.",
+    "management": "Offer frequent usual feeds and comfort measures; antibiotics are not routinely indicated.",
+    "disposition": "If aged at least 3 months and well, home care with review within 24 hours if not improving; younger than 3 months with fever requires urgent hospital assessment."
+   },
+   {
+    "tier": "common",
+    "condition": "Bronchiolitis, including respiratory syncytial virus infection",
+    "features": "Coryza followed by cough, increased work of breathing and difficulty feeding.",
+    "discriminator": "Wheeze or crackles after a viral prodrome in an infant.",
+    "tests": "Clinical diagnosis – no routine investigations required; measure oxygen saturation when assessing severity.",
+    "expected": "Hypoxaemia may be present in more severe illness.",
+    "management": "Support feeding and hydration; give oxygen according to local guidance if hypoxaemic.",
+    "disposition": "ED for apnoea, hypoxaemia, significant distress or inability to feed; otherwise arrange review within 24 hours if feeding or breathing is worsening."
+   },
+   {
+    "tier": "common",
+    "condition": "Viral gastroenteritis",
+    "features": "Vomiting and frequent watery stools, sometimes with fever.",
+    "discriminator": "Diarrhoea and vomiting with exposure to a similar illness.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Not applicable.",
+    "management": "Continue breastmilk or usual formula and give small frequent oral rehydration solution as appropriate.",
+    "disposition": "ED if unable to maintain hydration, severely lethargic or poorly perfused; GP review within 24 hours if intake or urine output is reduced."
+   },
+   {
+    "tier": "common",
+    "condition": "Urinary tract infection, including pyelonephritis",
+    "features": "Fever without a clear source, poor feeding or vomiting.",
+    "discriminator": "Often no localising urinary symptoms in infants.",
+    "tests": "Urine microscopy and culture from clean-catch, catheter or suprapubic collection as appropriate.",
+    "expected": "Pyuria and growth of a urinary pathogen.",
+    "management": "Collect urine before antibiotics if this does not delay urgent treatment; select antibiotic and route using age, severity, local guidance and susceptibility.",
+    "disposition": "Infants younger than 3 months require urgent hospital assessment; older unwell infants need urgent ED assessment. Review culture and clinical response within 24–48 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Post-immunisation fever",
+    "features": "Fever begins after recent vaccination; local injection-site soreness may occur.",
+    "discriminator": "Temporal association with immunisation, without assuming it is the only cause.",
+    "tests": "Clinical diagnosis – no routine investigations required when otherwise appropriate; investigate for infection according to age and examination.",
+    "expected": "Not applicable.",
+    "management": "Offer usual feeds and comfort measures; assess for coexisting infection.",
+    "disposition": "Urgent hospital assessment for fever at least 38.0°C in infants younger than 3 months; otherwise review within 24 hours if not improving or earlier if worsening."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Bacterial pneumonia",
+    "features": "Fever, cough, tachypnoea and increased work of breathing.",
+    "discriminator": "Focal crackles or reduced air entry in a compatible illness.",
+    "tests": "Pulse oximetry; chest X-ray if clinically indicated.",
+    "expected": "Hypoxaemia may occur; X-ray may show focal consolidation.",
+    "management": "Provide oxygen if hypoxaemic and arrange age-appropriate antibiotics using local paediatric guidance.",
+    "disposition": "Urgent ED assessment for hypoxaemia, significant distress or poor feeding; otherwise arrange GP or paediatric review within 24 hours."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Roseola infantum, also called exanthem subitum or sixth disease",
+    "features": "Several days of fever followed by a pink rash as the fever settles.",
+    "discriminator": "Rash appears as fever resolves in an otherwise improving infant.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Not applicable.",
+    "management": "Offer usual feeds and comfort measures.",
+    "disposition": "If otherwise well and aged at least 3 months, home care; GP review within 24 hours if not improving or earlier if unwell."
+   },
+   {
+    "tier": "rare",
+    "condition": "Kawasaki disease, also called mucocutaneous lymph node syndrome",
+    "features": "Prolonged fever with red eyes, oral changes, rash or swollen extremities.",
+    "discriminator": "Fever for at least 5 days with compatible mucocutaneous features; infants can have incomplete disease.",
+    "tests": "Hospital inflammatory markers and echocardiography.",
+    "expected": "Inflammatory markers may be raised; echocardiography may show coronary artery changes, but can initially be normal.",
+    "management": "Urgent paediatric-directed treatment, including intravenous immunoglobulin when indicated.",
+    "disposition": "Urgent same-day paediatric or ED assessment; do not wait until day 5 if seriously unwell."
+   },
+   {
+    "tier": "rare",
+    "condition": "Malaria after relevant travel or exposure",
+    "features": "Fever and nonspecific illness after travel to a malaria-risk area or relevant maternal exposure.",
+    "discriminator": "Epidemiological exposure, including possible congenital infection.",
+    "tests": "Urgent malaria blood films and rapid diagnostic test.",
+    "expected": "Parasites on blood film or a positive rapid test.",
+    "management": "Arrange urgent species- and severity-directed antimalarial treatment with specialist advice.",
+    "disposition": "Immediate ED assessment and paediatric or infectious diseases consultation."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Neonatal sepsis or bacteraemia",
+    "features": "Fever or hypothermia, poor feeding, lethargy, irritability or poor perfusion.",
+    "discriminator": "A neonate can have subtle signs despite invasive infection.",
+    "tests": "Hospital blood and urine cultures; lumbar puncture when safe and indicated.",
+    "expected": "A pathogen may be isolated from blood, urine or cerebrospinal fluid; early tests can be negative.",
+    "management": "Call 000 if unstable; hospital-directed intravenous antibiotics promptly according to neonatal protocol. Do not delay antibiotics for an unsafe or delayed lumbar puncture.",
+    "disposition": "Immediate hospital transfer and admission for a neonate with fever at least 38.0°C."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Meningococcal disease",
+    "features": "Rapid deterioration, fever, poor perfusion and sometimes a non-blanching rash.",
+    "discriminator": "Petechiae or purpura in an unwell infant; rash can be absent early.",
+    "tests": "Hospital blood culture and meningococcal PCR; do not delay treatment or transfer for testing.",
+    "expected": "Meningococcal DNA detected or organism isolated from a normally sterile site.",
+    "management": "Call 000 and follow the local paediatric sepsis pathway; seek urgent advice about parenteral antibiotics if transfer is delayed.",
+    "disposition": "Immediate emergency transfer with repeated ABCDE assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Environmental overheating or excessive wrapping",
+    "features": "Elevated temperature after excessive wrapping or a hot environment.",
+    "discriminator": "Clear heat exposure, but this does not reliably exclude infection.",
+    "tests": "Repeat temperature after removing excess clothing while arranging age-appropriate assessment.",
+    "expected": "Temperature may fall after cooling; a fall does not exclude infection.",
+    "management": "Move to a comfortable environment, remove excess layers and offer usual feeds; avoid cold baths or alcohol rubs.",
+    "disposition": "Any infant younger than 3 months with a measured temperature at least 38.0°C still needs urgent hospital assessment; otherwise review if temperature persists or the infant is unwell."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "15 mg/kg per dose; maximum 4 doses and 60 mg/kg in 24 hours. Check neonatal advice before use under 1 month.",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed for distress or pain.",
+    "duration": "Short term; seek review if ongoing doses are needed or illness is not improving.",
+    "adverse": "Overdose can cause severe liver injury; rash is rare.",
+    "contraindications": "Hypersensitivity; seek specialist advice for significant liver disease.",
+    "monitoring": "Check weight, concentration, dose times and other paracetamol-containing products.",
+    "source": "Australian Medicines Handbook Children's Dosing Companion; Royal Children's Hospital Melbourne fever guidance."
+   },
+   {
+    "drug": "Ibuprofen",
+    "dose": "10 mg/kg per dose; maximum 30 mg/kg per day. Use only when age-appropriate, generally from 3 months.",
+    "route": "Oral",
+    "frequency": "Every 8 hours as needed for distress or pain.",
+    "duration": "Short term; seek review if illness is not improving.",
+    "adverse": "Gastrointestinal upset, bleeding, hypersensitivity and kidney injury.",
+    "contraindications": "Dehydration, significant renal impairment, active gastrointestinal bleeding, NSAID hypersensitivity or suspected varicella.",
+    "monitoring": "Check hydration, urine output, weight and formulation; do not routinely give simultaneously with paracetamol.",
+    "source": "Australian Medicines Handbook Children's Dosing Companion; Royal Children's Hospital Melbourne fever guidance."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for apnoea, severe breathing difficulty, blue or grey colour, shock, unresponsiveness, rapid deterioration or a seizure lasting 5 minutes or more.",
+    "Go to ED now for any baby younger than 3 months with a measured temperature of at least 38.0°C, even after immunisation or if the baby looks well.",
+    "Seek emergency assessment now for a non-blanching rash, bulging fontanelle, marked drowsiness or a weak high-pitched cry."
+   ],
+   "amber": [
+    "Arrange same-day assessment for reduced feeding, fewer wet nappies, persistent vomiting or worsening breathing; go to ED sooner if severe.",
+    "Arrange review within 24 hours if not improving or the diagnosis is uncertain.",
+    "Reassess fever lasting 5 days or more for Kawasaki disease and other causes; do not wait if the baby is unwell."
+   ],
+   "green": [
+    "For a well-supported, well infant aged at least 3 months, offer frequent breastmilk or usual formula and monitor feeds, wet nappies, breathing and alertness.",
+    "Use light clothing, avoid cold baths and check the baby regularly, including overnight.",
+    "Confirm the review plan and ask the caregiver to repeat the warning signs and where to seek help."
+   ]
+  },
+  "pearls": [
+   "A credible fever measured at home remains relevant even if the baby is afebrile in the clinic.",
+   "A viral source, recent immunisation or response to an antipyretic does not exclude serious bacterial infection.",
+   "A bag urine specimen is unsuitable for definitive culture because of contamination.",
+   "Teething should not be assumed to explain a measured temperature of 38.0°C or more.",
+   "Antipyretics are for comfort; they do not prevent febrile seizures or distinguish serious from minor illness."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant younger than 3 months",
+    "ddx": "Neonatal sepsis or bacteraemia, Urinary tract infection, including pyelonephritis",
+    "clue": "A measured temperature of at least 38.0°C requires urgent hospital assessment, even if well appearing or recently immunised."
+   },
+   {
+    "variant": "Returned traveller",
+    "ddx": "Malaria after relevant travel or exposure",
+    "clue": "Fever after travel to a malaria-risk area warrants urgent malaria testing and ED assessment."
+   }
+  ]
+ }
 }

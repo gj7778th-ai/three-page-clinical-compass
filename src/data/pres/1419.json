@@ -461,6 +461,22 @@
   {
    "group": "Non-English speaking patients",
    "advice": "Use a professional interpreter for consent and interview if language barriers affect understanding. Do not rely on family members for medico-legal consent or complex legal discussion."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Confirm who has legal authority to consent and whether there are conflicting parental interests; seek advice if authority is unclear. Document findings and their sources objectively, and follow child protection reporting obligations where relevant."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider telehealth and local examination or records where travel is difficult, and state any limitations this places on the report. Allow time for obtaining records and specialist opinions when needed."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and communication support, and assess decision-making capacity for the specific consent rather than assuming incapacity. Involve a substitute decision-maker only when legally appropriate, and describe functional impacts relevant to the report."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient’s affirmed name and pronouns, and discuss how they wish to be identified in the report. Include information about sexuality, gender or sex characteristics only when relevant, explaining who may receive the report."
   }
  ],
  "patientEducation": [
@@ -711,5 +727,185 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify",
+    "ask": "Identify the proceeding, requester, questions, recipient and deadline."
+   },
+   {
+    "step": "Define scope",
+    "ask": "Establish whether a records copy, factual report, certificate or expert opinion is requested."
+   },
+   {
+    "step": "Agree a plan",
+    "ask": "Discuss consent or other authority, limits of expertise, fees, timing and secure delivery."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Unclear instructions or deadline",
+    "need": "Written questions and procedural requirements.",
+    "solution": "With permission, clarify the request with the solicitor or requesting body before accepting it."
+   },
+   {
+    "issue": "Opinion outside expertise or role",
+    "need": "An objective report within the GP’s competence.",
+    "solution": "Offer a factual report where appropriate, state limitations and consider an independent expert."
+   },
+   {
+    "issue": "Sensitive or broad disclosure",
+    "need": "Clarity about the information and recipient.",
+    "solution": "Discuss the proposed scope and consequences of release; check the applicable authority before sending."
+   },
+   {
+    "issue": "Subpoena, court order or disputed authority",
+    "need": "Correct handling under applicable law and court rules.",
+    "solution": "Do not ignore the document or assume consent is required or sufficient; seek prompt advice from the practice’s legal adviser or medical defence organisation."
+   },
+   {
+    "issue": "Pressure or unsafe communication",
+    "need": "A voluntary discussion and safe contact method.",
+    "solution": "Speak privately, offer an interpreter or support person as appropriate, and agree how correspondence can be sent safely."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Be accurate and objective",
+    "detail": "Separate patient accounts, recorded facts and opinions; identify sources, uncertainty and limits.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Protect confidentiality",
+    "detail": "Verify identity and authority, disclose within the applicable scope, and use secure delivery.",
+    "source": "Office of the Australian Information Commissioner, Australian Privacy Principles"
+   },
+   {
+    "duty": "Practise within competence",
+    "detail": "Decline or limit opinions beyond expertise and explain when another practitioner may be needed.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Respond appropriately to legal process",
+    "detail": "Check the document, jurisdiction and deadline; obtain advice about compliance, objections and any applicable disclosure obligations.",
+    "source": "Applicable court rules and state or territory law"
+   }
+  ],
+  "sampleWording": [
+   "I can prepare an objective report based on the information available to me, but I cannot determine the legal outcome.",
+   "This account is based on what the patient told me; I did not witness the events.",
+   "My opinion is limited by the records available and my area of expertise."
+  ],
+  "documents": [
+   "Written request, specific questions and deadline",
+   "Consent or other authority for disclosure",
+   "Relevant records and correspondence, including their dates and sources",
+   "Any subpoena, court order or prescribed report requirements",
+   "Copy of the final report and a record of what was sent, to whom and when"
+  ],
+  "actions": [
+   {
+    "action": "Obtain and review the written instructions and relevant records.",
+    "who": "GP and patient",
+    "when": "Before agreeing to the report"
+   },
+   {
+    "action": "Confirm scope, recipient, authority, fees and realistic completion date.",
+    "who": "GP or practice team",
+    "when": "Before preparation"
+   },
+   {
+    "action": "Seek legal or medical defence advice if the legal demand, authority or conflict is unclear.",
+    "who": "GP",
+    "when": "Promptly, before the relevant deadline"
+   },
+   {
+    "action": "Prepare an objective report within competence, send it securely and retain a copy.",
+    "who": "GP and practice team",
+    "when": "After the scope and authority are confirmed"
+   }
+  ],
+  "switchToClinical": [
+   "Arrange a separate clinical consultation if the patient requests care or a current clinical assessment is needed for the report.",
+   "Prioritise urgent safety support if there is immediate danger, coercion or risk of harm."
+  ],
+  "historyQuestions": [
+   {
+    "area": "Purpose",
+    "q": "What proceeding or legal issue is the report for, and what decision is it intended to inform?",
+    "why": "Defines the context."
+   },
+   {
+    "area": "Requester",
+    "q": "Who requested it, and are they acting for you or another party?",
+    "why": "Identifies the requesting role."
+   },
+   {
+    "area": "Instructions",
+    "q": "Do you have the written request and the exact questions to be answered?",
+    "why": "Avoids assumptions about scope."
+   },
+   {
+    "area": "Report type",
+    "q": "Are you seeking a copy of records, a factual summary, a certificate or an expert opinion?",
+    "why": "Distinguishes different requests."
+   },
+   {
+    "area": "Timeframe",
+    "q": "When is the report needed, and is there a court date or other deadline?",
+    "why": "Allows realistic planning."
+   },
+   {
+    "area": "Recipient",
+    "q": "Who should receive it, and do you know who else may be able to see or use it?",
+    "why": "Clarifies disclosure."
+   },
+   {
+    "area": "Authority",
+    "q": "Have you signed an authority, or have you received a subpoena or court order?",
+    "why": "Identifies the basis for handling the request."
+   },
+   {
+    "area": "Disclosure preferences",
+    "q": "Is there sensitive information you are concerned about sharing, and do you understand the requested scope?",
+    "why": "Supports informed discussion."
+   },
+   {
+    "area": "Chronology",
+    "q": "What dates or periods does the report need to cover, and are there important gaps in the available records?",
+    "why": "Defines the record review."
+   },
+   {
+    "area": "Other records",
+    "q": "Which other practitioners or services hold relevant records or previous reports?",
+    "why": "Identifies information not held by the practice."
+   },
+   {
+    "area": "Specific opinion",
+    "q": "Are you asking me to give an opinion about causation, future capacity or permanent impairment?",
+    "why": "Checks whether specialist expertise may be needed."
+   },
+   {
+    "area": "Prior reports",
+    "q": "Have you already supplied a report or certificate in this matter, and can we review it?",
+    "why": "Clarifies prior evidence and changes."
+   },
+   {
+    "area": "Practical needs",
+    "q": "Do you need an interpreter, accessible information or help arranging records, and have you discussed any report fee?",
+    "why": "Addresses communication and access barriers."
+   },
+   {
+    "area": "Safety and contact",
+    "q": "Is anyone pressuring you about this request, and is there a safe way for us to contact you?",
+    "why": "Identifies coercion and communication risks."
+   }
+  ]
  }
 }

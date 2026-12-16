@@ -374,6 +374,38 @@
   {
    "group": "Elderly",
    "advice": "Higher incidence of acquired bleeding issues (drug-related) and senile purpura."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Prolonged bleeding from a heel prick, umbilical stump or procedure warrants urgent hospital assessment; consider vitamin K deficiency and inherited bleeding disorders. Ask whether vitamin K was given at birth."
+  },
+  {
+   "group": "Children",
+   "advice": "Ask about bleeding after dental work, surgery or previous injuries and any family history of bleeding disorders. Unexplained bruising in unusual locations or inconsistent accounts of injury require assessment for both a bleeding disorder and possible harm."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Ask about heavy menstrual bleeding, nosebleeds and bleeding after dental procedures, which may reveal an inherited bleeding disorder. Offer confidential discussion and assess the young person’s capacity to consent, while explaining limits to confidentiality."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Ask about preferences for a support person or Aboriginal health worker and offer access to an Aboriginal Community Controlled Health Service where available. Use culturally safe, non-judgemental questions when discussing bleeding, family history and examination."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter rather than relying on family to explain bleeding history, investigations or consent. Ask about previous treatment, medicines and traditional remedies, including any brought from overseas."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider transport time and local access to blood tests, transfusion and specialist advice when deciding where to assess persistent bleeding. Arrange urgent transfer for uncontrolled bleeding or signs of shock, and give clear instructions for applying direct pressure while awaiting help."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt communication and examination to the person’s needs, ask them directly about symptoms and provide supported decision-making where needed. Consider whether injury patterns or difficulty accessing help require a safeguarding assessment."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask about bleeding relevant to the person’s anatomy and procedures, including menstrual bleeding where applicable, using their preferred terms. Discuss medicines, hormone treatment and confidentiality without assumptions about gender or sexual orientation."
   }
  ],
  "patientEducation": [
@@ -620,6 +652,422 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Superficial wound; contusion; uncomplicated sprain; polypharmacy; frailty-related causes · Less common: Tendon injury; occult fracture; local wound infection; atypical infection; multimorbidity",
    "clue": "Must not miss: Compartment syndrome; necrotising infection; intracranial bleed; neurovascular injury; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Infant",
+   "ddx": "Vitamin K deficiency, Haemophilia A or B",
+   "clue": "Ask whether vitamin K was given at birth; abnormal umbilical or procedural bleeding warrants urgent hospital assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Thrombocytopenia, Von Willebrand disease, Non-Accidental Injury",
+   "clue": "Recent viral illness with petechiae suggests thrombocytopenia; assess unexplained bruising in protected areas for harm as well as a bleeding disorder.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Von Willebrand disease, Thrombocytopenia",
+   "clue": "Heavy bleeding from menarche or recurrent epistaxis should prompt FBC and consideration of von Willebrand studies.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Von Willebrand disease, Acquired Haemophilia",
+   "clue": "Delayed or excessive postpartum bleeding needs urgent assessment; acquired haemophilia may present with new extensive bruising and prolonged aPTT.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Senile Purpura, Drug-induced, Acquired Haemophilia",
+   "clue": "Review antithrombotics; new extensive or deep bleeding is not explained by skin fragility alone.",
+   "kind": "age-sex"
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Are nosebleeds, gum bleeding or heavy periods recurrent, including since childhood?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Von Willebrand disease or thrombocytopenia",
+      "why": "Mucocutaneous bleeding suggests impaired primary haemostasis."
+     }
+    ]
+   },
+   {
+    "q": "Have you had a painful swollen joint or a deep muscle haematoma?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Haemophilia A or B, acquired haemophilia",
+      "why": "Deep bleeding suggests a coagulation factor defect; acute swelling needs emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Did bleeding begin after starting a medicine or supplement?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Drug-induced bleeding",
+      "why": "Anticoagulants, antiplatelets and NSAIDs can impair haemostasis."
+     }
+    ]
+   },
+   {
+    "q": "Are there recurrent nosebleeds and tiny red spots on the lips or fingers, or relatives with the same problem?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Hereditary haemorrhagic telangiectasia",
+      "why": "Recurrent epistaxis and characteristic telangiectases suggest a vascular disorder."
+     }
+    ]
+   },
+   {
+    "q": "Is there lifelong easy bruising with unusually stretchy skin, joint hypermobility or fragile scarring?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Ehlers-Danlos syndrome",
+      "why": "Connective tissue fragility can cause bruising despite normal haemostasis tests."
+     }
+    ]
+   },
+   {
+    "q": "Is this an infant who did not receive vitamin K at birth?",
+    "answers": [
+     {
+      "answer": "Yes or uncertain",
+      "pointsTo": "Vitamin K deficiency bleeding",
+      "why": "Bleeding in an infant requires urgent hospital assessment, including for intracranial haemorrhage."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did prolonged bleeding first occur, and has it been lifelong, recurrent or recently worsening?",
+    "why": "Distinguishes inherited from acquired causes."
+   },
+   {
+    "area": "Current bleeding",
+    "q": "Where is the bleeding, how much blood is lost, and does it stop after 10 minutes of uninterrupted firm pressure?",
+    "why": "Assesses severity and immediate control."
+   },
+   {
+    "area": "Mucosal bleeding",
+    "q": "How often and for how long do nose or gum bleeds occur, and have they needed packing or medical care?",
+    "why": "Quantifies a primary haemostasis pattern."
+   },
+   {
+    "area": "Bruising",
+    "q": "Where are the bruises or pinpoint spots, are they spontaneous, and do they follow a plausible injury?",
+    "why": "Identifies platelet, vascular fragility and safeguarding clues."
+   },
+   {
+    "area": "Deep bleeding",
+    "q": "Have you had painful joint swelling, deep muscle swelling or large expanding bruises?",
+    "why": "Suggests factor deficiency or an acquired inhibitor."
+   },
+   {
+    "area": "Procedural bleeding",
+    "q": "Did bleeding recur or require treatment after dental extraction, surgery, circumcision or childbirth?",
+    "why": "A haemostatic challenge may reveal a mild inherited disorder."
+   },
+   {
+    "area": "Menstrual and postpartum bleeding",
+    "q": "If relevant, do periods flood through products, last more than seven days or cause missed activities, and was postpartum bleeding unusually heavy or delayed?",
+    "why": "Heavy menstrual or postpartum bleeding can reveal a bleeding disorder."
+   },
+   {
+    "area": "Red flags",
+    "q": "Is there a severe headache, head injury, confusion, weakness, neck swelling, breathlessness, black stools, blood in vomit or urine, or faintness?",
+    "why": "Screens for critical-site bleeding and shock."
+   },
+   {
+    "area": "Medicines",
+    "q": "What prescribed medicines, over-the-counter painkillers and supplements do you take, including doses, recent changes and the last anticoagulant dose?",
+    "why": "Identifies drug-associated bleeding and informs urgent reversal."
+   },
+   {
+    "area": "Family and early life",
+    "q": "Do relatives have bleeding, heavy periods or known factor disorders, and was there abnormal umbilical or childhood procedural bleeding?",
+    "why": "Supports an inherited cause and guides testing."
+   },
+   {
+    "area": "Illness and infection",
+    "q": "Have you had fever, a recent viral illness, weight loss, night sweats, recurrent infections or marked fatigue?",
+    "why": "Identifies infection, immune thrombocytopenia and marrow disease."
+   },
+   {
+    "area": "Comorbidity and exposures",
+    "q": "Do you have liver or kidney disease, thyroid disease, heavy alcohol use, recent antibiotics, malabsorption or a restricted diet?",
+    "why": "Identifies acquired factor deficiency, uraemia and nutritional deficiency."
+   },
+   {
+    "area": "Impact and procedures",
+    "q": "Has bleeding limited work, school or sport, and is dental work, surgery or childbirth planned?",
+    "why": "Guides urgency and a haemostatic plan."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC and blood film",
+    "why": "Assess haemoglobin, platelet count and marrow morphology.",
+    "positive": "Low platelets suggest thrombocytopenia; blasts or other cytopenias suggest marrow disease.",
+    "changes": "Urgent same-day assessment for severe thrombocytopenia or suspected acute leukaemia; ED for major bleeding."
+   },
+   {
+    "test": "PT/INR, aPTT and fibrinogen",
+    "why": "Screen coagulation pathways and consumption.",
+    "positive": "Isolated prolonged aPTT may indicate a factor deficiency or inhibitor; prolonged PT may occur with warfarin, vitamin K deficiency or liver disease; low fibrinogen can accompany consumption.",
+    "changes": "Review medicines and arrange urgent haematology assessment for unexplained abnormal results with bleeding. Normal results do not exclude a bleeding disorder."
+   },
+   {
+    "test": "von Willebrand factor antigen and activity, factor VIII",
+    "why": "Investigate suggestive mucocutaneous or lifelong bleeding, even with normal screening tests.",
+    "positive": "Reduced von Willebrand factor antigen or activity, sometimes with reduced factor VIII.",
+    "changes": "Refer to haematology for confirmation, subtype testing and procedural planning; repeat testing may be needed."
+   },
+   {
+    "test": "Mixing study, factor VIII and IX assays; inhibitor testing",
+    "why": "Investigate an unexplained prolonged aPTT or a strong suspicion of factor deficiency.",
+    "positive": "Low factor VIII or IX supports haemophilia; low factor VIII with an inhibitor supports acquired haemophilia. A time-dependent inhibitor may be missed on an immediate mixing study.",
+    "changes": "Urgent haematology advice; do not delay emergency care for active major bleeding."
+   },
+   {
+    "test": "Liver function tests, albumin, creatinine and electrolytes",
+    "why": "Assess liver disease and advanced kidney disease as acquired contributors.",
+    "positive": "Low albumin and abnormal liver tests may support advanced liver disease; markedly reduced kidney function supports possible uraemic platelet dysfunction.",
+    "changes": "Manage the underlying disease and seek specialty advice according to severity."
+   },
+   {
+    "test": "Ferritin and iron studies",
+    "why": "Assess iron depletion from recurrent or heavy bleeding.",
+    "positive": "Low ferritin supports iron deficiency.",
+    "changes": "Treat iron deficiency and investigate and control the bleeding source."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Investigate suspected hypothyroidism associated with acquired von Willebrand factor deficiency.",
+    "positive": "Raised TSH with low free T4 supports primary hypothyroidism.",
+    "changes": "Treat hypothyroidism and reassess bleeding and von Willebrand studies with specialist advice."
+   },
+   {
+    "test": "CT brain",
+    "why": "Investigate suspected intracranial haemorrhage after head injury or with acute neurological symptoms.",
+    "positive": "Intracranial blood on CT.",
+    "changes": "Emergency hospital management and urgent haemostatic treatment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Von Willebrand disease",
+    "features": "Recurrent epistaxis, gum bleeding, heavy periods or prolonged dental bleeding, often since youth.",
+    "discriminator": "Mucosal and procedural bleeding with an affected family member; screening tests may be normal.",
+    "tests": "von Willebrand factor antigen and activity, factor VIII",
+    "expected": "Reduced von Willebrand factor antigen or activity, sometimes reduced factor VIII.",
+    "management": "For suitable adults, tranexamic acid 1 g orally three times daily for 2–4 days for minor mucosal bleeding; specialist-guided desmopressin if appropriate for subtype.",
+    "disposition": "Haematology referral for confirmation and procedure plan; ED for uncontrolled or major bleeding."
+   },
+   {
+    "tier": "common",
+    "condition": "Drug-induced bleeding",
+    "features": "Bleeding after starting or increasing an anticoagulant, antiplatelet or NSAID.",
+    "discriminator": "Timing, dose, interacting medicines and kidney function identify the likely drug effect.",
+    "tests": "Medication reconciliation; FBC, PT/INR, aPTT and renal function",
+    "expected": "INR may be elevated with warfarin; routine coagulation tests can be normal despite a clinically important direct oral anticoagulant effect.",
+    "management": "Apply direct pressure; urgently review the implicated drug and indication. Major anticoagulant-associated bleeding requires hospital reversal assessment.",
+    "disposition": "Same-day review for ongoing bleeding or suspected overdose; ED or 000 for major bleeding."
+   },
+   {
+    "tier": "common",
+    "condition": "Thrombocytopenia",
+    "features": "Petechiae, purpura, epistaxis or gum bleeding; may follow a viral illness.",
+    "discriminator": "A low platelet count, with isolated thrombocytopenia supporting possible immune thrombocytopenia after other causes are assessed.",
+    "tests": "FBC and blood film; repeat count in a citrate tube if platelet clumping is present",
+    "expected": "Low platelet count without clumping; isolated low platelets may occur in immune thrombocytopenia.",
+    "management": "Avoid NSAIDs and trauma; haematology-directed treatment may include prednisolone or intravenous immunoglobulin when indicated.",
+    "disposition": "Same-day haematology or ED assessment for significant bleeding or severe thrombocytopenia; otherwise prompt review of count and cause."
+   },
+   {
+    "tier": "common",
+    "condition": "Senile purpura",
+    "features": "Flat purple patches on sun-exposed forearms or hands after minor knocks.",
+    "discriminator": "Thin, sun-damaged skin and superficial bruises without spontaneous mucosal or deep bleeding.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Characteristic superficial purpura on fragile sun-damaged skin.",
+    "management": "Reassure, protect skin from trauma and use emollient; review corticosteroid and antithrombotic use without stopping indicated medicines independently.",
+    "disposition": "Routine GP review if bruising changes or other bleeding develops."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Liver disease",
+    "features": "Bruising with known cirrhosis, jaundice, ascites or splenomegaly.",
+    "discriminator": "Evidence of impaired hepatic synthesis or portal hypertension with platelet sequestration.",
+    "tests": "FBC, PT/INR, liver function tests and albumin",
+    "expected": "Low platelets, prolonged PT/INR or low albumin in advanced disease.",
+    "management": "Treat the underlying liver disease and avoid unnecessary NSAIDs; manage active major bleeding in hospital.",
+    "disposition": "Prompt GP and hepatology review; ED for gastrointestinal bleeding, shock or confusion."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Haemophilia A or B",
+    "features": "Lifelong excessive procedural bleeding, muscle haematomas or recurrent haemarthroses.",
+    "discriminator": "Deep bleeding and a compatible maternal family history; severity varies.",
+    "tests": "aPTT, factor VIII and factor IX assays",
+    "expected": "Low factor VIII in haemophilia A or low factor IX in haemophilia B; aPTT may be normal in mild disease.",
+    "management": "Avoid NSAIDs; factor replacement is directed by a haemophilia treatment centre.",
+    "disposition": "Urgent ED and haemophilia centre contact for suspected haemarthrosis, head injury or deep bleeding; haematology referral for diagnosis."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Uraemic platelet dysfunction",
+    "features": "Mucosal or procedural bleeding in advanced kidney failure.",
+    "discriminator": "Advanced uraemia with platelet dysfunction despite a platelet count that may be normal.",
+    "tests": "Creatinine, eGFR and FBC",
+    "expected": "Severely reduced kidney function; platelet count may be normal.",
+    "management": "Renal specialist-directed treatment of uraemia; desmopressin may be used for significant bleeding under specialist guidance.",
+    "disposition": "Urgent nephrology advice for active bleeding; ED for uncontrolled or major bleeding."
+   },
+   {
+    "tier": "rare",
+    "condition": "Scurvy",
+    "features": "Perifollicular haemorrhages, corkscrew hairs and swollen or bleeding gums with a severely restricted diet.",
+    "discriminator": "Characteristic skin and gum findings in the setting of inadequate vitamin C intake.",
+    "tests": "Plasma vitamin C when available and dietary assessment",
+    "expected": "Low plasma vitamin C supports deficiency.",
+    "management": "Replace vitamin C and address nutritional access and other deficiencies.",
+    "disposition": "GP review within 1–2 weeks; dietitian referral and urgent assessment if severely malnourished or bleeding heavily."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acquired haemophilia",
+    "features": "New spontaneous extensive skin or muscle haematomas, often in an older adult or postpartum.",
+    "discriminator": "New bleeding without a personal or family history, with an isolated prolonged aPTT and factor VIII inhibitor.",
+    "tests": "aPTT, mixing study, factor VIII and inhibitor assay",
+    "expected": "Prolonged aPTT, low factor VIII and a detectable factor VIII inhibitor.",
+    "management": "Urgent haematology-directed haemostatic treatment and inhibitor eradication; avoid invasive procedures where possible.",
+    "disposition": "Immediate ED and haematology contact for active or significant suspected bleeding."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute leukaemia",
+    "features": "New bruising or bleeding with fatigue, fever, infections, bone pain or weight loss.",
+    "discriminator": "Cytopenias or circulating blasts suggest marrow disease.",
+    "tests": "Urgent FBC and blood film",
+    "expected": "Thrombocytopenia or other cytopenias, sometimes with circulating blasts.",
+    "management": "Urgent hospital haematology assessment and supportive care; avoid delaying referral for further outpatient tests.",
+    "disposition": "Same-day hospital haematology assessment; ED if unwell, febrile or actively bleeding."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Meningococcal sepsis",
+    "features": "Rapidly progressive illness with fever, non-blanching petechiae or purpura, or shock.",
+    "discriminator": "A rapidly evolving non-blanching rash in an acutely unwell person; the rash may initially be absent.",
+    "tests": "Clinical emergency; blood cultures and coagulation tests in hospital without delaying treatment",
+    "expected": "Blood cultures or meningococcal PCR may be positive; thrombocytopenia and coagulopathy may occur.",
+    "management": "Call 000; give immediate parenteral antibiotics if clinically suspected and available, without delaying transfer.",
+    "disposition": "Emergency ambulance transfer to ED."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypothyroidism",
+    "features": "Fatigue, cold intolerance, constipation or heavy periods with mucosal bleeding.",
+    "discriminator": "Overt hypothyroidism can cause acquired reduction in von Willebrand factor.",
+    "tests": "TSH, free T4 and von Willebrand studies",
+    "expected": "Raised TSH with low free T4; von Willebrand factor may be reduced.",
+    "management": "Treat confirmed hypothyroidism with levothyroxine, individualising the starting dose; reassess bleeding.",
+    "disposition": "GP review of TSH in 6–8 weeks after starting or changing treatment; haematology referral for significant bleeding."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "tranexamic acid",
+    "dose": "1 g",
+    "route": "oral",
+    "frequency": "three times daily",
+    "duration": "2–4 days for minor mucosal bleeding",
+    "adverse": "Nausea, diarrhoea; rare visual disturbance.",
+    "contraindications": "Active thromboembolic disease or subarachnoid haemorrhage.",
+    "monitoring": "Bleeding response and renal function; adjust dose in kidney impairment.",
+    "source": "Australian Medicines Handbook: tranexamic acid"
+   },
+   {
+    "drug": "desmopressin",
+    "dose": "0.3 micrograms/kg",
+    "route": "intravenous",
+    "frequency": "single dose under specialist guidance",
+    "duration": "As directed by haematology",
+    "adverse": "Hyponatraemia, water retention and flushing.",
+    "contraindications": "Hyponatraemia, heart failure and type 2B von Willebrand disease.",
+    "monitoring": "Serum sodium and fluid restriction as directed; confirm subtype and response before procedural use.",
+    "source": "Australian Medicines Handbook: desmopressin"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for shock, uncontrolled or non-compressible bleeding, airway-threatening swelling, severe headache or new neurological symptoms.",
+    "Go to ED urgently for head injury with a bleeding disorder or anticoagulant use, suspected joint or deep muscle bleeding, or significant gastrointestinal bleeding.",
+    "Call 000 for an acutely unwell person with a rapidly spreading non-blanching rash.",
+    "An infant with abnormal bleeding needs urgent hospital assessment."
+   ],
+   "amber": [
+    "Seek same-day assessment for recurrent bleeding, an expanding bruise, new petechiae, marked fatigue or bleeding that persists despite firm continuous pressure.",
+    "Discuss a planned procedure with the treating clinician and, where relevant, haematology in advance.",
+    "Unexplained bruising in protected areas or an inconsistent injury account warrants safeguarding assessment alongside a bleeding-disorder work-up."
+   ],
+   "green": [
+    "For a minor cut, apply firm uninterrupted pressure for at least 10 minutes.",
+    "Avoid non-prescribed NSAIDs; do not stop prescribed antithrombotics without medical advice.",
+    "Return for results and seek review sooner if bleeding recurs or worsens."
+   ]
+  },
+  "pearls": [
+   "Normal PT, aPTT and platelet count do not exclude von Willebrand disease, mild factor deficiency or platelet dysfunction.",
+   "Vitamin K deficiency can follow malabsorption or prolonged antibiotics and can cause infant bleeding; check PT/INR and arrange urgent hospital assessment for a bleeding infant.",
+   "Recurrent epistaxis with mucocutaneous telangiectases or a family history suggests hereditary haemorrhagic telangiectasia; refer for specialist assessment.",
+   "Lifelong bruising with hypermobile joints, stretchy skin or abnormal scars suggests Ehlers-Danlos syndrome; assess the specific phenotype and refer if indicated.",
+   "Alcohol can contribute through liver disease and marrow suppression; iron deficiency is usually a consequence of blood loss rather than an explanation for prolonged bleeding.",
+   "Skin fragility after menopause can mimic systemic bruising, but mucosal or deep bleeding needs investigation.",
+   "Use an age-appropriate validated bleeding assessment tool to structure history; a score alone neither diagnoses nor excludes a disorder."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Vitamin K deficiency, Haemophilia A or B",
+    "clue": "Ask whether vitamin K was given at birth; abnormal umbilical or procedural bleeding warrants urgent hospital assessment."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Thrombocytopenia, Von Willebrand disease, Non-Accidental Injury",
+    "clue": "Recent viral illness with petechiae suggests thrombocytopenia; assess unexplained bruising in protected areas for harm as well as a bleeding disorder."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Von Willebrand disease, Thrombocytopenia",
+    "clue": "Heavy bleeding from menarche or recurrent epistaxis should prompt FBC and consideration of von Willebrand studies."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Von Willebrand disease, Acquired Haemophilia",
+    "clue": "Delayed or excessive postpartum bleeding needs urgent assessment; acquired haemophilia may present with new extensive bruising and prolonged aPTT."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Senile Purpura, Drug-induced, Acquired Haemophilia",
+    "clue": "Review antithrombotics; new extensive or deep bleeding is not explained by skin fragility alone."
+   }
+  ]
+ }
 }

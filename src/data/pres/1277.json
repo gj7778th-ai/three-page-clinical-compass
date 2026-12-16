@@ -297,6 +297,42 @@
    "variant": "Same-Sex Female Couple / Single Mother by Choice (Social Infertility)",
    "presentation": "Healthy 31-year-old female seeking childbearing via clinic or known donor sperm.",
    "distinguishingFeatures": "Normal biological fertility reserve; primary requirement is donor sperm quarantine, viral screening, legal parentage counselling, and ART compliance under state legislation."
+  },
+  {
+   "variant": "Adult woman aged 35–39 years",
+   "ddx": "Diminished ovarian reserve / advanced maternal age",
+   "clue": "Consider assessment and referral after 6 months of trying, or earlier with known pathology.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman aged 40 years or older",
+   "ddx": "Diminished ovarian reserve / advanced maternal age",
+   "clue": "Offer prompt specialist referral without waiting through a prolonged trial.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman under 40 with absent or irregular periods",
+   "ddx": "Premature ovarian insufficiency",
+   "clue": "Ask about hot flushes and check FSH after excluding pregnancy.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult man or other sperm provider",
+   "ddx": "Male factor subfertility",
+   "clue": "Ask about cryptorchidism and testosterone use; arrange semen analysis.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Endurance or intensive sport",
+   "ddx": "Functional hypothalamic amenorrhoea",
+   "clue": "Ask about energy intake, training load and loss of periods.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy or recent fertility treatment",
+   "ddx": "Ectopic pregnancy, Ovarian hyperstimulation syndrome",
+   "clue": "Pain or bleeding requires a pregnancy test and urgent assessment; breathlessness or rapid swelling after stimulation requires ED assessment.",
+   "kind": "age-sex"
   }
  ],
  "conditionMgmt": [
@@ -509,6 +545,42 @@
   {
    "group": "Same-Sex Female & Single Women by Choice",
    "advice": "MBS rebates for ART (Items 13200, 13201) are legally accessible for medical or social subfertility in Australia. Require clinic or known donor sperm, mandatory 3-month donor quarantine for infectious screening, and registration with state donor registries (e.g., VARTA in Victoria)."
+  },
+  {
+   "group": "Children",
+   "advice": "For a child facing gonadotoxic cancer treatment, seek urgent paediatric fertility-preservation advice before treatment where feasible. Options are age- and puberty-dependent; some tissue-preservation approaches remain experimental."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer confidential, age-appropriate discussion and assess the adolescent’s capacity to consent, involving a parent or support person as appropriate. Urgently discuss fertility preservation before gonadotoxic treatment when feasible."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Exclude pregnancy when clinically indicated before fertility investigations or treatment. Breastfeeding can suppress ovulation, but ovulation may return before menstruation resumes."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Discuss age-related changes in ovarian reserve and sperm quality and refer promptly when pregnancy is being considered. Where relevant, discuss the likelihood of treatment success, pregnancy risks and donor gametes without assuming the person’s goals."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe, person-led care, including an Aboriginal and Torres Strait Islander health worker or community-controlled service if preferred. Discuss family involvement, travel, costs and referral options without making assumptions about family structure."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter rather than relying on family members, particularly for sensitive discussions and consent. Explain local referral pathways, treatment costs and Medicare eligibility, and ask about cultural preferences without making assumptions."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider telehealth specialist consultation and arrange appropriate initial investigations locally where possible. Discuss travel, accommodation, appointment timing and out-of-pocket costs, including available travel assistance."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about accessible communication, examination and clinic facilities, and offer support for decision-making without assuming impaired capacity. Obtain the person’s own informed consent and provide a private opportunity to discuss reproductive goals and possible coercion."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask about reproductive goals, partners and preferred language without assuming infertility; discuss donor gametes or other pathways where relevant. Offer fertility-preservation counselling before gender-affirming treatment when possible, without making assumptions about whether treatment must be delayed."
   }
  ],
  "patientEducation": [
@@ -819,5 +891,457 @@
    "ask": "Have you or any past partners ever been diagnosed with chlamydia, gonorrhoea, or required treatment for severe pelvic infection?",
    "why": "Asymptomatic past chlamydial infection is the leading global cause of insidious silent tubal scarring, occlusion, and ectopic pregnancies."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What family-building pathway are you seeking?",
+    "answers": [
+     {
+      "answer": "Pregnancy using own or partner's gametes",
+      "pointsTo": "Parallel assessment of the intended genetic contributors",
+      "why": "Ovulation, tubal and sperm factors may coexist."
+     },
+     {
+      "answer": "Donor gametes or surrogacy",
+      "pointsTo": "Fertility clinic and independent counselling",
+      "why": "A referral can be made without assuming infertility; donor and parentage requirements vary by jurisdiction."
+     }
+    ]
+   },
+   {
+    "q": "How long have you been trying, and how old is the person who would carry the pregnancy?",
+    "answers": [
+     {
+      "answer": "Under 35 years and trying for 12 months, or 35 years or older and trying for 6 months",
+      "pointsTo": "Fertility assessment and referral",
+      "why": "These are clinical referral thresholds, not mandatory Medicare waiting periods."
+     },
+     {
+      "answer": "Age 40 or older, irregular cycles, known pathology, or planned gonadotoxic treatment",
+      "pointsTo": "Prompt referral without waiting for those intervals",
+      "why": "Delay may reduce available options."
+     }
+    ]
+   },
+   {
+    "q": "Are periods absent or irregular?",
+    "answers": [
+     {
+      "answer": "With hirsutism or acne",
+      "pointsTo": "Polycystic ovary syndrome",
+      "why": "Ovulatory dysfunction and androgen excess are characteristic."
+     },
+     {
+      "answer": "With hot flushes before age 40",
+      "pointsTo": "Premature ovarian insufficiency",
+      "why": "Ovarian function may be impaired despite young age."
+     },
+     {
+      "answer": "With weight loss, restrictive eating or intensive exercise",
+      "pointsTo": "Functional hypothalamic amenorrhoea",
+      "why": "Low energy availability can suppress reproductive hormones."
+     },
+     {
+      "answer": "With galactorrhoea or a prolactin-raising medicine",
+      "pointsTo": "Hyperprolactinaemia",
+      "why": "Excess prolactin can suppress ovulation."
+     },
+     {
+      "answer": "With cold intolerance, constipation or thyroid symptoms",
+      "pointsTo": "Thyroid dysfunction",
+      "why": "Check TSH and manage confirmed thyroid disease; subclinical results require individual interpretation."
+     }
+    ]
+   },
+   {
+    "q": "Has a semen analysis shown no sperm or has the sperm provider used testosterone?",
+    "answers": [
+     {
+      "answer": "Azoospermia, low ejaculate volume or absent vasa",
+      "pointsTo": "Male factor subfertility, including congenital bilateral absence of the vas deferens",
+      "why": "Arrange prompt andrology assessment; absent vasa warrant CFTR and renal evaluation."
+     },
+     {
+      "answer": "Current or previous testosterone or anabolic steroid use",
+      "pointsTo": "Exogenous androgen-associated male factor subfertility",
+      "why": "Exogenous androgens suppress sperm production; discuss supervised cessation."
+     },
+     {
+      "answer": "Small testes, high FSH or a relevant genetic history",
+      "pointsTo": "Genetic chromosomal abnormalities, including Klinefelter syndrome",
+      "why": "Andrology can direct genetic testing and counselling."
+     }
+    ]
+   },
+   {
+    "q": "Is there primary amenorrhoea, absent pubertal development or a known congenital anomaly?",
+    "answers": [
+     {
+      "answer": "Absent puberty with impaired sense of smell",
+      "pointsTo": "Congenital hypogonadotrophic hypogonadism, including Kallmann syndrome",
+      "why": "Low gonadotrophins with low sex steroids warrant endocrinology assessment."
+     },
+     {
+      "answer": "Primary amenorrhoea with normal breast development",
+      "pointsTo": "Severe uterine malformation, including uterine agenesis",
+      "why": "Pelvic imaging and specialist evaluation define anatomy and reproductive options."
+     }
+    ]
+   },
+   {
+    "q": "Are semen, ovulation and tubal assessments reassuring but pregnancy has not occurred?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Unexplained infertility",
+      "why": "This is a diagnosis after appropriate assessment, not a finding on a single test; discuss expectant management or ART with a specialist."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request and goals",
+    "q": "What prompted the referral now, and what would you like the specialist to help you achieve?",
+    "why": "Clarifies expectations and whether assessment, treatment or preservation is sought."
+   },
+   {
+    "area": "Family-building pathway",
+    "q": "Who would carry the pregnancy and provide gametes, and are donor gametes or surrogacy being considered?",
+    "why": "Determines which investigations, counselling and referral pathway are relevant."
+   },
+   {
+    "area": "Duration and timing",
+    "q": "How long have you been trying, and how often and when are you having unprotected intercourse or insemination?",
+    "why": "Establishes exposure and clinical urgency without assuming a particular relationship."
+   },
+   {
+    "area": "Menstrual and ovulatory history",
+    "q": "When was the last period; how variable and long are cycles; and have periods stopped or hot flushes developed?",
+    "why": "Identifies possible pregnancy, ovulatory dysfunction or ovarian insufficiency."
+   },
+   {
+    "area": "Pelvic symptoms",
+    "q": "Are periods increasingly painful, or is there deep pain with sex or bowel motions during menstruation?",
+    "why": "Suggests endometriosis."
+   },
+   {
+    "area": "Bleeding and uterine history",
+    "q": "Is bleeding heavy or intermenstrual, and have you had uterine surgery, curettage or a known fibroid?",
+    "why": "Raises intracavitary pathology or adhesions."
+   },
+   {
+    "area": "Pregnancy and treatment history",
+    "q": "Have there been previous pregnancies, ectopic pregnancy, miscarriages or fertility treatments, and what were the outcomes?",
+    "why": "Guides risk assessment and specialist planning."
+   },
+   {
+    "area": "Infection and surgery",
+    "q": "Have you had chlamydia, gonorrhoea, pelvic inflammatory disease, pelvic surgery or ruptured appendicitis?",
+    "why": "Identifies risk of tubal damage."
+   },
+   {
+    "area": "Endocrine symptoms",
+    "q": "Have you noticed new facial hair, acne, breast discharge, headaches, visual change or symptoms of thyroid disease?",
+    "why": "Directs endocrine testing and identifies pituitary red flags."
+   },
+   {
+    "area": "Sperm-provider history",
+    "q": "Has the sperm provider had undescended testes, testicular injury or surgery, mumps after puberty, chemotherapy, or erectile or ejaculatory difficulties?",
+    "why": "Identifies potentially important male factors."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "What prescribed medicines, testosterone, anabolic steroids, supplements, nicotine, alcohol or recreational drugs do the intended genetic parents use?",
+    "why": "Finds reversible fertility risks and medicines requiring pre-pregnancy review."
+   },
+   {
+    "area": "Energy and activity",
+    "q": "Have there been major weight changes, restrictive eating, intensive training or substantial stress?",
+    "why": "Low energy availability can cause hypothalamic amenorrhoea."
+   },
+   {
+    "area": "Family and genetic history",
+    "q": "Is there early menopause, infertility, a known genetic condition or a relative with an inherited reproductive condition?",
+    "why": "Guides ovarian assessment and genetic counselling."
+   },
+   {
+    "area": "Current safety and impact",
+    "q": "Is there current pelvic pain, bleeding, fainting, breathlessness or rapid abdominal swelling; how is the fertility journey affecting your wellbeing?",
+    "why": "Identifies emergencies and support needs, particularly after ART."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Pregnancy test when pregnancy is possible",
+    "why": "Exclude pregnancy before relevant investigations or ovulation induction; assess urgently with pain or bleeding.",
+    "positive": "Positive urine or serum hCG.",
+    "changes": "Locate pregnancy if symptomatic; arrange urgent assessment for possible ectopic pregnancy."
+   },
+   {
+    "test": "Semen analysis in an accredited laboratory",
+    "why": "Assesses sperm contribution in parallel with the other partner's workup.",
+    "positive": "Low sperm concentration, motility or morphology, or azoospermia.",
+    "changes": "Repeat an abnormal result and assess reversible causes; refer promptly for azoospermia or severe abnormalities."
+   },
+   {
+    "test": "Serum progesterone approximately 7 days before expected menstruation",
+    "why": "Useful if ovulation is uncertain; fixed day 21 is unsuitable for every cycle.",
+    "positive": "A clearly elevated luteal progesterone supports recent ovulation.",
+    "changes": "A low result may reflect mistiming or anovulation; interpret in cycle context and repeat if needed."
+   },
+   {
+    "test": "TSH and prolactin when clinically indicated",
+    "why": "Investigates amenorrhoea, irregular cycles or suggestive endocrine symptoms.",
+    "positive": "Abnormal TSH or persistently elevated prolactin.",
+    "changes": "Investigate the cause and treat confirmed disease; urgent assessment for visual symptoms."
+   },
+   {
+    "test": "FSH and oestradiol for suspected premature ovarian insufficiency",
+    "why": "Investigates persistent menstrual disturbance and hypoestrogenic symptoms before age 40.",
+    "positive": "Elevated FSH with clinical evidence of ovarian dysfunction; repeat FSH if diagnostic uncertainty remains.",
+    "changes": "Expedite reproductive endocrinology referral and discuss fertility and long-term health."
+   },
+   {
+    "test": "Pelvic ultrasound, preferably transvaginal if acceptable",
+    "why": "Assesses symptoms or suspected uterine and ovarian pathology.",
+    "positive": "For example, an intracavitary fibroid, endometrioma or abnormal uterine anatomy.",
+    "changes": "Directs gynaecology assessment; a normal scan does not exclude endometriosis."
+   },
+   {
+    "test": "HyCoSy or hysterosalpingography",
+    "why": "Assesses tubal patency when relevant to conception planning.",
+    "positive": "Absent contrast spill or a distended fluid-filled tube.",
+    "changes": "Refer for interpretation and management; apparent proximal blockage may require confirmation."
+   },
+   {
+    "test": "AMH or antral follicle count when requested for treatment planning",
+    "why": "Helps estimate response to ovarian stimulation, not natural fertility on its own.",
+    "positive": "Low AMH or antral follicle count suggests a lower expected response to stimulation.",
+    "changes": "Helps the specialist individualise treatment; do not use a single result to exclude spontaneous pregnancy."
+   },
+   {
+    "test": "Preconception immunity and reproductive carrier screening",
+    "why": "Offer rubella and varicella immunity assessment and informed carrier screening; add infection tests according to risk and pathway.",
+    "positive": "Non-immunity or a pathogenic carrier result.",
+    "changes": "Offer indicated vaccination before pregnancy; arrange genetic counselling for an increased reproductive risk."
+   },
+   {
+    "test": "Coeliac serology: tissue transglutaminase IgA and total IgA",
+    "why": "Consider with unexplained iron deficiency, gastrointestinal symptoms or relevant family history.",
+    "positive": "Raised tissue transglutaminase IgA with sufficient total IgA.",
+    "changes": "Refer for diagnostic confirmation while the patient remains on a gluten-containing diet."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Polycystic ovary syndrome",
+    "features": "Irregular cycles with hirsutism or acne.",
+    "discriminator": "Ovulatory dysfunction and clinical or biochemical hyperandrogenism after exclusion of mimics.",
+    "tests": "Androgen assessment and selected TSH, prolactin and pelvic ultrasound.",
+    "expected": "Elevated testosterone may support biochemical hyperandrogenism; ultrasound may show polycystic ovarian morphology.",
+    "management": "Discuss metabolic health and pregnancy planning; specialist-supervised letrozole 2.5 mg orally daily for 5 days is a possible initial ovulation-induction regimen after excluding pregnancy.",
+    "disposition": "GP review in 2–4 weeks; refer to fertility specialist promptly for anovulation."
+   },
+   {
+    "tier": "common",
+    "condition": "Male factor subfertility",
+    "features": "May be asymptomatic; prior cryptorchidism, testicular injury or exogenous androgen use can be clues.",
+    "discriminator": "Abnormal sperm production, function or delivery on semen assessment.",
+    "tests": "Formal semen analysis; repeat if abnormal.",
+    "expected": "Low sperm concentration or motility, abnormal morphology, or absent sperm.",
+    "management": "Discuss supervised cessation of testosterone or anabolic steroids; address identified reversible causes.",
+    "disposition": "GP review in 2–4 weeks; prompt andrologist or urologist referral for azoospermia or severe abnormality."
+   },
+   {
+    "tier": "common",
+    "condition": "Diminished ovarian reserve / advanced maternal age",
+    "features": "Increasing age of the person providing oocytes; cycles may remain regular.",
+    "discriminator": "Age is important to reproductive prognosis; ovarian reserve tests estimate stimulation response rather than natural conception probability.",
+    "tests": "AMH or antral follicle count if useful for specialist planning.",
+    "expected": "Low AMH or reduced antral follicle count may indicate lower response to stimulation.",
+    "management": "Discuss age-related success rates and individual options, including ART or donor oocytes.",
+    "disposition": "Refer promptly, especially at age 40 or older; GP review in 2–4 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Endometriosis and adenomyosis",
+    "features": "Progressive dysmenorrhoea, deep dyspareunia or cyclical dyschezia; adenomyosis may cause heavy painful periods.",
+    "discriminator": "Cyclical pelvic pain and, for endometriosis, a fixed tender uterus or uterosacral nodularity.",
+    "tests": "Expert pelvic ultrasound.",
+    "expected": "Endometrioma or deep disease may be seen; adenomyosis may show characteristic myometrial changes. A normal scan does not exclude endometriosis.",
+    "management": "Discuss pain management and fertility goals; surgery versus ART requires individual assessment, including potential ovarian reserve effects.",
+    "disposition": "Refer to gynaecology or fertility specialist; GP review in 2–4 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Tubal obstruction",
+    "features": "Previous pelvic inflammatory disease, ectopic pregnancy or pelvic peritonitis; often asymptomatic.",
+    "discriminator": "Failure of tubal contrast passage, especially with hydrosalpinx.",
+    "tests": "HyCoSy or hysterosalpingography.",
+    "expected": "Absent spill or a dilated fluid-filled tube.",
+    "management": "Discuss confirmation and individual surgical or IVF options; hydrosalpinx management may be considered before IVF.",
+    "disposition": "Prompt fertility or gynaecology referral; GP review in 2–4 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Uterine cavity pathology",
+    "features": "Heavy or intermenstrual bleeding with a submucosal fibroid or polyp; scant periods after uterine instrumentation may suggest adhesions.",
+    "discriminator": "A lesion or adhesions involving the uterine cavity.",
+    "tests": "Transvaginal ultrasound; saline sonography or hysteroscopy when indicated.",
+    "expected": "Cavity-distorting fibroid, polyp or intrauterine adhesions.",
+    "management": "Discuss hysteroscopic assessment or treatment according to the lesion and fertility goals.",
+    "disposition": "Refer to gynaecology; GP review in 2–4 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Functional hypothalamic amenorrhoea",
+    "features": "Absent periods after low energy intake, weight loss, intensive exercise or substantial stress.",
+    "discriminator": "Low energy availability with suppressed reproductive hormones after other causes are excluded.",
+    "tests": "Pregnancy test, FSH, LH, oestradiol, TSH and prolactin.",
+    "expected": "Negative pregnancy test with low oestradiol and low or inappropriately normal gonadotrophins.",
+    "management": "Restore adequate energy intake and modify excessive exercise; offer dietitian and psychological support as appropriate.",
+    "disposition": "GP review in 2–4 weeks; refer to endocrinology or fertility specialist if persistent or pregnancy is desired."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hyperprolactinaemia",
+    "features": "Oligomenorrhoea or amenorrhoea, sometimes galactorrhoea; may follow a prolactin-raising medicine.",
+    "discriminator": "Persistent prolactin elevation after assessment of pregnancy, medicines and other causes.",
+    "tests": "Repeat prolactin and TSH; pituitary MRI when indicated.",
+    "expected": "Persistently elevated prolactin; MRI may show a pituitary lesion.",
+    "management": "Review causative medicines with the prescriber; endocrinology may prescribe cabergoline for a prolactinoma.",
+    "disposition": "Refer to endocrinology; urgent same-day assessment for new visual loss or severe headache."
+   },
+   {
+    "tier": "rare",
+    "condition": "Premature ovarian insufficiency",
+    "features": "Menstrual disturbance before age 40, sometimes with hot flushes or vaginal dryness.",
+    "discriminator": "Ovarian dysfunction before age 40 with elevated FSH, not simply a low AMH.",
+    "tests": "FSH and pregnancy test; repeat FSH if diagnosis is uncertain.",
+    "expected": "Elevated FSH in the setting of at least 4 months of disordered cycles; pregnancy test negative.",
+    "management": "Discuss intermittent ovarian activity, fertility options and hormone replacement where appropriate; assess the cause with the specialist.",
+    "disposition": "Expedite reproductive endocrinology or fertility referral; GP review in 2–4 weeks."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Ectopic pregnancy",
+    "features": "Possible pregnancy with unilateral pelvic pain, bleeding, shoulder-tip pain or syncope.",
+    "discriminator": "Positive pregnancy test with pain or bleeding requires urgent assessment even before a pregnancy location is known.",
+    "tests": "Pregnancy test, quantitative serum hCG and urgent transvaginal ultrasound.",
+    "expected": "Positive hCG with an adnexal pregnancy or no confirmed intrauterine pregnancy; free fluid may indicate bleeding.",
+    "management": "Arrange emergency assessment; urgent resuscitation and gynaecology management if unstable.",
+    "disposition": "ED immediately; call 000 for collapse or haemodynamic instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Ovarian hyperstimulation syndrome",
+    "features": "After ovarian stimulation: increasing abdominal distension, vomiting, breathlessness or reduced urine output.",
+    "discriminator": "Recent stimulation or trigger injection with rapid fluid accumulation.",
+    "tests": "FBE, electrolytes, renal function and pelvic ultrasound in emergency assessment.",
+    "expected": "Haemoconcentration, renal impairment, enlarged ovaries or ascites may be present.",
+    "management": "Contact the fertility team and arrange urgent assessment; severe disease requires hospital-directed fluid and thrombosis management.",
+    "disposition": "ED immediately for breathlessness, oliguria, severe pain or persistent vomiting; call 000 if severely unwell."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Coeliac disease",
+    "features": "Unexplained iron deficiency, recurrent pregnancy loss or gastrointestinal symptoms, sometimes minimal.",
+    "discriminator": "Persistent low ferritin or compatible family history with positive coeliac serology.",
+    "tests": "Tissue transglutaminase IgA and total IgA while eating gluten.",
+    "expected": "Elevated tissue transglutaminase IgA with adequate total IgA.",
+    "management": "Arrange diagnostic confirmation before starting a gluten-free diet; treat confirmed disease with dietitian-supported gluten exclusion.",
+    "disposition": "GP review of results in 2–4 weeks; refer to gastroenterology for confirmation."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Folic acid",
+    "dose": "0.5 mg",
+    "route": "Oral",
+    "frequency": "Daily",
+    "duration": "From at least 1 month before conception through the first trimester",
+    "adverse": "Usually well tolerated; occasional gastrointestinal upset.",
+    "contraindications": "Assess possible vitamin B12 deficiency when megaloblastic anaemia is present.",
+    "monitoring": "Check adherence and whether an individual high-risk indication requires a different dose.",
+    "source": "RACGP Red Book: preconception care"
+   },
+   {
+    "drug": "Letrozole",
+    "dose": "2.5 mg",
+    "route": "Oral",
+    "frequency": "Daily for 5 days per treatment cycle",
+    "duration": "Specialist-directed ovulation induction",
+    "adverse": "Hot flushes, headache, fatigue and dizziness; multiple pregnancy is possible.",
+    "contraindications": "Pregnancy; exclude pregnancy before each treatment cycle.",
+    "monitoring": "Specialist-directed assessment of ovulation and follicular response.",
+    "source": "Monash University international evidence-based PCOS guideline, 2023"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe weakness or signs of shock with pelvic pain or bleeding.",
+    "Attend ED immediately for possible pregnancy with severe pelvic pain, fainting or significant bleeding.",
+    "After ovarian stimulation, attend ED for breathlessness, rapidly increasing abdominal swelling, persistent vomiting or very low urine output.",
+    "Seek urgent same-day assessment for new visual loss or severe headache with suspected pituitary disease."
+   ],
+   "amber": [
+    "Contact the fertility team promptly for increasing bloating or pelvic pain after stimulation, even if not yet severe.",
+    "Arrange prompt review for absent periods, suspected tubal disease, severe semen abnormalities or new hot flushes before age 40.",
+    "Seek support promptly if fertility-related distress is affecting daily function; call 000 for immediate danger."
+   ],
+   "green": [
+    "Book GP review in 2–4 weeks for available results and referral progress.",
+    "Seek an earlier review if symptoms change, pregnancy occurs or the specialist appointment is delayed."
+   ]
+  },
+  "pearls": [
+   "Referral thresholds are clinical guidance, not mandatory Medicare waiting periods; check current item eligibility and out-of-pocket costs for the proposed service.",
+   "A request for donor-assisted conception does not itself imply infertility.",
+   "Investigate relevant contributors in parallel, but do not delay a needed specialist referral while awaiting every result.",
+   "AMH does not reliably predict natural conception or diagnose premature ovarian insufficiency on its own.",
+   "A low progesterone result can reflect mistimed sampling; an LH-to-FSH ratio is not diagnostic of PCOS.",
+   "Cervical screening should be up to date according to the national programme; it is not a mandatory fertility prerequisite.",
+   "Offer individualised preconception vaccination, carrier screening and medicine review; state and territory donor and surrogacy requirements differ."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Adult woman aged 35–39 years",
+    "ddx": "Diminished ovarian reserve / advanced maternal age",
+    "clue": "Consider assessment and referral after 6 months of trying, or earlier with known pathology."
+   },
+   {
+    "variant": "Adult woman aged 40 years or older",
+    "ddx": "Diminished ovarian reserve / advanced maternal age",
+    "clue": "Offer prompt specialist referral without waiting through a prolonged trial."
+   },
+   {
+    "variant": "Adult woman under 40 with absent or irregular periods",
+    "ddx": "Premature ovarian insufficiency",
+    "clue": "Ask about hot flushes and check FSH after excluding pregnancy."
+   },
+   {
+    "variant": "Adult man or other sperm provider",
+    "ddx": "Male factor subfertility",
+    "clue": "Ask about cryptorchidism and testosterone use; arrange semen analysis."
+   },
+   {
+    "variant": "Endurance or intensive sport",
+    "ddx": "Functional hypothalamic amenorrhoea",
+    "clue": "Ask about energy intake, training load and loss of periods."
+   },
+   {
+    "variant": "Pregnancy or recent fertility treatment",
+    "ddx": "Ectopic pregnancy, Ovarian hyperstimulation syndrome",
+    "clue": "Pain or bleeding requires a pregnancy test and urgent assessment; breathlessness or rapid swelling after stimulation requires ED assessment."
+   }
+  ]
+ }
 }

@@ -310,6 +310,22 @@
   {
    "group": "People experiencing family violence",
    "advice": "Ask privately and avoid unsafe written or electronic communications; offer confidential specialist support without assuming who controls the money."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a confidential accredited interpreter rather than relying on family or friends. Ask sensitively about stigma, financial pressures and preferences for culturally appropriate gambling support."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Offer telephone or online gambling counselling where local services are limited. Check privacy, internet access and whether the patient can safely receive follow-up communications."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and assess whether cognitive or communication difficulties affect understanding or gambling control. Support the person to make their own decisions and involve carers only with consent, unless otherwise legally required."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Provide affirming, confidential care without assumptions about identity, relationships or support networks. Ask whether the patient would prefer an LGBTIQ+-inclusive gambling or mental health service."
   }
  ],
  "patientEducation": [
@@ -587,6 +603,381 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Child or adolescent",
+   "ddx": "Gambling-related harm without sufficient criteria for gambling disorder, Gambling disorder",
+   "clue": "Ask privately and developmentally about online betting, simulated gambling and family impacts; assess child safety.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Medication-induced impulse-control disorder, Behavioural-variant frontotemporal dementia",
+   "clue": "Review dopamine agonists and ask about new personality, judgement or functional change.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Contact sport or other activity with head injury",
+   "ddx": "Brain injury",
+   "clue": "Ask whether new impulsivity or impaired judgement followed a head injury.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Have you thought about ending your life or harming yourself?",
+    "answers": [
+     {
+      "answer": "Intent, plan, recent attempt or unable to stay safe",
+      "pointsTo": "Suicidal crisis",
+      "why": "Immediate safety takes priority over gambling assessment."
+     },
+     {
+      "answer": "Thoughts without current intent or plan",
+      "pointsTo": "Suicide risk assessment and safety planning",
+      "why": "Clarify means, supports and ability to remain safe; a low screen score does not establish safety."
+     }
+    ]
+   },
+   {
+    "q": "Have you repeatedly tried to stop, chased losses or concealed gambling despite harm?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Gambling disorder",
+      "why": "Assess DSM-5-TR criteria, impairment and the 12-month course."
+     },
+     {
+      "answer": "There is harm but I have not had these patterns",
+      "pointsTo": "Gambling-related harm without gambling disorder",
+      "why": "Support is appropriate even without a disorder diagnosis."
+     }
+    ]
+   },
+   {
+    "q": "Did gambling increase alongside unusually high or irritable mood, energy and less need for sleep?",
+    "answers": [
+     {
+      "answer": "Yes, during an episode",
+      "pointsTo": "Bipolar disorder",
+      "why": "A manic episode may better explain the behaviour."
+     }
+    ]
+   },
+   {
+    "q": "Did the behaviour begin or worsen after a medicine was started or increased?",
+    "answers": [
+     {
+      "answer": "Yes, particularly a dopamine agonist",
+      "pointsTo": "Medication-induced impulse-control disorder",
+      "why": "A temporal relationship warrants review with the prescriber."
+     }
+    ]
+   },
+   {
+    "q": "Does gambling mainly happen while drinking or using other drugs?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Alcohol or other substance-use disorder",
+      "why": "Intoxication-related disinhibition and withdrawal risk need separate assessment."
+     }
+    ]
+   },
+   {
+    "q": "Has anyone threatened or controlled you over money, or are children or other dependants unsafe?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Family violence or child safety concern",
+      "why": "Private safety assessment and appropriate safeguarding are needed."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "PGSI",
+    "why": "Characterise gambling-related risk over the past 12 months.",
+    "positive": "Scores 1–2 indicate low risk, 3–7 moderate risk and 8–27 problem gambling.",
+    "changes": "Explore harms and offer support at any score; a positive screen prompts diagnostic assessment but is not a diagnosis."
+   },
+   {
+    "test": "DSM-5-TR clinical assessment",
+    "why": "Assess for gambling disorder and distinguish gambling during mania.",
+    "positive": "At least four of nine criteria within 12 months, with impairment or distress and not better explained by mania.",
+    "changes": "Guides diagnosis and treatment; does not replace suicide assessment."
+   },
+   {
+    "test": "Direct suicide assessment",
+    "why": "Identify immediate risk regardless of PGSI score.",
+    "positive": "Current intent or plan, recent attempt, access to means or inability to remain safe.",
+    "changes": "Arrange immediate emergency assessment; call 000 if safety cannot be maintained."
+   },
+   {
+    "test": "Medication and substance review",
+    "why": "Identify dopaminergic triggers and opioid exposure before considering naltrexone.",
+    "positive": "Gambling began after dopaminergic treatment changed, or current opioid use is identified.",
+    "changes": "Discuss dopaminergic treatment with its prescriber; do not start naltrexone with current opioid use or dependence."
+   },
+   {
+    "test": "Liver function tests",
+    "why": "Assess liver safety if naltrexone is being considered or monitored.",
+    "positive": "Liver results outside the laboratory reference interval.",
+    "changes": "Assess the cause and discuss suitability with the specialist; acute hepatitis or severe liver impairment precludes naltrexone."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Gambling disorder",
+    "features": "Persistent gambling despite harm, repeated unsuccessful attempts to stop, chasing losses or concealment.",
+    "discriminator": "The pattern causes impairment or distress and is not better explained by a manic episode.",
+    "tests": "DSM-5-TR clinical assessment; PGSI.",
+    "expected": "Four or more DSM-5-TR criteria in 12 months; PGSI may show gambling-related risk.",
+    "management": "Offer gambling-focused CBT, self-exclusion, money-access barriers and financial counselling. Specialist may consider off-label naltrexone 50 mg orally daily after opioid and liver safety checks.",
+    "disposition": "Offer gambling counselling early; GP review within 1 week, sooner if unstable."
+   },
+   {
+    "tier": "common",
+    "condition": "Gambling-related harm without sufficient criteria for gambling disorder",
+    "features": "Gambling causes financial, relationship or other harm without meeting disorder criteria.",
+    "discriminator": "Fewer than four DSM-5-TR criteria in 12 months.",
+    "tests": "Clinical assessment; PGSI.",
+    "expected": "Impairment or concern may be present even with a low PGSI score.",
+    "management": "Agree on the person's goal, offer gambling barriers and financial counselling.",
+    "disposition": "GP review within 1 week if harm is ongoing; earlier if essentials are threatened."
+   },
+   {
+    "tier": "common",
+    "condition": "Depressive disorder",
+    "features": "Persistent low mood or loss of interest, with associated sleep, energy or concentration changes.",
+    "discriminator": "Mood symptoms extend beyond an immediate gambling episode and meet clinical diagnostic criteria.",
+    "tests": "Clinical mental health and suicide assessment; PHQ-9 if useful.",
+    "expected": "Depressive symptoms and associated functional impairment; questionnaire responses support but do not establish diagnosis.",
+    "management": "Offer psychological treatment and address suicide risk; consider antidepressant treatment when clinically indicated.",
+    "disposition": "GP review within 1 week or sooner according to risk; emergency assessment for imminent danger."
+   },
+   {
+    "tier": "common",
+    "condition": "Alcohol or other substance-use disorder",
+    "features": "Loss of control over substance use, continued use despite harm, or gambling closely linked to intoxication.",
+    "discriminator": "Gambling episodes occur predominantly during substance use or intoxication.",
+    "tests": "Substance-use and withdrawal assessment; AUDIT-C when appropriate.",
+    "expected": "A harmful pattern, dependence features or an elevated alcohol screen.",
+    "management": "Offer integrated substance-use treatment and assess withdrawal risk before advising cessation.",
+    "disposition": "GP review within 1 week; same-day assessment for significant withdrawal risk or severe intoxication."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Bipolar disorder",
+    "features": "Episodic elevated or irritable mood, increased energy, reduced need for sleep and risky spending.",
+    "discriminator": "Gambling escalation occurs during a manic or hypomanic episode.",
+    "tests": "Clinical mental state and mood-episode assessment.",
+    "expected": "Sustained mood and energy change with associated manic or hypomanic symptoms.",
+    "management": "Arrange psychiatric assessment; reduce access to gambling and financial harm while maintaining safety.",
+    "disposition": "Urgent mental health assessment for suspected mania; ED immediately if unsafe."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Attention-deficit hyperactivity disorder",
+    "features": "Longstanding inattention or impulsivity affecting more than one setting.",
+    "discriminator": "Symptoms began in childhood and are not confined to gambling or a mood episode.",
+    "tests": "Developmental and functional clinical assessment, with collateral history where available and consented.",
+    "expected": "Persistent developmental pattern of impairing inattention and/or hyperactivity-impulsivity.",
+    "management": "Offer practical organisational supports and assessment for disorder-specific treatment.",
+    "disposition": "Refer for specialist ADHD assessment; GP review within 1 week for current gambling harms."
+   },
+   {
+    "tier": "rare",
+    "condition": "Behavioural-variant frontotemporal dementia",
+    "features": "Progressive personality and behaviour change, disinhibition, loss of empathy or impaired judgement.",
+    "discriminator": "New gambling accompanies a progressive change from previous social behaviour and function.",
+    "tests": "Cognitive and functional assessment; specialist-directed brain imaging.",
+    "expected": "Behavioural or executive impairment; imaging may show frontal or anterior temporal changes.",
+    "management": "Address immediate financial vulnerability while supporting autonomy; involve a trusted person with consent.",
+    "disposition": "Refer to neurology or a cognitive service; GP review within 1 week if financial harm is ongoing."
+   },
+   {
+    "tier": "rare",
+    "condition": "Brain injury",
+    "features": "New impulsivity, executive difficulty or personality change after a head injury.",
+    "discriminator": "Behavioural change follows the injury rather than predating it.",
+    "tests": "Neurological, cognitive and functional assessment; imaging if clinically indicated.",
+    "expected": "New cognitive or neurological deficits consistent with the injury; imaging may show injury-related changes.",
+    "management": "Reduce immediate financial risks and arrange rehabilitation or specialist assessment.",
+    "disposition": "Refer to neurology or brain injury rehabilitation; ED for acute injury or new concerning neurological symptoms."
+   },
+   {
+    "tier": "rare",
+    "condition": "Psychotic or delusional disorder",
+    "features": "Fixed false beliefs, hallucinations or disorganised thinking influencing gambling.",
+    "discriminator": "A fixed delusional belief drives betting and persists despite contrary evidence.",
+    "tests": "Clinical mental state assessment.",
+    "expected": "Delusions, hallucinations or disorganised thought identified on assessment.",
+    "management": "Use a calm, non-confrontational approach and arrange psychiatric assessment.",
+    "disposition": "Urgent mental health assessment; ED immediately if behaviour is unsafe."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Suicidal crisis",
+    "features": "Suicidal thoughts, intent, plan, access to means or a recent attempt.",
+    "discriminator": "Current intent or inability to maintain immediate safety.",
+    "tests": "Direct clinical suicide assessment.",
+    "expected": "Expressed intent, plan, recent attempt or inability to agree to a workable immediate safety plan.",
+    "management": "Stay with the person, reduce access to means where safe and arrange emergency help.",
+    "disposition": "Call 000 for imminent danger or a potentially serious recent attempt; urgent emergency or crisis assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Family violence or child safety concern",
+    "features": "Threats, coercive financial control, violence or unmet dependent-child needs.",
+    "discriminator": "The person reports being controlled or threatened, or a child is unsafe.",
+    "tests": "Private safeguarding and immediate safety assessment.",
+    "expected": "Disclosure or evidence of violence, coercion, neglect or immediate danger.",
+    "management": "Develop a safe communication and protection plan; follow applicable state or territory reporting duties.",
+    "disposition": "Call 000 for immediate danger; arrange urgent family violence or child protection support as indicated."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medication-induced impulse-control disorder",
+    "features": "New or worsening gambling, sometimes with other impulsive behaviours, after dopaminergic treatment.",
+    "discriminator": "Onset or worsening follows starting or increasing a dopamine agonist.",
+    "tests": "Medication timeline and clinical assessment.",
+    "expected": "A plausible temporal relationship between the medicine change and behaviour.",
+    "management": "Contact the prescribing specialist to review treatment; do not stop dopaminergic medicines abruptly.",
+    "disposition": "Prompt prescriber review; GP review within 1 week or sooner if harm is escalating."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Naltrexone",
+    "dose": "50 mg",
+    "route": "Oral",
+    "frequency": "Daily",
+    "duration": "Individualised specialist trial; review response and tolerability.",
+    "adverse": "Nausea, abdominal pain, headache, dizziness, precipitated opioid withdrawal and possible liver injury.",
+    "contraindications": "Current opioid use or dependence, acute opioid withdrawal, acute hepatitis, severe liver impairment or hypersensitivity.",
+    "monitoring": "Specialist-considered off-label adjunct. Confirm an appropriate opioid-free interval; check baseline and follow-up liver function, gambling harms and adverse effects. Discuss implications for opioid analgesia.",
+    "source": "Australian Medicines Handbook, naltrexone; Therapeutic Guidelines, Psychotropic."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for imminent suicide or violence risk, a potentially serious recent attempt, or inability to maintain immediate safety; do not leave the person alone.",
+    "Seek emergency or crisis mental health assessment for suicidal intent or plan, or unsafe mania, psychosis or severe intoxication."
+   ],
+   "amber": [
+    "Contact the GP within 24 hours if gambling threatens food, housing or dependent children's safety, or after a major relapse.",
+    "Seek same-day medical review for jaundice, dark urine, severe abdominal pain or severe vomiting while taking naltrexone."
+   ],
+   "green": [
+    "If stable, review with the GP within 1 week, including after a lapse.",
+    "For gambling support call 1800 858 858; for financial counselling call the National Debt Helpline on 1800 007 007."
+   ]
+  },
+  "pearls": [
+   "Ask directly about suicide regardless of PGSI score; no questionnaire establishes safety.",
+   "A PGSI screen does not diagnose gambling disorder; assess DSM-5-TR criteria and whether mania better explains the behaviour.",
+   "BetStop covers licensed Australian interactive wagering, not venue gambling, lotteries or unlicensed offshore services.",
+   "Offer gambling counselling and practical barriers even when diagnostic criteria are not met.",
+   "Naltrexone is off-label for gambling disorder and is not a substitute for psychological and practical support.",
+   "A lapse is an opportunity to revise the plan, not a reason to withdraw care.",
+   "Also assess anxiety, adjustment and trauma-related symptoms when the history suggests them."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child or adolescent",
+    "ddx": "Gambling-related harm without sufficient criteria for gambling disorder, Gambling disorder",
+    "clue": "Ask privately and developmentally about online betting, simulated gambling and family impacts; assess child safety."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Medication-induced impulse-control disorder, Behavioural-variant frontotemporal dementia",
+    "clue": "Review dopamine agonists and ask about new personality, judgement or functional change."
+   },
+   {
+    "variant": "Contact sport or other activity with head injury",
+    "ddx": "Brain injury",
+    "clue": "Ask whether new impulsivity or impaired judgement followed a head injury."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Reason for presentation",
+    "q": "What made you decide to seek help now, and what would you like to change?",
+    "why": "Establishes the patient's priorities and goals."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did gambling start to worry you, and how has it changed over time?",
+    "why": "Identifies the course and possible precipitating events."
+   },
+   {
+    "area": "Pattern and access",
+    "q": "What do you gamble on, where and how often, and how long does a session last?",
+    "why": "Identifies relevant online or venue barriers."
+   },
+   {
+    "area": "Control",
+    "q": "Have you tried to cut down, chased losses, needed larger bets or hidden gambling from someone important?",
+    "why": "Elicits characteristic impaired-control symptoms."
+   },
+   {
+    "area": "Triggers",
+    "q": "When are urges strongest—for example after payday, advertising, alcohol, loneliness or low mood?",
+    "why": "Supports an individual relapse-prevention plan."
+   },
+   {
+    "area": "Prior strategies",
+    "q": "What has helped you delay or avoid gambling, and what happened when you previously tried to stop?",
+    "why": "Builds on effective strategies and identifies barriers."
+   },
+   {
+    "area": "Financial and functional impact",
+    "q": "How much time and money are involved, and can you currently pay for food, housing and essential bills?",
+    "why": "Identifies urgent financial harm and basic-needs insecurity."
+   },
+   {
+    "area": "Suicide risk",
+    "q": "Have you thought about ending your life or harming yourself? Do you have intent, a plan, access to means or a recent attempt?",
+    "why": "Identifies immediate danger independently of gambling severity."
+   },
+   {
+    "area": "Mood and sleep",
+    "q": "Have you felt persistently low, lost interest, or had periods of unusually high or irritable mood with more energy and less need for sleep?",
+    "why": "Assesses depression and possible mania."
+   },
+   {
+    "area": "Substance use",
+    "q": "Do alcohol or other drugs feature before or during gambling, and have you had withdrawal symptoms when cutting down?",
+    "why": "Identifies disinhibition and withdrawal risk."
+   },
+   {
+    "area": "Medicines",
+    "q": "Did gambling change after starting or increasing a medicine, especially one for Parkinson disease or restless legs? Do you use any opioid medicines or drugs?",
+    "why": "Identifies dopaminergic effects and naltrexone safety concerns."
+   },
+   {
+    "area": "Cognition and neurological change",
+    "q": "Have you or others noticed new changes in memory, personality, judgement or impulsivity, including after a head injury?",
+    "why": "Identifies possible neurocognitive or neurological causes."
+   },
+   {
+    "area": "Relationships and safeguarding",
+    "q": "In private: has anyone threatened, pressured or controlled you over money, and are any children or other dependants affected or unsafe?",
+    "why": "Identifies coercion, violence and safeguarding needs."
+   },
+   {
+    "area": "Supports and practical safety",
+    "q": "Who could support you safely, and would you like help with self-exclusion, money barriers or contacting a counsellor?",
+    "why": "Creates a feasible plan with the person's consent."
+   }
+  ]
+ }
 }

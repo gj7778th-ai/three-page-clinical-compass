@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Deterministically build Part 4 procedure atlas from drafts/procedure-atlas-src
 (upstream practical-procedure-atlas repo + batch patches applied in order).
-Writes public/procedure-atlas/index.json, <slug>.json and diagrams/*.svg. No AI."""
+Writes drafts/hidden-sheets/index.json, <slug>.json and diagrams/*.svg. No AI."""
 import json, os, re, shutil, glob
-S = "drafts/procedure-atlas-src"; O = "public/procedure-atlas"
+S = "drafts/procedure-atlas-src"; O = "drafts/hidden-sheets"
 urls = json.load(open(f"{S}/asset-urls.json"))
 def fix(md: str) -> str:
     md = re.sub(r"/__l5e/assets-v1/([A-Za-z0-9-]+)/[^)\"\s\\]+", lambda m: urls.get(m.group(1)[:8], m.group(0)), md)
@@ -71,8 +71,10 @@ def clean_head(h: str) -> str:
     return re.sub(r"^(FPM text|Earlier handbook text|Handbook text|Source text)\s*[—-]\s*", "", h).strip() or h
 cat = json.load(open(f"{S}/base/catalog.json"))
 bodies = {os.path.basename(p)[:-5]: json.load(open(p)) for p in glob.glob(f"{S}/base/procedures/*.json")}
-shutil.rmtree(O, ignore_errors=True); os.makedirs(f"{O}/diagrams")
-for b in ["b6", "b8", "b9", "b10", "b11"]:
+# Remove only atlas output; drafts/hidden-sheets/procedures holds the earlier PR sheets and must survive.
+for _f in glob.glob(f"{O}/*.json"): os.remove(_f)
+shutil.rmtree(f"{O}/diagrams", ignore_errors=True); os.makedirs(f"{O}/diagrams")
+for b in ["b6", "b8", "b9", "b10", "b11", "b12"]:
     d = f"{S}/batches/{b}"
     adds = json.load(open(glob.glob(f"{d}/catalog_additions_*.json")[0]))
     known = {c["slug"] for c in cat}

@@ -327,6 +327,30 @@
   {
    "group": "Patients with limited English",
    "advice": "Use a qualified interpreter; do not rely on family members for sensitive record-correction discussions."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "A parent or authorised guardian may request correction of an infant’s record; verify their authority and any access restrictions. Check whether errors in identity, birth history or immunisations also appear in linked records."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Prioritise inaccuracies in obstetric history, medicines or allergies that could affect current care. With the patient’s agreement, alert the maternity team if the same error may appear in shared records."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Presume decision-making capacity and ask the patient how they want the request handled. If another person is acting for them, confirm their authority and the patient’s wishes."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Offer a secure phone, online or postal process where travel is difficult, with appropriate identity verification. Explain that a correction at one service may not update records held by other providers."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Offer accessible formats, communication aids or support people as preferred, and allow extra time. Support the person to make their own request wherever possible; confirm the authority of anyone acting on their behalf."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask how the person wants their name, pronouns and gender recorded, and correct inaccuracies without unnecessary disclosure. Discuss how to retain clinically relevant information while protecting sensitive history from inappropriate access."
   }
  ],
  "patientEducation": [
@@ -577,5 +601,313 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which entry do you believe is inaccurate?",
+    "answers": [
+     {
+      "answer": "A date, result or other factual detail",
+      "pointsTo": "Typographical or transcription error",
+      "why": "The entry may be checked against its source."
+     },
+     {
+      "answer": "A medicine or allergy",
+      "pointsTo": "Medication reconciliation error or allergy list error",
+      "why": "An active prescribing risk may need same-day review."
+     },
+     {
+      "answer": "A diagnosis or opinion I disagree with",
+      "pointsTo": "Incorrect past history item, incorrect coding/problem list entry or patient disagreement with clinical interpretation",
+      "why": "A factual error and a disputed professional opinion may need different remedies."
+     },
+     {
+      "answer": "Information belonging to someone else",
+      "pointsTo": "Wrong-patient entry",
+      "why": "A record mix-up can affect care and privacy."
+     }
+    ]
+   },
+   {
+    "q": "Where did the information come from?",
+    "answers": [
+     {
+      "answer": "A hospital, specialist or shared record",
+      "pointsTo": "Imported error from hospital or another provider",
+      "why": "The source service may need to correct its own record."
+     },
+     {
+      "answer": "I am unsure",
+      "pointsTo": "Source and audit trail review",
+      "why": "Provenance determines who can amend the entry."
+     }
+    ]
+   },
+   {
+    "q": "Could this affect treatment or an appointment soon?",
+    "answers": [
+     {
+      "answer": "Yes, a medicine, allergy or procedure is affected",
+      "pointsTo": "Same-day clinical reconciliation",
+      "why": "Prevent reliance on unsafe information while the request is reviewed."
+     },
+     {
+      "answer": "No immediate effect",
+      "pointsTo": "Routine correction review",
+      "why": "Agree on a follow-up date and communicate the outcome."
+     }
+    ]
+   },
+   {
+    "q": "Are you concerned that information was accessed or shared inappropriately?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Privacy incident assessment",
+      "why": "Disclosure concerns require review even when the entry is accurate."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Source record review",
+    "why": "Identify the disputed wording, its author and supporting evidence.",
+    "positive": "The entry conflicts with an authenticated source or omits relevant context.",
+    "changes": "Correct or annotate the local record and contact the originating service where appropriate."
+   },
+   {
+    "test": "Medication and allergy reconciliation",
+    "why": "Identify discrepancies that could affect prescribing.",
+    "positive": "The active list conflicts with verified use, a discharge summary or the documented reaction history.",
+    "changes": "Update the active list through the approved workflow and alert the treating clinician before prescribing."
+   },
+   {
+    "test": "Identity and record linkage check",
+    "why": "Investigate a possible mixed or duplicate record.",
+    "positive": "Identifiers or linked documents do not belong to the patient, or two records refer to the same person.",
+    "changes": "Escalate immediately; prevent reliance on suspect information while records are reconciled."
+   },
+   {
+    "test": "Audit trail and system review",
+    "why": "Establish provenance and investigate suspected unauthorised changes or system error.",
+    "positive": "An unexplained change, unexpected linkage or reproducible display discrepancy is identified.",
+    "changes": "Escalate to the practice manager, privacy lead or system support; preserve evidence."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Typographical or transcription error",
+    "features": "A date, name, dose or result is recorded differently from its source.",
+    "discriminator": "The source supports a specific factual correction.",
+    "tests": "Compare the entry with the original source.",
+    "expected": "A demonstrable mismatch.",
+    "management": "Correct or add an attributed amendment using the approved audit-preserving workflow.",
+    "disposition": "Routine GP review; confirm the correction and outcome within an agreed timeframe."
+   },
+   {
+    "tier": "common",
+    "condition": "Medication reconciliation error",
+    "features": "The active list contains an omitted, stopped, duplicated or incorrectly recorded medicine.",
+    "discriminator": "Current use differs from the active list.",
+    "tests": "Reconcile with the patient and available prescriptions, pharmacy information and discharge documents.",
+    "expected": "A verified discrepancy in medicine, dose or status.",
+    "management": "Update the active list and communicate relevant changes; verify treatment before prescribing.",
+    "disposition": "Same-day GP review if current treatment could be affected; otherwise review within an agreed timeframe."
+   },
+   {
+    "tier": "common",
+    "condition": "Incorrect past history item",
+    "features": "A past diagnosis or event is recorded inaccurately or without relevant context.",
+    "discriminator": "The historical item conflicts with reliable evidence.",
+    "tests": "Review relevant historical notes and correspondence.",
+    "expected": "Source evidence contradicts or qualifies the history item.",
+    "management": "Correct the item or add an attributed clarification without obscuring the original.",
+    "disposition": "GP review within an agreed timeframe; expedite if current care depends on it."
+   },
+   {
+    "tier": "common",
+    "condition": "Misunderstood clinical abbreviation or shorthand",
+    "features": "The patient questions a term whose meaning is unclear.",
+    "discriminator": "The original author or context clarifies the intended meaning.",
+    "tests": "Review the note in context and ask its author if needed.",
+    "expected": "A consistent explanation of the shorthand.",
+    "management": "Explain the wording and add clarification if it remains ambiguous.",
+    "disposition": "Routine GP follow-up if the meaning or concern remains unresolved."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Patient disagreement with clinical interpretation",
+    "features": "The patient disputes an assessment, impression or tone rather than an independently verifiable fact.",
+    "discriminator": "The entry is identifiable as a professional opinion that the patient contests.",
+    "tests": "Review the wording and supporting clinical context with the patient.",
+    "expected": "A documented difference in interpretation.",
+    "management": "Explain the assessment, record the patient's view and offer further clinical review or a second opinion when appropriate.",
+    "disposition": "Arrange GP review within an agreed timeframe; offer the practice complaint pathway if unresolved."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Imported error from hospital or another provider",
+    "features": "The disputed information originated in an external letter, report or shared record.",
+    "discriminator": "The practice did not create the source document.",
+    "tests": "Trace the entry to the original provider and source document.",
+    "expected": "The discrepancy is present in externally authored information.",
+    "management": "Annotate the local record and, with appropriate authority, request source review; do not assume a local correction updates the source.",
+    "disposition": "Contact the source service promptly; arrange GP follow-up on the agreed response date."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Incorrect coding/problem list entry",
+    "features": "A structured diagnosis or code is inconsistent with the narrative or evidence.",
+    "discriminator": "The coded problem is wrong even though the underlying note may be accurate.",
+    "tests": "Compare the code and problem list with the source assessment.",
+    "expected": "An unsupported or incorrectly selected code.",
+    "management": "Correct the structured entry through the approved workflow and check affected recalls or care plans.",
+    "disposition": "GP review within an agreed timeframe; expedite if the code affects imminent care."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Allergy list error",
+    "features": "A serious reaction is missing, incorrectly attributed or inadequately described.",
+    "discriminator": "The recorded allergy or reaction does not match the verified reaction history.",
+    "tests": "Review reaction type, timing, severity, subsequent tolerance and available source records.",
+    "expected": "A clinically important discrepancy in the allergy entry.",
+    "management": "Make the verified information visible and alert the prescriber; do not remove a serious label without adequate assessment.",
+    "disposition": "Same-day GP review before affected prescribing; refer for specialist allergy assessment when clarification is needed."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Duplicate record",
+    "features": "The same patient's information is split across two practice records.",
+    "discriminator": "Matching verified identifiers indicate two files for one person.",
+    "tests": "Compare identifiers and record contents under the practice linkage process.",
+    "expected": "Two records verified as belonging to the same patient.",
+    "management": "Escalate for authorised reconciliation or merging; check medicines, allergies and recalls across both records.",
+    "disposition": "Practice manager review promptly; same-day clinical review if a safety-critical item is affected."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Wrong-patient entry, including identity mix-up across linked records",
+    "features": "Another person's identifiers, results or clinical details appear in the record.",
+    "discriminator": "The disputed information belongs to a different verified identity.",
+    "tests": "Verify identity, source documents and linked records; review the audit trail.",
+    "expected": "A mismatched identity or incorrect record linkage.",
+    "management": "Prevent clinical reliance on the suspect information; escalate as a safety and potential privacy incident and preserve the audit trail.",
+    "disposition": "Immediate GP, practice manager and privacy lead review; notify affected services as appropriate."
+   },
+   {
+    "tier": "rare",
+    "condition": "Deliberate falsification or tampering",
+    "features": "A disputed entry has an unexplained alteration or provenance concern.",
+    "discriminator": "Audit evidence suggests an unauthorised change; disagreement alone does not establish tampering.",
+    "tests": "Preserve and review audit logs under the practice incident process.",
+    "expected": "An unexplained or unauthorised change in the audit trail, if present.",
+    "management": "Do not alter potential evidence; escalate for independent governance and privacy review.",
+    "disposition": "Immediate practice manager review; seek legal or indemnity advice when indicated."
+   },
+   {
+    "tier": "rare",
+    "condition": "System-level data corruption",
+    "features": "Information is missing, altered or displayed inconsistently across records or systems.",
+    "discriminator": "A reproducible discrepancy is not explained by a single entry error.",
+    "tests": "Compare source data, audit logs and affected records with authorised technical support.",
+    "expected": "A reproducible system or data discrepancy.",
+    "management": "Escalate to system support and practice governance; safeguard affected records and use verified information for care.",
+    "disposition": "Immediate escalation if clinical data may be unreliable; follow up after the system review."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for an immediate threat of self-harm or another medical emergency.",
+    "Escalate a suspected wrong-patient entry, serious allergy error or unsafe current medicine list immediately."
+   ],
+   "amber": [
+    "Contact the GP promptly if an inaccurate entry could affect an upcoming prescription, referral or procedure.",
+    "Report suspected inappropriate access or disclosure to the practice privacy lead promptly."
+   ],
+   "green": [
+    "Keep copies of supporting documents and correspondence.",
+    "Agree on when and how the practice will communicate the review outcome."
+   ]
+  },
+  "pearls": [
+   "A correction request is not itself a clinical diagnosis and does not routinely require medical investigations.",
+   "Use an authorised amendment or addendum that preserves provenance and the audit trail; do not silently delete or overwrite the original.",
+   "If correction is refused, explain the applicable reasons and complaint options; where applicable, the patient can request that a statement of disagreement be associated with the information.",
+   "Australian Privacy Principle 13 and relevant state or territory law may apply differently by organisation. Respond within a reasonable period, explain the process, and check local policy and OAIC guidance.",
+   "A local correction does not automatically amend an external document or shared record."
+  ],
+  "ageSexVariants": [],
+  "historyQuestions": [
+   {
+    "area": "Exact request",
+    "q": "Which entry is inaccurate, and what wording or detail would you like reviewed?",
+    "why": "Locate the specific information and desired outcome."
+   },
+   {
+    "area": "Timing",
+    "q": "When was the entry made, and when did you first notice the problem?",
+    "why": "Identify the relevant record and timeline."
+   },
+   {
+    "area": "Nature of concern",
+    "q": "Is the concern a factual error, missing context, attribution, abbreviation or clinical opinion?",
+    "why": "Choose an appropriate correction or annotation process."
+   },
+   {
+    "area": "Evidence",
+    "q": "What documents, results or other information support your account?",
+    "why": "Identify sources for verification."
+   },
+   {
+    "area": "Origin",
+    "q": "Was the entry made here, or did it come from a hospital, specialist, pathology service or shared record?",
+    "why": "Identify the organisation responsible for the source."
+   },
+   {
+    "area": "Clinical safety",
+    "q": "Could the entry affect a current medicine, allergy decision, diagnosis, procedure or referral?",
+    "why": "Prioritise immediate safety-critical reconciliation."
+   },
+   {
+    "area": "Time sensitivity",
+    "q": "Is there an upcoming appointment, prescription, procedure or other deadline?",
+    "why": "Agree on urgency and interim precautions."
+   },
+   {
+    "area": "Identity",
+    "q": "Does any name, date of birth, result or clinical detail appear to belong to someone else?",
+    "why": "Detect a possible mixed record."
+   },
+   {
+    "area": "Privacy",
+    "q": "Are you concerned that the information was accessed, displayed or shared inappropriately?",
+    "why": "Identify a separate potential privacy incident."
+   },
+   {
+    "area": "Downstream effects",
+    "q": "Has the entry already affected care, work, insurance or another decision?",
+    "why": "Identify consequences and who may need an update."
+   },
+   {
+    "area": "Previous action",
+    "q": "Have you already asked this practice or another service to review the entry, and what was the response?",
+    "why": "Avoid duplication and identify unresolved requests."
+   },
+   {
+    "area": "Communication and authority",
+    "q": "How would you like us to communicate the outcome, and is anyone acting on your behalf?",
+    "why": "Use a secure, accessible method and verify representative authority where needed."
+   }
+  ]
  }
 }

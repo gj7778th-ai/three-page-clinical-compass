@@ -602,6 +602,26 @@
   {
    "group": "Children with disability or chronic disease",
    "advice": "Support school care plans, home nursing if available, and specialist shared-care arrangements. Ensure emergency medicines are duplicated only when appropriate and clearly labelled."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Record weight-based doses in both households and update the shared plan whenever the dose changes. Use an oral syringe for liquid medicines and record each dose to prevent double dosing after handover."
+  },
+  {
+   "group": "Older adults",
+   "advice": "If grandparents or other older adults give medicines, include them in the shared plan and demonstrate the measuring device. Check that they can read the labels and use the device comfortably."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter for discussions with each caregiver rather than relying on the child to interpret. Provide a clear written plan in the preferred language where available, and check understanding of doses and handover arrangements."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Check pharmacy access, travel time and supply at both homes, particularly for medicines needed urgently. Plan refills and transfers in advance, and ensure both households know whom to contact for advice."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use each family’s preferred names and terms for caregivers without assuming family structure. Clarify who has parental responsibility and who may receive the medication plan, while respecting privacy and confidentiality."
   }
  ],
  "patientEducation": [
@@ -896,5 +916,177 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify",
+    "ask": "What would you like help coordinating between the two households?"
+   },
+   {
+    "step": "Plan",
+    "ask": "Agree on a practical handover and communication process that is safe for the child and caregivers."
+   },
+   {
+    "step": "Review",
+    "ask": "Decide who will maintain the shared plan and how changes will be communicated."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What prompted you to seek help now, and what outcome would make this consultation useful?",
+    "why": "Defines the request and priorities."
+   },
+   {
+    "area": "Course",
+    "q": "When did the two-household arrangement begin, and have routines changed recently?",
+    "why": "Identifies transitions affecting coordination."
+   },
+   {
+    "area": "Households",
+    "q": "Who usually cares for the child in each household, and who else helps with the routine?",
+    "why": "Identifies the people who need clear responsibilities."
+   },
+   {
+    "area": "Handover",
+    "q": "How often does the child move between homes, and what normally happens at changeover?",
+    "why": "Identifies handover points needing a reliable process."
+   },
+   {
+    "area": "Current process",
+    "q": "What written instructions or records does each household use, and who updates them?",
+    "why": "Identifies inconsistent or outdated information."
+   },
+   {
+    "area": "Communication",
+    "q": "How do caregivers currently communicate about the child’s routine, and what has or has not worked?",
+    "why": "Builds on workable communication methods."
+   },
+   {
+    "area": "Uncertainty",
+    "q": "Have there been occasions when nobody was sure what had already been done or whose responsibility it was?",
+    "why": "Identifies gaps in handover accountability."
+   },
+   {
+    "area": "Authority",
+    "q": "Who has authority to make decisions for the child, and are there orders or agreements relevant to healthcare?",
+    "why": "Clarifies decision-making without assuming authority."
+   },
+   {
+    "area": "Safety",
+    "q": "Is it safe for us to contact the other household or share a plan, and are there restrictions or concerns we should know about?",
+    "why": "Avoids unsafe disclosure or contact."
+   },
+   {
+    "area": "Child’s perspective",
+    "q": "What does your child understand about the arrangement, and how would they like to be involved?",
+    "why": "Supports age-appropriate participation without making the child responsible for adult handovers."
+   },
+   {
+    "area": "Other settings",
+    "q": "Do school, childcare, grandparents or other carers need a copy of any relevant instructions?",
+    "why": "Identifies additional handover points and recipients."
+   },
+   {
+    "area": "Access",
+    "q": "Are there practical barriers such as cost, transport, language, literacy, technology or access to supplies?",
+    "why": "Makes the plan workable in both homes."
+   },
+   {
+    "area": "Disagreement",
+    "q": "Are there differences in views about the current plan, and how would each caregiver prefer those concerns to be raised?",
+    "why": "Supports neutral, respectful communication."
+   },
+   {
+    "area": "Future changes",
+    "q": "Who should be told when instructions change, and how will everyone know which version is current?",
+    "why": "Prevents competing versions of the plan."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Unclear responsibilities at changeover",
+    "need": "A reliable record and named adult responsibilities.",
+    "solution": "Agree on a dated handover record and a way to confirm receipt."
+   },
+   {
+    "issue": "Different instructions across settings",
+    "need": "A single current version that relevant carers can access.",
+    "solution": "Identify a plan owner and distribute updates where appropriate and safe."
+   },
+   {
+    "issue": "Caregiver disagreement or family violence",
+    "need": "Child-centred coordination without unsafe contact.",
+    "solution": "Offer separate discussions and agree on safe communication pathways."
+   },
+   {
+    "issue": "Uncertain authority or confidentiality",
+    "need": "Clarification of decision-making and information sharing.",
+    "solution": "Review relevant orders and seek privacy or legal advice where needed."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Act in the child’s interests",
+    "detail": "Include the child in decisions according to their maturity and keep them out of adult disputes.",
+    "source": "Family Law Act 1975 (Cth)"
+   },
+   {
+    "duty": "Clarify decision-making authority",
+    "detail": "Do not assume separation removes parental responsibility; check relevant court orders and obtain advice if authority is disputed.",
+    "source": "Family Law Act 1975 (Cth)"
+   },
+   {
+    "duty": "Protect privacy",
+    "detail": "Consider the child’s capacity, applicable law and safety before sharing information; document the basis for disclosure.",
+    "source": "Office of the Australian Information Commissioner, Australian Privacy Principles"
+   },
+   {
+    "duty": "Respond to safeguarding concerns",
+    "detail": "Follow local child-protection and mandatory-reporting requirements; obligations vary by jurisdiction and profession.",
+    "source": "Relevant state or territory child protection law"
+   },
+   {
+    "duty": "Document impartially",
+    "detail": "Record concerns, their source, relevant orders, decisions and agreed communication arrangements factually.",
+    "source": "RACGP, Standards for general practices"
+   }
+  ],
+  "sampleWording": [
+   "Let’s make a handover process that works for your child without asking them to manage communication between adults.",
+   "Before we share anything, who can safely receive the plan, and are there any relevant court orders?"
+  ],
+  "documents": [
+   "Relevant court orders or parenting arrangements, if available",
+   "Current written care plan and handover records",
+   "Relevant school or childcare authority forms"
+  ],
+  "actions": [
+   {
+    "action": "Agree on a safe handover method and a person responsible for maintaining the current plan.",
+    "who": "Caregivers, with GP support",
+    "when": "At this consultation"
+   },
+   {
+    "action": "Clarify authority and safe recipients before distributing the plan.",
+    "who": "GP and caregivers",
+    "when": "Before sharing"
+   },
+   {
+    "action": "Check whether the handover process is working and update it after changes.",
+    "who": "Plan owner and caregivers",
+    "when": "At an agreed review or after a change"
+   }
+  ],
+  "switchToClinical": [
+   "If an extra administration, missed essential administration or other immediate safety concern is suspected, arrange prompt clinical advice rather than relying on the administrative plan.",
+   "For suspected poisoning, contact the Poisons Information Centre on 13 11 26; call 000 for an immediate emergency."
+  ]
  }
 }

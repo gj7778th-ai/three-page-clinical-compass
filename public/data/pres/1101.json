@@ -367,6 +367,38 @@
   {
    "group": "Low Socioeconomic",
    "advice": "Screen for food insecurity and inability to afford high-protein foods."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess feeding, hydration and serial weight and growth measurements; persistent weight loss or poor weight gain warrants prompt assessment. An unwell or dehydrated infant requires urgent evaluation."
+  },
+  {
+   "group": "Children",
+   "advice": "Plot weight and height on growth charts and assess dietary intake, chronic gastrointestinal disease and psychosocial factors. Persistent weight loss, faltering growth or systemic symptoms warrant further investigation."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Consider eating disorders, restrictive diets, mental health concerns and substance use as well as physical causes. Offer a confidential consultation and assess capacity and consent for information sharing."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Assess weight change against gestation, nausea and vomiting, dietary intake and hydration; persistent loss or inability to keep fluids down warrants prompt assessment. Consider pregnancy and breastfeeding when selecting investigations, but do not defer assessment of concerning symptoms."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter rather than family members and ask about travel, migration and exposure history. Consider tuberculosis, parasitic infections and other chronic infections when clinically indicated."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange initial investigations locally where possible and use telehealth or coordinated referral for specialist assessment. Establish a clear follow-up plan for results and worsening symptoms, accounting for travel and access barriers."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt communication and examination to the person's needs and seek their consent directly, with support where needed. Assess swallowing, feeding assistance, dental health and access to food as possible contributors."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and assess cancer screening needs according to organs present, age and risk rather than gender identity alone. Ask sensitively about relevant sexual health risks and barriers to accessing care."
   }
  ],
  "patientEducation": [
@@ -633,6 +665,522 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Reduced intake; depression; dietary insufficiency; polypharmacy; frailty-related causes · Less common: Hyperthyroidism; malabsorption; diabetes; chronic infection; atypical infection; multimorbidity",
    "clue": "Must not miss: Cancer; inflammatory bowel disease; eating disorder with medical instability; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Diabetes mellitus, Coeliac disease",
+   "clue": "Plot serial weight and height; check glucose and ketones promptly if polyuria, thirst or illness.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Eating disorder, Diabetes mellitus, Coeliac disease",
+   "clue": "Offer confidential assessment of restriction and compensatory behaviours; assess medical stability.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Colorectal cancer, Lung cancer, Depression, Medication-related reduced intake, Dementia",
+   "clue": "Review measured weight, medicines, cognition, dentition and ability to obtain and prepare food.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee from a TB-endemic setting",
+   "ddx": "Tuberculosis, Strongyloidiasis",
+   "clue": "Ask about past residence and exposure; consider TB testing and Strongyloides testing before immunosuppression.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Injecting drug use",
+   "ddx": "HIV infection, Hepatitis C",
+   "clue": "Offer confidential, consent-based testing and linkage to care.",
+   "kind": "age-sex"
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Have you noticed blood in your stool or a persistent change in bowel habit?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Colorectal cancer",
+      "why": "Bleeding or a new bowel change warrants diagnostic assessment; screening FOBT is not a substitute."
+     }
+    ]
+   },
+   {
+    "q": "Do you have a persistent cough, blood in sputum or drenching night sweats?",
+    "answers": [
+     {
+      "answer": "Cough or haemoptysis",
+      "pointsTo": "Lung cancer",
+      "why": "Prompt chest imaging is indicated; haemoptysis requires urgent assessment."
+     },
+     {
+      "answer": "Night sweats with TB exposure",
+      "pointsTo": "Tuberculosis",
+      "why": "Pulmonary symptoms and exposure warrant infection-control precautions and urgent assessment."
+     },
+     {
+      "answer": "Night sweats with persistent enlarged nodes",
+      "pointsTo": "Lymphoma",
+      "why": "Persistent lymphadenopathy with systemic symptoms warrants urgent assessment."
+     }
+    ]
+   },
+   {
+    "q": "Are you thirsty and passing more urine, or feeling shaky and heat intolerant?",
+    "answers": [
+     {
+      "answer": "Thirst and polyuria",
+      "pointsTo": "Diabetes mellitus",
+      "why": "Check glucose promptly; assess ketones if acutely unwell."
+     },
+     {
+      "answer": "Heat intolerance, tremor and palpitations",
+      "pointsTo": "Hyperthyroidism",
+      "why": "Check TSH and thyroid hormones."
+     }
+    ]
+   },
+   {
+    "q": "Has eating changed because of low mood, difficulty managing meals, or concern about body shape?",
+    "answers": [
+     {
+      "answer": "Loss of pleasure and low mood",
+      "pointsTo": "Depression",
+      "why": "Assess depressive symptoms and suicide risk alongside physical causes."
+     },
+     {
+      "answer": "Progressive memory or functional problems",
+      "pointsTo": "Dementia",
+      "why": "Assess cognition, ability to prepare meals and supports."
+     },
+     {
+      "answer": "Restriction driven by fear of weight gain",
+      "pointsTo": "Eating disorder",
+      "why": "Assess medical stability, eating behaviours and need for urgent care."
+     }
+    ]
+   },
+   {
+    "q": "Have you noticed blood in your urine, urinary obstruction, or new bone pain?",
+    "answers": [
+     {
+      "answer": "Visible blood in urine",
+      "pointsTo": "Renal malignancy",
+      "why": "Requires prompt investigation and urology assessment."
+     },
+     {
+      "answer": "Persistent urinary symptoms or bone pain",
+      "pointsTo": "Prostate malignancy",
+      "why": "Assess symptoms and examine; discuss appropriate testing and referral."
+     }
+    ]
+   },
+   {
+    "q": "Has breathlessness, swelling or kidney disease worsened as your weight has fallen?",
+    "answers": [
+     {
+      "answer": "Breathlessness with cough and smoking exposure",
+      "pointsTo": "COPD cachexia",
+      "why": "Assess airflow limitation, disease severity and nutrition."
+     },
+     {
+      "answer": "Orthopnoea, oedema or known heart failure",
+      "pointsTo": "Chronic heart failure",
+      "why": "Assess congestion and cardiac function; fluid changes can obscure tissue loss."
+     },
+     {
+      "answer": "Known kidney disease, nausea or reduced appetite",
+      "pointsTo": "Chronic kidney disease",
+      "why": "Check renal function and complications and review medicines."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Amount and course",
+    "q": "What was your usual weight, what is it now, and over what period did it change? Are earlier measurements available?",
+    "why": "Confirms the amount and trajectory of loss."
+   },
+   {
+    "area": "Intent and intake",
+    "q": "Were you trying to lose weight? What do you usually eat and drink in a day, and has your appetite changed?",
+    "why": "Distinguishes reduced intake from loss despite preserved intake."
+   },
+   {
+    "area": "Swallowing and upper GI",
+    "q": "Is food sticking or painful to swallow? Do you have early fullness, vomiting, persistent indigestion or black stools?",
+    "why": "Identifies upper GI obstruction, bleeding or malignancy clues."
+   },
+   {
+    "area": "Bowel symptoms",
+    "q": "Have your bowel habits changed, or have you noticed blood, persistent diarrhoea, greasy floating stools or abdominal pain?",
+    "why": "Directs assessment for colorectal disease and malabsorption."
+   },
+   {
+    "area": "Respiratory and systemic",
+    "q": "Have you had a persistent cough, breathlessness, blood in sputum, fever, drenching night sweats or new lumps?",
+    "why": "Identifies lung cancer, tuberculosis or lymphoma clues."
+   },
+   {
+    "area": "Endocrine",
+    "q": "Are you more thirsty or passing more urine? Do you have heat intolerance, tremor, palpitations or increased appetite?",
+    "why": "Looks for diabetes and thyrotoxicosis."
+   },
+   {
+    "area": "Adrenal symptoms",
+    "q": "Have you had dizziness on standing, salt craving, nausea, unusual skin darkening or worsening weakness?",
+    "why": "Identifies possible adrenal insufficiency."
+   },
+   {
+    "area": "Urinary and other localising symptoms",
+    "q": "Have you noticed blood in urine, urinary difficulty, persistent bone pain, a breast change or unexplained vaginal bleeding?",
+    "why": "Directs examination and investigation of localising symptoms."
+   },
+   {
+    "area": "Mood and safety",
+    "q": "Have you felt persistently low or lost interest in activities? Have you had thoughts of harming yourself?",
+    "why": "Assesses depression and immediate safety."
+   },
+   {
+    "area": "Eating behaviours",
+    "q": "Have you been restricting food, vomiting, using laxatives or exercising to change your weight? How do you feel about your body?",
+    "why": "Identifies eating-disorder behaviours and medical risks."
+   },
+   {
+    "area": "Medicines and substances",
+    "q": "What prescribed medicines, supplements, alcohol, tobacco or other drugs do you use? Did appetite loss begin after a change?",
+    "why": "Identifies medication effects and relevant exposures."
+   },
+   {
+    "area": "Infection and travel",
+    "q": "Have you had TB contact, lived or travelled overseas, or had relevant sexual or injecting exposures?",
+    "why": "Guides targeted TB, HIV, hepatitis and parasite testing."
+   },
+   {
+    "area": "Function and access",
+    "q": "Can you shop, afford food, cook, chew and swallow comfortably? Do memory problems or isolation affect meals?",
+    "why": "Identifies modifiable barriers to intake."
+   },
+   {
+    "area": "Background and impact",
+    "q": "What illnesses, cancer history or family history do you have, and how has the weight loss affected strength and daily activities?",
+    "why": "Establishes risk, frailty and urgency."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Serial measured weight",
+    "why": "Confirm involuntary loss and its trajectory.",
+    "positive": "Documented fall from a reliable previous weight; more than 5% over 6–12 months is clinically significant.",
+    "changes": "Persistent or rapid loss prompts escalation even if initial tests are normal."
+   },
+   {
+    "test": "FBC and iron studies",
+    "why": "Look for anaemia, iron deficiency or abnormal blood counts.",
+    "positive": "Low haemoglobin with low ferritin indicates iron deficiency.",
+    "changes": "Investigate the cause of iron deficiency, including GI assessment when appropriate."
+   },
+   {
+    "test": "Electrolytes, renal function, liver tests and calcium",
+    "why": "Assess organ dysfunction and metabolic causes.",
+    "positive": "Raised calcium, impaired renal function or abnormal liver tests.",
+    "changes": "Direct further testing and urgency; symptomatic severe hypercalcaemia needs emergency assessment."
+   },
+   {
+    "test": "Glucose or HbA1c",
+    "why": "Assess for diabetes.",
+    "positive": "Elevated glucose or HbA1c in the diagnostic range.",
+    "changes": "If acutely unwell or type 1 diabetes is suspected, check bedside glucose and ketones immediately rather than awaiting HbA1c."
+   },
+   {
+    "test": "TSH and, if abnormal, free T4/T3",
+    "why": "Assess for hyperthyroidism.",
+    "positive": "Suppressed TSH with elevated free T4 and/or T3.",
+    "changes": "Assess severity and arrange treatment and follow-up."
+   },
+   {
+    "test": "ESR or CRP",
+    "why": "Look for an inflammatory signal when interpreting the overall presentation.",
+    "positive": "Raised inflammatory marker.",
+    "changes": "Directs investigation in context; neither a normal nor raised result establishes a diagnosis."
+   },
+   {
+    "test": "Urinalysis",
+    "why": "Assess for haematuria, glycosuria or ketones.",
+    "positive": "Blood, glucose or ketones detected.",
+    "changes": "Confirm and investigate haematuria; glucose with ketones and illness may require ED assessment."
+   },
+   {
+    "test": "Chest X-ray",
+    "why": "Investigate respiratory symptoms or suspicion of lung cancer or pulmonary TB.",
+    "positive": "Mass, infiltrate, cavitation or pleural effusion.",
+    "changes": "Arrange targeted imaging or urgent specialist assessment; a normal X-ray does not exclude cancer or TB."
+   },
+   {
+    "test": "Coeliac serology: total IgA and IgA tissue transglutaminase",
+    "why": "Assess suspected coeliac disease while the patient is eating gluten.",
+    "positive": "Elevated tissue transglutaminase IgA; interpret with total IgA.",
+    "changes": "Arrange gastroenterology assessment and confirmatory testing before starting a gluten-free diet."
+   },
+   {
+    "test": "Targeted HIV, hepatitis and TB testing",
+    "why": "Assess relevant exposures, symptoms or risk.",
+    "positive": "Reactive HIV or hepatitis testing with appropriate confirmation, or TB organism detected on respiratory testing.",
+    "changes": "Arrange confirmatory testing and specialist care; use infection-control precautions for suspected pulmonary TB."
+   },
+   {
+    "test": "Symptom-directed endoscopy or CT",
+    "why": "Investigate localising symptoms, abnormal findings or persistent high suspicion.",
+    "positive": "Suspicious lesion on imaging or endoscopy, confirmed where possible by biopsy.",
+    "changes": "Expedite relevant specialist referral; avoid using screening FOBT to defer symptomatic assessment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "mustNotMiss",
+    "condition": "Colorectal cancer",
+    "features": "Change in bowel habit, rectal bleeding or iron deficiency anaemia.",
+    "discriminator": "New persistent bowel symptoms or unexplained iron deficiency.",
+    "tests": "FBC, ferritin and diagnostic colonoscopy.",
+    "expected": "Iron deficiency anaemia may be present; colonoscopy may show a lesion confirmed by biopsy.",
+    "management": "Arrange diagnostic assessment and nutritional support; treatment depends on stage.",
+    "disposition": "Urgent gastroenterology or colorectal referral; ED for major bleeding or obstruction."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Lung cancer",
+    "features": "Persistent cough, haemoptysis, chest pain or progressive breathlessness.",
+    "discriminator": "Haemoptysis or a persistent focal chest abnormality, particularly with smoking exposure.",
+    "tests": "Chest X-ray followed by CT chest and tissue sampling when indicated.",
+    "expected": "Suspicious pulmonary mass, nodule or effusion; biopsy may confirm malignancy.",
+    "management": "Expedite diagnostic imaging and respiratory assessment.",
+    "disposition": "Urgent respiratory referral; ED for massive haemoptysis or respiratory compromise."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Lymphoma",
+    "features": "Persistent enlarged nodes, drenching night sweats or fever.",
+    "discriminator": "Persistent or progressive lymphadenopathy with systemic symptoms.",
+    "tests": "FBC and specialist-directed lymph node biopsy.",
+    "expected": "Biopsy demonstrates lymphoma; blood counts may be abnormal.",
+    "management": "Arrange tissue diagnosis and haematology assessment.",
+    "disposition": "Urgent haematology referral; ED for airway compromise or superior vena cava syndrome."
+   },
+   {
+    "tier": "common",
+    "condition": "Depression",
+    "features": "Persistent low mood, anhedonia, reduced appetite and impaired function.",
+    "discriminator": "Loss of interest or pleasure with other depressive symptoms.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Clinical assessment establishes depressive symptoms and their severity.",
+    "management": "Offer psychological treatment and address nutrition; consider mirtazapine 15 mg orally at night when appropriate.",
+    "disposition": "GP review within 1–2 weeks, sooner if risk; emergency mental health assessment for imminent suicide risk."
+   },
+   {
+    "tier": "common",
+    "condition": "Hyperthyroidism",
+    "features": "Heat intolerance, tremor, palpitations and weight loss despite appetite.",
+    "discriminator": "Suppressed TSH with elevated thyroid hormones.",
+    "tests": "TSH, free T4 and, when indicated, free T3.",
+    "expected": "Low TSH with high free T4 and/or T3.",
+    "management": "Consider propranolol 10–40 mg orally three times daily for symptoms if appropriate; arrange definitive treatment.",
+    "disposition": "Prompt GP review and endocrinology advice; ED if severely unwell, febrile or with marked tachycardia."
+   },
+   {
+    "tier": "common",
+    "condition": "Diabetes mellitus",
+    "features": "Polyuria, polydipsia and weight loss, sometimes with increased appetite.",
+    "discriminator": "Hyperglycaemia with osmotic symptoms; ketones raise concern for insulin deficiency.",
+    "tests": "Blood glucose, HbA1c and ketones if unwell or type 1 diabetes is suspected.",
+    "expected": "Elevated blood glucose; ketones may be present in insulin deficiency.",
+    "management": "If appropriate for confirmed type 2 diabetes, start metformin 500 mg orally daily with food; suspected type 1 diabetes requires urgent insulin-based care.",
+    "disposition": "Same-day assessment for suspected type 1 diabetes; ED for ketones with illness, vomiting or dehydration. Otherwise review within 1–2 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Coeliac disease",
+    "features": "Chronic diarrhoea, bloating, iron deficiency or weight loss.",
+    "discriminator": "Positive coeliac serology while consuming gluten.",
+    "tests": "Total IgA and tissue transglutaminase IgA; specialist-directed duodenal biopsy.",
+    "expected": "Elevated tissue transglutaminase IgA and compatible duodenal histology.",
+    "management": "Continue gluten until diagnostic testing is complete; then institute a gluten-free diet with dietitian support if confirmed.",
+    "disposition": "Gastroenterology referral for confirmation; GP review of results within 1–2 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Chronic pancreatitis",
+    "features": "Recurrent upper abdominal pain and greasy, difficult-to-flush stools.",
+    "discriminator": "Steatorrhoea with evidence of pancreatic exocrine insufficiency.",
+    "tests": "Faecal elastase and pancreatic imaging.",
+    "expected": "Low faecal elastase and/or pancreatic structural changes.",
+    "management": "Arrange pancreatic enzyme replacement and dietitian support; address alcohol and smoking where relevant.",
+    "disposition": "Gastroenterology referral; GP review within 1–2 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Tuberculosis",
+    "features": "Persistent cough, fever, night sweats and weight loss after relevant exposure.",
+    "discriminator": "TB exposure or residence in a higher-incidence setting with compatible respiratory symptoms.",
+    "tests": "Chest X-ray and sputum testing for mycobacteria, including molecular testing and culture.",
+    "expected": "Compatible chest changes and detection of Mycobacterium tuberculosis in sputum.",
+    "management": "Use airborne precautions for suspected infectious pulmonary TB and arrange specialist-directed multidrug treatment.",
+    "disposition": "Urgent same-day discussion with the local TB service; ED if severely unwell."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "HIV infection",
+    "features": "Weight loss with persistent fever, diarrhoea or opportunistic infection.",
+    "discriminator": "Relevant sexual or injecting exposure, or an HIV-associated illness.",
+    "tests": "HIV antigen/antibody test with confirmatory testing.",
+    "expected": "Reactive screening test confirmed as HIV infection.",
+    "management": "Arrange prompt HIV specialist care and antiretroviral treatment.",
+    "disposition": "Prompt specialist referral; ED for severe opportunistic illness or acute deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Addison's disease",
+    "features": "Fatigue, postural dizziness, nausea, salt craving and hyperpigmentation.",
+    "discriminator": "Postural hypotension with hyperpigmentation or unexplained hyponatraemia.",
+    "tests": "Electrolytes, morning cortisol and ACTH; specialist-directed stimulation testing.",
+    "expected": "Low cortisol with raised ACTH; sodium may be low and potassium high.",
+    "management": "Suspected adrenal crisis requires immediate emergency treatment; do not delay corticosteroids for testing in an unstable patient.",
+    "disposition": "ED immediately if hypotensive, vomiting or acutely unwell; urgent endocrinology assessment if stable."
+   },
+   {
+    "tier": "rare",
+    "condition": "Phaeochromocytoma",
+    "features": "Episodic headache, sweating and palpitations.",
+    "discriminator": "Paroxysmal symptoms with elevated blood pressure.",
+    "tests": "Plasma free metanephrines or urinary fractionated metanephrines.",
+    "expected": "Elevated metanephrines, interpreted with appropriate sampling and medications.",
+    "management": "Arrange specialist assessment; treatment planning includes alpha blockade before surgery.",
+    "disposition": "Prompt endocrinology referral; ED for severe hypertension with acute symptoms."
+   },
+   {
+    "tier": "rare",
+    "condition": "Strongyloidiasis",
+    "features": "Abdominal symptoms, intermittent diarrhoea or eosinophilia after exposure in an endemic area.",
+    "discriminator": "Past residence or travel in an endemic setting, particularly before immunosuppression.",
+    "tests": "Strongyloides serology and stool testing when indicated.",
+    "expected": "Positive serology or larvae detected in stool.",
+    "management": "Arrange antiparasitic treatment with specialist advice, particularly before corticosteroids or other immunosuppression.",
+    "disposition": "Infectious diseases referral; urgent assessment if immunosuppressed or systemically unwell."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medication-related reduced intake",
+    "features": "Nausea, altered taste or appetite loss after starting or increasing a medicine.",
+    "discriminator": "A plausible temporal relationship with the medicine and improvement after a supervised change.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Symptoms improve after the suspected medicine is adjusted or stopped.",
+    "management": "Review all medicines and adjust the suspected agent safely; do not stop essential treatment without a plan.",
+    "disposition": "GP review of intake, symptoms and weight within 1–2 weeks."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Eating disorder",
+    "features": "Restrictive intake, fear of weight gain, purging or excessive exercise.",
+    "discriminator": "Weight-control behaviours or body-image concerns despite medical consequences.",
+    "tests": "Clinical assessment, observations, electrolytes and ECG when indicated.",
+    "expected": "Restrictive or compensatory behaviours; bradycardia, electrolyte abnormalities or ECG changes may be present.",
+    "management": "Arrange eating-disorder-informed nutritional and psychological care; assess medical stability and refeeding risk.",
+    "disposition": "Urgent specialist assessment if unstable; ED for syncope, severe bradycardia, significant electrolyte disturbance or inability to maintain intake."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "propranolol",
+    "dose": "10–40 mg",
+    "route": "oral",
+    "frequency": "three times daily",
+    "duration": "Until symptoms are controlled and definitive thyroid treatment is established",
+    "adverse": "Bradycardia, hypotension, bronchospasm",
+    "contraindications": "Asthma, significant bradycardia or second- or third-degree heart block",
+    "monitoring": "Heart rate, blood pressure and thyroid function",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "metformin",
+    "dose": "500 mg",
+    "route": "oral with food",
+    "frequency": "once daily initially",
+    "duration": "Ongoing if tolerated and appropriate; titrate to response",
+    "adverse": "Nausea, diarrhoea, vitamin B12 deficiency; rare lactic acidosis",
+    "contraindications": "eGFR below 30 mL/min/1.73 m² or metabolic acidosis",
+    "monitoring": "Renal function, glycaemia and vitamin B12 when indicated",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "mirtazapine",
+    "dose": "15 mg",
+    "route": "oral",
+    "frequency": "at night initially",
+    "duration": "Individualise and review response",
+    "adverse": "Sedation, increased appetite, weight gain",
+    "contraindications": "Concurrent monoamine oxidase inhibitor use",
+    "monitoring": "Mood, suicide risk, sedation and weight",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 or attend ED for collapse, severe dehydration, confusion, major GI bleeding, massive haemoptysis or severe breathing difficulty.",
+    "Attend ED for suspected adrenal crisis, or for hyperglycaemia with vomiting, dehydration or ketones.",
+    "Seek emergency mental health help for imminent self-harm risk."
+   ],
+   "amber": [
+    "Contact the GP promptly for new blood in stool or urine, difficulty swallowing, a new lump, persistent fever or drenching night sweats.",
+    "Arrange earlier review if weight continues to fall, intake is deteriorating or new symptoms develop."
+   ],
+   "green": [
+    "Review initial results with the GP within 1–2 weeks and agree who will follow up outstanding tests.",
+    "Record weight consistently; if no cause is found and the patient is stable, arrange monthly weight reviews for 3–6 months.",
+    "Use food-first nutritional support and dietitian input as needed."
+   ]
+  },
+  "pearls": [
+   "A normal initial test panel does not exclude cancer or other serious disease; escalate for persistent loss or localising symptoms.",
+   "Screening FOBT is not a substitute for diagnostic investigation of symptomatic bleeding or bowel change.",
+   "Assess loss of muscle and functional capacity as well as weight; fluid retention can mask weight loss.",
+   "Other existing differentials remain relevant: COPD cachexia, chronic heart or kidney disease, dementia or Parkinson's disease, hepatitis C, hyperparathyroidism, alcohol use disorder, and renal or prostate malignancy. Investigate according to clues.",
+   "National Bowel Cancer Screening Program eligibility is age 45–74; screening recommendations do not replace investigation of symptoms."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Diabetes mellitus, Coeliac disease",
+    "clue": "Plot serial weight and height; check glucose and ketones promptly if polyuria, thirst or illness."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Eating disorder, Diabetes mellitus, Coeliac disease",
+    "clue": "Offer confidential assessment of restriction and compensatory behaviours; assess medical stability."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Colorectal cancer, Lung cancer, Depression, Medication-related reduced intake, Dementia",
+    "clue": "Review measured weight, medicines, cognition, dentition and ability to obtain and prepare food."
+   },
+   {
+    "variant": "Migrant or refugee from a TB-endemic setting",
+    "ddx": "Tuberculosis, Strongyloidiasis",
+    "clue": "Ask about past residence and exposure; consider TB testing and Strongyloides testing before immunosuppression."
+   },
+   {
+    "variant": "Injecting drug use",
+    "ddx": "HIV infection, Hepatitis C",
+    "clue": "Offer confidential, consent-based testing and linkage to care."
+   }
+  ]
+ }
 }

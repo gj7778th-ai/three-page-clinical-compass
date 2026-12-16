@@ -382,6 +382,22 @@
   {
    "group": "Aboriginal and Torres Strait Islander people",
    "advice": "Offer culturally safe, strengths-based care and access to Aboriginal community-controlled health and alcohol and drug services where available."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter rather than relying on family members, and explain confidentiality. Ask sensitively about alcohol use, settlement stress and barriers to accessing care without making assumptions about cultural practices."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider local availability of withdrawal monitoring, alcohol and drug services and transport before recommending a withdrawal setting. Arrange telehealth or outreach support where appropriate, with a clear plan for emergency transfer if severe withdrawal develops."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and offer supported decision-making while assessing the person's own capacity and preferences. Consider how alcohol affects their disability, medicines and daily supports, and discuss involvement of carers only with consent where possible."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Provide affirming, confidential care and ask about the person's chosen supports. Explore experiences of discrimination and mental health concerns without assuming these explain their alcohol use."
   }
  ],
  "patientEducation": [
@@ -688,6 +704,382 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy or postpartum",
+   "ddx": "Alcohol use disorder, including alcohol dependence",
+   "clue": "Ask about pregnancy sensitively; arrange obstetric and addiction assessment if dependent, rather than advising unsupported abrupt cessation.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Head injury or intracranial bleeding, Wernicke encephalopathy",
+   "clue": "Assess falls, cognition, nutrition and medicines; do not attribute persistent confusion to intoxication.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Risky or harmful alcohol use without dependence, Mixed alcohol and sedative overdose",
+   "clue": "Ask privately about binge drinking, other substances and safeguarding; involve youth alcohol and drug services when appropriate.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Do you need a drink in the morning, or get shakes when alcohol wears off?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Alcohol use disorder, including dependence",
+      "why": "Withdrawal relief drinking suggests dependence; assess withdrawal risk before cessation."
+     }
+    ]
+   },
+   {
+    "q": "Have you had a seizure, hallucinations or severe confusion when cutting down?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Severe alcohol withdrawal",
+      "why": "Previous complicated withdrawal increases the risk of recurrence."
+     }
+    ]
+   },
+   {
+    "q": "Were low mood or anxiety present before heavy drinking or during sustained abstinence?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Primary depression",
+      "why": "Symptoms outside intoxication and withdrawal warrant assessment for an independent disorder."
+     }
+    ]
+   },
+   {
+    "q": "Have you recently used opioids, sleeping tablets or other sedatives as well as alcohol?",
+    "answers": [
+     {
+      "answer": "Yes, and I am unusually sleepy or breathing slowly",
+      "pointsTo": "Mixed alcohol and sedative overdose",
+      "why": "Combined depressants can cause fatal respiratory depression."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "AUDIT-C followed by full AUDIT when indicated",
+    "why": "Structure assessment of consumption and alcohol-related harm.",
+    "positive": "A positive screen or elevated full AUDIT score suggests increasing risk; neither establishes dependence alone.",
+    "changes": "Prompt clinical assessment of dependence, harm and withdrawal risk."
+   },
+   {
+    "test": "FBC, electrolytes, renal function and liver tests",
+    "why": "Assess complications and suitability of treatment when clinically indicated.",
+    "positive": "Macrocytosis, thrombocytopenia, electrolyte abnormalities or abnormal liver tests may indicate harm but are not specific.",
+    "changes": "Investigate abnormalities and adjust treatment; normal results do not exclude harm."
+   },
+   {
+    "test": "Magnesium, phosphate and glucose",
+    "why": "Assess nutritional and metabolic complications in heavy use or poor intake.",
+    "positive": "Low magnesium, phosphate or glucose.",
+    "changes": "Correct abnormalities according to severity and arrange urgent care when necessary."
+   },
+   {
+    "test": "Pregnancy test with consent",
+    "why": "Guide reproductive care and withdrawal planning when pregnancy is possible.",
+    "positive": "Positive urine or serum pregnancy test.",
+    "changes": "Arrange obstetric and addiction assessment; avoid unsupported abrupt withdrawal."
+   },
+   {
+    "test": "Liver fibrosis assessment",
+    "why": "Assess suspected alcohol-associated liver disease.",
+    "positive": "An elevated FIB-4 or increased liver stiffness may indicate fibrosis.",
+    "changes": "Follow the local fibrosis pathway and refer when indicated; FIB-4 is less reliable in acute illness and younger adults."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Risky or harmful alcohol use without dependence",
+    "features": "Consumption or alcohol-related harm causes concern without established dependence.",
+    "discriminator": "No clear withdrawal, impaired control or other dependence features on assessment.",
+    "tests": "AUDIT and clinical assessment.",
+    "expected": "Elevated AUDIT score or identified alcohol-related harm; the score alone does not diagnose dependence.",
+    "management": "Offer motivational interviewing, personalised feedback and a negotiated reduction or abstinence goal.",
+    "disposition": "GP review within 1 week; reassess progress over 2–4 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Alcohol use disorder, including alcohol dependence",
+    "features": "Impaired control, craving, continued drinking despite harm, tolerance or withdrawal.",
+    "discriminator": "Morning drinking to relieve withdrawal or repeated unsuccessful attempts to cut down.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Dependence features on clinical assessment; AUDIT supports but does not establish diagnosis.",
+    "management": "Assess withdrawal risk before cessation; offer psychosocial support and, when appropriate, acamprosate 666 mg orally three times daily or naltrexone 50 mg orally daily.",
+    "disposition": "GP review within 1 week; refer to an alcohol and drug service for complicated withdrawal risk or complex needs."
+   },
+   {
+    "tier": "common",
+    "condition": "Uncomplicated alcohol withdrawal",
+    "features": "Tremor, sweating, anxiety and nausea after reducing or stopping sustained heavy drinking.",
+    "discriminator": "Symptoms follow reduction in alcohol and may improve after drinking.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Withdrawal symptoms and signs on repeated clinical assessment.",
+    "management": "Use a supervised local withdrawal protocol; diazepam dosing is individualised. Give thiamine 100 mg orally three times daily for 3–5 days, then 100 mg daily while nutritional risk persists.",
+    "disposition": "Outpatient withdrawal only if assessed as safe, with a sober support person and at least daily review; escalate if worsening."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Alcohol-associated liver disease",
+    "features": "Heavy alcohol exposure with possible jaundice, ascites or signs of chronic liver disease.",
+    "discriminator": "Ascites, asterixis or jaundice suggests advanced disease rather than uncomplicated alcohol use.",
+    "tests": "Liver tests, albumin, INR, FBC and fibrosis assessment when indicated.",
+    "expected": "Possible raised bilirubin or liver enzymes, low platelets, impaired synthetic function or increased liver stiffness; normal liver tests do not exclude advanced disease.",
+    "management": "Support alcohol abstinence with a safe withdrawal plan and nutritional care; assess fibrosis and complications.",
+    "disposition": "Arrange GP review of results and hepatology referral for suspected advanced disease; ED for new confusion, gastrointestinal bleeding or acute decompensation."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Alcohol-associated pancreatitis",
+    "features": "Persistent severe upper abdominal pain, often radiating to the back, with vomiting.",
+    "discriminator": "Severe epigastric pain and vomiting after heavy alcohol use.",
+    "tests": "Serum lipase; imaging in hospital when indicated.",
+    "expected": "Elevated lipase consistent with acute pancreatitis.",
+    "management": "Urgent hospital assessment, analgesia and fluid management; address alcohol use after stabilisation.",
+    "disposition": "ED immediately."
+   },
+   {
+    "tier": "rare",
+    "condition": "Alcohol-induced psychotic disorder",
+    "features": "Hallucinations, often auditory, associated with heavy alcohol use.",
+    "discriminator": "Hallucinations may occur with relatively clear consciousness; assess carefully for delirium and other causes.",
+    "tests": "Clinical assessment of mental state and alcohol exposure.",
+    "expected": "Hallucinations temporally associated with alcohol use after assessment of alternative causes.",
+    "management": "Maintain a safe environment and arrange urgent psychiatric and alcohol and drug assessment; medication is specialist-guided.",
+    "disposition": "Same-day ED assessment for new hallucinations, impaired safety or diagnostic uncertainty."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Severe alcohol withdrawal or delirium tremens",
+    "features": "Agitation, autonomic instability, seizures or fluctuating confusion after reduction in alcohol.",
+    "discriminator": "A prior withdrawal seizure or delirium and current confusion or seizure indicate high risk.",
+    "tests": "Clinical diagnosis – do not delay emergency treatment for investigations.",
+    "expected": "Severe withdrawal signs, seizure or delirium on clinical assessment.",
+    "management": "Arrange emergency transfer; hospital-administered diazepam and thiamine according to the monitored local protocol.",
+    "disposition": "Call 000 for seizure, severe confusion or agitation with hallucinations."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Wernicke encephalopathy",
+    "features": "Confusion, gait disturbance or abnormal eye movements in a person at nutritional risk.",
+    "discriminator": "Any one suggestive neurological feature may be present; the full triad is often absent.",
+    "tests": "Clinical diagnosis – do not wait for confirmatory investigations.",
+    "expected": "Compatible neurological signs and nutritional risk; a normal scan does not exclude the diagnosis.",
+    "management": "Give parenteral thiamine promptly according to the local emergency protocol; a commonly used initial regimen is 500 mg IV three times daily. Do not delay urgent glucose for hypoglycaemia.",
+    "disposition": "Emergency transfer to ED immediately."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Mixed alcohol and sedative overdose",
+    "features": "Reduced consciousness or slow breathing after alcohol with opioids, benzodiazepines or other sedatives.",
+    "discriminator": "Sedative co-exposure with respiratory depression or inability to protect the airway.",
+    "tests": "Clinical assessment of airway, breathing and consciousness.",
+    "expected": "Reduced respiratory rate, impaired consciousness or hypoxia.",
+    "management": "Call 000, support airway and breathing, and administer naloxone if opioid overdose is suspected and it is available.",
+    "disposition": "Emergency ambulance and ED assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypoglycaemia",
+    "features": "Sweating, confusion, collapse or seizure that may be mistaken for intoxication.",
+    "discriminator": "Low bedside glucose identifies a treatable cause of altered behaviour.",
+    "tests": "Immediate capillary blood glucose.",
+    "expected": "Low blood glucose.",
+    "management": "Give glucose promptly using a route appropriate to consciousness and swallowing; do not delay for thiamine.",
+    "disposition": "Call 000 for collapse, seizure, impaired consciousness or inability to take oral glucose."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Head injury or intracranial bleeding",
+    "features": "Fall or head strike followed by headache, vomiting, confusion or reduced consciousness.",
+    "discriminator": "Focal neurological signs or persistent deterioration should not be attributed to alcohol.",
+    "tests": "Urgent neurological assessment and CT head when indicated.",
+    "expected": "CT may show intracranial bleeding; clinical deterioration may precede imaging.",
+    "management": "Protect the airway and arrange urgent assessment; do not leave the person alone.",
+    "disposition": "ED immediately; call 000 for reduced consciousness, focal deficit or deterioration."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Primary depression",
+    "features": "Persistent low mood or loss of interest with functional impairment.",
+    "discriminator": "Symptoms predate heavy drinking or persist during sustained abstinence.",
+    "tests": "Clinical mental health and suicide risk assessment.",
+    "expected": "Depressive symptoms and impairment outside intoxication or withdrawal.",
+    "management": "Offer psychological treatment and a shared mental health plan; assess suicide risk directly.",
+    "disposition": "GP review within 1 week or sooner according to risk; immediate ED or 000 if the person cannot stay safe."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Thiamine",
+    "dose": "100 mg three times daily for 3–5 days, then 100 mg daily while nutritional risk persists",
+    "route": "Oral",
+    "frequency": "Three times daily initially, then daily",
+    "duration": "While nutritional risk persists",
+    "adverse": "Usually well tolerated.",
+    "contraindications": "Known serious hypersensitivity.",
+    "monitoring": "Nutrition, neurological symptoms and electrolytes including magnesium.",
+    "source": "Australian Government Guidelines for the Treatment of Alcohol Problems; local protocol"
+   },
+   {
+    "drug": "Diazepam",
+    "dose": "Individualised under a supervised withdrawal protocol",
+    "route": "Oral",
+    "frequency": "According to protocol and repeated assessment",
+    "duration": "According to withdrawal severity and local protocol",
+    "adverse": "Sedation, falls and respiratory depression.",
+    "contraindications": "Severe respiratory compromise, significant intoxication or inability to monitor; caution in liver impairment.",
+    "monitoring": "Withdrawal severity, sedation, respiratory rate and observations.",
+    "source": "NSW Health Drug and Alcohol Withdrawal Clinical Practice Guidelines"
+   },
+   {
+    "drug": "Acamprosate",
+    "dose": "666 mg",
+    "route": "Oral",
+    "frequency": "Three times daily",
+    "duration": "Individualise and review",
+    "adverse": "Diarrhoea, nausea and abdominal discomfort.",
+    "contraindications": "Severe renal impairment; check current product information. Weight and renal function may affect dosing.",
+    "monitoring": "Renal function before treatment, adherence, mood and drinking outcomes.",
+    "source": "Australian Medicines Handbook; current product information"
+   },
+   {
+    "drug": "Naltrexone",
+    "dose": "25 mg initially, increasing to 50 mg if tolerated",
+    "route": "Oral",
+    "frequency": "Daily",
+    "duration": "Individualise and review",
+    "adverse": "Nausea, headache, abdominal pain and fatigue.",
+    "contraindications": "Current opioid use, opioid dependence or acute opioid withdrawal; seek specialist assessment for acute hepatitis or severe hepatic impairment.",
+    "monitoring": "Opioid exposure, liver function, mood, adherence and response.",
+    "source": "Australian Medicines Handbook; current product information"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for seizure, severe confusion, collapse, slow breathing or inability to wake the person.",
+    "Attend ED immediately for vomiting blood, severe abdominal pain, new unsteady walking or double vision.",
+    "Call 000 or attend ED immediately if suicidal intent is immediate or the person cannot stay safe."
+   ],
+   "amber": [
+    "Contact the GP or withdrawal service the same day for increasing tremor, sweating, vomiting or anxiety.",
+    "Seek immediate reassessment if sober support falls through or the withdrawal plan cannot be followed."
+   ],
+   "green": [
+    "Keep the agreed review and record consumption if helpful.",
+    "If withdrawal symptoms or dependence are possible, seek a withdrawal plan before stopping suddenly."
+   ]
+  },
+  "pearls": [
+   "One Australian standard drink contains 10 g of alcohol.",
+   "Withdrawal can begin while blood alcohol remains measurable.",
+   "Normal blood tests do not exclude alcohol-related harm.",
+   "A return to drinking is a reason to adjust support, not stop care."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy or postpartum",
+    "ddx": "Alcohol use disorder, including alcohol dependence",
+    "clue": "Ask about pregnancy sensitively; arrange obstetric and addiction assessment if dependent, rather than advising unsupported abrupt cessation."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Head injury or intracranial bleeding, Wernicke encephalopathy",
+    "clue": "Assess falls, cognition, nutrition and medicines; do not attribute persistent confusion to intoxication."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Risky or harmful alcohol use without dependence, Mixed alcohol and sedative overdose",
+    "clue": "Ask privately about binge drinking, other substances and safeguarding; involve youth alcohol and drug services when appropriate."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Patient priorities",
+    "q": "What made you concerned about your drinking, and what would you most like help with?",
+    "why": "Establishes the patient's goals without stigma."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did your drinking change, and has the amount increased or decreased over time?",
+    "why": "Establishes the pattern and progression."
+   },
+   {
+    "area": "Quantity and frequency",
+    "q": "What do you drink, in what container size and alcohol percentage, on a typical and heaviest day each week?",
+    "why": "Allows calculation of Australian standard drinks."
+   },
+   {
+    "area": "Last drink and withdrawal",
+    "q": "When was your last drink, and do you get shakes, sweating, nausea or anxiety when alcohol wears off?",
+    "why": "Identifies possible current withdrawal."
+   },
+   {
+    "area": "Dependence",
+    "q": "Do you need a morning drink, drink more than intended or find it hard to stop once you start?",
+    "why": "Assesses withdrawal relief and impaired control."
+   },
+   {
+    "area": "Previous withdrawal",
+    "q": "Have you had seizures, hallucinations, severe confusion or hospital treatment when cutting down?",
+    "why": "Identifies risk of complicated withdrawal."
+   },
+   {
+    "area": "Triggers and attempts",
+    "q": "What situations trigger drinking, and what has helped or made previous attempts to cut down difficult?",
+    "why": "Supports an individualised plan."
+   },
+   {
+    "area": "Other substances",
+    "q": "Do you use prescribed or non-prescribed sleeping tablets, benzodiazepines, opioids or other drugs, and when were they last taken?",
+    "why": "Identifies mixed overdose and withdrawal risks."
+   },
+   {
+    "area": "Mental health",
+    "q": "Have low mood, anxiety, poor sleep or trauma symptoms occurred before heavy drinking or during sustained abstinence?",
+    "why": "Assesses possible coexisting mental illness."
+   },
+   {
+    "area": "Immediate safety",
+    "q": "Have you had thoughts of harming yourself, or do you feel unsafe at home or in a relationship?",
+    "why": "Identifies immediate suicide and interpersonal safety risks."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Have you had blackouts, falls, head injuries, confusion, unsteady walking, double vision or numbness?",
+    "why": "Screens for injury and neurological complications."
+   },
+   {
+    "area": "Physical complications and nutrition",
+    "q": "Have you had poor appetite, vomiting, severe abdominal pain, jaundice, abdominal swelling, vomiting blood or black stools?",
+    "why": "Identifies malnutrition and urgent gastrointestinal or liver complications."
+   },
+   {
+    "area": "Impact and supports",
+    "q": "How has drinking affected work, relationships, finances, driving or caring responsibilities, and is a sober support person available?",
+    "why": "Assesses harm and whether outpatient withdrawal could be safe."
+   },
+   {
+    "area": "Reproductive health",
+    "q": "Is pregnancy possible, or are you pregnant, planning pregnancy or breastfeeding?",
+    "why": "Guides testing, reproductive care and withdrawal setting."
+   }
+  ]
+ }
 }

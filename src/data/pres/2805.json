@@ -402,6 +402,38 @@
   {
    "group": "Post-Curettage or Abortion (Asherman Syndrome)",
    "advice": "Suspect when amenorrhoea follows D&C, uterine evacuation, or severe endometritis. Patient fails to bleed following progestogen challenge and combined oestrogen-progestogen challenge; requires hysteroscopic adhesiolysis."
+  },
+  {
+   "group": "Children",
+   "advice": "Amenorrhoea before puberty is normal. Assess for delayed puberty if breast development has not begun by age 13, or if menarche has not occurred by age 15."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Exclude pregnancy in anyone with pregnancy potential, even if using contraception; pelvic pain or bleeding with possible pregnancy requires urgent assessment for ectopic pregnancy. Breastfeeding can suppress periods, but ovulation may return before the first period, so discuss contraception."
+  },
+  {
+   "group": "Older adults",
+   "advice": "For people aged 45 or older, menopause is usually diagnosed clinically after 12 months without periods, provided there is no other explanation. Bleeding after menopause requires prompt assessment for endometrial pathology."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe, private discussion and ask whether the patient would prefer a female clinician or support from an Aboriginal and Torres Strait Islander health worker. Where available, offer care through an Aboriginal Community Controlled Health Service."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter rather than relying on family members, particularly when discussing sexual and reproductive history. Ask sensitively about recent migration, stress, nutrition and access to previous medical records."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange locally accessible pregnancy testing and initial investigations, and use telehealth or visiting services when specialist assessment is needed. Provide a clear plan for urgent local assessment if pregnancy is possible and pelvic pain or bleeding develops."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and seek the patient's own informed consent, allowing extra time or support as needed. Do not assume that pregnancy is impossible or that a pelvic examination is acceptable; explain options and make reasonable adjustments."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient's preferred terms and tailor assessment to their organs, sexual practices and hormone use rather than gender identity alone. Testosterone can stop periods but is not contraception; offer pregnancy testing when pregnancy is possible."
   }
  ],
  "patientEducation": [
@@ -687,5 +719,432 @@
    "ask": "Do you use any pre-workout powders, testosterone, or muscle-building supplements? These suppress ovarian function.",
    "why": "Exogenous androgens directly suppress the hypothalamic-pituitary-ovarian axis and induce severe virilisation."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Adolescent",
+   "ddx": "Müllerian Agenesis (Mayer-Rokitansky-Küster-Hauser / MRKH syndrome), Turner Syndrome (45,X or mosaicism), Androgen Insensitivity Syndrome (46,XY with female external phenotype)",
+   "clue": "In primary amenorrhoea, assess pubertal development and pelvic anatomy; investigate absent breast development by age 13 or absent menarche by age 15.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Pregnancy (intrauterine or ectopic), Pituitary apoplexy, Sheehan syndrome",
+   "clue": "Test for pregnancy when possible; severe postpartum haemorrhage followed by failure to lactate suggests Sheehan syndrome.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Endurance sport or intensive training",
+   "ddx": "Functional Hypothalamic Amenorrhoea (FHA: stress, weight loss, intensive exercise, RED-S)",
+   "clue": "Ask about intake relative to training and stress fractures, regardless of body weight.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Post-menopause",
+   "ddx": "Premature Ovarian Insufficiency (POI) or natural perimenopause/menopause",
+   "clue": "After age 45, menopause is usually a clinical diagnosis; any postmenopausal bleeding needs prompt assessment.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Could you be pregnant, and do you have pelvic pain or bleeding?",
+    "answers": [
+     {
+      "answer": "Pregnancy possible, with pain or bleeding",
+      "pointsTo": "Ectopic pregnancy",
+      "why": "Pregnancy location needs urgent assessment."
+     },
+     {
+      "answer": "Pregnancy possible, without pain or bleeding",
+      "pointsTo": "Intrauterine pregnancy",
+      "why": "Offer pregnancy testing and arrange pregnancy care if positive."
+     }
+    ]
+   },
+   {
+    "q": "Were cycles irregular before they stopped, and have you noticed excess facial hair?",
+    "answers": [
+     {
+      "answer": "Long-standing irregular cycles and progressive excess hair",
+      "pointsTo": "Polycystic ovary syndrome",
+      "why": "Ovulatory dysfunction and hyperandrogenism support the diagnosis after exclusions."
+     }
+    ]
+   },
+   {
+    "q": "Have eating, weight, exercise or stress changed?",
+    "answers": [
+     {
+      "answer": "Restriction, weight loss or increased training",
+      "pointsTo": "Functional hypothalamic amenorrhoea",
+      "why": "Low energy availability can suppress reproductive hormone signalling."
+     }
+    ]
+   },
+   {
+    "q": "Have you had spontaneous milky nipple discharge, headaches or visual changes?",
+    "answers": [
+     {
+      "answer": "Milky discharge",
+      "pointsTo": "Hyperprolactinaemia",
+      "why": "Raised prolactin can suppress ovulation."
+     },
+     {
+      "answer": "Sudden severe headache or visual loss",
+      "pointsTo": "Pituitary apoplexy",
+      "why": "Acute pituitary haemorrhage or infarction requires emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Did periods stop after a uterine procedure?",
+    "answers": [
+     {
+      "answer": "After curettage, with much lighter or absent bleeding",
+      "pointsTo": "Asherman syndrome",
+      "why": "Intrauterine adhesions can follow endometrial injury."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Urine or serum hCG",
+    "why": "First test when pregnancy is biologically possible, including during contraception or breastfeeding.",
+    "positive": "Detectable hCG indicates pregnancy but does not establish its location.",
+    "changes": "Arrange pregnancy care; pain or bleeding requires urgent ectopic assessment. Repeat testing if very early pregnancy remains possible despite a negative result."
+   },
+   {
+    "test": "FSH and oestradiol",
+    "why": "Assess ovarian function after pregnancy is excluded.",
+    "positive": "Elevated FSH with low oestradiol supports ovarian insufficiency; low or inappropriately normal FSH with low oestradiol suggests hypothalamic or pituitary suppression.",
+    "changes": "Investigate the relevant axis; repeat FSH if POI diagnosis is uncertain. Hormonal contraception can obscure results."
+   },
+   {
+    "test": "Prolactin",
+    "why": "Identify prolactin-mediated anovulation.",
+    "positive": "Persistent elevation after repeat sampling, medication review and exclusion of pregnancy and thyroid disease.",
+    "changes": "Consider macroprolactin and endocrinology assessment; pituitary MRI when indicated."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Identify thyroid dysfunction contributing to amenorrhoea.",
+    "positive": "High TSH with low free T4 indicates overt primary hypothyroidism; suppressed TSH with high free T4 indicates overt hyperthyroidism.",
+    "changes": "Treat or refer according to thyroid diagnosis and reassess cycles."
+   },
+   {
+    "test": "Total testosterone and SHBG; consider DHEA-S and morning 17-hydroxyprogesterone",
+    "why": "Assess hyperandrogenism and distinguish common from less common causes.",
+    "positive": "Elevated testosterone supports biochemical hyperandrogenism; markedly elevated androgens or raised 17-hydroxyprogesterone require further assessment.",
+    "changes": "Urgently refer rapidly progressive virilisation; refer for confirmatory adrenal testing if 17-hydroxyprogesterone is elevated."
+   },
+   {
+    "test": "Pelvic ultrasound",
+    "why": "Assess pregnancy location when indicated, pelvic anatomy, obstruction or an ovarian mass.",
+    "positive": "An extrauterine pregnancy, absent uterus, haematometra or ovarian mass directs the diagnosis.",
+    "changes": "Urgent assessment for suspected ectopic pregnancy or mass; gynaecology referral for structural abnormalities. Choose approach with consent."
+   },
+   {
+    "test": "Pituitary MRI and formal visual fields",
+    "why": "Assess suspected pituitary mass, especially with persistent unexplained hyperprolactinaemia or visual symptoms.",
+    "positive": "Pituitary lesion or visual field defect.",
+    "changes": "Expedite endocrinology or neurosurgical assessment; sudden severe headache or visual loss requires ED."
+   },
+   {
+    "test": "Bone mineral density by DXA",
+    "why": "Assess skeletal effects of prolonged hypoestrogenism or nutritional deficiency.",
+    "positive": "Low bone density for age or a fragility fracture indicates increased skeletal concern.",
+    "changes": "Address the cause and consider specialist bone protection and follow-up."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Polycystic Ovary Syndrome (PCOS)",
+    "features": "Long-standing irregular cycles, hirsutism or acne.",
+    "discriminator": "Persistent hyperandrogenism with ovulatory dysfunction, after exclusion of mimics.",
+    "tests": "Pregnancy test, testosterone and SHBG; ultrasound when needed.",
+    "expected": "Negative pregnancy test; biochemical hyperandrogenism may be present, with polycystic ovarian morphology when assessed.",
+    "management": "Discuss metabolic risk and fertility; for endometrial protection consider medroxyprogesterone acetate 10 mg orally daily for 10–14 days every 1–3 months, or a combined oral contraceptive if suitable.",
+    "disposition": "GP review in 2–4 weeks; refer to gynaecology or endocrinology for diagnostic uncertainty, infertility or difficult symptoms."
+   },
+   {
+    "tier": "common",
+    "condition": "Functional Hypothalamic Amenorrhoea (FHA: stress, weight loss, intensive exercise, RED-S)",
+    "features": "Amenorrhoea after dietary restriction, increased training, weight loss or major stress; stress fractures may occur.",
+    "discriminator": "Low energy availability can occur at any body weight.",
+    "tests": "Pregnancy test, FSH, oestradiol, TSH and prolactin; consider DXA after prolonged amenorrhoea.",
+    "expected": "Negative pregnancy test, low oestradiol and low or inappropriately normal FSH after other causes are excluded.",
+    "management": "Restore energy availability, reduce excessive training and involve a dietitian and mental health clinician as needed; consider specialist-led hormone treatment if persistent.",
+    "disposition": "GP review within 2–4 weeks and regularly during recovery; ED for marked bradycardia, hypothermia, collapse or medical instability."
+   },
+   {
+    "tier": "common",
+    "condition": "Contraceptive-induced amenorrhoea",
+    "features": "Bleeding becomes lighter or stops during depot medroxyprogesterone acetate, a levonorgestrel intrauterine device or an etonogestrel implant.",
+    "discriminator": "Timing follows use of a progestogen contraceptive and there are no concerning associated symptoms.",
+    "tests": "Pregnancy test if pregnancy is possible.",
+    "expected": "Negative pregnancy test; otherwise clinical diagnosis without routine investigations when history and examination are reassuring.",
+    "management": "Explain that amenorrhoea can be an expected contraceptive effect; continue the method if acceptable and discuss alternatives if desired.",
+    "disposition": "GP review as needed; reassess for pregnancy or another cause if new pain, bleeding or other symptoms develop."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Premature Ovarian Insufficiency (POI)",
+    "features": "Amenorrhoea before age 40, often with hot flushes, sleep disturbance or vaginal dryness.",
+    "discriminator": "Ovarian insufficiency before the expected age of menopause.",
+    "tests": "Pregnancy test, FSH and oestradiol; repeat FSH if diagnostic uncertainty remains.",
+    "expected": "Elevated FSH, typically above 25 IU/L, supports POI in the appropriate clinical setting; oestradiol is often low.",
+    "management": "Discuss fertility and contraception; offer appropriate hormone replacement until the usual age of menopause unless contraindicated, with endometrial protection if the uterus is present.",
+    "disposition": "Refer to endocrinology or gynaecology promptly; GP review within 2–4 weeks for results and interim care."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hyperprolactinaemia (micro-/macroadenoma or drug-induced)",
+    "features": "Amenorrhoea with spontaneous galactorrhoea; a pituitary mass may cause headache or visual symptoms.",
+    "discriminator": "Persistent prolactin elevation after considering pregnancy, thyroid disease and prolactin-raising medicines.",
+    "tests": "Repeat prolactin, pregnancy test and TSH; pituitary MRI when indicated.",
+    "expected": "Persistently raised prolactin; MRI may show a pituitary adenoma.",
+    "management": "Review causative medicines with the prescriber; for confirmed prolactinoma, endocrinology may start cabergoline 0.25 mg orally twice weekly and titrate.",
+    "disposition": "GP review within 2–4 weeks; refer to endocrinology. New visual impairment requires urgent assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Asherman syndrome",
+    "features": "Periods become scant or absent after uterine curettage or intrauterine infection; cyclic pelvic pain or infertility may occur.",
+    "discriminator": "Amenorrhoea beginning after endometrial injury.",
+    "tests": "Hysteroscopy or specialist-directed uterine cavity imaging.",
+    "expected": "Intrauterine adhesions or cavity obliteration.",
+    "management": "Refer for consideration of hysteroscopic adhesiolysis and fertility counselling.",
+    "disposition": "Gynaecology referral; GP review within 2–4 weeks while referral is arranged."
+   },
+   {
+    "tier": "rare",
+    "condition": "Müllerian Agenesis (Mayer-Rokitansky-Küster-Hauser / MRKH syndrome)",
+    "features": "Primary amenorrhoea with normal breast and pubic hair development.",
+    "discriminator": "Absent or rudimentary uterus with typically functioning ovaries.",
+    "tests": "Pelvic ultrasound or MRI; specialist-directed renal imaging.",
+    "expected": "Absent or markedly underdeveloped uterus; renal anomalies may coexist.",
+    "management": "Provide sensitive multidisciplinary counselling about anatomy, fertility and vaginal options; support patient choice.",
+    "disposition": "Refer to adolescent gynaecology or a specialist gynaecologist; GP review within 2–4 weeks."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Ectopic Pregnancy",
+    "features": "Amenorrhoea with pelvic pain, spotting, shoulder-tip pain or dizziness.",
+    "discriminator": "Pregnancy of uncertain location with pain or bleeding; rupture can occur without heavy vaginal bleeding.",
+    "tests": "Urine or serum hCG and urgent transvaginal ultrasound; serial quantitative hCG if location is uncertain.",
+    "expected": "Positive hCG with an extrauterine pregnancy or pregnancy of unknown location.",
+    "management": "Arrange urgent assessment; treatment may require specialist surgery or methotrexate after eligibility assessment.",
+    "disposition": "Same-day ED for pain or bleeding with possible pregnancy; call 000 for severe pain, collapse or haemodynamic instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pituitary apoplexy",
+    "features": "Sudden severe headache, vomiting, visual loss or diplopia, sometimes with collapse.",
+    "discriminator": "Abrupt neurological symptoms suggest acute pituitary haemorrhage or infarction.",
+    "tests": "Urgent pituitary imaging and pituitary hormone assessment in hospital.",
+    "expected": "Pituitary haemorrhage or infarction on imaging; acute hormone deficiencies may be present.",
+    "management": "Emergency hospital management, including assessment and treatment of adrenal insufficiency and neurosurgical review.",
+    "disposition": "Call 000 or transfer immediately to ED."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Virilising ovarian/adrenal tumour",
+    "features": "Rapid onset or progression of hirsutism, voice deepening, clitoromegaly or marked muscle changes.",
+    "discriminator": "Rapid virilisation is more concerning than long-standing stable hirsutism.",
+    "tests": "Total testosterone, SHBG and DHEA-S; urgent specialist-directed ovarian and adrenal imaging.",
+    "expected": "Marked androgen elevation and possibly an ovarian or adrenal mass.",
+    "management": "Urgent specialist assessment for tumour localisation and treatment; do not delay referral while awaiting every test.",
+    "disposition": "Urgent endocrinology or gynaecology referral; GP review as soon as results are available."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypothyroidism (Hashimoto Thyroiditis)",
+    "features": "Cold intolerance, constipation, fatigue and dry skin accompanying menstrual disturbance.",
+    "discriminator": "Systemic hypothyroid symptoms with a consistent thyroid hormone pattern.",
+    "tests": "TSH and free T4; thyroid antibodies when establishing autoimmune cause.",
+    "expected": "High TSH with low free T4 in overt primary hypothyroidism; thyroid peroxidase antibodies may be positive.",
+    "management": "Treat overt hypothyroidism with individualised levothyroxine replacement and reassess menstrual function.",
+    "disposition": "GP review of treatment and thyroid function; refer if complex, pregnant or difficult to stabilise."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Celiac Disease / Malabsorption",
+    "features": "Amenorrhoea with unexplained weight loss, iron deficiency, chronic diarrhoea or fatigue.",
+    "discriminator": "Evidence of malabsorption or unexplained iron deficiency suggests an underlying nutritional cause.",
+    "tests": "Coeliac serology including total IgA while eating gluten; specialist-directed duodenal biopsy.",
+    "expected": "Positive coeliac serology and compatible small-bowel biopsy findings.",
+    "management": "Refer for diagnostic confirmation before starting a gluten-free diet; provide dietitian support after diagnosis.",
+    "disposition": "GP review within 2–4 weeks; gastroenterology referral for positive serology or strong suspicion."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Medroxyprogesterone acetate",
+    "dose": "10 mg",
+    "route": "Oral",
+    "frequency": "Once daily",
+    "duration": "10–14 days every 1–3 months for selected patients with PCOS",
+    "adverse": "Bloating, breast tenderness, mood change and irregular bleeding.",
+    "contraindications": "Unexplained genital bleeding, active breast cancer or severe liver disease.",
+    "monitoring": "Review bleeding pattern and tolerability; exclude pregnancy before treatment when relevant.",
+    "source": "Australian Medicines Handbook; International Evidence-based PCOS Guideline 2023"
+   },
+   {
+    "drug": "Ethinylestradiol + levonorgestrel",
+    "dose": "30 micrograms + 150 micrograms",
+    "route": "Oral",
+    "frequency": "One active tablet daily for 21 days, followed by a 7-day hormone-free interval",
+    "duration": "Ongoing while appropriate",
+    "adverse": "Nausea, breast tenderness, breakthrough bleeding and venous thromboembolism.",
+    "contraindications": "Migraine with aura, current or previous venous thromboembolism, severe hypertension or current breast cancer.",
+    "monitoring": "Check blood pressure and thrombotic risk before starting and review periodically.",
+    "source": "Australian Medicines Handbook; International Evidence-based PCOS Guideline 2023"
+   },
+   {
+    "drug": "Cabergoline",
+    "dose": "0.25 mg",
+    "route": "Oral",
+    "frequency": "Twice weekly initially, titrated by specialist",
+    "duration": "Individualised",
+    "adverse": "Nausea, dizziness, postural hypotension and impulse-control changes.",
+    "contraindications": "Uncontrolled hypertension or relevant cardiac valvular or fibrotic disease.",
+    "monitoring": "Prolactin, blood pressure, symptoms and specialist-directed imaging.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe pelvic pain, shoulder-tip pain, collapse or shock, particularly if pregnancy is possible.",
+    "Call 000 for sudden severe headache with visual loss, double vision or collapse.",
+    "Arrange emergency assessment for severe bradycardia, hypothermia, fainting or medical instability with restricted intake."
+   ],
+   "amber": [
+    "Same-day ED assessment for pelvic pain or bleeding when pregnancy is possible, even before a pregnancy test result is available.",
+    "Urgently assess new visual disturbance, rapidly progressive headache or rapid virilisation.",
+    "Seek prompt review for postmenopausal bleeding."
+   ],
+   "green": [
+    "Review initial results within 2–4 weeks and return earlier if symptoms change.",
+    "Track bleeding, symptoms and relevant medication or contraceptive changes.",
+    "Seek review if periods remain absent after stopping contraception; return to fertility can be delayed after depot injections."
+   ]
+  },
+  "pearls": [
+   "Evaluate secondary amenorrhoea after 3 months without periods in someone with previously regular cycles, or 6 months with previously irregular cycles. Investigate primary amenorrhoea by age 15, or earlier if puberty is delayed.",
+   "Pregnancy, including normal intrauterine pregnancy, is a common cause. A negative early test may need repeating, and a positive test alone does not locate the pregnancy.",
+   "Other existing differentials remain relevant: delayed return of cycles after stopping the pill, cervical stenosis, Turner syndrome, androgen insensitivity syndrome, non-classic congenital adrenal hyperplasia, Sheehan syndrome, craniopharyngioma, Cushing syndrome, hyperthyroidism and natural perimenopause or menopause. Investigate according to the history, examination and initial results.",
+   "Normal confrontation visual fields do not exclude a pituitary lesion; normal testosterone alone does not exclude an androgen-secreting tumour.",
+   "In adolescents, do not use ultrasound ovarian morphology alone to diagnose PCOS. In adults, ultrasound is not required when irregular cycles and hyperandrogenism are both present after exclusions.",
+   "Amenorrhoea during hormonal contraception or lactation can be expected and is not inherently harmful; ovulation can occur before the first postpartum period.",
+   "Hormone replacement for POI is not contraception. A combined oral contraceptive can mask spontaneous menstrual recovery in FHA and is not first-line bone treatment."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Adolescent",
+    "ddx": "Müllerian Agenesis (Mayer-Rokitansky-Küster-Hauser / MRKH syndrome), Turner Syndrome (45,X or mosaicism), Androgen Insensitivity Syndrome (46,XY with female external phenotype)",
+    "clue": "In primary amenorrhoea, assess pubertal development and pelvic anatomy; investigate absent breast development by age 13 or absent menarche by age 15."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Pregnancy (intrauterine or ectopic), Pituitary apoplexy, Sheehan syndrome",
+    "clue": "Test for pregnancy when possible; severe postpartum haemorrhage followed by failure to lactate suggests Sheehan syndrome."
+   },
+   {
+    "variant": "Endurance sport or intensive training",
+    "ddx": "Functional Hypothalamic Amenorrhoea (FHA: stress, weight loss, intensive exercise, RED-S)",
+    "clue": "Ask about intake relative to training and stress fractures, regardless of body weight."
+   },
+   {
+    "variant": "Post-menopause",
+    "ddx": "Premature Ovarian Insufficiency (POI) or natural perimenopause/menopause",
+    "clue": "After age 45, menopause is usually a clinical diagnosis; any postmenopausal bleeding needs prompt assessment."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Menstrual timeline",
+    "q": "When was your last normal period, and were your cycles regular before they stopped?",
+    "why": "Establishes duration and whether ovulatory dysfunction preceded amenorrhoea."
+   },
+   {
+    "area": "Puberty",
+    "q": "Have you ever had a period? When did breast development and pubic hair begin?",
+    "why": "Distinguishes primary from secondary amenorrhoea and identifies delayed puberty."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Could pregnancy be possible from recent sexual activity, and have you done a pregnancy test?",
+    "why": "Pregnancy remains possible despite contraception or lactation."
+   },
+   {
+    "area": "Ectopic symptoms",
+    "q": "Have you had pelvic pain, spotting, shoulder-tip pain, dizziness or fainting?",
+    "why": "Identifies possible ectopic pregnancy or bleeding."
+   },
+   {
+    "area": "Contraception and hormones",
+    "q": "Which contraceptives or other hormones have you used, and when did you start or stop them?",
+    "why": "Progestogen methods and other hormones can suppress bleeding or alter test interpretation."
+   },
+   {
+    "area": "Nutrition and weight",
+    "q": "Have you changed how much you eat, restricted food groups or lost or gained weight?",
+    "why": "Identifies low energy availability and possible eating disorder."
+   },
+   {
+    "area": "Exercise and stress",
+    "q": "Has your training, work, sleep or stress changed around the time periods stopped?",
+    "why": "Supports assessment of hypothalamic suppression and RED-S."
+   },
+   {
+    "area": "Bone health",
+    "q": "Have you had a stress fracture or a fracture after a minor injury?",
+    "why": "Prolonged hypoestrogenism or undernutrition can affect bone strength."
+   },
+   {
+    "area": "Androgens",
+    "q": "Have facial or body hair, acne or scalp hair loss changed, and how quickly? Has your voice deepened?",
+    "why": "Distinguishes long-standing hyperandrogenism from rapid virilisation."
+   },
+   {
+    "area": "Pituitary symptoms",
+    "q": "Have you noticed spontaneous milky nipple discharge, headaches, changes in side vision or double vision?",
+    "why": "Identifies hyperprolactinaemia and possible pituitary mass effect."
+   },
+   {
+    "area": "Oestrogen deficiency",
+    "q": "Have you experienced hot flushes, night sweats, vaginal dryness or pain with sex?",
+    "why": "Suggests hypoestrogenism, including ovarian insufficiency."
+   },
+   {
+    "area": "Thyroid and malabsorption",
+    "q": "Have you had cold intolerance, constipation, diarrhoea, persistent fatigue or unexplained iron deficiency?",
+    "why": "Looks for thyroid disease or coeliac disease."
+   },
+   {
+    "area": "Procedures and postpartum history",
+    "q": "Did periods change after curettage, uterine surgery, cervical treatment, infection or a difficult birth with heavy bleeding?",
+    "why": "Identifies uterine adhesions, cervical stenosis or postpartum pituitary injury."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "Do you take medicines for nausea or mental health, testosterone, anabolic steroids, supplements or cancer treatment?",
+    "why": "Identifies medication-related hyperprolactinaemia, ovarian injury or androgen exposure."
+   },
+   {
+    "area": "Impact and goals",
+    "q": "How is this affecting you, and are contraception, pregnancy or fertility important to you now?",
+    "why": "Guides investigation, treatment and referral around the patient's priorities."
+   }
+  ]
+ }
 }

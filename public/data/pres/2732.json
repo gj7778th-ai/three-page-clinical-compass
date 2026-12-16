@@ -467,6 +467,26 @@
   {
    "group": "Aboriginal and Torres Strait Islander and culturally diverse patients",
    "advice": "Discuss traditional medicines respectfully, ask about cultural priorities and access, and offer culturally safe care and an interpreter where appropriate."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Use supplements only when indicated and prescribed in an infant-appropriate dose; discuss vitamin D needs and avoid herbal preparations without paediatric advice."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Ask privately about supplements for sport, weight loss or appearance, including products bought online, and explain confidentiality and its limits. Check for stimulants, undeclared ingredients and interactions with prescribed medicines."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Ask about products obtained online or locally and help identify reliable sources and affordable options. Offer telehealth or pharmacist support for a product review when in-person services are difficult to access."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible information and supported decision-making, and obtain consent from the person wherever possible. Check swallowing needs, assistance with dosing and whether supplements duplicate prescribed treatments."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and ask about supplements alongside gender-affirming hormones, HIV medicines and other treatments without making assumptions. Check for interactions; for example, St John's wort can interact with some HIV medicines."
   }
  ],
  "patientEducation": [
@@ -748,6 +768,433 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Acute iron poisoning",
+   "clue": "Possible tablet ingestion warrants immediate Poisons Information Centre advice even if the child appears well.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Stimulant-containing supplement toxicity, Herb-induced liver injury",
+   "clue": "Ask privately about pre-workout, bodybuilding and weight-loss products, including online purchases.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman",
+   "ddx": "Iron deficiency",
+   "clue": "Ask about heavy menstrual bleeding and assess ferritin when clinically indicated.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Iron deficiency",
+   "clue": "Review pregnancy-related iron needs and investigate symptoms; also check folic acid, iodine and retinol exposure.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Vitamin B12 deficiency, Transplant medicine interaction",
+   "clue": "Review dietary intake, absorption risks and all prescribed and non-prescribed products.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Endurance or strength sport",
+   "ddx": "Stimulant-containing supplement toxicity, Herb-induced liver injury",
+   "clue": "Ask about pre-workout and concentrated weight-loss products and verify their ingredients.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What are you hoping the product will help with?",
+    "answers": [
+     {
+      "answer": "General wellbeing without a specific symptom",
+      "pointsTo": "No demonstrated deficiency or indication",
+      "why": "Clarifies a preventive goal without assuming a deficiency."
+     },
+     {
+      "answer": "Persistent fatigue or another symptom",
+      "pointsTo": "Iron deficiency, vitamin B12 deficiency or underlying illness",
+      "why": "The symptom needs assessment on its own merits."
+     }
+    ]
+   },
+   {
+    "q": "Did anything change after starting, stopping or changing a product?",
+    "answers": [
+     {
+      "answer": "New tingling after taking multiple supplements",
+      "pointsTo": "Vitamin B6 neuropathy",
+      "why": "Pyridoxine can be duplicated across products."
+     },
+     {
+      "answer": "Dark urine or jaundice after a herbal extract",
+      "pointsTo": "Herb-induced liver injury",
+      "why": "The temporal relationship warrants urgent assessment, although it does not prove causation."
+     }
+    ]
+   },
+   {
+    "q": "Do you take medicines that require close monitoring?",
+    "answers": [
+     {
+      "answer": "Transplant immunosuppression and St John's wort",
+      "pointsTo": "Transplant medicine interaction",
+      "why": "St John's wort can reduce immunosuppressant exposure."
+     },
+     {
+      "answer": "Warfarin and a new or stopped herbal product",
+      "pointsTo": "Altered anticoagulation",
+      "why": "Some products can alter anticoagulant effect or bleeding risk."
+     }
+    ]
+   },
+   {
+    "q": "Have you had any unexpected test results while taking supplements?",
+    "answers": [
+     {
+      "answer": "Abnormal thyroid tests while taking a hair, skin or nail product",
+      "pointsTo": "Biotin assay interference",
+      "why": "Biotin can distort some immunoassays."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Goal",
+    "q": "What benefit are you seeking, and what would a worthwhile result look like?",
+    "why": "Establishes a measurable shared goal."
+   },
+   {
+    "area": "Context",
+    "q": "Is there a symptom, a diagnosed deficiency, a prevention goal or a recommendation from someone else?",
+    "why": "Distinguishes treatment from prevention and identifies the evidence needed."
+   },
+   {
+    "area": "Product inventory",
+    "q": "Can we review the containers or photographs, including teas, powders, traditional medicines and online purchases?",
+    "why": "Identifies products that may not be recognised as medicines."
+   },
+   {
+    "area": "Ingredients and dose",
+    "q": "What are the ingredients, botanical names, strengths, doses, frequency, batch and expiry of each product?",
+    "why": "Detects duplication, excessive doses and uncertain identity."
+   },
+   {
+    "area": "Timing",
+    "q": "When did you start, stop or change each product, and did any symptom or test result change around that time?",
+    "why": "Assesses a possible exposure–effect relationship."
+   },
+   {
+    "area": "Response",
+    "q": "What benefit or adverse effect have you noticed, and what happened if you missed or stopped a dose?",
+    "why": "Helps assess effectiveness and tolerability without recommending rechallenge."
+   },
+   {
+    "area": "Medicines",
+    "q": "What prescribed and non-prescribed medicines do you take, including anticoagulants, transplant medicines, antidepressants, antiepileptics, HIV medicines and contraception?",
+    "why": "Identifies potentially consequential interactions."
+   },
+   {
+    "area": "Exposures",
+    "q": "How much caffeine, alcohol, recreational drugs or pre-workout products do you use?",
+    "why": "Assesses additive stimulant, sedative and liver risks."
+   },
+   {
+    "area": "Adverse effects",
+    "q": "Have you had rash, swelling, breathing difficulty, bruising, bleeding, palpitations, vomiting, tingling, dark urine or jaundice?",
+    "why": "Screens for product-related harm and urgent complications."
+   },
+   {
+    "area": "Underlying illness",
+    "q": "Have you had progressive fatigue, weight loss, fever, bowel changes or bleeding, and how is this affecting daily life?",
+    "why": "Identifies illness that should not be attributed automatically to a deficiency."
+   },
+   {
+    "area": "Diet and absorption",
+    "q": "What does a usual day's diet look like, and is there food restriction, heavy menstrual bleeding, bowel disease or previous gut surgery?",
+    "why": "Targets deficiency and malabsorption assessment."
+   },
+   {
+    "area": "Patient risks",
+    "q": "Is pregnancy possible or planned, are you breastfeeding, or do you have liver, kidney or thyroid disease?",
+    "why": "Changes supplement indications and safety."
+   },
+   {
+    "area": "Care and procedures",
+    "q": "Has a supplement replaced prescribed treatment, or do you have surgery or a procedure planned?",
+    "why": "Identifies delayed treatment and perioperative interaction risks."
+   },
+   {
+    "area": "Practical and cultural context",
+    "q": "What are your information sources, cultural practices, costs and concerns about changing the products?",
+    "why": "Supports a respectful and feasible plan."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Product and medicine verification",
+    "why": "Check actual ingredients, doses, duplication, ARTG status and interactions.",
+    "positive": "An interacting ingredient, excessive cumulative dose or uncertain product identity.",
+    "changes": "Revise the plan, involve a pharmacist or specialist, and report suspected product harm to the TGA."
+   },
+   {
+    "test": "FBC and ferritin",
+    "why": "For suspected iron deficiency, not as a routine wellness panel.",
+    "positive": "Adult ferritin below 30 micrograms/L generally supports iron deficiency; inflammation can raise ferritin.",
+    "changes": "Replace iron and investigate the cause, including bleeding when indicated."
+   },
+   {
+    "test": "Vitamin B12 and FBC",
+    "why": "For compatible symptoms or dietary or malabsorption risk.",
+    "positive": "Low B12, sometimes with macrocytosis or anaemia.",
+    "changes": "Treat deficiency and investigate its cause; neurological symptoms require prompt assessment."
+   },
+   {
+    "test": "Coeliac serology and total IgA",
+    "why": "For suspected malabsorption while the patient is eating gluten.",
+    "positive": "Elevated tissue transglutaminase IgA with adequate total IgA.",
+    "changes": "Refer for diagnostic confirmation before starting a gluten-free diet."
+   },
+   {
+    "test": "Liver tests and INR",
+    "why": "For suspected supplement-related liver injury.",
+    "positive": "Elevated aminotransferases or bilirubin; raised INR may indicate impaired liver synthetic function.",
+    "changes": "Stop the suspected product and arrange urgent assessment; jaundice, coagulopathy or confusion requires hospital assessment."
+   },
+   {
+    "test": "ECG and targeted electrolytes",
+    "why": "For palpitations, syncope or suspected stimulant toxicity.",
+    "positive": "Tachyarrhythmia or a clinically significant electrolyte abnormality.",
+    "changes": "Determine urgency and direct acute management."
+   },
+   {
+    "test": "Laboratory consultation about biotin",
+    "why": "Biotin can interfere with thyroid, troponin and other immunoassays.",
+    "positive": "A discordant result or a corrected result after assay-specific repeat testing.",
+    "changes": "Avoid treatment based on an artefactual result; do not delay emergency assessment while arranging repeat testing."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "No demonstrated deficiency or indication",
+    "features": "Well person seeking prevention or health optimisation.",
+    "discriminator": "No specific indication or dietary gap identified after assessment.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "No demonstrated deficiency or illness.",
+    "management": "Discuss food-first advice, evidence, cost and patient goals; agree on any time-limited trial and stop date.",
+    "disposition": "GP review in 4–8 weeks if trialling a product."
+   },
+   {
+    "tier": "common",
+    "condition": "Iron deficiency",
+    "features": "Fatigue, reduced exercise tolerance or restless legs; heavy menstrual bleeding or restricted intake may be present.",
+    "discriminator": "Low ferritin supports depleted iron stores.",
+    "tests": "FBC and ferritin.",
+    "expected": "Adult ferritin below 30 micrograms/L generally supports deficiency; anaemia may be microcytic.",
+    "management": "Investigate the cause; give ferrous sulfate providing 40–100 mg elemental iron orally daily or on alternate days.",
+    "disposition": "GP review and haemoglobin check in 2–4 weeks if anaemic; investigate bleeding as indicated."
+   },
+   {
+    "tier": "common",
+    "condition": "Vitamin B12 deficiency",
+    "features": "Fatigue, glossitis, distal sensory symptoms or gait disturbance.",
+    "discriminator": "Neurological symptoms can occur without anaemia.",
+    "tests": "FBC and serum vitamin B12.",
+    "expected": "Low B12, with or without macrocytosis or anaemia.",
+    "management": "Give hydroxocobalamin 1 mg intramuscularly every 2–3 days for 5 doses initially; tailor maintenance and neurological treatment to the cause.",
+    "disposition": "GP review within 2–4 weeks; prompt specialist assessment for significant or progressive neurological deficits."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Coeliac disease",
+    "features": "Iron deficiency, chronic diarrhoea, bloating or weight loss.",
+    "discriminator": "Persistent deficiency or gastrointestinal symptoms with compatible coeliac serology.",
+    "tests": "Tissue transglutaminase IgA and total IgA while eating gluten.",
+    "expected": "Elevated tissue transglutaminase IgA with adequate total IgA.",
+    "management": "Continue gluten until diagnostic assessment is complete; address confirmed deficiencies.",
+    "disposition": "Refer to gastroenterology for confirmation; GP review when results return."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Vitamin B6 neuropathy",
+    "features": "Distal tingling, burning or numbness while taking pyridoxine-containing products.",
+    "discriminator": "Pyridoxine exposure, often from more than one supplement, precedes sensory symptoms.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Compatible distal sensory symptoms and a plausible pyridoxine exposure; assess other causes as indicated.",
+    "management": "Stop pyridoxine-containing supplements and assess the neuropathy.",
+    "disposition": "GP assessment within 24 hours for new tingling; urgent assessment if rapidly progressive or associated with weakness."
+   },
+   {
+    "tier": "rare",
+    "condition": "Serotonin toxicity",
+    "features": "Agitation, sweating, tremor, hyperreflexia or clonus after serotonergic exposures.",
+    "discriminator": "Neuromuscular hyperactivity after a serotonergic medicine or herbal interaction.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Compatible exposure with clonus or hyperreflexia and autonomic or mental-state changes.",
+    "management": "Stop the suspected serotonergic product; provide supportive care and contact the Poisons Information Centre on 13 11 26.",
+    "disposition": "ED immediately for suspected significant toxicity; call 000 for severe confusion, hyperthermia, seizure or collapse."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anaphylaxis",
+    "features": "Rapid airway swelling, wheeze, stridor, hypotension or collapse after exposure; skin signs may be absent.",
+    "discriminator": "Acute respiratory or cardiovascular compromise after a plausible trigger.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Compatible acute airway, breathing or circulatory compromise.",
+    "management": "Give adrenaline 0.01 mg/kg intramuscularly into the outer mid-thigh, maximum 0.5 mg, using 1 mg/mL solution; repeat after 5 minutes if needed.",
+    "disposition": "Call 000 immediately; transfer to ED and arrange allergy follow-up after stabilisation."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute iron poisoning",
+    "features": "Possible iron tablet ingestion, particularly by a child; early vomiting or abdominal pain may occur.",
+    "discriminator": "A potentially toxic ingestion requires action even before symptoms develop.",
+    "tests": "Discuss serum iron and timing with the Poisons Information Centre.",
+    "expected": "Elevated serum iron may support significant exposure; an early result may not exclude toxicity.",
+    "management": "Call 13 11 26 immediately, retain the packaging and do not induce vomiting.",
+    "disposition": "Follow poisons advice for urgent ED assessment; call 000 for collapse or severe symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Herb-induced liver injury",
+    "features": "New nausea, pruritus, dark urine or jaundice after a herbal product or concentrated extract.",
+    "discriminator": "Plausible exposure followed by liver injury; other causes must also be assessed.",
+    "tests": "Liver tests and INR; investigate alternative causes as clinically indicated.",
+    "expected": "Elevated aminotransferases or bilirubin; raised INR suggests more severe injury.",
+    "management": "Stop the suspected product; do not rechallenge. Report suspected injury to the TGA.",
+    "disposition": "Urgent same-day assessment; ED for jaundice, coagulopathy, confusion or clinical deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Transplant medicine interaction",
+    "features": "Use of St John's wort with tacrolimus or ciclosporin, potentially with loss of graft function.",
+    "discriminator": "St John's wort can reduce immunosuppressant concentrations; stopping it can subsequently increase concentrations.",
+    "tests": "Transplant medicine trough concentration and graft-function tests as directed by the transplant team.",
+    "expected": "A lower-than-target trough may indicate reduced exposure; levels can rise after stopping St John's wort.",
+    "management": "Contact the transplant team immediately for a supervised interaction and monitoring plan; do not stop the prescribed immunosuppressant.",
+    "disposition": "Same-day transplant-team advice; ED if acutely unwell or graft dysfunction is suspected."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Biotin assay interference",
+    "features": "Unexpected thyroid or other immunoassay results in a person taking biotin.",
+    "discriminator": "Laboratory results are discordant with the clinical picture or other tests.",
+    "tests": "Contact the laboratory and repeat the affected assay after assay-specific biotin withholding if advised.",
+    "expected": "Discordant result corrects or changes on repeat or alternative testing.",
+    "management": "Document biotin exposure and avoid changing treatment solely on a suspected artefactual result.",
+    "disposition": "GP review when repeat results return; do not delay emergency assessment for symptoms such as chest pain."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Stimulant-containing supplement toxicity",
+    "features": "Palpitations, tremor, anxiety or insomnia after a pre-workout or weight-loss product.",
+    "discriminator": "Symptoms follow a stimulant-containing product or dose increase.",
+    "tests": "ECG for palpitations or syncope; electrolytes when clinically indicated.",
+    "expected": "Sinus tachycardia or another tachyarrhythmia may be present.",
+    "management": "Stop the suspected stimulant, assess total caffeine exposure and contact 13 11 26 if toxicity is uncertain.",
+    "disposition": "GP assessment within 24 hours for persistent palpitations; ED for syncope, chest pain, severe symptoms or sustained arrhythmia."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Ferrous sulfate",
+    "dose": "40–100 mg elemental iron",
+    "route": "Oral",
+    "frequency": "Daily or on alternate days",
+    "duration": "Individualise to haemoglobin and ferritin response",
+    "adverse": "Nausea, constipation, abdominal discomfort and dark stools; overdose can be fatal.",
+    "contraindications": "Iron overload or non-iron-deficiency anaemia without specialist direction.",
+    "monitoring": "Check haemoglobin in approximately 2–4 weeks if anaemic and ferritin after treatment; investigate the cause.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Hydroxocobalamin",
+    "dose": "1 mg",
+    "route": "Intramuscular",
+    "frequency": "Every 2–3 days for 5 doses initially",
+    "duration": "Maintenance depends on cause; neurological disease may require a different regimen.",
+    "adverse": "Injection-site discomfort and rare hypersensitivity.",
+    "contraindications": "Serious hypersensitivity to hydroxocobalamin or cobalt.",
+    "monitoring": "Assess clinical and FBC response and arrange ongoing replacement if required.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Adrenaline",
+    "dose": "0.01 mg/kg, maximum 0.5 mg, using 1 mg/mL solution",
+    "route": "Intramuscular, outer mid-thigh",
+    "frequency": "Repeat after 5 minutes if needed",
+    "duration": "Emergency treatment pending ambulance and hospital care",
+    "adverse": "Transient palpitations, tremor or pallor.",
+    "contraindications": "No absolute contraindication when treating anaphylaxis.",
+    "monitoring": "Monitor airway, breathing and circulation continuously.",
+    "source": "Australasian Society of Clinical Immunology and Allergy anaphylaxis guidelines"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe breathing difficulty, suspected anaphylaxis, seizure, severe confusion or uncontrolled bleeding.",
+    "Call 13 11 26 immediately for suspected overdose, accidental child ingestion or uncertain poisoning; do not induce vomiting.",
+    "Go to ED for jaundice with confusion or deterioration, severe poisoning symptoms, or significant suspected serotonin toxicity."
+   ],
+   "amber": [
+    "Stop the suspected supplement and seek assessment today for jaundice, dark urine, significant abdominal pain or new bleeding.",
+    "Seek assessment within 24 hours for new tingling, persistent vomiting, palpitations or a concerning rash; seek emergency care sooner if severe or worsening.",
+    "Contact the relevant treating team promptly before changing a product that interacts with critical medicines."
+   ],
+   "green": [
+    "Bring containers or photographs and an updated medicine list to reviews.",
+    "Review an agreed trial in 4–8 weeks and stop if there is no meaningful benefit or harm occurs."
+   ]
+  },
+  "pearls": [
+   "AUST L listing does not mean the TGA has individually assessed a product's efficacy.",
+   "Check cumulative ingredient doses across combination products, especially pyridoxine and minerals.",
+   "St John's wort interactions may persist after stopping; coordinate monitoring with the relevant treating team.",
+   "Use targeted tests rather than routine broad vitamin panels.",
+   "Report suspected significant adverse reactions or product-quality problems to the TGA."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Acute iron poisoning",
+    "clue": "Possible tablet ingestion warrants immediate Poisons Information Centre advice even if the child appears well."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Stimulant-containing supplement toxicity, Herb-induced liver injury",
+    "clue": "Ask privately about pre-workout, bodybuilding and weight-loss products, including online purchases."
+   },
+   {
+    "variant": "Adult woman",
+    "ddx": "Iron deficiency",
+    "clue": "Ask about heavy menstrual bleeding and assess ferritin when clinically indicated."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Iron deficiency",
+    "clue": "Review pregnancy-related iron needs and investigate symptoms; also check folic acid, iodine and retinol exposure."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Vitamin B12 deficiency, Transplant medicine interaction",
+    "clue": "Review dietary intake, absorption risks and all prescribed and non-prescribed products."
+   },
+   {
+    "variant": "Endurance or strength sport",
+    "ddx": "Stimulant-containing supplement toxicity, Herb-induced liver injury",
+    "clue": "Ask about pre-workout and concentrated weight-loss products and verify their ingredients."
+   }
+  ]
+ }
 }

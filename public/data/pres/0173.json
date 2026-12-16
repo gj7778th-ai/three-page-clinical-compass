@@ -403,6 +403,34 @@
   {
    "group": "Elite Athletes",
    "advice": "Refer for specialist orthopaedic/sports physician review early for surgical planning."
+  },
+  {
+   "group": "Children",
+   "advice": "Consider growth-plate injury or tibial spine avulsion after trauma; a normal X-ray does not exclude a growth-plate injury. Assess neurovascular status and arrange timely review if the child cannot bear weight or has significant swelling."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Do not withhold a clinically indicated knee X-ray because of pregnancy. Paracetamol is generally compatible with pregnancy and breastfeeding; avoid NSAIDs during pregnancy unless specifically advised."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care and, where available and desired, involve an Aboriginal and Torres Strait Islander health worker. Discuss practical access to imaging, rehabilitation and follow-up."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter for the injury history, examination consent and discussion of treatment and rehabilitation. Check understanding of follow-up and weight-bearing instructions."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Plan access to imaging, physiotherapy and follow-up early, including telehealth where appropriate. Arrange urgent transfer if there is suspected knee dislocation, neurovascular compromise or an open fracture."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about the person's usual mobility, communication and support needs, and adapt the knee examination and rehabilitation plan accordingly. Consider how crutches or restricted weight-bearing will affect transfers and daily activities."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person's name and pronouns and avoid assumptions about their sporting participation. Obtain consent before exposing or examining the knee, and accommodate a preference for clinician gender where possible."
   }
  ],
  "patientEducation": [
@@ -493,9 +521,15 @@
    {
     "sign": "Positive Lachman's (increased translation)",
     "suggests": "ACL Rupture",
+    "legacyAccuracy": {
+     "sn": "Sn 85%",
+     "sp": "Sp 94%",
+     "lr": "LR+ 10.2"
+    },
     "sn": "Sn 85%",
     "sp": "Sp 94%",
-    "lr": "LR+ 10.2"
+    "source": "https://pubmed.ncbi.nlm.nih.gov/16715828/",
+    "context": "ACL rupture; pooled meta-analysis (Benjaminse, JOSPT 2006)"
    },
    {
     "sign": "Joint line tenderness",
@@ -657,6 +691,406 @@
    "topic": "Analgesic Use",
    "ask": "\"What have you been taking for the pain, including over-the-counter medications?\" (Screen for NSAID contraindications or opioid risk).",
    "ruleOut": "Guide safe prescribing (e.g., paracetamol vs NSAIDs based on asthma/renal history)."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Mechanism",
+    "q": "What sport were you playing, and did the knee twist, hyperextend, or receive a direct blow? From which direction?",
+    "why": "The force and direction help localise injury."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did it happen, and have pain and swelling improved or worsened since?",
+    "why": "Establishes acuity and progression."
+   },
+   {
+    "area": "Pain",
+    "q": "Where is the pain most intense, how severe is it, and does it travel down the leg?",
+    "why": "Localises injury and identifies possible referred or vascular pain."
+   },
+   {
+    "area": "Swelling",
+    "q": "Did the whole knee swell within hours, later that day, or not at all?",
+    "why": "Rapid effusion raises concern for haemarthrosis."
+   },
+   {
+    "area": "Pop",
+    "q": "Did you feel or hear a pop, and did the knee shift at that moment?",
+    "why": "A pivot with a pop and rapid swelling raises suspicion of ACL rupture."
+   },
+   {
+    "area": "Weight-bearing",
+    "q": "Could you take four steps immediately after the injury, and can you do so now?",
+    "why": "Helps assess fracture risk and imaging need."
+   },
+   {
+    "area": "Mechanical symptoms",
+    "q": "Can you fully straighten the knee, or is it physically stuck? Is there catching or clicking?",
+    "why": "A persistently locked knee needs urgent assessment."
+   },
+   {
+    "area": "Instability",
+    "q": "Has the knee given way since the injury, particularly when turning or changing direction?",
+    "why": "Suggests functional ligament or patellar instability."
+   },
+   {
+    "area": "Patella",
+    "q": "Did the kneecap move out of place or need to be pushed back?",
+    "why": "Supports patellar dislocation or subluxation."
+   },
+   {
+    "area": "Neurovascular symptoms",
+    "q": "Is the foot cold, pale, numb or weak? Did the knee look dislocated even if it then straightened?",
+    "why": "A reduced dislocation can still injure the artery or nerve."
+   },
+   {
+    "area": "Infection and wounds",
+    "q": "Is there an open wound, increasing redness, fever, or a recent injection into the knee?",
+    "why": "Identifies possible open joint injury or infection."
+   },
+   {
+    "area": "Past knee history",
+    "q": "Have you previously injured, dislocated or had surgery on this knee? Was it painful before today?",
+    "why": "Helps distinguish new injury from pre-existing disease."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "What pain medicines, anticoagulants, supplements or anabolic steroids have you used?",
+    "why": "Assesses bleeding, medicine safety and tendon risk."
+   },
+   {
+    "area": "Function and supports",
+    "q": "Can you manage stairs, work, driving and usual transfers? What help or mobility aids are available?",
+    "why": "Guides safe discharge and rehabilitation."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Did you pivot, feel a pop and develop rapid swelling?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "ACL rupture",
+      "why": "This combination suggests an acute intra-articular injury."
+     }
+    ]
+   },
+   {
+    "q": "Did a blow to the outside of the knee cause pain on the inside?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "MCL sprain",
+      "why": "A valgus force loads the medial ligament."
+     }
+    ]
+   },
+   {
+    "q": "Is the knee physically stuck and unable to straighten?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Displaced meniscal tear",
+      "why": "A displaced fragment can mechanically block extension."
+     }
+    ]
+   },
+   {
+    "q": "Did the kneecap move sideways and then return?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Patellar instability",
+      "why": "A lateral shift is characteristic."
+     }
+    ]
+   },
+   {
+    "q": "Is the foot cold or numb, or was the knee visibly dislocated?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Knee dislocation or vascular injury",
+      "why": "Limb-threatening injury can persist after spontaneous reduction."
+     }
+    ]
+   },
+   {
+    "q": "Is the knee hot and increasingly painful, with fever or difficulty moving it?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Septic arthritis",
+      "why": "Infection can coexist with an apparent injury."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Knee X-ray",
+    "why": "Use the Ottawa Knee Rule after acute injury to guide imaging; image when otherwise clinically concerned.",
+    "positive": "Fracture line, avulsion or lipohaemarthrosis.",
+    "changes": "Fracture or suspicious findings prompt immobilisation, restricted weight-bearing and urgent assessment."
+   },
+   {
+    "test": "MRI knee",
+    "why": "Characterise suspected significant internal derangement when the result will guide treatment.",
+    "positive": "Disrupted ACL fibres, displaced meniscal fragment or osteochondral injury.",
+    "changes": "Helps plan specialist treatment; do not delay emergency referral for a locked or neurovascularly compromised knee."
+   },
+   {
+    "test": "Joint aspiration for cell count, microscopy, Gram stain and culture",
+    "why": "Investigate suspected septic arthritis in an appropriate urgent-care setting.",
+    "positive": "Purulent inflammatory fluid or organisms on microscopy or culture.",
+    "changes": "Urgent antibiotics and drainage; negative Gram stain alone does not exclude infection."
+   },
+   {
+    "test": "CT angiography",
+    "why": "Assess suspected popliteal arterial injury in hospital.",
+    "positive": "Arterial occlusion, dissection or contrast extravasation.",
+    "changes": "Urgent vascular management; do not delay emergency transfer to arrange outpatient imaging."
+   },
+   {
+    "test": "CT knee",
+    "why": "Further define a suspected or demonstrated complex periarticular fracture.",
+    "positive": "Tibial plateau depression or distal femoral fracture extension.",
+    "changes": "Guides orthopaedic treatment; a normal initial X-ray does not exclude an occult fracture."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Medial collateral ligament sprain",
+    "features": "Medial knee pain after a valgus blow; focal ligament tenderness.",
+    "discriminator": "Pain or increased opening with valgus stress at 30 degrees.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Localised medial tenderness and pain or laxity on valgus stress.",
+    "management": "Protect from valgus stress; use a hinged brace when indicated and begin guided range of motion and strengthening.",
+    "disposition": "GP review in 3–7 days; physiotherapy. Refer to orthopaedics if marked laxity or suspected combined injury."
+   },
+   {
+    "tier": "common",
+    "condition": "Meniscal tear",
+    "features": "Twisting injury, joint-line pain, delayed swelling and catching.",
+    "discriminator": "A persistent block to extension suggests a displaced fragment.",
+    "tests": "MRI if suspected significant or persistent internal derangement",
+    "expected": "Meniscal tear, sometimes with a displaced fragment.",
+    "management": "Avoid twisting; provide analgesia and rehabilitation. A truly locked knee requires urgent assessment.",
+    "disposition": "GP review in 3–7 days; same-day ED or urgent orthopaedic assessment for a locked knee."
+   },
+   {
+    "tier": "common",
+    "condition": "Anterior cruciate ligament rupture",
+    "features": "Pivot or landing injury, pop, rapid effusion and subsequent instability.",
+    "discriminator": "Lachman test shows increased anterior translation with a soft endpoint.",
+    "tests": "MRI when needed for confirmation and treatment planning",
+    "expected": "ACL fibre disruption, sometimes with associated bone bruising or a Segond avulsion.",
+    "management": "Avoid pivoting; use crutches as needed, restore movement and arrange physiotherapy prehabilitation.",
+    "disposition": "GP review in 3–7 days; early sports physician or orthopaedic referral, particularly for instability or pivoting-sport goals."
+   },
+   {
+    "tier": "common",
+    "condition": "Patellar dislocation or subluxation",
+    "features": "Kneecap shifts laterally during a pivot; medial patellar tenderness and effusion may follow.",
+    "discriminator": "Patient describes the patella moving out and returning; patellar apprehension may be present.",
+    "tests": "Knee X-ray after suspected dislocation; MRI if osteochondral injury is suspected",
+    "expected": "Possible patellar malalignment or osteochondral fragment; MRI may show medial patellar injury.",
+    "management": "Protect from further instability, control swelling and arrange rehabilitation of quadriceps and hip strength.",
+    "disposition": "Urgent ED assessment if still dislocated; otherwise early GP and physiotherapy review, with specialist referral for fracture, recurrent instability or suspected loose body."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Prepatellar bursitis",
+    "features": "Localised swelling directly over the kneecap after repeated kneeling or a direct blow.",
+    "discriminator": "Superficial focal swelling with relatively preserved knee movement.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Swelling confined to the prepatellar bursa.",
+    "management": "Avoid kneeling and pressure; use ice and compression if tolerated.",
+    "disposition": "GP review within 1 week; same-day assessment if redness, fever or rapidly increasing pain suggests infection."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Lateral collateral ligament injury",
+    "features": "Lateral knee pain after a varus force.",
+    "discriminator": "Lateral tenderness and pain or increased opening with varus stress at 30 degrees.",
+    "tests": "MRI for suspected high-grade or combined injury",
+    "expected": "Lateral collateral ligament disruption, with possible associated posterolateral injury.",
+    "management": "Protect from varus stress; brace and use crutches as needed.",
+    "disposition": "Early orthopaedic or sports physician assessment for significant laxity; GP review in 3–7 days."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Posterior cruciate ligament injury",
+    "features": "Direct force to the front of a flexed knee or a fall onto it.",
+    "discriminator": "Posterior tibial sag or increased posterior translation on posterior drawer.",
+    "tests": "MRI for suspected significant injury",
+    "expected": "PCL fibre disruption.",
+    "management": "Protect the knee, use crutches as needed and arrange supervised rehabilitation.",
+    "disposition": "Early sports physician or orthopaedic review; urgent assessment if multiligament injury is suspected."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Patellar tendon rupture",
+    "features": "Sudden pain below the patella after jumping or landing, with loss of active extension.",
+    "discriminator": "Unable to perform a straight-leg raise; a tendon gap may be palpable.",
+    "tests": "X-ray; ultrasound or MRI if the diagnosis remains uncertain",
+    "expected": "X-ray may show a high-riding patella; imaging may show tendon discontinuity.",
+    "management": "Immobilise in extension, provide crutches and avoid resisted extension.",
+    "disposition": "Same-day ED or urgent orthopaedic assessment for extensor mechanism repair."
+   },
+   {
+    "tier": "rare",
+    "condition": "Osteochondral injury",
+    "features": "Persistent focal pain, effusion or catching after an impact or twist.",
+    "discriminator": "Mechanical locking may occur if an osteochondral fragment is loose.",
+    "tests": "X-ray; MRI if X-ray is normal but suspicion persists",
+    "expected": "Osteochondral defect or loose fragment.",
+    "management": "Avoid impact and twisting; restrict weight-bearing if a fracture is suspected pending assessment.",
+    "disposition": "Early orthopaedic review; same-day assessment for a locked knee."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Knee dislocation",
+    "features": "Major deformity or a history of the knee moving grossly out of place, including spontaneous reduction.",
+    "discriminator": "Multiligament instability with possible popliteal artery or peroneal nerve injury.",
+    "tests": "Serial neurovascular assessment and hospital vascular imaging as indicated",
+    "expected": "May show diminished pulses, foot-drop or arterial injury; pulses can initially be present.",
+    "management": "Immobilise, document distal pulses and foot movement and sensation; do not attempt reduction in the clinic.",
+    "disposition": "Call 000 for emergency transfer to ED."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Septic arthritis",
+    "features": "Hot, swollen joint with severe pain on active and passive movement; fever may be absent.",
+    "discriminator": "Painful restriction of the joint itself, especially with systemic illness or recent joint procedure.",
+    "tests": "Urgent joint aspiration for microscopy and culture; blood cultures in hospital",
+    "expected": "Inflammatory synovial fluid; culture may grow an organism.",
+    "management": "Urgent hospital aspiration, antibiotics and drainage as indicated; do not delay treatment in a septic patient.",
+    "disposition": "Immediate ED assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Periarticular knee fracture",
+    "features": "Focal tibial plateau or distal femoral bone tenderness, effusion and difficulty bearing weight after trauma.",
+    "discriminator": "Bony point tenderness or lipohaemarthrosis raises concern for fracture even if deformity is absent.",
+    "tests": "Knee X-ray; CT if fracture is suspected despite uncertain X-ray or to define its extent",
+    "expected": "Tibial plateau fracture or depression, or distal femoral fracture.",
+    "management": "Immobilise, keep non-weight-bearing and document neurovascular status.",
+    "disposition": "Same-day ED and orthopaedic assessment; call 000 for open fracture, major deformity or neurovascular compromise."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Popliteal artery injury",
+    "features": "Severe posterior knee or calf pain after trauma, with possible coldness, pallor or progressive swelling.",
+    "discriminator": "Pulse asymmetry, ischaemic foot or expanding popliteal swelling; normal pulses do not reliably exclude injury.",
+    "tests": "Hospital vascular examination and CT angiography",
+    "expected": "Arterial dissection, occlusion or traumatic aneurysmal injury.",
+    "management": "Protect the limb, document pulses and neurological function, and expedite vascular assessment.",
+    "disposition": "Call 000 for emergency ED transfer."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute compartment syndrome",
+    "features": "Escalating severe leg pain after injury, often with a tense compartment.",
+    "discriminator": "Pain out of proportion and pain on passive stretch; pulses may remain present.",
+    "tests": "Primarily clinical assessment; compartment pressure measurement in hospital if uncertain",
+    "expected": "Tense compartment with severe stretch pain; pressure may be elevated.",
+    "management": "Remove constrictive dressings and arrange immediate surgical assessment.",
+    "disposition": "Call 000 for emergency ED transfer."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Lumbar radicular pain",
+    "features": "Knee pain with back pain or radiation from the thigh, sometimes with tingling or weakness.",
+    "discriminator": "Neurological findings in a lumbar distribution with no convincing local knee abnormality.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Reproduction of symptoms with lumbar examination or a compatible sensory, reflex or strength change.",
+    "management": "Maintain tolerable activity and arrange targeted rehabilitation; assess for neurological red flags.",
+    "disposition": "GP review within 1–2 weeks; urgent ED assessment for progressive major weakness or bladder, bowel or saddle sensory symptoms."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "Adults: 500 mg to 1 g; maximum 4 g in 24 hours",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term",
+    "adverse": "Liver injury in overdose.",
+    "contraindications": "Severe hepatic impairment; adjust assessment for low body weight or liver disease.",
+    "monitoring": "Pain relief and total paracetamol from all products.",
+    "source": "Healthdirect Australia: paracetamol"
+   },
+   {
+    "drug": "Ibuprofen",
+    "dose": "Adults: 400 mg with food",
+    "route": "Oral",
+    "frequency": "Up to three times daily as needed",
+    "duration": "Shortest effective duration",
+    "adverse": "Gastrointestinal irritation or bleeding; kidney injury and fluid retention.",
+    "contraindications": "Active peptic ulcer or bleeding, significant renal impairment, NSAID hypersensitivity and late pregnancy.",
+    "monitoring": "Bleeding symptoms, blood pressure and renal function when clinically indicated; review anticoagulant and ACE inhibitor or diuretic use.",
+    "source": "Healthdirect Australia: ibuprofen"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for a cold or pale foot, new foot weakness or numbness, major deformity, an open fracture, or rapidly escalating severe pain.",
+    "Attend ED immediately for a hot swollen knee with fever or severe pain on movement, or a knee physically locked and unable to straighten.",
+    "Seek urgent assessment for new calf swelling or pain; call 000 for chest pain, breathlessness or collapse."
+   ],
+   "amber": [
+    "Seek prompt review if pain, swelling or weight-bearing worsens, or the knee repeatedly gives way.",
+    "Arrange review if significant pain or bony tenderness persists despite a normal initial X-ray."
+   ],
+   "green": [
+    "Book GP reassessment in 3–7 days as swelling and guarding settle.",
+    "Rest from sport, use ice and elevation, and use crutches if limping; follow individual weight-bearing advice.",
+    "Return to sport only after rehabilitation, satisfactory strength and movement, and sport-specific functional assessment."
+   ]
+  },
+  "pearls": [
+   "Ottawa Knee Rule: obtain X-ray if age 55 or older, isolated patellar tenderness, fibular head tenderness, inability to flex to 90 degrees, or inability to bear weight for four steps both immediately and at assessment.",
+   "A Segond fracture is strongly associated with ACL injury but is not by itself proof of ACL rupture.",
+   "A normal pulse does not exclude arterial injury after knee dislocation; a spontaneously reduced dislocation remains an emergency.",
+   "A locked knee needs urgent assessment but does not automatically require an ambulance if the patient is otherwise stable and can travel safely.",
+   "Suspected ACL rupture does not routinely require strict non-weight-bearing; tailor weight-bearing to pain, stability and associated injuries.",
+   "Anterior knee pain without a displaced patella can reflect patellofemoral pain; examine patellar tracking and function after excluding acute injury.",
+   "Obesity may contribute to underlying osteoarthritis, anxiety may amplify perceived instability, and diabetes-related neuropathy can blunt pain; none excludes a structural injury."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Child or adolescent",
+   "ddx": "Patellofemoral pain / Patellar subluxation, Osteochondral defect, Distal femoral fracture",
+   "clue": "Patellar dislocation can cause an osteochondral fracture; consider imaging if there is a large effusion or locking. Growth-plate fractures may be subtle on X-ray.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman",
+   "ddx": "Anterior Cruciate Ligament (ACL) rupture, Patellofemoral pain / Patellar subluxation",
+   "clue": "A non-contact pivot with a pop and rapid effusion suggests ACL rupture; assess patellar tracking and apprehension if anterior pain or instability predominates.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Tibial plateau fracture, Distal femoral fracture",
+   "clue": "Fracture can follow lower-energy trauma. Age 55 or older is an Ottawa Knee Rule criterion for knee X-ray; consider CT if a tibial plateau fracture remains suspected despite normal X-rays.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Occupation or activity involving frequent kneeling",
+   "ddx": "Prepatellar bursitis",
+   "clue": "Focal swelling over the patella with a kneeling history suggests bursitis; warmth, redness or fever raises concern for infection.",
+   "kind": "age-sex"
   }
  ]
 }

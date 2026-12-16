@@ -419,6 +419,26 @@
   {
    "group": "Interpreter needed",
    "advice": "Use a qualified interpreter, not the child or another relative. Consent quality is invalid if language barriers are not addressed."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "A parent or other authorised decision-maker must consent on the infant’s behalf. For urgent care, follow local emergency treatment and escalation policies rather than delaying necessary treatment while authority is clarified."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Ask who is involved in caring for the child and offer an Aboriginal health worker or liaison officer. Respect family and kinship arrangements while checking who has legal authority to consent."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Use phone or telehealth to clarify authority and involve the relevant specialist or child protection service if needed. Check local jurisdictional requirements and do not delay urgent treatment while documents are obtained."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Offer accessible information and communication or decision-making support to a parent or child with disability. Do not assume disability alone removes a person’s capacity or authority to consent."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask respectfully about each caregiver’s relationship to the child and check legal authority without assuming it from gender, biology or family structure. Same-gender parents may both be legally recognised parents."
   }
  ],
  "homeRemedies": [
@@ -570,5 +590,204 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify the request",
+    "ask": "What procedure is planned, where and when, and what decision are you being asked to make?"
+   },
+   {
+    "step": "Identify possible decision-makers",
+    "ask": "Who has a legal relationship or formal responsibility for the child, and can the child participate or consent?"
+   },
+   {
+    "step": "Check urgency and safety",
+    "ask": "Has the treating team said the decision can wait, and is it safe to contact each relevant person?"
+   },
+   {
+    "step": "Resolve uncertainty",
+    "ask": "What documents or advice are available, and who can help confirm the applicable authority?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What have you been asked to sign or agree to, and by whom?",
+    "why": "Identifies the decision and requesting team."
+   },
+   {
+    "area": "Procedure",
+    "q": "What procedure is proposed, where will it happen, and what have you been told about its purpose and alternatives?",
+    "why": "Defines the scope of consent and information needs."
+   },
+   {
+    "area": "Timing",
+    "q": "When is the procedure scheduled, and what has the treating team said about delaying it?",
+    "why": "Establishes the timeframe for resolving authority."
+   },
+   {
+    "area": "Relationship",
+    "q": "What is your relationship to the child, and what formal responsibilities or delegated authority do you have?",
+    "why": "Identifies the basis of a possible right to consent."
+   },
+   {
+    "area": "Other decision-makers",
+    "q": "Who else may have parental responsibility, guardianship or delegated authority?",
+    "why": "Identifies others whose authority may need clarification."
+   },
+   {
+    "area": "Orders",
+    "q": "Are there current parenting, guardianship, child protection or other orders affecting health decisions, and do you have the complete documents?",
+    "why": "Orders may change who can decide or must be consulted."
+   },
+   {
+    "area": "Care arrangements",
+    "q": "Is the child in foster or kinship care, or involved with a child protection agency? Who is the caseworker?",
+    "why": "Identifies a possible agency or delegated decision-maker."
+   },
+   {
+    "area": "Disagreement",
+    "q": "Has anyone with a possible decision-making role agreed, objected or asked to be consulted?",
+    "why": "Identifies disputes needing resolution."
+   },
+   {
+    "area": "Child's participation",
+    "q": "How old is the child, what are their wishes, and have they had an opportunity to discuss the decision privately?",
+    "why": "Supports the child's participation and possible self-consent."
+   },
+   {
+    "area": "Understanding",
+    "q": "What does the child understand about the proposed procedure, its benefits, risks and alternatives?",
+    "why": "Helps the treating team consider decision-specific capacity."
+   },
+   {
+    "area": "Safety",
+    "q": "Is there family violence, coercion or a reason that contacting someone or sharing information with them could be unsafe?",
+    "why": "Guides safe communication and safeguarding."
+   },
+   {
+    "area": "Jurisdiction",
+    "q": "In which state or territory will care occur, and were any relevant orders made elsewhere?",
+    "why": "Identifies the need for jurisdiction-specific advice."
+   },
+   {
+    "area": "Support",
+    "q": "Would you or the child like an interpreter, accessible information, an Aboriginal liaison worker or another support person?",
+    "why": "Supports informed and culturally safe participation."
+   },
+   {
+    "area": "Previous advice",
+    "q": "What has the treating team, caseworker or legal adviser already told you, and what remains unclear?",
+    "why": "Avoids duplication and identifies unresolved questions."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Unclear parental authority",
+    "need": "Confirm the person's relationship and any limits on decision-making.",
+    "solution": "Review relevant orders and seek local legal or medico-legal advice if uncertainty remains."
+   },
+   {
+    "issue": "Separated parents or disagreement",
+    "need": "Distinguish care arrangements from authority to make the particular decision.",
+    "solution": "Check applicable orders; do not assume separation alone removes authority or that both signatures are always required. Escalate disputes."
+   },
+   {
+    "issue": "Child or adolescent participation",
+    "need": "Respect the child's views and consider whether they can consent to this decision.",
+    "solution": "The treating clinician considers decision-specific competence and local law; escalate significant refusal or uncertainty."
+   },
+   {
+    "issue": "Out-of-home care",
+    "need": "Identify the person or agency authorised for this procedure.",
+    "solution": "Contact the caseworker or guardianship team and verify any delegation."
+   },
+   {
+    "issue": "Special or disputed procedures",
+    "need": "Determine whether additional authorisation is required.",
+    "solution": "Seek hospital legal advice; some procedures may require tribunal or court involvement depending on the circumstances and jurisdiction."
+   },
+   {
+    "issue": "Unsafe contact or disclosure",
+    "need": "Protect the child and others from coercion or harm.",
+    "solution": "Agree on safe contact arrangements and involve social work or child protection services as appropriate."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Support informed, voluntary consent",
+    "detail": "The treating team should explain the proposed procedure, material risks, benefits and alternatives in an accessible way and allow questions.",
+    "source": "Australian Commission on Safety and Quality in Health Care, Australian Charter of Healthcare Rights"
+   },
+   {
+    "duty": "Consider the child's role",
+    "detail": "Involve the child appropriately and consider whether they can consent for the particular decision; seek advice when capacity, refusal or confidentiality is contested.",
+    "source": "RACGP, Consent to medical treatment in young people"
+   },
+   {
+    "duty": "Apply relevant orders and law",
+    "detail": "Check current orders and jurisdiction-specific requirements; escalate uncertainty rather than treating a consent form alone as proof of authority.",
+    "source": "Family Law Act 1975 (Cth); applicable state or territory legislation"
+   },
+   {
+    "duty": "Safeguard and protect information",
+    "detail": "Share information only through appropriate channels and follow applicable child protection reporting obligations, which vary by jurisdiction and role.",
+    "source": "Australian Privacy Principles; applicable state or territory child protection legislation"
+   },
+   {
+    "duty": "Record the decision",
+    "detail": "Document the authority relied on, information provided, the child's views, objections, advice obtained and agreed plan.",
+    "source": "Australian Commission on Safety and Quality in Health Care, National Safety and Quality Health Service Standards"
+   }
+  ],
+  "sampleWording": [
+   "Let's clarify what decision is needed and who is authorised to make it before you sign.",
+   "If you have any relevant orders or letters, could you share them with the treating team? We can seek advice if their effect is unclear.",
+   "Your child's views matter. The treating team can discuss the decision with them in a way they understand.",
+   "Is it safe for us to contact the other person, and is there a safe way to do so?"
+  ],
+  "documents": [
+   "Complete current parenting, guardianship or child protection orders, including any amendments",
+   "Relevant agency delegation or guardianship letter",
+   "Procedure information and proposed consent form",
+   "Contact details for the treating team, caseworker and any legal adviser"
+  ],
+  "actions": [
+   {
+    "action": "Clarify the procedure, decision deadline and consequences of delay.",
+    "who": "Parent or carer with treating team",
+    "when": "As soon as possible"
+   },
+   {
+    "action": "Provide relevant documents securely and identify possible decision-makers.",
+    "who": "Parent or carer",
+    "when": "Before the consent discussion where possible"
+   },
+   {
+    "action": "Review authority and the child's role; arrange interpreter or support if needed.",
+    "who": "Treating clinician",
+    "when": "Before non-urgent consent"
+   },
+   {
+    "action": "Pause a non-urgent procedure if authority remains uncertain or disputed, and seek senior and legal advice.",
+    "who": "Treating team",
+    "when": "Before proceeding"
+   },
+   {
+    "action": "Document the advice, decision-maker, discussion and plan; arrange safe follow-up.",
+    "who": "Treating team",
+    "when": "After the discussion and whenever circumstances change"
+   }
+  ],
+  "switchToClinical": [
+   "If the treating team identifies an emergency or serious risk from delay, obtain urgent clinical review; emergency treatment may proceed under applicable law and local policy.",
+   "If there is immediate danger to the child or another person, call 000. Escalate other child safety concerns through the local safeguarding pathway."
+  ]
  }
 }

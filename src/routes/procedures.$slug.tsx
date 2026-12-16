@@ -1,3 +1,4 @@
+import { BackToChapter } from "@/components/BackToChapter";
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import { useShowProcedures } from "@/lib/devPreview";
 import { ComingSoon } from "@/components/ComingSoon";
@@ -5,15 +6,22 @@ import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { PictureEditor } from "@/components/PictureEditor";
-import { fetchSheetAsset } from "@/lib/sheetAssets";
+import { useIsOwner } from "@/lib/owner";
+import { EducationNotice } from "@/components/EducationNotice";
+import { hiddenSheet } from "@/lib/hiddenSheets";
 import { ATLAS_SECTIONS, atlasSlugOk, type AtlasSheet } from "@/lib/procedureAtlas";
 
 export const Route = createFileRoute("/procedures/$slug")({
   loader: async ({ params }) => {
     if (!atlasSlugOk(params.slug)) throw notFound();
-    return fetchSheetAsset<AtlasSheet>(`/procedure-atlas/${params.slug}.json`);
+    return (await hiddenSheet<AtlasSheet>("procedure-atlas", params.slug)) ?? null;
   },
-  head: ({ loaderData }) => ({ meta: [{ title: loaderData ? `${loaderData.code} ${loaderData.title} – GP Atlas` : "Procedure – GP Atlas" }, ...(loaderData ? [] : [{ name: "robots", content: "noindex" }])] }),
+  ssr: false, // released only to the owner and editors until Part 4 is public
+  head: ({ loaderData }) => {
+    const title = loaderData ? `${loaderData.code} ${loaderData.title} – GP Atlas` : "Procedure – GP Atlas";
+    const description = `Educational procedure guide: ${loaderData?.title ?? "practical procedures"}. Training and competence are required.`;
+    return { meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary" }] };
+  },
   errorComponent: ({ error }: ErrorComponentProps) => <p className="p-6">{error instanceof Error ? error.message : "Could not load this procedure."}</p>,
   notFoundComponent: () => <p className="p-6">Procedure not found.</p>,
   component: Sheet,
@@ -21,21 +29,22 @@ export const Route = createFileRoute("/procedures/$slug")({
 
 function Sheet() {
   const show = useShowProcedures();
-  return show ? <SheetInner /> : <ComingSoon part="Part 4 – Procedures" />;
+  const p = Route.useLoaderData();
+  return show && p ? <SheetInner p={p} /> : <ComingSoon part="Part 4 – Procedures" />;
 }
 
-function SheetInner() {
-  const p = Route.useLoaderData();
+function SheetInner({ p }: { p: AtlasSheet }) {
   const sec = ATLAS_SECTIONS.find((s) => s.id === p.section);
   const [done, setDone] = useState<Record<number, boolean>>({});
+  const editor = useIsOwner();
   return (
-    <main className="mx-auto max-w-4xl p-4 sm:p-6">
+    <main className="mx-auto max-w-4xl p-4 sm:p-6"><BackToChapter className="no-print mb-2 inline-block rounded-md bg-navy px-3 py-1.5 text-sm font-bold text-primary-foreground" />
       <Link to="/procedures" className="text-sm text-muted-foreground hover:underline">← Procedures Atlas{sec ? ` · ${sec.label}` : ""}</Link>
       <p className="mt-2 font-mono text-xs text-muted-foreground">{p.code}{p.difficulty ? ` · ${p.difficulty}` : ""}</p>
       <h1 className="font-display text-3xl font-bold">{p.title}</h1>
-      <p className="mt-2 inline-block rounded bg-destructive/10 px-2 py-1 text-xs font-semibold text-destructive">Teaching draft, unreviewed — verify against local guidance</p>
+      <EducationNotice procedures />
       <Contents sections={p.sections} />
-      {p.plates.length === 0 && !p.sections.some((s) => s.md.includes("![")) && (
+      {editor && p.plates.length === 0 && !p.sections.some((s) => s.md.includes("![")) && (
         <div className="mt-4 rounded-md border-2 border-dashed bg-muted p-8 text-center text-sm text-muted-foreground">Picture to come</div>
       )}
       {p.sections.map((s, i) => (
@@ -49,7 +58,7 @@ function SheetInner() {
       {p.plates.map((pl, i) => (
         <figure key={i} className="mt-4">
           <img src={pl.url} alt={`${p.title} plate ${i + 1}`} loading="lazy" className="w-full rounded-md border bg-white" />
-          <PictureEditor url={pl.url} page={`/procedures/${p.slug}`} />{(pl.caption || pl.unverified) && <figcaption className="mt-1 text-xs text-muted-foreground">{pl.caption ? <span className="block text-sm text-foreground">{pl.caption}</span> : null}{pl.unverified ? "Illustration unverified — check before clinical use." : null}</figcaption>}
+          <PictureEditor url={pl.url} page={`/procedures/${p.slug}`} />{pl.caption && <figcaption className="mt-1 text-xs text-muted-foreground">{pl.caption ? <span className="block text-sm text-foreground">{pl.caption}</span> : null}</figcaption>}
         </figure>
       ))}
       {p.checklist.length > 0 && (

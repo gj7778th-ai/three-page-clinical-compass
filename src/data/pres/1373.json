@@ -315,6 +315,30 @@
   {
    "group": "Interpreter required",
    "advice": "Use a professional interpreter for disclosure of significant errors; do not rely on family members for complex or medicolegal discussions."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "If the error concerns newborn screening, medicines or other time-critical care, promptly contact the parent or guardian and relevant care team. Arrange any needed reassessment or follow-up."
+  },
+  {
+   "group": "Children",
+   "advice": "Explain the correction to the child and parent or guardian in an age-appropriate way. Consider whether an incorrect report has affected school, safeguarding or specialist care, and correct it with relevant recipients as appropriate."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Discuss the correction privately and assess the adolescent’s capacity to make decisions about disclosure. Protect confidential information when contacting parents, schools or other report recipients, subject to legal obligations."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "If the error affects antenatal results, treatment or breastfeeding advice, promptly assess potential harm and arrange follow-up. Communicate the correction to the patient and relevant maternity or infant-care clinicians as appropriate."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Use an agreed secure communication method to explain the error and correction, recognising travel, connectivity and service-access barriers. Coordinate any necessary follow-up with local or outreach services."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Correct inaccurate names, pronouns or clinically relevant information respectfully, checking the patient’s preferences. Avoid disclosing sexual orientation, gender identity or variations of sex characteristics to report recipients without an appropriate basis."
   }
  ],
  "patientEducation": [
@@ -645,5 +669,184 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Establish the facts",
+    "ask": "Which report and passage are affected, what is the error, and what reliable source supports the correction?"
+   },
+   {
+    "step": "Assess urgency and reach",
+    "ask": "Who received or used the report, what decisions could be affected, and is there an immediate safety or privacy concern?"
+   },
+   {
+    "step": "Agree on communication",
+    "ask": "Who should explain the error, what support does the patient want, and what is the appropriate basis for contacting each recipient?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Discovery",
+    "q": "When and how was the error discovered, and has its significance changed since then?",
+    "why": "Establishes chronology and urgency."
+   },
+   {
+    "area": "Report",
+    "q": "Which report, version, date and exact passage are in question?",
+    "why": "Identifies the document requiring correction."
+   },
+   {
+    "area": "Nature of error",
+    "q": "Is the concern an incorrect fact, omission, transcription, identification or disputed interpretation?",
+    "why": "Shapes the form of correction."
+   },
+   {
+    "area": "Source",
+    "q": "What original records support the proposed correction, and is any part still uncertain?",
+    "why": "Avoids replacing one error with another."
+   },
+   {
+    "area": "Identity",
+    "q": "Does the report concern the intended person, or could another person's information be involved?",
+    "why": "Identifies a possible wrong-person disclosure."
+   },
+   {
+    "area": "Recipients",
+    "q": "Who requested, received or may have forwarded the report, including external organisations?",
+    "why": "Maps the report's distribution."
+   },
+   {
+    "area": "Use and impact",
+    "q": "Has anyone relied on it for care, employment, insurance, benefits, driving or legal decisions?",
+    "why": "Identifies downstream consequences."
+   },
+   {
+    "area": "Urgent decisions",
+    "q": "Are any decisions, deadlines or actions pending that may be affected by the error?",
+    "why": "Prioritises time-sensitive notification."
+   },
+   {
+    "area": "Privacy",
+    "q": "Was information sent to someone not authorised to receive it, and can further access or distribution be contained?",
+    "why": "Identifies a potential privacy breach."
+   },
+   {
+    "area": "Patient understanding",
+    "q": "What has the patient already been told, and what concerns or questions do they have?",
+    "why": "Guides a clear, responsive disclosure."
+   },
+   {
+    "area": "Communication needs",
+    "q": "Would the patient prefer an interpreter, accessible format, support person or another communication method?",
+    "why": "Supports meaningful participation."
+   },
+   {
+    "area": "Correction request",
+    "q": "What correction or explanation is the patient seeking, and would they like a copy?",
+    "why": "Clarifies the requested outcome."
+   },
+   {
+    "area": "Authority to communicate",
+    "q": "What consent or other authority applies to contacting each recipient, and are there restrictions on what can be shared?",
+    "why": "Limits unnecessary disclosure."
+   },
+   {
+    "area": "Follow-through",
+    "q": "How should the patient be updated, and who will confirm that key recipients received and understood the correction?",
+    "why": "Assigns reliable follow-up."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Material error or unresolved interpretation",
+    "need": "Accurate, distinguishable correction.",
+    "solution": "Verify source material; issue a dated corrected report or addendum identifying the superseded version and any remaining uncertainty."
+   },
+   {
+    "issue": "Report may have influenced a decision",
+    "need": "Prevent reliance on incorrect information.",
+    "solution": "Prioritise direct contact with relevant recipients where authorised or otherwise permitted, and confirm receipt."
+   },
+   {
+    "issue": "Wrong recipient or wrong-person information",
+    "need": "Contain and assess a possible privacy breach.",
+    "solution": "Escalate to the privacy lead; seek return or secure deletion where appropriate and assess notification obligations."
+   },
+   {
+    "issue": "Disagreement about accuracy",
+    "need": "Fair handling without presenting disputed information as settled.",
+    "solution": "Consider the patient's evidence, seek advice if needed, and record the dispute alongside the information when appropriate."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Open disclosure",
+    "detail": "Explain a material patient-safety incident honestly, apologise, discuss its known consequences and next steps, and keep the patient informed.",
+    "source": "Australian Commission on Safety and Quality in Health Care, Australian Open Disclosure Framework; Medical Board of Australia, Good medical practice"
+   },
+   {
+    "duty": "Accurate, traceable records",
+    "detail": "Make a dated correction or addendum and retain a clear audit trail rather than silently overwriting the original.",
+    "source": "Medical Board of Australia, Good medical practice; RACGP Standards for general practices"
+   },
+   {
+    "duty": "Privacy and correction",
+    "detail": "Use or disclose information only with an appropriate legal basis. Handle correction requests under applicable privacy law; if requested, take reasonable steps to notify prior recipients where required and practicable.",
+    "source": "Office of the Australian Information Commissioner, Australian Privacy Principles 6 and 13"
+   },
+   {
+    "duty": "Data-breach assessment",
+    "detail": "Assess a suspected breach promptly. Eligible data breaches must be notified to affected individuals and the OAIC as required; seek privacy advice about applicable state or territory obligations.",
+    "source": "Office of the Australian Information Commissioner, Notifiable Data Breaches scheme"
+   }
+  ],
+  "sampleWording": [
+   "I am sorry. We found an error in the report dated [date]. It stated [incorrect wording]; the corrected information is [correction].",
+   "We are checking who received the report and what decisions may have relied on it. With the appropriate authority, we will contact relevant recipients and keep you updated.",
+   "Some details are still being checked. I will explain what we know now and when we expect to update you."
+  ],
+  "documents": [
+   "Original report and verified source records",
+   "Dated corrected report or addendum identifying the superseded version",
+   "Recipient and communication log, including acknowledgements",
+   "Practice incident and, if applicable, privacy breach record"
+  ],
+  "actions": [
+   {
+    "action": "Verify the error, preserve the original and identify recipients and time-sensitive consequences.",
+    "who": "Report author or responsible GP",
+    "when": "Promptly on discovery"
+   },
+   {
+    "action": "Explain material errors to the patient, apologise and agree on support and updates.",
+    "who": "Responsible GP",
+    "when": "Promptly, with urgency proportionate to impact"
+   },
+   {
+    "action": "Issue the correction and contact relevant recipients using an appropriate disclosure basis; confirm receipt.",
+    "who": "Responsible GP or delegated practice staff",
+    "when": "Urgently if decisions or safety may be affected; otherwise promptly"
+   },
+   {
+    "action": "Assess any privacy breach and seek indemnity or legal advice for serious, disputed or potentially compensable matters.",
+    "who": "Practice privacy lead and principal",
+    "when": "As soon as identified"
+   },
+   {
+    "action": "Update the patient, complete the incident record and review contributing system factors.",
+    "who": "Responsible GP and practice manager",
+    "when": "At the agreed follow-up and after initial containment"
+   }
+  ],
+  "switchToClinical": [
+   "Possible immediate harm or altered care resulting from reliance on the report: arrange urgent clinical assessment.",
+   "Immediate danger or an acute crisis: arrange emergency assistance."
+  ]
  }
 }

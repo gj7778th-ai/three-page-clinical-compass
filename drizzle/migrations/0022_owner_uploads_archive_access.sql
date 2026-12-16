@@ -1,0 +1,1 @@
+CREATE POLICY "Owner manages uploads archive" ON storage.objects FOR ALL TO authenticated USING (bucket_id = 'uploads-archive' AND public.has_role(auth.uid(), 'admin'::public.app_role)) WITH CHECK (bucket_id = 'uploads-archive' AND public.has_role(auth.uid(), 'admin'::public.app_role));

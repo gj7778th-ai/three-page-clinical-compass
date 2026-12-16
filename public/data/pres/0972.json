@@ -395,6 +395,34 @@
   {
    "group": "Patients in Remote / Rural Australia",
    "advice": "Limited access to local GPs or pharmacies. Utilize Patient Delivered Partner Therapy (PDPT) where authorized by state health department guidelines, or coordinate with local Aboriginal Community Controlled Health Services (ACCHS)."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "If a parent has an STI that can be transmitted during pregnancy or birth, arrange prompt paediatric assessment of the infant, including urgent assessment for possible congenital syphilis. Coordinate parental partner notification and treatment without delaying the infant’s care."
+  },
+  {
+   "group": "Children",
+   "advice": "An STI in a child may indicate sexual abuse, although perinatal and other transmission routes must also be considered. Seek prompt advice from a paediatric or child protection service; follow jurisdictional mandatory reporting requirements and avoid repeated questioning or examination."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer a private consultation and explain confidentiality and its limits, including mandatory reporting where applicable; assess the young person’s capacity to consent. Discuss safe partner notification, coercion and age or power differences, and offer support if disclosure may put them at risk."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Do not assume older patients are sexually inactive; ask about recent partners and exposures without judgement. Discuss discreet notification and testing, including for new partners after separation or bereavement."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter rather than relying on a partner or family member, and explain confidentiality before discussing notification. Explore language, stigma, cost and access barriers, and offer culturally appropriate notification options."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible communication and supported decision-making while assessing consent individually; do not assume incapacity or involve a carer without permission. Offer a private opportunity to discuss partner notification, coercion and safety."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and ask about partners and sexual practices without assumptions; tailor testing sites to anatomy and exposure. Discuss whether notification could disclose someone’s sexuality, gender identity or HIV status, and offer confidential notification options."
   }
  ],
  "patientEducation": [
@@ -664,5 +692,469 @@
    "why": "Chemsex is strongly linked to higher-risk transmission networks, anonymous contacts, and hepatitis C/HIV coinfection."
   }
  ],
- "n": 972
+ "n": 972,
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy or postpartum",
+   "ddx": "Primary or Secondary Syphilis, Chlamydia trachomatis genital infection",
+   "clue": "Urgently assess syphilis exposure and use pregnancy-appropriate treatment; arrange obstetric input and chlamydia test of cure.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Infant",
+   "ddx": "Primary or Secondary Syphilis",
+   "clue": "Maternal infection or exposure warrants prompt paediatric assessment for congenital syphilis.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Neisseria gonorrhoeae infection, Chlamydia trachomatis genital infection",
+   "clue": "Consider abuse as well as perinatal transmission; seek paediatric and child-protection advice without repeated questioning.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Men who have sex with men",
+   "ddx": "Neisseria gonorrhoeae infection, Lymphogranuloma venereum, Mpox",
+   "clue": "Ask about exposed sites and test accordingly; painful proctitis with rectal chlamydia raises concern for LGV.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller",
+   "ddx": "Chancroid, Donovanosis",
+   "clue": "Genital ulceration after exposure in an endemic setting warrants specialist-guided testing.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What infection was diagnosed, and can we check the result and any resistance testing?",
+    "answers": [
+     {
+      "answer": "Chlamydia",
+      "pointsTo": "Chlamydia trachomatis genital infection",
+      "why": "The diagnosis determines the notification window and partner treatment."
+     },
+     {
+      "answer": "Early syphilis",
+      "pointsTo": "Primary or Secondary Syphilis",
+      "why": "Stage and exposure timing guide tracing and presumptive treatment."
+     },
+     {
+      "answer": "Mycoplasma genitalium",
+      "pointsTo": "Mycoplasma genitalium urethritis/cervicitis",
+      "why": "Partner testing and resistance-guided treatment differ from routine chlamydia management."
+     }
+    ]
+   },
+   {
+    "q": "When was the most recent possible HIV exposure?",
+    "answers": [
+     {
+      "answer": "Less than 72 hours ago",
+      "pointsTo": "Acute HIV Seroconversion Illness",
+      "why": "Urgent HIV post-exposure prophylaxis assessment is time-critical."
+     }
+    ]
+   },
+   {
+    "q": "Could telling a partner put you at risk?",
+    "answers": [
+     {
+      "answer": "Yes or unsure",
+      "pointsTo": "Safety planning and supported notification",
+      "why": "Even anonymous messages may reveal the index patient's identity."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Review index pathology and treatment",
+    "why": "Confirm the organism, stage and available susceptibility before advising contacts.",
+    "positive": "Pathogen-specific positive result or documented resistance.",
+    "changes": "Determines notification window, contact testing and treatment."
+   },
+   {
+    "test": "Chlamydia and gonorrhoea NAAT at exposed sites",
+    "why": "Detect frequently asymptomatic infection; select urine or genital, rectal and pharyngeal samples according to anatomy and exposure.",
+    "positive": "Organism-specific NAAT detected.",
+    "changes": "Treat the identified infection and notify relevant partners; collect gonococcal culture before treatment where feasible."
+   },
+   {
+    "test": "Gonorrhoea culture and susceptibility",
+    "why": "Identify antimicrobial resistance, especially with symptoms or treatment failure.",
+    "positive": "Neisseria gonorrhoeae grown, with susceptibility profile.",
+    "changes": "Guides treatment and specialist advice."
+   },
+   {
+    "test": "Syphilis treponemal serology and quantitative RPR",
+    "why": "Assess exposed contacts and establish a pretreatment baseline; early infection can initially be seronegative.",
+    "positive": "Reactive treponemal test with RPR titre; interpretation requires history and prior results.",
+    "changes": "Stage and treat appropriately; repeat testing after recent exposure even if initially negative."
+   },
+   {
+    "test": "HIV fourth-generation antigen/antibody test, with HIV RNA when indicated",
+    "why": "Assess exposure or suspected acute infection; a recent exposure may be within the window period.",
+    "positive": "Reactive screening test with confirmatory testing, or HIV RNA detected.",
+    "changes": "Arrange urgent HIV specialist care if confirmed; a negative baseline test does not exclude very recent exposure or delay PEP."
+   },
+   {
+    "test": "Hepatitis B serology",
+    "why": "Determine infection and immunity after relevant exposure.",
+    "positive": "HBsAg detected indicates current infection; anti-HBs helps assess immunity.",
+    "changes": "Arrange care for infection or urgent vaccine and immunoglobulin assessment after exposure if susceptible."
+   },
+   {
+    "test": "Pregnancy test when pregnancy is possible",
+    "why": "Pregnancy changes antibiotic choice and urgency of syphilis assessment.",
+    "positive": "Urine or serum hCG detected.",
+    "changes": "Use pregnancy-appropriate treatment and arrange obstetric or sexual health input."
+   },
+   {
+    "test": "Mycoplasma genitalium NAAT with macrolide resistance testing",
+    "why": "Assess symptomatic patients and relevant current partners according to local guidance.",
+    "positive": "M. genitalium detected, with or without a macrolide resistance mutation.",
+    "changes": "Guide sequential treatment and arrange test of cure."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Chlamydia trachomatis genital infection",
+    "features": "Often asymptomatic; dysuria, cervicitis or urethral discharge may occur.",
+    "discriminator": "A confirmed chlamydia contact warrants site-specific testing and presumptive treatment.",
+    "tests": "Chlamydia NAAT at exposed sites.",
+    "expected": "Chlamydia DNA detected.",
+    "management": "Doxycycline 100 mg orally twice daily for 7 days; pregnancy requires an alternative such as azithromycin 1 g orally once.",
+    "disposition": "GP review if symptoms persist; retest at 3 months for reinfection. Arrange test of cure in pregnancy."
+   },
+   {
+    "tier": "common",
+    "condition": "Neisseria gonorrhoeae infection",
+    "features": "Purulent urethral discharge or cervicitis; rectal and pharyngeal infection can be asymptomatic.",
+    "discriminator": "Confirmed exposure or purulent discharge prompts testing and presumptive treatment without waiting for results.",
+    "tests": "NAAT at exposed sites and culture with susceptibility where feasible before treatment.",
+    "expected": "Gonococcal NAAT detected or culture positive.",
+    "management": "Ceftriaxone 1 g intramuscularly once; treat possible chlamydia if not excluded. Check current local antimicrobial guidance.",
+    "disposition": "GP or sexual health review; arrange gonorrhoea test of cure and repeat screening at 3 months."
+   },
+   {
+    "tier": "common",
+    "condition": "Trichomonas vaginalis infection",
+    "features": "Vaginal discharge, irritation and sometimes a characteristic malodour; partners may be asymptomatic.",
+    "discriminator": "A positive trichomonas result or known exposure directs partner treatment.",
+    "tests": "Trichomonas NAAT on an appropriate genital specimen.",
+    "expected": "Trichomonas vaginalis detected.",
+    "management": "Metronidazole 400 mg orally twice daily for 7 days; arrange treatment of current partners.",
+    "disposition": "GP review if symptoms persist or recur; consider repeat testing if reinfection or treatment failure is suspected."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Mycoplasma genitalium urethritis/cervicitis",
+    "features": "Persistent or recurrent urethritis or cervicitis, sometimes after initial treatment.",
+    "discriminator": "Macrolide resistance testing directs treatment; do not assume all exposed partners need empirical antibiotics.",
+    "tests": "M. genitalium NAAT with macrolide resistance testing.",
+    "expected": "M. genitalium detected; resistance mutation may be present.",
+    "management": "Doxycycline 100 mg orally twice daily for 7 days, followed immediately by resistance-guided therapy; seek sexual health advice for pregnancy or complex resistance.",
+    "disposition": "Sexual health or GP review with test of cure 2–3 weeks after treatment completion."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Primary or Secondary Syphilis",
+    "features": "A usually painless indurated ulcer in primary disease; rash including palms and soles or mucosal lesions in secondary disease.",
+    "discriminator": "A recent contact of infectious syphilis may need presumptive treatment even with initially negative serology.",
+    "tests": "Treponemal serology and quantitative RPR; lesion PCR if available.",
+    "expected": "Reactive treponemal serology, RPR titre or positive lesion PCR; early serology may be negative.",
+    "management": "For early syphilis, benzathine benzylpenicillin 1.8 g intramuscularly once; assess allergy and stage. Obtain urgent specialist advice in pregnancy or allergy.",
+    "disposition": "Same-day assessment of recent contacts, especially in pregnancy; arrange serial serology and public health notification under local requirements."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute HIV Seroconversion Illness",
+    "features": "Fever, rash, sore throat and lymphadenopathy after a recent exposure.",
+    "discriminator": "A negative baseline test does not exclude recent infection or remove the need for urgent PEP assessment.",
+    "tests": "Fourth-generation HIV antigen/antibody test; HIV RNA if acute infection is suspected.",
+    "expected": "Reactive screening test or detectable HIV RNA, with confirmatory testing.",
+    "management": "Assess immediately for HIV PEP if exposure was within 72 hours; if HIV is confirmed, arrange prompt antiretroviral treatment through an HIV prescriber.",
+    "disposition": "Same-day ED or sexual health service for time-critical PEP; urgent HIV specialist follow-up for suspected or confirmed infection."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Herpes Simplex Virus Type 1 or Type 2 primary outbreak",
+    "features": "Painful grouped vesicles or ulcers, dysuria and tender inguinal nodes.",
+    "discriminator": "Lesion PCR can identify HSV type; partner advice focuses on symptoms, transmission and shared decisions rather than empirical antibiotics.",
+    "tests": "HSV PCR from a fresh lesion.",
+    "expected": "HSV-1 or HSV-2 DNA detected.",
+    "management": "Treat a first episode promptly with an oral antiviral, using a current local regimen; provide analgesia and transmission counselling.",
+    "disposition": "GP or sexual health review within days; urgent assessment for urinary retention, severe pain or pregnancy."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Acute Hepatitis B virus transmission",
+    "features": "Often asymptomatic; fatigue, nausea, dark urine and jaundice can occur.",
+    "discriminator": "Contact vaccination and immunity status determine post-exposure prevention.",
+    "tests": "HBsAg, anti-HBs and anti-HBc; liver function tests.",
+    "expected": "HBsAg positive in current infection; anti-HBc IgM supports acute infection.",
+    "management": "Arrange supportive care; promptly assess susceptible exposed partners for hepatitis B vaccine and immunoglobulin.",
+    "disposition": "Same-day specialist or public health advice for recent exposure; urgent hospital assessment for coagulopathy, confusion or severe illness."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pelvic Inflammatory Disease (PID) polymicrobial",
+    "features": "Lower abdominal pain with cervical motion, uterine or adnexal tenderness, sometimes fever.",
+    "discriminator": "A normal ultrasound or negative STI test does not exclude PID.",
+    "tests": "Pregnancy test, chlamydia and gonorrhoea NAAT; pelvic ultrasound when abscess or another cause is suspected.",
+    "expected": "Clinical pelvic tenderness; ultrasound may show a tubo-ovarian abscess but can be normal.",
+    "management": "Start guideline-directed broad-spectrum antibiotics promptly after specimens; arrange partner assessment for identified STIs.",
+    "disposition": "Same-day assessment; ED for severe pain, vomiting, pregnancy, suspected abscess or systemic illness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Bacterial Vaginosis",
+    "features": "Thin homogeneous vaginal discharge with a fishy odour.",
+    "discriminator": "Does not itself require routine partner notification or partner treatment.",
+    "tests": "Clinical assessment, vaginal pH and microscopy when available.",
+    "expected": "Elevated vaginal pH and clue cells; a positive amine odour test may be present.",
+    "management": "For symptomatic infection, metronidazole 400 mg orally twice daily for 7 days.",
+    "disposition": "GP review if symptoms persist or recur."
+   },
+   {
+    "tier": "rare",
+    "condition": "Lymphogranuloma venereum",
+    "features": "Painful proctitis with rectal discharge or bleeding, or tender inguinal lymphadenopathy.",
+    "discriminator": "A positive rectal chlamydia test with compatible proctitis warrants LGV testing and specialist advice.",
+    "tests": "Chlamydia NAAT at the affected site followed by LGV genotyping where available.",
+    "expected": "Chlamydia detected with LGV-associated genotype.",
+    "management": "Doxycycline 100 mg orally twice daily for 21 days; arrange partner assessment.",
+    "disposition": "Prompt sexual health referral and follow-up."
+   },
+   {
+    "tier": "rare",
+    "condition": "Donovanosis",
+    "features": "Painless, beefy-red genital ulceration that bleeds easily.",
+    "discriminator": "Consider with relevant epidemiological exposure and a progressive ulcer.",
+    "tests": "Lesion microscopy or PCR where available, with specialist input.",
+    "expected": "Donovan bodies on microscopy or organism DNA detected.",
+    "management": "Arrange specialist-guided antibiotic treatment and partner assessment.",
+    "disposition": "Prompt sexual health or infectious diseases referral."
+   },
+   {
+    "tier": "rare",
+    "condition": "Chancroid",
+    "features": "Painful genital ulceration with tender inguinal lymphadenopathy.",
+    "discriminator": "Consider after exposure in an endemic setting; also test for other causes of genital ulceration.",
+    "tests": "Lesion PCR or culture for Haemophilus ducreyi where available.",
+    "expected": "H. ducreyi detected or cultured.",
+    "management": "Arrange specialist-guided antibiotic treatment and partner assessment.",
+    "disposition": "Prompt sexual health or infectious diseases referral."
+   },
+   {
+    "tier": "rare",
+    "condition": "Mpox",
+    "features": "Painful anogenital or other vesiculopustular lesions, sometimes with fever or lymphadenopathy.",
+    "discriminator": "Compatible lesions after close contact with a case or relevant exposure.",
+    "tests": "Mpox PCR from lesion swab using local infection-control procedures.",
+    "expected": "Mpox virus DNA detected.",
+    "management": "Provide analgesia, infection-control advice and public health contact assessment; discuss antiviral treatment with a specialist for severe disease.",
+    "disposition": "Same-day sexual health or public health advice; ED for severe pain, systemic illness or inability to maintain hydration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Disseminated Gonococcal Infection",
+    "features": "Fever with migratory joint pain, tenosynovitis, pustular skin lesions or a swollen joint.",
+    "discriminator": "Septic arthritis can occur without genital symptoms.",
+    "tests": "Blood cultures, joint aspirate for culture and NAAT, and gonorrhoea testing at exposed mucosal sites.",
+    "expected": "Gonococcus detected or cultured from a joint, blood or mucosal site.",
+    "management": "Collect cultures promptly and start parenteral ceftriaxone according to hospital guidance; do not delay treatment in an unwell patient.",
+    "disposition": "Immediate ED assessment and infectious diseases review."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "doxycycline",
+    "dose": "100 mg",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "7 days for uncomplicated chlamydia",
+    "adverse": "Nausea, oesophagitis, photosensitivity.",
+    "contraindications": "Pregnancy; assess age and breastfeeding before prescribing.",
+    "monitoring": "Take with water and remain upright; separate from iron, calcium and antacids.",
+    "source": "Australian STI Management Guidelines; Australian Medicines Handbook"
+   },
+   {
+    "drug": "azithromycin",
+    "dose": "1 g",
+    "route": "oral",
+    "frequency": "once",
+    "duration": "single dose for chlamydia when appropriate, including pregnancy",
+    "adverse": "Gastrointestinal upset; QT prolongation.",
+    "contraindications": "Macrolide hypersensitivity; assess QT risk.",
+    "monitoring": "Arrange chlamydia test of cure in pregnancy.",
+    "source": "Australian STI Management Guidelines"
+   },
+   {
+    "drug": "ceftriaxone",
+    "dose": "1 g",
+    "route": "intramuscular",
+    "frequency": "once",
+    "duration": "single dose for uncomplicated gonorrhoea; verify current local guidance",
+    "adverse": "Injection pain, rash, hypersensitivity.",
+    "contraindications": "Previous serious ceftriaxone or cephalosporin hypersensitivity; assess other beta-lactam allergy.",
+    "monitoring": "Review susceptibility and arrange test of cure.",
+    "source": "Australian STI Management Guidelines; local antimicrobial guidance"
+   },
+   {
+    "drug": "benzathine benzylpenicillin",
+    "dose": "1.8 g (2.4 million units)",
+    "route": "deep intramuscular",
+    "frequency": "once",
+    "duration": "single dose for early syphilis",
+    "adverse": "Injection pain, hypersensitivity, Jarisch–Herxheimer reaction.",
+    "contraindications": "Serious penicillin hypersensitivity; never administer intravenously.",
+    "monitoring": "Document pretreatment quantitative RPR and arrange serial serology.",
+    "source": "Australian STI Management Guidelines"
+   },
+   {
+    "drug": "metronidazole",
+    "dose": "400 mg",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "7 days",
+    "adverse": "Nausea and metallic taste.",
+    "contraindications": "Nitroimidazole hypersensitivity.",
+    "monitoring": "Check interactions, including warfarin, and review persistent symptoms.",
+    "source": "Australian STI Management Guidelines; Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for anaphylaxis, collapse or immediate danger of violence.",
+    "Attend ED now for severe pelvic pain, fever with vomiting, a hot swollen joint, severe systemic illness, or urinary retention.",
+    "If HIV exposure was within 72 hours, seek PEP assessment immediately; do not wait for test results."
+   ],
+   "amber": [
+    "Seek same-day assessment for pregnancy with syphilis exposure, a recent hepatitis B exposure when immunity is uncertain, or suspected acute HIV infection.",
+    "Contact the GP or sexual health service promptly for new genital ulcers, persistent discharge, worsening symptoms, treatment adverse effects or inability to notify partners safely."
+   ],
+   "green": [
+    "Arrange review of results and partner-notification progress within 1–2 weeks, using a safe contact method.",
+    "Arrange condition-specific test of cure where indicated and repeat chlamydia or gonorrhoea testing at 3 months for reinfection."
+   ]
+  },
+  "pearls": [
+   "Confirm the index diagnosis and stage. Use the current Australian contact-tracing guidance for organism-specific look-back periods; recent partners may need treatment even if their initial test is negative.",
+   "Explore privacy and violence risk before notification. Anonymous messages cannot guarantee that the recipient will not infer the sender's identity.",
+   "Offer patient-led, anonymous or clinician-assisted notification. Explain that statutory public health reporting is separate from partner notification.",
+   "Patient-delivered partner therapy is not a substitute for assessment and is not routinely appropriate for every STI. Check current jurisdictional rules, local policy, allergies, pregnancy and access to testing before considering it.",
+   "For chlamydia, avoid sex for 7 days after treatment starts and until the course is completed, symptoms have resolved and current partners have been treated; give organism-specific advice for other infections.",
+   "Acute hepatitis C may follow sexual or blood exposure. Test exposed contacts with hepatitis C antibody and, when recent infection is suspected, HCV RNA; refer confirmed infection for antiviral treatment.",
+   "Consider vulvovaginal candidiasis with intense itch and curdy discharge, non-infective urethral irritation after chemical or mechanical exposure, and Behçet disease with recurrent oral and genital ulcers; routine STI partner antibiotics do not treat these conditions.",
+   "Maternal syphilis exposure or infection requires urgent pregnancy-appropriate assessment. An exposed newborn needs prompt paediatric assessment for congenital syphilis."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy or postpartum",
+    "ddx": "Primary or Secondary Syphilis, Chlamydia trachomatis genital infection",
+    "clue": "Urgently assess syphilis exposure and use pregnancy-appropriate treatment; arrange obstetric input and chlamydia test of cure."
+   },
+   {
+    "variant": "Infant",
+    "ddx": "Primary or Secondary Syphilis",
+    "clue": "Maternal infection or exposure warrants prompt paediatric assessment for congenital syphilis."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Neisseria gonorrhoeae infection, Chlamydia trachomatis genital infection",
+    "clue": "Consider abuse as well as perinatal transmission; seek paediatric and child-protection advice without repeated questioning."
+   },
+   {
+    "variant": "Men who have sex with men",
+    "ddx": "Neisseria gonorrhoeae infection, Lymphogranuloma venereum, Mpox",
+    "clue": "Ask about exposed sites and test accordingly; painful proctitis with rectal chlamydia raises concern for LGV."
+   },
+   {
+    "variant": "Returned traveller",
+    "ddx": "Chancroid, Donovanosis",
+    "clue": "Genital ulceration after exposure in an endemic setting warrants specialist-guided testing."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Reason for request",
+    "q": "Have you received an STI diagnosis, been told you are a contact, or are you seeking advice before a result?",
+    "why": "Clarifies whether this is index-case notification or contact assessment."
+   },
+   {
+    "area": "Diagnosis",
+    "q": "What infection was named, when was the test taken, and do you have the result or treatment details?",
+    "why": "Confirms the organism, stage and appropriate pathway."
+   },
+   {
+    "area": "Timing",
+    "q": "When was your most recent sexual contact with each relevant partner, and when did symptoms or testing first occur?",
+    "why": "Determines time-critical prevention and the tracing window."
+   },
+   {
+    "area": "Partners",
+    "q": "Which regular, casual or anonymous partners might have been exposed during the relevant period, and how could they be reached?",
+    "why": "Plans feasible notification without assumptions about relationships."
+   },
+   {
+    "area": "Exposure sites",
+    "q": "What kinds of contact occurred, including oral, vaginal or anal sex and shared sex toys?",
+    "why": "Selects anatomical sites for testing."
+   },
+   {
+    "area": "Symptoms",
+    "q": "Have you or a partner had discharge, dysuria, genital sores, rectal pain or bleeding, rash or fever? When did these begin?",
+    "why": "Identifies symptomatic infection and urgency."
+   },
+   {
+    "area": "Complications",
+    "q": "Do you have severe pelvic or testicular pain, vomiting, a swollen joint, severe headache or trouble passing urine?",
+    "why": "Screens for complications requiring urgent assessment."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Could you or an exposed partner be pregnant, or has there been a recent birth?",
+    "why": "Changes treatment and urgency, particularly for syphilis."
+   },
+   {
+    "area": "Safety",
+    "q": "Is there any chance a partner might threaten, control or hurt you if an STI or notification is discussed?",
+    "why": "Guides safe, supported notification and avoids unintended disclosure."
+   },
+   {
+    "area": "Consent and coercion",
+    "q": "Were the contacts consensual, and do you feel able to make decisions about testing and notification?",
+    "why": "Identifies coercion and support or safeguarding needs."
+   },
+   {
+    "area": "Treatment",
+    "q": "Have you or your partner already taken antibiotics, missed doses, or had a reaction to an antibiotic?",
+    "why": "Avoids duplicate treatment and guides safe prescribing."
+   },
+   {
+    "area": "Prevention",
+    "q": "Were condoms used, is HIV PrEP being taken, and are hepatitis B vaccinations up to date?",
+    "why": "Assesses prevention needs and hepatitis B susceptibility."
+   },
+   {
+    "area": "Notification preferences",
+    "q": "Would you prefer to tell partners yourself, use an anonymous service, or have a clinician help?",
+    "why": "Supports a practical, patient-centred plan."
+   },
+   {
+    "area": "Access and follow-up",
+    "q": "Can your partners attend a clinic, and what is a safe way and time for us to contact you about results?",
+    "why": "Addresses treatment access while protecting confidentiality."
+   }
+  ]
+ }
 }

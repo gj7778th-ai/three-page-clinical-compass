@@ -1,16 +1,23 @@
+import { BackToChapter } from "@/components/BackToChapter";
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import { PictureEditor } from "@/components/PictureEditor";
 import { PROCEDURE_IMAGES, type ProcedurePage } from "@/lib/procedurePages";
-import { fetchSheetAsset } from "@/lib/sheetAssets";
+import { hiddenSheet } from "@/lib/hiddenSheets";
 import { useShowProcedures } from "@/lib/devPreview";
 import { ComingSoon } from "@/components/ComingSoon";
+import { EducationNotice } from "@/components/EducationNotice";
 
 export const Route = createFileRoute("/procedure/$slug")({
   loader: async ({ params }) => {
     if (!/^[a-z0-9-]+$/.test(params.slug)) throw notFound();
-    return fetchSheetAsset<ProcedurePage>(`/procedures/${params.slug}.json`);
+    return (await hiddenSheet<ProcedurePage>("procedures", params.slug)) ?? null;
   },
-  head: ({ loaderData }) => ({ meta: [{ title: loaderData ? `${loaderData.title} – GP Atlas` : "Procedure – GP Atlas" }, { name: "robots", content: "noindex" }] }),
+  ssr: false, // released only to the owner and editors until Part 4 is public
+  head: ({ loaderData }) => {
+    const title = `${loaderData?.title ?? "Procedure"} – GP Atlas`;
+    const description = `Educational guide to ${loaderData?.title ?? "procedures"}; appropriate training and competence are required.`;
+    return { meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] };
+  },
   errorComponent: ({ error }: ErrorComponentProps) => <p className="p-6">{error instanceof Error ? error.message : "Could not load this procedure."}</p>,
   notFoundComponent: () => <p className="p-6">Procedure not found.</p>,
   component: Procedure,
@@ -24,14 +31,15 @@ const Box = ({ title, tab, children }: { title: string; tab: number; children: R
 function Procedure() {
   const p = Route.useLoaderData();
   const show = useShowProcedures();
-  if (!show) return <ComingSoon part="Part 4 – Procedures" />;
+  if (!show || !p) return <ComingSoon part="Part 4 – Procedures" />;
   const img = (k: string) => { const i = PROCEDURE_IMAGES[k]; return i ? <figure key={k} className="mt-4"><img src={i.src} alt={i.alt} loading="lazy" className="w-full rounded-md border bg-white" /><figcaption className="mt-1 text-xs text-muted-foreground">{i.alt}</figcaption><PictureEditor url={i.src} page={`/procedure/${p.slug}`} /></figure> : null; };
   return (
-    <main className="mx-auto max-w-5xl p-4 sm:p-6">
+    <main className="mx-auto max-w-5xl p-4 sm:p-6"><BackToChapter className="no-print mb-2 inline-block rounded-md bg-navy px-3 py-1.5 text-sm font-bold text-primary-foreground" />
       <Link to="/book" hash="procedures" className="text-sm text-muted-foreground hover:underline">← Part 4 Procedures</Link>
       <h1 className="mt-2 font-display text-3xl font-bold">{p.title}</h1>
+      <EducationNotice procedures />
       <p className="mt-1 text-sm text-muted-foreground">Also known as: {p.synonyms.join(" · ")}</p>
-      {p.review && <p className="mt-2 inline-block rounded bg-destructive/10 px-2 py-1 text-xs font-semibold text-destructive">{p.review}</p>}
+      
       <p className="mt-3">{p.overview}</p>
       <p className="mt-1 text-sm"><b>Time:</b> {p.time}</p>
       <div className="grid gap-x-4 md:grid-cols-2">

@@ -401,6 +401,38 @@
   {
    "group": "Vegetarians/Vegans",
    "advice": "High risk for B12 and Iron deficiency causing progressive weakness."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess tone, feeding and motor milestones; loss of previously acquired skills or progressive hypotonia warrants urgent paediatric assessment. Breathing difficulty or poor feeding requires emergency assessment."
+  },
+  {
+   "group": "Children",
+   "advice": "Ask about loss of motor skills, falls, difficulty climbing stairs and family history of neuromuscular disease. Progressive weakness warrants prompt paediatric assessment; swallowing or breathing difficulty requires emergency assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess growth, nutrition, exercise tolerance and mental health, while considering anaemia, thyroid disease and neuromuscular conditions. Offer confidential time alone and assess the young person’s capacity to consent."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Consider iron deficiency, anaemia and thyroid disease, including postpartum thyroiditis, alongside neurological causes. Progressive weakness with swallowing or breathing difficulty requires emergency assessment."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter rather than relying on family, and ask about diet, prior investigations and treatments. Consider nutritional deficiencies and other causes guided by the person’s history and exposures."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange accessible blood tests and neurology or rehabilitation assessment, using telehealth where appropriate. Plan urgent transfer if weakness progresses rapidly or affects breathing or swallowing."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask the person about changes from their usual strength and function rather than attributing new weakness to an existing disability. Provide accessible communication and examination adjustments, and involve supporters only with consent."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask respectfully about all medicines without assuming identity or anatomy. For people taking spironolactone as part of gender-affirming care, check potassium and renal function because hyperkalaemia can cause weakness."
   }
  ],
  "patientEducation": [
@@ -679,5 +711,479 @@
    "ask": "\"Do you use any substances like cannabis or others that might affect your energy?\"",
    "reason": "Cannabis/Opioids can cause significant physical lethargy and slowing."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Sarcopenia / Frailty of ageing, Medication side effects (Statins, Polypharmacy), Polymyalgia Rheumatica (stiffness mimicking weakness)",
+   "clue": "Compare function with baseline, review medicines and ask about falls; new headache or visual symptoms with girdle stiffness needs emergency assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Iron deficiency / Anaemia, Hypothyroidism",
+   "clue": "Ask about bleeding and postpartum thyroid symptoms; check FBC, ferritin and thyroid function when indicated.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Post-menopause",
+   "ddx": "Iron deficiency / Anaemia, Occult Malignancy (Paraneoplastic syndrome)",
+   "clue": "Iron deficiency anaemia warrants assessment for gastrointestinal blood loss, including malignancy.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Occupation or activity: vegetarian or vegan diet",
+   "ddx": "Vitamin B12 deficiency (subacute combined degeneration), Iron deficiency / Anaemia",
+   "clue": "Ask about dietary intake and supplementation; check B12, FBC and ferritin when clinically indicated.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is there difficulty generating force, or mainly tiredness and slowed movement?",
+    "answers": [
+     {
+      "answer": "Cannot rise from a chair despite trying",
+      "pointsTo": "Inflammatory Myopathy (Dermatomyositis/Polymyositis)",
+      "why": "Proximal motor weakness suggests a muscle disorder."
+     },
+     {
+      "answer": "Movement is slow and small, with stiffness",
+      "pointsTo": "Parkinson's Disease (bradykinesia)",
+      "why": "Bradykinesia is not necessarily loss of muscle power."
+     },
+     {
+      "answer": "Generalised exhaustion with exertional breathlessness",
+      "pointsTo": "Iron deficiency / Anaemia",
+      "why": "Anaemia can cause fatigue without focal motor weakness."
+     }
+    ]
+   },
+   {
+    "q": "Are the eyelids, speech, swallowing or breathing affected?",
+    "answers": [
+     {
+      "answer": "Drooping eyelids or double vision worsens with use",
+      "pointsTo": "Myasthenia Gravis (fatigable weakness)",
+      "why": "Fluctuating ocular weakness is characteristic."
+     },
+     {
+      "answer": "Progressive slurring or swallowing difficulty with wasting",
+      "pointsTo": "Motor Neurone Disease (ALS)",
+      "why": "Bulbar and limb motor involvement warrants urgent assessment."
+     },
+     {
+      "answer": "Breathlessness at rest or unable to manage saliva",
+      "pointsTo": "Emergency assessment",
+      "why": "Respiratory or bulbar weakness can rapidly threaten life."
+     }
+    ]
+   },
+   {
+    "q": "What else has changed alongside the slowing?",
+    "answers": [
+     {
+      "answer": "Cold intolerance and constipation",
+      "pointsTo": "Hypothyroidism",
+      "why": "Suggests reduced thyroid function."
+     },
+     {
+      "answer": "Low mood or loss of interest",
+      "pointsTo": "Depression (pseudodementia/psychomotor retardation)",
+      "why": "Depression can cause prominent psychomotor slowing."
+     },
+     {
+      "answer": "Numb feet and impaired balance",
+      "pointsTo": "Vitamin B12 deficiency (subacute combined degeneration)",
+      "why": "B12 deficiency can affect sensation and posterior columns."
+     },
+     {
+      "answer": "Snoring, witnessed apnoeas and daytime sleepiness",
+      "pointsTo": "Obstructive Sleep Apnoea",
+      "why": "Sleep fragmentation may present as reduced energy and concentration."
+     },
+     {
+      "answer": "Orthopnoea and ankle swelling",
+      "pointsTo": "Congestive Heart Failure",
+      "why": "Fluid overload and reduced exercise tolerance suggest cardiac disease."
+     }
+    ]
+   },
+   {
+    "q": "Have medicines, chronic conditions or body weight changed?",
+    "answers": [
+     {
+      "answer": "Symptoms followed a statin or dose increase",
+      "pointsTo": "Medication side effects (Statins, Polypharmacy)",
+      "why": "A temporal relationship supports medication-associated muscle symptoms."
+     },
+     {
+      "answer": "Sedatives or dopamine-blocking medicines were started or increased",
+      "pointsTo": "Medication side effects (Statins, Polypharmacy)",
+      "why": "These can cause sedation or drug-induced parkinsonism."
+     },
+     {
+      "answer": "Thirst, polyuria and weight loss",
+      "pointsTo": "Type 2 Diabetes (poor control)",
+      "why": "Symptomatic hyperglycaemia can cause fatigue and weight loss."
+     },
+     {
+      "answer": "Known kidney disease with worsening fatigue or fluid retention",
+      "pointsTo": "Chronic Kidney Disease",
+      "why": "Progression, anaemia or electrolyte disturbance may contribute."
+     },
+     {
+      "answer": "Movement is effortful with longstanding excess weight but power is preserved",
+      "pointsTo": "Obesity",
+      "why": "Increased movement effort may be perceived as weakness; new decline still needs assessment."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the change begin, and has it been steadily progressive, fluctuating or stepwise? What could you do before that you cannot do now?",
+    "why": "Establishes tempo, baseline and functional loss."
+   },
+   {
+    "area": "Character",
+    "q": "Do you feel exhausted, move more slowly, or find that a limb cannot generate enough force despite trying?",
+    "why": "Separates fatigue, bradykinesia and motor weakness."
+   },
+   {
+    "area": "Distribution",
+    "q": "Is one side worse? Are stairs, rising from a chair, lifting your arms, gripping or lifting the front of a foot difficult?",
+    "why": "Localises proximal, distal or asymmetric weakness."
+   },
+   {
+    "area": "Fatigability",
+    "q": "Does weakness or double vision worsen with repeated activity or later in the day and improve with rest?",
+    "why": "Identifies fatigable neuromuscular symptoms."
+   },
+   {
+    "area": "Bulbar and respiratory",
+    "q": "Have you had slurred speech, choking, difficulty swallowing, weak cough, breathlessness lying flat or morning headaches?",
+    "why": "Detects potentially dangerous bulbar or respiratory muscle weakness."
+   },
+   {
+    "area": "Movement and gait",
+    "q": "Have you noticed rest tremor, stiffness, smaller handwriting, reduced arm swing, shuffling, freezing or falls?",
+    "why": "Looks for parkinsonian movement changes and injury risk."
+   },
+   {
+    "area": "Muscle and sensory symptoms",
+    "q": "Any muscle pain, cramps, twitching, visible wasting, numbness or loss of balance in the dark?",
+    "why": "Distinguishes muscle, motor neurone and sensory pathway clues."
+   },
+   {
+    "area": "Pain and stiffness",
+    "q": "Are both shoulders or hips painful and stiff on waking, and how long does the stiffness last? Any new headache, scalp tenderness, jaw pain or visual change?",
+    "why": "Identifies polymyalgia rheumatica and possible giant cell arteritis."
+   },
+   {
+    "area": "Systemic symptoms",
+    "q": "Have you lost weight without trying, had fever, night sweats, reduced appetite, a new lump or blood in the stool?",
+    "why": "Looks for malignancy, inflammation or blood loss."
+   },
+   {
+    "area": "Endocrine symptoms",
+    "q": "Have you noticed cold intolerance, constipation, thirst, frequent urination, salt craving, dizziness on standing or darker skin?",
+    "why": "Looks for thyroid disease, diabetes or adrenal insufficiency."
+   },
+   {
+    "area": "Mood, sleep and cognition",
+    "q": "Have you lost interest or felt persistently low? How are sleep, memory and concentration; do you snore or stop breathing during sleep?",
+    "why": "Assesses depression, cognitive change and sleep apnoea."
+   },
+   {
+    "area": "Medicines and substances",
+    "q": "What prescribed, over-the-counter and complementary medicines do you take, and what changed before symptoms began? Include statins, steroids, sedatives, antipsychotics and alcohol.",
+    "why": "Identifies potentially reversible drug or alcohol effects."
+   },
+   {
+    "area": "Nutrition and exposures",
+    "q": "What do you usually eat, and have you had restricted intake, weight loss, gastrointestinal surgery, malabsorption or relevant occupational exposures?",
+    "why": "Assesses nutritional deficiency and exposure-related causes."
+   },
+   {
+    "area": "Function and supports",
+    "q": "How are bathing, dressing, shopping, medication management and walking affected? Have you fallen, and who can help at home?",
+    "why": "Guides immediate safety, rehabilitation and support needs."
+   },
+   {
+    "area": "History and family",
+    "q": "Do you have thyroid, kidney, heart or neurological disease, diabetes, or a family history of similar weakness or movement problems?",
+    "why": "Targets predispositions and inherited neurological disease."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC and iron studies",
+    "why": "Assess anaemia and iron deficiency in fatigue or reduced exercise tolerance.",
+    "positive": "Low haemoglobin with low ferritin supports iron deficiency anaemia.",
+    "changes": "Replace iron and investigate the source of deficiency, including gastrointestinal blood loss when indicated."
+   },
+   {
+    "test": "UEC, creatinine and estimated GFR; calcium",
+    "why": "Assess kidney disease and electrolyte or calcium abnormalities contributing to weakness.",
+    "positive": "Reduced estimated GFR or an electrolyte or calcium abnormality.",
+    "changes": "Treat the abnormality and arrange urgent assessment for severe abnormalities or associated ECG changes."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Assess for hypothyroidism in unexplained slowing, constipation or cold intolerance.",
+    "positive": "Elevated TSH with low free T4 in primary hypothyroidism.",
+    "changes": "Consider levothyroxine after assessing for adrenal insufficiency when suspected."
+   },
+   {
+    "test": "Vitamin B12 and FBC",
+    "why": "Assess nutritional deficiency in sensory loss, gait disturbance or anaemia.",
+    "positive": "Low B12, sometimes with macrocytosis; neurological disease may occur without anaemia.",
+    "changes": "Treat promptly and investigate the cause; do not delay treatment for progressive neurological symptoms."
+   },
+   {
+    "test": "Creatine kinase",
+    "why": "Assess suspected muscle injury in objective weakness, myalgia or statin exposure.",
+    "positive": "Elevated CK supports muscle injury; a normal CK does not exclude all myopathies.",
+    "changes": "Review medicines and arrange further assessment; marked elevation or dark urine requires urgent assessment."
+   },
+   {
+    "test": "ESR and CRP",
+    "why": "Support assessment of inflammatory disease when bilateral girdle pain and stiffness or systemic features are present.",
+    "positive": "Raised ESR or CRP supports inflammation but is not specific.",
+    "changes": "Interpret with the examination and investigate the suspected cause; normal results do not exclude all inflammatory disease."
+   },
+   {
+    "test": "HbA1c and blood glucose",
+    "why": "Assess diabetes control when symptoms or known diabetes suggest hyperglycaemia.",
+    "positive": "Elevated glucose or HbA1c supports hyperglycaemia.",
+    "changes": "Review diabetes treatment; severe symptomatic hyperglycaemia needs urgent assessment."
+   },
+   {
+    "test": "Morning serum cortisol and electrolytes",
+    "why": "Assess possible adrenal insufficiency when weight loss, postural symptoms, hyperpigmentation or unexplained electrolyte changes are present.",
+    "positive": "Low morning cortisol supports adrenal insufficiency; hyponatraemia or hyperkalaemia may occur.",
+    "changes": "Arrange urgent endocrine assessment and confirmatory testing; do not delay emergency treatment if adrenal crisis is suspected."
+   },
+   {
+    "test": "Targeted imaging and other cancer investigations",
+    "why": "Investigate specific symptoms, examination findings or unexplained iron deficiency rather than routinely imaging every patient.",
+    "positive": "A suspicious mass or lesion on the investigation selected for the clinical presentation.",
+    "changes": "Arrange urgent site-specific diagnostic referral; a normal chest X-ray does not exclude malignancy."
+   },
+   {
+    "test": "Specialist neurophysiology and targeted antibody testing",
+    "why": "Investigate progressive motor weakness or suspected myasthenia when the clinical pattern warrants it.",
+    "positive": "Neurogenic changes on electromyography support motor neurone disease; acetylcholine receptor antibodies or a neuromuscular transmission defect can support myasthenia.",
+    "changes": "Expedite neurology assessment; negative results do not by themselves exclude either diagnosis."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Sarcopenia / Frailty of ageing",
+    "features": "Reduced muscle strength, slower walking and difficulty with daily activities, often with weight or muscle loss.",
+    "discriminator": "Functional decline with reduced strength and reserve rather than a single focal neurological deficit.",
+    "tests": "Clinical assessment including gait, chair rise, strength and frailty assessment.",
+    "expected": "Slow gait or difficulty with repeated chair rises and reduced strength.",
+    "management": "Individualise progressive resistance exercise, nutrition and falls prevention; address contributing conditions.",
+    "disposition": "GP review within 2–4 weeks; refer to physiotherapy, dietetics or geriatrics according to needs and functional decline."
+   },
+   {
+    "tier": "common",
+    "condition": "Iron deficiency / Anaemia",
+    "features": "Fatigue, reduced exercise tolerance, exertional breathlessness or pallor.",
+    "discriminator": "Low exercise tolerance without a focal pattern of motor weakness; ask about bleeding.",
+    "tests": "FBC and ferritin.",
+    "expected": "Low haemoglobin and low ferritin in iron deficiency anaemia; microcytosis may be present.",
+    "management": "Ferrous sulfate 325 mg orally daily or on alternate days if appropriate; investigate and treat the cause of iron deficiency.",
+    "disposition": "GP review within 2–4 weeks with haemoglobin response; urgent assessment for significant bleeding, instability or severe symptoms."
+   },
+   {
+    "tier": "common",
+    "condition": "Medication side effects (Statins, Polypharmacy)",
+    "features": "New bilateral muscle symptoms after starting or increasing a statin.",
+    "discriminator": "Temporal relationship to statin exposure, with improvement after supervised withdrawal.",
+    "tests": "CK and renal function if muscle symptoms are significant.",
+    "expected": "CK may be elevated, but is often normal with statin-associated muscle symptoms.",
+    "management": "Review and temporarily stop the suspected statin when clinically appropriate; reassess cardiovascular risk and consider a later rechallenge or alternative lipid-lowering treatment.",
+    "disposition": "GP review within 1–2 weeks; same-day assessment for severe weakness, dark urine or markedly elevated CK."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Parkinson's Disease (bradykinesia)",
+    "features": "Progressive slowness, reduced movement amplitude, rigidity, rest tremor or shuffling gait.",
+    "discriminator": "Bradykinesia with decrement on repetitive movement plus rigidity or rest tremor, often initially asymmetric.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Bradykinesia with rigidity or rest tremor on examination.",
+    "management": "Refer for diagnostic confirmation; physiotherapy and falls prevention. Levodopa with carbidopa may be initiated and titrated with specialist guidance.",
+    "disposition": "Refer to neurology; GP review within 2–4 weeks, sooner for recurrent falls or rapid decline."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Polymyalgia Rheumatica (stiffness mimicking weakness)",
+    "features": "Bilateral shoulder and hip girdle pain with prolonged morning stiffness, usually after age 50.",
+    "discriminator": "Movement is limited by pain and stiffness; true muscle power is generally preserved.",
+    "tests": "ESR and CRP; CK to help assess an alternative muscle disorder.",
+    "expected": "ESR or CRP commonly elevated; CK usually normal.",
+    "management": "If the clinical diagnosis is supported and serious alternatives assessed, prednisolone 15 mg orally daily, followed by a monitored taper; assess bone protection.",
+    "disposition": "GP review within 1 week; same-day emergency specialist assessment for new visual symptoms, jaw claudication or headache suggesting giant cell arteritis."
+   },
+   {
+    "tier": "rare",
+    "condition": "Inflammatory Myopathy (Dermatomyositis/Polymyositis)",
+    "features": "Progressive, usually symmetric proximal weakness; dermatomyositis may have a characteristic eyelid or knuckle rash.",
+    "discriminator": "True difficulty rising or lifting arms, with objective proximal weakness rather than pain alone.",
+    "tests": "CK and specialist-directed myositis antibodies, MRI or muscle biopsy.",
+    "expected": "CK is commonly elevated; MRI may show muscle inflammation and biopsy inflammatory changes.",
+    "management": "Arrange specialist-directed immunosuppression and assess swallowing and respiratory function; evaluate for associated malignancy when indicated.",
+    "disposition": "Urgent rheumatology or neurology referral; ED for swallowing or breathing impairment or rapidly progressive weakness."
+   },
+   {
+    "tier": "rare",
+    "condition": "Myasthenia Gravis (fatigable weakness)",
+    "features": "Fluctuating ptosis, diplopia, dysarthria or limb weakness that worsens with use.",
+    "discriminator": "Fatigability with improvement after rest; sensation is usually preserved.",
+    "tests": "Acetylcholine receptor antibodies and specialist neurophysiology.",
+    "expected": "Positive antibodies or a neuromuscular transmission defect supports the diagnosis; tests can be negative.",
+    "management": "Avoid medicines that can worsen neuromuscular transmission and arrange specialist-directed treatment.",
+    "disposition": "Urgent neurology assessment; ED immediately for swallowing difficulty, weak cough or breathlessness."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Motor Neurone Disease (ALS)",
+    "features": "Progressive asymmetric weakness and wasting, fasciculations, foot drop or bulbar symptoms.",
+    "discriminator": "Combined upper and lower motor neurone signs in a progressive pattern, often without sensory loss.",
+    "tests": "Neurological examination and specialist electromyography and nerve conduction studies.",
+    "expected": "Neurogenic changes in affected regions on electromyography support the diagnosis.",
+    "management": "Expedite multidisciplinary care, swallowing and respiratory assessment; specialist may offer riluzole.",
+    "disposition": "Urgent neurology referral; ED for respiratory distress, inability to manage secretions or unsafe swallowing."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Occult Malignancy (Paraneoplastic syndrome)",
+    "features": "Unexplained progressive decline with weight loss, persistent focal symptoms or a new mass; a paraneoplastic neurological syndrome may occur.",
+    "discriminator": "A site-specific symptom or examination finding, unexplained iron deficiency or persistent unintentional weight loss.",
+    "tests": "Targeted imaging and diagnostic tissue sampling guided by clinical findings.",
+    "expected": "Suspicious lesion on targeted imaging and malignancy on histology when confirmed.",
+    "management": "Investigate the suspected primary site promptly and support nutrition and symptoms.",
+    "disposition": "Urgent referral through the relevant suspected-cancer pathway; GP review of investigation results within 1 week."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Addison's Disease",
+    "features": "Progressive fatigue, weight loss, nausea, postural dizziness, salt craving or hyperpigmentation.",
+    "discriminator": "Orthostatic symptoms and hyperpigmentation with compatible biochemical findings.",
+    "tests": "Morning cortisol, sodium and potassium; endocrine-directed confirmatory testing.",
+    "expected": "Low morning cortisol; hyponatraemia and hyperkalaemia may be present.",
+    "management": "Arrange urgent endocrine assessment; suspected adrenal crisis requires immediate parenteral hydrocortisone and intravenous fluids without waiting for results.",
+    "disposition": "Same-day ED for hypotension, vomiting, collapse or suspected crisis; urgent endocrinology referral if stable."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypothyroidism",
+    "features": "Generalised slowing and fatigue with cold intolerance, constipation, dry skin or delayed reflex relaxation.",
+    "discriminator": "Systemic hypothyroid features and biochemical thyroid dysfunction rather than isolated focal weakness.",
+    "tests": "TSH and free T4.",
+    "expected": "Elevated TSH with low free T4 in primary hypothyroidism.",
+    "management": "Levothyroxine orally, individualised to age, cardiac status and results; assess and treat suspected adrenal insufficiency before starting thyroid hormone.",
+    "disposition": "GP review of results within 1 week; repeat TSH approximately 6–8 weeks after starting or changing treatment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Depression (pseudodementia/psychomotor retardation)",
+    "features": "Low mood or loss of interest, reduced motivation and psychomotor slowing.",
+    "discriminator": "Persistent mood or anhedonia symptoms with slowing that extends beyond a specific muscle group.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Clinical assessment identifies depressive symptoms and associated functional impairment.",
+    "management": "Offer psychological treatment and social support; consider an antidepressant according to severity and patient preference.",
+    "disposition": "GP review within 1–2 weeks; same-day mental health assessment for immediate suicide risk."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "ferrous sulfate",
+    "dose": "325 mg",
+    "route": "oral",
+    "frequency": "daily or on alternate days",
+    "duration": "Continue until anaemia and iron stores are replenished; individualise.",
+    "adverse": "Nausea, constipation and dark stools.",
+    "contraindications": "Iron overload or hypersensitivity.",
+    "monitoring": "Haemoglobin response and ferritin; investigate the cause of deficiency.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "prednisolone",
+    "dose": "15 mg",
+    "route": "oral",
+    "frequency": "daily initially for supported polymyalgia rheumatica diagnosis",
+    "duration": "Taper gradually according to symptoms and inflammatory markers.",
+    "adverse": "Hyperglycaemia, infection, osteoporosis and mood or sleep disturbance.",
+    "contraindications": "Systemic fungal infection; assess other active infections before treatment.",
+    "monitoring": "Symptoms, ESR or CRP, blood pressure, glucose and bone health.",
+    "source": "Therapeutic Guidelines; Australian Medicines Handbook"
+   },
+   {
+    "drug": "levothyroxine",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Usually long term; individualise.",
+    "adverse": "Palpitations, tremor and insomnia with excessive replacement.",
+    "contraindications": "Untreated adrenal insufficiency.",
+    "monitoring": "TSH approximately 6–8 weeks after starting or dose changes; symptoms and cardiac tolerance.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathing difficulty, inability to clear secretions or sudden stroke-like symptoms.",
+    "Go to ED immediately for new unsafe swallowing, weak cough, rapidly progressive weakness, collapse or suspected adrenal crisis.",
+    "New visual loss or visual disturbance with headache or jaw pain requires immediate emergency assessment for possible giant cell arteritis."
+   ],
+   "amber": [
+    "Arrange same-day assessment for rapidly worsening mobility, recurrent falls, dark urine with muscle pain or weakness, or significant new confusion.",
+    "Contact the GP promptly for new slurred speech, choking, foot drop, focal weakness or unexplained ongoing weight loss; escalate to ED if severe or progressing quickly."
+   ],
+   "green": [
+    "Review initial results within 1 week and agree on a plan for unresolved symptoms.",
+    "Record changes in walking, chair rises, falls, swallowing and daily activities; use assistance and exercise within safe limits."
+   ]
+  },
+  "pearls": [
+   "A report of weakness may mean fatigue, bradykinesia, pain-limited movement or true loss of power; examine each separately.",
+   "Normal CK does not exclude myopathy, and neurological B12 deficiency can occur without anaemia.",
+   "Parkinson's disease is primarily a clinical diagnosis; brain MRI is not routinely required to confirm typical disease.",
+   "Frailty assessment should prompt an individualised plan, not automatically imply a palliative-only approach.",
+   "Do not attribute new progressive weakness solely to age, obesity, depression or an existing disability."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Sarcopenia / Frailty of ageing, Medication side effects (Statins, Polypharmacy), Polymyalgia Rheumatica (stiffness mimicking weakness)",
+    "clue": "Compare function with baseline, review medicines and ask about falls; new headache or visual symptoms with girdle stiffness needs emergency assessment."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Iron deficiency / Anaemia, Hypothyroidism",
+    "clue": "Ask about bleeding and postpartum thyroid symptoms; check FBC, ferritin and thyroid function when indicated."
+   },
+   {
+    "variant": "Post-menopause",
+    "ddx": "Iron deficiency / Anaemia, Occult Malignancy (Paraneoplastic syndrome)",
+    "clue": "Iron deficiency anaemia warrants assessment for gastrointestinal blood loss, including malignancy."
+   },
+   {
+    "variant": "Occupation or activity: vegetarian or vegan diet",
+    "ddx": "Vitamin B12 deficiency (subacute combined degeneration), Iron deficiency / Anaemia",
+    "clue": "Ask about dietary intake and supplementation; check B12, FBC and ferritin when clinically indicated."
+   }
+  ]
+ }
 }

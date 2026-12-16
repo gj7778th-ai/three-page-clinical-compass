@@ -269,6 +269,26 @@
   {
    "group": "Pregnancy, children and families",
    "advice": "Check the individual’s eligibility rather than assuming veteran coverage extends to family members; tailor clinical care and medicine review to age and pregnancy."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Check the infant’s individual DVA eligibility and whether the required paediatric providers accept DVA funding. Involve a parent or authorised guardian in consent and coordination."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Check the young person’s individual eligibility and assess their capacity to consent; explain confidentiality and agree who will be involved in care coordination."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter and check the person’s preferred language when discussing DVA eligibility, referrals and consent. Do not rely on family members to interpret sensitive discussions."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about accessible communication, appointment and transport needs, and provide supported decision-making where needed. Clarify which services are DVA-funded and coordinate with other supports with the person’s consent."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person’s affirmed name and pronouns, and ask how they wish their information to be recorded and shared. With consent, help identify inclusive providers who accept DVA funding."
   }
  ],
  "patientEducation": [
@@ -515,6 +535,329 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Cognitive impairment, Medication discrepancy after transfer of care",
+   "clue": "Ask about managing medicines and appointments; assess cognition and function when indicated without presuming incapacity.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Transport, cost, appointment or digital-access barrier",
+   "clue": "Check participating provider availability, travel needs and whether telehealth is clinically appropriate.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What care is not working, and when is the next treatment due?",
+    "answers": [
+     {
+      "answer": "A referral or treatment-cycle issue has delayed an appointment.",
+      "pointsTo": "Referral or treatment-cycle timing problem",
+      "why": "The referral or service-specific cycle may need clarification."
+     },
+     {
+      "answer": "Essential medicine or nursing care will stop soon.",
+      "pointsTo": "Interruption of essential treatment",
+      "why": "A continuity gap may require same-day action."
+     }
+    ]
+   },
+   {
+    "q": "Who is coordinating your care, and what information can we share?",
+    "answers": [
+     {
+      "answer": "No one is coordinating, or providers have different information.",
+      "pointsTo": "Fragmented communication",
+      "why": "A named coordinator and agreed information exchange may close the gap."
+     }
+    ]
+   },
+   {
+    "q": "What DVA card do you have, and has the provider confirmed cover?",
+    "answers": [
+     {
+      "answer": "Coverage or provider participation is uncertain.",
+      "pointsTo": "Unclear DVA eligibility",
+      "why": "Coverage depends on the individual, service and provider."
+     }
+    ]
+   },
+   {
+    "q": "Has your health or ability to manage changed while waiting?",
+    "answers": [
+     {
+      "answer": "New symptoms, falls or difficulty with essential activities.",
+      "pointsTo": "Clinical deterioration presented as an administrative problem",
+      "why": "The clinical need may be more urgent than the paperwork."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "DVA and provider eligibility verification",
+    "why": "Card type alone does not establish coverage for every service.",
+    "positive": "The relevant service, condition, provider or referral is not confirmed as eligible.",
+    "changes": "Clarify requirements or arrange an alternative pathway without delaying necessary care."
+   },
+   {
+    "test": "Referral and treatment-cycle review",
+    "why": "Requirements vary by service and may change.",
+    "positive": "The provider identifies a missing referral, report or required re-referral.",
+    "changes": "Complete the appropriate referral and confirm receipt and appointment."
+   },
+   {
+    "test": "Records and medicines reconciliation",
+    "why": "Discharge or multiple prescribers can leave conflicting instructions.",
+    "positive": "The medicines actually taken differ from the intended current regimen.",
+    "changes": "Clarify the regimen with the prescriber and patient; update and share the list with consent."
+   },
+   {
+    "test": "Targeted clinical assessment",
+    "why": "There is no routine test panel for a coordination request.",
+    "positive": "New abnormalities or functional loss are identified on assessment.",
+    "changes": "Investigate and escalate according to the specific clinical findings."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Referral or treatment-cycle timing problem",
+    "features": "Treatment is delayed because a referral, cycle or report is disputed.",
+    "discriminator": "The provider identifies a specific referral or cycle requirement.",
+    "tests": "Review referral dates and confirm current service-specific rules with DVA and the provider.",
+    "expected": "A missing, outdated or incomplete referral or required report is identified.",
+    "management": "Complete the appropriate referral and request any required report; confirm receipt.",
+    "disposition": "GP review within 1–2 weeks, or sooner if treatment will lapse."
+   },
+   {
+    "tier": "common",
+    "condition": "Fragmented communication",
+    "features": "The veteran and services have different plans or do not know who is responsible.",
+    "discriminator": "A handover or named coordinator is missing.",
+    "tests": "Review the care plan and contact involved providers with consent.",
+    "expected": "A communication gap or conflicting responsibility is identified.",
+    "management": "Agree on a named coordinator, responsibilities and a written plan; share relevant information with consent.",
+    "disposition": "GP review within 1–2 weeks to confirm actions and appointments."
+   },
+   {
+    "tier": "common",
+    "condition": "Unclear DVA eligibility",
+    "features": "Card, accepted condition, provider participation or service coverage is uncertain.",
+    "discriminator": "The eligibility question relates to a specific person and service.",
+    "tests": "Verify the relevant card, condition and service rules with DVA and the provider, with consent.",
+    "expected": "Coverage or provider participation is unconfirmed or a requirement is unmet.",
+    "management": "Clarify the funding pathway and discuss alternatives; do not delay necessary clinical care.",
+    "disposition": "GP review within 1–2 weeks; sooner if care is time-critical."
+   },
+   {
+    "tier": "common",
+    "condition": "Transport, cost, appointment or digital-access barrier",
+    "features": "The veteran cannot attend or arrange an otherwise available service.",
+    "discriminator": "The veteran identifies a practical barrier to a particular appointment.",
+    "tests": "Discuss access needs and confirm appointment and travel options with the provider.",
+    "expected": "A specific transport, cost, availability, hearing or communication barrier is identified.",
+    "management": "Arrange accessible communication, suitable providers or telehealth where appropriate; check travel assistance eligibility.",
+    "disposition": "GP review within 1–2 weeks; earlier if essential care is affected."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Medication discrepancy after transfer of care",
+    "features": "Medicine instructions or supplies differ after discharge or between prescribers.",
+    "discriminator": "The medicine actually taken differs from the intended regimen.",
+    "tests": "Compare the discharge summary, current prescriptions and medicines used by the veteran.",
+    "expected": "An omission, duplication or conflicting instruction is found.",
+    "management": "Clarify the intended regimen with the responsible prescriber and update the shared medicine list.",
+    "disposition": "Review promptly according to risk; same-day assessment for a potentially dangerous discrepancy."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Post-traumatic stress disorder",
+    "features": "Trauma-related intrusions, avoidance, altered mood or arousal impair daily function.",
+    "discriminator": "Symptoms are linked to a traumatic event and persist with functional impairment.",
+    "tests": "Clinical diagnosis – no routine investigations required; assess symptoms, duration, function and safety.",
+    "expected": "A clinical assessment supports PTSD and identifies its impact and any immediate risks.",
+    "management": "Offer trauma-focused psychological treatment and discuss veteran-preferred supports, including Open Arms.",
+    "disposition": "Arrange GP and mental-health follow-up; same-day crisis assessment for significant acute risk, or 000 for imminent danger."
+   },
+   {
+    "tier": "rare",
+    "condition": "Financial exploitation affecting access to care",
+    "features": "A trusted person controls funds or prevents access to appointments or treatment.",
+    "discriminator": "The veteran describes unauthorised use of funds or pressure from another person.",
+    "tests": "Speak privately and assess immediate safety, decision-making support and the veteran’s wishes.",
+    "expected": "The account identifies possible exploitation or coercion.",
+    "management": "Document concerns, develop a safety plan and offer appropriate safeguarding or legal support; follow applicable local reporting requirements.",
+    "disposition": "Same-day assessment if safety or essential care is threatened; call 000 for immediate danger."
+   },
+   {
+    "tier": "rare",
+    "condition": "Substitute-decision-maker dispute",
+    "features": "People disagree about who can make a specific treatment or information-sharing decision.",
+    "discriminator": "Authority or task-specific capacity is disputed.",
+    "tests": "Support the veteran’s decision-making, assess capacity for the specific decision if indicated, and review relevant legal documents.",
+    "expected": "The assessment or documents identify unresolved capacity or authority questions.",
+    "management": "Presume capacity unless assessed otherwise; seek local legal or guardianship advice where needed and document the decision process.",
+    "disposition": "Urgent advice if a time-critical decision is affected; otherwise arrange prompt GP follow-up."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Immediate suicide risk",
+    "features": "Suicidal thoughts with imminent intent or action, or inability to remain safe.",
+    "discriminator": "Current intent, plan, access to means or a recent attempt indicates immediate danger.",
+    "tests": "Clinical assessment of thoughts, intent, plan, means and immediate safety.",
+    "expected": "The assessment identifies imminent risk or a recent attempt.",
+    "management": "Stay with the person, reduce access to means where safe and arrange emergency assistance.",
+    "disposition": "Call 000 for imminent danger or an attempt; arrange same-day crisis assessment for significant risk without immediate danger."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Interruption of essential treatment",
+    "features": "A necessary medicine, wound treatment, catheter service or other essential care is about to stop.",
+    "discriminator": "A specific time-critical treatment has no confirmed provider or supply.",
+    "tests": "Confirm the treatment, next due time, remaining supply and provider availability.",
+    "expected": "An imminent gap in essential care is confirmed.",
+    "management": "Arrange clinically appropriate interim treatment or supply and contact the provider with consent.",
+    "disposition": "Same-day GP or treating-service assessment; ED if acute deterioration or the need cannot safely be met elsewhere."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Clinical deterioration presented as an administrative problem",
+    "features": "A paperwork request follows new symptoms, falls or loss of ability to manage at home.",
+    "discriminator": "Function or health has worsened while care has been delayed.",
+    "tests": "Targeted observations, examination and investigations according to the symptoms.",
+    "expected": "New clinical abnormalities or functional loss are identified.",
+    "management": "Assess and treat the identified clinical problem independently of funding verification.",
+    "disposition": "Same-day assessment for significant decline; ED or 000 for severe acute deterioration."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Cognitive impairment",
+    "features": "Repeated missed appointments, conflicting medicine accounts or difficulty following a plan.",
+    "discriminator": "Difficulty persists despite accessible explanations and practical support.",
+    "tests": "Assess cognition, function and reversible contributors when clinically indicated.",
+    "expected": "Objective cognitive difficulty affects the relevant tasks or daily function.",
+    "management": "Provide supported decision-making and an accessible plan; assess causes and involve a chosen support person with consent.",
+    "disposition": "Arrange GP review promptly; same-day assessment for acute confusion or unsafe self-care."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for a suicide attempt, imminent suicide risk, severe acute deterioration or immediate danger; do not leave the person alone."
+   ],
+   "amber": [
+    "Arrange same-day assessment for significant mental-health risk, acute functional decline or an imminent interruption to essential care.",
+    "Contact the practice or provider if a referral has not been acknowledged within 5 business days."
+   ],
+   "green": [
+    "For a stable coordination problem, agree on a named coordinator and review within 1–2 weeks.",
+    "Keep an accessible written list of medicines, appointments and contacts."
+   ]
+  },
+  "pearls": [
+   "DVA funding verification must not delay necessary clinical care.",
+   "Confirm current treatment-cycle, reporting and referral requirements for the specific allied-health service; do not assume all services follow the same cycle.",
+   "Check current CVC eligibility separately from GP chronic condition management plan requirements.",
+   "Confirm that the provider received the referral and that care has commenced.",
+   "DVA resources: Treatment cycle, Coordinated Veterans’ Care Program, Community nursing services and Veteran healthcare cards."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Cognitive impairment, Medication discrepancy after transfer of care",
+    "clue": "Ask about managing medicines and appointments; assess cognition and function when indicated without presuming incapacity."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Transport, cost, appointment or digital-access barrier",
+    "clue": "Check participating provider availability, travel needs and whether telehealth is clinically appropriate."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Goals",
+    "q": "What would you most like help coordinating, and what outcome matters most to you?",
+    "why": "Sets the veteran’s priorities."
+   },
+   {
+    "area": "Current care",
+    "q": "Which GP, specialists, allied-health providers or nurses are involved, and what does each provide?",
+    "why": "Maps the existing care network."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did coordination become difficult, and did it follow Defence transition, discharge or a referral?",
+    "why": "Identifies a likely handover gap."
+   },
+   {
+    "area": "Continuity",
+    "q": "What treatment is due next, and could any medicine, wound care, catheter care or other essential service stop?",
+    "why": "Identifies time-critical care."
+   },
+   {
+    "area": "Eligibility",
+    "q": "What DVA card do you hold, and what have DVA or the provider told you about coverage for this service?",
+    "why": "Identifies what needs verification."
+   },
+   {
+    "area": "Referral",
+    "q": "When was the referral issued, and has the provider mentioned a cycle, report or new referral?",
+    "why": "Clarifies the specific referral barrier."
+   },
+   {
+    "area": "Communication",
+    "q": "Do you know who is coordinating your care, and have providers given you conflicting plans?",
+    "why": "Finds gaps in responsibility and handover."
+   },
+   {
+    "area": "Consent",
+    "q": "Which people may we contact, what information may we share, and would you like a support person involved?",
+    "why": "Supports informed, specific information sharing."
+   },
+   {
+    "area": "Clinical change",
+    "q": "Have symptoms, falls or your ability to manage daily activities changed while waiting for care?",
+    "why": "Detects deterioration concealed by an administrative request."
+   },
+   {
+    "area": "Medicines",
+    "q": "What medicines and other products are you actually taking, and did anything change after a hospital or specialist visit?",
+    "why": "Identifies discrepancies and access problems."
+   },
+   {
+    "area": "Access",
+    "q": "Are travel, cost, appointment times, hearing, communication or digital access making care difficult?",
+    "why": "Identifies practical and accessibility barriers."
+   },
+   {
+    "area": "Mental health and safety",
+    "q": "With your permission, how have mood and sleep been, and have you had thoughts of harming yourself or felt unsafe?",
+    "why": "Allows private assessment of distress and safety."
+   },
+   {
+    "area": "Home and supports",
+    "q": "Are you managing safely at home, and is anyone helping or making it difficult for you to access care?",
+    "why": "Identifies support gaps, neglect or coercion."
+   },
+   {
+    "area": "Service history",
+    "q": "Are there aspects of your military service or exposures that you think are relevant to your current care?",
+    "why": "Identifies relevant context without assuming a diagnosis."
+   },
+   {
+    "area": "Follow-up",
+    "q": "How would you prefer us to contact you, and what will you do if the appointment or service does not happen?",
+    "why": "Makes the agreed plan accessible and actionable."
+   }
+  ]
+ }
 }

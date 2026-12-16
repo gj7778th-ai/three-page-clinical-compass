@@ -448,6 +448,26 @@
   {
    "group": "Immunocompromised or incompletely immunised child",
    "advice": "Use a lower threshold for urgent assessment and consider unusual infection, including diphtheria when exposure is relevant."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care and involve an Aboriginal health worker if the family wishes. Assess ARF risk using the local pathway rather than assuming risk from identity alone."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and ask about vaccination, travel and relevant exposures without assuming these from migration status. Consider diphtheria if immunisation is incomplete and exposure is plausible."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Use the local sore-throat and ARF pathway and plan access to assessment, medicines and follow-up. Arrange urgent transfer for breathing difficulty, drooling or inability to swallow."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt communication and examination to the child’s needs, involving a support person as the child and family prefer. Ask about changes from usual behaviour, eating or drinking that may indicate pain or dehydration."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the young person’s affirmed name and pronouns and avoid assumptions about partners. If clinically relevant, discuss sexual exposure privately and consider pharyngeal STI testing."
   }
  ],
  "patientEducation": [
@@ -741,6 +761,415 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Adolescent",
+   "ddx": "EBV infectious mononucleosis, Lemierre syndrome",
+   "clue": "Marked fatigue and posterior nodes suggest EBV; renewed fever and unilateral neck swelling after pharyngitis require urgent assessment for Lemierre syndrome.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Younger child",
+   "ddx": "Retropharyngeal abscess",
+   "clue": "Fever with torticollis, restricted neck movement or difficulty swallowing warrants urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural or remote child in a community with high ARF incidence",
+   "ddx": "GAS pharyngitis or scarlet fever, Acute rheumatic fever",
+   "clue": "Apply the local high-risk sore-throat pathway, including empiric treatment when indicated; assess access to follow-up.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child with relevant migration or travel exposure and incomplete diphtheria immunisation",
+   "ddx": "Diphtheria",
+   "clue": "An adherent throat membrane warrants urgent hospital and public health assessment.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Are there cough, runny nose, conjunctivitis or mouth ulcers?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Viral pharyngitis",
+      "why": "These features favour a viral cause but do not completely exclude GAS."
+     }
+    ]
+   },
+   {
+    "q": "Did fever and painful swallowing begin abruptly, with tender front-of-neck glands or a sandpaper-like rash?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "GAS pharyngitis or scarlet fever",
+      "why": "These findings raise suspicion but do not confirm GAS."
+     }
+    ]
+   },
+   {
+    "q": "Is the pain one-sided, with a muffled voice or difficulty opening the mouth?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Peritonsillar abscess",
+      "why": "Trismus and unilateral swelling suggest quinsy and require same-day emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is the headache severe or worsening, with neck stiffness, light sensitivity, drowsiness or a non-blanching rash?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Meningitis or meningococcal disease",
+      "why": "Urgent emergency assessment is needed; rash and neck stiffness may be absent."
+     }
+    ]
+   },
+   {
+    "q": "Was there a recent sore throat or skin infection followed by swollen joints, chest symptoms or unusual movements?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Acute rheumatic fever",
+      "why": "Joint, cardiac or neurological symptoms after a possible GAS infection need same-day paediatric assessment."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the sore throat and headache start, which came first, and are they improving or worsening?",
+    "why": "Establishes progression and whether reassessment is urgent."
+   },
+   {
+    "area": "Pain",
+    "q": "Where is the throat pain and headache, how severe are they, and is either one-sided?",
+    "why": "Unilateral throat pain can indicate a local complication."
+   },
+   {
+    "area": "Headache red flags",
+    "q": "Was the headache sudden or rapidly worsening? Is there vomiting, light sensitivity, neck stiffness, confusion, weakness or a seizure?",
+    "why": "Identifies possible meningitis or neurological emergency."
+   },
+   {
+    "area": "Airway and swallowing",
+    "q": "Is there noisy or difficult breathing, drooling, difficulty swallowing saliva, a changed voice or trouble opening the mouth?",
+    "why": "Screens for airway obstruction and deep neck infection."
+   },
+   {
+    "area": "Hydration and impact",
+    "q": "Can your child drink, eat, sleep and attend school? When did they last pass urine?",
+    "why": "Assesses functional impact and dehydration."
+   },
+   {
+    "area": "Viral features",
+    "q": "Are there cough, runny nose, hoarseness, red eyes, mouth ulcers or a rash on the hands or feet?",
+    "why": "These features favour particular viral illnesses."
+   },
+   {
+    "area": "GAS features",
+    "q": "Has there been fever, painful swallowing, tender glands at the front of the neck or a fine sandpaper-like rash?",
+    "why": "Identifies features that increase suspicion of GAS or scarlet fever."
+   },
+   {
+    "area": "Local complications",
+    "q": "Does pain spread to one ear, or is there neck swelling, restricted neck movement or dental pain?",
+    "why": "Helps identify abscess or another local source of pain."
+   },
+   {
+    "area": "EBV features",
+    "q": "Is there marked fatigue, prolonged fever, swollen glands at the back of the neck or upper abdominal discomfort?",
+    "why": "Suggests EBV infectious mononucleosis."
+   },
+   {
+    "area": "ARF symptoms",
+    "q": "After a recent sore throat or skin sores, has your child developed painful or swollen joints, chest pain, breathlessness or unusual movements?",
+    "why": "Screens for acute rheumatic fever and carditis."
+   },
+   {
+    "area": "ARF risk",
+    "q": "Has your child had ARF or rheumatic heart disease, or lived in a community where ARF is common?",
+    "why": "ARF risk changes the threshold for empiric treatment."
+   },
+   {
+    "area": "Exposure and immunisation",
+    "q": "Are household or school contacts unwell? Are vaccinations current, and has there been relevant travel or contact with someone with diphtheria?",
+    "why": "Identifies infectious exposures and diphtheria risk."
+   },
+   {
+    "area": "Medicines and allergy",
+    "q": "What medicines and doses have been given, what is your child's current weight, and what happened with any previous antibiotic reaction?",
+    "why": "Supports safe weight-based dosing and antibiotic selection."
+   },
+   {
+    "area": "Context and access",
+    "q": "What worries you most, and can you obtain medicines, receive swab results and return promptly if your child worsens?",
+    "why": "Makes the treatment and safety-net plan practical for the family."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Throat swab for GAS culture",
+    "why": "Use when the result will inform care or the local high-ARF-risk pathway recommends it.",
+    "positive": "GAS grows on culture; this can reflect infection or carriage.",
+    "changes": "Interpret with symptoms and ARF risk; contact the family with the result. Do not delay recommended empiric treatment in a high-risk child."
+   },
+   {
+    "test": "Rapid GAS antigen or molecular test",
+    "why": "An option where available and supported by the local pathway.",
+    "positive": "GAS antigen or nucleic acid detected; carriage is also possible.",
+    "changes": "Guide treatment using the local pathway; a negative rapid antigen test may require culture in children."
+   },
+   {
+    "test": "EBV-specific serology",
+    "why": "Consider for prolonged illness with marked fatigue, posterior cervical nodes or splenomegaly.",
+    "positive": "A serological pattern consistent with recent EBV infection.",
+    "changes": "Supports EBV counselling and decisions about activity; early results may require interpretation or repeat testing."
+   },
+   {
+    "test": "ECG, echocardiography, inflammatory markers and recent GAS serology",
+    "why": "Urgent specialist-led assessment when ARF is suspected.",
+    "positive": "Possible findings include age-adjusted PR prolongation, pathological valvular regurgitation, elevated inflammatory markers and rising or elevated ASO or anti-DNase B titres.",
+    "changes": "Supports assessment against Australian ARF criteria and a treatment and secondary prophylaxis plan; no single result confirms or excludes ARF."
+   },
+   {
+    "test": "Hospital blood cultures and cerebrospinal fluid testing",
+    "why": "Investigate suspected bacterial meningitis or sepsis without delaying emergency treatment.",
+    "positive": "A pathogen detected in blood or cerebrospinal fluid, or cerebrospinal fluid findings consistent with bacterial meningitis.",
+    "changes": "Hospital clinicians tailor antimicrobial treatment and public health action; testing must not delay transfer or urgent treatment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Viral pharyngitis or tonsillitis",
+    "features": "Sore throat with cough, coryza, hoarseness, conjunctivitis or oral ulcers.",
+    "discriminator": "Viral features favour this diagnosis, although they do not absolutely exclude GAS.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "No routine test required.",
+    "management": "Offer fluids and paracetamol 15 mg/kg orally every 4–6 hours as needed, maximum 4 doses and 60 mg/kg in 24 hours, not exceeding 4 g/day. Antibiotics are generally unnecessary.",
+    "disposition": "Home if well and drinking; GP review if worsening or symptoms persist beyond 1 week."
+   },
+   {
+    "tier": "common",
+    "condition": "GAS pharyngitis or scarlet fever",
+    "features": "Abrupt fever and painful swallowing, tender anterior cervical nodes, headache or a sandpaper-like rash.",
+    "discriminator": "Absence of cough and a scarlatiniform rash increase suspicion, but clinical findings alone do not confirm GAS.",
+    "tests": "Throat swab for GAS culture when indicated by the local pathway.",
+    "expected": "GAS growth; a positive result may also represent carriage.",
+    "management": "When antibiotics are indicated, phenoxymethylpenicillin 15 mg/kg orally every 12 hours, maximum 500 mg per dose, for 10 days. In high-ARF-risk children follow the local empiric-treatment pathway without waiting for the swab.",
+    "disposition": "Review the swab result within 1–3 days; review within 48 hours if not improving on antibiotics, sooner if worsening."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "EBV infectious mononucleosis",
+    "features": "Prolonged fever, exudative pharyngitis, marked fatigue and posterior cervical lymphadenopathy; splenomegaly may occur.",
+    "discriminator": "Prominent fatigue and posterior nodes with a prolonged course suggest EBV.",
+    "tests": "EBV-specific serology when clinically indicated.",
+    "expected": "Serological pattern consistent with recent EBV infection.",
+    "management": "Fluids and paracetamol 15 mg/kg orally every 4–6 hours as needed, maximum 4 doses and 60 mg/kg in 24 hours, not exceeding 4 g/day. Avoid contact sport if splenomegaly is suspected pending clinical advice.",
+    "disposition": "GP review within 1 week or sooner if worsening; ED for severe abdominal pain, breathing difficulty or inability to drink."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Peritonsillar abscess",
+    "features": "Severe unilateral throat pain, referred ear pain, muffled voice and trismus.",
+    "discriminator": "Unilateral peritonsillar swelling or uvular deviation suggests quinsy.",
+    "tests": "Clinical assessment; hospital imaging if diagnosis or extent is uncertain.",
+    "expected": "Peritonsillar collection if imaging is needed.",
+    "management": "Urgent hospital airway assessment, antibiotics and drainage when indicated; do not delay transfer for outpatient testing.",
+    "disposition": "Same-day ED or ENT assessment; call 000 for airway compromise."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Retropharyngeal abscess",
+    "features": "Fever, neck pain or swelling, painful swallowing and restricted neck movement.",
+    "discriminator": "Neck stiffness or torticollis with fever and swallowing difficulty suggests a deep neck infection.",
+    "tests": "Hospital imaging after airway assessment.",
+    "expected": "Retropharyngeal collection on imaging.",
+    "management": "Urgent hospital airway assessment, intravenous antibiotics and drainage when indicated; avoid a distressing throat examination if the airway is threatened.",
+    "disposition": "Immediate ED assessment; call 000 if breathing or swallowing saliva is impaired."
+   },
+   {
+    "tier": "rare",
+    "condition": "Lemierre syndrome",
+    "features": "Deterioration after a sore throat, with fever, unilateral neck pain or swelling and possible respiratory symptoms.",
+    "discriminator": "Sepsis with lateral neck swelling after pharyngitis suggests internal jugular vein thrombophlebitis.",
+    "tests": "Hospital blood cultures and imaging of the neck veins.",
+    "expected": "Bacteraemia, often with Fusobacterium species, or internal jugular vein thrombosis.",
+    "management": "Emergency hospital treatment with intravenous antibiotics and specialist assessment.",
+    "disposition": "Immediate ED transfer; call 000 if seriously unwell."
+   },
+   {
+    "tier": "rare",
+    "condition": "Diphtheria",
+    "features": "Sore throat with an adherent pharyngeal membrane, neck swelling and incomplete immunisation or relevant exposure.",
+    "discriminator": "A firmly adherent membrane in an exposed or incompletely immunised child is concerning.",
+    "tests": "Hospital-arranged throat specimen for diphtheria testing.",
+    "expected": "Toxigenic Corynebacterium diphtheriae detected.",
+    "management": "Urgent hospital isolation and airway assessment; hospital clinicians arrange antitoxin and antibiotics without waiting for confirmation when clinically indicated.",
+    "disposition": "Immediate ED transfer and urgent public health notification."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Bacterial meningitis or meningococcal disease",
+    "features": "Severe or worsening headache, fever, photophobia, neck stiffness, altered behaviour or a non-blanching rash.",
+    "discriminator": "Rapid deterioration, poor perfusion or a non-blanching rash is particularly concerning; rash may be absent.",
+    "tests": "Hospital blood cultures and cerebrospinal fluid testing when safe.",
+    "expected": "Pathogen detected in blood or cerebrospinal fluid, or cerebrospinal fluid findings consistent with bacterial meningitis.",
+    "management": "Arrange emergency transfer and urgent hospital antimicrobials; do not delay transfer for investigations.",
+    "disposition": "Call 000 for reduced consciousness, seizure, shock, rapidly progressive non-blanching rash or severe deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Epiglottitis",
+    "features": "Rapidly progressive sore throat with drooling, muffled voice, stridor or tripod positioning.",
+    "discriminator": "A distressed child unable to swallow saliva may have impending airway obstruction.",
+    "tests": "Emergency specialist airway assessment; do not force throat examination.",
+    "expected": "Swollen epiglottis on controlled specialist assessment.",
+    "management": "Keep the child calm with their carer; arrange controlled airway management and hospital antibiotics.",
+    "disposition": "Call 000 immediately; do not delay transfer for a swab or imaging."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute rheumatic fever",
+    "features": "Fever with migratory joint pain or swelling, chest symptoms or involuntary movements after a recent throat or skin infection.",
+    "discriminator": "New joint, cardiac or neurological findings after possible GAS infection require assessment for ARF.",
+    "tests": "Specialist-led ECG, echocardiography, inflammatory markers and ASO or anti-DNase B titres.",
+    "expected": "Possible valvulitis, raised inflammatory markers or evidence of recent GAS exposure; results require clinical interpretation.",
+    "management": "Urgent paediatric assessment for treatment of GAS, carditis assessment and a secondary prophylaxis plan.",
+    "disposition": "Same-day paediatric assessment; ED if systemically unwell or cardiac symptoms are significant."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Kawasaki disease",
+    "features": "Persistent fever with conjunctivitis, rash, red or cracked lips, swollen hands or feet, or cervical lymphadenopathy.",
+    "discriminator": "Prolonged fever with multiple mucocutaneous findings suggests a systemic inflammatory illness rather than uncomplicated pharyngitis.",
+    "tests": "Hospital inflammatory markers and echocardiography.",
+    "expected": "Raised inflammatory markers; echocardiography may show coronary artery abnormalities, but can initially be normal.",
+    "management": "Urgent paediatric-directed treatment, including intravenous immunoglobulin when indicated.",
+    "disposition": "Same-day paediatric or ED assessment; emergency transfer if unstable."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Migraine coexisting with pharyngitis",
+    "features": "Recurrent or disabling headache with nausea, light sensitivity or a personal or family history of similar headaches.",
+    "discriminator": "A characteristic recurrent headache pattern disproportionate to mild throat findings suggests a concurrent primary headache.",
+    "tests": "Clinical diagnosis – no routine investigations required when the history and examination are typical.",
+    "expected": "No routine test required.",
+    "management": "Rest, fluids and paracetamol 15 mg/kg orally every 4–6 hours as needed, maximum 4 doses and 60 mg/kg in 24 hours, not exceeding 4 g/day.",
+    "disposition": "GP review within 1 week if recurrent or impairing function; ED immediately for sudden severe headache, focal signs or altered consciousness."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "paracetamol",
+    "dose": "15 mg/kg per dose; maximum 4 doses and 60 mg/kg in 24 hours, not exceeding 4 g/day",
+    "route": "oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term while symptomatic",
+    "adverse": "Overdose can cause serious liver injury.",
+    "contraindications": "Hypersensitivity; seek dose advice in liver disease, malnutrition or low body weight.",
+    "monitoring": "Check weight, liquid concentration and total paracetamol from all products.",
+    "source": "Australian Medicines Handbook Children's Dosing Companion"
+   },
+   {
+    "drug": "ibuprofen",
+    "dose": "5–10 mg/kg per dose; maximum 30 mg/kg/day",
+    "route": "oral",
+    "frequency": "Every 6–8 hours as needed",
+    "duration": "Short term while symptomatic",
+    "adverse": "Gastrointestinal upset or bleeding, renal injury and bronchospasm in susceptible patients.",
+    "contraindications": "Significant dehydration, renal impairment, active gastrointestinal bleeding or NSAID hypersensitivity.",
+    "monitoring": "Check hydration, urine output and gastrointestinal symptoms.",
+    "source": "Australian Medicines Handbook Children's Dosing Companion"
+   },
+   {
+    "drug": "phenoxymethylpenicillin",
+    "dose": "15 mg/kg per dose, maximum 500 mg per dose",
+    "route": "oral",
+    "frequency": "Every 12 hours",
+    "duration": "10 days",
+    "adverse": "Nausea, diarrhoea, rash; rare anaphylaxis.",
+    "contraindications": "Serious immediate penicillin hypersensitivity; seek advice for severe delayed reactions.",
+    "monitoring": "Confirm weight, formulation, adherence, allergy symptoms and improvement; review any swab result.",
+    "source": "Therapeutic Guidelines: Pharyngitis and tonsillitis; Australian Medicines Handbook Children's Dosing Companion"
+   },
+   {
+    "drug": "benzathine benzylpenicillin",
+    "dose": "600,000 units if under 20 kg; 1.2 million units if 20 kg or more",
+    "route": "intramuscular only; never intravenous",
+    "frequency": "Once",
+    "duration": "Single dose for acute GAS pharyngitis when indicated",
+    "adverse": "Injection pain, local reaction, rash; rare anaphylaxis.",
+    "contraindications": "Serious penicillin hypersensitivity.",
+    "monitoring": "Confirm product, weight, units, route and allergy; have anaphylaxis treatment available and observe according to local policy.",
+    "source": "RHD Australia: 2020 Australian guideline for prevention, diagnosis and management of ARF and RHD"
+   },
+   {
+    "drug": "cefalexin",
+    "dose": "20 mg/kg per dose, maximum 500 mg per dose",
+    "route": "oral",
+    "frequency": "Every 12 hours",
+    "duration": "10 days",
+    "adverse": "Diarrhoea, nausea, rash; rare severe hypersensitivity.",
+    "contraindications": "Serious cephalosporin hypersensitivity; seek specialist advice after penicillin anaphylaxis or a severe delayed reaction.",
+    "monitoring": "Use only in selected patients with a non-severe delayed penicillin reaction according to local guidance; check allergy, adherence and response.",
+    "source": "Therapeutic Guidelines: Pharyngitis and tonsillitis"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for stridor, severe breathing difficulty, blue colour, drooling with inability to swallow, collapse, seizure, reduced responsiveness or a rapidly spreading non-blanching rash.",
+    "Attend ED immediately for severe or rapidly worsening headache, neck stiffness, confusion, marked one-sided throat swelling, trismus or inability to swallow fluids."
+   ],
+   "amber": [
+    "Seek same-day assessment for reduced urine output, poor drinking, worsening fever or illness, a new swollen joint, chest pain or unusual movements.",
+    "Return within 48 hours if not improving after starting antibiotics, or sooner if worsening.",
+    "Arrange GP review if symptoms or enlarged glands persist beyond 1 week."
+   ],
+   "green": [
+    "If breathing and drinking comfortably and otherwise well, offer frequent fluids and measured pain relief.",
+    "If prescribed oral antibiotics, complete the full course and arrange review of the swab result."
+   ]
+  },
+  "pearls": [
+   "Assess airway and the sick child before attempting a throat examination or swab.",
+   "A positive GAS swab may represent carriage; clinical scores and exudate alone do not confirm GAS infection.",
+   "Apply the local high-ARF-risk pathway; do not infer risk from identity alone or delay recommended empiric treatment for a swab.",
+   "Acute sore-throat treatment does not replace scheduled secondary prophylaxis for established ARF or rheumatic heart disease.",
+   "Benzathine benzylpenicillin is intramuscular only and must never be given intravenously."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Adolescent",
+    "ddx": "EBV infectious mononucleosis, Lemierre syndrome",
+    "clue": "Marked fatigue and posterior nodes suggest EBV; renewed fever and unilateral neck swelling after pharyngitis require urgent assessment for Lemierre syndrome."
+   },
+   {
+    "variant": "Younger child",
+    "ddx": "Retropharyngeal abscess",
+    "clue": "Fever with torticollis, restricted neck movement or difficulty swallowing warrants urgent assessment."
+   },
+   {
+    "variant": "Rural or remote child in a community with high ARF incidence",
+    "ddx": "GAS pharyngitis or scarlet fever, Acute rheumatic fever",
+    "clue": "Apply the local high-risk sore-throat pathway, including empiric treatment when indicated; assess access to follow-up."
+   },
+   {
+    "variant": "Child with relevant migration or travel exposure and incomplete diphtheria immunisation",
+    "ddx": "Diphtheria",
+    "clue": "An adherent throat membrane warrants urgent hospital and public health assessment."
+   }
+  ]
+ }
 }

@@ -361,6 +361,30 @@
   {
    "group": "Remote/overseas travel",
    "advice": "Carry an emergency supply, translated medication list, and know the nearest transplant-capable hospital or embassy contact."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Confirm weight-based doses and a time-zone plan with the transplant team before travel. Ensure sufficient liquid medicine, suitable oral syringes and any required refrigeration are available throughout the journey."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Discuss the medicine schedule confidentially with the adolescent and agree on reminders and responsibility for supplies. Involve caregivers with the adolescent’s consent where appropriate, and provide a written plan for missed doses and time-zone changes."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Review the full medicine list for interactions, renal function and any monitoring needed while away. Consider whether packaging, reminders or assistance are needed to maintain the schedule."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe planning with an Aboriginal and Torres Strait Islander health worker or practitioner if the person wishes. Coordinate prescriptions, monitoring and medicine supply with the transplant team and services at the destination."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and provide a written medicine and dosing plan in the person’s preferred language where available. Check destination import requirements and arrange documentation and sufficient supply before departure."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide the dosing plan in an accessible format and discuss practical needs such as opening packaging, administering medicines and maintaining refrigeration. With consent, include support people in planning for transport disruptions and missed doses."
   }
  ],
  "patientEducation": [
@@ -716,5 +740,392 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy or pregnancy planning",
+   "ddx": "Pregnancy planning or breastfeeding while post-transplant",
+   "clue": "Mycophenolate is teratogenic; arrange transplant and obstetric preconception advice before changing treatment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller",
+   "ddx": "Acute infection in an immunosuppressed traveller, Traveller's diarrhoea with impaired oral intake affecting immunosuppressant absorption",
+   "clue": "Fever after malaria-area travel requires urgent malaria testing, even after prophylaxis.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural or remote travel",
+   "ddx": "Loss, theft, or delay of luggage containing medicines",
+   "clue": "Confirm backup supply, a reachable transplant contact and the nearest hospital before departure.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Medication non-adherence due to holiday routine disruption",
+   "clue": "Agree who carries supplies and administers doses, with reminders and an accessible missed-dose plan.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Have any immunosuppressant doses been missed, vomited or lost?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Medication non-adherence due to holiday routine disruption",
+      "why": "Interruption risks rejection; the replacement or catch-up plan depends on the medicine and formulation."
+     }
+    ]
+   },
+   {
+    "q": "Have you started an antibiotic, antifungal, herbal product or other new medicine?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Medicine toxicity from dehydration or interacting medicines",
+      "why": "Interactions can raise or lower immunosuppressant exposure."
+     }
+    ]
+   },
+   {
+    "q": "Do you have fever, rigors, breathlessness, confusion or feel acutely unwell?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Sepsis",
+      "why": "Immunosuppressed patients can deteriorate rapidly, sometimes without prominent fever."
+     }
+    ]
+   },
+   {
+    "q": "Are you passing less urine or have you noticed swelling or graft pain?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Acute rejection due to missed doses",
+      "why": "New graft dysfunction needs urgent assessment, including for obstruction, dehydration and vascular complications."
+     }
+    ]
+   },
+   {
+    "q": "Where are you travelling, for how long, and how quickly can you reach medical care?",
+    "answers": [
+     {
+      "answer": "Malaria-risk or remote destination",
+      "pointsTo": "Need for travel vaccines or malaria prophylaxis before departure",
+      "why": "Destination, activities and access to care determine prevention and contingency planning."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Transplant",
+    "q": "Which organ was transplanted, when, and have you had rejection, infection or recent graft problems?",
+    "why": "Establishes baseline stability and specialist involvement."
+   },
+   {
+    "area": "Regimen",
+    "q": "What are the exact names, formulations, doses and usual times of all your transplant medicines and prophylaxis?",
+    "why": "Prevents formulation errors and identifies critical dosing intervals."
+   },
+   {
+    "area": "Monitoring",
+    "q": "When were your last graft tests and drug trough taken, and were there recent dose changes?",
+    "why": "Identifies outstanding monitoring and the appropriate trough timing."
+   },
+   {
+    "area": "Itinerary",
+    "q": "Where and when are you going, for how long, and which time zones and long flights are involved?",
+    "why": "Determines supply, infection risks and a practical dosing schedule."
+   },
+   {
+    "area": "Supply",
+    "q": "How many days of each medicine do you have, including a buffer for delays, and how will you carry backup supplies?",
+    "why": "Identifies a potential interruption before departure."
+   },
+   {
+    "area": "Storage and borders",
+    "q": "Do any medicines need refrigeration, liquids, injections or sharps, and have you checked destination and transit import rules?",
+    "why": "Plans storage and documentation through the entire journey."
+   },
+   {
+    "area": "Dose-taking",
+    "q": "Have you missed, delayed or vomited any recent doses, and what usually makes the schedule difficult?",
+    "why": "Identifies adherence barriers and the need for individual missed-dose advice."
+   },
+   {
+    "area": "Interacting products",
+    "q": "Have you started antibiotics, antifungals, over-the-counter medicines, herbs, cannabis or grapefruit products?",
+    "why": "Identifies products that may alter immunosuppressant levels."
+   },
+   {
+    "area": "Illness and intake",
+    "q": "Have you had fever, cough, urinary symptoms, vomiting or diarrhoea, and can you keep fluids and medicines down?",
+    "why": "Detects infection and unreliable medicine intake or absorption."
+   },
+   {
+    "area": "Graft symptoms",
+    "q": "Any change in urine output, graft pain, swelling, blood pressure, breathing or jaundice?",
+    "why": "Identifies possible organ-specific graft dysfunction."
+   },
+   {
+    "area": "Exposures",
+    "q": "Will you visit rural areas, swim in fresh water, handle animals, eat high-risk foods or have new sexual partners?",
+    "why": "Directs destination-specific prevention and exposure advice."
+   },
+   {
+    "area": "Vaccines",
+    "q": "Which vaccines and travel prophylaxis have you already received, and is a live vaccine required for entry?",
+    "why": "Identifies prevention gaps and the need for specialist advice about live vaccines."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Is pregnancy possible, are you planning pregnancy, or are you breastfeeding?",
+    "why": "Changes medicine and travel prophylaxis planning, particularly with mycophenolate."
+   },
+   {
+    "area": "Contingencies",
+    "q": "If medicines are lost or you become unwell, whom will you call, where is the nearest suitable hospital, and does insurance cover transplantation and evacuation?",
+    "why": "Tests whether the emergency plan is workable."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC, creatinine, electrolytes, liver tests and magnesium",
+    "why": "Check graft-related baseline and medicine effects when due or clinically indicated.",
+    "positive": "Creatinine above baseline, cytopenia, electrolyte disturbance or abnormal liver tests.",
+    "changes": "Promptly assess the cause and coordinate monitoring or treatment with the transplant team."
+   },
+   {
+    "test": "Appropriately timed tacrolimus, ciclosporin, sirolimus or everolimus trough",
+    "why": "Assess exposure when indicated, especially after an interaction, significant diarrhoea or dose change.",
+    "positive": "Level outside the individual's transplant-unit target.",
+    "changes": "Discuss interpretation and any dose adjustment with the transplant team; a level alone does not diagnose rejection."
+   },
+   {
+    "test": "Graft ultrasound with Doppler",
+    "why": "Investigate acute kidney-graft dysfunction or suspected vascular or obstructive complication.",
+    "positive": "Absent or reduced graft perfusion, vascular abnormality or hydronephrosis.",
+    "changes": "Urgent transplant-directed vascular, urological or surgical assessment."
+   },
+   {
+    "test": "Blood cultures and site-specific cultures when acutely unwell",
+    "why": "Identify a treatable infection; collect before antibiotics if this does not delay treatment.",
+    "positive": "Growth of a pathogen in blood, urine or another clinically relevant specimen.",
+    "changes": "Guide antimicrobial choice with hospital and transplant teams."
+   },
+   {
+    "test": "Stool pathogen testing for significant or persistent diarrhoea",
+    "why": "Identify an infectious cause in an immunosuppressed patient.",
+    "positive": "Pathogen detected on stool testing.",
+    "changes": "Guide pathogen-specific treatment and infection-control advice."
+   },
+   {
+    "test": "Vaccination record and destination-risk review",
+    "why": "Determine vaccine and prophylaxis needs before travel.",
+    "positive": "Missing indicated vaccines or planned exposure to malaria.",
+    "changes": "Arrange suitable non-live vaccines or individualised malaria prophylaxis; discuss live-vaccine issues with specialists."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Routine medication continuity planning for stable transplant recipients",
+    "features": "Well recipient with stable graft function planning travel.",
+    "discriminator": "Supply, storage, import documentation or replacement arrangements are incomplete.",
+    "tests": "Clinical assessment – no routine investigations required solely for travel planning; check scheduled transplant monitoring.",
+    "expected": "Medicine reconciliation identifies the exact prescribed regimen and any supply gap.",
+    "management": "Continue each immunosuppressant at the patient's prescribed dose; arrange trip supply plus delay buffer, labelled packaging, documentation and a replacement plan.",
+    "disposition": "GP and pharmacist review ideally 2–6 weeks before departure; contact the transplant unit early if stability or supply is uncertain."
+   },
+   {
+    "tier": "common",
+    "condition": "Time-zone dose adjustment for tacrolimus, ciclosporin, sirolimus, or everolimus",
+    "features": "Flight crosses time zones while a timed immunosuppressant regimen continues.",
+    "discriminator": "The elapsed interval between doses, not the local clock time alone, determines the schedule.",
+    "tests": "Clinical assessment – no routine investigations required solely for a time-zone change.",
+    "expected": "A written schedule identifies departure, flight and arrival doses without duplication.",
+    "management": "Continue the individually prescribed dose and formulation; agree a timed schedule with the transplant team rather than abruptly shifting or doubling doses.",
+    "disposition": "Complete the schedule with the transplant unit or pharmacist before departure."
+   },
+   {
+    "tier": "common",
+    "condition": "Traveller's diarrhoea with impaired oral intake affecting immunosuppressant absorption",
+    "features": "Acute loose stools after travel exposure, sometimes with vomiting.",
+    "discriminator": "Inability to retain medicines or significant diarrhoea can make immunosuppressant exposure unpredictable.",
+    "tests": "Stool pathogen testing if significant or persistent; creatinine, electrolytes and timed drug trough if indicated.",
+    "expected": "A stool pathogen may be detected; dehydration or an out-of-target trough may be present.",
+    "management": "Use oral rehydration solution as tolerated; contact the transplant team for medicine and interaction advice. Do not independently stop immunosuppression.",
+    "disposition": "Same-day medical and transplant advice; ED if unable to retain medicines or fluids, severely dehydrated or systemically unwell."
+   },
+   {
+    "tier": "common",
+    "condition": "Need for travel vaccines or malaria prophylaxis before departure",
+    "features": "Destination or activities create vaccine-preventable or malaria exposure.",
+    "discriminator": "Risk depends on the precise itinerary, season and immunisation history.",
+    "tests": "Clinical risk and vaccination-record assessment – no routine investigations required solely to prescribe prophylaxis.",
+    "expected": "An indicated vaccine or malaria prevention gap is identified.",
+    "management": "Arrange indicated non-live vaccines and individualised malaria prophylaxis after checking renal function and interactions. Live vaccines are generally avoided during immunosuppression.",
+    "disposition": "Travel medicine and transplant advice ideally 2–6 weeks before departure, or promptly if leaving sooner."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Medicine toxicity from dehydration or interacting medicines",
+    "features": "New tremor, headache, hypertension or impaired renal function after a medicine change or dehydration.",
+    "discriminator": "A new interacting medicine or significant diarrhoea may coincide with a high immunosuppressant level.",
+    "tests": "Timed drug trough, creatinine, electrolytes and medication interaction review.",
+    "expected": "Trough above the individual's target and/or creatinine above baseline.",
+    "management": "Withhold or replace the interacting product when appropriate; seek transplant-directed immunosuppressant adjustment and fluid management.",
+    "disposition": "Same-day transplant advice; ED for severe symptoms, significant acute kidney injury or inability to maintain hydration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Medication non-adherence due to holiday routine disruption",
+    "features": "Doses are delayed or missed after a change in routine.",
+    "discriminator": "The patient can identify a missed dose or practical barrier to taking it.",
+    "tests": "Clinical assessment – no routine investigations required to identify a missed dose; drug trough and graft tests if directed.",
+    "expected": "Reconciliation confirms the medicine, formulation, dose and time last taken.",
+    "management": "Use the transplant unit's formulation-specific missed-dose instructions; do not double doses or improvise catch-up dosing.",
+    "disposition": "Contact the transplant unit promptly for an uncertain missed dose and the same day if multiple doses are missed."
+   },
+   {
+    "tier": "rare",
+    "condition": "Opportunistic infection requiring urgent specialist management",
+    "features": "Progressive breathlessness, dry cough and hypoxia can occur with Pneumocystis pneumonia.",
+    "discriminator": "Compatible respiratory illness in an immunosuppressed recipient, especially if prophylaxis has been interrupted.",
+    "tests": "Chest imaging and respiratory specimen Pneumocystis testing as directed by hospital specialists.",
+    "expected": "Imaging may show bilateral infiltrates; Pneumocystis is detected in a respiratory sample.",
+    "management": "Hospital-directed antimicrobial treatment and oxygen when needed; do not alter immunosuppression without specialist advice.",
+    "disposition": "Urgent ED assessment and transplant/infectious diseases review."
+   },
+   {
+    "tier": "rare",
+    "condition": "Post-transplant lymphoproliferative disorder presenting with systemic symptoms",
+    "features": "Persistent fever, drenching sweats, weight loss or enlarging lymph nodes after transplantation.",
+    "discriminator": "Persistent lymphadenopathy or an unexplained mass in a transplant recipient.",
+    "tests": "Specialist-directed imaging and tissue biopsy.",
+    "expected": "Biopsy demonstrates lymphoproliferative disease.",
+    "management": "Transplant and haematology teams direct treatment and any immunosuppression adjustment.",
+    "disposition": "Urgent transplant and haematology referral; ED if acutely unwell."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute rejection due to missed doses",
+    "features": "New graft dysfunction after immunosuppression interruption; symptoms vary by transplanted organ.",
+    "discriminator": "A rise in organ-specific graft markers or new graft symptoms after missed doses raises concern.",
+    "tests": "Graft-specific blood tests, timed immunosuppressant trough and specialist-directed imaging or biopsy.",
+    "expected": "Graft function may worsen; biopsy can show rejection. The drug level alone is not diagnostic.",
+    "management": "Continue prescribed immunosuppression unless the transplant team directs otherwise; treatment of confirmed rejection is specialist-directed.",
+    "disposition": "Urgent same-day transplant assessment; ED for acute graft symptoms or inability to access the team."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis",
+    "features": "Acute systemic illness with rigors, confusion, hypotension or rapid breathing; fever may be absent.",
+    "discriminator": "New organ dysfunction or haemodynamic instability suggests sepsis.",
+    "tests": "Blood cultures, lactate and site-specific investigations; do not delay treatment for tests.",
+    "expected": "Lactate may be elevated and cultures may identify a pathogen.",
+    "management": "Emergency resuscitation and prompt hospital-administered antimicrobial treatment according to the suspected source and local sepsis guidance.",
+    "disposition": "Immediate ED assessment; call 000 for collapse, confusion, severe breathlessness or circulatory compromise."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Graft vascular complications during travel",
+    "features": "Sudden graft dysfunction, sometimes with pain or reduced urine output in a kidney recipient.",
+    "discriminator": "Abrupt loss of kidney-graft perfusion on Doppler suggests a vascular complication.",
+    "tests": "Urgent kidney-graft ultrasound with Doppler and creatinine.",
+    "expected": "Absent or abnormal graft blood flow and creatinine above baseline.",
+    "management": "Urgent transplant surgical and vascular assessment; intervention is specialist-directed.",
+    "disposition": "Immediate ED transfer and transplant-unit contact."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Urinary infection",
+    "features": "Dysuria, urinary frequency, fever or kidney-graft tenderness; symptoms may be muted.",
+    "discriminator": "A compatible urinary syndrome with a positive urine culture supports urinary infection.",
+    "tests": "Urinalysis and urine culture, plus graft function tests; blood cultures if systemically unwell.",
+    "expected": "Pyuria and growth of a urinary pathogen.",
+    "management": "Select antibiotics using local guidance, culture results, renal function and transplant interaction advice.",
+    "disposition": "Same-day assessment and transplant advice; ED if febrile and systemically unwell, hypotensive or unable to take medicines."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Tacrolimus",
+    "dose": "Continue the patient's individually prescribed dose and formulation.",
+    "route": "Oral",
+    "frequency": "As prescribed by the transplant unit.",
+    "duration": "Ongoing as directed by the transplant unit.",
+    "adverse": "Nephrotoxicity, tremor, hypertension and hyperglycaemia.",
+    "contraindications": "Hypersensitivity; check interacting medicines and products.",
+    "monitoring": "Timed trough, renal function, electrolytes, blood pressure and glucose as directed.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Oral rehydration salts",
+    "dose": "Prepare and take according to product instructions.",
+    "route": "Oral",
+    "frequency": "As needed to replace fluid losses.",
+    "duration": "While diarrhoea or vomiting persists, pending clinical advice.",
+    "adverse": "Nausea or vomiting if taken too rapidly.",
+    "contraindications": "Seek individual advice if fluid restriction or significant renal dysfunction limits oral fluids.",
+    "monitoring": "Hydration, urine output and ability to retain immunosuppressants.",
+    "source": "Therapeutic Guidelines: Gastrointestinal"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, confusion, severe breathlessness or signs of shock.",
+    "Attend ED urgently for severe illness, new graft dysfunction, or vomiting that prevents immunosuppressants or fluids being kept down.",
+    "Tell emergency clinicians about the transplant and immunosuppressants; contact the transplant unit."
+   ],
+   "amber": [
+    "Seek same-day medical and transplant advice for fever, significant diarrhoea, reduced urine output or possible medicine toxicity.",
+    "Contact the transplant unit promptly if a dose is missed or medicines are lost; do not double doses.",
+    "Fever during or after travel to a malaria-risk area needs urgent assessment even if prophylaxis was taken."
+   ],
+   "green": [
+    "Carry sufficient labelled medicines and a delay buffer in accessible hand luggage, with backup separated where practical.",
+    "Keep a written schedule, transplant letter, medicine list and emergency contacts; check overseas import rules.",
+    "Check new medicines, supplements and vaccines for interactions or suitability before use."
+   ]
+  },
+  "pearls": [
+   "A once-daily medicine should not automatically be moved to the same local clock time after crossing time zones; plan elapsed dose intervals individually.",
+   "Significant diarrhoea can increase tacrolimus exposure; do not assume it only reduces absorption.",
+   "A low drug level or graft ultrasound alone neither confirms nor excludes rejection.",
+   "New jaundice, pale stools or right upper abdominal pain after liver transplantation warrants urgent assessment for biliary or vascular complications.",
+   "Check destination and transit rules for medicines and sharps; a prescription or letter does not guarantee import permission."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy or pregnancy planning",
+    "ddx": "Pregnancy planning or breastfeeding while post-transplant",
+    "clue": "Mycophenolate is teratogenic; arrange transplant and obstetric preconception advice before changing treatment."
+   },
+   {
+    "variant": "Returned traveller",
+    "ddx": "Acute infection in an immunosuppressed traveller, Traveller's diarrhoea with impaired oral intake affecting immunosuppressant absorption",
+    "clue": "Fever after malaria-area travel requires urgent malaria testing, even after prophylaxis."
+   },
+   {
+    "variant": "Rural or remote travel",
+    "ddx": "Loss, theft, or delay of luggage containing medicines",
+    "clue": "Confirm backup supply, a reachable transplant contact and the nearest hospital before departure."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Medication non-adherence due to holiday routine disruption",
+    "clue": "Agree who carries supplies and administers doses, with reminders and an accessible missed-dose plan."
+   }
+  ]
  }
 }

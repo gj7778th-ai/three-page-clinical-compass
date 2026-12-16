@@ -350,6 +350,18 @@
   {
    "group": "Persons with Moderate to Severe Dementia",
    "advice": "Assess specific decision-making capacity for the safeguarding issue; if incapable, notify state public guardian/advocate and utilize least-restrictive safeguarding pathways."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider transport, limited local services and privacy in small communities when coordinating support. Offer telehealth or phone-based elder abuse services where safe, and check whether the person can communicate privately."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible communication and supported decision-making; do not assume disability means the person lacks capacity. With their consent, involve trusted supporters who are not implicated in the concern."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask whom the person considers family or trusted support, and include chosen family with their consent. Protect the privacy of their sexual orientation, gender identity and intersex status, and consider discrimination or threats of disclosure in the safety plan."
   }
  ],
  "patientEducation": [
@@ -723,5 +735,378 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Do you feel safe returning home today?",
+    "answers": [
+     {
+      "answer": "No, or someone is threatening me",
+      "pointsTo": "Immediate safety assessment",
+      "why": "The person may need a safe place and urgent protection."
+     },
+     {
+      "answer": "Yes",
+      "pointsTo": "Private safety planning",
+      "why": "A reassuring answer does not exclude coercion or abuse."
+     }
+    ]
+   },
+   {
+    "q": "Who controls your money and documents?",
+    "answers": [
+     {
+      "answer": "Someone uses them without my agreement",
+      "pointsTo": "Financial exploitation",
+      "why": "Unauthorised transactions or pressured signatures warrant independent advice."
+     }
+    ]
+   },
+   {
+    "q": "Who gives you your medicines, and how do you feel afterwards?",
+    "answers": [
+     {
+      "answer": "I am given extra tablets and become very sleepy",
+      "pointsTo": "Chemical restraint or iatrogenic over-sedation",
+      "why": "Reconcile prescriptions and administration records and assess alertness."
+     }
+    ]
+   },
+   {
+    "q": "Have your memory or attention changed recently?",
+    "answers": [
+     {
+      "answer": "A sudden, fluctuating change",
+      "pointsTo": "Delirium",
+      "why": "An acute change in attention requires urgent assessment for a precipitant."
+     },
+     {
+      "answer": "A gradual decline over months or years",
+      "pointsTo": "Progressive dementia with self-neglect",
+      "why": "A gradual functional decline warrants cognitive and functional assessment."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Private context",
+    "q": "What has been happening, when did it start, and has it become more frequent or severe?",
+    "why": "Establishes the course and escalation."
+   },
+   {
+    "area": "Immediate safety",
+    "q": "Do you feel safe going home today? Is anyone threatening you, restricting your movements, or preventing you from leaving?",
+    "why": "Identifies immediate danger and confinement."
+   },
+   {
+    "area": "Physical harm",
+    "q": "Has anyone pushed, hit, grabbed or restrained you? How did each injury happen?",
+    "why": "Clarifies injury mechanism without assuming abuse."
+   },
+   {
+    "area": "Sexual safety",
+    "q": "Has anyone touched you sexually or made you undress without your agreement?",
+    "why": "Identifies sexual harm and a need for specialist care."
+   },
+   {
+    "area": "Psychological abuse",
+    "q": "Does anyone frighten, humiliate or threaten you, or stop you seeing people you trust?",
+    "why": "Identifies coercive control and isolation."
+   },
+   {
+    "area": "Basic needs",
+    "q": "Can you get food, water, toileting, clean clothes and help when you need them? How long are you left alone?",
+    "why": "Identifies unmet care needs and urgency."
+   },
+   {
+    "area": "Medicines",
+    "q": "Who orders and gives your medicines? Have doses been withheld, gone missing or made you unusually sleepy?",
+    "why": "Identifies possible diversion, medication error or sedation."
+   },
+   {
+    "area": "Money and consent",
+    "q": "Can you access your money? Has anyone used it or asked you to sign documents without your agreement?",
+    "why": "Identifies financial exploitation and pressured decisions."
+   },
+   {
+    "area": "Cognition",
+    "q": "Have you or others noticed changes in memory, attention or alertness? Did they begin suddenly or gradually?",
+    "why": "Distinguishes acute delirium from progressive decline."
+   },
+   {
+    "area": "Function and equipment",
+    "q": "Can you transfer, walk, cook and use your phone? Can you access your glasses, hearing aids and walking aid?",
+    "why": "Identifies practical barriers to care and communication."
+   },
+   {
+    "area": "Pain and injury",
+    "q": "Where is your pain, when did it begin, and does it stop you walking, sleeping or accepting care?",
+    "why": "Identifies untreated pain and possible occult injury."
+   },
+   {
+    "area": "Nutrition and illness",
+    "q": "Have you lost weight, had trouble swallowing, had fever, or been unable to drink or pass urine normally?",
+    "why": "Identifies acute illness, dysphagia and nutritional risk."
+   },
+   {
+    "area": "Carer and services",
+    "q": "What help was promised, what actually arrives, and is your carer struggling to provide the help you need?",
+    "why": "Identifies service gaps and carer support needs without excusing abuse."
+   },
+   {
+    "area": "Preferences and safe contact",
+    "q": "What would you like to happen? Whom do you trust, and is it safe for us to call or leave a message?",
+    "why": "Supports choice and avoids unsafe disclosure."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Private history, examination and contemporaneous body map",
+    "why": "Assess reported harm and injuries; document the person's own words and relevant findings with consent.",
+    "positive": "A disclosure, injury or account inconsistent with available findings raises concern but is not proof of abuse.",
+    "changes": "Guides immediate safety planning, treatment and, where appropriate, forensic referral."
+   },
+   {
+    "test": "Decision-specific capacity assessment",
+    "why": "Assess the particular safety or care decision after supporting communication and treating reversible impairment.",
+    "positive": "Inability to understand, retain, use or weigh relevant information or communicate a choice despite support.",
+    "changes": "Triggers a lawful, least-restrictive supported or substitute decision-making pathway; a cognitive score alone is not determinative."
+   },
+   {
+    "test": "Confusion Assessment Method",
+    "why": "Investigate acute or fluctuating mental status and inattention.",
+    "positive": "Acute or fluctuating change with inattention and either disorganised thinking or altered consciousness.",
+    "changes": "Promptly identify and treat causes of delirium; arrange urgent assessment."
+   },
+   {
+    "test": "Electrolytes, urea and creatinine",
+    "why": "Assess suspected dehydration, kidney injury or medication complications.",
+    "positive": "Acute creatinine rise or electrolyte disturbance.",
+    "changes": "Guides urgency, fluid management and medicine review; results do not establish the cause of neglect."
+   },
+   {
+    "test": "Full blood count and coagulation studies when indicated",
+    "why": "Assess unexplained bruising, bleeding or suspected haematological disease.",
+    "positive": "Thrombocytopenia, abnormal blood cells or prolonged coagulation results.",
+    "changes": "Guides urgent haematology assessment or anticoagulant review."
+   },
+   {
+    "test": "Non-contrast CT brain",
+    "why": "Assess suspected intracranial bleeding after head injury or with compatible neurological change.",
+    "positive": "Subdural blood collection.",
+    "changes": "Urgent emergency and neurosurgical assessment."
+   },
+   {
+    "test": "Pelvic and hip radiographs",
+    "why": "Assess focal hip pain or inability to weight-bear after injury.",
+    "positive": "Hip or pelvic fracture.",
+    "changes": "Urgent orthopaedic assessment; normal radiographs do not exclude an occult fracture."
+   },
+   {
+    "test": "Medication reconciliation with pharmacy and administration records",
+    "why": "Assess suspected sedation, omissions or diversion.",
+    "positive": "Unexplained excess doses, sedating medicines or discrepancies between dispensing and administration.",
+    "changes": "Clinician-led medication adjustment and a safer administration plan; routine urine drug screening is not a reliable stand-alone test."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Caregiver stress / accidental neglect",
+    "features": "An overwhelmed carer reports missed care, fatigue or inability to meet increasing dependency.",
+    "discriminator": "Care gaps coincide with carer capacity or respite failure; intent must not be assumed.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Private histories and functional assessment identify specific unmet needs.",
+    "management": "Arrange immediate replacement care and respite; offer Carer Gateway support without compromising the older person's safety.",
+    "disposition": "Same-day social work if basic needs are unmet; GP review within 7 days."
+   },
+   {
+    "tier": "common",
+    "condition": "Progressive dementia with self-neglect",
+    "features": "Gradual memory and functional decline with missed meals, medicines or hygiene.",
+    "discriminator": "Progressive impairment in everyday activities rather than an isolated acute fluctuation.",
+    "tests": "Cognitive screen such as RUDAS and functional assessment.",
+    "expected": "Cognitive deficits with corresponding loss of independent function.",
+    "management": "Provide supported decisions, medication assistance and individually agreed home supports; assess capacity for the specific decision.",
+    "disposition": "GP review within 1–2 weeks; refer to geriatrics for complex diagnosis or capacity concerns."
+   },
+   {
+    "tier": "common",
+    "condition": "Unintentional weight loss and cachexia",
+    "features": "Progressive weight loss, reduced intake or dysphagia in advanced malignancy, heart failure or another illness.",
+    "discriminator": "A documented weight trajectory and disease-specific symptoms may explain loss despite available food.",
+    "tests": "Serial weights and targeted assessment of swallowing and underlying disease.",
+    "expected": "Documented weight loss or swallowing impairment.",
+    "management": "Treat the identified cause and arrange dietitian or speech pathology input as indicated.",
+    "disposition": "GP review within 1–2 weeks; urgent hospital assessment if unable to swallow fluids or medically unstable."
+   },
+   {
+    "tier": "common",
+    "condition": "Delirium with secondary paranoid ideation",
+    "features": "Acute, fluctuating inattention and altered awareness, sometimes with suspicious beliefs.",
+    "discriminator": "A recent change from baseline with fluctuating attention.",
+    "tests": "Confusion Assessment Method and targeted assessment for precipitants.",
+    "expected": "Acute or fluctuating inattention with disorganised thinking or altered consciousness.",
+    "management": "Treat the cause, support orientation and hydration, and review medicines; do not dismiss an allegation solely because delirium is present.",
+    "disposition": "Urgent same-day assessment; ED if acute delirium cannot be safely assessed or managed at home."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Financial exploitation by third-party scams or predators",
+    "features": "Unexpected transfers, unpaid bills or pressured disclosure of banking details.",
+    "discriminator": "The person reports transactions or agreements they did not authorise.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "With consent, account records or correspondence may show disputed transactions.",
+    "management": "With consent, connect with the bank and independent seniors legal service; protect access to funds and documents.",
+    "disposition": "Same-day legal or social work contact if access to essentials is threatened; GP review within 1 week."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Severe chronic undertreated pain",
+    "features": "Persistent focal pain associated with withdrawal, poor sleep or reduced mobility.",
+    "discriminator": "Pain is reproduced or localised to an identifiable painful condition.",
+    "tests": "Clinical diagnosis – no routine investigations required; investigate the cause when indicated.",
+    "expected": "Pain and functional limitation documented on assessment.",
+    "management": "Treat the cause; consider paracetamol 500 mg orally up to four times daily for a frail adult, with an individualised maximum.",
+    "disposition": "GP review within 1 week; urgent assessment for new severe pain or inability to bear weight."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Inadequate home care funding or service gaps",
+    "features": "Essential visits, meals or personal care are unavailable or repeatedly missed.",
+    "discriminator": "The agreed service schedule does not match care actually delivered.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Care plan or provider records confirm unmet service needs.",
+    "management": "With consent, contact the provider and My Aged Care for reassessment or escalation; arrange interim supports.",
+    "disposition": "Same-day action if essentials are unavailable; GP review within 1 week."
+   },
+   {
+    "tier": "rare",
+    "condition": "Systemic coagulopathy or haematological malignancy",
+    "features": "Unexplained widespread bruising, mucosal bleeding, pallor or constitutional symptoms.",
+    "discriminator": "Abnormal platelets, coagulation or blood film may explain a bleeding tendency but do not exclude assault.",
+    "tests": "Full blood count, blood film and coagulation studies.",
+    "expected": "Thrombocytopenia, abnormal blood cells or prolonged coagulation results.",
+    "management": "Address active bleeding and arrange haematology-directed investigation and treatment.",
+    "disposition": "ED for significant bleeding or instability; urgent haematology referral for concerning results."
+   },
+   {
+    "tier": "rare",
+    "condition": "Pathological fracture from myeloma or primary hyperparathyroidism",
+    "features": "Fracture after minimal trauma, focal bone pain or associated hypercalcaemic symptoms.",
+    "discriminator": "A fracture occurs with disproportionate bone fragility or a suspicious bone lesion.",
+    "tests": "Targeted radiographs, calcium and, when indicated, myeloma investigations or parathyroid hormone.",
+    "expected": "Fracture or suspicious bone lesion, with possible hypercalcaemia or disease-specific abnormalities.",
+    "management": "Immobilise and provide analgesia; investigate and treat the underlying bone disease.",
+    "disposition": "ED for acute fracture; urgent specialist referral for suspected myeloma or significant hypercalcaemia."
+   },
+   {
+    "tier": "rare",
+    "condition": "Factitious disorder imposed on another",
+    "features": "Reported illness or episodes occur primarily in the presence of a particular caregiver and are not corroborated independently.",
+    "discriminator": "A documented discrepancy between observed findings and the caregiver's account raises suspicion; it does not establish intent.",
+    "tests": "Careful independent review of clinical records and observed findings.",
+    "expected": "Recurrent, substantiated discrepancies or evidence of induced illness.",
+    "management": "Avoid confrontation; protect the patient and coordinate a confidential multidisciplinary assessment.",
+    "disposition": "Urgent hospital safeguarding consultation if induced harm is suspected; ED for current medical danger."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Physical abuse or assault",
+    "features": "Disclosure of being hit, grabbed or restrained, fear of a person, or injuries with an uncertain explanation.",
+    "discriminator": "The person's account and injury pattern may raise concern; no bruise pattern alone proves assault.",
+    "tests": "Clinical diagnosis – no routine investigations required; targeted imaging for suspected injury.",
+    "expected": "Documented disclosure or injury; imaging may identify a fracture.",
+    "management": "Interview privately, treat injuries, document exact words and findings, and make a safe plan with the person.",
+    "disposition": "Call 000 for immediate danger or serious injury; same-day social work or safeguarding support."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Chemical restraint or iatrogenic over-sedation",
+    "features": "New somnolence, falls or reduced responsiveness after sedating medicines.",
+    "discriminator": "Symptoms relate to medicine administration or an unexplained dose discrepancy.",
+    "tests": "Medication reconciliation, observations and assessment of consciousness.",
+    "expected": "Sedating exposure, excess dosing or an unexplained administration discrepancy.",
+    "management": "Urgently review and adjust causative medicines under clinician supervision; support airway and breathing if impaired.",
+    "disposition": "Call 000 for reduced consciousness or respiratory compromise; otherwise urgent same-day medical review."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute or chronic subdural haematoma",
+    "features": "Headache, cognitive slowing, falls, focal weakness or declining consciousness, sometimes after minor trauma.",
+    "discriminator": "New neurological change with a subdural collection on imaging.",
+    "tests": "Urgent non-contrast CT brain.",
+    "expected": "Acute or chronic subdural blood collection.",
+    "management": "Stabilise and obtain emergency neurosurgical advice; review anticoagulant exposure.",
+    "disposition": "Immediate ED transfer; call 000 for focal deficit or reduced consciousness."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis from an infected pressure injury",
+    "features": "Pressure injury with spreading erythema or purulent discharge plus systemic illness.",
+    "discriminator": "A clinically infected wound with systemic signs suggests a possible source of sepsis.",
+    "tests": "Observations, wound assessment and hospital blood cultures when appropriate.",
+    "expected": "Systemic instability and clinical evidence of wound infection; cultures may identify an organism.",
+    "management": "Urgent sepsis treatment and source control in hospital; do not delay transfer for a wound swab.",
+    "disposition": "Call 000 for suspected sepsis with instability or severe illness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Senile purpura and anticoagulation-associated bruising",
+    "features": "Fragile skin and recurrent superficial bruises, often on sun-exposed forearms or hands.",
+    "discriminator": "Skin fragility or anticoagulant exposure can contribute to bruising but does not exclude abuse.",
+    "tests": "Clinical assessment and medication review; INR if taking warfarin.",
+    "expected": "Fragile skin or anticoagulant exposure; INR may be above the prescribed range.",
+    "management": "Protect skin and review anticoagulation where indicated; assess any concerning injury independently.",
+    "disposition": "GP review within 1–2 weeks; urgent assessment for major bleeding."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "500 mg; maximum 2 g in 24 hours for this conservative frailty regimen",
+    "route": "Oral",
+    "frequency": "Up to four times daily as needed",
+    "duration": "Short term; review within 1 week",
+    "adverse": "Hepatotoxicity in overdose; rare rash",
+    "contraindications": "Hypersensitivity; seek specialist advice in severe liver disease",
+    "monitoring": "Pain, function, total paracetamol from all products and liver risk",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for immediate violence, confinement, serious injury, reduced consciousness, breathing difficulty or suspected sepsis.",
+    "Urgent ED assessment for new focal weakness, suspected head bleed, inability to bear weight, or inability to maintain fluids."
+   ],
+   "amber": [
+    "Arrange same-day assessment if food, water, essential medicines or safe care are unavailable, or if sedation or acute confusion develops.",
+    "For suspected hip fracture with normal initial radiographs, arrange urgent hospital assessment for further imaging."
+   ],
+   "green": [
+    "Agree on a safe way to contact the person and a review within 7–14 days, sooner if needs are changing.",
+    "Where safe, offer 1800 ELDERHelp on 1800 353 374 and OPAN on 1800 701 625."
+   ]
+  },
+  "pearls": [
+   "Speak with the older person alone, use an independent interpreter when needed, and explain confidentiality and its limits without promising absolute secrecy.",
+   "Presume capacity; assess the specific decision at the relevant time with communication support. Dementia or a low cognitive score alone does not establish incapacity.",
+   "With capacity, respect the person's informed choices even if they decline services. If capacity is lacking, follow local law and do not rely on an implicated substitute decision-maker without legal advice.",
+   "Reporting and information-sharing duties vary by jurisdiction and setting. Check current state or territory law and applicable aged-care provider reporting requirements; seek consent where required and safe.",
+   "Do not use the sheet's paraphrased EASI items as the validated instrument. EASI is a screening aid, not proof of abuse or a capacity assessment.",
+   "Bruise colour cannot reliably date injury; pressure injuries, low albumin and abnormal blood tests do not by themselves prove neglect. The sheet's quoted diagnostic accuracy figures and urea-to-creatinine threshold should not be relied on.",
+   "A malleolar venous or neuropathic ulcer may reflect vascular disease or diabetes rather than a pressure injury; assess pulses, sensation and ulcer location.",
+   "For suspected sexual assault, offer consent-based specialist sexual assault and forensic services promptly; do not delay urgent treatment.",
+   "Document observations separately from interpretations, including the person's own words; obtain consent for photographs and store them securely."
+  ],
+  "ageSexVariants": []
  }
 }

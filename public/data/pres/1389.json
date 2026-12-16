@@ -523,6 +523,18 @@
   {
    "group": "LGBTIQA+ and gender-diverse patients",
    "advice": "Use the patient’s chosen name and pronouns, ask about family of choice, and recognise abuse can involve outing, identity control, or access to affirming care."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Ask whether an infant has been injured, exposed to violence or left without safe care; assess any injuries promptly, including for possible non-accidental injury. Follow relevant state or territory child protection reporting obligations."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Speak with the adolescent privately, assess immediate safety and capacity to consent, and explain the limits of confidentiality, including any child protection reporting obligations. Ask about abuse by dating partners as well as violence at home."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Discuss privacy concerns in a small community and offer access to out-of-area or telehealth support using a safe phone or device. Include transport, distance and limited local services in the safety plan."
   }
  ],
  "patientEducation": [
@@ -715,5 +727,188 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Privacy",
+    "ask": "Can we speak privately, and is anyone monitoring your phone or likely to interrupt?"
+   },
+   {
+    "step": "Acknowledge",
+    "ask": "Thank you for telling me. What would you like help with today?"
+   },
+   {
+    "step": "Choices",
+    "ask": "Would you like to discuss safety, practical support or legal advice without involving police?"
+   },
+   {
+    "step": "Limits",
+    "ask": "May I explain confidentiality, documentation and circumstances where I may have a legal obligation to share information?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What prompted you to seek help today, and what would you most like from this appointment?",
+    "why": "Sets a patient-led agenda."
+   },
+   {
+    "area": "Police concerns",
+    "q": "What concerns you about police involvement, and are there particular outcomes you want to avoid?",
+    "why": "Clarifies preferences without pressure."
+   },
+   {
+    "area": "Privacy",
+    "q": "Is it safe to talk here, and could the person harming you see your appointments, calls or messages?",
+    "why": "Identifies immediate privacy risks."
+   },
+   {
+    "area": "Current safety",
+    "q": "Where are you going after this visit, and do you feel safe getting there and staying there?",
+    "why": "Identifies immediate practical safety needs."
+   },
+   {
+    "area": "Pattern",
+    "q": "When did the behaviour begin, and has its frequency or severity changed recently?",
+    "why": "Establishes the course and escalation."
+   },
+   {
+    "area": "Control",
+    "q": "Has the person controlled your movements, money, work, documents, relationships or access to support?",
+    "why": "Identifies coercive control and barriers to help."
+   },
+   {
+    "area": "Threats and escalation",
+    "q": "Have there been threats to kill or harm you, children, pets or others; access to weapons; stalking; or pressure on your neck?",
+    "why": "Identifies circumstances requiring urgent safety or clinical escalation."
+   },
+   {
+    "area": "Separation",
+    "q": "Are you considering leaving, have you recently separated, or does the person think you might leave?",
+    "why": "Helps tailor planning around a potentially dangerous change."
+   },
+   {
+    "area": "Children and dependants",
+    "q": "Are children or other dependants exposed to the behaviour, threatened or reliant on the person for care? Where are they now?",
+    "why": "Clarifies immediate safeguarding needs."
+   },
+   {
+    "area": "Digital safety",
+    "q": "Could your device, location, accounts or shared records be monitored, and is there a safe way to contact you?",
+    "why": "Avoids unsafe communications and referrals."
+   },
+   {
+    "area": "Practical needs",
+    "q": "What access do you have to safe housing, transport, money, keys and identity documents?",
+    "why": "Identifies practical options and constraints."
+   },
+   {
+    "area": "Support and access",
+    "q": "Is there someone you trust, or an interpreter or culturally appropriate service you would like involved?",
+    "why": "Supports safe, accessible and culturally responsive choices."
+   },
+   {
+    "area": "Documentation",
+    "q": "What concerns do you have about the record, photographs, shared accounts or information being seen by others?",
+    "why": "Allows a discussion of necessary records and access risks."
+   },
+   {
+    "area": "Consent and follow-up",
+    "q": "Which options would you like us to pursue, what may we share, and how and when can we safely follow up?",
+    "why": "Agrees on consent and a safe plan."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "The patient declines police involvement",
+    "need": "Respect choice while identifying immediate danger and legal obligations.",
+    "solution": "Offer non-police support without pressure; explain any required disclosure before acting where safe and practicable."
+   },
+   {
+    "issue": "Confidentiality is not absolute",
+    "need": "Avoid promising either absolute secrecy or automatic reporting.",
+    "solution": "Check the applicable state or territory law and circumstances; seek safeguarding or indemnity advice when uncertain."
+   },
+   {
+    "issue": "Children or dependants may be at risk",
+    "need": "Clarify immediate safety and any reporting obligation.",
+    "solution": "Consult the relevant child protection or safeguarding service and follow jurisdiction-specific requirements; police notification is not automatically required in every case."
+   },
+   {
+    "issue": "Contact or records could increase danger",
+    "need": "Prevent inadvertent disclosure to the person using violence.",
+    "solution": "Agree on a safe contact method and review relevant record-access risks; do not send resources or change device settings without discussing safety."
+   },
+   {
+    "issue": "Capacity and consent",
+    "need": "Support the patient to make the particular decision without assuming incapacity.",
+    "solution": "Provide accessible information, use an independent professional interpreter if needed, and assess decision-specific capacity if there is a concern."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Provide confidential, trauma-informed care",
+    "detail": "Explain privacy limits and seek consent for information sharing unless an applicable law permits or requires otherwise.",
+    "source": "RACGP, Abuse and violence: working with our patients in general practice; OAIC, Australian Privacy Principles"
+   },
+   {
+    "duty": "Consider mandatory reporting",
+    "detail": "Check the relevant state or territory requirements, including whether the clinician and circumstances meet child protection reporting obligations.",
+    "source": "Australian Institute of Family Studies, Mandatory reporting of child abuse and neglect"
+   },
+   {
+    "duty": "Respond to serious and immediate safety concerns",
+    "detail": "Take proportionate protective action and check the legal basis for any disclosure without consent; a serious threat does not automatically require police notification in every case.",
+    "source": "OAIC, Australian Privacy Principles guidelines; applicable state or territory law"
+   },
+   {
+    "duty": "Keep an accurate clinical record",
+    "detail": "Record relevant disclosures and decisions objectively, protect access, and explain that records may be subject to lawful disclosure.",
+    "source": "RACGP, Abuse and violence: working with our patients in general practice"
+   }
+  ],
+  "sampleWording": [
+   "I believe you, and what is happening is not your fault. You do not have to involve police to receive support.",
+   "I will explain any limits to confidentiality. If I need to share information, I will discuss this with you first where it is safe and practicable.",
+   "We can make a plan for today even if you are not ready to leave."
+  ],
+  "documents": [
+   "Record the patient’s relevant words in quotation marks, the safety discussion, preferences, consent, advice, referrals and follow-up plan.",
+   "Document any disclosure without consent, its legal basis, what was shared and with whom.",
+   "Discuss what must be recorded and who may access it; do not promise that the record can never be disclosed."
+  ],
+  "actions": [
+   {
+    "action": "Agree on a safe plan for leaving the appointment, including transport and a safe destination.",
+    "who": "GP and patient",
+    "when": "Before the patient leaves"
+   },
+   {
+    "action": "Offer 1800RESPECT on 1800 737 732 or a local family violence service; contact together only with permission and using a safe device.",
+    "who": "GP and patient",
+    "when": "Today if wanted and safe"
+   },
+   {
+    "action": "Check child protection or other safeguarding obligations and seek jurisdiction-specific advice if uncertain.",
+    "who": "GP",
+    "when": "Promptly when relevant"
+   },
+   {
+    "action": "Arrange discreet follow-up using the agreed contact method; do not contact the partner or family without consent unless legally required.",
+    "who": "GP and patient",
+    "when": "At an agreed safe time"
+   }
+  ],
+  "switchToClinical": [
+   "Recent neck compression, serious injury, pregnancy-related assault, sexual assault or another concern requiring urgent clinical care: offer prompt clinical assessment and explain that care does not depend on a police report.",
+   "Immediate danger or a medical emergency: call 000 and take protective action.",
+   "Concern about imminent self-harm or inability to remain safe: arrange urgent clinical and crisis support."
+  ]
  }
 }

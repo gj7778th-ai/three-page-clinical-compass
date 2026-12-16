@@ -315,6 +315,30 @@
   {
    "group": "Elderly",
    "advice": "Increased risk of adverse effects from adrenaline if pre-existing IHD, but must still be given."
+  },
+  {
+   "group": "Children",
+   "advice": "Select the adrenaline autoinjector dose according to the child’s weight and review it as they grow. Provide an ASCIA action plan and train parents, carers and school or childcare staff in its use."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer a culturally safe discussion and, with the patient’s agreement, involve an Aboriginal health worker or trusted family member in the emergency plan. Check that the plan and autoinjectors are accessible wherever the patient spends time."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a professional interpreter to explain trigger avoidance, autoinjector use and when to call 000. Offer translated resources where available and use demonstration and teach-back to check understanding."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Discuss carrying two adrenaline autoinjectors, particularly when ambulance access may be delayed, and include how to call 000 and describe the location. Plan for repeat adrenaline after five minutes if symptoms persist and arrange reliable replacement supplies."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide the action plan in an accessible format and check whether the person can use the autoinjector independently. With their consent, train relevant carers or support workers and ensure the device is readily accessible."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask whom the patient wants contacted or trained to use the autoinjector, without assuming family or partner relationships. Use their affirmed name and pronouns when discussing and documenting the plan."
   }
  ],
  "patientEducation": [
@@ -558,6 +582,391 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Idiopathic urticaria; food/drug-triggered reaction; polypharmacy; frailty-related causes · Less common: ACE inhibitor angioedema; physical urticaria; mast-cell disorder; atypical infection; multimorbidity",
    "clue": "Must not miss: Anaphylaxis; hereditary angioedema with airway compromise; severe drug reaction; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Hereditary Angioedema, Acute Asthma",
+   "clue": "Recurrent swelling without hives or abdominal attacks suggests hereditary angioedema; measure weight for autoinjector selection.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Anaphylaxis, Acute Asthma",
+   "clue": "Check asthma control, independent device carriage and confidence using the plan away from home.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Alpha-gal Syndrome, Anaphylaxis",
+   "clue": "Ask about tick and sting exposure; plan for ambulance delay and access to two autoinjectors.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Anaphylaxis, Vasovagal syncope",
+   "clue": "Review cardiovascular disease and medicines when assessing collapse; adrenaline remains first-line for anaphylaxis.",
+   "kind": "age-sex"
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What happened during the reaction, and how quickly did it develop?",
+    "answers": [
+     {
+      "answer": "Sudden breathing difficulty, persistent dizziness or collapse after a suspected trigger",
+      "pointsTo": "Anaphylaxis",
+      "why": "Respiratory or circulatory compromise supports anaphylaxis, even without a rash."
+     },
+     {
+      "answer": "Itchy wheals or lip swelling only, without breathing or circulatory symptoms",
+      "pointsTo": "Urticaria/Angioedema without anaphylaxis",
+      "why": "Skin-only symptoms are not anaphylaxis, although progression is possible."
+     },
+     {
+      "answer": "Pallor, nausea and fainting around a needle, with rapid recovery lying down",
+      "pointsTo": "Vasovagal syncope",
+      "why": "The trigger and presyncopal symptoms are characteristic."
+     }
+    ]
+   },
+   {
+    "q": "What did you eat, take or encounter before the reaction?",
+    "answers": [
+     {
+      "answer": "Beef, lamb or pork several hours before symptoms, especially after tick exposure",
+      "pointsTo": "Alpha-gal Syndrome",
+      "why": "Mammalian meat reactions can be delayed."
+     },
+     {
+      "answer": "Flushing and headache soon after fish, with others similarly affected",
+      "pointsTo": "Scombroid poisoning",
+      "why": "Histamine in improperly stored fish can cause a shared exposure reaction."
+     },
+     {
+      "answer": "Flushing during a vancomycin infusion",
+      "pointsTo": "Vancomycin infusion reaction",
+      "why": "The timing suggests an infusion-related reaction."
+     }
+    ]
+   },
+   {
+    "q": "Have episodes involved swelling without hives or repeated unexplained reactions?",
+    "answers": [
+     {
+      "answer": "Recurrent non-itchy swelling without hives, sometimes with abdominal pain or a family history",
+      "pointsTo": "Hereditary Angioedema",
+      "why": "Bradykinin-mediated swelling can affect the bowel and airway."
+     },
+     {
+      "answer": "Recurrent unexplained anaphylaxis, particularly after insect stings",
+      "pointsTo": "Systemic Mastocytosis",
+      "why": "A mast-cell disorder can increase the risk of severe reactions."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Acute and baseline serum tryptase",
+    "why": "Support mast-cell activation when an acute event is assessed; obtain a baseline at least 24 hours after complete resolution.",
+    "positive": "Acute tryptase above 1.2 times baseline plus 2 micrograms/L supports mast-cell activation.",
+    "changes": "Supports the diagnosis and may prompt investigation for a mast-cell disorder; a normal result does not exclude anaphylaxis or delay adrenaline."
+   },
+   {
+    "test": "Targeted allergen-specific IgE",
+    "why": "Investigate a trigger suggested by the timing and exposure history.",
+    "positive": "Detectable specific IgE to the suspected allergen indicates sensitisation.",
+    "changes": "Guides specialist assessment and avoidance advice; a positive result alone does not establish clinical allergy."
+   },
+   {
+    "test": "Specialist skin prick testing",
+    "why": "Assess suspected immediate allergy using history-directed allergens.",
+    "positive": "A wheal to the relevant allergen with appropriate controls indicates sensitisation.",
+    "changes": "Helps the allergist assess the trigger; results require clinical interpretation."
+   },
+   {
+    "test": "Spirometry with bronchodilator response",
+    "why": "Assess suspected or poorly controlled asthma, which increases anaphylaxis risk.",
+    "positive": "Variable airflow obstruction or a significant bronchodilator response supports asthma.",
+    "changes": "Guides asthma treatment and follow-up."
+   },
+   {
+    "test": "Complement C4 and C1 inhibitor level and function",
+    "why": "Investigate recurrent angioedema without wheals when hereditary angioedema is suspected.",
+    "positive": "Low C4 with low C1 inhibitor level or function supports C1 inhibitor deficiency.",
+    "changes": "Prompt immunology referral and an airway-specific emergency plan; normal C4 alone does not exclude hereditary angioedema."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anaphylaxis",
+    "features": "Rapid onset respiratory or circulatory compromise after a possible trigger; skin signs may be absent.",
+    "discriminator": "Severe or persistent abdominal pain or vomiting after an insect sting is also concerning for anaphylaxis.",
+    "tests": "Clinical diagnosis; acute and baseline serum tryptase can support it.",
+    "expected": "Acute tryptase may rise above 1.2 times baseline plus 2 micrograms/L; it can also be normal.",
+    "management": "Give adrenaline IM into the outer mid-thigh immediately; repeat after 5 minutes if symptoms persist. Lay flat; if breathing is difficult, sit with legs outstretched.",
+    "disposition": "Call 000 and transfer to ED after every event. Provide a personalised red ASCIA plan and two appropriate autoinjectors; refer to an allergist."
+   },
+   {
+    "tier": "common",
+    "condition": "Vasovagal syncope",
+    "features": "Nausea, sweating and pallor preceding brief loss of consciousness, often with bradycardia.",
+    "discriminator": "Often follows a needle or emotional trigger and improves promptly when supine.",
+    "tests": "Clinical assessment and ECG.",
+    "expected": "History is typical; ECG is usually normal.",
+    "management": "Lay supine and elevate legs; address the precipitant.",
+    "disposition": "ED for persistent altered consciousness, injury, chest pain or concerning ECG; otherwise GP review within 1 week."
+   },
+   {
+    "tier": "common",
+    "condition": "Urticaria/Angioedema without anaphylaxis",
+    "features": "Transient itchy wheals or superficial lip and eyelid swelling without respiratory or circulatory compromise.",
+    "discriminator": "Symptoms are confined to skin or superficial tissues.",
+    "tests": "Clinical diagnosis – no routine investigations required for an isolated typical episode.",
+    "expected": "Wheals are transient and blanching.",
+    "management": "For adults, loratadine 10 mg orally once daily for troublesome symptoms; avoid the suspected trigger pending assessment.",
+    "disposition": "GP review within 1 week if recurrent; call 000 and follow the anaphylaxis plan if airway, breathing or circulatory symptoms develop."
+   },
+   {
+    "tier": "common",
+    "condition": "Acute Asthma",
+    "features": "Wheeze, cough and breathlessness with variable expiratory airflow limitation.",
+    "discriminator": "Recurrent symptoms with exercise, viral infection or at night support asthma.",
+    "tests": "Spirometry with bronchodilator response when stable.",
+    "expected": "Variable airflow obstruction or a significant bronchodilator response supports asthma.",
+    "management": "Use inhaled salbutamol via spacer for acute symptoms and optimise inhaled corticosteroid-containing treatment.",
+    "disposition": "ED for severe or worsening breathlessness or poor response; otherwise GP review within 1–2 days after a flare."
+   },
+   {
+    "tier": "common",
+    "condition": "Panic attack",
+    "features": "Abrupt intense fear with palpitations, rapid breathing, tingling or trembling.",
+    "discriminator": "Episodes peak rapidly and may occur without an allergen exposure or objective airway swelling.",
+    "tests": "Clinical diagnosis after assessment for relevant physical causes.",
+    "expected": "A characteristic episode without an alternative acute physical explanation.",
+    "management": "Offer reassurance and psychological treatment, including cognitive behavioural therapy when indicated.",
+    "disposition": "GP review within 1–2 weeks; urgent assessment if symptoms are new, atypical or safety concerns arise."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Scombroid poisoning",
+    "features": "Flushing, headache, palpitations or diarrhoea shortly after eating fish.",
+    "discriminator": "Fish may taste peppery, and other people eating it may also become unwell.",
+    "tests": "Clinical diagnosis – no routine investigations required in a typical mild episode.",
+    "expected": "Compatible symptoms after a shared fish meal.",
+    "management": "Stop eating the fish; for mild symptoms, adults may take loratadine 10 mg orally once daily.",
+    "disposition": "ED for respiratory difficulty, hypotension or severe symptoms; report a suspected food outbreak to the local public health unit."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Vocal cord dysfunction",
+    "features": "Episodic throat tightness and noisy inspiration, sometimes triggered by exercise or stress.",
+    "discriminator": "Inspiratory throat noise with difficulty breathing in is characteristic.",
+    "tests": "Specialist laryngoscopy during symptoms.",
+    "expected": "Inappropriate vocal fold closure during inspiration.",
+    "management": "Speech pathology breathing and laryngeal control therapy; manage identified triggers.",
+    "disposition": "Refer to ENT or respiratory specialist routinely; ED for severe or uncertain acute airway symptoms."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Vancomycin infusion reaction",
+    "features": "Flushing, warmth and itch, commonly over the face, neck and upper torso during infusion.",
+    "discriminator": "Symptoms are temporally related to the infusion rate.",
+    "tests": "Clinical diagnosis – no routine investigations required for a typical mild reaction.",
+    "expected": "Symptoms improve when the infusion is stopped.",
+    "management": "Stop vancomycin; once resolved, the treating team may restart more slowly and consider antihistamine premedication.",
+    "disposition": "Urgent acute assessment if hypotension or breathing difficulty occurs; document the reaction and arrange prescribing-team review before further doses."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hereditary Angioedema",
+    "features": "Recurrent non-itchy swelling without wheals, sometimes with severe abdominal pain.",
+    "discriminator": "Attacks may last days and a family history may be present.",
+    "tests": "C4 and C1 inhibitor level and function.",
+    "expected": "Low C4 with reduced C1 inhibitor level or function supports C1 inhibitor deficiency.",
+    "management": "For an attack, follow a specialist plan using an appropriate hereditary-angioedema-specific treatment; do not rely on antihistamines for bradykinin-mediated swelling.",
+    "disposition": "Call 000 for tongue, throat or breathing symptoms; refer promptly to clinical immunology."
+   },
+   {
+    "tier": "rare",
+    "condition": "Systemic Mastocytosis",
+    "features": "Recurrent unexplained anaphylaxis or severe sting reactions; some patients have pigmented skin lesions.",
+    "discriminator": "Persistently elevated baseline tryptase or characteristic skin lesions raise suspicion.",
+    "tests": "Baseline serum tryptase and specialist haematological assessment.",
+    "expected": "Baseline tryptase may be persistently elevated; definitive testing may show abnormal mast-cell aggregates.",
+    "management": "Provide an adrenaline autoinjector and anaphylaxis plan; specialist-directed mast-cell treatment.",
+    "disposition": "Refer to clinical immunology, with haematology assessment as indicated; ED for an acute anaphylaxis event."
+   },
+   {
+    "tier": "rare",
+    "condition": "Phaeochromocytoma",
+    "features": "Episodic headache, sweating and palpitations, often with hypertension.",
+    "discriminator": "Paroxysmal hypertension with the characteristic symptom triad suggests catecholamine excess.",
+    "tests": "Plasma free metanephrines or urinary fractionated metanephrines.",
+    "expected": "Elevated metanephrines support catecholamine excess.",
+    "management": "Arrange specialist-directed alpha blockade and definitive treatment after confirmation.",
+    "disposition": "Prompt endocrinology referral; ED for severe hypertension with acute symptoms or suspected end-organ injury."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Alpha-gal Syndrome",
+    "features": "Delayed urticaria or anaphylaxis, often 3–6 hours after mammalian meat.",
+    "discriminator": "A history of tick exposure and delayed reactions after beef, lamb or pork is suggestive.",
+    "tests": "Alpha-gal-specific IgE.",
+    "expected": "Detectable alpha-gal-specific IgE with a compatible clinical history.",
+    "management": "Avoid implicated mammalian meat pending specialist advice; provide adrenaline and a red ASCIA plan if at risk of anaphylaxis.",
+    "disposition": "Refer to an allergist; call 000 and attend ED for anaphylaxis."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Adrenaline",
+    "dose": "IM 10 micrograms/kg of 1 mg/mL solution, maximum 500 micrograms per dose. Autoinjector selection: 150 micrograms for 7.5–20 kg; 300 micrograms from 20 kg; 300 or 500 micrograms above 50 kg according to clinical assessment.",
+    "route": "Intramuscular, outer mid-thigh",
+    "frequency": "Immediately for anaphylaxis; repeat after 5 minutes if symptoms persist",
+    "duration": "Emergency treatment until ambulance care",
+    "adverse": "Palpitations, tremor, anxiety and pallor",
+    "contraindications": "No absolute contraindication for anaphylaxis",
+    "monitoring": "Breathing, consciousness, pulse and blood pressure; ED observation after treatment",
+    "source": "ASCIA Guidelines: Acute Management of Anaphylaxis; ASCIA adrenaline injector prescription guidance"
+   },
+   {
+    "drug": "Loratadine",
+    "dose": "10 mg for adults",
+    "route": "Oral",
+    "frequency": "Once daily",
+    "duration": "While mild skin symptoms persist",
+    "adverse": "Headache, fatigue or dry mouth",
+    "contraindications": "Hypersensitivity to loratadine",
+    "monitoring": "Symptom relief; antihistamines do not treat airway or circulatory features of anaphylaxis",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "For difficult or noisy breathing, tongue or throat swelling, persistent dizziness or collapse: give adrenaline immediately, call 000 and request an ambulance.",
+    "Lay flat and do not stand or walk. If breathing is difficult, sit with legs outstretched; in pregnancy, lie on the left side.",
+    "Give a second autoinjector after 5 minutes if symptoms persist. Attend ED after every adrenaline dose, even if improved."
+   ],
+   "amber": [
+    "Arrange prompt GP review after a suspected reaction, for recurrent swelling, poor asthma control or uncertainty about the trigger.",
+    "Replace a used or expired autoinjector promptly and check access to a second device.",
+    "Seek urgent assessment for recurrent swelling without wheals, particularly with abdominal pain or a family history."
+   ],
+   "green": [
+    "Carry two prescribed autoinjectors and the personalised ASCIA plan; train the patient and chosen supporters with the correct device trainer.",
+    "Avoid the suspected trigger while awaiting allergist assessment; do not undertake an unsupervised challenge.",
+    "Review device technique, expiry, weight-based dose and the plan at GP visits and at least annually."
+   ]
+  },
+  "pearls": [
+   "Anaphylaxis is a clinical diagnosis; skin signs and an elevated tryptase are not required.",
+   "Specific IgE and skin prick tests show sensitisation, not necessarily clinical allergy; select tests from the history.",
+   "Complete the red ASCIA Action Plan for Anaphylaxis using the prescribed device instructions; teach back with a trainer and check device-specific hold time.",
+   "Antihistamines and corticosteroids are not substitutes for adrenaline; routine corticosteroids do not reliably prevent biphasic reactions.",
+   "Review beta-blockers and ACE inhibitors with the prescriber, but do not stop cardiovascular treatment without an individual plan.",
+   "ACE inhibitor-associated angioedema can cause tongue swelling without hives; stop the ACE inhibitor and arrange urgent airway assessment if suspected."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Hereditary Angioedema, Acute Asthma",
+    "clue": "Recurrent swelling without hives or abdominal attacks suggests hereditary angioedema; measure weight for autoinjector selection."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Anaphylaxis, Acute Asthma",
+    "clue": "Check asthma control, independent device carriage and confidence using the plan away from home."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Alpha-gal Syndrome, Anaphylaxis",
+    "clue": "Ask about tick and sting exposure; plan for ambulance delay and access to two autoinjectors."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Anaphylaxis, Vasovagal syncope",
+    "clue": "Review cardiovascular disease and medicines when assessing collapse; adrenaline remains first-line for anaphylaxis."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the reaction start, how rapidly did it progress, and how long did it last?",
+    "why": "Establishes timing and progression."
+   },
+   {
+    "area": "Exposure",
+    "q": "What foods, medicines, stings, latex or other exposures occurred in the hours before it began?",
+    "why": "Identifies plausible triggers."
+   },
+   {
+    "area": "Food and tick exposure",
+    "q": "Had you eaten mammalian meat several hours earlier, or been bitten by ticks?",
+    "why": "Looks for delayed alpha-gal reactions."
+   },
+   {
+    "area": "Skin and swelling",
+    "q": "Did you have itchy wheals, flushing, or swelling of the lips, eyelids, tongue or throat?",
+    "why": "Distinguishes superficial skin symptoms from potential airway involvement."
+   },
+   {
+    "area": "Breathing",
+    "q": "Was there wheeze, persistent cough, noisy breathing, hoarseness or difficulty breathing?",
+    "why": "Identifies respiratory compromise."
+   },
+   {
+    "area": "Circulation",
+    "q": "Did you feel faint, collapse or lose consciousness, and did symptoms improve on lying down?",
+    "why": "Assesses circulatory involvement and possible vasovagal syncope."
+   },
+   {
+    "area": "Gastrointestinal symptoms",
+    "q": "Did you have abdominal pain, vomiting or diarrhoea, particularly after a sting?",
+    "why": "Defines organ involvement and possible sting-related anaphylaxis."
+   },
+   {
+    "area": "Reproducibility",
+    "q": "Have similar episodes occurred before, including after the same exposure or without an obvious trigger?",
+    "why": "Helps identify a trigger or recurrent idiopathic episodes."
+   },
+   {
+    "area": "Cofactors",
+    "q": "Were you exercising, drinking alcohol, taking an NSAID, unwell with an infection or exposed to heat around the event?",
+    "why": "Cofactors can lower the reaction threshold."
+   },
+   {
+    "area": "Treatment and outcome",
+    "q": "Was adrenaline given, how many doses were needed, and did you attend hospital or have tryptase measured?",
+    "why": "Clarifies severity, response and available records."
+   },
+   {
+    "area": "Angioedema pattern",
+    "q": "Have you had recurrent swelling without itchy wheals, severe abdominal attacks or relatives with similar swelling?",
+    "why": "Screens for hereditary angioedema."
+   },
+   {
+    "area": "Comorbidity and medicines",
+    "q": "Do you have asthma or cardiovascular disease, and do you take a beta-blocker, ACE inhibitor or other regular medicines?",
+    "why": "Identifies risk factors and potential medication-associated angioedema."
+   },
+   {
+    "area": "Current preparedness",
+    "q": "What autoinjectors and action plan do you have, are they in date, and can you demonstrate how you would use the device?",
+    "why": "Identifies immediate gaps in emergency preparedness."
+   },
+   {
+    "area": "Impact and access",
+    "q": "Where do you spend time, who could help in an emergency, and are avoidance, device carriage or fear of another reaction affecting daily life?",
+    "why": "Tailors training, access and support to the patient's circumstances."
+   }
+  ]
+ }
 }

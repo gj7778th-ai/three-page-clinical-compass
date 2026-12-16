@@ -1,0 +1,161 @@
+// Integration: role rules through the app's real database authorization layer
+// (every migration, row rules, owner-only editor functions, delete guard), in an isolated in-memory Postgres.
+import { describe, it, expect, beforeAll } from "vitest";
+import { PGlite } from "@electric-sql/pglite";
+import { readFileSync, readdirSync } from "node:fs";
+
+const OWNER = "00000000-0000-0000-0000-000000000001";
+const EDITOR = "00000000-0000-0000-0000-000000000002";
+const USER = "00000000-0000-0000-0000-000000000003";
+const NEWBIE = "00000000-0000-0000-0000-000000000004"; // confirmed, no role
+const UNCONF = "00000000-0000-0000-0000-000000000005"; // email not confirmed
+let db: PGlite;
+
+/** Run SQL as a signed-in account (or visitor when uid is null), like a Data API request. */
+async function as<T = Record<string, unknown>>(uid: string | null, sql: string) {
+  await db.exec(`reset role; select set_config('test.uid', '${uid ?? ""}', false); set role ${uid ? "authenticated" : "anon"};`);
+  try { return (await db.query<T>(sql)).rows; } finally { await db.exec("reset role;"); }
+}
+const admin = (sql: string) => db.exec(`reset role; ${sql}`);
+
+beforeAll(async () => {
+  db = new PGlite();
+  await db.exec(`
+    create role anon; create role authenticated; create role service_role;
+    create schema auth; grant usage on schema auth to anon, authenticated, service_role;
+    create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('test.uid', true), '')::uuid $$;
+    create table auth.users (id uuid primary key, email text, email_confirmed_at timestamptz);
+    create schema storage;
+    grant usage on schema storage to anon, authenticated, service_role;
+    create table storage.objects (bucket_id text, name text, owner_id text);
+    grant select, insert, delete on storage.objects to anon, authenticated, service_role;
+    alter table storage.objects enable row level security;
+    create function storage.foldername(name text) returns text[] language sql immutable as $$ select (string_to_array(name, '/'))[1:array_length(string_to_array(name, '/'),1)-1] $$;
+  `);
+  for (const f of readdirSync("drizzle/migrations").filter((f) => f.endsWith(".sql")).sort())
+    await db.exec(readFileSync(`drizzle/migrations/${f}`, "utf8").replace(/--> statement-breakpoint/g, ""));
+  await admin(`
+    insert into auth.users values
+      ('${OWNER}','owner@test.au',now()), ('${EDITOR}','editor@test.au',now()),
+      ('${USER}','user@test.au',now()), ('${NEWBIE}','new@test.au',now()), ('${UNCONF}','unconf@test.au',null);
+    insert into public.user_roles (user_id, role) values ('${OWNER}','admin'), ('${EDITOR}','moderator');
+  `);
+});
+
+describe("role list (user_roles)", () => {
+  it("each account sees only its own roles", async () => {
+    expect(await as(USER, "select * from public.user_roles")).toHaveLength(0);
+    expect((await as<{ role: string }>(EDITOR, "select role from public.user_roles")).map((r) => r.role)).toEqual(["moderator"]);
+    expect((await as<{ user_id: string }>(OWNER, "select user_id from public.user_roles")).map((r) => r.user_id)).toEqual([OWNER]);
+  });
+  it("nobody can grant themselves a role", async () => {
+    await expect(as(USER, `insert into public.user_roles (user_id, role) values ('${USER}','admin')`)).rejects.toThrow(/permission denied/);
+    await expect(as(EDITOR, `update public.user_roles set role='admin' where user_id='${EDITOR}'`)).rejects.toThrow(/permission denied/);
+  });
+  it("visitors cannot read roles", async () =>
+    expect(as(null, "select * from public.user_roles")).rejects.toThrow(/permission denied/));
+});
+
+describe("editor management (list/add/remove editors)", () => {
+  it("owner lists editors with emails", async () =>
+    expect(await as(OWNER, "select * from public.list_editors()")).toEqual([{ user_id: EDITOR, email: "editor@test.au" }]));
+  it("editors, users and visitors cannot list editors", async () => {
+    await expect(as(EDITOR, "select * from public.list_editors()")).rejects.toThrow(/Owner only/);
+    await expect(as(USER, "select * from public.list_editors()")).rejects.toThrow(/Owner only/);
+    await expect(as(null, "select * from public.list_editors()")).rejects.toThrow(/permission denied/);
+  });
+  it("only the owner can add or remove editors", async () => {
+    await expect(as(EDITOR, "select public.add_editor('user@test.au')")).rejects.toThrow(/Owner only/);
+    await expect(as(USER, "select public.add_editor('user@test.au')")).rejects.toThrow(/Owner only/);
+    await expect(as(USER, `select public.remove_editor('${EDITOR}')`)).rejects.toThrow(/Owner only/);
+    await expect(as(null, "select public.add_editor('user@test.au')")).rejects.toThrow(/permission denied/);
+  });
+  it("owner cannot add an unconfirmed or missing account", async () => {
+    await expect(as(OWNER, "select public.add_editor('unconf@test.au')")).rejects.toThrow(/confirmed/);
+    await expect(as(OWNER, "select public.add_editor('nobody@test.au')")).rejects.toThrow(/confirmed/);
+  });
+  it("adding then removing an editor changes what that account can do", async () => {
+    await as(OWNER, "select public.add_editor('  NEW@test.au ')");
+    expect(await as<{ v: boolean }>(NEWBIE, `select public.is_editor('${NEWBIE}') as v`)).toEqual([{ v: true }]);
+    await as(NEWBIE, `insert into public.presentation_review_log (presentation_number) values ('P1')`);
+    await as(OWNER, `select public.remove_editor('${NEWBIE}')`);
+    await expect(as(NEWBIE, `insert into public.presentation_review_log (presentation_number) values ('P2')`)).rejects.toThrow(/row-level security/);
+  });
+});
+
+describe("role checks called directly", () => {
+  it("users cannot probe other accounts; owner can", async () => {
+    expect(await as(USER, `select public.has_role('${OWNER}','admin') as v`)).toEqual([{ v: false }]);
+    expect(await as(EDITOR, `select public.is_editor('${OWNER}') as v`)).toEqual([{ v: false }]);
+    expect(await as(OWNER, `select public.is_editor('${EDITOR}') as v`)).toEqual([{ v: true }]);
+  });
+});
+
+describe("tables guarded by roles", () => {
+  it("editors can save sheet changes; plain users cannot", async () => {
+    await as(EDITOR, `insert into public.content_overrides (kind, key, body) values ('pres','1','x')`);
+    await expect(as(USER, `insert into public.content_overrides (kind, key, body) values ('pres','2','x')`)).rejects.toThrow(/row-level security/);
+  });
+  it("only the owner can withdraw a sheet", async () => {
+    await expect(as(EDITOR, `update public.content_overrides set deleted=true where key='1'`)).rejects.toThrow(/Only the owner/);
+    await as(OWNER, `update public.content_overrides set deleted=true where key='1'`);
+  });
+  it("owner can delete/restore guides and atlas pictures; editors and readers cannot", async () => {
+    for (const kind of ['guide', 'presentation', 'reference', 'pathway', 'atlas-picture']) {
+      await as(OWNER, `insert into public.content_overrides (kind,key,deleted) values ('${kind}','curation-test',true)`);
+      expect(await as(USER, `select deleted from public.content_overrides where kind='${kind}' and key='curation-test'`)).toEqual([{ deleted: true }]);
+      await expect(as(EDITOR, `update public.content_overrides set deleted=false where kind='${kind}' and key='curation-test'`)).rejects.toThrow(/Only the owner/);
+      await expect(as(USER, `insert into public.content_overrides (kind,key,deleted) values ('${kind}','user-delete',true)`)).rejects.toThrow();
+      await as(OWNER, `update public.content_overrides set deleted=false where kind='${kind}' and key='curation-test'`);
+      expect(await as(OWNER, `select deleted from public.content_overrides where kind='${kind}' and key='curation-test'`)).toEqual([{ deleted: false }]);
+    }
+  });
+  it("review log and picture requests are editor-only", async () => {
+    expect(await as(USER, "select * from public.presentation_review_log")).toHaveLength(0);
+    expect((await as(EDITOR, "select * from public.presentation_review_log")).length).toBeGreaterThan(0);
+    await expect(as(USER, `insert into public.picture_edit_requests (picture_url, page_path, instruction) values ('u','/p','fix it')`)).rejects.toThrow(/row-level security/);
+    await as(EDITOR, `insert into public.picture_edit_requests (picture_url, page_path, instruction) values ('u','/p','fix it')`);
+    expect(await as(USER, "select * from public.picture_edit_requests")).toHaveLength(0);
+  });
+});
+
+describe("account data", () => {
+  it("only the owner can list, upload or delete original upload backups", async () => {
+    await as(OWNER, `insert into storage.objects (bucket_id,name,owner_id) values ('uploads-archive','backup.zip','${OWNER}')`);
+    expect(await as(OWNER, "select name from storage.objects where bucket_id='uploads-archive'")).toEqual([{ name: "backup.zip" }]);
+    for (const uid of [EDITOR, USER, null]) {
+      expect(await as(uid, "select name from storage.objects where bucket_id='uploads-archive'")).toHaveLength(0);
+      await expect(as(uid, "insert into storage.objects (bucket_id,name) values ('uploads-archive','forbidden.zip')")).rejects.toThrow(/row-level security/);
+      await as(uid, "delete from storage.objects where bucket_id='uploads-archive'");
+    }
+    expect(await as(OWNER, "select name from storage.objects where bucket_id='uploads-archive'")).toHaveLength(1);
+    await as(OWNER, "delete from storage.objects where bucket_id='uploads-archive'");
+    expect(await as(OWNER, "select name from storage.objects where bucket_id='uploads-archive'")).toHaveLength(0);
+  });
+  it("practice scores are private and can't be written for someone else", async () => {
+    await as(USER, `insert into public.emq_attempts (user_id, set_id) values ('${USER}','s1')`);
+    expect(await as(EDITOR, "select * from public.emq_attempts")).toHaveLength(0);
+    expect(await as(OWNER, "select * from public.emq_attempts")).toHaveLength(0);
+    await expect(as(EDITOR, `insert into public.emq_attempts (user_id, set_id) values ('${USER}','s2')`)).rejects.toThrow(/row-level security/);
+  });
+  it("impossible practice scores are refused", async () => {
+    await expect(as(USER, `insert into public.emq_attempts (user_id, set_id, score, total, keys) values ('${USER}','s3', 9, 2, '["A","B"]')`)).rejects.toThrow(/score_bounds/);
+    await expect(as(USER, `insert into public.emq_attempts (user_id, set_id, score, total, keys) values ('${USER}','s4', 1, 5, '["A"]')`)).rejects.toThrow(/score_bounds/);
+    await as(USER, `insert into public.emq_attempts (user_id, set_id, score, total, keys, picks) values ('${USER}','s5', 1, 2, '["A","B"]', '["A","C"]')`);
+  });
+  it("subscriptions are visible only to their account and not writable by users", async () => {
+    await admin(`insert into public.subscriptions (user_id, stripe_subscription_id, stripe_customer_id, product_id, price_id) values ('${USER}','s','c','p','pr')`);
+    expect(await as(USER, "select * from public.subscriptions")).toHaveLength(1);
+    expect(await as(OWNER, "select * from public.subscriptions")).toHaveLength(0);
+    await expect(as(USER, `update public.subscriptions set status='active'`)).rejects.toThrow(/permission denied/);
+  });
+  it("saved station attempts are closed to direct access", async () =>
+    expect(as(USER, "select * from public.exemplar_station_attempts")).rejects.toThrow(/permission denied/));
+  it("front page projects: everyone reads visible cards, only the owner changes them", async () => {
+    expect((await as(null, "select title from public.hub_projects")).length).toBeGreaterThan(0);
+    await expect(as(EDITOR, "insert into public.hub_projects (title) values ('x')")).rejects.toThrow();
+    await as(OWNER, "insert into public.hub_projects (title, hidden) values ('Secret', true)");
+    expect(await as(USER, "select 1 from public.hub_projects where title = 'Secret'")).toHaveLength(0);
+    expect(await as(OWNER, "select 1 from public.hub_projects where title = 'Secret'")).toHaveLength(1);
+  });
+});

@@ -350,6 +350,30 @@
   {
    "group": "Family violence or immediate mental health risk",
    "advice": "Speak privately where possible, ask permission for sensitive questions and explain confidentiality limits. Emergency disclosure should be proportionate and lawful."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Fever of 38°C or higher in an infant under 3 months requires urgent in-person assessment. Poor feeding, reduced responsiveness, breathing difficulty or fewer wet nappies may signal serious illness; arrange emergency help for a severely unwell infant."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer a private discussion about mental health, self-harm, substance use and safety where relevant. Assess the young person’s capacity for the decision, explain confidentiality limits and involve a trusted adult with their agreement where safe."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Ask who the patient would like involved in safety planning and offer an Aboriginal health worker or liaison officer where available. Confirm that the escalation plan is practical for the patient’s location, transport and family circumstances without delaying urgent care."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use an accredited interpreter to explain red flags and the escalation plan; do not rely on children to interpret. Confirm understanding and provide instructions in the patient’s preferred language or format where possible, without delaying emergency care."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about the person’s usual communication, function and support needs, as a change from baseline may signal serious illness. Make reasonable communication and access adjustments and involve a support person with the patient’s consent where possible."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient’s name and pronouns, protect privacy and ask whom they want involved in emergency decisions. Assess relevant anatomy, pregnancy possibility and treatments without assumptions, while addressing immediate risks promptly."
   }
  ],
  "patientEducation": [
@@ -633,6 +657,364 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
+  "*",
+  "specialPopulations"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Location and support",
+    "q": "What is your exact current address and callback number, and is someone with you who can help?",
+    "why": "Enables ambulance dispatch and reconnection."
+   },
+   {
+    "area": "Onset and course",
+    "q": "What changed, when did it start, and is it getting worse while we are talking?",
+    "why": "Identifies rapid deterioration and time-critical onset."
+   },
+   {
+    "area": "Character and severity",
+    "q": "What does the symptom feel like, where is it, and what can you no longer do because of it?",
+    "why": "Defines the problem and its functional impact."
+   },
+   {
+    "area": "Triggers and response",
+    "q": "What brought it on or makes it worse, and what treatment have you tried with what effect?",
+    "why": "Identifies triggers and failure of initial treatment."
+   },
+   {
+    "area": "Airway and breathing",
+    "q": "Can you speak in full sentences and swallow? Is breathing noisy or much harder than usual?",
+    "why": "Identifies possible airway obstruction or severe respiratory distress."
+   },
+   {
+    "area": "Circulation",
+    "q": "Do you have chest pressure, fainting, severe bleeding, clamminess or pain spreading to your arm, jaw or back?",
+    "why": "Identifies possible cardiac or circulatory emergencies."
+   },
+   {
+    "area": "Neurological change",
+    "q": "Has your face, arm, speech, vision or balance changed suddenly? When were you last known to be well?",
+    "why": "Identifies possible stroke and its treatment window."
+   },
+   {
+    "area": "Infection and hydration",
+    "q": "Have you had fever, a rapidly spreading rash, vomiting, less urine, new confusion or a rapid decline?",
+    "why": "Identifies serious infection, dehydration or organ dysfunction."
+   },
+   {
+    "area": "Pain and pregnancy",
+    "q": "Where is the pain, is there bleeding, and could you be pregnant or recently postpartum?",
+    "why": "Identifies pregnancy-related emergencies and major bleeding."
+   },
+   {
+    "area": "Exposure and allergy",
+    "q": "Did symptoms follow a food, medicine, sting or other exposure, and is there tongue swelling, wheeze or collapse?",
+    "why": "Identifies a possible anaphylaxis trigger."
+   },
+   {
+    "area": "Diabetes and medicines",
+    "q": "Do you have diabetes or take glucose-lowering medicines? Can you check your glucose without delaying help?",
+    "why": "Identifies possible hypoglycaemia and available immediate treatment."
+   },
+   {
+    "area": "Mental health and poisoning",
+    "q": "Are you in immediate danger of harming yourself, or have you taken an overdose? What was taken and when?",
+    "why": "Identifies immediate safety needs and guides handover."
+   },
+   {
+    "area": "Vulnerability and access",
+    "q": "What major illnesses, allergies or medicines are relevant, and can you safely reach the recommended care?",
+    "why": "Identifies vulnerability, treatment risks and transport barriers."
+   },
+   {
+    "area": "Communication and safety",
+    "q": "Can you speak privately and understand the plan, or would an interpreter or support person help?",
+    "why": "Makes escalation practical and protects privacy."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Did weakness, facial droop or speech difficulty start suddenly?",
+    "answers": [
+     {
+      "answer": "Yes, even if symptoms have resolved",
+      "pointsTo": "Possible stroke or transient ischaemic attack",
+      "why": "Sudden focal symptoms require emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is there severe chest pressure, collapse or sudden severe breathlessness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible cardiac or pulmonary emergency",
+      "why": "Deterioration can be rapid; call 000."
+     }
+    ]
+   },
+   {
+    "q": "After a possible allergen exposure, is there tongue swelling, noisy breathing or collapse?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible anaphylaxis",
+      "why": "Airway or circulatory involvement requires immediate adrenaline and 000."
+     }
+    ]
+   },
+   {
+    "q": "Is the person confused, sweating or behaving unusually, with diabetes or glucose-lowering treatment?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible hypoglycaemia",
+      "why": "Check glucose if readily available and treat without delaying emergency help."
+     }
+    ]
+   },
+   {
+    "q": "Is there immediate intent to self-harm, a serious overdose or an inability to stay safe?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Immediate mental health or poisoning emergency",
+      "why": "Call 000 and maintain contact where safe."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Capillary glucose",
+    "why": "Rapidly identifies hypoglycaemia in a person with compatible symptoms.",
+    "positive": "Below 4 mmol/L.",
+    "changes": "Give fast-acting carbohydrate if safe to swallow; call 000 for impaired consciousness or unsafe swallowing."
+   },
+   {
+    "test": "12-lead ECG and serial troponin",
+    "why": "Assess suspected acute coronary syndrome at the receiving service.",
+    "positive": "New ischaemic ECG changes or a rise or fall in troponin with a value above the assay-specific upper reference limit.",
+    "changes": "Directs urgent cardiac assessment; a normal initial ECG does not exclude acute coronary syndrome."
+   },
+   {
+    "test": "Urgent brain imaging",
+    "why": "Distinguishes intracranial haemorrhage from other causes of acute focal neurological symptoms.",
+    "positive": "Intracranial haemorrhage or acute ischaemic changes.",
+    "changes": "Guides stroke treatment; an early normal CT does not exclude ischaemic stroke."
+   },
+   {
+    "test": "Pulse oximetry",
+    "why": "May help assess respiratory compromise if immediately available.",
+    "positive": "A new low reading or meaningful fall from baseline.",
+    "changes": "Supports escalation but must not delay transfer; a reassuring reading does not override severe symptoms."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Viral respiratory infection",
+    "features": "Coryza, sore throat and cough developing over several days.",
+    "discriminator": "Upper respiratory symptoms with preserved breathing and oral intake support a lower-risk presentation.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Not applicable.",
+    "management": "Rest and oral fluids if tolerated; discuss expected course.",
+    "disposition": "GP review at an agreed time if not improving; same-day assessment for significant worsening."
+   },
+   {
+    "tier": "common",
+    "condition": "Asthma exacerbation",
+    "features": "Wheeze, cough and chest tightness, often after a known trigger.",
+    "discriminator": "Reduced ability to speak or poor response to reliever suggests a severe attack.",
+    "tests": "Clinical assessment; peak expiratory flow if available and it does not delay care.",
+    "expected": "Reduced peak flow compared with the person's usual or predicted value.",
+    "management": "Follow the asthma action plan. For adults and children aged 6 years or over, give salbutamol 4 separate puffs via spacer, 4 breaths per puff; reassess after 4 minutes.",
+    "disposition": "Call 000 for severe symptoms or poor response; otherwise arrange same-day clinical assessment."
+   },
+   {
+    "tier": "common",
+    "condition": "Gastroenteritis",
+    "features": "Acute diarrhoea and vomiting, sometimes after contact with a similar illness.",
+    "discriminator": "Reduced urine and inability to retain fluids suggest clinically important dehydration.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Not applicable.",
+    "management": "Give frequent small amounts of oral rehydration solution if able to swallow.",
+    "disposition": "Same-day assessment if unable to maintain hydration; call 000 for collapse or markedly reduced responsiveness."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pneumonia",
+    "features": "Cough, fever, pleuritic chest pain and breathlessness.",
+    "discriminator": "New focal chest signs or an infiltrate support pneumonia.",
+    "tests": "Chest X-ray at in-person assessment.",
+    "expected": "New pulmonary infiltrate or consolidation.",
+    "management": "Arrange clinical assessment and antibiotics when indicated, guided by severity and current Australian antibiotic guidance.",
+    "disposition": "Same-day assessment; call 000 for severe respiratory distress, collapse or new confusion."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pulmonary embolism",
+    "features": "Sudden breathlessness, pleuritic pain, haemoptysis or syncope.",
+    "discriminator": "A recent provoking risk such as surgery or unilateral leg swelling increases suspicion.",
+    "tests": "CT pulmonary angiography when indicated after clinical assessment.",
+    "expected": "Filling defect in a pulmonary artery.",
+    "management": "Arrange urgent assessment; anticoagulation is determined by the treating service after assessment of bleeding risk.",
+    "disposition": "ED assessment; call 000 for severe breathlessness, collapse or unsafe transport."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Ectopic pregnancy",
+    "features": "Early pregnancy with unilateral lower abdominal pain, vaginal bleeding or syncope.",
+    "discriminator": "Shoulder-tip pain or collapse may indicate intraperitoneal bleeding.",
+    "tests": "Pregnancy testing and urgent transvaginal ultrasound.",
+    "expected": "Positive pregnancy test with an extrauterine gestational sac or suspicious adnexal mass; free fluid may be present.",
+    "management": "Arrange urgent gynaecological assessment; definitive treatment depends on stability and findings.",
+    "disposition": "ED immediately; call 000 for collapse, severe pain or heavy bleeding."
+   },
+   {
+    "tier": "rare",
+    "condition": "Aortic dissection",
+    "features": "Abrupt severe chest or back pain reaching maximal intensity at onset.",
+    "discriminator": "Pain with syncope, focal neurological symptoms or pulse asymmetry raises suspicion.",
+    "tests": "Urgent CT angiography at the receiving service.",
+    "expected": "Aortic intimal flap separating true and false lumens.",
+    "management": "Keep at rest and arrange immediate emergency assessment; blood pressure treatment is directed by the receiving team.",
+    "disposition": "Call 000 immediately."
+   },
+   {
+    "tier": "rare",
+    "condition": "Bacterial meningitis",
+    "features": "Fever, severe headache, neck stiffness or altered mental state.",
+    "discriminator": "A non-blanching rash with acute systemic illness raises concern for meningococcal disease.",
+    "tests": "Blood cultures and lumbar puncture when safe, at the receiving service.",
+    "expected": "Cerebrospinal fluid with bacterial growth or positive bacterial PCR, typically with neutrophilic pleocytosis.",
+    "management": "Arrange immediate hospital treatment with empiric antibiotics; do not delay transfer for community tests.",
+    "disposition": "Call 000 for altered consciousness, collapse or rapid deterioration; otherwise urgent ED assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Stroke",
+    "features": "Sudden facial droop, arm weakness, speech disturbance or other focal neurological deficit.",
+    "discriminator": "Record the last-known-well time; symptoms may improve before assessment.",
+    "tests": "Urgent brain CT at the receiving service.",
+    "expected": "Haemorrhage or acute ischaemic changes; early CT may be normal in ischaemic stroke.",
+    "management": "Do not give food, drink or aspirin before assessment; monitor breathing while awaiting ambulance.",
+    "disposition": "Call 000 immediately."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anaphylaxis",
+    "features": "Rapid onset airway swelling, breathing difficulty or collapse, sometimes after an allergen exposure.",
+    "discriminator": "Skin changes may be absent; airway or circulatory involvement is decisive.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Not applicable.",
+    "management": "Give adrenaline 0.5 mg IM into the outer mid-thigh in adults, or 0.01 mg/kg IM up to 0.5 mg in children; repeat after 5 minutes if symptoms persist or recur. Lay flat; if breathing is difficult, allow sitting with legs outstretched.",
+    "disposition": "Call 000 immediately; hospital assessment is required even if symptoms improve."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Myocardial infarction",
+    "features": "May present with indigestion, nausea, unexplained fatigue or breathlessness rather than typical chest pain.",
+    "discriminator": "New persistent symptoms with sweating, collapse or exertional onset increase concern.",
+    "tests": "Urgent ECG and serial troponin at the receiving service.",
+    "expected": "Ischaemic ECG changes or a rise or fall in troponin above the assay-specific upper reference limit.",
+    "management": "Rest and call 000; ambulance personnel can advise whether aspirin is appropriate.",
+    "disposition": "Immediate ambulance transfer to ED."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypoglycaemia",
+    "features": "Sweating, confusion, behavioural change or focal weakness in a person using glucose-lowering treatment.",
+    "discriminator": "Symptoms may resemble stroke or intoxication; check glucose if immediately available.",
+    "tests": "Capillary blood glucose.",
+    "expected": "Below 4 mmol/L.",
+    "management": "If awake and safe to swallow, give fast-acting carbohydrate and recheck glucose after 15 minutes. If unable to swallow, give glucagon if available and the helper is trained; do not give oral food or fluid.",
+    "disposition": "Call 000 for impaired consciousness, seizure or unsafe swallowing; arrange clinical review after recovery to identify the cause."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Adrenaline",
+    "dose": "Adult: 0.5 mg of 1 mg/mL. Child: 0.01 mg/kg of 1 mg/mL, maximum 0.5 mg.",
+    "route": "Intramuscular, outer mid-thigh",
+    "frequency": "Repeat after 5 minutes if symptoms persist or recur.",
+    "duration": "Emergency treatment pending ambulance transfer.",
+    "adverse": "Tremor, pallor, palpitations and anxiety.",
+    "contraindications": "No absolute contraindication in anaphylaxis.",
+    "monitoring": "Airway, breathing, circulation and response.",
+    "source": "ASCIA Guidelines: Acute Management of Anaphylaxis"
+   },
+   {
+    "drug": "Salbutamol",
+    "dose": "Adult and child aged 6 years or over: 4 separate puffs via spacer, 4 breaths per puff.",
+    "route": "Inhaled",
+    "frequency": "Reassess after 4 minutes; repeat if not improving while calling 000.",
+    "duration": "Asthma first aid pending assessment.",
+    "adverse": "Tremor and tachycardia.",
+    "contraindications": "Hypersensitivity; do not withhold urgently needed treatment solely because of tachycardia.",
+    "monitoring": "Breathing, speech and response.",
+    "source": "National Asthma Council Australia, Australian Asthma Handbook"
+   },
+   {
+    "drug": "Glucagon",
+    "dose": "Adult and child 25 kg or over: 1 mg. Child under 25 kg: 0.5 mg, subject to product instructions.",
+    "route": "Intramuscular or subcutaneous",
+    "frequency": "Once while awaiting ambulance.",
+    "duration": "Emergency treatment for severe hypoglycaemia.",
+    "adverse": "Nausea and vomiting.",
+    "contraindications": "Known phaeochromocytoma.",
+    "monitoring": "Breathing and recovery; give oral carbohydrate once fully awake and able to swallow.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 immediately for severe breathing difficulty, collapse, new confusion, severe chest pain, sudden focal weakness or speech change, uncontrolled bleeding, suspected anaphylaxis or imminent self-harm.",
+    "If the call disconnects during an emergency, attempt reconnection and call 000 using the verified location if needed."
+   ],
+   "amber": [
+    "Arrange same-day assessment for significant worsening, inability to maintain fluids, reduced urine or new concerning symptoms without an immediate emergency feature.",
+    "Do not wait for a scheduled callback if deterioration occurs; use an after-hours service if the practice is closed."
+   ],
+   "green": [
+    "For a stable lower-risk illness, agree and record a specific review date and time and the expected course.",
+    "Use teach-back to confirm the destination, transport, review time and triggers for calling 000; provide secure written instructions where feasible.",
+    "Assign responsibility for checking attendance and communicating outstanding results."
+   ]
+  },
+  "pearls": [
+   "Confirm the current location and callback number before a telehealth emergency escalates.",
+   "Do not delay ambulance transfer for community testing or a more complete video examination.",
+   "A reassuring appearance or home oxygen reading does not exclude serious disease.",
+   "Document telehealth limitations, handover, transport and who will close the follow-up loop."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Gastroenteritis with dehydration, Meningococcal disease or bacterial meningitis, Sepsis presenting as confusion, weakness or a fall",
+   "clue": "Poor feeding, lethargy, reduced wet nappies or a non-blanching rash warrants urgent assessment; serious infection may occur without fever.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman of reproductive age",
+   "ddx": "Ectopic pregnancy presenting as abdominal pain or syncope",
+   "clue": "Consider pregnancy even if unrecognised; arrange a pregnancy test, but do not delay emergency transfer for collapse or severe pain.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Ectopic pregnancy or pregnancy-related hypertensive disease, Pulmonary embolism, arrhythmia, heart failure or significant bleeding",
+   "clue": "Severe headache or visual disturbance, breathlessness, chest pain or heavy bleeding requires urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Sepsis presenting as confusion, weakness or a fall, Myocardial infarction presenting as indigestion, nausea or isolated breathlessness, Aortic dissection or ruptured abdominal aortic aneurysm",
+   "clue": "New confusion, a fall, unexplained breathlessness or sudden severe abdominal or back pain may signal a time-critical emergency.",
+   "kind": "age-sex"
+  }
  ]
 }

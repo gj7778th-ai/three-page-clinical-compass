@@ -368,6 +368,22 @@
   {
    "group": "Culturally and linguistically diverse patients",
    "advice": "Use accredited interpreters; do not rely on family members for consent discussions. Explore culturally specific concerns about body integrity, death, and donation."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Parents or legal guardians participate in decisions, with neonatal and transplant specialists providing information about prognosis and the child's best interests. Donation after death requires careful explanation of death determination and applicable consent requirements."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Discuss referral and assessment pathways, travel and accommodation costs, and the need to remain near a transplant centre. Offer telehealth where appropriate and help access available patient travel assistance."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible information, communication aids and supported decision-making to enable informed consent. Transplant eligibility should be assessed individually, without assuming disability alone predicts poor benefit or adherence."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and ask whom the person wants involved, including chosen family; clarify who has legal authority if substitute consent is needed. Discuss donor eligibility using current individual risk assessment rather than assumptions about identity."
   }
  ],
  "patientEducation": [
@@ -791,5 +807,184 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify",
+    "ask": "Is your concern about deceased donation, living donation, receiving a transplant, or allocation?"
+   },
+   {
+    "step": "Prioritise",
+    "ask": "Is there a decision, offer or deadline requiring attention today?"
+   },
+   {
+    "step": "Agree on support",
+    "ask": "Would you like information, help documenting wishes, contact with the transplant team, or support with a complaint?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What prompted you to raise this concern now, and what would you like from this conversation?",
+    "why": "Identifies the immediate need."
+   },
+   {
+    "area": "Role",
+    "q": "Are you considering donation or transplantation yourself, or speaking about someone else?",
+    "why": "Clarifies whose wishes and information are involved."
+   },
+   {
+    "area": "Course",
+    "q": "When did the concern arise, and has anything changed since you first discussed it?",
+    "why": "Establishes context and developments."
+   },
+   {
+    "area": "Timing",
+    "q": "Is an organ offer, consent discussion or listing decision underway, and when is a response needed?",
+    "why": "Guides urgency and coordination."
+   },
+   {
+    "area": "Allocation",
+    "q": "What part of the allocation or listing process seems unfair, and what explanation have you received?",
+    "why": "Defines the specific fairness concern."
+   },
+   {
+    "area": "Information",
+    "q": "What have you been told about the choices and their consequences, and what remains unclear?",
+    "why": "Identifies information gaps."
+   },
+   {
+    "area": "Understanding",
+    "q": "In your own words, what decision are you being asked to make, and what do you understand your options to be?",
+    "why": "Identifies where decision support is needed."
+   },
+   {
+    "area": "Wishes",
+    "q": "What matters most to you, and what would you choose if you had time and no pressure from others?",
+    "why": "Centres the person's own values."
+   },
+   {
+    "area": "Previous wishes",
+    "q": "For a deceased person, what had they said or documented about donation, and is there a known donor-register decision?",
+    "why": "Identifies evidence of the person's wishes."
+   },
+   {
+    "area": "Pressure and safety",
+    "q": "In private, can we talk about whether anyone has pressured, threatened or offered you a reward to donate or accept an organ?",
+    "why": "Identifies possible coercion or exploitation."
+   },
+   {
+    "area": "Family and conflict",
+    "q": "Who is involved, are there disagreements, and whom would you like included or excluded from discussions?",
+    "why": "Supports privacy and manages conflict."
+   },
+   {
+    "area": "Culture and communication",
+    "q": "Are there cultural, spiritual, language or communication needs we should accommodate, and would you like an interpreter or trusted support person?",
+    "why": "Enables accessible, culturally safe discussion."
+   },
+   {
+    "area": "Practical impact",
+    "q": "Are travel, accommodation, time away from work, finances or caring responsibilities influencing your choices or access?",
+    "why": "Identifies barriers and support needs."
+   },
+   {
+    "area": "Next steps",
+    "q": "What contact have you had with the donation or transplant team, and what would you like me to help clarify with them?",
+    "why": "Avoids duplication and directs follow-up."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Uncertainty about consent",
+    "need": "Clear information and a voluntary, supported decision.",
+    "solution": "Offer private discussion and an interpreter; arrange transplant-team counselling and independent donor support where available."
+   },
+   {
+    "issue": "Possible coercion or inducement",
+    "need": "Safety, privacy and freedom to decline.",
+    "solution": "Speak privately, agree on a safe way to communicate, and urgently involve the transplant team or safeguarding service as appropriate."
+   },
+   {
+    "issue": "Deceased person's wishes or family disagreement",
+    "need": "Clarification of documented wishes and the applicable process.",
+    "solution": "With appropriate authority, involve the donation coordinator to check available records and explain local consent requirements."
+   },
+   {
+    "issue": "Perceived unfairness in listing or allocation",
+    "need": "A specific, understandable explanation and a way to raise concerns.",
+    "solution": "Help the patient ask the transplant unit about the relevant decision, applicable organ-specific process and available review or complaints pathway."
+   },
+   {
+    "issue": "Access or communication barriers",
+    "need": "Equitable participation without assumptions about beliefs or ability.",
+    "solution": "Arrange accessible information, an accredited interpreter and practical or cultural support chosen by the patient."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Support informed, voluntary decisions",
+    "detail": "Provide balanced information, check understanding and allow questions; do not pressure a person to donate.",
+    "source": "NHMRC, Ethical guidelines for organ transplantation from deceased donors; relevant transplant service consent processes."
+   },
+   {
+    "duty": "Protect privacy",
+    "detail": "Discuss sensitive concerns privately and obtain permission before sharing identifiable information, subject to applicable legal exceptions.",
+    "source": "Office of the Australian Information Commissioner, Australian Privacy Principles."
+   },
+   {
+    "duty": "Check applicable authority and law",
+    "detail": "Do not assume relatives have identical decision-making authority in every jurisdiction; seek local donation-service or legal advice when uncertain.",
+    "source": "Applicable state or territory human tissue and consent law."
+   },
+   {
+    "duty": "Document and escalate",
+    "detail": "Record the person's wishes, concerns, information given and agreed actions; promptly escalate suspected coercion or exploitation through appropriate safeguarding pathways.",
+    "source": "RACGP, Standards for general practices; applicable state or territory safeguarding requirements."
+   }
+  ],
+  "sampleWording": [
+   "You do not need to make this decision to satisfy someone else. Would it help to speak privately?",
+   "I cannot decide allocation, but I can help you ask the transplant team how this decision was made and how to raise a concern.",
+   "With your permission, I can help arrange an interpreter or contact the donation coordinator."
+  ],
+  "documents": [
+   "Patient's written questions and account of their wishes.",
+   "Relevant donor-register decision or advance care directive, if available and appropriately accessible.",
+   "Relevant transplant-service correspondence or decision explanation, with the patient's permission.",
+   "Consultation record of concerns, supports offered, permissions and agreed next steps."
+  ],
+  "actions": [
+   {
+    "action": "Offer a private conversation and arrange an accredited interpreter or other communication support if requested.",
+    "who": "GP and practice team",
+    "when": "Today or at the next available appointment"
+   },
+   {
+    "action": "With permission, contact the transplant unit or donation coordinator about the specific question and any deadline.",
+    "who": "GP or patient",
+    "when": "Promptly; today if a decision is time-sensitive"
+   },
+   {
+    "action": "Arrange independent donor support, social work, ethics consultation or a complaints contact according to the concern.",
+    "who": "GP and relevant service",
+    "when": "As soon as needed"
+   },
+   {
+    "action": "Agree on a safe follow-up method and review the response and remaining concerns.",
+    "who": "GP and patient",
+    "when": "At an agreed time after contact with the relevant service"
+   }
+  ],
+  "switchToClinical": [
+   "If an acute health concern is raised during the discussion, arrange an appropriate clinical assessment or urgent care.",
+   "If there is immediate danger from threats or exploitation, prioritise safety and contact emergency services where appropriate."
+  ]
  }
 }

@@ -347,6 +347,22 @@
   {
    "group": "Homelessness or unstable housing",
    "advice": "Use homeless health services, outreach nurses, social work, pathology collection centres with no fixed address options, and scripts that minimise loss or theft risk."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Link families to free public child and family health services and ask local GP clinics about bulk-billing and Medicare enrolment for the baby. Do not delay urgent assessment of an unwell infant because of cost concerns."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Check Medicare eligibility and link people without coverage to refugee health or community health services that can advise on affordable care. Offer a qualified interpreter, including through TIS National where available, rather than relying on family members."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about accessible premises, communication needs and support with booking or transport when identifying an affordable service. The NDIS generally does not fund ordinary healthcare, so check Medicare, concession and public service options."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Offer inclusive services and ask clinics about bulk-billing and out-of-pocket costs, including for gender-affirming care where relevant. Use the person's affirmed name and pronouns and discuss confidentiality, especially when contacting family or carers."
   }
  ],
  "patientEducation": [
@@ -742,5 +758,416 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Child neglect or inability to access essential treatment",
+   "clue": "Assess the child's health and caregiving barriers; poverty alone is not evidence of neglect.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Aboriginal and Torres Strait Islander people",
+   "ddx": "Needs Aboriginal Community Controlled Health Service",
+   "clue": "Ask whether the person would prefer community-controlled care and assist with booking if wanted.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Needs refugee or migrant health service",
+   "clue": "Offer a professional interpreter and check coverage and local service eligibility.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural or remote",
+   "ddx": "Needs transport, interpreter or digital support to attend care, Needs hospital outpatient specialist care with public referral",
+   "clue": "Check visiting services, telehealth suitability and patient travel assistance before referral.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Needs a regular GP for continuity of chronic disease care, Needs low-cost prescriptions or medicine list review",
+   "clue": "Check medicine rationing, practical ability to attend and eligibility for medicines review.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What care do you need, and is anything happening now that makes it unsafe to wait?",
+    "answers": [
+     {
+      "answer": "Chest pain, severe breathlessness, collapse or immediate danger",
+      "pointsTo": "Emergency illness disguised as an access problem",
+      "why": "Emergency care takes priority over service navigation."
+     },
+     {
+      "answer": "A routine appointment or ongoing care",
+      "pointsTo": "Needs a bulk-billed or concession general practice appointment",
+      "why": "Cost, location and continuity can guide service matching."
+     }
+    ]
+   },
+   {
+    "q": "Are you missing or close to running out of any medicines?",
+    "answers": [
+     {
+      "answer": "Insulin, an anticoagulant or an anticonvulsant is unavailable",
+      "pointsTo": "Medicine access failure for insulin, anticoagulants or anticonvulsants",
+      "why": "Interruption can cause serious harm; urgency depends on the medicine and last dose."
+     },
+     {
+      "answer": "Prescriptions are expensive but supplies remain",
+      "pointsTo": "Needs low-cost prescriptions or medicine list review",
+      "why": "A pharmacist and prescriber can review affordable supply."
+     }
+    ]
+   },
+   {
+    "q": "What is preventing you from attending or arranging care?",
+    "answers": [
+     {
+      "answer": "Transport, language or difficulty booking",
+      "pointsTo": "Needs transport, interpreter or digital support to attend care",
+      "why": "The appointment alone will not resolve the access barrier."
+     },
+     {
+      "answer": "Someone controls my money, phone or movements",
+      "pointsTo": "Family violence or abuse",
+      "why": "Coercive control may require private assessment and a safe contact plan."
+     }
+    ]
+   },
+   {
+    "q": "What type of service and level of cost can you manage?",
+    "answers": [
+     {
+      "answer": "I need a specialist but cannot afford private fees",
+      "pointsTo": "Needs hospital outpatient specialist care with public referral",
+      "why": "A public referral may be appropriate, depending on eligibility, urgency and local availability."
+     },
+     {
+      "answer": "I need dental or allied health care",
+      "pointsTo": "Needs community health, allied health or public dental access",
+      "why": "Eligibility, fees and waiting times differ by service."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What healthcare service are you looking for, and what do you need it to help with?",
+    "why": "Identifies the appropriate service and clinical need."
+   },
+   {
+    "area": "Urgency",
+    "q": "Is there anything happening now that makes you worried you cannot safely wait for an appointment?",
+    "why": "Separates urgent clinical care from routine navigation."
+   },
+   {
+    "area": "Course",
+    "q": "When did you first need this care, and what has happened while you have been waiting?",
+    "why": "Identifies delay and possible deterioration."
+   },
+   {
+    "area": "Cost",
+    "q": "Do you need no out-of-pocket cost, or is there an amount you can manage for visits, tests, medicines and travel?",
+    "why": "Defines affordability across the whole episode of care."
+   },
+   {
+    "area": "Eligibility",
+    "q": "Do you have Medicare, a concession card, insurance or other healthcare coverage, and would you like help checking eligibility?",
+    "why": "Guides available subsidies without assuming eligibility."
+   },
+   {
+    "area": "Medicines",
+    "q": "Which medicines are you taking, have you missed doses or run out, and when is your next dose due?",
+    "why": "Identifies potentially urgent interruptions and reconciliation needs."
+   },
+   {
+    "area": "Continuity",
+    "q": "Do you have a regular GP or pharmacy, and is this a one-off need or ongoing care?",
+    "why": "Supports a workable continuity plan."
+   },
+   {
+    "area": "Previous care",
+    "q": "Have you recently left hospital or been referred elsewhere, and do you have a discharge summary, referral or appointment?",
+    "why": "Finds missed transitions and outstanding follow-up."
+   },
+   {
+    "area": "Practical access",
+    "q": "Where can you travel, what transport and appointment times work, and can you use a phone or online booking?",
+    "why": "Identifies practical barriers to attendance."
+   },
+   {
+    "area": "Communication",
+    "q": "Would you like a professional interpreter or help with hearing, vision, communication or accessibility?",
+    "why": "Supports safe communication and informed choices."
+   },
+   {
+    "area": "Preferences",
+    "q": "Would a community-controlled, youth, refugee, sexual health or other culturally safe service feel more suitable?",
+    "why": "Matches care to the person's preferences and trust."
+   },
+   {
+    "area": "Safety",
+    "q": "When we can speak privately: does anyone control your money, phone, transport or ability to seek care, or make you feel unsafe?",
+    "why": "Identifies possible coercion and safe contact needs."
+   },
+   {
+    "area": "Mental health",
+    "q": "Has the situation affected your ability to cope or stay safe, including thoughts of suicide or self-harm?",
+    "why": "Identifies a need for urgent mental health assessment."
+   },
+   {
+    "area": "Support",
+    "q": "Would help with housing, food, caring responsibilities or completing forms make it easier to get care?",
+    "why": "Identifies social supports needed to make the plan feasible."
+   },
+   {
+    "area": "Plan",
+    "q": "Would you like help booking now, and what is a safe way and time for us to check whether you got care?",
+    "why": "Supports follow-through and safe follow-up."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Access and eligibility assessment",
+    "why": "Match the requested service to the person's budget and coverage.",
+    "positive": "Uninsured care, a gap fee or another cost exceeds what the person can pay.",
+    "changes": "Check public, community and concession options; confirm eligibility and actual fees before booking."
+   },
+   {
+    "test": "Service search and direct fee enquiry",
+    "why": "Bulk-billing, eligibility, waiting times and additional charges vary.",
+    "positive": "A suitable service accepts the patient within the required timeframe at an acceptable total cost.",
+    "changes": "Help book and record the appointment, costs and transport plan."
+   },
+   {
+    "test": "Medication reconciliation and pharmacy record, with consent",
+    "why": "Identify unaffordable, omitted or duplicated medicines.",
+    "positive": "An essential medicine is unavailable, doses have been missed or the lists differ.",
+    "changes": "Arrange prescriber and pharmacist review; escalate interruption according to clinical risk."
+   },
+   {
+    "test": "Discharge summary and referral review, with consent",
+    "why": "Find incomplete care transitions and avoid duplication.",
+    "positive": "A test, medicine change or specialist appointment is outstanding.",
+    "changes": "Arrange the missing action and a GP review."
+   },
+   {
+    "test": "Clinical assessment and observations when indicated",
+    "why": "A request for affordable care can coexist with urgent illness.",
+    "positive": "Severe distress, abnormal observations or other concerning findings.",
+    "changes": "Escalate according to severity; do not delay emergency care for administrative checks."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Needs a bulk-billed or concession general practice appointment",
+    "features": "Routine GP care is delayed because the consultation fee is unaffordable.",
+    "discriminator": "The person needs an appointment with a known total out-of-pocket cost.",
+    "tests": "Ask local practices about eligibility, bulk-billing and all consultation fees.",
+    "expected": "A suitable practice confirms a cost the person can manage.",
+    "management": "Help book a suitable appointment and explain what to bring.",
+    "disposition": "GP review within days, sooner if the clinical need warrants it; confirm the booking."
+   },
+   {
+    "tier": "common",
+    "condition": "Needs a regular GP for continuity of chronic disease care",
+    "features": "Repeated scripts, monitoring or chronic disease reviews are needed without a consistent GP.",
+    "discriminator": "Fragmented records or repeated visits interfere with ongoing care.",
+    "tests": "Review the current care plan, records and outstanding monitoring with consent.",
+    "expected": "Missing results, reviews or a nominated ongoing practice are identified.",
+    "management": "Arrange a regular GP, record transfer and a GP chronic condition management plan if eligible.",
+    "disposition": "GP review within 1–2 weeks, sooner for overdue high-risk care."
+   },
+   {
+    "tier": "common",
+    "condition": "Needs low-cost prescriptions or medicine list review",
+    "features": "Prescription costs or confusion about the medicine list make treatment difficult.",
+    "discriminator": "The patient can identify unaffordable medicines or discrepancies in the list.",
+    "tests": "Reconcile medicines and ask the pharmacy about PBS eligibility, generic substitution and applicable supply options.",
+    "expected": "An unaffordable medicine or list discrepancy is identified.",
+    "management": "Agree on an affordable supply plan with the prescriber and pharmacist; do not change treatment solely because of price.",
+    "disposition": "GP or pharmacist review within days; same-day assessment if a critical medicine may be interrupted."
+   },
+   {
+    "tier": "common",
+    "condition": "Needs community health, allied health or public dental access",
+    "features": "Dental, nursing or allied health care is needed but private fees are unaffordable.",
+    "discriminator": "The requested care is outside routine GP consultation.",
+    "tests": "Check local community health or public dental eligibility, referral requirements, fees and waiting time.",
+    "expected": "A service accepts the person's referral or application.",
+    "management": "Assist with the referral or booking and discuss interim care if the wait is long.",
+    "disposition": "GP review within days if clinical needs are unresolved; urgent dental assessment for spreading swelling or systemic illness."
+   },
+   {
+    "tier": "common",
+    "condition": "Needs transport, interpreter or digital support to attend care",
+    "features": "A suitable service exists but the person cannot reliably reach, understand or book it.",
+    "discriminator": "Transport, communication or booking support is the limiting step.",
+    "tests": "Confirm transport, accessibility, interpreter availability and a workable booking method.",
+    "expected": "A specific barrier to attending or communicating is identified.",
+    "management": "Arrange a professional interpreter, accessible booking or transport assistance as appropriate.",
+    "disposition": "Confirm arrangements before the appointment and check attendance within days."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Needs hospital outpatient specialist care with public referral",
+    "features": "Specialist assessment is needed and private consultation is unaffordable.",
+    "discriminator": "A GP referral and public outpatient triage are required.",
+    "tests": "Check referral criteria, eligibility, expected wait and any charges with the receiving service.",
+    "expected": "The referral is accepted and triaged.",
+    "management": "Send a referral describing clinical urgency and relevant results; arrange interim GP care.",
+    "disposition": "Specialty review according to triage urgency; GP reviews within days if symptoms worsen or the referral is not accepted."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Needs refugee or migrant health service",
+    "features": "Recent migration or refugee experience is accompanied by difficulty navigating eligibility or care.",
+    "discriminator": "A specialist settlement-sensitive service or interpreter is needed.",
+    "tests": "Check coverage and local refugee or migrant health service eligibility; offer a professional interpreter.",
+    "expected": "An eligible service and a communication pathway are identified.",
+    "management": "Help arrange a culturally safe appointment and coverage advice; do not assume Medicare eligibility.",
+    "disposition": "GP or refugee health review within 1–2 weeks, sooner for urgent needs."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Needs homeless health, youth health or sexual health service",
+    "features": "Conventional booking, address or confidentiality requirements prevent the person accessing the care they seek.",
+    "discriminator": "Outreach, youth-specific or confidential sexual health care is preferred or needed.",
+    "tests": "Ask the relevant local service about walk-in access, confidentiality, eligibility and fees.",
+    "expected": "A suitable accessible service accepts the person.",
+    "management": "Offer a supported referral or walk-in details and agree on a safe contact method.",
+    "disposition": "Service review within days, sooner according to clinical need."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Needs Aboriginal Community Controlled Health Service",
+    "features": "An Aboriginal or Torres Strait Islander person wants community-controlled or culturally safe care.",
+    "discriminator": "The person prefers an Aboriginal Community Controlled Health Service.",
+    "tests": "With consent, contact the local service about registration, appointments, transport and fees.",
+    "expected": "A suitable service and appointment pathway are identified.",
+    "management": "Support self-directed choice and booking; offer an Aboriginal health assessment if appropriate and eligible.",
+    "disposition": "Service review within days to 1–2 weeks according to need."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Needs after-hours telehealth or nurse advice line",
+    "features": "Advice is needed outside usual clinic hours and no emergency features are reported.",
+    "discriminator": "The immediate barrier is timing rather than the absence of a daytime service.",
+    "tests": "Check after-hours service availability, fees and suitability for the clinical concern.",
+    "expected": "A suitable after-hours service can assess or advise within the needed timeframe.",
+    "management": "Offer healthdirect on 1800 022 222 or a suitable local after-hours service; explain that telehealth may not replace examination.",
+    "disposition": "Follow the service's urgency advice; arrange GP follow-up when appropriate."
+   },
+   {
+    "tier": "rare",
+    "condition": "Child neglect or inability to access essential treatment",
+    "features": "A child or dependent person has an unmet essential care need and cannot independently obtain help.",
+    "discriminator": "There is concern about harm or inability to provide necessary care, not financial hardship alone.",
+    "tests": "Assess the person's immediate health and safety, caregiving circumstances and barriers; seek safeguarding advice.",
+    "expected": "An unmet essential need or reasonable concern about harm is identified.",
+    "management": "Arrange needed care and practical support; consult the relevant safeguarding service and follow local reporting law.",
+    "disposition": "Same-day clinical and safeguarding assessment when harm is suspected; ED or 000 for immediate danger."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Emergency illness disguised as an access problem",
+    "features": "Chest pain, severe breathlessness, collapse, stroke symptoms or severe bleeding accompanies the request.",
+    "discriminator": "An acute severe or rapidly worsening problem makes routine booking unsafe.",
+    "tests": "Immediate clinical assessment and observations if available without delaying transfer.",
+    "expected": "A red-flag symptom or abnormal observation requiring emergency assessment.",
+    "management": "Call 000 or arrange immediate ED assessment; provide first aid within competence.",
+    "disposition": "Emergency care now, regardless of coverage; discuss potential costs later."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Suicidality or severe mental illness",
+    "features": "Suicidal intent, inability to remain safe, or severe psychosis is disclosed or observed.",
+    "discriminator": "Immediate safety is compromised rather than access support alone being needed.",
+    "tests": "Ask directly about suicidal thoughts, intent, plan, means and immediate safety; assess mental state.",
+    "expected": "Immediate risk, intent or inability to maintain safety is identified.",
+    "management": "Stay with the person where safe, reduce access to means where possible and involve emergency or crisis mental health services.",
+    "disposition": "Call 000 for immediate danger; otherwise arrange same-day urgent mental health assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Medicine access failure for insulin, anticoagulants or anticonvulsants",
+    "features": "A critical medicine has run out or doses have been missed because supply is unaffordable or unavailable.",
+    "discriminator": "The medicine, last dose, remaining supply and clinical condition determine urgency.",
+    "tests": "Confirm the medicine, dose and last administration with the patient and pharmacy; assess for relevant deterioration.",
+    "expected": "An imminent or actual interruption of an essential medicine is confirmed.",
+    "management": "Contact the prescriber and pharmacist immediately for a safe supply plan; do not prescribe an unverified replacement dose.",
+    "disposition": "Same-day clinical and pharmacy review; ED or 000 if acutely unwell or safe supply cannot be arranged in time."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Family violence or abuse",
+    "features": "A person cannot control healthcare spending, communication or attendance because of another person's behaviour.",
+    "discriminator": "Coercion or surveillance, rather than cost alone, prevents access.",
+    "tests": "Ask privately about safety, controlling behaviour and safe contact; do not use a potentially unsafe companion as interpreter.",
+    "expected": "The person discloses violence, coercion or an unsafe way to contact them.",
+    "management": "Respond without judgement, ask what support is wanted and offer a confidential safety plan and specialist family violence support.",
+    "disposition": "Immediate danger: 000. Otherwise arrange timely GP and specialist support with a safe follow-up method."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for chest pain with concerning symptoms, severe breathlessness, collapse, stroke symptoms, severe bleeding or immediate danger to self or others.",
+    "Do not delay emergency assessment because of uncertainty about cost or Medicare; charges can depend on eligibility and circumstances."
+   ],
+   "amber": [
+    "Seek same-day clinical advice if an essential medicine is missed or about to run out, symptoms worsen, or a vulnerable person cannot obtain necessary care.",
+    "Seek urgent mental health or family violence support if safety is deteriorating; use a safe phone and contact method."
+   ],
+   "green": [
+    "Before attending, confirm the appointment, total expected cost, eligibility, location, transport and interpreter arrangements.",
+    "If the service cannot help, charges unexpectedly or the appointment is missed, contact the GP or navigator within days for another plan."
+   ]
+  },
+  "pearls": [
+   "Bulk-billing means the provider accepts the Medicare benefit as full payment for that service; confirm that all components are covered.",
+   "Check current eligibility and fees directly: public, community, pharmacy and specialist services vary.",
+   "For eligible patients, discuss PBS generics, the safety net and 60-day dispensing where clinically appropriate; staged supply is not necessarily cheaper.",
+   "Use current MBS rules for GP chronic condition management plans and referrals rather than assuming older item numbers still apply.",
+   "A request for low-cost care does not itself justify analgesics, antidepressants or other medicines."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Child neglect or inability to access essential treatment",
+    "clue": "Assess the child's health and caregiving barriers; poverty alone is not evidence of neglect."
+   },
+   {
+    "variant": "Aboriginal and Torres Strait Islander people",
+    "ddx": "Needs Aboriginal Community Controlled Health Service",
+    "clue": "Ask whether the person would prefer community-controlled care and assist with booking if wanted."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Needs refugee or migrant health service",
+    "clue": "Offer a professional interpreter and check coverage and local service eligibility."
+   },
+   {
+    "variant": "Rural or remote",
+    "ddx": "Needs transport, interpreter or digital support to attend care, Needs hospital outpatient specialist care with public referral",
+    "clue": "Check visiting services, telehealth suitability and patient travel assistance before referral."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Needs a regular GP for continuity of chronic disease care, Needs low-cost prescriptions or medicine list review",
+    "clue": "Check medicine rationing, practical ability to attend and eligibility for medicines review."
+   }
+  ]
  }
 }

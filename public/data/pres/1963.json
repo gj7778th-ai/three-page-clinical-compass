@@ -346,6 +346,26 @@
   {
    "group": "Elderly (>50 years)",
    "advice": "New-onset migraine after age 50 is rare; rigorously investigate for secondary causes (Giant Cell Arteritis via ESR/CRP, space-occupying lesions via MRI). Triptans are relatively contraindicated in patients with coronary artery disease, prior stroke, or significant vascular comorbidities."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care and, where available, the choice of an Aboriginal or Torres Strait Islander health worker or liaison officer. Discuss migraine triggers, treatment preferences and follow-up access without making assumptions about the person’s circumstances."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter to clarify the headache history, red flags and treatment plan, rather than relying on family members. Ask about medicines already used, including those obtained overseas, and explain when urgent assessment is needed."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange urgent local assessment and transfer when indicated for a sudden severe headache, new neurological deficit or headache with fever. Use telehealth for follow-up where appropriate and check access to acute medicines and specialist care."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt communication and examination to the person’s needs, using their preferred communication supports and allowing additional time. Obtain consent from the person wherever possible, with supported decision-making as needed, and consider changes from their usual behaviour or function when assessing headache."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and ask about relevant hormonal treatments without making assumptions about gender, anatomy or pregnancy potential. If migraine with aura occurs in someone using oestrogen, discuss individual vascular risk and treatment options rather than advising them to stop therapy abruptly."
   }
  ],
  "patientEducation": [
@@ -625,5 +645,468 @@
    "ask": "Have you used any recreational substances recently, such as cocaine, amphetamines, MDMA, or synthetic cannabis?",
    "why": "Sympathomimetic agents can precipitate intracranial haemorrhage, acute ischaemic stroke, or Reversible Cerebral Vasoconstriction Syndrome (RCVS)."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Cerebral Venous Sinus Thrombosis, Migraine",
+   "clue": "A new or severe headache warrants urgent blood pressure and urine protein assessment for pre-eclampsia, as well as consideration of venous thrombosis.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Giant Cell (Temporal) Arteritis, Space-Occupying Intracranial Lesion / Abscess",
+   "clue": "New or changed headache warrants secondary-cause assessment; ask about jaw claudication and visual symptoms and check ESR and CRP when arteritis is suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Migraine",
+   "clue": "Migraine attacks may be shorter and bilateral; assess age-specific red flags and use weight-based treatment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Occupation or activity involving neck trauma or manipulation",
+   "ddx": "Cervical Artery Dissection",
+   "clue": "New unilateral head or neck pain with ptosis, miosis or neurological symptoms needs emergency vascular assessment.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "How quickly did this headache reach its worst intensity?",
+    "answers": [
+     {
+      "answer": "Within one minute",
+      "pointsTo": "Subarachnoid Haemorrhage; Reversible Cerebral Vasoconstriction Syndrome",
+      "why": "Thunderclap onset requires emergency assessment, even if the pain improves."
+     },
+     {
+      "answer": "Gradually over hours, with similar previous attacks",
+      "pointsTo": "Migraine",
+      "why": "A recurrent, stereotyped pattern supports a primary headache after red flags are assessed."
+     }
+    ]
+   },
+   {
+    "q": "What happens to your vision or sensation before the headache?",
+    "answers": [
+     {
+      "answer": "Visual zigzags or tingling spread gradually and resolve within an hour",
+      "pointsTo": "Migraine with aura",
+      "why": "Gradual, reversible symptoms are characteristic of typical aura."
+     },
+     {
+      "answer": "Sudden weakness, speech difficulty or vision loss, or a new persistent deficit",
+      "pointsTo": "Stroke or other secondary headache",
+      "why": "Sudden or persistent neurological symptoms need emergency assessment, regardless of prior migraine."
+     }
+    ]
+   },
+   {
+    "q": "How many days each month do you use headache medicines?",
+    "answers": [
+     {
+      "answer": "Triptans or opioids on at least 10 days, or simple analgesics on at least 15 days, monthly for over 3 months",
+      "pointsTo": "Medication Overuse Headache",
+      "why": "Frequent acute medicine use can sustain headache in someone with a pre-existing headache disorder."
+     }
+    ]
+   },
+   {
+    "q": "Does the pain change when you stand or lie down?",
+    "answers": [
+     {
+      "answer": "Clearly worse upright and relieved lying down",
+      "pointsTo": "Spontaneous Intracranial Hypotension",
+      "why": "Orthostatic headache suggests a cerebrospinal fluid leak."
+     },
+     {
+      "answer": "Worse lying down with pulsatile tinnitus or brief visual obscurations",
+      "pointsTo": "Idiopathic Intracranial Hypertension",
+      "why": "These clues suggest raised intracranial pressure and require optic disc assessment."
+     }
+    ]
+   },
+   {
+    "q": "Are you pregnant or recently postpartum, and is this headache new or different?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Pre-eclampsia; Cerebral Venous Sinus Thrombosis",
+      "why": "Check blood pressure urgently and arrange emergency obstetric assessment for a severe or concerning headache."
+     }
+    ]
+   },
+   {
+    "q": "Are there repeated thunderclap headaches over days or weeks, especially after exertion or vasoactive drugs?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Reversible Cerebral Vasoconstriction Syndrome",
+      "why": "Recurrent thunderclap attacks need emergency vascular imaging; early imaging can be normal."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Headache and acute-medicine diary",
+    "why": "Characterise recurrent attacks, disability and medicine-use days.",
+    "positive": "At least 15 headache days per month for over 3 months, with at least 8 migraine-feature days per month, supports chronic migraine; overuse thresholds depend on medicine class.",
+    "changes": "Guides prevention, withdrawal planning and specialist referral; a diary alone does not exclude secondary headache."
+   },
+   {
+    "test": "Neurological examination and fundoscopy",
+    "why": "Look for focal deficits or papilloedema in a changed or concerning headache.",
+    "positive": "A new focal deficit or swollen optic discs raises concern for a secondary cause.",
+    "changes": "Arrange urgent assessment and imaging according to the finding; a normal examination does not rule out all serious causes."
+   },
+   {
+    "test": "Non-contrast CT brain",
+    "why": "Emergency first imaging for suspected subarachnoid haemorrhage.",
+    "positive": "Acute blood in the basal cisterns or sulci.",
+    "changes": "Emergency stroke or neurosurgical management; if CT is negative, further assessment such as lumbar puncture or vascular imaging depends on timing and clinical suspicion."
+   },
+   {
+    "test": "CT or MR venography",
+    "why": "Assess suspected cerebral venous sinus thrombosis or a raised-pressure headache.",
+    "positive": "Venous sinus thrombus or filling defect.",
+    "changes": "Urgent hospital management for cerebral venous sinus thrombosis."
+   },
+   {
+    "test": "ESR, CRP and full blood examination",
+    "why": "Assess suspected giant cell arteritis in a person aged 50 or older with compatible new headache.",
+    "positive": "Raised inflammatory markers or thrombocytosis support the diagnosis.",
+    "changes": "Start urgent treatment and arrange confirmatory vascular assessment without waiting for results; normal markers do not reliably exclude it."
+   },
+   {
+    "test": "Blood pressure and urine protein assessment",
+    "why": "Assess a new or severe headache during pregnancy or postpartum.",
+    "positive": "New hypertension, with proteinuria or other maternal organ dysfunction, raises concern for pre-eclampsia.",
+    "changes": "Arrange urgent obstetric assessment; pre-eclampsia can occur without proteinuria."
+   },
+   {
+    "test": "CT or MR angiography",
+    "why": "Assess suspected cervical artery dissection or reversible cerebral vasoconstriction syndrome.",
+    "positive": "A cervical arterial flap or narrowing suggests dissection; multifocal segmental narrowing may support reversible cerebral vasoconstriction syndrome.",
+    "changes": "Emergency specialist management; initially normal vascular imaging does not exclude early reversible cerebral vasoconstriction syndrome."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Migraine",
+    "features": "Recurrent moderate or severe headache with nausea and/or light and sound sensitivity, often worsened by activity.",
+    "discriminator": "Attacks usually last 4–72 hours in adults; aura, when present, typically spreads gradually and is reversible.",
+    "tests": "Clinical diagnosis – no routine investigations required for a typical stable pattern and normal examination.",
+    "expected": "Recurrent stereotyped attacks meeting clinical criteria.",
+    "management": "Treat early with ibuprofen 400 mg orally once if appropriate; sumatriptan 50 mg orally once is an option for a disabling attack. Consider prevention for frequent or disabling attacks.",
+    "disposition": "GP review in 4–6 weeks with a diary; urgent assessment for a new red flag."
+   },
+   {
+    "tier": "common",
+    "condition": "Tension-Type Headache",
+    "features": "Bilateral pressing or tightening pain without vomiting.",
+    "discriminator": "Not aggravated by routine activity; at most one of light or sound sensitivity.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Typical recurrent pressing headache without concerning examination findings.",
+    "management": "Address sleep, stress and contributing muscle tension; paracetamol 1 g orally once when needed, within safe daily limits.",
+    "disposition": "GP review in 4–6 weeks if persistent or affecting function."
+   },
+   {
+    "tier": "common",
+    "condition": "Medication Overuse Headache",
+    "features": "Headache on at least 15 days per month in a person with a pre-existing headache disorder and regular acute-medicine overuse.",
+    "discriminator": "Triptans or opioids on at least 10 days per month, or simple analgesics on at least 15 days per month, for over 3 months.",
+    "tests": "Headache and medication diary.",
+    "expected": "Frequent headache days and class-specific overuse on the diary.",
+    "management": "Plan withdrawal of the overused medicine and migraine prevention; avoid substituting another frequently used acute medicine. Opioids may need a supervised taper.",
+    "disposition": "GP review within 1 week of withdrawal and regularly thereafter; refer for complex opioid dependence or unsuccessful withdrawal."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Cluster Headache",
+    "features": "Severe strictly unilateral orbital or temporal pain lasting 15–180 minutes with ipsilateral tearing, red eye or nasal symptoms.",
+    "discriminator": "Restlessness during attacks and recurrent attacks in bouts distinguish it from typical migraine.",
+    "tests": "Clinical diagnosis; MRI brain when indicated to assess for a secondary cause.",
+    "expected": "Stereotyped short attacks with ipsilateral autonomic features; MRI may be normal in primary cluster headache.",
+    "management": "High-flow oxygen by non-rebreather mask or sumatriptan 6 mg subcutaneously once if appropriate; arrange specialist-guided prevention.",
+    "disposition": "Prompt neurology referral; ED for a first severe atypical attack or neurological deficit."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Idiopathic Intracranial Hypertension",
+    "features": "Headache with pulsatile tinnitus, transient visual obscurations or papilloedema.",
+    "discriminator": "Raised intracranial pressure with threatened vision, often in a young woman with obesity.",
+    "tests": "MRI brain and MR venography, then lumbar puncture opening pressure when safe.",
+    "expected": "No causative mass or venous thrombosis, and raised opening pressure with normal cerebrospinal fluid composition.",
+    "management": "Protect vision; specialist-guided weight management and acetazolamide when appropriate.",
+    "disposition": "Urgent ophthalmology and neurology assessment; ED immediately for rapidly worsening vision."
+   },
+   {
+    "tier": "rare",
+    "condition": "Spontaneous Intracranial Hypotension",
+    "features": "New headache that worsens upright and improves after lying flat.",
+    "discriminator": "A consistent orthostatic pattern suggests a spontaneous cerebrospinal fluid leak.",
+    "tests": "MRI brain with contrast.",
+    "expected": "Pachymeningeal enhancement or brain sagging may be present; normal MRI does not exclude a leak.",
+    "management": "Specialist assessment for leak localisation and epidural blood patch when indicated.",
+    "disposition": "Urgent neurology referral; ED for severe symptoms or neurological deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Subarachnoid Haemorrhage",
+    "features": "Sudden severe headache peaking within one minute, sometimes with vomiting, neck stiffness or collapse.",
+    "discriminator": "Thunderclap onset is an emergency even with a normal neurological examination.",
+    "tests": "Emergency non-contrast CT brain; further lumbar puncture or vascular imaging if indicated after negative CT.",
+    "expected": "Acute subarachnoid blood on CT, or cerebrospinal fluid findings supporting haemorrhage.",
+    "management": "Call 000; stabilise and arrange emergency hospital assessment without delaying transfer.",
+    "disposition": "Immediate ED and stroke or neurosurgical assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Giant Cell (Temporal) Arteritis",
+    "features": "New headache after age 50, scalp tenderness, jaw claudication or visual disturbance.",
+    "discriminator": "Jaw pain on chewing or new visual symptoms strongly raises concern for threatened vision.",
+    "tests": "ESR, CRP and full blood examination; temporal artery ultrasound or biopsy.",
+    "expected": "Inflammatory markers are often raised; ultrasound may show a halo or biopsy arterial inflammation.",
+    "management": "Start high-dose systemic corticosteroids immediately on strong suspicion; do not wait for biopsy. Visual symptoms require urgent specialist-directed treatment.",
+    "disposition": "Same-day specialist assessment; ED immediately for visual symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute Angle-Closure Glaucoma",
+    "features": "Severe unilateral eye pain with red eye, blurred vision, haloes and nausea.",
+    "discriminator": "Hazy cornea and a poorly reactive mid-dilated pupil suggest acute pressure elevation.",
+    "tests": "Urgent intraocular pressure measurement and ophthalmic examination.",
+    "expected": "Markedly elevated intraocular pressure with a closed drainage angle.",
+    "management": "Immediate pressure-lowering treatment under emergency ophthalmology direction.",
+    "disposition": "Immediate ED or emergency ophthalmology transfer."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cerebral Venous Sinus Thrombosis",
+    "features": "Progressive or severe headache, sometimes with seizure, focal deficit or papilloedema.",
+    "discriminator": "Pregnancy, postpartum state or a prothrombotic exposure increases suspicion.",
+    "tests": "CT venography or MRI with MR venography.",
+    "expected": "Thrombus or filling defect in a cerebral vein or dural venous sinus.",
+    "management": "Urgent hospital assessment and specialist-directed anticoagulation when appropriate.",
+    "disposition": "Immediate ED transfer."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cervical Artery Dissection",
+    "features": "New unilateral head or neck pain, sometimes after minor neck trauma, with partial Horner syndrome or focal neurological symptoms.",
+    "discriminator": "Pain with new ptosis and miosis or a transient ischaemic symptom is particularly concerning.",
+    "tests": "CT angiography or MR angiography of head and neck.",
+    "expected": "Arterial narrowing, mural haematoma or an intimal flap.",
+    "management": "Urgent stroke assessment and specialist-directed antithrombotic treatment when appropriate.",
+    "disposition": "Immediate ED transfer; call 000 for acute neurological symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Space-Occupying Intracranial Lesion / Abscess",
+    "features": "Progressive headache with vomiting, focal signs or seizure; fever or immunosuppression may suggest abscess.",
+    "discriminator": "A new progressive pattern with focal neurological signs warrants structural assessment.",
+    "tests": "MRI brain with contrast, or urgent CT when immediate assessment is needed.",
+    "expected": "Mass lesion, oedema or a ring-enhancing collection.",
+    "management": "Urgent hospital assessment; suspected abscess requires specialist-directed antimicrobial and neurosurgical management.",
+    "disposition": "ED for neurological deficit, seizure, papilloedema or systemic illness; otherwise urgent specialist assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Cervicogenic Headache",
+    "features": "Headache arising from the neck or occiput and radiating forward.",
+    "discriminator": "Reproduced by neck movement or sustained posture, with restricted cervical movement.",
+    "tests": "Clinical diagnosis – no routine investigations required when the presentation is typical.",
+    "expected": "Characteristic neck-provoked pain and restricted movement on examination.",
+    "management": "Targeted neck physiotherapy and activity modification.",
+    "disposition": "GP review in 4–6 weeks; reassess if progressive or atypical."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Sinus / Rhinosinusitis Headache",
+    "features": "Facial pressure with nasal obstruction and purulent nasal discharge.",
+    "discriminator": "Persistent nasal inflammatory symptoms distinguish rhinosinusitis from migraine presenting as facial pain.",
+    "tests": "Clinical diagnosis – no routine investigations required for uncomplicated acute rhinosinusitis.",
+    "expected": "Compatible nasal symptoms and examination; purulent discharge may be present.",
+    "management": "Saline nasal irrigation and analgesia; antibiotics only when clinically indicated for bacterial infection.",
+    "disposition": "GP review if not improving or worsening; ED for orbital swelling, visual change or severe systemic illness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Temporomandibular Joint Dysfunction",
+    "features": "Preauricular or temporal pain with jaw clicking or masticatory muscle tenderness.",
+    "discriminator": "Pain is reproduced or aggravated by chewing or jaw movement.",
+    "tests": "Clinical diagnosis – no routine investigations required for a typical presentation.",
+    "expected": "Jaw movement reproduces the familiar pain, often with joint or muscle tenderness.",
+    "management": "Soft diet temporarily, avoid clenching and consider jaw physiotherapy; ibuprofen 400 mg orally when needed if appropriate.",
+    "disposition": "GP or dental review in 4–6 weeks; refer if persistent locking or dysfunction."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "ibuprofen",
+    "dose": "400 mg",
+    "route": "oral",
+    "frequency": "once at onset of migraine pain as needed",
+    "duration": "Acute attacks only",
+    "adverse": "Dyspepsia, gastrointestinal bleeding, kidney injury",
+    "contraindications": "Active peptic ulcer, significant renal impairment, NSAID hypersensitivity; avoid in pregnancy unless specifically advised.",
+    "monitoring": "Track use days; assess gastrointestinal and renal risk.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "sumatriptan",
+    "dose": "50 mg",
+    "route": "oral",
+    "frequency": "once at onset of migraine pain; if the headache responds then recurs, a second dose may be taken after at least 2 hours",
+    "duration": "Acute attacks only",
+    "adverse": "Flushing, tingling, dizziness, chest or throat tightness",
+    "contraindications": "Ischaemic heart disease, prior stroke or TIA, peripheral vascular disease, uncontrolled hypertension, recent ergotamine or MAOI use.",
+    "monitoring": "Track triptan-use days; seek urgent assessment for chest pressure or breathlessness.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "propranolol",
+    "dose": "40 mg",
+    "route": "oral",
+    "frequency": "daily initially; titrate according to response and tolerability",
+    "duration": "Preventive trial; assess after 8–12 weeks at an effective dose",
+    "adverse": "Fatigue, bradycardia, dizziness, bronchospasm",
+    "contraindications": "Asthma, significant bradycardia, second- or third-degree heart block",
+    "monitoring": "Blood pressure, pulse, tolerability and headache diary",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for a thunderclap headache, new weakness, speech difficulty, collapse, or headache with fever and confusion or a purpuric rash.",
+    "Attend ED immediately for a painful red eye with visual change, sudden visual loss, or a new severe headache in pregnancy or postpartum.",
+    "Seek urgent medical assessment for chest pressure or breathlessness after a triptan."
+   ],
+   "amber": [
+    "Seek same-day assessment for a new progressive headache, new headache after age 50 with jaw or scalp tenderness, or a major change from the usual pattern.",
+    "Arrange prompt review for increasing headache frequency, recurrent vomiting, or increasing acute-medicine use."
+   ],
+   "green": [
+    "For a typical stable attack, use the agreed acute plan and record headache and medicine-use days.",
+    "Review acute treatment in 4–6 weeks and preventive response after an adequate trial."
+   ]
+  },
+  "pearls": [
+   "A normal neurological examination supports but does not prove a primary headache diagnosis.",
+   "Typical aura develops gradually; a sudden new deficit is a stroke emergency even in someone with migraine.",
+   "Normal ESR or CRP does not reliably exclude giant cell arteritis when clinical suspicion is high.",
+   "A negative CT does not automatically exclude subarachnoid haemorrhage; interpretation depends on timing, scan quality and ongoing suspicion.",
+   "Do not use unverified sensitivity, specificity or PBS eligibility claims from the existing sheet as stand-alone decision rules; check current Australian guidance and PBS criteria.",
+   "Avoid routine opioids for migraine and assess pregnancy potential before choosing preventive medicines."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Cerebral Venous Sinus Thrombosis, Migraine",
+    "clue": "A new or severe headache warrants urgent blood pressure and urine protein assessment for pre-eclampsia, as well as consideration of venous thrombosis."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Giant Cell (Temporal) Arteritis, Space-Occupying Intracranial Lesion / Abscess",
+    "clue": "New or changed headache warrants secondary-cause assessment; ask about jaw claudication and visual symptoms and check ESR and CRP when arteritis is suspected."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Migraine",
+    "clue": "Migraine attacks may be shorter and bilateral; assess age-specific red flags and use weight-based treatment."
+   },
+   {
+    "variant": "Occupation or activity involving neck trauma or manipulation",
+    "ddx": "Cervical Artery Dissection",
+    "clue": "New unilateral head or neck pain with ptosis, miosis or neurological symptoms needs emergency vascular assessment."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset",
+    "q": "When did this headache start, and how long did it take to reach its worst intensity?",
+    "why": "A peak within one minute identifies thunderclap headache."
+   },
+   {
+    "area": "Course",
+    "q": "Is this like your previous headaches, or is it new, progressively worsening or changing in frequency?",
+    "why": "A new or progressive pattern can indicate a secondary cause."
+   },
+   {
+    "area": "Pain character",
+    "q": "Where is the pain, is it pulsating or pressing, how severe is it, and how long does an untreated attack last?",
+    "why": "Location, quality and duration help distinguish migraine from other headache syndromes."
+   },
+   {
+    "area": "Associated symptoms",
+    "q": "During attacks do you have nausea, vomiting, light or sound sensitivity, or worsening with walking or stairs?",
+    "why": "These symptoms support migraine and identify dehydration risk."
+   },
+   {
+    "area": "Aura and neurological symptoms",
+    "q": "Have you had visual changes, tingling, weakness or speech difficulty; did they spread gradually or start suddenly, and how long did they last?",
+    "why": "The time course distinguishes typical aura from symptoms requiring emergency stroke assessment."
+   },
+   {
+    "area": "Systemic and infectious symptoms",
+    "q": "Have you had fever, neck stiffness, confusion, a new rash or recent infection?",
+    "why": "These features raise concern for meningitis or encephalitis."
+   },
+   {
+    "area": "Position and pressure",
+    "q": "Is the headache worse upright or lying flat, or triggered by coughing, straining or exertion?",
+    "why": "Positional or Valsalva-provoked pain can suggest altered intracranial pressure or another secondary cause."
+   },
+   {
+    "area": "Eyes and vision",
+    "q": "Have you noticed a painful red eye, haloes, double vision, brief visual blackouts or persistent visual loss?",
+    "why": "These symptoms may indicate acute glaucoma or threatened vision from raised pressure or arteritis."
+   },
+   {
+    "area": "Temporal arteritis",
+    "q": "If you are over 50, is the headache new, and does your scalp hurt or your jaw ache when chewing?",
+    "why": "Scalp tenderness and jaw claudication suggest giant cell arteritis."
+   },
+   {
+    "area": "Pregnancy and hormones",
+    "q": "Could you be pregnant, have you recently given birth, and do attacks relate to menstruation or oestrogen-containing medicines?",
+    "why": "Pregnancy and postpartum change the urgent differential and medicine choices; hormonal timing can guide migraine care."
+   },
+   {
+    "area": "Acute medicines",
+    "q": "On how many days per month do you take paracetamol, anti-inflammatories, triptans, combination products or opioids, including medicines obtained overseas?",
+    "why": "Class-specific use days identify medication overuse and unsafe combinations."
+   },
+   {
+    "area": "Triggers and exposures",
+    "q": "Have sleep, meals, caffeine, alcohol, exertion or recreational stimulants changed before attacks?",
+    "why": "Patterns can identify modifiable triggers or vasoactive exposures relevant to thunderclap headache."
+   },
+   {
+    "area": "Neck and jaw",
+    "q": "Did the headache follow neck injury or manipulation, or is it reproduced by neck movement or chewing?",
+    "why": "This helps assess dissection, cervicogenic headache and temporomandibular dysfunction."
+   },
+   {
+    "area": "Impact and treatment",
+    "q": "How many days of work, study or usual activity are affected each month, and which previous treatments helped or caused adverse effects?",
+    "why": "Disability and prior response guide acute treatment, prevention and referral."
+   },
+   {
+    "area": "Other risk factors",
+    "q": "Have you had cancer, immunosuppression, clotting problems or a recent seizure?",
+    "why": "These increase concern for structural, infectious or vascular causes."
+   }
+  ]
+ }
 }

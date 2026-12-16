@@ -445,6 +445,34 @@
   {
    "group": "People taking antiresorptive medicines",
    "advice": "Document bisphosphonate or denosumab exposure; exposed bone or persistent jaw pain warrants dental or maxillofacial assessment."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess feeding, hydration, fever and oral thrush; teething should not be assumed to explain significant gum bleeding or illness. Fever of 38°C or higher in an infant under 3 months requires urgent hospital assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Consider orthodontic appliances, oral piercings, vaping and difficulties with oral hygiene as contributors. Offer confidential assessment and assess the young person’s capacity to consent."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe, non-judgemental care and, where preferred, involve an Aboriginal health worker or Aboriginal community-controlled health service. Discuss practical access to dental review and follow-up."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter rather than relying on family members, particularly when discussing consent. Ask about previous dental care and any medicines or remedies used for oral symptoms."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange the earliest available dental assessment and discuss travel, telehealth and follow-up options. Facial swelling with fever, difficulty swallowing or breathing, or restricted mouth opening requires urgent hospital assessment."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt communication and the oral examination to sensory, mobility and support needs, and assess consent without assuming impaired capacity. Discuss accessible dental services and any assistance needed with daily oral care."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and offer a private, non-judgemental assessment. When relevant to unexplained oral lesions, discuss sexual exposures without making assumptions and consider appropriate infection testing."
   }
  ],
  "patientEducation": [
@@ -767,6 +795,414 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy",
+   "ddx": "Plaque-induced gingivitis",
+   "clue": "Hormonal changes can increase gingival inflammation; arrange dental assessment and necessary treatment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Infant",
+   "ddx": "Oral candidiasis",
+   "clue": "Assess feeding and hydration; fever of 38°C or higher under 3 months requires urgent hospital assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Oral candidiasis, Scurvy, Oral squamous cell carcinoma",
+   "clue": "Ask about dentures, restricted intake and a persistent ulcer or patch; inspect the full oral cavity.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Does bleeding occur only with brushing, or spontaneously and elsewhere?",
+    "answers": [
+     {
+      "answer": "With brushing around plaque-covered gums",
+      "pointsTo": "Plaque-induced gingivitis",
+      "why": "Local inflammation commonly bleeds with mechanical contact."
+     },
+     {
+      "answer": "Spontaneous bleeding with bruising or petechiae",
+      "pointsTo": "Acute leukaemia or another systemic bleeding disorder",
+      "why": "Diffuse mucocutaneous bleeding warrants urgent blood count and assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is pain centred on one tooth, and is there swelling or a bad taste?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Periapical abscess",
+      "why": "Focal tooth pain with swelling or drainage suggests an odontogenic source."
+     }
+    ]
+   },
+   {
+    "q": "Is the floor of the mouth swollen, or is swallowing or breathing difficult?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Ludwig angina",
+      "why": "Deep-space infection can rapidly compromise the airway."
+     }
+    ]
+   },
+   {
+    "q": "Does the white oral material wipe off?",
+    "answers": [
+     {
+      "answer": "Yes, leaving a red surface",
+      "pointsTo": "Oral candidiasis",
+      "why": "Removable plaques are characteristic of pseudomembranous candidiasis."
+     },
+     {
+      "answer": "No, and the patch or ulcer persists",
+      "pointsTo": "Oral squamous cell carcinoma",
+      "why": "A persistent unexplained lesion requires specialist assessment and possible biopsy."
+     }
+    ]
+   },
+   {
+    "q": "Is jaw pain brought on by exertion or accompanied by sweating or breathlessness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Acute coronary syndrome",
+      "why": "Cardiac ischaemia can present as referred jaw pain."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC and blood film",
+    "why": "Spontaneous gum bleeding, petechiae, pallor or constitutional symptoms raise concern for cytopenia or leukaemia.",
+    "positive": "Thrombocytopenia, other cytopenias or circulating blasts.",
+    "changes": "Arrange same-day haematology discussion or ED assessment; do not delay emergency transfer for results."
+   },
+   {
+    "test": "PT/INR and aPTT",
+    "why": "Investigate unexplained bleeding, warfarin effect or suspected liver-related coagulopathy.",
+    "positive": "Prolonged PT/INR or aPTT appropriate to the underlying disorder or medicine.",
+    "changes": "Guide urgent bleeding assessment and discussion with the anticoagulant prescriber; normal results do not exclude platelet dysfunction or von Willebrand disease."
+   },
+   {
+    "test": "Dentist-selected periapical radiograph",
+    "why": "Assess a suspected tooth-related infection.",
+    "positive": "Periapical radiolucency around the affected tooth; an early abscess may not be visible.",
+    "changes": "Helps the dentist plan root canal treatment, drainage or extraction."
+   },
+   {
+    "test": "Specialist oral biopsy",
+    "why": "Assess a persistent unexplained ulcer, indurated lesion or suspicious red or white patch.",
+    "positive": "Squamous cell carcinoma or epithelial dysplasia on histology.",
+    "changes": "Directs cancer or oral medicine management; imaging does not replace biopsy."
+   },
+   {
+    "test": "Specialist-directed biopsy with direct immunofluorescence",
+    "why": "Investigate persistent blistering or erosive mucosal disease.",
+    "positive": "Intercellular immunoglobulin deposition supports pemphigus vulgaris.",
+    "changes": "Directs specialist treatment and distinguishes pemphigus from other blistering disorders."
+   },
+   {
+    "test": "FBC, ferritin, vitamin B12 and folate",
+    "why": "Target testing to glossitis, restricted intake, malabsorption or suspected deficiency.",
+    "positive": "Low ferritin, B12 or folate, with or without anaemia.",
+    "changes": "Replace the identified deficiency and investigate its cause; assess B12 before folate alone."
+   },
+   {
+    "test": "ECG and serial troponin",
+    "why": "Investigate jaw pain suspicious for acute coronary syndrome.",
+    "positive": "Ischaemic ECG changes and/or a dynamic troponin rise.",
+    "changes": "Urgent hospital cardiac management; a normal initial ECG does not exclude acute coronary syndrome."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Plaque-induced gingivitis",
+    "features": "Red, swollen gingival margins with plaque and bleeding during brushing.",
+    "discriminator": "Inflammation is localised to the gingiva without periodontal attachment loss.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Plaque-associated gingival inflammation.",
+    "management": "Gentle twice-daily brushing, interdental cleaning and professional plaque removal.",
+    "disposition": "Dental assessment; GP or dental review in 2–4 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Periapical abscess",
+    "features": "Focal toothache, tenderness on biting, swelling or an unpleasant taste from drainage.",
+    "discriminator": "Pain and swelling centre on an affected tooth.",
+    "tests": "Dental examination and dentist-selected periapical radiograph.",
+    "expected": "Possible periapical radiolucency; early infection may have no radiographic change.",
+    "management": "Urgent dental drainage and source control. If spreading infection or systemic features are present, amoxicillin 500 mg orally three times daily for 5 days may be an adult adjunct, after allergy assessment.",
+    "disposition": "Urgent dentist; same-day assessment for spreading infection. Review within 24–48 hours; ED for rapid progression or systemic toxicity."
+   },
+   {
+    "tier": "common",
+    "condition": "Recurrent aphthous stomatitis",
+    "features": "Recurrent painful, shallow round ulcers with a pale centre and red rim.",
+    "discriminator": "Typical minor aphthae occur on non-keratinised mucosa and heal between episodes.",
+    "tests": "Clinical diagnosis – no routine investigations required for typical isolated episodes.",
+    "expected": "Characteristic recurrent ulcers without a persistent indurated lesion.",
+    "management": "Avoid irritants; for an assessed non-infectious lesion, apply triamcinolone acetonide 0.1% oral paste 2–3 times daily.",
+    "disposition": "Re-examine within 2 weeks; urgent oral medicine or maxillofacial referral if an unexplained ulcer persists or is suspicious."
+   },
+   {
+    "tier": "common",
+    "condition": "Oral candidiasis",
+    "features": "Sore or burning mouth with white plaques or erythema, sometimes associated with dentures or inhaled corticosteroids.",
+    "discriminator": "Pseudomembranous plaques wipe off, leaving an erythematous surface.",
+    "tests": "Clinical diagnosis – no routine investigations required when typical.",
+    "expected": "Removable white plaques in pseudomembranous candidiasis.",
+    "management": "Clean dentures and address inhaler technique; nystatin 100,000 units/mL oral suspension, 1 mL held in the mouth then swallowed four times daily, continuing for 48 hours after lesions resolve.",
+    "disposition": "GP review if not improving or recurrent; investigate predisposing diabetes or immunosuppression when indicated."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Necrotising ulcerative gingivitis",
+    "features": "Rapid-onset severe gum pain, spontaneous bleeding and marked halitosis.",
+    "discriminator": "Punched-out necrotic interdental papillae.",
+    "tests": "Clinical diagnosis – no routine investigations required for a typical presentation.",
+    "expected": "Necrotic interdental papillae with painful gingival bleeding.",
+    "management": "Urgent dental debridement and gentle oral hygiene; systemic infection requires assessment and antibiotics when indicated.",
+    "disposition": "Urgent dental assessment, preferably same day; review within 24–48 hours. ED if systemically unwell or infection is spreading."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Scurvy",
+    "features": "Bleeding, boggy gums with restricted vitamin C intake, bruising and poor wound healing.",
+    "discriminator": "Perifollicular purpura and corkscrew hairs in a patient with dietary risk.",
+    "tests": "Clinical assessment; vitamin C level may assist if available.",
+    "expected": "Compatible dietary history and perifollicular signs; vitamin C may be low.",
+    "management": "Do not delay treatment for testing: ascorbic acid 100–300 mg orally daily initially, with dietary correction and duration guided by response.",
+    "disposition": "GP review of bleeding and nutrition within 1–2 weeks; consider dietitian referral."
+   },
+   {
+    "tier": "rare",
+    "condition": "Pemphigus vulgaris",
+    "features": "Persistent painful oral erosions, sometimes preceding skin blisters.",
+    "discriminator": "Fragile bullae rupture readily, leaving erosions; Nikolsky sign may be positive.",
+    "tests": "Specialist-directed biopsy and direct immunofluorescence.",
+    "expected": "Acantholysis on histology and intercellular immunoglobulin deposition.",
+    "management": "Support hydration and analgesia; specialist-directed immunosuppression after assessment.",
+    "disposition": "Prompt oral medicine or dermatology referral; ED if unable to maintain hydration or extensively unwell."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Ludwig angina",
+    "features": "Rapidly progressive submandibular and floor-of-mouth swelling, often following dental infection.",
+    "discriminator": "Tongue elevation, drooling, muffled voice or difficulty handling secretions indicates threatened airway.",
+    "tests": "Immediate clinical airway assessment; hospital imaging only if safe and without delaying airway care.",
+    "expected": "Firm floor-of-mouth swelling; hospital imaging may show submandibular space infection.",
+    "management": "Keep upright, avoid forcing examination and arrange immediate ambulance transfer for airway management, IV antibiotics and surgical source control.",
+    "disposition": "Call 000 for suspected airway compromise or rapidly expanding swelling."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute leukaemia",
+    "features": "Spontaneous gingival bleeding with fatigue, fever, bruising or recurrent infection; gums may be enlarged.",
+    "discriminator": "Diffuse bleeding or gingival infiltration accompanied by cytopenic or constitutional features.",
+    "tests": "Urgent FBC and blood film.",
+    "expected": "Blasts and/or cytopenias; findings require urgent haematology interpretation.",
+    "management": "Apply pressure to bleeding sites and arrange urgent haematology assessment; do not delay emergency care for test results.",
+    "disposition": "Same-day haematology discussion or ED; call 000 for shock or uncontrolled heavy bleeding."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Oral squamous cell carcinoma",
+    "features": "Persistent ulcer, red or white patch, lump or unexplained bleeding.",
+    "discriminator": "Induration, a non-healing lesion or an associated cervical node.",
+    "tests": "Urgent specialist examination and biopsy.",
+    "expected": "Squamous cell carcinoma on histology.",
+    "management": "Do not treat a suspicious lesion empirically as an ulcer alone; arrange biopsy and specialist cancer management.",
+    "disposition": "Urgent oral and maxillofacial surgery, oral medicine or ENT referral, particularly for an unexplained ulcer persisting beyond 2 weeks."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Acute coronary syndrome",
+    "features": "Jaw pain that may occur with exertion, chest discomfort, breathlessness or sweating.",
+    "discriminator": "Exertional or systemic symptoms without a convincing local dental cause.",
+    "tests": "Urgent ECG and serial troponin in hospital.",
+    "expected": "Ischaemic ECG changes and/or a dynamic troponin rise; the initial ECG may be normal.",
+    "management": "Stop exertion and arrange ambulance transfer for emergency cardiac assessment and treatment.",
+    "disposition": "Call 000 for suspected acute coronary syndrome."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medicine-associated gingival enlargement",
+    "features": "Diffuse gum overgrowth developing after exposure to phenytoin, ciclosporin or a calcium-channel blocker.",
+    "discriminator": "Temporal association with a recognised medicine and enlargement extending over the teeth.",
+    "tests": "Clinical diagnosis – no routine investigations required when the presentation and medicine history are typical.",
+    "expected": "Gingival enlargement compatible with the medicine exposure.",
+    "management": "Optimise plaque control and discuss possible medicine substitution with the prescriber; do not stop the medicine independently.",
+    "disposition": "Dental or periodontal assessment and GP medicine review within 2–4 weeks."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Amoxicillin",
+    "dose": "500 mg adult",
+    "route": "Oral",
+    "frequency": "Three times daily",
+    "duration": "5 days; reassess response",
+    "adverse": "Diarrhoea, rash and anaphylaxis.",
+    "contraindications": "Immediate or severe penicillin hypersensitivity; adjust for renal impairment.",
+    "monitoring": "Review infection within 24–48 hours; check INR if taking warfarin.",
+    "source": "Therapeutic Guidelines: Oral and Dental; verify current guidance."
+   },
+   {
+    "drug": "Triamcinolone acetonide",
+    "dose": "Small amount of 0.1% oral paste to lesion",
+    "route": "Oral mucosal topical application",
+    "frequency": "2–3 times daily",
+    "duration": "Reassess if not improving within 7 days.",
+    "adverse": "Local irritation or oral candidiasis.",
+    "contraindications": "Untreated local infection or suspicious unassessed lesion.",
+    "monitoring": "Healing and signs of candidiasis; reassess persistent lesions.",
+    "source": "Australian Medicines Handbook; product information."
+   },
+   {
+    "drug": "Nystatin",
+    "dose": "1 mL of 100,000 units/mL suspension",
+    "route": "Oral; hold in mouth then swallow",
+    "frequency": "Four times daily",
+    "duration": "Continue for 48 hours after lesions resolve, according to product guidance.",
+    "adverse": "Nausea, diarrhoea or local irritation.",
+    "contraindications": "Hypersensitivity; not adequate for invasive fungal infection.",
+    "monitoring": "Clinical response and denture hygiene.",
+    "source": "Australian Medicines Handbook; product information."
+   },
+   {
+    "drug": "Ascorbic acid",
+    "dose": "100–300 mg adult",
+    "route": "Oral",
+    "frequency": "Daily initially",
+    "duration": "Tailor to clinical response and nutritional recovery.",
+    "adverse": "Gastrointestinal upset; high doses may increase kidney stone risk.",
+    "contraindications": "Use caution with recurrent oxalate stones, iron overload or significant renal disease.",
+    "monitoring": "Gum bleeding, wound healing and nutritional intake.",
+    "source": "Australian Medicines Handbook; verify regimen for the individual patient."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for breathing difficulty, stridor, drooling, rapidly expanding mouth or neck swelling, collapse, uncontrolled heavy bleeding or suspected acute coronary syndrome.",
+    "Attend ED immediately for fever with rapid deterioration, severe trismus, inability to swallow fluids, or extensive spontaneous bleeding or petechiae."
+   ],
+   "amber": [
+    "Seek reassessment within 24 hours for worsening facial swelling, fever, pain or bleeding, or if urgent dental care cannot be obtained.",
+    "Review dental infection within 24–48 hours; seek help sooner if deteriorating.",
+    "Have an unexplained oral ulcer or patch persisting beyond 2 weeks assessed urgently."
+   ],
+   "green": [
+    "For minor bleeding, apply continuous firm pressure with clean damp gauze for 10–20 minutes.",
+    "Continue gentle brushing, maintain hydration and confirm the dental appointment and review date."
+   ]
+  },
+  "pearls": [
+   "Antibiotics do not replace dental drainage or treatment of the affected tooth.",
+   "Normal PT and aPTT do not exclude platelet dysfunction or von Willebrand disease.",
+   "Do not use a platelet threshold to exclude serious bleeding.",
+   "Do not stop prescribed anticoagulants or antiplatelets without consulting the prescriber."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy",
+    "ddx": "Plaque-induced gingivitis",
+    "clue": "Hormonal changes can increase gingival inflammation; arrange dental assessment and necessary treatment."
+   },
+   {
+    "variant": "Infant",
+    "ddx": "Oral candidiasis",
+    "clue": "Assess feeding and hydration; fever of 38°C or higher under 3 months requires urgent hospital assessment."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Oral candidiasis, Scurvy, Oral squamous cell carcinoma",
+    "clue": "Ask about dentures, restricted intake and a persistent ulcer or patch; inspect the full oral cavity."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the pain or bleeding start, and is it continuous, recurrent or getting worse?",
+    "why": "Establishes acuity and progression."
+   },
+   {
+    "area": "Site and character",
+    "q": "Is the problem around one tooth, across the gums or on the tongue or lining of the mouth? Is the pain throbbing, sharp or burning?",
+    "why": "Separates tooth-related pain from diffuse mucosal symptoms."
+   },
+   {
+    "area": "Bleeding",
+    "q": "Does bleeding occur spontaneously or only with brushing, and how long does it take to stop with pressure?",
+    "why": "Assesses severity and local versus systemic patterns."
+   },
+   {
+    "area": "Other bleeding",
+    "q": "Have you had easy bruising, pinpoint spots, nosebleeds, heavy periods or prolonged bleeding after procedures?",
+    "why": "Identifies possible systemic bleeding disease."
+   },
+   {
+    "area": "Dental infection",
+    "q": "Is a tooth painful on biting, loose or broken, or have you noticed swelling, pus or a bad taste?",
+    "why": "Looks for an odontogenic source requiring dental treatment."
+   },
+   {
+    "area": "Airway and swallowing",
+    "q": "Have you had trouble swallowing saliva or fluids, opening your mouth, breathing, or noticed a changed voice or swelling under the tongue?",
+    "why": "Identifies possible deep-space infection and airway compromise."
+   },
+   {
+    "area": "Lesions",
+    "q": "Have you noticed an ulcer, blister, lump or red or white patch? How long has it been there, and is it healing or changing?",
+    "why": "Identifies persistent or suspicious mucosal disease."
+   },
+   {
+    "area": "Triggers and trauma",
+    "q": "Does brushing, chewing, hot or cold food trigger symptoms? Could a sharp tooth, denture, appliance or burn have injured the area?",
+    "why": "Identifies local triggers and removable trauma."
+   },
+   {
+    "area": "Systemic symptoms",
+    "q": "Have you had fever, fatigue, weight loss, night sweats or recurrent infections?",
+    "why": "Assesses for systemic infection or haematological disease."
+   },
+   {
+    "area": "Eating and function",
+    "q": "Can you eat, drink, sleep and clean your teeth? Has the pain or swelling limited daily activities?",
+    "why": "Assesses hydration, severity and practical support needs."
+   },
+   {
+    "area": "Diet and gastrointestinal symptoms",
+    "q": "What have you been able to eat recently? Are foods restricted or difficult to obtain, or have you had bowel changes or weight loss?",
+    "why": "Identifies nutritional deficiency and possible malabsorption."
+   },
+   {
+    "area": "Medicines",
+    "q": "What prescribed medicines, inhalers, over-the-counter products and supplements do you use, including blood thinners or recent antibiotics?",
+    "why": "Identifies bleeding risk, gingival enlargement, candidiasis risks and interactions."
+   },
+   {
+    "area": "Dental care and exposures",
+    "q": "When did you last see a dentist? Have you had recent dental work, and do you smoke, vape or drink alcohol?",
+    "why": "Identifies dental triggers, access barriers and oral cancer risk."
+   },
+   {
+    "area": "Associated mucosal and skin symptoms",
+    "q": "Have you had skin blisters or rashes, recurrent genital ulcers, red painful eyes or joint symptoms?",
+    "why": "Looks for blistering or systemic inflammatory disease."
+   }
+  ]
+ }
 }

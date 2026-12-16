@@ -324,6 +324,14 @@
   {
    "group": "People experiencing family violence",
    "advice": "Check whether it is safe to speak and to receive messages. Avoid sending sensitive details to a shared device without permission; arrange an appropriate safe contact plan."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Arrange prompt in-person assessment when feeding, hydration, breathing or appearance cannot be reliably assessed remotely. For severe breathing difficulty, unresponsiveness or a very unwell infant, advise calling 000."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient’s affirmed name and pronouns, and avoid assumptions about anatomy or relationships when arranging an in-person examination. Discuss privacy, consent and preferences for a clinician or chaperone, particularly for sensitive examinations."
   }
  ],
  "patientEducation": [
@@ -561,6 +569,372 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Physical examination required but unavailable, Time-critical illness or immediate danger",
+   "clue": "Feeding, hydration, breathing or appearance may be difficult to assess remotely; arrange prompt in-person assessment, or 000 if severely unwell.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Uncertain decision-specific capacity, delirium, intoxication or cognitive impairment",
+   "clue": "New confusion or an acute functional change requires urgent assessment; obtain collateral history when appropriate.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Failed transfer, missed follow-up or unreviewed result",
+   "clue": "Confirm the nearest capable service, transport and retrieval options before ending the call.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Location and connection",
+    "q": "Where are you physically now, what number can I call back, and what should we do if the connection drops?",
+    "why": "Enables reconnection and emergency dispatch."
+   },
+   {
+    "area": "Request",
+    "q": "What were you hoping we could do today, and has anything new changed since the appointment was booked?",
+    "why": "Identifies the purpose and concealed clinical concerns."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did the concern start, was onset sudden, and is it stable, improving or worsening?",
+    "why": "Helps determine urgency."
+   },
+   {
+    "area": "Character",
+    "q": "What does the problem feel or look like, where is it, and does it spread anywhere?",
+    "why": "Directs symptom-specific questions and examination."
+   },
+   {
+    "area": "Triggers and treatment",
+    "q": "What brings it on or relieves it, and what medicines or other measures have you tried?",
+    "why": "Identifies relevant triggers and response."
+   },
+   {
+    "area": "Associated features",
+    "q": "What else is happening, including any symptom relevant to the problem that you have not yet mentioned?",
+    "why": "Identifies clues and guides targeted red-flag questions."
+   },
+   {
+    "area": "Immediate danger",
+    "q": "Are you having severe breathing difficulty, severe chest pain, collapse, sudden weakness or speech difficulty, severe bleeding, or immediate danger of harm?",
+    "why": "Identifies the need for emergency assistance."
+   },
+   {
+    "area": "Function and travel",
+    "q": "What can you no longer do, and can you travel safely if an in-person assessment is needed?",
+    "why": "Assesses impact and feasibility of disposition."
+   },
+   {
+    "area": "Assessment limitations",
+    "q": "Can you show me the problem safely, and have any observations been measured with a working device?",
+    "why": "Clarifies what can and cannot be assessed reliably."
+   },
+   {
+    "area": "Exposures",
+    "q": "Have there been any relevant injuries, sick contacts, travel, occupational exposures or other circumstances related to this problem?",
+    "why": "Guides presentation-specific assessment."
+   },
+   {
+    "area": "Medical context",
+    "q": "What relevant conditions, medicines, allergies and recent changes should I know about? Could you be pregnant, if relevant?",
+    "why": "Identifies risk and prescribing limitations."
+   },
+   {
+    "area": "Communication and privacy",
+    "q": "Can you hear and understand me, who else is present, and is it safe to speak freely and receive messages?",
+    "why": "Identifies communication barriers and possible coercion."
+   },
+   {
+    "area": "Support and records",
+    "q": "Would you like an interpreter or support person, and are there records or someone you trust who could help clarify the history?",
+    "why": "Supports a reliable assessment and decision-making."
+   },
+   {
+    "area": "Attendance barriers",
+    "q": "If you need to be seen, what might prevent you attending, such as transport, cost, accessibility, caring duties or safety?",
+    "why": "Makes the disposition achievable."
+   },
+   {
+    "area": "Preferences and understanding",
+    "q": "What concerns you about an in-person assessment, and can you tell me what you understand about the plan and its urgency?",
+    "why": "Supports informed choice and teach-back."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Are you severely unwell, deteriorating rapidly or in immediate danger?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Time-critical illness or immediate danger",
+      "why": "Emergency assistance may be needed before further assessment."
+     }
+    ]
+   },
+   {
+    "q": "Does a hands-on finding need to be assessed to make a safe decision?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Physical examination required but unavailable",
+      "why": "A video impression cannot replace a necessary examination."
+     }
+    ]
+   },
+   {
+    "q": "Is a test or procedure needed within a timeframe that cannot be met remotely?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Diagnostic test or procedure required",
+      "why": "The patient needs a capable in-person service."
+     }
+    ]
+   },
+   {
+    "q": "Can you understand me and speak privately?",
+    "answers": [
+     {
+      "answer": "No",
+      "pointsTo": "Privacy, language, hearing or health-literacy barrier",
+      "why": "The history and consent may be unreliable without adjustment."
+     }
+    ]
+   },
+   {
+    "q": "Is the certificate or repeat prescription request accompanied by new symptoms or overdue monitoring?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Administrative request concealing a clinical problem",
+      "why": "A clinical assessment may be required before completing the request."
+     },
+     {
+      "answer": "No, and records are sufficient",
+      "pointsTo": "Stable administrative request",
+      "why": "Remote completion may be appropriate after identity and consent are verified."
+     }
+    ]
+   },
+   {
+    "q": "Can you attend the recommended service, and has it agreed to see you?",
+    "answers": [
+     {
+      "answer": "No",
+      "pointsTo": "Failed transfer or missed follow-up",
+      "why": "Advice alone does not ensure assessment; arrange a feasible alternative."
+     }
+    ]
+   },
+   {
+    "q": "Can identity be verified against the available records?",
+    "answers": [
+     {
+      "answer": "No",
+      "pointsTo": "Impersonation or identity fraud",
+      "why": "Unverified identity creates confidentiality and prescribing risks."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Targeted in-person physical examination",
+    "why": "Obtain a finding needed for the presenting symptom that cannot be assessed remotely.",
+    "positive": "A condition-specific abnormal finding, such as focal abdominal tenderness.",
+    "changes": "The receiving clinician determines further investigation and disposition; suspected emergency illness must not wait for a routine appointment."
+   },
+   {
+    "test": "In-person clinical observations",
+    "why": "Measure vital signs when home measurements are unavailable or unreliable and observations affect urgency.",
+    "positive": "An abnormal vital sign interpreted in context, such as low oxygen saturation in a breathless patient.",
+    "changes": "Abnormal observations may prompt emergency escalation; normal observations alone do not exclude serious illness."
+   },
+   {
+    "test": "ECG",
+    "why": "Obtain and interpret promptly when indicated by the presenting symptoms.",
+    "positive": "New ST-segment elevation in a patient with compatible acute chest pain.",
+    "changes": "Supports emergency management; do not delay emergency transfer to arrange an outpatient ECG."
+   },
+   {
+    "test": "Targeted pathology or imaging",
+    "why": "Investigate a specific clinical question when results are required for a safe decision.",
+    "positive": "A condition-specific abnormal result interpreted against the appropriate reference range and presentation.",
+    "changes": "A named clinician reviews and acts on the result; urgent transfer is not delayed while awaiting it."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Physical examination required but unavailable",
+    "features": "A finding requiring palpation, auscultation or a hands-on neurological, eye, skin or other examination would change management.",
+    "discriminator": "The required finding cannot be reliably obtained by phone or video.",
+    "tests": "Targeted in-person examination.",
+    "expected": "The required finding can be assessed; any abnormality is interpreted for the presenting concern.",
+    "management": "Explain the limitation and arrange the appropriate examination.",
+    "disposition": "Same-day or scheduled in-person review according to risk; ED if emergency features are present."
+   },
+   {
+    "tier": "common",
+    "condition": "Inadequate observations or inability to verify home measurements",
+    "features": "A needed vital sign is missing, inconsistent with the history, or measured using uncertain equipment or technique.",
+    "discriminator": "A safe decision depends on an observation that cannot be trusted remotely.",
+    "tests": "In-person clinical observations using appropriate equipment.",
+    "expected": "A reliable measurement is obtained; an abnormal result may indicate deterioration.",
+    "management": "Do not use an unverified or isolated normal reading as reassurance.",
+    "disposition": "Arrange in-person observations at a clinically appropriate urgency; call 000 for severe deterioration."
+   },
+   {
+    "tier": "common",
+    "condition": "Poor audio, image quality, connectivity or digital access",
+    "features": "Repeated dropouts, inaudible speech or inadequate image quality prevent assessment.",
+    "discriminator": "Essential information remains unavailable despite a reasonable alternative channel.",
+    "tests": "Connection and modality check.",
+    "expected": "Persistent inability to obtain the information needed for a safe decision.",
+    "management": "Use an accessible alternative channel if clinically safe; document the limitation and reconnection plan.",
+    "disposition": "Arrange in-person assessment if the problem cannot be resolved; escalate according to clinical urgency."
+   },
+   {
+    "tier": "common",
+    "condition": "Privacy, language, hearing or health-literacy barrier",
+    "features": "The patient cannot understand, hear or speak freely enough to provide a reliable history or consent.",
+    "discriminator": "The barrier persists despite checking privacy and offering accessible communication or an accredited interpreter.",
+    "tests": "Communication and privacy assessment.",
+    "expected": "The patient cannot reliably communicate or participate in the decision.",
+    "management": "Offer an interpreter and appropriate accessibility adjustments; agree on a safe contact method.",
+    "disposition": "Arrange an accessible in-person review if remote assessment remains inadequate, with urgency based on clinical risk."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Diagnostic test or procedure required",
+    "features": "A condition-specific ECG, specimen, imaging study or procedure is needed to make a safe decision.",
+    "discriminator": "The required test cannot be obtained and acted on within a safe timeframe remotely.",
+    "tests": "The investigation indicated by the clinical presentation.",
+    "expected": "A condition-specific positive or abnormal finding, if present.",
+    "management": "Arrange a service able to perform the test and name the clinician responsible for the result.",
+    "disposition": "Same-day or scheduled in-person service according to urgency; ED for suspected emergency illness."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Uncertain decision-specific capacity, delirium, intoxication or cognitive impairment",
+    "features": "Fluctuating attention, confusion or inability to understand, retain, weigh or communicate the decision may limit reliable assessment.",
+    "discriminator": "Determine capacity for the specific decision; a refusal alone does not establish incapacity.",
+    "tests": "Decision-specific capacity and mental-state assessment, with collateral history when appropriate.",
+    "expected": "Difficulty demonstrating one or more decision-making abilities, or an acute change in attention or cognition.",
+    "management": "Support communication and decision-making; assess reversible causes in person and follow applicable law if capacity is absent.",
+    "disposition": "Acute confusion or severe deterioration: emergency assessment. Otherwise arrange timely in-person review according to risk."
+   },
+   {
+    "tier": "rare",
+    "condition": "Impersonation or identity fraud",
+    "features": "Identity details conflict with the record or cannot be verified for a sensitive request.",
+    "discriminator": "Identity remains unverified after reasonable checks.",
+    "tests": "Practice identity-verification process and record check.",
+    "expected": "Unresolved mismatch or inability to verify identity.",
+    "management": "Avoid disclosing records or issuing a prescription until identity is verified; follow practice security procedures.",
+    "disposition": "Arrange a secure verification pathway; do not withhold emergency advice while verification is pursued."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Time-critical illness or immediate danger",
+    "features": "Collapse, severe breathlessness, new severe chest pain, suspected stroke, severe bleeding or immediate danger of harm.",
+    "discriminator": "The history suggests an emergency or serious deterioration that cannot safely wait.",
+    "tests": "Emergency clinical assessment; do not delay transfer for outpatient testing.",
+    "expected": "An emergency finding may be identified by the receiving service; it cannot be excluded by a limited call.",
+    "management": "Confirm location, advise calling 000, arrange assistance if needed and practicable, and hand over.",
+    "disposition": "Emergency ambulance or ED; do not drive when ambulance transport is indicated."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Failed transfer, missed follow-up or unreviewed result",
+    "features": "The receiving service cannot accept the patient, attendance is not achieved, or no clinician is assigned to a pending result.",
+    "discriminator": "There is no confirmed pathway from advice or testing to clinical action.",
+    "tests": "Referral, attendance and result-tracking check.",
+    "expected": "An unconfirmed appointment, missed attendance or outstanding result without an accountable reviewer.",
+    "management": "Contact the patient and receiving service, arrange an alternative, assign result responsibility and document attempts.",
+    "disposition": "Reassess urgency immediately if the plan fails; same-day alternative or ED when clinically indicated."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Apparently reassuring video appearance",
+    "features": "The patient appears comfortable despite a concerning history or trajectory.",
+    "discriminator": "Visual appearance does not provide the examination or testing needed to assess the reported concern.",
+    "tests": "Symptom-directed in-person examination and tests when indicated.",
+    "expected": "A clinically important abnormality may be found despite reassuring video appearance.",
+    "management": "Base the decision on the history, risk and required assessment, not appearance alone.",
+    "disposition": "Arrange in-person assessment at the urgency dictated by the symptoms; emergency escalation for red flags."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Administrative request concealing a clinical problem",
+    "features": "A certificate or repeat prescription request reveals new symptoms, adverse effects or overdue monitoring.",
+    "discriminator": "The request requires a new clinical decision rather than verification of sufficient existing information.",
+    "tests": "Targeted clinical assessment and condition-specific monitoring if indicated.",
+    "expected": "New symptoms, an adverse effect or an abnormal monitoring result relevant to the request.",
+    "management": "Assess the underlying issue before deciding whether the certificate or prescription is safe.",
+    "disposition": "Arrange in-person review when required; timing depends on the clinical concern."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Technical difficulty concealing lack of privacy or coercion",
+    "features": "The patient gives limited answers, changes their account when another person is present, or cannot safely receive messages.",
+    "discriminator": "A private safety check reveals that speaking freely or contacting the patient may be unsafe.",
+    "tests": "Private, sensitive safety assessment when safe.",
+    "expected": "Disclosure or indications that another person is controlling communication.",
+    "management": "Agree on a safe contact plan; do not send sensitive information to a shared device without permission.",
+    "disposition": "Immediate danger: call 000 if safe and practicable. Otherwise arrange appropriate confidential support and follow-up."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe breathing difficulty, new severe chest pain, suspected stroke, severe bleeding or immediate danger. Do not drive yourself when ambulance transport is needed.",
+    "If outside Australia, use the local emergency number."
+   ],
+   "amber": [
+    "Attend the agreed same-day assessment. If it cannot occur, contact the GP immediately for an alternative; escalate to emergency care if severe or rapidly worsening.",
+    "Contact the practice or after-hours service within 24 hours for non-emergency worsening, inability to attend or failure to receive the agreed appointment."
+   ],
+   "green": [
+    "For a scheduled assessment or result, agree on a date and contact the practice that day if it has not occurred.",
+    "Keep the phone available and use the agreed safe contact method; repeat back the destination, timeframe and warning signs."
+   ]
+  },
+  "pearls": [
+   "A technically successful call is not necessarily a clinically adequate assessment.",
+   "A stable administrative request may be completed remotely when identity, consent and verified information are sufficient.",
+   "For a major platform outage or cybersecurity incident, use a safe alternative channel and follow practice incident procedures; preserve urgent care access.",
+   "For cross-border care, confirm applicable jurisdiction and a receiving service at the patient's current location.",
+   "Confirm acceptance and the expected timeframe for referral; assign a named clinician or team to review results and missed follow-up.",
+   "Check current Medical Board of Australia telehealth guidelines, RACGP telehealth guidance and Services Australia MBS requirements; billing must not override safety."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Physical examination required but unavailable, Time-critical illness or immediate danger",
+    "clue": "Feeding, hydration, breathing or appearance may be difficult to assess remotely; arrange prompt in-person assessment, or 000 if severely unwell."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Uncertain decision-specific capacity, delirium, intoxication or cognitive impairment",
+    "clue": "New confusion or an acute functional change requires urgent assessment; obtain collateral history when appropriate."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Failed transfer, missed follow-up or unreviewed result",
+    "clue": "Confirm the nearest capable service, transport and retrieval options before ending the call."
+   }
+  ]
+ }
 }

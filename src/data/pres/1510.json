@@ -545,6 +545,22 @@
   {
    "group": "Remote living and seasonal access",
    "advice": "Plan for road closures, limited refrigeration, medicine stock shortages, telehealth access, and emergency evacuation pathways."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Arrange handover of feeding, growth, immunisations and any outstanding newborn screening or follow-up to the receiving service. Confirm that caregivers know how to access urgent care for fever, poor feeding or breathing difficulty."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter when discussing the plan and consent for handover, and provide written information in the patient’s preferred language where available. Check for interrupted treatment or missing records and agree on how follow-up will be arranged on Country."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Document communication and accessibility needs, equipment, supports and emergency backup arrangements, with the person’s consent. Coordinate the handover with disability providers and carers nominated by the person, including arrangements for repairs and supplies on Country."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask what name and pronouns to use in the handover and who may receive information, without disclosing gender identity or sexuality without consent. If relevant, plan continuity of gender-affirming care, medicines and other ongoing treatment with an inclusive receiving service."
   }
  ],
  "homeRemedies": [
@@ -790,5 +806,391 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Pregnancy or postpartum continuity planning",
+   "clue": "Confirm maternity follow-up and medicine safety; bleeding, severe headache or reduced fetal movements need urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Cognitive impairment affecting self-management",
+   "clue": "Ask how medicines and appointments are managed and assess new confusion urgently.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Need for renal dialysis continuity, Chronic disease monitoring gap",
+   "clue": "Confirm the receiving unit, transport, monitoring and backup arrangements before travel.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When and where are you travelling, and which clinic would you like to use on Country?",
+    "answers": [
+     {
+      "answer": "Leaving soon without a receiving service",
+      "pointsTo": "Continuity-of-care gap",
+      "why": "A named service and appointment should be confirmed before departure."
+     }
+    ]
+   },
+   {
+    "q": "Have you recently left hospital or had medicines changed?",
+    "answers": [
+     {
+      "answer": "Yes, or I am unsure what to take",
+      "pointsTo": "Post-discharge transition with need for medication reconciliation",
+      "why": "Discharge instructions and medicines taken may differ."
+     }
+    ]
+   },
+   {
+    "q": "Do you depend on dialysis or another scheduled treatment?",
+    "answers": [
+     {
+      "answer": "Dialysis is due during or soon after travel",
+      "pointsTo": "Need for renal dialysis continuity",
+      "why": "A missed session can be life-threatening."
+     }
+    ]
+   },
+   {
+    "q": "Could you be pregnant, or have you recently given birth?",
+    "answers": [
+     {
+      "answer": "Yes, with bleeding, severe headache or reduced fetal movements",
+      "pointsTo": "Pregnancy or postpartum continuity planning",
+      "why": "These symptoms need urgent obstetric assessment."
+     }
+    ]
+   },
+   {
+    "q": "Are you feeling unsafe, or having thoughts of harming yourself?",
+    "answers": [
+     {
+      "answer": "Intent or a plan to harm myself",
+      "pointsTo": "Immediate mental health crisis",
+      "why": "Immediate safety support and emergency assessment are needed."
+     }
+    ]
+   },
+   {
+    "q": "Are any medicines or monitoring supplies likely to run out before your next appointment?",
+    "answers": [
+     {
+      "answer": "Insulin, warfarin or another essential medicine may run out",
+      "pointsTo": "Medication interruption risk",
+      "why": "The medicine, supply and monitoring plan need urgent reconciliation."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Travel",
+    "q": "When are you leaving, where are you going, how will you travel, and how long do you expect to stay?",
+    "why": "Establishes time to organise care and likely access during travel."
+   },
+   {
+    "area": "Receiving care",
+    "q": "Which clinic or ACCHS would you prefer to use, and do they know you are coming? Who would you like involved in planning?",
+    "why": "Identifies the receiving team and supports patient choice."
+   },
+   {
+    "area": "Recent changes",
+    "q": "Have you recently been in hospital or ED, had a procedure, or received a new diagnosis or medicine change?",
+    "why": "Finds unresolved discharge tasks and treatment changes."
+   },
+   {
+    "area": "Current health",
+    "q": "Which conditions are bothering you now? Have symptoms worsened, or have you had chest pain, breathlessness, fever, confusion or bleeding?",
+    "why": "Identifies problems needing assessment before travel."
+   },
+   {
+    "area": "Medicines",
+    "q": "Can we look at everything you actually take, including injections, inhalers, creams, supplements and bush medicines? Do you have any allergies or troublesome effects?",
+    "why": "Supports reconciliation and detects discrepancies or adverse effects."
+   },
+   {
+    "area": "Supply",
+    "q": "How much of each medicine, including insulin or anticoagulants if used, do you have left? Do you have scripts, devices and a way to store them safely?",
+    "why": "Identifies interruption, equipment and cold-chain risks."
+   },
+   {
+    "area": "Monitoring",
+    "q": "Are blood tests, scans, screening, specialist appointments or results still outstanding? Who normally tells you the results?",
+    "why": "Assigns responsibility for pending results and recalls."
+   },
+   {
+    "area": "Treatment dependencies",
+    "q": "Do you need dialysis, oxygen, wound care, injections or other scheduled treatment, and are these arranged at your destination?",
+    "why": "Prevents gaps in time-critical treatment."
+   },
+   {
+    "area": "Pregnancy and postpartum",
+    "q": "Could you be pregnant or have you recently given birth? If relevant, have you had bleeding, abdominal pain, severe headache or reduced fetal movements?",
+    "why": "Identifies urgent obstetric concerns and continuity needs."
+   },
+   {
+    "area": "Social and emotional wellbeing",
+    "q": "How have you been feeling, sleeping and coping? Have you felt unsafe, heard or seen things others do not, or had thoughts of harming yourself?",
+    "why": "Identifies relapse and immediate safety needs."
+   },
+   {
+    "area": "Alcohol and other drugs",
+    "q": "What alcohol or other drugs do you use, and what happens if you cannot access them during travel? Have you had withdrawal or seizures before?",
+    "why": "Assesses withdrawal risk and need for supervised care."
+   },
+   {
+    "area": "Safety",
+    "q": "Is anyone making you feel unsafe or controlling your medicines, money or travel? Is there a safe way for us to contact you?",
+    "why": "Allows private safeguarding planning without assuming risk."
+   },
+   {
+    "area": "Practical access",
+    "q": "Will transport, cost, food, housing, refrigeration, road closures or phone reception make it hard to get care or take medicines?",
+    "why": "Identifies practical barriers and backup arrangements."
+   },
+   {
+    "area": "Communication and consent",
+    "q": "What language and communication method work best for you? Would you like an interpreter or health worker, and who may receive your health information?",
+    "why": "Supports informed consent and a culturally safe handover."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Medicines reconciliation against patient-held medicines, dispensing records and discharge summary",
+    "why": "Identify discrepancies and supply gaps before transfer.",
+    "positive": "A medicine, dose or supply differs between sources.",
+    "changes": "Clarify with the prescriber, update the list and arrange supply and monitoring."
+   },
+   {
+    "test": "Renal function, electrolytes and urine albumin-to-creatinine ratio when due or clinically indicated",
+    "why": "Assess kidney disease and safety of relevant medicines.",
+    "positive": "Reduced eGFR, abnormal potassium or elevated urine albumin-to-creatinine ratio.",
+    "changes": "Review treatment and arrange timely repeat testing or renal advice."
+   },
+   {
+    "test": "INR if taking warfarin",
+    "why": "Check anticoagulation control when due, after a relevant change or if bleeding is suspected.",
+    "positive": "INR outside the individual's documented target.",
+    "changes": "Seek dosing advice and arrange the next INR through a named service; urgent assessment if bleeding."
+   },
+   {
+    "test": "Blood glucose and blood ketones if type 1 diabetes and unwell or insulin interrupted",
+    "why": "Identify possible diabetic ketoacidosis.",
+    "positive": "Elevated glucose and ketones, particularly with vomiting or rapid breathing.",
+    "changes": "Arrange emergency assessment; do not delay transfer for further testing."
+   },
+   {
+    "test": "Pregnancy test when pregnancy status is relevant and uncertain",
+    "why": "Guide medicine review and determine the need for antenatal care.",
+    "positive": "Positive urine or serum pregnancy test.",
+    "changes": "Arrange antenatal care and review medicine safety; urgent assessment for pain or bleeding."
+   },
+   {
+    "test": "Blood cultures and lactate when sepsis is suspected and feasible without delaying transfer",
+    "why": "Help identify infection and assess severity.",
+    "positive": "Growth of a pathogen in blood cultures or elevated lactate.",
+    "changes": "Emergency treatment and transfer; use culture results to guide antibiotics."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Routine relocation with stable chronic disease",
+    "features": "Known condition without recent deterioration; ongoing treatment and planned relocation.",
+    "discriminator": "The patient's usual regimen and receiving service can be confirmed.",
+    "tests": "Clinical assessment; disease-specific monitoring only when due or indicated.",
+    "expected": "Findings remain consistent with the person's documented baseline.",
+    "management": "Continue individually prescribed medicines; provide a reconciled list, adequate supply and agreed handover.",
+    "disposition": "Book receiving GP or ACCHS review before departure, with timing based on the condition and existing recall."
+   },
+   {
+    "tier": "common",
+    "condition": "Post-discharge transition with need for medication reconciliation",
+    "features": "Recent admission, procedure or treatment change, with outstanding discharge tasks.",
+    "discriminator": "Hospital changes can be compared with medicines actually being taken.",
+    "tests": "Compare discharge summary, patient-held medicines and dispensing records.",
+    "expected": "Changed, stopped or newly prescribed medicines and pending follow-up are identified.",
+    "management": "Resolve discrepancies with the hospital or prescriber; document the final regimen and pending results.",
+    "disposition": "Arrange GP review before travel where possible, and confirm the receiving service and discharge-directed follow-up."
+   },
+   {
+    "tier": "common",
+    "condition": "Pregnancy or postpartum continuity planning",
+    "features": "Pregnancy or recent birth with antenatal or postnatal appointments and treatment to transfer.",
+    "discriminator": "Gestation or time since birth determines the next care milestone.",
+    "tests": "Pregnancy test if status is uncertain; blood pressure and pregnancy-specific tests as indicated.",
+    "expected": "Positive pregnancy test if pregnant; monitoring findings interpreted against the antenatal or postnatal record.",
+    "management": "Review prescribed medicines for pregnancy or breastfeeding safety; transfer the maternity record and agree on the next appointment.",
+    "disposition": "Book maternity or shared-care review before departure or at the destination; urgent obstetric assessment for bleeding, pain, severe headache or reduced fetal movements."
+   },
+   {
+    "tier": "common",
+    "condition": "Chronic disease monitoring gap",
+    "features": "Known chronic disease with a missed test, review or recall.",
+    "discriminator": "A documented overdue test or unreviewed result identifies the specific gap.",
+    "tests": "Review recall and results records; order disease-specific monitoring if due.",
+    "expected": "An overdue investigation or result requiring review is identified.",
+    "management": "Agree who will order, receive and act on each result; continue the prescribed regimen pending review.",
+    "disposition": "Arrange GP review by the clinically required monitoring date and notify the receiving service."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Need for renal dialysis continuity",
+    "features": "Established dialysis with a session due during or after travel.",
+    "discriminator": "A confirmed dialysis schedule and transport are essential before departure.",
+    "tests": "Confirm dialysis prescription, last session and receiving unit booking; electrolytes if clinically indicated.",
+    "expected": "Dialysis dependency and next session are confirmed; potassium may be elevated if treatment is missed.",
+    "management": "Coordinate the dialysis prescription, access care, medicines, transport and contingency plan with the renal team.",
+    "disposition": "Contact the renal unit before travel and confirm the next session; ED for severe breathlessness, chest pain or acute deterioration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Substance withdrawal risk during travel or relocation",
+    "features": "Regular substance use with anticipated interruption; previous withdrawal, seizures or severe symptoms increase concern.",
+    "discriminator": "Symptoms emerge when the relevant substance is reduced or unavailable.",
+    "tests": "Clinical diagnosis – no routine investigations required; glucose and electrolytes may be indicated if acutely unwell.",
+    "expected": "Withdrawal features appropriate to the substance, such as tremor and autonomic symptoms after alcohol reduction.",
+    "management": "Arrange an individualised, supervised withdrawal plan and continuity of established treatment; do not abruptly interrupt prescribed dependence treatment.",
+    "disposition": "Same-day alcohol and other drug or GP assessment if withdrawal is likely; ED for seizures, confusion or severe withdrawal."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Cognitive impairment affecting self-management",
+    "features": "Difficulty remembering appointments, medicines or recent instructions, with functional impact.",
+    "discriminator": "The person cannot reliably explain or demonstrate their usual medicine routine.",
+    "tests": "Cognitive and functional assessment with consent and collateral history when appropriate; targeted tests for reversible causes.",
+    "expected": "Impairment on assessment or a discrepancy between the prescribed and actual routine.",
+    "management": "Simplify the regimen where safe and arrange patient-approved support, accessible instructions and medicine packing.",
+    "disposition": "GP review before departure if safe self-management is uncertain; urgent assessment for new confusion."
+   },
+   {
+    "tier": "rare",
+    "condition": "High-risk anticoagulation problem",
+    "features": "Warfarin use with bleeding, missed doses, a medicine interaction or no accessible INR monitoring.",
+    "discriminator": "The indication, prescribed dose, INR target and last INR establish the specific risk.",
+    "tests": "INR for warfarin; full blood count if bleeding is suspected.",
+    "expected": "INR outside the individual's target or haemoglobin reduced with significant bleeding.",
+    "management": "Continue warfarin only according to the current documented individual plan; obtain urgent dosing advice for an abnormal INR.",
+    "disposition": "Same-day clinical advice for an abnormal INR or supply interruption; ED for major bleeding."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Unrecognised serious infection or sepsis",
+    "features": "Suspected infection with confusion, hypotension, rapid breathing or marked deterioration.",
+    "discriminator": "Systemic illness or organ dysfunction accompanying a suspected infection requires emergency care.",
+    "tests": "Vital signs, lactate and blood cultures if feasible without delaying transfer.",
+    "expected": "Abnormal observations or elevated lactate; blood cultures may identify a pathogen.",
+    "management": "Arrange emergency transfer and initiate local sepsis treatment protocol, including timely antibiotics as directed.",
+    "disposition": "Call 000 or use the local emergency retrieval pathway immediately."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Type 1 diabetes with DKA risk",
+    "features": "Type 1 diabetes with interrupted insulin, vomiting, abdominal pain, thirst or rapid breathing.",
+    "discriminator": "Elevated blood ketones during illness or insulin interruption indicate urgent risk.",
+    "tests": "Capillary glucose and blood ketones; venous blood gas and electrolytes in emergency care.",
+    "expected": "Elevated ketones with metabolic acidosis in established DKA.",
+    "management": "Do not stop prescribed basal insulin; arrange emergency assessment and DKA treatment under the local protocol.",
+    "disposition": "ED immediately; call 000 for significant illness, altered consciousness or inability to travel safely."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute psychosis or severe relapse of major mental illness",
+    "features": "New or worsening hallucinations, delusions, severe agitation or inability to maintain safety.",
+    "discriminator": "Change from the person's usual mental state with impaired judgement or immediate risk.",
+    "tests": "Clinical mental state and safety assessment; glucose and other tests guided by possible medical or substance causes.",
+    "expected": "Psychotic symptoms or a substantial change from baseline identified on assessment.",
+    "management": "Remain with the person, use calm de-escalation and involve their nominated support and crisis team where safe.",
+    "disposition": "Immediate emergency mental health assessment; call 000 for imminent danger or inability to ensure safety."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Discharge medication list error",
+    "features": "A refill or apparently routine discharge review reveals conflicting medicine instructions.",
+    "discriminator": "The discharge list differs from the medicines the person is taking or the intended hospital plan.",
+    "tests": "Compare the discharge summary with patient-held medicines and confirm discrepancies with the treating team.",
+    "expected": "An unintended omission, duplication or incorrect dose is identified.",
+    "management": "Clarify the intended medicine and individual dose with the prescriber; issue a corrected list and prescriptions if needed.",
+    "disposition": "Resolve high-risk discrepancies the same day and send the corrected list to the receiving GP or ACCHS."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "warfarin",
+    "dose": "Individualised to indication and INR target",
+    "route": "oral",
+    "frequency": "as prescribed",
+    "duration": "according to the documented treatment plan",
+    "adverse": "Bleeding",
+    "contraindications": "Active major bleeding; pregnancy requires specialist assessment.",
+    "monitoring": "INR, bleeding, interactions and a confirmed destination testing plan.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "insulin glargine",
+    "dose": "Individualised to the established regimen",
+    "route": "subcutaneous",
+    "frequency": "as prescribed",
+    "duration": "ongoing when indicated",
+    "adverse": "Hypoglycaemia",
+    "contraindications": "Do not administer during hypoglycaemia; review dosing with the treating team if intake or clinical status changes.",
+    "monitoring": "Glucose, hypoglycaemia, supply and storage; provide an individual sick-day plan.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for chest pain, severe breathlessness, collapse, stroke symptoms, seizure or major bleeding.",
+    "Call 000 or the local emergency retrieval service for suspected sepsis, severe withdrawal, or an immediate risk of self-harm or violence.",
+    "Seek emergency assessment for vomiting or rapid breathing with type 1 diabetes and raised ketones or interrupted insulin.",
+    "Seek urgent obstetric assessment for pregnancy or postpartum bleeding, severe pain, severe headache or reduced fetal movements."
+   ],
+   "amber": [
+    "Contact a GP or relevant treatment team the same day if essential medicines may run out, a dialysis session cannot be confirmed, or a high-risk medicine list is unclear.",
+    "Seek prompt review for worsening symptoms, a concerning medicine effect, an abnormal result or new confusion.",
+    "If the receiving clinic has not confirmed the handover or appointment, contact the sending clinic before travel."
+   ],
+   "green": [
+    "Keep the agreed medicine list, scripts, appointments and emergency contacts accessible during travel.",
+    "Use the agreed follow-up plan and contact the receiving service if travel dates or access change."
+   ]
+  },
+  "pearls": [
+   "Ask where the person wants care and whom they want involved; offer an Aboriginal and Torres Strait Islander Health Worker or Practitioner and an interpreter.",
+   "With consent, send a concise summary securely to the named receiving service and give the person a copy.",
+   "Name the clinician responsible for each pending result and confirm how the person will be contacted.",
+   "Confirm medicine stock, refrigeration, transport, phone access and an emergency backup rather than assuming they are available.",
+   "Do not start unrelated medicines simply because the person is travelling."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Pregnancy or postpartum continuity planning",
+    "clue": "Confirm maternity follow-up and medicine safety; bleeding, severe headache or reduced fetal movements need urgent assessment."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Cognitive impairment affecting self-management",
+    "clue": "Ask how medicines and appointments are managed and assess new confusion urgently."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Need for renal dialysis continuity, Chronic disease monitoring gap",
+    "clue": "Confirm the receiving unit, transport, monitoring and backup arrangements before travel."
+   }
+  ]
  }
 }

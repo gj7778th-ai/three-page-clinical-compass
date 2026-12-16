@@ -11,8 +11,9 @@ function Refund() {
       <Link to="/subscribe" className="text-sm underline">← Subscribe</Link>
       <h1 className="mt-4 font-display text-4xl font-bold text-navy">Refund policy</h1>
       <div className="mt-6 space-y-4 text-base">
-        <p>You may cancel your GP Atlas subscription and ask for a refund at any time.</p>
-        <p><b>Administrative fee:</b> every refund has a 10% administrative fee deducted from the amount paid. For example, on a $200 subscription the refund is $180.</p>
+        <p>Your subscription becomes active as soon as your account is created and payment is made, and your invoice is emailed to you straight away.</p>
+        <p><b>Within 7 days:</b> you may cancel and ask for a refund within the first 7 days after payment. A 5% administrative fee is deducted from the amount paid. For example, on a $200 subscription the refund is $190.</p>
+        <p><b>After 7 days:</b> no refund is given. You can still cancel so the subscription does not renew; access continues until the end of the paid year.</p>
         <p><b>How to ask:</b> sign in to <Link to="/account" className="underline">My account</Link> and contact us through the feedback form, giving the email address you subscribed with.</p>
         <p><b>Timing:</b> approved refunds go back to the card you paid with. Your bank may take 5–10 business days to show it.</p>
         <p><b>Access:</b> when a refund is processed, access to subscriber content ends.</p>

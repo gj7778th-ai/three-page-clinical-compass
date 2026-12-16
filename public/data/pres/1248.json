@@ -347,6 +347,24 @@
    "variant": "64-year-old with metastatic colorectal cancer on active palliative chemotherapy with severe cancer-related fatigue",
    "clues": "Navigating medical oncology, radiation oncology, palliative care, stoma therapy, and general practice concurrently.",
    "managementApproach": "Integrate community palliative care service early; establish clear emergency symptom plan; hold GPMP review (MBS 732) aligning oncology treatment toxicities with primary palliative goals."
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Frail Older Adult Syndrome with Emerging Dependency, Neurodegenerative Condition with Executive Dysfunction, Subdural Haematoma following Unwitnessed Minor Fall, Hypoactive Delirium",
+   "clue": "Ask about baseline function, falls and acute change; new inattention or neurological change needs urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Transition of Care from Paediatric to Adult Specialist Services",
+   "clue": "Confirm the receiving adult team, transfer date and responsibility for prescriptions and results; discuss confidentiality.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural or remote",
+   "ddx": "Rural or Remote Geographically Isolated Patient with Fragmented Telehealth and Outreach Care",
+   "clue": "Identify a local clinician for examination and results, and agree on transport and emergency escalation.",
+   "kind": "age-sex"
   }
  ],
  "drugs": [
@@ -440,6 +458,34 @@
   {
    "group": "Aboriginal and Torres Strait Islander Peoples",
    "advice": "Utilise annual Indigenous Health Assessment (MBS Item 715) with access to the Closing the Gap (CTG) PBS co-payment program and PIP Indigenous Health Incentive. Partner with Aboriginal Community Controlled Health Services (ACCHS)."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Coordinate a shared care plan with parents or guardians, maternity and child health services, and relevant paediatric specialists or allied health providers. Clarify who will follow up feeding, growth, developmental concerns and any abnormal newborn screening results."
+  },
+  {
+   "group": "Children",
+   "advice": "Agree with the child and their parent or guardian on care goals and who will coordinate reviews, referrals and test results. With appropriate consent, share relevant plans with school or early childhood services."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Discuss confidentiality and assess the young person's capacity to consent before sharing information with parents or other providers. Plan the transition from paediatric to adult services early, including clear referral and follow-up responsibilities."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Coordinate with the maternity care team and relevant specialists so that investigation and treatment plans account for pregnancy or breastfeeding. Agree who will review medicines, communicate results and arrange postpartum follow-up."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter for care planning and consent rather than relying on family members, and record the preferred language for future appointments. With consent, help patients navigate referrals, available services and transfer of relevant health information."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Coordinate telehealth, local allied health and outreach specialist appointments where available, and discuss travel costs and assistance. Provide a shared plan that identifies the local follow-up clinician and what to do if urgent care is needed."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask about the patient's preferred name, pronouns and who they want involved in care, without assuming family relationships or support needs. Obtain consent before sharing information about sexual orientation, gender identity or relevant care between providers."
   }
  ],
  "patientEducation": [
@@ -690,5 +736,357 @@
    "ask": "Have your health conditions or medications caused any sexual problems, and are you using medications like sildenafil or tadalafil?",
    "why": "Severe life-threatening hypotension occurs if phosphodiesterase-5 (PDE5) inhibitors are combined with nitrates for angina."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Who is involved in your care, and who do you understand is coordinating it?",
+    "answers": [
+     {
+      "answer": "Several clinicians are involved, but nobody is clearly coordinating the plan.",
+      "pointsTo": "Multimorbidity with Iatrogenic Polypharmacy",
+      "why": "Independent prescribing and unclear responsibilities increase the risk of omissions and conflicting advice."
+     }
+    ]
+   },
+   {
+    "q": "What changed after your last hospital discharge?",
+    "answers": [
+     {
+      "answer": "I am unsure which medicines to take or who is arranging follow-up.",
+      "pointsTo": "Post-Hospital Discharge Care Disconnection",
+      "why": "The discharge plan needs reconciliation with the patient and hospital team."
+     }
+    ]
+   },
+   {
+    "q": "Is there anything new that makes it unsafe to wait for a routine planning appointment?",
+    "answers": [
+     {
+      "answer": "New severe breathlessness or chest pain.",
+      "pointsTo": "Acute Decompensated Heart Failure",
+      "why": "Acute cardiorespiratory deterioration requires emergency assessment."
+     },
+     {
+      "answer": "New confusion after a fall.",
+      "pointsTo": "Subdural Haematoma following Unwitnessed Minor Fall",
+      "why": "Intracranial bleeding requires urgent assessment."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request and priorities",
+    "q": "What is hardest to coordinate, and what would you most like us to help you achieve?",
+    "why": "Sets a patient-directed agenda."
+   },
+   {
+    "area": "Care team",
+    "q": "Which GP, specialists, allied health practitioners, nurses and community services are involved, and who is your main contact?",
+    "why": "Identifies the team and coordination gaps."
+   },
+   {
+    "area": "Communication",
+    "q": "Have different clinicians given you conflicting advice, and are any letters or results missing?",
+    "why": "Identifies decisions requiring direct clinician-to-clinician clarification."
+   },
+   {
+    "area": "Hospital transitions",
+    "q": "Have you recently attended hospital, and do you know what changed, which results are pending and who will arrange follow-up?",
+    "why": "Finds discharge omissions and outstanding responsibilities."
+   },
+   {
+    "area": "Medicines",
+    "q": "Can you show me everything you actually take, including inhalers, injections, patches, non-prescription products and supplements?",
+    "why": "Allows reconciliation against prescriptions and discharge advice."
+   },
+   {
+    "area": "Medicine changes and symptoms",
+    "q": "Since any medicine was started or changed, have you had dizziness, falls, confusion, reduced urine or other new symptoms?",
+    "why": "Links possible adverse effects to the timing of changes."
+   },
+   {
+    "area": "Immediate safety",
+    "q": "Have you had new chest pain, severe breathlessness, sudden weakness, acute confusion or a recent head injury?",
+    "why": "Identifies problems needing urgent assessment rather than routine coordination."
+   },
+   {
+    "area": "Function",
+    "q": "How are you managing washing, dressing, meals, shopping, transport and taking medicines compared with a few months ago?",
+    "why": "Identifies functional change and unmet support needs."
+   },
+   {
+    "area": "Appointments and access",
+    "q": "Have cost, transport, distance, waiting lists, disability access or difficulty using telehealth caused missed care?",
+    "why": "Finds practical barriers to the agreed plan."
+   },
+   {
+    "area": "Understanding and preferences",
+    "q": "What have you been told about your conditions and treatment choices, and would an interpreter or different format help?",
+    "why": "Supports informed, accessible decision-making."
+   },
+   {
+    "area": "Support and consent",
+    "q": "Who helps you day to day, how are they coping, and whom would you like involved in discussions and information sharing?",
+    "why": "Identifies carer strain and respects consent."
+   },
+   {
+    "area": "Goals and future planning",
+    "q": "Which activities matter most to you, and have you discussed your preferences for future treatment or advance care planning?",
+    "why": "Aligns treatment and escalation with the person's goals."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Medicines reconciliation and, when indicated, Home Medicines Review",
+    "why": "Compare actual use with GP, specialist and discharge records.",
+    "positive": "Duplicate therapy, an unintended omission or a clinically significant interaction is identified.",
+    "changes": "Clarify intent with the prescriber, agree on changes and provide one current medicines list; urgent toxicity needs immediate clinical assessment, not a delayed review."
+   },
+   {
+    "test": "UEC, creatinine and eGFR when renal disease, dehydration or relevant medicine changes are present",
+    "why": "Detect renal deterioration or electrolyte disturbance.",
+    "positive": "Creatinine rises from baseline or potassium is abnormal.",
+    "changes": "Assess urgency and reversible causes, reconcile medicines and arrange repeat testing or emergency assessment according to severity."
+   },
+   {
+    "test": "Full blood count and iron studies when anaemia is clinically suspected",
+    "why": "Investigate fatigue or functional decline when indicated.",
+    "positive": "Low haemoglobin with iron studies consistent with deficiency.",
+    "changes": "Investigate and treat the cause; do not assume all low iron indices require intravenous treatment."
+   },
+   {
+    "test": "HbA1c in a person with diabetes when due or when treatment reassessment is needed",
+    "why": "Assess longer-term glycaemia alongside the individual's goals and hypoglycaemia risk.",
+    "positive": "HbA1c is outside the agreed individual target.",
+    "changes": "Review glucose readings, hypoglycaemia and treatment burden before adjusting therapy."
+   },
+   {
+    "test": "Targeted cognitive assessment after history and examination when persistent cognitive change is suspected",
+    "why": "Characterise impairment affecting care navigation.",
+    "positive": "Deficits are found in domains relevant to daily function.",
+    "changes": "Assess function and reversible contributors, involve the person and nominated supports, and consider memory service referral; a score alone does not diagnose dementia."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Multimorbidity with Iatrogenic Polypharmacy",
+    "features": "Multiple prescribers, duplicate medicines or symptoms beginning after a prescription change.",
+    "discriminator": "The actual regimen differs from the intended regimen or includes a plausible interaction.",
+    "tests": "Medicines reconciliation; UEC and creatinine if renal toxicity is suspected.",
+    "expected": "Duplicate or interacting prescriptions; renal tests may show a creatinine rise or electrolyte disturbance.",
+    "management": "Clarify each indication and prescriber; agree on a staged deprescribing plan and consider a Home Medicines Review. Do not abruptly stop medicines that require tapering.",
+    "disposition": "GP review within 1–2 weeks after changes, sooner for symptoms; ED for severe toxicity."
+   },
+   {
+    "tier": "common",
+    "condition": "Post-Hospital Discharge Care Disconnection",
+    "features": "Unclear medicine changes, pending results or missed appointments after discharge.",
+    "discriminator": "The patient’s current plan differs from the verified discharge plan.",
+    "tests": "Compare discharge summary, hospital pharmacy records and medicines actually taken.",
+    "expected": "An unexplained discrepancy, outstanding result or unassigned follow-up is identified.",
+    "management": "Contact the hospital team to clarify changes; assign responsibility for results and appointments. Do not automatically restart or stop medicines.",
+    "disposition": "GP review within 7 days of discharge or sooner if unstable."
+   },
+   {
+    "tier": "common",
+    "condition": "Frail Older Adult Syndrome with Emerging Dependency",
+    "features": "Reduced mobility, weight loss, falls or increasing help with daily activities.",
+    "discriminator": "Function has declined and current home supports no longer meet needs.",
+    "tests": "Functional assessment, gait assessment and medication review.",
+    "expected": "Difficulty with transfers, walking or activities of daily living compared with prior function.",
+    "management": "Agree on falls prevention, nutrition, exercise and home support with the patient; arrange occupational therapy and physiotherapy as appropriate.",
+    "disposition": "GP review within 2–4 weeks; geriatric assessment for complex or progressive decline."
+   },
+   {
+    "tier": "common",
+    "condition": "Cardiorenal-Metabolic Syndrome",
+    "features": "Coexisting heart failure, chronic kidney disease and diabetes with competing treatment and monitoring needs.",
+    "discriminator": "Conflicting fluid or medicine advice in the context of documented cardiac and renal disease.",
+    "tests": "UEC, creatinine, eGFR and HbA1c when due; urine albumin-to-creatinine ratio when indicated.",
+    "expected": "Reduced eGFR, albuminuria or glycaemia outside the individual target may be present.",
+    "management": "Agree on individual targets and monitoring with relevant specialists. For an eligible adult, dapagliflozin 10 mg orally once daily may be appropriate after checking indication, renal function and sick-day precautions.",
+    "disposition": "GP review within 2–4 weeks after a stable plan change; earlier if unwell. Coordinate cardiology and nephrology review as indicated."
+   },
+   {
+    "tier": "common",
+    "condition": "Chronic Disabling Musculoskeletal/Spinal Pathology",
+    "features": "Persistent regional pain limiting walking, work, sleep or daily tasks.",
+    "discriminator": "Pain and functional limitations are reproducible with the affected movement or activity.",
+    "tests": "Clinical assessment; no routine imaging for stable nonspecific pain without red flags.",
+    "expected": "Condition-specific movement restriction or tenderness; imaging, if indicated, may show a corresponding structural lesion.",
+    "management": "Agree on graded activity and rehabilitation goals; consider paracetamol 1 g orally up to four times daily as needed in an appropriate adult, with a lower maximum where clinically indicated.",
+    "disposition": "GP review in 2–4 weeks; refer to physiotherapy or a multidisciplinary pain service if function remains limited."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Neurodegenerative Condition with Executive Dysfunction",
+    "features": "Progressive difficulty organising medicines, appointments and finances.",
+    "discriminator": "A reliable informant describes persistent decline from previous function rather than an isolated missed appointment.",
+    "tests": "Cognitive and functional assessment; targeted blood tests for reversible contributors.",
+    "expected": "Persistent cognitive deficits affecting daily function; targeted tests may identify a contributing abnormality.",
+    "management": "Simplify the care plan, assess decision-making capacity for specific decisions and involve nominated supports with appropriate consent.",
+    "disposition": "GP review within 2–4 weeks; refer to a geriatrician, neurologist or memory service for diagnostic uncertainty or progression."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Carer Fatigue and Secondary Dyadic Collapse",
+    "features": "The main carer is exhausted and struggling with medicines, transfers or appointments.",
+    "discriminator": "Care tasks exceed the carer's capacity despite willingness to help.",
+    "tests": "Clinical assessment of carer strain and immediate support needs; no routine investigations required.",
+    "expected": "Carer identifies unmet support needs or inability to sustain essential tasks.",
+    "management": "With consent, organise a shared support plan, respite and Carer Gateway contact.",
+    "disposition": "GP review within 1–2 weeks; arrange urgent same-day support if essential care cannot safely continue."
+   },
+   {
+    "tier": "rare",
+    "condition": "Complex Inborn Error of Metabolism or Rare Genetic Disorder",
+    "features": "Established rare diagnosis requiring specialised diet, monitoring or an emergency illness plan.",
+    "discriminator": "A disease-specific specialist plan identifies treatments or fasting precautions that differ from routine care.",
+    "tests": "Disease-specific biochemical or genetic testing directed by the metabolic or genetics service.",
+    "expected": "The characteristic biochemical or molecular abnormality for the identified disorder.",
+    "management": "Keep the specialist emergency plan accessible and coordinate prescriptions, nutrition and monitoring with the treating service.",
+    "disposition": "Maintain scheduled metabolic or genetics follow-up; urgent specialist contact or ED according to the illness plan."
+   },
+   {
+    "tier": "rare",
+    "condition": "Pre- or Post-Solid Organ Transplant Coordination",
+    "features": "Transplant recipient with specialist-directed immunosuppression and scheduled graft monitoring.",
+    "discriminator": "A missed immunosuppressant dose, interacting prescription or abnormal graft result needs transplant-team input.",
+    "tests": "Graft function tests and immunosuppressant levels as directed by the transplant service.",
+    "expected": "A level outside the prescribed range or deterioration in graft function.",
+    "management": "Reconcile immunosuppressants and check interactions; do not independently change specialist immunosuppression without urgent discussion.",
+    "disposition": "Contact the transplant service promptly for abnormal results or missed doses; ED for severe illness."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Severe Acute Kidney Injury on Chronic Kidney Disease",
+    "features": "Reduced urine output, dehydration or acute illness with a rapid change in renal function.",
+    "discriminator": "Creatinine has risen acutely from the patient's baseline.",
+    "tests": "Urgent UEC, creatinine and potassium; ECG if significant potassium abnormality is suspected.",
+    "expected": "Acute creatinine rise, potentially with hyperkalaemia; ECG may show peaked T waves.",
+    "management": "Assess volume status, review nephrotoxins and arrange urgent treatment; medicine withholding depends on clinical assessment.",
+    "disposition": "Same-day hospital assessment for severe AKI, significant hyperkalaemia or anuria; call 000 if unstable."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute Decompensated Heart Failure",
+    "features": "Rapidly worsening breathlessness, orthopnoea and fluid retention.",
+    "discriminator": "Raised JVP and pulmonary crackles with a compatible history support congestion.",
+    "tests": "Clinical assessment, ECG and chest X-ray; BNP or NT-proBNP when diagnostic uncertainty remains.",
+    "expected": "Chest X-ray may show pulmonary oedema; natriuretic peptides may be elevated.",
+    "management": "Arrange urgent assessment and oxygen if hypoxaemic; hospital-directed diuresis may be needed.",
+    "disposition": "Call 000 for severe breathlessness, hypoxaemia or instability; otherwise arrange same-day urgent assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Subdural Haematoma following Unwitnessed Minor Fall",
+    "features": "New headache, confusion, drowsiness or focal deficit after a possible head injury.",
+    "discriminator": "Recent fall or head strike, particularly with anticoagulant use, followed by neurological change.",
+    "tests": "Urgent non-contrast CT brain.",
+    "expected": "A subdural blood collection.",
+    "management": "Arrange emergency transfer; hospital team to assess anticoagulation reversal and neurosurgical need.",
+    "disposition": "ED immediately; call 000 for reduced consciousness, focal deficit or instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Euglycaemic Diabetic Ketoacidosis",
+    "features": "Nausea, vomiting, abdominal pain or rapid breathing during illness or fasting in a person taking an SGLT2 inhibitor.",
+    "discriminator": "Ketosis and acidosis can occur despite normal or only mildly elevated glucose.",
+    "tests": "Blood ketones, venous blood gas, glucose and electrolytes.",
+    "expected": "Elevated blood ketones with metabolic acidosis, potentially without marked hyperglycaemia.",
+    "management": "Withhold the SGLT2 inhibitor and arrange emergency treatment; do not rely on glucose alone.",
+    "disposition": "Immediate ED assessment; call 000 if severely unwell."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Iatrogenic Drug Toxicity / Anticholinergic Toxidrome",
+    "features": "New confusion with dry mouth, blurred vision, constipation or urinary retention after an anticholinergic medicine change.",
+    "discriminator": "The onset follows exposure to a medicine with anticholinergic effects.",
+    "tests": "Clinical assessment and medication reconciliation; bladder assessment if retention is suspected.",
+    "expected": "An implicated medicine and compatible anticholinergic signs; bladder scan may show retained urine.",
+    "management": "Stop the suspected agent when clinically appropriate and seek urgent toxicology advice for significant toxicity.",
+    "disposition": "Same-day assessment for new symptoms; ED for severe confusion, hyperthermia, arrhythmia or inability to pass urine."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypoactive Delirium",
+    "features": "Acute fluctuating inattention, quiet withdrawal and reduced intake mistaken for depression or dementia.",
+    "discriminator": "A clear acute change from baseline with impaired attention.",
+    "tests": "Clinical delirium assessment and targeted investigations for the suspected cause.",
+    "expected": "Acute fluctuating inattention; targeted tests may identify a precipitant.",
+    "management": "Treat the cause, address hydration and medication contributors, and provide orientation and supervision.",
+    "disposition": "Urgent same-day assessment; ED for acute unexplained confusion or inability to maintain safety."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "dapagliflozin",
+    "dose": "10 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "ongoing if indicated and tolerated",
+    "adverse": "Genital fungal infection, volume depletion and rare ketoacidosis.",
+    "contraindications": "Do not use for type 1 diabetes; check renal function, indication and product information before initiation.",
+    "monitoring": "Renal function, volume status and symptoms; provide sick-day and fasting instructions.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "paracetamol",
+    "dose": "1 g",
+    "route": "oral",
+    "frequency": "up to four times daily as needed; maximum 4 g daily in an appropriate adult",
+    "duration": "shortest useful duration, reviewed against functional benefit",
+    "adverse": "Liver injury with overdose.",
+    "contraindications": "Avoid exceeding the recommended total dose from all products; use a lower maximum where clinically indicated, including low body weight or liver disease.",
+    "monitoring": "Total daily intake, benefit and liver risk.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe chest pain or breathlessness, sudden focal weakness, markedly reduced consciousness, or acute confusion with immediate safety concerns.",
+    "Attend ED immediately for suspected ketoacidosis, severe medicine toxicity, severe acute kidney injury or neurological symptoms after a head injury."
+   ],
+   "amber": [
+    "Seek same-day clinical advice for new confusion, reduced urine output, worsening breathlessness, inability to take essential medicines, or a carer unable to maintain essential care.",
+    "Contact the GP or relevant prescriber promptly about conflicting advice or an unexplained medicine discrepancy; do not change a critical medicine without clinical advice unless following an agreed emergency plan."
+   ],
+   "green": [
+    "Keep a current medicines list and the agreed care plan, including contacts and who follows up each result.",
+    "Review the plan with the GP after important changes and at an agreed interval."
+   ]
+  },
+  "pearls": [
+   "With consent, assign a named clinician to each result, referral and medicine change, and confirm that communications were received.",
+   "From 1 July 2025, the GP chronic condition management plan replaced new GP Management Plans and Team Care Arrangements; transition arrangements apply. Check current MBS Online rules and eligibility rather than assuming the older item numbers apply.",
+   "A Home Medicines Review supports reconciliation but does not replace urgent assessment of suspected toxicity.",
+   "Do not delay an essential newly prescribed medicine solely to show it to the GP; clarify uncertainty promptly with the prescriber or pharmacist.",
+   "Order investigations for the person's clinical problems, not as a routine panel for every coordination request."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Frail Older Adult Syndrome with Emerging Dependency, Neurodegenerative Condition with Executive Dysfunction, Subdural Haematoma following Unwitnessed Minor Fall, Hypoactive Delirium",
+    "clue": "Ask about baseline function, falls and acute change; new inattention or neurological change needs urgent assessment."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Transition of Care from Paediatric to Adult Specialist Services",
+    "clue": "Confirm the receiving adult team, transfer date and responsibility for prescriptions and results; discuss confidentiality."
+   },
+   {
+    "variant": "Rural or remote",
+    "ddx": "Rural or Remote Geographically Isolated Patient with Fragmented Telehealth and Outreach Care",
+    "clue": "Identify a local clinician for examination and results, and agree on transport and emergency escalation."
+   }
+  ]
+ }
 }

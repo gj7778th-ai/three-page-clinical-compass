@@ -531,6 +531,18 @@
   {
    "group": "Aboriginal and Torres Strait Islander patients and patients needing language support",
    "advice": "Offer culturally safe care and a professional interpreter; arrange accessible follow-up and involve supports with permission."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange urgent ambulance transfer to an emergency department and involve the local retrieval service early. Discuss interim assessment and anticoagulation with the receiving team, balancing suspected PE against recent surgery and warfarin-related bleeding risk."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and ask about the person's usual breathing, mobility and support needs. Assess capacity for this decision and involve a support person or substitute decision-maker as appropriate, without delaying urgent care."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Take a confidential medication history, including any gender-affirming estrogen, which may affect VTE risk. Use the person's affirmed name and pronouns and avoid assumptions about their treatment or supports."
   }
  ],
  "patientEducation": [
@@ -881,6 +893,374 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Myocardial injury after non-cardiac surgery, Major warfarin-associated haemorrhage",
+   "clue": "Cardiac injury may present without typical chest pain; assess ECG, troponin, bleeding and haemoglobin urgently.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Acute pulmonary embolism",
+   "clue": "If pregnancy is possible, inform the receiving team; imaging and anticoagulation choices require obstetric and specialist input without delaying assessment.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When did the breathlessness start, and was it sudden?",
+    "answers": [
+     {
+      "answer": "Sudden onset, particularly with pleuritic pain or haemoptysis",
+      "pointsTo": "Pulmonary embolism",
+      "why": "The recent operation increases thromboembolic risk despite warfarin."
+     },
+     {
+      "answer": "Gradual deterioration with fever and productive cough",
+      "pointsTo": "Hospital-acquired pneumonia",
+      "why": "Healthcare exposure and infective respiratory symptoms support pneumonia."
+     }
+    ]
+   },
+   {
+    "q": "Have you had wound bleeding, rapidly increasing knee swelling or black stools?",
+    "answers": [
+     {
+      "answer": "Yes, especially with dizziness or pallor",
+      "pointsTo": "Major warfarin-associated haemorrhage",
+      "why": "Recent surgery and anticoagulation increase bleeding risk."
+     }
+    ]
+   },
+   {
+    "q": "Are you more breathless lying flat or waking suddenly short of breath?",
+    "answers": [
+     {
+      "answer": "Yes, with new bilateral leg swelling",
+      "pointsTo": "Acute pulmonary oedema",
+      "why": "Orthopnoea and oedema suggest cardiac congestion."
+     }
+    ]
+   },
+   {
+    "q": "Have you become unusually sleepy after taking pain medicine?",
+    "answers": [
+     {
+      "answer": "Yes, particularly with slow breathing",
+      "pointsTo": "Opioid-related hypoventilation",
+      "why": "Opioids can suppress respiratory drive; another acute cause may coexist."
+     }
+    ]
+   },
+   {
+    "q": "Have you noticed confusion or tiny red spots on the upper chest or eyes?",
+    "answers": [
+     {
+      "answer": "Yes, with breathlessness",
+      "pointsTo": "Fat embolism syndrome",
+      "why": "Neurological change and petechiae with hypoxaemia are suggestive after orthopaedic surgery."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the breathlessness begin, and did it come on suddenly or progressively?",
+    "why": "Clarifies the time course of the acute postoperative complication."
+   },
+   {
+    "area": "Severity and impact",
+    "q": "Are you breathless at rest, able to speak in full sentences, or unable to mobilise as expected?",
+    "why": "Assesses immediate respiratory compromise and change from baseline."
+   },
+   {
+    "area": "Chest pain",
+    "q": "Is there sharp pain on breathing, central pressure, or pain spreading to the jaw, arm or back?",
+    "why": "Helps distinguish pleuritic from potentially ischaemic symptoms."
+   },
+   {
+    "area": "Circulatory red flags",
+    "q": "Have you fainted, felt about to faint, or developed a racing or irregular heartbeat?",
+    "why": "Identifies possible shock or arrhythmia."
+   },
+   {
+    "area": "Thrombosis",
+    "q": "Have you coughed up blood or noticed new calf pain, warmth or swelling beyond the expected surgical swelling?",
+    "why": "Looks for clues to pulmonary embolism or DVT."
+   },
+   {
+    "area": "Bleeding",
+    "q": "Is the knee swelling rapidly or bleeding through the dressing? Any black stools, vomiting blood or blood in the urine?",
+    "why": "Identifies surgical or occult haemorrhage while anticoagulated."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Any new confusion, severe headache, fall, weakness or tiny red spots on the chest or around the eyes?",
+    "why": "Identifies possible intracranial bleeding or fat embolism syndrome."
+   },
+   {
+    "area": "Infection and aspiration",
+    "q": "Have you had fever, rigors, cough, sputum or a choking episode around the operation?",
+    "why": "Assesses pneumonia and aspiration risk."
+   },
+   {
+    "area": "Cardiac congestion",
+    "q": "Are you worse lying flat, waking up gasping, or noticing new swelling in both legs?",
+    "why": "Looks for acute pulmonary oedema."
+   },
+   {
+    "area": "Warfarin",
+    "q": "Why do you take warfarin, what is your prescribed dose and target INR, and when were your last dose and INR?",
+    "why": "Establishes indication, anticoagulant exposure and monitoring needs."
+   },
+   {
+    "area": "Perioperative anticoagulation",
+    "q": "Was warfarin stopped or restarted for surgery, were any doses missed, and were you given heparin injections?",
+    "why": "Identifies interruption, overlap and relevant heparin exposure."
+   },
+   {
+    "area": "Medicines and procedures",
+    "q": "What opioid doses have you taken, and have you started antibiotics, aspirin, anti-inflammatories or supplements? Did you have a spinal, epidural or catheter?",
+    "why": "Identifies respiratory suppression, interactions, bleeding risk and neuraxial considerations."
+   },
+   {
+    "area": "Previous risk",
+    "q": "Have you had a DVT, PE, major bleeding, heart failure or lung disease before?",
+    "why": "Identifies relevant previous illness and competing explanations."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Pulse oximetry and observations",
+    "why": "Assess oxygenation and haemodynamic compromise while awaiting ambulance transfer.",
+    "positive": "Low SpO2, tachypnoea, hypotension or altered consciousness indicates deterioration.",
+    "changes": "Escalate ambulance handover and provide oxygen for hypoxaemia; normal observations do not exclude PE."
+   },
+   {
+    "test": "CT pulmonary angiography",
+    "why": "Hospital imaging for suspected acute PE when appropriate.",
+    "positive": "Intraluminal pulmonary arterial filling defect.",
+    "changes": "Confirms PE and informs hospital anticoagulation and risk assessment."
+   },
+   {
+    "test": "Ventilation–perfusion scan",
+    "why": "Hospital alternative when CTPA is unsuitable.",
+    "positive": "Segmental perfusion defects with preserved ventilation in a diagnostic pattern.",
+    "changes": "Supports PE diagnosis when interpreted in the clinical context."
+   },
+   {
+    "test": "FBC, INR and group and screen",
+    "why": "Assess anaemia, platelets, warfarin effect and potential transfusion needs.",
+    "positive": "Falling haemoglobin, thrombocytopenia or INR above the individual's target.",
+    "changes": "Guides hospital bleeding assessment, transfusion and anticoagulant decisions; a normal initial haemoglobin does not exclude acute bleeding."
+   },
+   {
+    "test": "Chest radiograph",
+    "why": "Identify pulmonary oedema, pneumonia, atelectasis or pneumothorax.",
+    "positive": "Bilateral oedema, focal consolidation, volume loss or a visible pleural line, respectively.",
+    "changes": "Directs diagnosis-specific treatment but does not exclude PE."
+   },
+   {
+    "test": "ECG and serial troponin",
+    "why": "Assess postoperative myocardial injury and arrhythmia.",
+    "positive": "New ischaemic ECG changes, a rise or fall in troponin, or a diagnostic rhythm abnormality.",
+    "changes": "Triggers hospital cardiac assessment; troponin elevation alone does not establish its cause."
+   },
+   {
+    "test": "Compression duplex ultrasound",
+    "why": "Assess suspected proximal DVT.",
+    "positive": "Non-compressible proximal vein containing thrombus.",
+    "changes": "Supports venous thromboembolism diagnosis; a negative result does not exclude PE."
+   },
+   {
+    "test": "Bedside echocardiography",
+    "why": "Hospital assessment of an unstable patient for cardiac dysfunction and alternative causes of shock.",
+    "positive": "Right ventricular dilatation or dysfunction.",
+    "changes": "Supports urgent PE risk assessment but is not specific and cannot exclude PE when normal."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Acute pulmonary embolism",
+    "features": "Sudden dyspnoea, pleuritic pain, haemoptysis or syncope after arthroplasty.",
+    "discriminator": "DVT symptoms or right-heart strain support suspicion; therapeutic INR does not exclude PE.",
+    "tests": "Hospital CTPA; V/Q scan if CTPA unsuitable.",
+    "expected": "Pulmonary arterial filling defect on CTPA or diagnostic mismatched perfusion defects on V/Q scan.",
+    "management": "Hospital team assesses bleeding risk before therapeutic anticoagulation; enoxaparin 1 mg/kg subcutaneously every 12 hours is one option when appropriate.",
+    "disposition": "Call 000 now; ED assessment. Unstable patients need urgent specialist resuscitation and reperfusion assessment."
+   },
+   {
+    "tier": "common",
+    "condition": "Postoperative atelectasis",
+    "features": "Shallow breathing after surgery, reduced basal air entry and impaired lung expansion.",
+    "discriminator": "Basal volume loss following reduced postoperative ventilation supports atelectasis.",
+    "tests": "Chest radiograph.",
+    "expected": "Basal linear opacity or collapse with volume loss.",
+    "management": "Hospital-directed lung expansion, mobilisation and adequate analgesia once safe.",
+    "disposition": "Call 000 for ED assessment of this new dyspnoea; follow the hospital rehabilitation plan after discharge."
+   },
+   {
+    "tier": "common",
+    "condition": "Hospital-acquired pneumonia",
+    "features": "Fever, productive cough, focal crackles and deterioration after hospital exposure.",
+    "discriminator": "New focal respiratory signs and sputum support infection.",
+    "tests": "Chest radiograph; blood and sputum cultures when indicated.",
+    "expected": "New infiltrate; cultures may identify a causative organism.",
+    "management": "Hospital antibiotics guided by severity, allergies, local guidance and cultures; monitor INR for interactions.",
+    "disposition": "Call 000; ED assessment and urgent hospital treatment if pneumonia or sepsis is suspected."
+   },
+   {
+    "tier": "common",
+    "condition": "Acute pulmonary oedema",
+    "features": "Orthopnoea, waking breathless, bilateral crackles and possible peripheral oedema.",
+    "discriminator": "Raised JVP and pulmonary congestion support acute heart failure.",
+    "tests": "Chest radiograph and echocardiography.",
+    "expected": "Bilateral interstitial or alveolar oedema; echocardiography may show cardiac dysfunction.",
+    "management": "Hospital oxygen or ventilatory support as needed and diuresis according to blood pressure and renal function.",
+    "disposition": "Call 000; ED assessment, with urgent cardiac review if unstable."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Fat embolism syndrome",
+    "features": "Hypoxaemia after orthopaedic surgery with confusion or upper-body petechiae.",
+    "discriminator": "Respiratory and neurological deterioration with petechiae raises suspicion; the full triad may be absent.",
+    "tests": "Clinical assessment, chest imaging and FBC.",
+    "expected": "Diffuse bilateral pulmonary opacities or thrombocytopenia may be present; findings are not specific.",
+    "management": "Hospital supportive oxygen and ventilatory care as required; anticoagulation does not specifically treat fat embolism.",
+    "disposition": "Call 000; ED assessment with intensive care review if respiratory failure develops."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Postoperative arrhythmia",
+    "features": "Palpitations, sudden breathlessness, dizziness or syncope.",
+    "discriminator": "An irregular or markedly abnormal pulse during symptoms suggests a rhythm disturbance.",
+    "tests": "12-lead ECG.",
+    "expected": "A causative tachyarrhythmia or bradyarrhythmia.",
+    "management": "Hospital rhythm-specific treatment and correction of contributing abnormalities.",
+    "disposition": "Call 000; urgent ED assessment, with immediate resuscitation if unstable."
+   },
+   {
+    "tier": "rare",
+    "condition": "Bone cement implantation syndrome",
+    "features": "Hypoxaemia or hypotension associated with cement insertion or prosthesis placement.",
+    "discriminator": "Usually occurs intraoperatively; new isolated symptoms three days later are atypical.",
+    "tests": "Clinical diagnosis supported by operative and anaesthetic records.",
+    "expected": "Documented cardiorespiratory deterioration temporally related to cementation.",
+    "management": "Supportive oxygenation and haemodynamic care under anaesthetic and critical care direction.",
+    "disposition": "Call 000 for current dyspnoea; obtain urgent hospital assessment rather than assuming a delayed cement reaction."
+   },
+   {
+    "tier": "rare",
+    "condition": "Heparin-induced thrombocytopenia with thrombosis",
+    "features": "New thrombosis and a substantial platelet fall after heparin exposure.",
+    "discriminator": "Compatible heparin exposure and timing, including possible rapid onset after recent prior exposure.",
+    "tests": "Serial platelet counts and hospital-directed HIT antibody testing.",
+    "expected": "Platelet fall with positive compatible immunoassay, supported by confirmatory testing when indicated.",
+    "management": "If clinically suspected, hospital team stops all heparin and selects a non-heparin anticoagulant after bleeding-risk assessment.",
+    "disposition": "Call 000; urgent ED and haematology assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Tension pneumothorax",
+    "features": "Sudden severe breathlessness, unilateral reduced breath sounds and circulatory compromise.",
+    "discriminator": "Clinical deterioration with unilateral absent or markedly reduced breath sounds suggests tension physiology.",
+    "tests": "Clinical diagnosis in an unstable patient; chest imaging only if it does not delay treatment.",
+    "expected": "Absent unilateral lung sliding on ultrasound or a pleural line with absent peripheral lung markings on radiograph.",
+    "management": "Immediate emergency decompression by a trained clinician, followed by definitive drainage; do not wait for imaging.",
+    "disposition": "Call 000; immediate emergency resuscitation and ED transfer."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Major warfarin-associated haemorrhage",
+    "features": "Rapidly expanding knee swelling, wound bleeding, melaena, pallor or shock.",
+    "discriminator": "Overt bleeding or falling haemoglobin after surgery supports haemorrhage; early haemoglobin can be normal.",
+    "tests": "FBC, INR, group and screen, and source-directed imaging or surgical assessment.",
+    "expected": "Falling haemoglobin or an identified haematoma or other bleeding source; INR may be above target.",
+    "management": "Hospital team stops warfarin, controls bleeding and gives phytomenadione 5–10 mg slow IV with four-factor prothrombin complex concentrate under local protocol for major bleeding.",
+    "disposition": "Call 000; immediate ED and surgical assessment, with haematology support as needed."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Myocardial injury after non-cardiac surgery",
+    "features": "Breathlessness, deterioration or fatigue without typical chest pain after surgery.",
+    "discriminator": "Postoperative troponin elevation attributable to ischaemia may occur without chest pain.",
+    "tests": "Serial troponin and ECG, with assessment for an ischaemic cause.",
+    "expected": "Troponin above the assay-specific upper reference limit, with a rise or fall; ECG may show ischaemic changes.",
+    "management": "Hospital cardiac assessment and treatment of the identified ischaemic cause, balancing antithrombotic treatment against surgical bleeding risk.",
+    "disposition": "Call 000; ED assessment and urgent cardiology review when indicated."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Opioid-related hypoventilation",
+    "features": "Drowsiness and slow or shallow breathing after postoperative opioid use.",
+    "discriminator": "Reduced respiratory rate and sedation following opioid dosing suggest respiratory depression.",
+    "tests": "Clinical assessment and blood gas if indicated.",
+    "expected": "Respiratory depression with raised carbon dioxide on blood gas.",
+    "management": "Support airway and ventilation; emergency clinicians titrate naloxone if indicated and observe for recurrent sedation.",
+    "disposition": "Call 000; immediate ED assessment. Opioid toxicity does not exclude a concurrent PE."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Enoxaparin",
+    "dose": "1 mg/kg",
+    "route": "Subcutaneous",
+    "frequency": "Every 12 hours",
+    "duration": "Hospital-directed",
+    "adverse": "Major bleeding; rare heparin-induced thrombocytopenia.",
+    "contraindications": "Active major bleeding or previous heparin-induced thrombocytopenia; recent surgery and neuraxial procedures require specialist assessment.",
+    "monitoring": "Haemoglobin, platelets, renal function and bleeding; dose adjustment may be needed in severe renal impairment.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines: Venous thromboembolism."
+   },
+   {
+    "drug": "Phytomenadione",
+    "dose": "5–10 mg",
+    "route": "Slow intravenous injection",
+    "frequency": "As directed by hospital major-bleeding protocol",
+    "duration": "Emergency reversal; reassess after treatment.",
+    "adverse": "Rare intravenous hypersensitivity; prolonged warfarin resistance.",
+    "contraindications": "Known severe hypersensitivity; do not give solely for suspected PE.",
+    "monitoring": "Bleeding and repeat INR; use with four-factor prothrombin complex concentrate for major warfarin-associated bleeding.",
+    "source": "Australian Medicines Handbook; National Blood Authority guidance on warfarin reversal."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 now for this new postoperative breathlessness, even if taking warfarin or initially stable.",
+    "Tell the ambulance immediately about worsening breathing, chest pain, fainting, confusion, haemoptysis or major bleeding. Start CPR if unresponsive and not breathing normally."
+   ],
+   "amber": [
+    "After discharge, contact the treating team or GP within 24 hours for new leg swelling, persistent minor bleeding, a missed anticoagulant dose without a plan, or uncertainty about the next INR."
+   ],
+   "green": [
+    "After discharge, arrange GP review within 1–2 working days, or earlier if the hospital specifies; follow the written anticoagulant and INR plan."
+   ]
+  },
+  "pearls": [
+   "Do not delay ambulance transfer for INR, ECG, D-dimer or imaging.",
+   "A therapeutic INR, normal oxygen saturation or normal ECG does not exclude PE.",
+   "Recent surgery increases both thrombosis and bleeding risk; do not add or reverse anticoagulation in the GP clinic without urgent specialist direction.",
+   "Recent major surgery makes systemic thrombolysis particularly hazardous; unstable PE requires urgent specialist discussion."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Myocardial injury after non-cardiac surgery, Major warfarin-associated haemorrhage",
+    "clue": "Cardiac injury may present without typical chest pain; assess ECG, troponin, bleeding and haemoglobin urgently."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Acute pulmonary embolism",
+    "clue": "If pregnancy is possible, inform the receiving team; imaging and anticoagulation choices require obstetric and specialist input without delaying assessment."
+   }
+  ]
+ }
 }

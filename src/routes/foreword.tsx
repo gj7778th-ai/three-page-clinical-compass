@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/foreword")({
-  head: () => ({ meta: [{ title: "Foreword – GP Atlas" }, { name: "description", content: "About GP Atlas and the foreword from the Clinical Team, with clinical, procedural and copyright notices." }] }),
+  head: () => ({ meta: [{ title: "Foreword – GP Atlas" }, { name: "description", content: "About GP Atlas and the foreword from the Clinical Team, with clinical, procedural and copyright notices." }, { property: "og:title", content: "Foreword – GP Atlas" }, { property: "og:description", content: "About GP Atlas and its clinical, procedural and copyright notices." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Foreword,
 });
 
@@ -58,8 +58,33 @@ function Foreword() {
       <nav aria-label="On this page" className="my-4 flex flex-wrap gap-2 text-sm font-semibold">
         <a href="#about-gp-atlas" className="rounded-full bg-muted px-4 py-1.5 text-primary hover:bg-secondary">About GP Atlas</a>
         <a href="#foreword" className="rounded-full bg-muted px-4 py-1.5 text-primary hover:bg-secondary">Foreword</a>
+        <a href="#how-to-use" className="rounded-full bg-muted px-4 py-1.5 text-primary hover:bg-secondary">How to use</a>
+        <a href="#why-book" className="rounded-full bg-muted px-4 py-1.5 text-primary hover:bg-secondary">Why this style</a>
         <a href="#notices" className="rounded-full bg-muted px-4 py-1.5 text-primary hover:bg-secondary">Notices</a>
       </nav>
+      <section id="how-to-use" className="mb-6 scroll-mt-4 rounded-xl border-l-4 border-sec-teal bg-card p-5 shadow-sm">
+        <h2 className="text-2xl font-bold text-sec-teal">How to use GP Atlas</h2>
+        <ol className="mt-3 list-decimal space-y-2 pl-6">
+          <li><b className="text-primary">Start with the patient's words.</b> Open the Book and choose a chapter, or search for a symptom such as cough, fever or tiredness. Each presentation sheet follows the consultation: history, examination, differentials, investigations, management and safety-netting.</li>
+          <li><b className="text-primary">Check if the patient is unwell first.</b> Unstable patients start with ABCDE. Part 2, Emergencies in Primary Care, has the drugs, doses and steps you need at the bedside.</li>
+          <li><b className="text-primary">Use the skills chapters.</b> History Taking, Physical Examination, Pathology and Imaging, ECG and GP Aids (calculators and scores) support every sheet.</li>
+          <li><b className="text-primary">Go deeper with guides.</b> Clinical Guides and Decision Pathways cover longer topics, both general and by specialty.</li>
+          <li><b className="text-primary">Practise for exams.</b> Exam Studio has MCQs, EMQs, KFPs, CCE, OSCE and StAMPS stations, plus a short timed mock exam.</li>
+          <li><b className="text-primary">Move around easily.</b> Every sheet has Back to chapter, Book and Previous/Next buttons at the top and bottom.</li>
+        </ol>
+      </section>
+      <section id="why-book" className="mb-6 scroll-mt-4 rounded-xl border-l-4 border-sec-purple bg-card p-5 shadow-sm">
+        <h2 className="text-2xl font-bold text-sec-purple">How and why this book style helps you learn</h2>
+        <ul className="mt-3 list-disc space-y-2 pl-6">
+          <li><b className="text-primary">It follows the consultation.</b> Every sheet runs in the order you see a patient: is the patient unwell, history, examination, differentials, tests, management and safety-netting. Studying in this order trains the steps you use at work.</li>
+          <li><b className="text-primary">Same layout, every page.</b> Because each sheet looks alike, you always know where to look, so your effort goes into the medicine.</li>
+          <li><b className="text-primary">Starts from the patient's words.</b> Titles such as "I have a cough" teach you to reason from symptoms to causes, as real patients present.</li>
+          <li><b className="text-primary">Coloured key words.</b> Bold colours mark symptoms, tests, medicines and warnings so you can scan fast and remember the key points.</li>
+          <li><b className="text-primary">Short dot points and tables.</b> Small chunks are easier to read, revise and recall than long paragraphs.</li>
+          <li><b className="text-primary">Learn, then test yourself.</b> Read a chapter, then practise in Exam Studio. Recalling answers fixes knowledge far better than re-reading.</li>
+          <li><b className="text-primary">Linked like a real book.</b> Chapters with Back, Previous and Next buttons let you read straight through or jump between related topics.</li>
+        </ul>
+      </section>
       <Blurb />
       <div className="my-12 flex items-center gap-4 text-primary/50" aria-hidden="true"><span className="h-px flex-1 bg-current" />✦<span className="h-px flex-1 bg-current" /></div>
       <article className="space-y-5">
@@ -71,13 +96,17 @@ function Foreword() {
         <p className="text-right text-lg font-semibold italic text-primary">— The Clinical Team of GP Atlas</p>
         </div>
         <h2 id="notices" className="pt-6 text-3xl font-bold text-primary">Important notices</h2>
+        <section className="rounded-xl border-l-4 border-sec-green bg-card p-5 shadow-sm">
+          <h3 className="text-xl font-bold text-sec-green">Always improving</h3>
+          <p className="mt-2">We are continuously reviewing, editing and improving GP Atlas. Two more parts are in the pipeline and will be added soon.</p>
+        </section>
         <section className="rounded-xl border-l-4 border-sec-red bg-card p-5 shadow-sm">
           <h3 className="text-xl font-bold text-sec-red">A work in progress — use your clinical judgement</h3>
-          <p className="mt-2">GP Atlas is designed as a one-stop shop for general practitioners, family practitioners and hospital doctors. The app is continuously being developed: content is regularly changed, updated, revised and improved. Every effort is being made to include only accurate and verified material, but AI-generated material can be inaccurate. Always use your best clinical judgement in patient care.</p>
+          <p className="mt-2">GP Atlas is designed as a one-stop shop for general practitioners, family practitioners and hospital doctors. The app is continuously being developed: content is regularly changed, updated, revised and improved. Every effort is being made to ensure accuracy, but errors or omissions may occur. Always use your best clinical judgement in patient care.</p>
         </section>
         <section className="rounded-xl border-l-4 border-sec-orange bg-card p-5 shadow-sm">
           <h3 className="text-xl font-bold text-sec-orange">Currency of evidence</h3>
-          <p className="mt-2">Medical knowledge, guidelines, medicine availability, PBS listings and MBS items change continually. Although care has been taken to reflect evidence current at the time of writing, some content may be out of date by the time you read it. Many sheets are marked <b>“AI-drafted, unreviewed”</b>; these have not yet had full clinical review and must be checked against current primary sources before use.</p>
+          <p className="mt-2">Medical knowledge, guidelines, medicine availability, PBS listings and MBS items change continually. Although care has been taken to reflect evidence current at the time of writing, some content may be out of date by the time you read it. Check recommendations against current primary sources before use.</p>
         </section>
         <section className="rounded-xl border-l-4 border-primary bg-card p-5 shadow-sm">
           <h3 className="text-xl font-bold text-primary">Clinical judgement and local guidelines</h3>

@@ -483,6 +483,26 @@
   {
    "group": "Aboriginal and Torres Strait Islander doctors",
    "advice": "Consider cultural load, racism, isolation, and family/community responsibilities. Use culturally safe support and respectful workplace advocacy."
+  },
+  {
+   "group": "Older adults",
+   "advice": "In older doctors, consider sleep disorders, medical illness and cognitive changes alongside burnout, without assuming age is the cause. Discuss workload adjustments and career transitions according to the doctor’s goals."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Ask about discrimination, visa or registration pressures, isolation and unfamiliarity with Australian support pathways. Offer an accredited interpreter if preferred, and explain confidentiality and its limits."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Explore professional isolation, on-call demands, limited locum cover and concerns about confidentiality in a small community. Offer telehealth or an out-of-area GP and help plan protected time away from work."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask how disability, workplace barriers or inadequate adjustments affect workload and recovery, without attributing all symptoms to disability. Offer accessible consultations and discuss reasonable workplace adjustments with the doctor’s consent."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask sensitively about discrimination, concealment and access to affirming support as possible contributors to burnout. Use the person’s affirmed name and pronouns, and discuss confidentiality before contacting their workplace."
   }
  ],
  "patientEducation": [
@@ -668,5 +688,381 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Occupation: doctors working night shifts or frequent on-call",
+   "ddx": "Insomnia disorder / chronic sleep deprivation, Burnout syndrome / occupational exhaustion",
+   "clue": "Document sleep opportunity, roster and near misses; assess fitness to practise and drive today.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Perimenopause or post-menopause",
+   "ddx": "Perimenopause/menopause-related sleep and mood disturbance",
+   "clue": "Ask about menstrual change, hot flushes and night sweats.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Doctors with access to controlled medicines",
+   "ddx": "Alcohol or other substance misuse",
+   "clue": "Ask sensitively about self-prescribing, access, escalating use and withdrawal; assess immediate patient safety.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural or remote doctors",
+   "ddx": "Burnout syndrome / occupational exhaustion, Insomnia disorder / chronic sleep deprivation",
+   "clue": "Ask about professional isolation, on-call load and locum cover; offer confidential out-of-area or telehealth care.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Does the exhaustion and detachment track your work, or persist across all areas of life?",
+    "answers": [
+     {
+      "answer": "Mainly work-related, with cynicism and reduced effectiveness",
+      "pointsTo": "Burnout syndrome / occupational exhaustion",
+      "why": "The pattern is linked to sustained occupational stress."
+     },
+     {
+      "answer": "Low mood or loss of pleasure is pervasive",
+      "pointsTo": "Major depressive disorder",
+      "why": "Depression commonly extends beyond work."
+     }
+    ]
+   },
+   {
+    "q": "Have you had a near miss, or do you feel unsafe to practise or drive today?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Immediate functional and patient-safety assessment",
+      "why": "Arrange safe handover and stop unsafe duties while capacity is assessed."
+     }
+    ]
+   },
+   {
+    "q": "Have you had thoughts of suicide or self-harm, and is there a plan, intent or access to means?",
+    "answers": [
+     {
+      "answer": "Intent, plan, recent attempt or inability to stay safe",
+      "pointsTo": "Emergency mental health assessment",
+      "why": "Immediate protection and emergency care are needed."
+     }
+    ]
+   },
+   {
+    "q": "Did a traumatic event, adverse outcome or conflict with your values change how you feel at work?",
+    "answers": [
+     {
+      "answer": "Intrusive memories, avoidance and hyperarousal after trauma",
+      "pointsTo": "Post-traumatic stress disorder",
+      "why": "The symptom pattern suggests trauma-related illness."
+     },
+     {
+      "answer": "Shame, anger or distress after a perceived violation of values",
+      "pointsTo": "Moral injury / traumatic workplace exposure",
+      "why": "Moral distress needs attention to the event and workplace context, alongside assessment for mental illness."
+     }
+    ]
+   },
+   {
+    "q": "Are checking, ordering or perfectionistic routines consuming time or interfering with work?",
+    "answers": [
+     {
+      "answer": "Persistent rigid perfectionism or checking is impairing function",
+      "pointsTo": "Obsessive-compulsive traits with workplace impairment",
+      "why": "Clarify whether longstanding traits or intrusive obsessions and compulsions are driving impairment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Clinical suicide and violence risk assessment",
+    "why": "Clarify thoughts, intent, plan, means, past behaviour, supports and immediate safety.",
+    "positive": "Intent, a plan, recent attempt or inability to maintain safety.",
+    "changes": "Arrange emergency assessment; do not leave the person alone while arranging help."
+   },
+   {
+    "test": "PHQ-9 and GAD-7",
+    "why": "Support symptom assessment and track change, not establish a diagnosis alone.",
+    "positive": "Elevated symptom scores or endorsement of self-harm thoughts.",
+    "changes": "Complete a diagnostic interview and directly assess safety; use baseline scores for follow-up."
+   },
+   {
+    "test": "Sleep and shift diary",
+    "why": "Assess sleep opportunity, circadian disruption and the relationship to shifts.",
+    "positive": "Restricted sleep or insomnia and sleepiness linked to the work schedule.",
+    "changes": "Adjust roster and sleep opportunity; consider sleep-service referral if persistent."
+   },
+   {
+    "test": "AUDIT-C or full alcohol assessment",
+    "why": "Quantify alcohol use and explore dependence and withdrawal risk.",
+    "positive": "Risky consumption or dependence features on clinical assessment.",
+    "changes": "Assess withdrawal risk and arrange treatment matched to severity."
+   },
+   {
+    "test": "FBC, ferritin and TSH, if clinically indicated",
+    "why": "Look for anaemia, iron deficiency or thyroid disease when history or examination suggests a medical contributor to fatigue.",
+    "positive": "Low haemoglobin, low ferritin, or abnormal TSH with corresponding free T4 abnormality.",
+    "changes": "Investigate and treat the specific abnormality rather than attributing fatigue solely to burnout."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Burnout syndrome / occupational exhaustion",
+    "features": "Exhaustion, work-related cynicism or detachment, and reduced professional efficacy.",
+    "discriminator": "Symptoms are linked to chronic workplace stress; assess for coexisting illness.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Work-linked pattern and functional impairment on assessment.",
+    "management": "Arrange protected recovery time, workload and roster changes, and independent GP and peer support; no medicine treats burnout itself.",
+    "disposition": "Stop unsafe duties and arrange handover if needed; GP review within 1 week, sooner if safety concerns."
+   },
+   {
+    "tier": "common",
+    "condition": "Adjustment disorder",
+    "features": "Distress and impaired functioning following an identifiable stressor, such as a complaint or workplace conflict.",
+    "discriminator": "Symptoms are temporally related to the stressor and do not meet criteria for another disorder.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "A clear stressor-related pattern with functional impact.",
+    "management": "Address the stressor where possible; offer supportive psychological therapy and practical workplace assistance.",
+    "disposition": "GP review within 1–2 weeks; psychology referral if symptoms persist or functioning is impaired."
+   },
+   {
+    "tier": "common",
+    "condition": "Major depressive disorder, including severe depression with catatonia",
+    "features": "Persistent low mood or anhedonia across life, with sleep, appetite, energy or concentration changes.",
+    "discriminator": "Pervasive loss of pleasure, guilt or hopelessness is not confined to work; stupor or marked immobility may indicate catatonia.",
+    "tests": "Clinical diagnostic and suicide assessment; PHQ-9 can support monitoring.",
+    "expected": "A depressive symptom pattern with impairment; PHQ-9 may be elevated.",
+    "management": "Offer psychological therapy; consider sertraline 25–50 mg orally daily for an appropriate depressive episode after screening for bipolar disorder.",
+    "disposition": "GP review within 1 week after starting treatment or sooner if risk rises; ED for catatonia, inability to care for self or imminent suicide risk."
+   },
+   {
+    "tier": "common",
+    "condition": "Generalised anxiety disorder",
+    "features": "Excessive, difficult-to-control worry across multiple domains with tension, restlessness or poor sleep.",
+    "discriminator": "Worry is broad and persistent rather than limited to a particular work stressor.",
+    "tests": "Clinical diagnostic assessment; GAD-7 can support monitoring.",
+    "expected": "Pervasive worry with associated symptoms and impairment; GAD-7 may be elevated.",
+    "management": "Offer anxiety-focused cognitive behavioural therapy; consider sertraline 25–50 mg orally daily when medication is appropriate.",
+    "disposition": "GP review within 1–2 weeks, or within 1 week after starting medication."
+   },
+   {
+    "tier": "common",
+    "condition": "Insomnia disorder / chronic sleep deprivation",
+    "features": "Difficulty initiating or maintaining sleep, or insufficient sleep opportunity, with daytime fatigue and impaired concentration.",
+    "discriminator": "Sleep loss or circadian misalignment relates to shifts, on-call work or persistent insomnia.",
+    "tests": "Sleep and shift diary; clinical assessment.",
+    "expected": "Restricted or disrupted sleep corresponding to fatigue and impaired alertness.",
+    "management": "Protect sleep opportunity, modify shifts and offer cognitive behavioural therapy for insomnia; avoid routine sedatives.",
+    "disposition": "GP review within 1–2 weeks; stop unsafe driving or clinical duties and refer to a sleep service if persistent or another sleep disorder is suspected."
+   },
+   {
+    "tier": "common",
+    "condition": "Alcohol or other substance misuse",
+    "features": "Escalating use, impaired control, tolerance, withdrawal or use to get through shifts or sleep.",
+    "discriminator": "Substance use continues despite consequences or produces withdrawal when reduced.",
+    "tests": "Substance-use and withdrawal assessment; AUDIT-C if alcohol is involved.",
+    "expected": "Risky consumption, impaired control or withdrawal features on assessment.",
+    "management": "Arrange a supported treatment plan and assess withdrawal risk before stopping alcohol or sedatives abruptly; do not self-prescribe.",
+    "disposition": "Same-day drug and alcohol assessment if dependent or withdrawal is likely; ED for confusion, seizures, hallucinations or severe withdrawal."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Post-traumatic stress disorder",
+    "features": "Intrusive memories or nightmares, avoidance, altered mood and hyperarousal after a traumatic event.",
+    "discriminator": "Symptoms are linked to a traumatic exposure and persist with functional impairment.",
+    "tests": "Clinical trauma and diagnostic assessment.",
+    "expected": "Trauma-related re-experiencing, avoidance and arousal symptoms with impairment.",
+    "management": "Offer trauma-focused psychological treatment and address immediate workplace triggers safely.",
+    "disposition": "GP review within 1–2 weeks and refer to a trauma-trained psychologist; urgent mental health assessment if unsafe."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Thyroid disease or anaemia contributing to fatigue",
+    "features": "Fatigue with thyroid-related weight, temperature or bowel changes, or anaemia-associated pallor, breathlessness or bleeding.",
+    "discriminator": "Physical symptoms and examination or laboratory findings indicate a medical contributor.",
+    "tests": "FBC and ferritin for suspected anaemia; TSH and, if abnormal, free T4 for suspected thyroid disease.",
+    "expected": "Low haemoglobin with or without low ferritin, or abnormal TSH with corresponding free T4 abnormality.",
+    "management": "Investigate the cause of anaemia or thyroid dysfunction and treat the confirmed condition using the appropriate Australian guideline.",
+    "disposition": "GP review of results within 1 week; urgent assessment for severe symptomatic anaemia or significant acute deterioration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Perimenopause/menopause-related sleep and mood disturbance",
+    "features": "Sleep disruption, mood change and fatigue with vasomotor symptoms or menstrual change.",
+    "discriminator": "Hot flushes or night sweats and a compatible menstrual history suggest a menopausal contribution.",
+    "tests": "Clinical assessment; no routine hormone tests are required for a typical presentation in a person aged 45 or older.",
+    "expected": "A compatible symptom and menstrual history.",
+    "management": "Discuss symptom-directed options, including menopausal hormone therapy when appropriate after individual risk assessment.",
+    "disposition": "GP review within 2–4 weeks; refer to a menopause-experienced clinician if diagnosis or treatment is complex."
+   },
+   {
+    "tier": "rare",
+    "condition": "Bipolar disorder",
+    "features": "Episodes of elevated or irritable mood, increased energy, reduced need for sleep and behavioural change.",
+    "discriminator": "Reduced need for sleep with increased energy differs from exhausted wakefulness.",
+    "tests": "Clinical assessment for mania or hypomania, episode history and safety.",
+    "expected": "An episodic mood and energy change with impaired or altered functioning.",
+    "management": "Avoid starting antidepressant monotherapy when bipolar disorder is suspected; arrange psychiatric assessment.",
+    "disposition": "Urgent same-day mental health assessment for mania or major impairment; ED if psychotic, unsafe or unable to care for self."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Psychotic disorder",
+    "features": "Delusions, hallucinations, disorganised thinking or markedly disorganised behaviour.",
+    "discriminator": "Loss of reality testing is not explained by ordinary work-related detachment.",
+    "tests": "Urgent mental state, physical and substance-use assessment.",
+    "expected": "Persistent psychotic symptoms or disorganisation on clinical assessment.",
+    "management": "Maintain a calm environment and arrange urgent specialist assessment; stop unsafe duties.",
+    "disposition": "Same-day crisis team assessment; ED or call 000 if immediate danger, severe agitation or inability to ensure safety."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "ADHD with occupational overload",
+    "features": "Longstanding distractibility, disorganisation and difficulty completing tasks across settings.",
+    "discriminator": "Symptoms began in childhood and are not solely a new consequence of sleep loss or workplace stress.",
+    "tests": "Developmental and functional history, with collateral information when available and consented.",
+    "expected": "A persistent cross-setting pattern beginning in childhood.",
+    "management": "Address organisational supports and sleep; seek specialist assessment before considering ADHD medication.",
+    "disposition": "Routine referral to a clinician experienced in adult ADHD; GP review within 2–4 weeks."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "sertraline",
+    "dose": "25–50 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Individualise to diagnosis and response",
+    "adverse": "Nausea, diarrhoea, sleep disturbance and sexual dysfunction; early activation can occur.",
+    "contraindications": "Concurrent monoamine oxidase inhibitor use; assess for bipolar disorder before prescribing.",
+    "monitoring": "Review within 1 week after initiation for suicidality, activation, adverse effects and function; monitor subsequent response.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines: Psychotropic"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 or attend ED for suicidal intent or a recent attempt, psychosis with immediate danger, severe withdrawal, or inability to remain safe.",
+    "Stop clinical duties and arrange a safe handover immediately if intoxication, severe fatigue or impaired judgement makes practice unsafe."
+   ],
+   "amber": [
+    "Seek same-day GP or crisis assessment for worsening suicidal thoughts without immediate intent, escalating substance use, new manic symptoms, or deteriorating ability to practise safely.",
+    "Do not drive when dangerously sleepy; arrange safe transport."
+   ],
+   "green": [
+    "Arrange an independent GP and a specific review date; bring a sleep and shift diary if useful.",
+    "Use protected rest and agreed workplace adjustments, and contact the GP earlier if functioning or safety worsens."
+   ]
+  },
+  "pearls": [
+   "Burnout is an occupational phenomenon, not a substitute for assessing depression, substance use, sleep disorders and suicide risk.",
+   "Ask permission before contacting the workplace where possible; document agreed functional restrictions rather than unnecessary diagnostic detail.",
+   "Explain confidentiality and its limits. Mandatory notification depends on the relevant Australian jurisdiction, treating-practitioner rules and statutory threshold; do not assume every impaired doctor must be reported.",
+   "Support is available through an independent GP and doctors’ health advisory services."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Occupation: doctors working night shifts or frequent on-call",
+    "ddx": "Insomnia disorder / chronic sleep deprivation, Burnout syndrome / occupational exhaustion",
+    "clue": "Document sleep opportunity, roster and near misses; assess fitness to practise and drive today."
+   },
+   {
+    "variant": "Perimenopause or post-menopause",
+    "ddx": "Perimenopause/menopause-related sleep and mood disturbance",
+    "clue": "Ask about menstrual change, hot flushes and night sweats."
+   },
+   {
+    "variant": "Doctors with access to controlled medicines",
+    "ddx": "Alcohol or other substance misuse",
+    "clue": "Ask sensitively about self-prescribing, access, escalating use and withdrawal; assess immediate patient safety."
+   },
+   {
+    "variant": "Rural or remote doctors",
+    "ddx": "Burnout syndrome / occupational exhaustion, Insomnia disorder / chronic sleep deprivation",
+    "clue": "Ask about professional isolation, on-call load and locum cover; offer confidential out-of-area or telehealth care."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did you first notice the change, and has it progressed, fluctuated or followed a particular event?",
+    "why": "Establishes duration and possible triggers."
+   },
+   {
+    "area": "Burnout dimensions",
+    "q": "How have your energy, connection with patients and sense of effectiveness changed?",
+    "why": "Characterises occupational exhaustion, detachment and efficacy."
+   },
+   {
+    "area": "Work versus home",
+    "q": "Do symptoms improve away from work, or are low mood and loss of enjoyment present across your life?",
+    "why": "Helps distinguish work-linked distress from pervasive depression."
+   },
+   {
+    "area": "Workload",
+    "q": "What are your usual hours, overtime, patient load, administrative duties, breaks and level of roster control?",
+    "why": "Identifies modifiable occupational drivers."
+   },
+   {
+    "area": "Sleep and shifts",
+    "q": "How much sleep do you get before and after shifts, and do nights, on-call duties or difficulty sleeping reduce recovery?",
+    "why": "Identifies sleep debt and circadian disruption."
+   },
+   {
+    "area": "Safety and function",
+    "q": "Have you had prescribing errors, near misses, difficulty making decisions or episodes of drowsiness while driving?",
+    "why": "Assesses immediate patient and personal safety."
+   },
+   {
+    "area": "Suicide and self-harm",
+    "q": "Have you thought about death, suicide or self-harm? Have you made a plan, taken steps or had access to means?",
+    "why": "Identifies immediate risk and the need for emergency care."
+   },
+   {
+    "area": "Mood and anxiety",
+    "q": "Have you felt persistently hopeless or unable to enjoy things, or experienced excessive worry or panic outside work?",
+    "why": "Assesses depressive and anxiety symptoms."
+   },
+   {
+    "area": "Mania and psychosis",
+    "q": "Have you had periods of unusually high energy with little need for sleep, or heard or believed things others found difficult to understand?",
+    "why": "Screens for bipolar and psychotic symptoms requiring urgent assessment."
+   },
+   {
+    "area": "Substance use",
+    "q": "What alcohol, sedatives, stimulants or other substances do you use, how much and how often, and have you noticed withdrawal or loss of control?",
+    "why": "Identifies dependence, withdrawal and impairment."
+   },
+   {
+    "area": "Workplace events",
+    "q": "Have bullying, discrimination, a complaint, an adverse patient event or a conflict with your values contributed?",
+    "why": "Identifies psychosocial hazards, trauma and moral distress."
+   },
+   {
+    "area": "Physical contributors",
+    "q": "Have you noticed weight or temperature changes, heavy bleeding, breathlessness, hot flushes or other new physical symptoms?",
+    "why": "Guides assessment for medical and menopausal contributors."
+   },
+   {
+    "area": "Supports and treatment",
+    "q": "Do you have an independent GP and trusted support person, and have you used any treatments, self-prescribed medicines or taken leave?",
+    "why": "Clarifies existing care, self-medication and available support."
+   },
+   {
+    "area": "Workplace plan",
+    "q": "What duties feel unsafe or unsustainable today, and what leave, supervision or roster changes could realistically be arranged?",
+    "why": "Supports an immediate safe handover and practical recovery plan."
+   }
+  ]
  }
 }

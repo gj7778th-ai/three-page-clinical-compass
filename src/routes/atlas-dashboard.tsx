@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { ArrowLeft, ChevronLeft, ChevronRight, Search, RotateCcw, BookOpen } from "lucide-react";
-import { atlasCoverage, filterCoverage } from "@/lib/atlasCoverage";
+import { atlasCoverage, conditionCoverage, filterCoverage } from "@/lib/atlasCoverage";
+import { useConditionCatalog } from "@/lib/conditionCatalog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -27,7 +28,8 @@ function Dashboard() {
   const [chapter, setChapter] = useState("all");
   const [status, setStatus] = useState("missing");
   const [page, setPage] = useState(0);
-  const rows = useMemo(() => atlasCoverage.filter((row) => row.kind === kind), [kind]);
+  const conditions = useConditionCatalog(kind === "conditions");
+  const rows = useMemo(() => kind === "conditions" ? conditionCoverage(conditions) : atlasCoverage, [kind, conditions]);
   const chapterNames = useMemo(() => [...new Set(rows.map((row) => row.chapter))].sort(), [rows]);
   const filtered = useMemo(() => filterCoverage(rows, query, chapter, status), [rows, query, chapter, status]);
   const available = rows.filter((row) => row.available).length;
@@ -39,7 +41,7 @@ function Dashboard() {
     <main className="mx-auto max-w-5xl p-4 space-y-6">
       <div className="flex items-baseline justify-between gap-2 flex-wrap">
         <h1 className="text-2xl font-bold">Sheet coverage</h1>
-        <Button asChild variant="ghost"><Link to="/"><ArrowLeft />Home</Link></Button>
+        <Button asChild variant="ghost"><Link to="/atlas"><ArrowLeft />Home</Link></Button>
       </div>
       <div className="flex gap-2" role="group" aria-label="Sheet type">
         {(["presentations", "conditions"] as const).map((value) => <Button key={value} aria-pressed={kind === value} variant={kind === value ? "default" : "outline"} onClick={() => { setKind(value); reset(); }}>{value === "presentations" ? "Presentations" : "Conditions"}</Button>)}

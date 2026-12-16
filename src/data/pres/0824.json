@@ -362,6 +362,34 @@
   {
    "group": "Elderly",
    "advice": "Higher risk of NSAID-induced renal injury and GI bleeds. Monitor for falls if lower limb joints are affected."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Psoriatic arthritis is very uncommon at this age. A swollen joint or reduced limb movement needs urgent assessment for infection, including septic arthritis."
+  },
+  {
+   "group": "Children",
+   "advice": "Consider juvenile idiopathic arthritis and arrange paediatric rheumatology assessment; children with inflammatory arthritis may also need eye screening for uveitis. A hot, swollen joint or inability to bear weight requires urgent assessment for septic arthritis."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer confidential discussion and involve the adolescent in treatment decisions according to their capacity. Plan transition to adult rheumatology care and discuss reproductive risks of treatment where relevant."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter to support symptom assessment, informed consent and treatment decisions. Assess tuberculosis and hepatitis risks and arrange appropriate screening before biologic treatment."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider telehealth rheumatology consultation and coordinate local blood tests and medication monitoring. Do not delay urgent in-person assessment of a hot, swollen joint while awaiting a specialist appointment."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide an accessible examination and communication format, and assess how joint symptoms affect transfers, mobility and daily care. Offer supported decision-making and involve a chosen support person with the patient's consent."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and ask about pregnancy potential and reproductive plans without assumptions about gender or partners. Discuss treatment-related reproductive risks individually when choosing therapy."
   }
  ],
  "patientEducation": [
@@ -591,5 +619,469 @@
    "ask": "\"Do you smoke?\"",
    "reason": "Smoking significantly reduces the effectiveness of TNF-inhibitor biologics."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Children",
+   "ddx": "Psoriatic arthritis, Septic arthritis",
+   "clue": "A hot joint or refusal to bear weight needs urgent ED assessment; persistent inflammatory arthritis warrants paediatric rheumatology referral.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Calcium pyrophosphate deposition disease, Osteoarthritis, Septic arthritis",
+   "clue": "A new acute knee or wrist effusion warrants assessment for crystals and infection; fever may be absent.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Psoriatic arthritis",
+   "clue": "Ask about pregnancy and feeding plans before treatment; methotrexate is contraindicated in pregnancy and breastfeeding.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Injecting drug use",
+   "ddx": "Septic arthritis, Infective endocarditis",
+   "clue": "Fever with joint pain, a hot joint or embolic features warrants urgent hospital assessment and cultures.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Are your joints swollen and stiff for more than 30 minutes after waking?",
+    "answers": [
+     {
+      "answer": "Yes, particularly with a swollen finger or toe",
+      "pointsTo": "Psoriatic arthritis",
+      "why": "Inflammatory stiffness and dactylitis support inflammatory arthritis."
+     },
+     {
+      "answer": "Pain is mainly with use and stiffness is brief",
+      "pointsTo": "Osteoarthritis",
+      "why": "A mechanical pattern and bony enlargement favour osteoarthritis."
+     }
+    ]
+   },
+   {
+    "q": "Did one joint become intensely painful and swollen over hours?",
+    "answers": [
+     {
+      "answer": "Yes, especially with fever or inability to bear weight",
+      "pointsTo": "Septic arthritis",
+      "why": "Requires emergency assessment and aspiration; fever may be absent."
+     },
+     {
+      "answer": "Yes, particularly the first big-toe joint",
+      "pointsTo": "Gout",
+      "why": "Podagra is characteristic, but infection can coexist."
+     }
+    ]
+   },
+   {
+    "q": "Does back pain wake you at night and improve with movement?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Ankylosing spondylitis",
+      "why": "This is an inflammatory back-pain pattern; axial psoriatic arthritis is also possible."
+     }
+    ]
+   },
+   {
+    "q": "Do you have a painful red eye, light sensitivity or reduced vision?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Acute uveitis",
+      "why": "Needs same-day ophthalmic assessment to protect vision."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the joint symptoms begin, and were they sudden, intermittent or progressively persistent?",
+    "why": "A sudden attack suggests crystal arthritis or infection; persistent swelling suggests inflammatory arthritis."
+   },
+   {
+    "area": "Distribution",
+    "q": "Which joints are painful or visibly swollen, and are both sides affected in the same pattern?",
+    "why": "Asymmetric oligoarthritis, symmetric small-joint disease and monoarthritis have different differentials."
+   },
+   {
+    "area": "Stiffness",
+    "q": "How long does stiffness last after waking or sitting, and does movement improve it?",
+    "why": "Prolonged stiffness improving with movement suggests inflammation."
+   },
+   {
+    "area": "Dactylitis",
+    "q": "Has a whole finger or toe ever swollen from base to tip?",
+    "why": "Dactylitis supports a spondyloarthritis diagnosis."
+   },
+   {
+    "area": "Entheses",
+    "q": "Is there pain at the back of the heel, sole of the foot or other tendon insertions?",
+    "why": "Insertional pain can indicate enthesitis."
+   },
+   {
+    "area": "Axial symptoms",
+    "q": "Have you had persistent back or buttock pain that wakes you at night and improves with exercise?",
+    "why": "Identifies possible axial inflammatory disease, which PEST may miss."
+   },
+   {
+    "area": "Skin and nails",
+    "q": "When did psoriasis start, and have you noticed scalp, natal-cleft or umbilical plaques, nail pits or nails lifting?",
+    "why": "Hidden psoriasis and nail dystrophy support the clinical assessment."
+   },
+   {
+    "area": "Eye symptoms",
+    "q": "Have you had a painful red eye, sensitivity to light or blurred vision?",
+    "why": "Acute uveitis requires same-day assessment."
+   },
+   {
+    "area": "Bowel symptoms",
+    "q": "Have you had persistent diarrhoea, blood in the stool, abdominal pain or weight loss?",
+    "why": "May identify associated inflammatory bowel disease."
+   },
+   {
+    "area": "Infection",
+    "q": "Is any joint hot and rapidly swollen, or have you had fever, rigors, a recent skin infection or an injection into the joint?",
+    "why": "Identifies possible septic arthritis."
+   },
+   {
+    "area": "Recent exposures",
+    "q": "Did diarrhoea, painful urination or a new sexual exposure precede the joint symptoms?",
+    "why": "A preceding gastrointestinal or genitourinary infection suggests reactive arthritis."
+   },
+   {
+    "area": "Neck and neurological symptoms",
+    "q": "Have you developed severe neck pain, new limb weakness or numbness, or difficulty walking?",
+    "why": "Possible cervical cord compromise needs emergency assessment."
+   },
+   {
+    "area": "Treatment and safety",
+    "q": "What psoriasis, arthritis and over-the-counter medicines are you taking, including doses, alcohol use and any recent infections?",
+    "why": "Identifies treatment toxicity, interactions and immunosuppression risks."
+   },
+   {
+    "area": "Reproductive plans",
+    "q": "Is pregnancy possible now, or are you planning pregnancy or breastfeeding?",
+    "why": "This changes safe treatment choices, particularly for methotrexate and leflunomide."
+   },
+   {
+    "area": "Function and wellbeing",
+    "q": "How are pain and stiffness affecting sleep, work, walking, self-care and mood?",
+    "why": "Guides supportive care and identifies psychological distress."
+   },
+   {
+    "area": "Family history",
+    "q": "Does a close relative have psoriasis, psoriatic arthritis, inflammatory bowel disease or inflammatory back disease?",
+    "why": "Family history can support a spondyloarthritis diagnosis."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "PEST questionnaire",
+    "why": "Screen a person with psoriasis for peripheral joint symptoms.",
+    "positive": "Score 3 or more suggests possible psoriatic arthritis.",
+    "changes": "Refer to rheumatology; a lower score does not exclude PsA or axial disease."
+   },
+   {
+    "test": "CRP and ESR",
+    "why": "Assess systemic inflammation and provide a baseline.",
+    "positive": "Raised CRP or ESR supports inflammation but is not specific.",
+    "changes": "Normal results do not exclude PsA or infection and should not delay referral."
+   },
+   {
+    "test": "Rheumatoid factor and anti-CCP",
+    "why": "Help assess rheumatoid arthritis when the pattern is suggestive.",
+    "positive": "Anti-CCP positivity, particularly with symmetric synovitis, supports rheumatoid arthritis.",
+    "changes": "Negative results do not establish PsA; positive results do not completely exclude it."
+   },
+   {
+    "test": "Joint aspiration for cell count, crystals, Gram stain and culture",
+    "why": "Assess an unexplained acute effusion, especially when infection is possible.",
+    "positive": "Bacteria on culture support septic arthritis; negatively birefringent needle-shaped crystals support gout; positively birefringent rhomboid crystals support CPPD.",
+    "changes": "Send suspected septic arthritis immediately to ED. Crystals do not exclude coexisting infection."
+   },
+   {
+    "test": "Serum urate",
+    "why": "Support gout assessment and provide a baseline if urate-lowering therapy is considered.",
+    "positive": "Elevated urate supports the context but is not diagnostic.",
+    "changes": "A normal level during a flare does not exclude gout."
+   },
+   {
+    "test": "Plain X-rays of symptomatic hands or feet",
+    "why": "Assess established damage and alternative structural diagnoses.",
+    "positive": "Erosions with juxta-articular new bone formation can support PsA; pencil-in-cup change is late.",
+    "changes": "Normal X-rays do not exclude early disease or justify delaying rheumatology referral."
+   },
+   {
+    "test": "Musculoskeletal ultrasound or MRI of symptomatic joints or sacroiliac joints",
+    "why": "Assess suspected synovitis, enthesitis or axial disease when the diagnosis remains uncertain.",
+    "positive": "Ultrasound may show Doppler-active synovitis or enthesitis; sacroiliac MRI may show active sacroiliitis.",
+    "changes": "Arrange according to clinical suspicion and specialist access; do not delay referral."
+   },
+   {
+    "test": "FBC, liver function and renal function",
+    "why": "Establish baseline safety before potential anti-inflammatory or disease-modifying treatment.",
+    "positive": "Cytopenia, abnormal liver enzymes or reduced renal function identifies a potential treatment hazard.",
+    "changes": "Modify treatment and coordinate monitoring with the prescriber."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Psoriatic arthritis",
+    "features": "Inflammatory peripheral joint pain or swelling, enthesitis or axial pain in a person with psoriasis.",
+    "discriminator": "Dactylitis and psoriatic nail dystrophy support the diagnosis; neither is exclusive to PsA.",
+    "tests": "PEST, CRP/ESR, X-ray or ultrasound of symptomatic joints.",
+    "expected": "PEST may be 3 or more; imaging may show synovitis, erosions or new bone formation. Blood tests and early X-rays can be normal.",
+    "management": "If appropriate, naproxen 250–500 mg orally twice daily with food for short-term symptom relief; specialist-directed DMARD treatment for active disease.",
+    "disposition": "Refer promptly to rheumatology on clinical suspicion, regardless of PEST or blood results; GP review within 2–4 weeks while awaiting assessment."
+   },
+   {
+    "tier": "common",
+    "condition": "Osteoarthritis",
+    "features": "Activity-related joint pain, brief morning stiffness and bony enlargement.",
+    "discriminator": "Hard DIP nodes and pain with use rather than persistent synovitis.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Bony enlargement and reduced range of movement on examination.",
+    "management": "Exercise, joint protection and weight management where appropriate; consider topical anti-inflammatory treatment for a suitable joint.",
+    "disposition": "GP review in 4–6 weeks; physiotherapy or hand therapy if function is limited."
+   },
+   {
+    "tier": "common",
+    "condition": "Rheumatoid arthritis",
+    "features": "Persistent inflammatory swelling of multiple small joints, often symmetric.",
+    "discriminator": "MCP and PIP synovitis with relative DIP sparing.",
+    "tests": "Anti-CCP, rheumatoid factor, CRP/ESR and hand X-rays.",
+    "expected": "Anti-CCP or rheumatoid factor may be positive; imaging can show marginal erosions.",
+    "management": "Arrange specialist-directed DMARD treatment; use a short-term NSAID only if safe.",
+    "disposition": "Prompt rheumatology referral for persistent synovitis; GP review within 2–4 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Gout",
+    "features": "Abrupt severe, tender, swollen joint, often overnight.",
+    "discriminator": "First metatarsophalangeal attack or tophi.",
+    "tests": "Aspirate for crystals and culture when diagnosis is uncertain or infection is possible; serum urate.",
+    "expected": "Needle-shaped, negatively birefringent monosodium urate crystals; urate can be normal during a flare.",
+    "management": "If suitable, naproxen 500 mg orally twice daily with food during the acute attack; consider urate-lowering treatment for appropriate indications.",
+    "disposition": "Same-day ED assessment if septic arthritis is possible; otherwise GP review within 1–2 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Ankylosing spondylitis",
+    "features": "Persistent inflammatory back pain with reduced spinal mobility.",
+    "discriminator": "Night pain and morning stiffness improve with exercise; imaging demonstrates sacroiliitis.",
+    "tests": "Sacroiliac joint X-ray or MRI when indicated.",
+    "expected": "Sacroiliitis on imaging; early X-rays may be normal.",
+    "management": "Regular exercise and physiotherapy; if safe, naproxen 250–500 mg orally twice daily with food for symptoms.",
+    "disposition": "Refer to rheumatology for suspected axial spondyloarthritis; GP review within 2–4 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Reactive arthritis",
+    "features": "Asymmetric lower-limb arthritis after gastrointestinal or genitourinary infection.",
+    "discriminator": "Recent diarrhoea or urethritis followed by arthritis and possible enthesitis.",
+    "tests": "Chlamydia nucleic acid amplification test when indicated; stool testing if ongoing diarrhoea.",
+    "expected": "A relevant organism may be detected, although tests can be negative after the triggering infection.",
+    "management": "Treat an identified current infection according to Australian guidelines; an NSAID may relieve arthritis if safe.",
+    "disposition": "GP review within 1–2 weeks; rheumatology referral for persistent arthritis, and same-day assessment for a painful red eye."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Erosive osteoarthritis",
+    "features": "Painful inflammatory flares involving finger DIP and PIP joints.",
+    "discriminator": "Bony nodes with central rather than marginal erosions.",
+    "tests": "Hand X-rays.",
+    "expected": "Central erosions with a gull-wing appearance.",
+    "management": "Hand exercises, splints or hand therapy; consider topical anti-inflammatory treatment if appropriate.",
+    "disposition": "GP review in 4–6 weeks; rheumatology referral if diagnosis is uncertain or inflammation persists."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Calcium pyrophosphate deposition disease",
+    "features": "Acute swollen joint, commonly the knee or wrist, particularly in older adults.",
+    "discriminator": "CPP crystals on aspiration; imaging may show chondrocalcinosis.",
+    "tests": "Joint aspiration for crystals and culture; X-ray of the affected joint.",
+    "expected": "Positively birefringent rhomboid crystals; chondrocalcinosis may be present.",
+    "management": "If suitable, naproxen 250–500 mg orally twice daily with food for the acute attack.",
+    "disposition": "Same-day ED assessment if infection is possible; otherwise GP review within 1–2 weeks."
+   },
+   {
+    "tier": "rare",
+    "condition": "Arthritis mutilans",
+    "features": "Severe destructive psoriatic arthritis with marked loss of digit function.",
+    "discriminator": "Telescoping digits caused by bone resorption.",
+    "tests": "Hand or foot X-rays.",
+    "expected": "Severe osteolysis and joint destruction, sometimes with pencil-in-cup deformity.",
+    "management": "Urgent specialist-directed disease-modifying treatment and hand therapy; protect affected joints.",
+    "disposition": "Urgent rheumatology referral; GP review within 1–2 weeks to coordinate care."
+   },
+   {
+    "tier": "rare",
+    "condition": "SAPHO syndrome",
+    "features": "Anterior chest-wall bone or joint pain with acne or palmoplantar pustulosis.",
+    "discriminator": "Sternoclavicular hyperostosis or osteitis associated with characteristic skin disease.",
+    "tests": "Targeted CT or MRI of symptomatic bone or joints.",
+    "expected": "Hyperostosis, osteitis or bone marrow oedema in a compatible distribution.",
+    "management": "Specialist-directed treatment; an NSAID may be used for pain if safe.",
+    "disposition": "Refer to rheumatology for diagnostic assessment; GP review within 2–4 weeks."
+   },
+   {
+    "tier": "rare",
+    "condition": "Infective endocarditis",
+    "features": "Persistent fever, constitutional symptoms and musculoskeletal pain, sometimes with embolic signs.",
+    "discriminator": "Fever with a new murmur, embolic features or relevant valve or bloodstream-infection risk.",
+    "tests": "Multiple blood cultures and echocardiography.",
+    "expected": "Blood cultures may grow a causative organism; echocardiography may show a vegetation.",
+    "management": "Hospital-directed intravenous antibiotics after blood cultures where feasible; do not delay treatment in sepsis.",
+    "disposition": "Immediate ED referral for suspected endocarditis; call 000 if unstable."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Septic arthritis",
+    "features": "Acute painful, swollen joint with restricted active and passive movement; fever may be absent.",
+    "discriminator": "Rapid monoarthritis, especially with inability to bear weight or immunosuppression.",
+    "tests": "Urgent joint aspiration for cell count, Gram stain, culture and crystals; blood cultures.",
+    "expected": "Synovial culture may identify bacteria; Gram stain can be negative.",
+    "management": "Urgent hospital aspiration, drainage and empiric intravenous antibiotics guided by local protocols.",
+    "disposition": "Immediate ED; call 000 if systemically unwell or unable to travel safely."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute uveitis",
+    "features": "Painful red eye with photophobia or blurred vision.",
+    "discriminator": "Ciliary redness and light sensitivity in an eye associated with inflammatory arthritis.",
+    "tests": "Urgent ophthalmic slit-lamp examination.",
+    "expected": "Anterior chamber cells and flare.",
+    "management": "Ophthalmologist-directed corticosteroid and cycloplegic eye drops after assessment.",
+    "disposition": "Same-day ophthalmology or ED assessment; call 000 if unable to travel safely."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "C1-C2 subluxation",
+    "features": "Severe upper neck pain or new neurological symptoms in a person with inflammatory arthritis.",
+    "discriminator": "New weakness, gait change or sensory symptoms suggest cord compromise.",
+    "tests": "Urgent specialist-directed cervical imaging, often including MRI when cord compression is suspected.",
+    "expected": "Atlantoaxial malalignment and possible cord compression.",
+    "management": "Avoid neck manipulation; immobilise as clinically indicated and arrange emergency spinal assessment.",
+    "disposition": "Immediate ED; call 000 for new neurological deficits or unsafe transport."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Fibromyalgia",
+    "features": "Widespread pain, fatigue, unrefreshing sleep and cognitive symptoms.",
+    "discriminator": "Widespread tenderness without objective synovitis; it can coexist with inflammatory arthritis.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Widespread pain with associated fatigue or sleep disturbance and no examination evidence of synovitis.",
+    "management": "Education, paced graded activity, sleep support and psychological strategies tailored to the patient.",
+    "disposition": "GP review in 4–6 weeks; reassess if objective joint swelling develops."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "naproxen",
+    "dose": "250–500 mg",
+    "route": "oral",
+    "frequency": "twice daily with food",
+    "duration": "shortest effective duration",
+    "adverse": "Dyspepsia, gastrointestinal bleeding, fluid retention and kidney injury.",
+    "contraindications": "Active peptic ulcer or bleeding, severe kidney impairment, severe heart failure or NSAID hypersensitivity.",
+    "monitoring": "Blood pressure, renal function and gastrointestinal symptoms; check interactions including anticoagulants and ACE inhibitor–diuretic combinations.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "methotrexate",
+    "dose": "10–25 mg",
+    "route": "oral or subcutaneous",
+    "frequency": "once weekly, not daily",
+    "duration": "Specialist-directed ongoing treatment.",
+    "adverse": "Nausea, mouth ulcers, cytopenias and liver toxicity.",
+    "contraindications": "Pregnancy, breastfeeding, severe renal impairment and significant liver disease.",
+    "monitoring": "Baseline FBC, liver and renal function; frequent blood tests initially and after dose changes, then according to the specialist plan. Avoid trimethoprim.",
+    "source": "Australian Rheumatology Association methotrexate medicine information; Australian Medicines Handbook"
+   },
+   {
+    "drug": "folic acid",
+    "dose": "5 mg",
+    "route": "oral",
+    "frequency": "once weekly on a different day from methotrexate",
+    "duration": "While taking methotrexate, according to the specialist plan.",
+    "adverse": "Usually well tolerated.",
+    "contraindications": "Hypersensitivity.",
+    "monitoring": "Confirm adherence and timing with the methotrexate monitoring plan.",
+    "source": "Australian Rheumatology Association methotrexate medicine information"
+   },
+   {
+    "drug": "adalimumab",
+    "dose": "40 mg",
+    "route": "subcutaneous",
+    "frequency": "every 2 weeks",
+    "duration": "Specialist-directed ongoing treatment.",
+    "adverse": "Serious infection, injection-site reactions and tuberculosis reactivation.",
+    "contraindications": "Active serious infection, demyelinating disease and moderate-to-severe heart failure.",
+    "monitoring": "Screen for tuberculosis and hepatitis before treatment; check vaccination status and monitor for infection. Avoid live vaccines during treatment.",
+    "source": "Australian Rheumatology Association adalimumab medicine information; Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Go immediately to ED for a rapidly swollen, hot, very painful joint or inability to bear weight; call 000 if severely unwell or transport is unsafe.",
+    "Obtain same-day ophthalmology or ED assessment for a painful red eye, photophobia or reduced vision.",
+    "Call 000 for severe neck pain with new weakness, numbness or difficulty walking.",
+    "Seek urgent assessment for fever or signs of serious infection, especially while taking immunosuppressive treatment."
+   ],
+   "amber": [
+    "Contact the GP promptly for new persistent joint swelling, a swollen whole digit, worsening back stiffness or a significant decline in function.",
+    "Contact the prescriber promptly for mouth ulcers, unusual bruising, severe diarrhoea or other possible DMARD toxicity.",
+    "Discuss pregnancy or pregnancy plans urgently before starting or continuing potentially harmful medicines."
+   ],
+   "green": [
+    "Keep the rheumatology appointment and prescribed blood-monitoring schedule.",
+    "Maintain gentle movement and exercise within tolerance; seek support for sleep, function and mood.",
+    "A normal CRP, negative antibody result or low PEST score does not rule out psoriatic arthritis."
+   ]
+  },
+  "pearls": [
+   "Refer on clinical suspicion; PEST helps screen peripheral disease but can miss axial involvement.",
+   "CASPAR is a classification tool for established inflammatory articular disease, not a stand-alone diagnostic or screening test.",
+   "Dactylitis is suggestive, not pathognomonic, of psoriatic arthritis.",
+   "HLA-B27 is not a routine baseline test for every patient with suspected PsA.",
+   "Do not use serum urate to exclude gout; crystals also do not exclude concurrent septic arthritis.",
+   "Allopurinol does not always need to be deferred until a flare has completely resolved; follow current guidance and arrange appropriate flare prophylaxis.",
+   "Methotrexate is taken once weekly. Specialist selection of DMARDs depends on disease domains, comorbidity and reproductive plans."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Children",
+    "ddx": "Psoriatic arthritis, Septic arthritis",
+    "clue": "A hot joint or refusal to bear weight needs urgent ED assessment; persistent inflammatory arthritis warrants paediatric rheumatology referral."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Calcium pyrophosphate deposition disease, Osteoarthritis, Septic arthritis",
+    "clue": "A new acute knee or wrist effusion warrants assessment for crystals and infection; fever may be absent."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Psoriatic arthritis",
+    "clue": "Ask about pregnancy and feeding plans before treatment; methotrexate is contraindicated in pregnancy and breastfeeding."
+   },
+   {
+    "variant": "Injecting drug use",
+    "ddx": "Septic arthritis, Infective endocarditis",
+    "clue": "Fever with joint pain, a hot joint or embolic features warrants urgent hospital assessment and cultures."
+   }
+  ]
+ }
 }

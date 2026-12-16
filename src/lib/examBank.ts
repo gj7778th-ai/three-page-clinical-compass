@@ -1,3 +1,4 @@
+import { namePatients } from "./patientNames";
 export type KfpQ = { q: string; options: string[]; max: number; answers: number[]; why: string };
 export type Kfp = { id: string; title: string; stem: string; questions: KfpQ[]; p?: string };
 export type Mcq = { id: string; stem: string; options: string[]; answer: number; why: string };
@@ -26,6 +27,17 @@ export async function loadIndex(): Promise<ExamIndex> {
   return r.json();
 }
 export async function loadUnit(id: string): Promise<ExamUnit> {
-  const r = await fetch(`/exam/${id}.json`);
-  return r.json();
+  const [r, l] = await Promise.all([fetch(`/exam/${id}.json`), fetch("/exam/lengthened.json").catch(() => null)]);
+  const unit = (await r.json()) as ExamUnit;
+  const long: Record<string, string> = l?.ok ? await l.json().catch(() => ({})) : {};
+  return namePatients(applyLengthened(unit, id, long), id);
+}
+
+/** Owner 15 Dec 2026: longer scenario text (keyed unit|kind|set|vignette) replaces one-line stems; answers and options unchanged. */
+export function applyLengthened(u: ExamUnit, id: string, long: Record<string, string>): ExamUnit {
+  return {
+    ...u,
+    mcq: u.mcq.map((m, i) => ({ ...m, stem: long[`${id}|mcq|${i}|0`] ?? m.stem })),
+    ...(u.emq && { emq: u.emq.map((e, si) => ({ ...e, vignettes: e.vignettes.map((v, vi) => ({ ...v, stem: long[`${id}|emq|${si}|${vi}`] ?? v.stem })) })) }),
+  };
 }

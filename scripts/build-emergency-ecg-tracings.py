@@ -30,6 +30,16 @@ def peaked(t): return regular(80, tw=2.6)(t)
 def stemi(t): return regular(80, st=0.45, tw=1.6)(t)
 def svt(t): return regular(180, p=False)(t)
 def brady(t): return regular(35)(t)
+def _phase(rate, t): rr=60/rate; return ((t+rr/2)%rr)-rr/2
+def pe(t):
+    x=_phase(108,t)  # sinus tachycardia, deep S wave, inverted T (RV strain)
+    return beat(x, tw=-1.1) - 0.45*math.exp(-((x-0.03)/0.012)**2)
+def pericarditis(t):
+    x=_phase(85,t)
+    y=beat(x)
+    if -0.12 < x < -0.03: y -= 0.13  # PR segment depression
+    if 0.04 < x < 0.24: y += 0.12 + 0.16*((x-0.04)/0.2)**2  # concave (saddle) ST elevation
+    return y
 STRIPS=[("Normal sinus rhythm (75/min)","Regular, P before every QRS, narrow QRS.",regular(75)),
 ("Sinus bradycardia (35/min)","Slow regular rhythm; check perfusion — atropine, pacing if unstable.",brady),
 ("Atrial fibrillation","Irregularly irregular, no P waves, fibrillatory baseline.",af),
@@ -39,7 +49,9 @@ STRIPS=[("Normal sinus rhythm (75/min)","Regular, P before every QRS, narrow QRS
 ("Asystole","Flat line — check leads and gain; non-shockable: CPR, adrenaline.",asys),
 ("Complete (third-degree) heart block","P waves and broad QRS dissociated; slow escape — pacing pathway.",chb),
 ("ST elevation (STEMI pattern)","ST raised after QRS in contiguous leads — call 000, aspirin, reperfusion.",stemi),
-("Hyperkalaemia","Tall peaked T waves; later broad QRS — calcium, insulin-glucose, urgent transfer.",peaked)]
+("Hyperkalaemia","Tall peaked T waves; later broad QRS — calcium, insulin-glucose, urgent transfer.",peaked),
+("Pulmonary embolism (sinus tachycardia 108/min, S1Q3T3, RV strain)","Sinus tachycardia is the commonest finding; deep S in lead I, Q wave and inverted T in lead III (S1Q3T3), T inversion V1–V4, right axis or new RBBB. A normal ECG does not exclude PE — assess with Wells/PERC, oxygen, anticoagulate, urgent transfer if unstable.",pe),
+("Acute pericarditis (85/min)","Widespread concave (saddle-shaped) ST elevation with PR depression; PR elevation and ST depression only in aVR, no reciprocal ST depression elsewhere (unlike STEMI); may show Spodick's sign. Check for effusion/tamponade; NSAID plus colchicine if uncomplicated.",pericarditis)]
 html='<!--tracings--><h3>Rhythm strips (schematic tracings)</h3><p>Schematic lead II strips at 25 mm/s for quick recognition. Always confirm on a 12-lead ECG and treat the patient, not the monitor.</p>'
 html+=''.join(f'<figure style="margin:12px 0"><figcaption><b>{t}</b> — {d}</figcaption>{strip(f)}</figure>' for t,d,f in STRIPS)+'<!--/tracings-->'
 p=pathlib.Path('public/chat-guides/emergency-ecg.html'); s=p.read_text()

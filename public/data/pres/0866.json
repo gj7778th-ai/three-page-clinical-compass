@@ -323,6 +323,34 @@
   {
    "group": "Diabetes",
    "detail": "Poor wound healing and high infection risk. Foot burns require urgent podiatry/vascular review."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Refer burns in infants under 12 months to a burns service. Assess carefully for hypothermia and possible non-accidental injury, and follow mandatory reporting requirements where applicable."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Consider accidental injury, self-harm and interpersonal violence, and offer a confidential discussion. Assess the young person's capacity to consent in line with local law."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Arrange urgent assessment for significant burns in pregnancy, with obstetric input where appropriate. Paracetamol is generally compatible with pregnancy and breastfeeding; avoid NSAIDs from 20 weeks of pregnancy unless specifically advised by a clinician."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer an Aboriginal or Torres Strait Islander health worker or liaison officer if available, and discuss wound care and follow-up in a culturally safe way. Ask about practical or cultural concerns that could affect treatment or transfer."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Start first aid with 20 minutes of cool running water, keeping the rest of the patient warm. Discuss potentially significant burns early with a burns service and plan transport and follow-up; obtain consent before sharing clinical photographs."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Impaired sensation or mobility may delay detection or escape from a burn, so assess the full extent of injury. Use accessible communication and supported decision-making, obtaining consent from the person wherever possible."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person's affirmed name and pronouns, and offer privacy and choice where possible when removing clothing or binders and examining burns, particularly on the chest or genitals."
   }
  ],
  "patientEducation": [
@@ -530,5 +558,450 @@
    "ask": "\"Do you smoke or vape?\"",
    "reason": "Smoking significantly impairs wound healing and increases infection risk; affects COHb interpretation."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Superficial thermal scald, Staphylococcal scalded skin syndrome",
+   "clue": "Infants lose heat quickly; keep the rest of the body warm and discuss burns with a paediatric burns service.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Superficial thermal scald, Bullous impetigo, Staphylococcal scalded skin syndrome",
+   "clue": "Use an age-adjusted Lund and Browder chart; assess whether the burn pattern and history are consistent.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Superficial thermal scald",
+   "clue": "Thin skin and impaired mobility can make burns deeper or delay escape; assess depth and ability to manage dressings.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Chemical burn, High-voltage internal electrical injury",
+   "clue": "Begin safe first aid and contact a burns service early to plan transport and follow-up.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Occupation or activity involving chemical exposure",
+   "ddx": "Chemical burn, Contact dermatitis",
+   "clue": "Identify the product and obtain its safety data sheet; irrigate and contact Poisons Information on 13 11 26.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Was the burn caused by hot liquid, a hot object, flame, sunlight or friction?",
+    "answers": [
+     {
+      "answer": "Hot liquid with immediate pain and blistering",
+      "pointsTo": "Superficial thermal scald",
+      "why": "The distribution and timing fit a scald."
+     },
+     {
+      "answer": "Abrasion after sliding on a road or treadmill",
+      "pointsTo": "Friction burn",
+      "why": "Friction can produce both abrasion and thermal injury."
+     }
+    ]
+   },
+   {
+    "q": "Was there smoke exposure in an enclosed space, a voice change or breathing difficulty?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Inhalation injury, carbon monoxide poisoning",
+      "why": "Airway swelling may be delayed and pulse oximetry can be falsely reassuring."
+     }
+    ]
+   },
+   {
+    "q": "Was electricity or a chemical involved?",
+    "answers": [
+     {
+      "answer": "High-voltage electricity or lightning",
+      "pointsTo": "High-voltage internal electrical injury",
+      "why": "Deep injury and arrhythmia can occur despite a small skin wound."
+     },
+     {
+      "answer": "Acid, alkali or another chemical",
+      "pointsTo": "Chemical burn",
+      "why": "Injury can continue until the agent is removed."
+     }
+    ]
+   },
+   {
+    "q": "Did a new medicine precede the eruption, or has a patch recurred in exactly the same place?",
+    "answers": [
+     {
+      "answer": "New medicine followed by painful skin and mouth or eye lesions",
+      "pointsTo": "Stevens-Johnson syndrome / toxic epidermal necrolysis",
+      "why": "Drug-associated skin detachment with mucosal involvement is an emergency."
+     },
+     {
+      "answer": "A recurrent patch at the same site after a medicine",
+      "pointsTo": "Fixed drug eruption",
+      "why": "Recurrence at an identical site is characteristic."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the injury or skin change occur, and has it spread or changed since?",
+    "why": "Establishes cooling eligibility and progression."
+   },
+   {
+    "area": "Mechanism",
+    "q": "What contacted the skin, how hot was it, and how long was contact?",
+    "why": "Exposure and contact time help estimate depth."
+   },
+   {
+    "area": "First aid",
+    "q": "Was cool running water used, for how long and how soon; was anything else applied?",
+    "why": "Identifies incomplete cooling and potentially harmful applications."
+   },
+   {
+    "area": "Pain and sensation",
+    "q": "Where is it painful, itchy or numb, and is the pain worsening or unusually severe?",
+    "why": "Helps distinguish dermatitis, deep burn and severe infection."
+   },
+   {
+    "area": "Smoke",
+    "q": "Was there smoke or fire in an enclosed space; any cough, hoarseness, headache or breathlessness?",
+    "why": "Screens for inhalation and carbon monoxide injury."
+   },
+   {
+    "area": "Electricity",
+    "q": "What was the electrical source and voltage; was there a fall, loss of consciousness or palpitations?",
+    "why": "Identifies cardiac, deep-tissue and associated trauma risks."
+   },
+   {
+    "area": "Chemicals",
+    "q": "What product was involved, where did it contact you, and is the container or safety data sheet available?",
+    "why": "Guides decontamination and poison-centre advice."
+   },
+   {
+    "area": "Distribution and function",
+    "q": "Are the face, eyes, hands, feet, genitals or joints involved; can you move and feel the affected area?",
+    "why": "Identifies functional risk and burns requiring specialist discussion."
+   },
+   {
+    "area": "Blisters and infection",
+    "q": "When did blisters appear, and is there spreading redness, discharge, fever or chills?",
+    "why": "Distinguishes early blistering from possible secondary infection."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "Have you started or taken any medicines recently, or contacted plants, citrus, detergents or new dressings?",
+    "why": "Identifies drug eruptions and contact or phototoxic reactions."
+   },
+   {
+    "area": "Mucosa",
+    "q": "Are your eyes sore or red, or do you have painful mouth or genital sores?",
+    "why": "Screens for severe mucocutaneous drug reactions."
+   },
+   {
+    "area": "Tetanus and healing",
+    "q": "Have you completed tetanus vaccinations and when was the last dose; do you have diabetes, vascular disease or immunosuppression?",
+    "why": "Guides tetanus prophylaxis and anticipates impaired healing."
+   },
+   {
+    "area": "Safety and circumstances",
+    "q": "Can you tell me how this happened, who was present and whether you feel safe at home?",
+    "why": "Assesses consistency, safeguarding and support without assuming intent."
+   },
+   {
+    "area": "Impact and follow-up",
+    "q": "Can you manage pain, dressings and daily activities, and return for review?",
+    "why": "Determines practical support and a safe follow-up plan."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Burn examination and Lund and Browder chart",
+    "why": "Estimate depth and size for referral and treatment.",
+    "positive": "Blistering with moist pink skin suggests superficial partial thickness; dry, pale, insensate skin suggests full thickness.",
+    "changes": "Count partial- and full-thickness areas in TBSA, not isolated erythema; discuss deep or significant burns with a burns service."
+   },
+   {
+    "test": "Venous or arterial blood gas with co-oximetry",
+    "why": "Assess suspected carbon monoxide exposure after smoke inhalation.",
+    "positive": "Elevated carboxyhaemoglobin supports exposure; a low level after oxygen or delay does not exclude it.",
+    "changes": "Give high-concentration oxygen and arrange emergency assessment; ordinary pulse oximetry cannot exclude poisoning."
+   },
+   {
+    "test": "ECG",
+    "why": "Screen for cardiac effects of electrical injury.",
+    "positive": "Arrhythmia, conduction abnormality or ischaemic changes.",
+    "changes": "Abnormal findings or high-voltage exposure require emergency cardiac monitoring."
+   },
+   {
+    "test": "Creatine kinase, renal function and urine testing",
+    "why": "Assess suspected deep electrical injury and rhabdomyolysis in ED.",
+    "positive": "Elevated creatine kinase and pigment-positive urine support muscle injury.",
+    "changes": "Guides monitored fluids and renal assessment."
+   },
+   {
+    "test": "Wound swab",
+    "why": "Investigate purulent or clinically infected burn, not a clean healing burn.",
+    "positive": "Growth of a plausible pathogen, interpreted with clinical findings.",
+    "changes": "May guide antibiotic choice if infection is present or treatment fails."
+   },
+   {
+    "test": "Skin biopsy with direct immunofluorescence",
+    "why": "Investigate suspected pemphigus vulgaris.",
+    "positive": "Intraepidermal acantholysis and intercellular IgG deposition.",
+    "changes": "Supports urgent dermatology-directed immunosuppressive treatment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Superficial thermal scald",
+    "features": "Immediate pain after hot liquid; red skin, sometimes with blisters.",
+    "discriminator": "Moist, pink, blanching blistered skin indicates superficial partial-thickness injury.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Burn distribution corresponds to the liquid exposure.",
+    "management": "Cool under running water for 20 minutes if within 3 hours; cover with a non-adherent dressing. Adult paracetamol 1 g orally every 4–6 hours as needed, maximum 4 g/day.",
+    "disposition": "Review within 48 hours; discuss deep burns, special sites or significant TBSA with a burns service."
+   },
+   {
+    "tier": "common",
+    "condition": "Sunburn",
+    "features": "Tender, diffuse erythema on sun-exposed skin after UV exposure.",
+    "discriminator": "Clothing lines spare covered skin; simple erythema has no blisters.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Blanching erythema confined to exposed areas.",
+    "management": "Cool with running water, avoid further sun and use moisturiser once cooled. Adult paracetamol 1 g orally every 4–6 hours as needed, maximum 4 g/day.",
+    "disposition": "GP review within 48 hours if blistering or worsening; ED for severe systemic illness or inability to maintain hydration."
+   },
+   {
+    "tier": "common",
+    "condition": "Friction burn",
+    "features": "Painful abrasion after contact with a moving surface or road.",
+    "discriminator": "Abraded skin may contain visible dirt or embedded debris.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Superficial abrasion or partial-thickness injury at the contact site.",
+    "management": "Cool, irrigate to remove loose debris, cover with a non-adherent dressing and assess tetanus status. Adult paracetamol 1 g orally every 4–6 hours as needed, maximum 4 g/day.",
+    "disposition": "Review within 48 hours; discuss deep or contaminated friction burns with a burns service."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Cellulitis",
+    "features": "Expanding warmth, tenderness and erythema, sometimes with fever.",
+    "discriminator": "Spreading inflammation extends beyond the original wound rather than remaining confined to the contact area.",
+    "tests": "Clinical diagnosis; swab if purulent discharge is present.",
+    "expected": "Clinical spreading erythema; a purulent swab may grow a causative bacterium.",
+    "management": "For uncomplicated adult cellulitis, cephalexin 500 mg orally four times daily for 5 days if suitable; mark the edge and reassess.",
+    "disposition": "GP review within 24–48 hours; ED sooner for systemic illness, rapid progression or severe pain."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Staphylococcal scalded skin syndrome",
+    "features": "Fever, tender widespread erythema and fragile superficial skin peeling, usually in young children.",
+    "discriminator": "Periorificial crusting and superficial desquamation with mucous membranes typically spared.",
+    "tests": "Clinical assessment; culture suspected primary infection site and blood cultures if systemically unwell.",
+    "expected": "Staphylococcus aureus may grow from the primary focus; blister fluid is often sterile.",
+    "management": "Arrange hospital care for intravenous antistaphylococcal antibiotics, fluids and skin care.",
+    "disposition": "Immediate ED assessment, especially for an unwell child."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Phytophotodermatitis",
+    "features": "Delayed erythema or blistering after plant or citrus juice contact followed by sunlight.",
+    "discriminator": "Streaks or drip-shaped patches followed by hyperpigmentation.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A pattern matching plant contact on sun-exposed skin.",
+    "management": "Wash off exposure, protect from sun and use a non-adherent dressing for blisters; consider topical corticosteroid for inflammation.",
+    "disposition": "GP review within 48 hours if blistered; dermatology review if diagnosis is uncertain or persistent."
+   },
+   {
+    "tier": "rare",
+    "condition": "Pemphigus vulgaris",
+    "features": "Persistent painful oral erosions and fragile flaccid blisters that break into erosions.",
+    "discriminator": "Mucosal erosions often precede widespread skin lesions without a thermal exposure.",
+    "tests": "Skin biopsy for histology and perilesional direct immunofluorescence.",
+    "expected": "Acantholysis with intercellular IgG deposition.",
+    "management": "Protect erosions and arrange dermatologist-directed systemic treatment; assess hydration and oral intake.",
+    "disposition": "Urgent dermatology referral; ED if extensive skin loss, infection or poor oral intake."
+   },
+   {
+    "tier": "rare",
+    "condition": "High-voltage internal electrical injury",
+    "features": "Electrical contact with possible small entry wound, deep muscle injury or fall.",
+    "discriminator": "External skin damage can underestimate internal tissue damage.",
+    "tests": "ECG, creatine kinase, renal function and urine testing in ED.",
+    "expected": "Possible arrhythmia, elevated creatine kinase or pigment-positive urine.",
+    "management": "Disconnect the power safely; cover wounds and arrange monitored resuscitation and assessment for trauma.",
+    "disposition": "Call 000 for high-voltage injury or lightning; emergency and burns-service assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Stevens-Johnson syndrome / toxic epidermal necrolysis",
+    "features": "Painful skin eruption and epidermal detachment with oral, ocular or genital mucosal involvement, often after a new medicine.",
+    "discriminator": "SJS and TEN are severity variants of the same drug-associated epidermal necrolysis spectrum.",
+    "tests": "Urgent clinical assessment and skin biopsy in hospital.",
+    "expected": "Epidermal necrosis on biopsy supports the diagnosis.",
+    "management": "Stop the suspected medicine; protect skin and arrange specialist supportive care and urgent ophthalmology assessment.",
+    "disposition": "Immediate ED transfer; hospital dermatology and burns or intensive-care input."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Necrotising fasciitis",
+    "features": "Rapidly progressive severe pain, swelling and systemic toxicity, sometimes with bullae.",
+    "discriminator": "Pain out of proportion to early skin findings is a major warning sign.",
+    "tests": "Urgent surgical assessment; blood cultures and imaging only if they do not delay surgery.",
+    "expected": "Operative findings of necrotic fascia; cultures may identify the pathogen.",
+    "management": "Immediate surgical source control and hospital-administered broad-spectrum intravenous antibiotics.",
+    "disposition": "Call 000 or transfer immediately to ED for surgical assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Inhalation injury",
+    "features": "Smoke exposure with cough, hoarseness, soot in the mouth, wheeze or stridor.",
+    "discriminator": "Enclosed-space exposure and evolving voice or breathing changes raise concern for airway oedema.",
+    "tests": "Airway assessment and blood gas with co-oximetry; specialist airway examination when indicated.",
+    "expected": "Soot or airway inflammation may be seen; elevated carboxyhaemoglobin may indicate associated exposure.",
+    "management": "Call 000, give high-concentration oxygen if available and monitor the airway; do not rely on normal pulse oximetry.",
+    "disposition": "Immediate ED transfer for airway and smoke-toxicity assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Chemical burn",
+    "features": "Pain or tissue injury after contact with a corrosive substance.",
+    "discriminator": "Alkali exposure can cause progressive deep injury despite an initially limited appearance.",
+    "tests": "Clinical assessment and identification of the substance; ocular pH testing in hospital for eye exposure.",
+    "expected": "Contact-site tissue injury; abnormal ocular pH may persist until adequate irrigation.",
+    "management": "Protect rescuers, remove contaminated clothing and brush off dry powder before prolonged running-water irrigation. Call Poisons Information on 13 11 26 for agent-specific advice.",
+    "disposition": "Immediate ED and burns-service assessment for significant chemical burns; urgent eye assessment for ocular exposure."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Contact dermatitis",
+    "features": "Itchy erythema or vesicles after contact with a detergent, plant, dressing or other substance.",
+    "discriminator": "Itch and a sharply contact-limited pattern favour dermatitis over thermal injury.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Eczema corresponds to the area of exposure.",
+    "management": "Remove the trigger, wash the skin and apply emollient; consider topical corticosteroid for inflammation.",
+    "disposition": "GP review within 1–2 weeks; dermatology referral for persistent or recurrent dermatitis."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Bullous impetigo",
+    "features": "Fragile superficial blisters that rupture, leaving crusted erosions, often in children.",
+    "discriminator": "A collarette of scale around a ruptured bulla supports the diagnosis.",
+    "tests": "Clinical diagnosis; swab an erosion if recurrent, extensive or not responding.",
+    "expected": "Swab may grow Staphylococcus aureus.",
+    "management": "Clean lesions and limit contact transmission; for extensive infection, an adult may receive cephalexin 500 mg orally four times daily for 5 days if suitable.",
+    "disposition": "GP review within 48–72 hours if not improving; urgent review for fever or rapidly spreading infection."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Fixed drug eruption",
+    "features": "Well-defined dusky patch, sometimes blistered, after medicine exposure.",
+    "discriminator": "Recurs at the same site on re-exposure and may leave hyperpigmentation.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A reproducible relationship between the medicine and the same skin site.",
+    "management": "Stop and document the suspected medicine; avoid re-exposure and consider topical corticosteroid.",
+    "disposition": "GP review within 1 week; urgent ED assessment if widespread detachment or mucosal symptoms develop."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "Adult: 1 g; maximum 4 g in 24 hours",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term",
+    "adverse": "Hepatotoxicity in overdose",
+    "contraindications": "Hypersensitivity; use caution in liver disease or low body weight",
+    "monitoring": "Pain relief and total paracetamol from all products",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Ibuprofen",
+    "dose": "Adult: 400 mg",
+    "route": "Oral",
+    "frequency": "Three times daily with food as needed",
+    "duration": "Shortest effective duration",
+    "adverse": "Dyspepsia, gastrointestinal bleeding, kidney injury",
+    "contraindications": "Active peptic ulcer, severe kidney disease, significant heart failure; avoid from 20 weeks of pregnancy unless specifically advised",
+    "monitoring": "Pain, hydration and renal function when clinically indicated",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Cephalexin",
+    "dose": "Adult: 500 mg",
+    "route": "Oral",
+    "frequency": "Four times daily",
+    "duration": "5 days",
+    "adverse": "Diarrhoea, nausea, rash",
+    "contraindications": "Cephalexin hypersensitivity; assess serious beta-lactam allergy",
+    "monitoring": "Clinical response and adverse effects; adjust for renal impairment",
+    "source": "Therapeutic Guidelines: Antibiotic"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for breathing difficulty, stridor, collapse, major trauma or high-voltage electrical injury.",
+    "Immediate ED assessment for rapidly spreading redness with severe pain, systemic illness, widespread skin detachment or painful mouth or eye lesions.",
+    "Urgent assessment for a tight circumferential burn with increasing pain, pain on passive stretch, numbness or impaired circulation; do not wait for loss of pulses.",
+    "Smoke exposure with headache, confusion or breathing symptoms needs emergency assessment even if pulse oximetry is normal."
+   ],
+   "amber": [
+    "Seek same-day advice for increasing redness, discharge, fever, worsening pain or a dressing that cannot be managed.",
+    "Discuss deep burns, burns of special sites, chemical or electrical burns and burns with uncertain depth with a burns service.",
+    "Refer burns not healed by 14 days for burns-service assessment."
+   ],
+   "green": [
+    "For a minor burn, cool with running water for 20 minutes within 3 hours; keep the rest of the person warm.",
+    "Keep the dressing clean and dry, elevate an affected limb and attend the planned 48-hour review.",
+    "Check tetanus vaccination and need for immunoglobulin using the Australian Immunisation Handbook."
+   ]
+  },
+  "pearls": [
+   "Estimate burn TBSA using partial- and full-thickness injury only; the patient's palm including fingers approximates 1% TBSA.",
+   "Burn depth can evolve: reassess at 48 hours rather than relying on the first appearance.",
+   "A normal early chest X-ray or ordinary pulse oximetry does not exclude inhalation injury or carbon monoxide poisoning.",
+   "Do not give routine systemic antibiotics for an uninfected burn.",
+   "If a child's burn pattern or history raises safeguarding concerns, document objectively, assess immediate safety and follow local mandatory reporting requirements."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Superficial thermal scald, Staphylococcal scalded skin syndrome",
+    "clue": "Infants lose heat quickly; keep the rest of the body warm and discuss burns with a paediatric burns service."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Superficial thermal scald, Bullous impetigo, Staphylococcal scalded skin syndrome",
+    "clue": "Use an age-adjusted Lund and Browder chart; assess whether the burn pattern and history are consistent."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Superficial thermal scald",
+    "clue": "Thin skin and impaired mobility can make burns deeper or delay escape; assess depth and ability to manage dressings."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Chemical burn, High-voltage internal electrical injury",
+    "clue": "Begin safe first aid and contact a burns service early to plan transport and follow-up."
+   },
+   {
+    "variant": "Occupation or activity involving chemical exposure",
+    "ddx": "Chemical burn, Contact dermatitis",
+    "clue": "Identify the product and obtain its safety data sheet; irrigate and contact Poisons Information on 13 11 26."
+   }
+  ]
+ }
 }

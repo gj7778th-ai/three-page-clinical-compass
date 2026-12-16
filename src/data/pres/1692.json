@@ -343,6 +343,22 @@
   {
    "group": "People with Disabilities",
    "advice": "Direct communication with the person, not the carer; verify if NDIS support hours are delivered; contact NDIS Quality and Safeguards Commission if institutional abuse occurs."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "For adults aged 18–19, ask privately about controlling partners or family members and interference with friendships, education or access to care. Explain confidentiality and its limits before discussing support options."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Ask privately whether a partner or family member is restricting antenatal or postnatal care, contact with supports or access to feeding assistance. Discuss a safe way to involve maternity services without alerting the person causing concern."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider transport, distance, limited privacy and dependence on the person causing concern as barriers to accessing help. Ask whether telehealth or contact with a service outside the local community would be safe and practical."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask whether threats to disclose sexuality, gender identity or HIV status are being used to isolate the person. Recognise chosen family as potential trusted supports and seek consent before involving anyone."
   }
  ],
  "patientEducation": [
@@ -692,5 +708,404 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Elder abuse, Early dementia or mild cognitive impairment",
+   "clue": "Ask privately who controls visitors, money and medicines; assess decision-specific capacity without assuming incapacity.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Intimate partner coercive control",
+   "clue": "Ask privately about interference with antenatal or postnatal care and reproductive choices; arrange safe maternity-service support.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Cultural or language barriers, Human trafficking or domestic servitude, Forced marriage",
+   "clue": "Use an independent interpreter and ask about document confiscation, work restrictions and visa-related threats.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Intimate partner coercive control, Elder abuse",
+   "clue": "Ask whether dependence on the person for transport or limited local privacy prevents safe access to care.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What happens when you try to contact someone you trust?",
+    "answers": [
+     {
+      "answer": "My partner checks my phone or punishes me for calling.",
+      "pointsTo": "Intimate partner coercive control",
+      "why": "Monitoring and consequences for contact suggest an imposed pattern of control."
+     },
+     {
+      "answer": "I want contact but my carer keeps my phone or mobility aid away.",
+      "pointsTo": "Disability exploitation or carer abuse",
+      "why": "Withholding an aid can prevent independent communication or movement."
+     }
+    ]
+   },
+   {
+    "q": "Has anyone put pressure on your neck or stopped you breathing?",
+    "answers": [
+     {
+      "answer": "Yes, recently.",
+      "pointsTo": "Non-fatal strangulation",
+      "why": "Serious injury can occur without visible marks; urgent assessment is needed."
+     }
+    ]
+   },
+   {
+    "q": "Are you choosing to withdraw, or is someone stopping you from seeing people?",
+    "answers": [
+     {
+      "answer": "I have lost interest in everyone and feel hopeless.",
+      "pointsTo": "Major depressive disorder",
+      "why": "Loss of interest and persistent low mood suggest depression, although abuse may coexist."
+     },
+     {
+      "answer": "I avoid people because I fear being judged.",
+      "pointsTo": "Social anxiety disorder",
+      "why": "Fear of scrutiny is a distinguishing feature."
+     }
+    ]
+   },
+   {
+    "q": "Can you keep your own documents and leave your work or home when you choose?",
+    "answers": [
+     {
+      "answer": "No; I am forced to work and threatened if I leave.",
+      "pointsTo": "Human trafficking or domestic servitude",
+      "why": "Threats and restricted freedom in an exploitative work arrangement need urgent specialist assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Private, trauma-informed clinical enquiry",
+    "why": "Identify the patient's account of control and immediate safety needs.",
+    "positive": "A disclosed pattern of restricted contact, surveillance, threats or withheld essentials.",
+    "changes": "Agree on a safe plan and offer specialist support; a negative disclosure does not exclude abuse."
+   },
+   {
+    "test": "Emergency assessment after non-fatal strangulation",
+    "why": "Assess airway, neurological and vascular injury, including when the neck looks normal.",
+    "positive": "Voice change, difficulty swallowing, neurological deficit or signs of neck injury.",
+    "changes": "Arrange urgent ED assessment; the ED determines observation and imaging. Normal findings do not exclude injury."
+   },
+   {
+    "test": "CT brain when clinically indicated after head injury",
+    "why": "Investigate concerning symptoms such as worsening headache, repeated vomiting or focal neurological deficit.",
+    "positive": "Intracranial haemorrhage or other acute traumatic injury.",
+    "changes": "Urgent emergency and neurosurgical management as indicated."
+   },
+   {
+    "test": "Urea, electrolytes and creatinine when dehydration or neglect is suspected",
+    "why": "Assess renal effects of inadequate fluid intake or prolonged illness.",
+    "positive": "Elevated creatinine or electrolyte disturbance.",
+    "changes": "Guide urgent fluid treatment and disposition; results do not establish the cause of neglect."
+   },
+   {
+    "test": "Consent-based forensic examination after recent assault",
+    "why": "Document injuries and consider time-sensitive evidence collection.",
+    "positive": "Documented injuries or recoverable forensic evidence.",
+    "changes": "Supports the patient's choices about evidence and reporting; absence of findings does not exclude assault."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Intimate partner coercive control",
+    "features": "Partner restricts trusted contacts, movement or finances; surveillance, threats or chronic pelvic pain may coexist.",
+    "discriminator": "A repeated pattern of control and consequences for asserting autonomy.",
+    "tests": "Clinical assessment; no routine test establishes abuse.",
+    "expected": "Patient describes restrictions, monitoring or threats.",
+    "management": "Validate the disclosure, assess immediate danger and make a patient-led safety plan; offer 1800RESPECT and legal support.",
+    "disposition": "Immediate crisis response if unsafe; otherwise agree on a safe GP review within 7 days."
+   },
+   {
+    "tier": "common",
+    "condition": "Elder abuse",
+    "features": "A relative or carer blocks visitors, controls pension access or withholds food or medicines; unexplained falls may accompany abuse.",
+    "discriminator": "Loss of access or care is linked to another person's actions rather than the patient's informed choice.",
+    "tests": "Clinical assessment; UEC if dehydration is suspected; targeted X-ray for a tender injury.",
+    "expected": "Account of restrictions or withheld care; creatinine may be elevated or X-ray may show a fracture.",
+    "management": "Assess immediate needs and decision-specific capacity; with consent, involve an independent older-persons advocate.",
+    "disposition": "ED for severe dehydration or serious injury; otherwise arrange prompt social work or elder abuse support and GP review within 1 week."
+   },
+   {
+    "tier": "common",
+    "condition": "Major depressive disorder",
+    "features": "Persistent low mood or loss of interest, reduced energy and withdrawal from valued relationships.",
+    "discriminator": "Pervasive loss of interest or pleasure, not solely fear of social scrutiny.",
+    "tests": "Clinical diagnosis; PHQ-9 may help quantify symptoms.",
+    "expected": "Depressive symptoms causing impairment; a raised PHQ-9 supports assessment but is not diagnostic.",
+    "management": "Assess suicide risk; offer psychological treatment and consider sertraline 50 mg orally daily when medication is appropriate.",
+    "disposition": "Immediate ED or crisis assessment for imminent suicide risk; otherwise GP review within 1–2 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Social anxiety disorder",
+    "features": "Avoidance of social contact because of fear of embarrassment or negative evaluation.",
+    "discriminator": "Fear is specifically related to scrutiny in social situations.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Persistent fear and avoidance of social situations with functional impairment.",
+    "management": "Offer disorder-specific cognitive behavioural therapy and support gradual exposure.",
+    "disposition": "GP review within 2–4 weeks; refer to a psychologist."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Disability exploitation or carer abuse",
+    "features": "Missed appointments or medicines may reflect a carer withholding transport, communication devices or mobility aids.",
+    "discriminator": "Apparent non-adherence improves or is explained when the patient can communicate independently.",
+    "tests": "Clinical assessment – no routine investigation establishes abuse.",
+    "expected": "Patient identifies specific interference with care or access.",
+    "management": "Communicate directly using accessible supports; restore access to essential aids and offer an independent disability advocate.",
+    "disposition": "Urgent alternative care or ED if essential support is unavailable; otherwise GP review within 1 week and discuss an appropriate safeguarding referral."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Schizophrenia",
+    "features": "Social withdrawal with persistent psychotic symptoms and deterioration in daily functioning.",
+    "discriminator": "Hallucinations, disorganised thinking or negative symptoms accompany the withdrawal; reports of abuse still require independent assessment.",
+    "tests": "Clinical mental state assessment; investigations directed by medical and substance-use assessment.",
+    "expected": "A sustained pattern of psychotic symptoms and functional impairment.",
+    "management": "Assess safety and arrange specialist mental health assessment; do not assume reports of surveillance are false.",
+    "disposition": "Same-day crisis team or ED if immediate risk or inability to meet basic needs; otherwise prompt psychiatry referral."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Delusional disorder",
+    "features": "Social isolation associated with a persistent fixed belief, often with relatively preserved functioning outside its effects.",
+    "discriminator": "A circumscribed delusional belief without the broader symptom pattern typical of schizophrenia; independently assess any alleged abuse.",
+    "tests": "Clinical mental state assessment; no routine test confirms the diagnosis.",
+    "expected": "Persistent fixed belief assessed in its cultural and factual context.",
+    "management": "Maintain a respectful therapeutic relationship and offer psychiatric assessment.",
+    "disposition": "Urgent crisis assessment if immediate risk; otherwise prompt psychiatry referral."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Early dementia or mild cognitive impairment",
+    "features": "Withdrawal associated with progressive memory or executive difficulties and loss of confidence.",
+    "discriminator": "Corroborated cognitive change interferes with managing familiar tasks.",
+    "tests": "Cognitive assessment and targeted reversible-cause investigations.",
+    "expected": "Objective cognitive impairment; targeted blood tests may identify a contributing abnormality.",
+    "management": "Assess decision-specific capacity and supports; do not presume cognitive impairment excludes abuse.",
+    "disposition": "GP review within 2–4 weeks; refer to a memory service or geriatrician when indicated."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Cultural or language barriers",
+    "features": "Limited social contact or service access associated with language, unfamiliar systems or migration.",
+    "discriminator": "Communication improves with an independent professional interpreter; barriers can coexist with exploitation.",
+    "tests": "Clinical assessment – no routine investigations required.",
+    "expected": "Patient identifies language or access barriers when able to communicate privately.",
+    "management": "Arrange a professional interpreter and, with consent, culturally appropriate independent support.",
+    "disposition": "Agree on a safe GP review within 1–2 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Substance use dependency",
+    "features": "Contact narrows around substance use, with loss of control, withdrawal or continued use despite harm.",
+    "discriminator": "Substance-related impairment or dependence explains part of the withdrawal; coercion may coexist.",
+    "tests": "Clinical substance-use assessment; targeted tests only when they affect care and with informed consent.",
+    "expected": "A pattern of impaired control or withdrawal; toxicology, if indicated, may detect a relevant substance.",
+    "management": "Offer non-judgemental harm reduction and alcohol and other drug treatment; assess withdrawal risk.",
+    "disposition": "ED for severe withdrawal or overdose; otherwise arrange prompt addiction-service referral and GP review within 1 week."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Human trafficking or domestic servitude",
+    "features": "Forced work, restricted movement, withheld pay or documents, and threats related to immigration or harm.",
+    "discriminator": "Exploitation involves coercion and an inability to leave or refuse work.",
+    "tests": "Private clinical assessment – no routine investigation confirms trafficking.",
+    "expected": "Patient describes coercion, exploitation or confinement.",
+    "management": "Address immediate safety, use an independent interpreter and offer specialist trafficking and legal support; discuss reporting and confidentiality limits.",
+    "disposition": "Call 000 for immediate danger; otherwise arrange urgent specialist support with the patient's involvement."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Forced marriage",
+    "features": "Pressure, threats or confinement linked to an intended or existing marriage.",
+    "discriminator": "The person cannot freely and fully consent to the marriage.",
+    "tests": "Private clinical assessment – no routine investigations required.",
+    "expected": "Patient describes inability to refuse or threats associated with marriage.",
+    "management": "Develop a confidential safety plan and offer specialist legal and forced-marriage support; do not mediate with the family.",
+    "disposition": "Call 000 for immediate danger; otherwise arrange urgent specialist support."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Non-fatal strangulation",
+    "features": "Pressure to the neck or obstruction of breathing; hoarseness, swallowing difficulty, neurological symptoms or loss of consciousness may occur.",
+    "discriminator": "A history of neck compression warrants urgent assessment even without visible injury.",
+    "tests": "Urgent ED airway and neurological assessment; CT angiography or other imaging if indicated by the emergency team.",
+    "expected": "Injury may include neck swelling or vascular injury, but examination and imaging can be normal.",
+    "management": "Arrange safe emergency transfer and communicate the history to the receiving team.",
+    "disposition": "Immediate ED assessment; call 000 for airway symptoms, neurological symptoms or other immediate danger."
+   },
+   {
+    "tier": "rare",
+    "condition": "Coercive group entrapment",
+    "features": "A group restricts outside contact, regulates daily life or threatens consequences for leaving.",
+    "discriminator": "Control is exercised through group rules and sanctions rather than a single caregiving relationship.",
+    "tests": "Clinical assessment – no routine investigations required.",
+    "expected": "Patient describes restrictions or threats linked to group membership.",
+    "management": "Respect the patient's autonomy and offer confidential safety planning and independent support.",
+    "disposition": "Urgent crisis support if threatened; otherwise agree on GP review within 1 week."
+   },
+   {
+    "tier": "rare",
+    "condition": "Factitious disorder imposed on another",
+    "features": "A dependent adult has unexplained or induced illness in the context of another person's involvement in their care.",
+    "discriminator": "Credible evidence that another person has falsified or induced illness; dependency alone is not evidence.",
+    "tests": "Review records and targeted clinical investigations for the alleged or induced illness.",
+    "expected": "Objective discrepancies or evidence of induced illness may emerge; no single routine test establishes the diagnosis.",
+    "management": "Protect the patient from further harm and coordinate a confidential multidisciplinary assessment.",
+    "disposition": "Immediate hospital assessment if active harm is suspected; otherwise urgent specialist and safeguarding consultation."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "sertraline",
+    "dose": "50 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Individualise according to response and treatment plan.",
+    "adverse": "Nausea, diarrhoea, sleep disturbance, sexual dysfunction and early agitation.",
+    "contraindications": "Concurrent monoamine oxidase inhibitor use; assess for a history of mania before treatment.",
+    "monitoring": "Review mood, suicidality and adverse effects within 1–2 weeks; confirm the patient can safely control their medicine.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for immediate danger, a current threat with a weapon, severe injury, or imminent suicidal intent.",
+    "After neck compression, arrange immediate ED assessment; call 000 for breathing, voice, swallowing or neurological symptoms.",
+    "Attend ED urgently for worsening headache, repeated vomiting, confusion or weakness after a head injury."
+   ],
+   "amber": [
+    "Seek urgent help if threats, stalking or surveillance escalate, or if food, fluids, medicines or essential care are withheld.",
+    "After sexual assault, offer urgent specialist assessment for time-sensitive healthcare and forensic options."
+   ],
+   "green": [
+    "Agree on a safe contact method and review date; do not send messages or documents without checking safety.",
+    "Offer 1800RESPECT on 1800 737 732 and a warm referral if safe and acceptable."
+   ]
+  },
+  "pearls": [
+   "Speak with the patient alone, using a professional interpreter rather than a companion; explain confidentiality and its limits.",
+   "Abuse and mental illness can coexist. Do not dismiss an account of surveillance as delusional without assessment.",
+   "Document the patient's own words and objective findings securely, with consent for photographs; consider access through shared records and portals.",
+   "Do not automatically delete call logs or change location settings: a controlling person may notice. Discuss digital safety using a device the patient considers safe.",
+   "An adult with capacity directs their choices. Check jurisdiction-specific reporting obligations and seek safeguarding advice when needed.",
+   "Normal examination findings do not exclude strangulation or other assault; avoid relying on unverified test sensitivity or specificity figures."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Elder abuse, Early dementia or mild cognitive impairment",
+    "clue": "Ask privately who controls visitors, money and medicines; assess decision-specific capacity without assuming incapacity."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Intimate partner coercive control",
+    "clue": "Ask privately about interference with antenatal or postnatal care and reproductive choices; arrange safe maternity-service support."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Cultural or language barriers, Human trafficking or domestic servitude, Forced marriage",
+    "clue": "Use an independent interpreter and ask about document confiscation, work restrictions and visa-related threats."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Intimate partner coercive control, Elder abuse",
+    "clue": "Ask whether dependence on the person for transport or limited local privacy prevents safe access to care."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Privacy and immediate safety",
+    "q": "Is it safe to talk alone now, and do you feel safe leaving the clinic today?",
+    "why": "Establishes whether immediate protection or a different setting is needed."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did you last have the contact with trusted people that you wanted, and what has changed since then?",
+    "why": "Identifies the onset and progression of isolation."
+   },
+   {
+    "area": "Restrictions and consequences",
+    "q": "Does anyone stop you seeing or speaking with people, and what happens if you try?",
+    "why": "Distinguishes imposed restriction and intimidation from chosen solitude."
+   },
+   {
+    "area": "Digital surveillance",
+    "q": "Could someone see your calls, messages, location or appointment reminders?",
+    "why": "Guides safe communication and reduces inadvertent disclosure."
+   },
+   {
+    "area": "Movement and care",
+    "q": "Can you leave home, arrange transport and attend appointments without someone else's permission?",
+    "why": "Identifies restrictions on movement and access to healthcare."
+   },
+   {
+    "area": "Money and documents",
+    "q": "Can you access your own money, identification and travel documents whenever you need them?",
+    "why": "Identifies financial control and document withholding."
+   },
+   {
+    "area": "Dependency and essentials",
+    "q": "Does anyone withhold your medicines, food, mobility aids, phone or personal care?",
+    "why": "Identifies neglect and exploitation of care dependency."
+   },
+   {
+    "area": "Threats and escalation",
+    "q": "Has anyone threatened to kill or hurt you, children, pets or someone you trust; are weapons available; is this getting worse?",
+    "why": "Identifies indicators of immediate and escalating danger."
+   },
+   {
+    "area": "Neck and head injury",
+    "q": "Has anyone pressed on your neck, stopped you breathing or hit your head? Did you lose consciousness or develop voice, swallowing or neurological symptoms?",
+    "why": "Identifies strangulation and traumatic brain injury requiring urgent assessment."
+   },
+   {
+    "area": "Sexual and reproductive coercion",
+    "q": "Has anyone pressured you into sex, pregnancy, contraception or an abortion against your wishes?",
+    "why": "Identifies coercion and time-sensitive sexual and reproductive healthcare needs."
+   },
+   {
+    "area": "Mood and suicide",
+    "q": "Have you lost interest in things or felt hopeless, and have you thought about ending your life or made a plan?",
+    "why": "Assesses depression and immediate suicide risk."
+   },
+   {
+    "area": "Work and marriage",
+    "q": "Are you free to stop work or refuse a marriage without threats or punishment?",
+    "why": "Identifies possible labour exploitation or forced marriage."
+   },
+   {
+    "area": "Substances and medicines",
+    "q": "Does anyone make you take alcohol, drugs or medicines, or prevent you getting treatment you need?",
+    "why": "Identifies chemical control, intoxication and withdrawal risks."
+   },
+   {
+    "area": "Supports and preferences",
+    "q": "Who feels safe to contact, what would be helpful today, and how can we follow up without alerting anyone?",
+    "why": "Supports a patient-led plan and safe follow-up."
+   }
+  ]
  }
 }

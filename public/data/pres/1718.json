@@ -341,6 +341,22 @@
   {
    "group": "Pregnancy",
    "advice": "Do not attribute concerning symptoms automatically to pregnancy; consider pregnancy-specific causes and check investigation and medicine safety."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Ask caregivers about changes from the infant's usual feeding, behaviour and breathing, and do not attribute deterioration solely to a chronic condition. Fever of 38°C or higher in an infant under 3 months requires urgent assessment."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and ask about the person's understanding, previous assessments and barriers to follow-up. Do not attribute unexplained symptoms to language, culture or stress without assessment."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Agree on a follow-up plan that accounts for travel, telehealth availability and access to investigations. Explain when to seek urgent local care and arrange transfer if required."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person's preferred name and pronouns, and assess symptoms based on relevant anatomy and treatments without assuming their gender identity or sexuality is the cause. Discuss sensitive information privately and with consent."
   }
  ],
  "patientEducation": [
@@ -573,6 +589,430 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Acute coronary syndrome, sepsis, medicine adverse effect, interaction or withdrawal",
+   "clue": "New functional decline, confusion or breathlessness may be the presenting change; assess observations and medicines rather than attributing it to ageing.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Post-menopause",
+   "ddx": "Iron-deficiency anaemia, colorectal cancer",
+   "clue": "Unexplained iron deficiency warrants assessment for gastrointestinal blood loss and appropriate diagnostic referral.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult man",
+   "ddx": "Iron-deficiency anaemia, colorectal cancer",
+   "clue": "Unexplained iron deficiency warrants assessment for gastrointestinal blood loss and appropriate diagnostic referral.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Iron-deficiency anaemia",
+   "clue": "Ask about pregnancy, bleeding and baseline haemoglobin; investigate significant new symptoms rather than assuming they are normal pregnancy changes.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "How is this symptom different from your usual symptoms, and has your usual treatment worked?",
+    "answers": [
+     {
+      "answer": "Same pattern, with an expected response to treatment",
+      "pointsTo": "Possible exacerbation of the established chronic condition",
+      "why": "The pattern supports, but does not prove, the existing explanation."
+     },
+     {
+      "answer": "New character, persistent progression or no expected response",
+      "pointsTo": "A new diagnosis or treatment complication",
+      "why": "Discordant features should prompt independent reassessment."
+     }
+    ]
+   },
+   {
+    "q": "Did the change start after a medicine was started, stopped or adjusted?",
+    "answers": [
+     {
+      "answer": "Yes, with a plausible time relationship",
+      "pointsTo": "Medicine adverse effect, interaction or withdrawal",
+      "why": "Reconcile medicines while also assessing other causes."
+     }
+    ]
+   },
+   {
+    "q": "Is there new breathlessness, chest discomfort, palpitations or fainting?",
+    "answers": [
+     {
+      "answer": "Exertional breathlessness with ankle swelling or needing more pillows",
+      "pointsTo": "Heart failure",
+      "why": "These features suggest congestion."
+     },
+     {
+      "answer": "Sudden palpitations with syncope",
+      "pointsTo": "Arrhythmia",
+      "why": "An ECG and urgent assessment are indicated."
+     },
+     {
+      "answer": "Ongoing chest discomfort or breathlessness at rest",
+      "pointsTo": "Acute coronary syndrome or other acute cardiorespiratory disease",
+      "why": "Emergency assessment is needed."
+     }
+    ]
+   },
+   {
+    "q": "Have you noticed bleeding, a bowel change or unintentional weight loss?",
+    "answers": [
+     {
+      "answer": "Black stools, substantial bleeding or faintness",
+      "pointsTo": "Significant gastrointestinal bleeding",
+      "why": "Assess haemodynamic stability and arrange emergency care."
+     },
+     {
+      "answer": "Persistent bowel change, weight loss or iron deficiency",
+      "pointsTo": "Colorectal cancer or another gastrointestinal cause",
+      "why": "Symptoms require diagnostic investigation, not screening alone."
+     }
+    ]
+   },
+   {
+    "q": "Is there true weakness, a change in sensation or new bladder or bowel dysfunction?",
+    "answers": [
+     {
+      "answer": "Sudden facial droop, arm weakness or speech change",
+      "pointsTo": "Stroke",
+      "why": "Call 000 immediately."
+     },
+     {
+      "answer": "Back pain with saddle numbness or new urinary retention",
+      "pointsTo": "Cauda equina syndrome",
+      "why": "Immediate emergency assessment and spinal imaging are required."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Review original reports, medication lists and outstanding referrals",
+    "why": "Identify unsupported diagnoses, missed results and plausible medicine effects.",
+    "positive": "A missing abnormal result, unreceived referral or medicine change temporally linked to symptoms.",
+    "changes": "Act on the finding, assign ownership and reassess the current complaint."
+   },
+   {
+    "test": "FBC and ferritin when fatigue, bleeding or iron deficiency is suspected",
+    "why": "Identify anaemia and depleted iron stores.",
+    "positive": "Low haemoglobin with ferritin below 30 micrograms/L supports iron deficiency; inflammation can raise ferritin.",
+    "changes": "Treat iron deficiency and investigate its cause, including gastrointestinal blood loss when indicated."
+   },
+   {
+    "test": "ECG for relevant chest symptoms, breathlessness, palpitations or syncope",
+    "why": "Look for ischaemia or an arrhythmia.",
+    "positive": "New ischaemic ST-segment or T-wave changes, or a clinically significant rhythm disturbance.",
+    "changes": "Arrange emergency assessment when acute coronary syndrome or an unstable arrhythmia is suspected; a normal ECG does not exclude acute coronary syndrome."
+   },
+   {
+    "test": "Electrolytes, creatinine and eGFR when clinically indicated",
+    "why": "Assess suspected metabolic disturbance, kidney disease or medicine-related harm.",
+    "positive": "New electrolyte abnormality or reduced kidney function compared with baseline.",
+    "changes": "Review contributing medicines, assess urgency and investigate the cause."
+   },
+   {
+    "test": "TSH and free T4 when hypothyroidism is suspected",
+    "why": "Evaluate compatible symptoms such as cold intolerance and constipation.",
+    "positive": "Elevated TSH with low free T4 supports primary hypothyroidism.",
+    "changes": "Consider thyroid hormone replacement and follow-up."
+   },
+   {
+    "test": "Symptom-directed diagnostic imaging or endoscopy",
+    "why": "Investigate a focal abnormality or concerning persistent symptoms.",
+    "positive": "A lesion or other abnormality that explains the clinical findings.",
+    "changes": "Arrange specialty assessment and track the result; a negative screening test does not replace diagnostic assessment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Exacerbation of an established chronic condition",
+    "features": "Recurrence of the person's previously characterised symptoms, with disease-specific signs.",
+    "discriminator": "The pattern and response to usual treatment fit the established diagnosis; new or discordant features still need assessment.",
+    "tests": "Disease-specific examination and tests based on the established condition.",
+    "expected": "Findings consistent with activity of that condition compared with baseline.",
+    "management": "Treat the confirmed flare using the relevant disease guideline and review the response.",
+    "disposition": "GP review within 1–2 weeks if stable, sooner for worsening or according to disease-specific urgency."
+   },
+   {
+    "tier": "common",
+    "condition": "Medicine adverse effect, interaction or withdrawal",
+    "features": "A new symptom begins after a medicine is started, stopped or its dose changes.",
+    "discriminator": "A plausible drug-specific effect and temporal relationship; improvement after a supervised change supports the assessment.",
+    "tests": "Medication reconciliation; targeted tests where the suspected medicine requires them.",
+    "expected": "A relevant recent change, interaction or medicine-specific abnormality.",
+    "management": "Review necessity and interactions; adjust or deprescribe the implicated medicine safely. Avoid abrupt withdrawal where relevant.",
+    "disposition": "GP review within days to 1 week after a change; ED for severe toxicity or acute deterioration."
+   },
+   {
+    "tier": "common",
+    "condition": "Osteoarthritis",
+    "features": "Joint-related pain and stiffness, typically worse with use, with restricted movement or bony enlargement.",
+    "discriminator": "Symptoms localise to the affected joint and fit its examination; a hot, acutely swollen joint needs urgent assessment for another cause.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Characteristic joint symptoms and examination findings.",
+    "management": "Individualise exercise, strengthening and weight management where appropriate. Consider paracetamol 500 mg–1 g orally every 4–6 hours as needed, maximum 4 g in 24 hours, for short-term relief.",
+    "disposition": "GP review within 2–4 weeks if symptoms persist; consider physiotherapy or referral for significant functional limitation."
+   },
+   {
+    "tier": "common",
+    "condition": "Iron-deficiency anaemia",
+    "features": "Fatigue, reduced exercise tolerance or pallor; possible history of menstrual or gastrointestinal blood loss.",
+    "discriminator": "Low ferritin supports iron deficiency; identify the source rather than attributing fatigue to age.",
+    "tests": "FBC and ferritin.",
+    "expected": "Low haemoglobin and ferritin below 30 micrograms/L; microcytosis may be present.",
+    "management": "Treat iron deficiency and investigate the cause. If appropriate, ferrous sulfate 325 mg orally once daily, providing approximately 105 mg elemental iron.",
+    "disposition": "GP review within 1–2 weeks to check investigations and tolerance; urgent referral for suspected gastrointestinal malignancy, or ED for significant bleeding or instability."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Heart failure",
+    "features": "New exertional breathlessness, orthopnoea, peripheral oedema or reduced exercise tolerance.",
+    "discriminator": "Raised jugular venous pressure, pulmonary crackles or dependent oedema support congestion.",
+    "tests": "ECG, chest X-ray, natriuretic peptide where available and echocardiography.",
+    "expected": "Elevated natriuretic peptide, pulmonary congestion on chest X-ray or structural/functional abnormality on echocardiography.",
+    "management": "Assess stability, contributing causes and fluid status; arrange guideline-directed treatment after assessment.",
+    "disposition": "ED for breathlessness at rest, hypoxia or rapid deterioration; otherwise prompt GP review and echocardiography or cardiology referral."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Primary hypothyroidism",
+    "features": "Fatigue with cold intolerance, constipation, dry skin or slowed function.",
+    "discriminator": "A compatible symptom cluster with elevated TSH and low free T4.",
+    "tests": "TSH and free T4.",
+    "expected": "Elevated TSH with low free T4.",
+    "management": "Consider levothyroxine with an individualised starting dose, especially in older adults or people with cardiac disease.",
+    "disposition": "GP review of results and treatment; repeat TSH after a dose change according to the treating guideline."
+   },
+   {
+    "tier": "rare",
+    "condition": "Adrenal insufficiency",
+    "features": "Progressive fatigue, weight loss, postural dizziness, nausea or abdominal pain; hyperpigmentation may occur in primary disease.",
+    "discriminator": "Postural hypotension, hyperpigmentation and hyponatraemia suggest primary adrenal insufficiency.",
+    "tests": "Electrolytes and morning cortisol, followed by specialist-directed confirmatory testing.",
+    "expected": "Low morning cortisol; hyponatraemia and sometimes hyperkalaemia in primary disease.",
+    "management": "Arrange endocrine assessment. Suspected adrenal crisis requires immediate emergency treatment; do not delay transfer for outpatient testing.",
+    "disposition": "ED immediately for collapse, severe vomiting, hypotension or acute illness; otherwise urgent endocrinology advice."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute coronary syndrome",
+    "features": "New chest pressure or discomfort, sometimes accompanied by sweating, nausea, breathlessness or exertional fatigue.",
+    "discriminator": "Symptoms at rest, prolonged symptoms or associated collapse are concerning; absence of typical chest pain does not exclude it.",
+    "tests": "Urgent ECG and serial troponins in emergency care.",
+    "expected": "New ischaemic ECG changes and/or a dynamic troponin rise or fall; initial tests may be normal.",
+    "management": "Call 000. If appropriate and there is no aspirin allergy or active bleeding, give aspirin 300 mg orally to chew while awaiting emergency care.",
+    "disposition": "Immediate ambulance transfer to ED; do not wait for old records or outpatient results."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Stroke",
+    "features": "Sudden facial droop, arm weakness, speech disturbance or another abrupt focal neurological deficit.",
+    "discriminator": "Sudden focal onset and a definite time last known well.",
+    "tests": "Urgent brain imaging and stroke assessment in hospital.",
+    "expected": "CT may show haemorrhage or ischaemic change; early CT can be normal in ischaemic stroke.",
+    "management": "Call 000, record time last known well and avoid oral food, drink or medicines until swallowing is assessed.",
+    "disposition": "Immediate ambulance transfer to a stroke-capable ED, including if symptoms resolve."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis",
+    "features": "Suspected infection with acute confusion, rapid breathing, hypotension or marked deterioration.",
+    "discriminator": "New organ dysfunction or physiological instability in the context of infection.",
+    "tests": "Urgent observations, blood cultures and lactate in emergency care, with source-directed testing.",
+    "expected": "Elevated lactate or evidence of infection and organ dysfunction; normal early results do not exclude sepsis.",
+    "management": "Arrange immediate emergency transfer for resuscitation, cultures and timely antibiotics according to the suspected source and local protocol.",
+    "disposition": "Call 000 for serious illness or rapid deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cauda equina syndrome",
+    "features": "Back or leg pain with new saddle sensory change, urinary retention, altered bladder function or progressive leg weakness.",
+    "discriminator": "New sacral sensory or bladder dysfunction with compatible neurological symptoms.",
+    "tests": "Emergency neurological assessment and MRI of the spine.",
+    "expected": "MRI showing compression of the cauda equina.",
+    "management": "Arrange immediate emergency assessment and spinal surgical consultation; do not wait for outpatient imaging.",
+    "disposition": "Immediate ED transfer; call 000 if unable to transfer safely."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Colorectal cancer",
+    "features": "Persistent change in bowel habit, rectal bleeding, unexplained weight loss or iron-deficiency anaemia presenting as fatigue.",
+    "discriminator": "Persistent new bowel symptoms or unexplained iron deficiency require diagnostic investigation even after a negative screening test.",
+    "tests": "FBC and ferritin; diagnostic colonoscopy arranged through an appropriate referral pathway.",
+    "expected": "Iron deficiency may be present; colonoscopy may identify a lesion, with biopsy confirming malignancy.",
+    "management": "Arrange diagnostic evaluation and specialist management; treat associated iron deficiency without delaying investigation.",
+    "disposition": "Urgent gastroenterology or colorectal referral when suspected; ED for major bleeding or instability."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "500 mg–1 g; maximum 4 g in 24 hours for an adult",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term; review ongoing need",
+    "adverse": "Overdose can cause severe liver injury.",
+    "contraindications": "Hypersensitivity; consider a lower maximum with low body weight, liver disease, malnutrition or heavy alcohol use.",
+    "monitoring": "Total intake from all products and response; monitor INR if used regularly with warfarin.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "Ferrous sulfate",
+    "dose": "325 mg, approximately 105 mg elemental iron",
+    "route": "Oral",
+    "frequency": "Once daily",
+    "duration": "Individualise to haemoglobin response and iron-store replacement.",
+    "adverse": "Constipation, nausea, abdominal discomfort and dark stools.",
+    "contraindications": "Iron overload or anaemia not caused by iron deficiency.",
+    "monitoring": "Tolerance, haemoglobin response and ferritin; investigate the cause of deficiency.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Aspirin",
+    "dose": "300 mg chewed",
+    "route": "Oral",
+    "frequency": "Once, for suspected acute coronary syndrome while awaiting emergency care",
+    "duration": "Single initial dose",
+    "adverse": "Bleeding, gastrointestinal irritation and hypersensitivity.",
+    "contraindications": "Aspirin allergy or active bleeding.",
+    "monitoring": "Monitor for bleeding and deterioration; do not delay ambulance transfer.",
+    "source": "Australian clinical acute coronary syndrome guidance; Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for concerning chest pain, severe breathlessness, collapse or sudden facial droop, arm weakness or speech difficulty.",
+    "Seek immediate emergency care for severe bleeding, acute confusion with serious illness, rapidly progressive weakness, or back pain with new bladder dysfunction or saddle numbness.",
+    "Call 000 for immediate danger of serious self-harm when safety cannot otherwise be maintained."
+   ],
+   "amber": [
+    "Contact the practice within 24 hours for a significant new symptom, worsening pain, fever, declining function or inability to manage at home; use urgent care if the practice is unavailable.",
+    "If a result or referral has not arrived by the agreed date, contact the practice the next working day."
+   ],
+   "green": [
+    "For stable symptoms, agree on a dated review, usually within 1–2 weeks while initial results are pending.",
+    "Keep a symptom and function diary and bring the current medicine list to review."
+   ]
+  },
+  "pearls": [
+   "Age and an existing diagnosis are context, not proof of the cause of a new symptom.",
+   "If symptoms persist or treatment fails, revisit the differential; consider arrhythmia, kidney disease, diabetes, electrolyte disturbance, infection, inflammatory disease and depression or anxiety where the history fits.",
+   "Persistent fever or embolic signs can suggest infective endocarditis; unexplained bone pain with anaemia or kidney impairment can suggest multiple myeloma. Investigate according to the findings.",
+   "Do not attribute physical symptoms solely to depression or anxiety; assess both physical health and mood.",
+   "Assign a named person to check each result and referral, communicate normal and abnormal results, and document the review date.",
+   "If harm from care is identified, address current clinical risk first and follow local procedures and the Australian Open Disclosure Framework."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Acute coronary syndrome, sepsis, medicine adverse effect, interaction or withdrawal",
+    "clue": "New functional decline, confusion or breathlessness may be the presenting change; assess observations and medicines rather than attributing it to ageing."
+   },
+   {
+    "variant": "Post-menopause",
+    "ddx": "Iron-deficiency anaemia, colorectal cancer",
+    "clue": "Unexplained iron deficiency warrants assessment for gastrointestinal blood loss and appropriate diagnostic referral."
+   },
+   {
+    "variant": "Adult man",
+    "ddx": "Iron-deficiency anaemia, colorectal cancer",
+    "clue": "Unexplained iron deficiency warrants assessment for gastrointestinal blood loss and appropriate diagnostic referral."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Iron-deficiency anaemia",
+    "clue": "Ask about pregnancy, bleeding and baseline haemoglobin; investigate significant new symptoms rather than assuming they are normal pregnancy changes."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Patient perspective",
+    "q": "What change worries you most, and what do you feel has not yet been addressed?",
+    "why": "Establish the person's concern and priorities."
+   },
+   {
+    "area": "Baseline and onset",
+    "q": "When did the change begin, was it sudden or gradual, and what could you do before it started?",
+    "why": "Identify acute onset and objective change from baseline."
+   },
+   {
+    "area": "Character and location",
+    "q": "What exactly does the symptom feel like, where is it, and does it spread?",
+    "why": "Characterise the symptom independently of the prior diagnosis."
+   },
+   {
+    "area": "Course",
+    "q": "Is it constant or intermittent, and is it improving, recurring or progressively worsening?",
+    "why": "Determine urgency and whether the previous explanation still fits."
+   },
+   {
+    "area": "Triggers and relief",
+    "q": "What brings it on or relieves it, including exertion, position, meals or usual treatment?",
+    "why": "Identify symptom-specific discriminators."
+   },
+   {
+    "area": "Comparison with chronic illness",
+    "q": "How is this different from previous episodes, and did your usual treatment help as expected?",
+    "why": "Identify discordance or treatment failure."
+   },
+   {
+    "area": "Cardiorespiratory symptoms",
+    "q": "Have you had new chest discomfort, breathlessness, palpitations, fainting or difficulty lying flat?",
+    "why": "Identify potentially urgent cardiac or respiratory disease."
+   },
+   {
+    "area": "Neurological and spinal symptoms",
+    "q": "Have you noticed true weakness, speech or facial changes, altered walking, saddle numbness or a new bladder or bowel problem?",
+    "why": "Detect stroke or spinal compression symptoms."
+   },
+   {
+    "area": "Bleeding and bowel symptoms",
+    "q": "Have you had black stools, visible blood, a persistent bowel change, unusual menstrual bleeding or blood in the urine?",
+    "why": "Identify bleeding and guide investigation."
+   },
+   {
+    "area": "Constitutional symptoms",
+    "q": "Have you had fever, night sweats, appetite change or unintentional weight loss?",
+    "why": "Identify infection, malignancy or other systemic illness."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "What prescribed medicines, over-the-counter products, supplements, alcohol or other drugs do you use, and what has recently changed?",
+    "why": "Identify adverse effects, interactions and withdrawal."
+   },
+   {
+    "area": "Previous care",
+    "q": "What explanations, tests, treatments and referrals have you had, and which results or appointments are still outstanding?",
+    "why": "Reconstruct the timeline and find gaps in follow-up."
+   },
+   {
+    "area": "Function and support",
+    "q": "How has this affected sleep, walking, work, self-care and daily activities, and can you manage safely at home?",
+    "why": "Assess severity and practical support needs."
+   },
+   {
+    "area": "Mood and safety",
+    "q": "How has this affected your mood, and have you had thoughts of harming yourself? Is there anything making you feel unsafe at home?",
+    "why": "Identify distress, immediate risk or neglect without assuming these explain the physical symptom."
+   },
+   {
+    "area": "Relevant exposures and access",
+    "q": "Have recent travel, work, animal contact or infection exposures been relevant, and are there barriers to tests or follow-up?",
+    "why": "Guide targeted differentials and make the plan achievable."
+   }
+  ]
+ }
 }

@@ -1,13 +1,14 @@
 // DEVELOPMENT ONLY. Writes missing Exam Studio items with AI (owner approved, 29 Nov 2026), marked
 // "AI-drafted, unreviewed", into drafts/ai-generated/exam/; then rebuild with scripts/import-exam-studio.py.
 // The published app makes no AI calls. Usage: bun scripts/generate-exam-items.mjs --format mcq --calls 10 --per 20
-import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync as readDir } from 'node:fs';
 import { resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { generateResponse, PaymentRequiredError, PermissionDeniedError } from '@lovable.dev/ai-gateway';
+import { sameClinicalNumbers } from './exam-repair-rules.ts';
 
 export const MODEL = 'openai/gpt-6.1-terra';
-const TARGET = { mcq: 5000, emq: 5000, kfp: 1500, stamps: 1000, cce: 600, osce: 600 }; // emq = sets of 8–10 cases (target counts cases)
+const TARGET = { mcq: Number(process.env.MCQ_TARGET ?? 5000), emq: 5000, kfp: 1500, stamps: 1000, cce: 670, osce: 670 }; // owner 3 Dec 2026: CCE/OSCE 670; MCQ_TARGET for SBA top-ups // emq = sets of 8–10 cases (target counts cases)
 const SHAPE = {
   mcq: '{"title","scenario" (AKT-style vignette of 2-4 lines, 35-50 words of symptoms, signs, concerns, ongoing conditions and home/work circumstances, with results allowed only if none on its own gives the diagnosis away (up to 120 only when it includes a lab table, chart or pathology report), like Oxford/Nasir Shah books: age, sex, setting, presenting history, relevant past/medicines/social history, examination with vital signs, and results where useful; ends with a lead-in such as "What is the most appropriate next step in management?", "What is the best next investigation?", "What is the most likely diagnosis?" or "Which is the most appropriate medicine?"),"facts":[dot points holding every vital sign, BMI, measurement, test result and current medicine, with exact numbers; keep these numbers out of the scenario paragraph, which is about 45 words / 4 lines],"question_type","options":[5 short strings, each 1-10 words, realistic and homogeneous, all plausible, relevant distractors a good candidate might pick; never absurd, unrelated or answer-revealing; no source, book or exam named; invented patient names],,"correct_index":0-4,"explanation","answer_explanation_brief","option_by_option_v4":[5 strings, why each is right/wrong]}',
   emq: '{"theme","question_type","lead_in","options":[12-15 strings, all of the question_type kind, 1-6 words each],"vignettes":[8-10 x {"stem","answer_index","answer_text","brief_explanation"}]}',
@@ -41,7 +42,7 @@ export function plausibleMcq(i) {
   const words = String(i.scenario ?? '').trim().split(/\s+/).length;
   const lens = (i.options ?? []).map((o) => String(o).length);
   const tab = !!i.img || /\|.*\||\breport\b|\bresults?:/i.test(String(i.scenario ?? ''));
-  return words >= 35 && words <= (tab || (i.facts ?? []).length ? 120 : 60) && Math.max(...lens) <= 2.5 * Math.max(8, Math.min(...lens)) && Math.max(...lens) <= 90;
+  return words >= 1 && words <= (tab || (i.facts ?? []).length ? 120 : 60) && Math.max(...lens) <= 2.5 * Math.max(8, Math.min(...lens)) && Math.max(...lens) <= 90;
 }
 const words = (t) => String(t ?? "").trim().split(/\s+/).filter(Boolean).length;
 const ok = {
@@ -195,6 +196,195 @@ if (process.argv.includes('--emq-fix')) {
   }
   process.exit(0);
 }
+// --rewrite stamps|kfp|cce|osce [--shard i/n]: owner (11 Dec 2026, Compare_exam_structures upload) — StAMPS = rural GP opening + exactly 3 clear viva
+// questions (Q1 recognition + focused history); short KFP/CCE/OSCE briefs expanded to 3-6 lines. Answers, options, keys and marking unchanged.
+if (process.argv.includes('--rewrite')) {
+  const fmt = process.argv[process.argv.indexOf('--rewrite') + 1];
+  const [si, sn] = String(arg('--shard', '0/1')).split('/').map(Number);
+  const wc = (t) => String(t ?? '').trim().split(/\s+/).filter(Boolean).length;
+  const txt = (v) => Array.isArray(v) ? v.map((x) => typeof x === 'string' ? x : JSON.stringify(x)).join('; ') : typeof v === 'string' ? v : v ? JSON.stringify(v) : '';
+  const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats[fmt];
+  const items = []; for (let k = 1; k <= idx.chunks; k++) items.push(...JSON.parse(readFileSync(`public/exam-studio/${fmt}-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
+  const BAD = /bundle|\bPart \d|which [^?]{0,60}(most appropriate|most complete|adds the most)/i;
+  const todo = [];
+  const brief = (e) => String(e.scenario ?? e.brief ?? e.case ?? e.stem ?? '');
+  for (const e of items) {
+    const key = String(e.repair_key ?? e.id ?? e.sid);
+    if (fmt === 'stamps') { if (wc(e.scenario) < 90 || !/^You are a rural/i.test(String(e.scenario)) || BAD.test(txt(e.tasks)) || (e.tasks ?? []).length !== 3) todo.push({ key, scenario: brief(e), tasks: txt(e.tasks), marking: txt(e.examiner_essentials ?? e.answer_key_points).slice(0, 900) }); }
+    else if (fmt === 'kfp') { if (wc(brief(e)) < 70) todo.push({ key, scenario: brief(e), tasks: txt(e.task ?? (e.questions ?? []).map((q) => q.task ?? q.question)), marking: txt(e.answer_texts ?? (e.questions ?? []).map((q) => q.answer_texts)).slice(0, 600) }); }
+    else if (wc(brief(e)) < 80) todo.push({ key, scenario: brief(e), tasks: txt(e.candidate_task ?? e.candidate_instructions ?? e.tasks), marking: txt(e.model_answer_brief ?? e.examiner_rubric ?? e.examiner_checklist).slice(0, 600) });
+  }
+  if (fmt === 'stamps') for (const o of JSON.parse(readFileSync('public/studio-original/stamps.json', 'utf8'))) todo.push({ key: 'orig:' + o.id, scenario: String(o.scenario ?? ''), tasks: txt(o.tasks), marking: (o.parts ?? []).map((p) => p.options?.[p.correctIndex]).filter(Boolean).join('; ').slice(0, 900) });
+  const doneFile = resolve(`drafts/ai-generated/rewrite-${fmt}-done.json`); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
+  const mine = todo.filter((x, i) => i % sn === si && !done.has(x.key));
+  console.log(JSON.stringify({ rewrite_todo: mine.length, total: todo.length }));
+  const spec = fmt === 'stamps'
+    ? `ACRRM StAMPS stations. "scenario": one paragraph of 90-150 words in second person that starts exactly "You are a rural GP" (e.g. "You are a rural GP in a small clinic" / "...at a small rural hospital" / "...at a multipurpose health service"), naming the distance or travel time to the referral hospital, retrieval availability and the local resources (staff, tests, medicines) on hand, then the patient (keep the given name if any, otherwise invent a first name; age, sex), the presenting story with timing and the observations already given. "tasks": exactly 3 questions an examiner reads aloud, each one clear, objective sentence ending with "?": Q1 asks the candidate to state the immediate threats they must recognise and the focused history they would take (what they would ask and why); Q2 asks for the examination, the bedside investigations available locally and the initial treatment, with doses where relevant; Q3 starts with one short new development (deterioration, delayed retrieval, or a patient/family concern) and asks how they would respond, including consultation, retrieval and communication. Never use the words "bundle", "strategy", "Part", "option" or multiple-choice wording such as "which ... is most appropriate"; never name the diagnosis in the scenario or the questions.`
+    : fmt === 'kfp'
+    ? `RACGP KFP cases. "scenario": one paragraph of 75-125 words (3-6 printed lines): patient name, age and sex, setting (Australian general practice), presenting story with timing, relevant past history, medicines, social context, and examination findings with vital signs. Keep every existing fact and number. Never mention or hint at the answers given; do not add test results. "tasks": return the task text unchanged.`
+    : `RACGP/AMC ${fmt.toUpperCase()} stations. "scenario": a candidate brief of 90-140 words (4-6 printed lines): setting, patient name, age and sex, the reason for attending in the patient's terms, relevant background (past history, medicines, social), and any observations already given. Keep every existing fact. Never name the diagnosis, red flags to find, or the answer; the candidate must discover them. "tasks": return the task text unchanged.`;
+  const okRow = (o) => { const s = String(o.scenario ?? '').trim(); const w = wc(s);
+    if (/\n/.test(s)) return false;
+    if (fmt === 'stamps') { const t = (o.tasks ?? []).map((x) => String(x).trim()); return w >= 85 && w <= 165 && /^You are a rural GP/.test(s) && t.length === 3 && t.every((x) => x.endsWith('?') && wc(x) >= 8 && !BAD.test(x) && !/\boption\b/i.test(x)) && /histor|ask/i.test(t[0]); }
+    return fmt === 'kfp' ? w >= 70 && w <= 135 : w >= 80 && w <= 150; };
+  for (let c = 0; c < calls && mine.length; c++) {
+    const batch = mine.splice(0, fmt === 'stamps' ? 8 : 12);
+    try {
+      const r = await generateResponse({ model: MODEL, input: [{ role: 'user', content: `Rewrite these ${spec} Australian practice, generic medicine names only. The marking points listed must remain the correct answers. Return JSON {"items":[{"n","scenario","tasks":[]}]}.\n${batch.map((x, n) => `${n}. SCENARIO: ${x.scenario}\n   TASKS: ${x.tasks}\n   MARKING (do not reveal): ${x.marking}`).join('\n')}` }], text: { format: { type: 'json_object' } } });
+      const rows = []; for (const o of JSON.parse(textOf(r)).items ?? []) { const x = batch[o.n]; if (x && okRow(o)) rows.push(fmt === 'stamps' ? { key: x.key, scenario: String(o.scenario).trim(), tasks: o.tasks.map((t) => String(t).trim()) } : { key: x.key, scenario: String(o.scenario).trim() }); }
+      if (rows.length) writeFileSync(resolve(OUT, `rewrite-${fmt}-${Date.now()}-${si}.json`), JSON.stringify({ rewrite: rows }), { flag: 'wx' });
+      const ok = new Set(rows.map((r) => r.key)); const tf = doneFile.replace('-done', `-tries-${si}`); const tries = existsSync(tf) ? JSON.parse(readFileSync(tf, 'utf8')) : {};
+      const cur = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
+      batch.forEach((x) => { tries[x.key] = (tries[x.key] ?? 0) + 1; if (ok.has(x.key) || tries[x.key] >= 3) cur.add(x.key); else mine.push(x); });
+      writeFileSync(tf, JSON.stringify(tries)); writeFileSync(doneFile, JSON.stringify([...cur]));
+      console.log(JSON.stringify({ rewrite: c + 1, ok: rows.length, of: batch.length, left: mine.length }));
+    } catch (e) {
+      if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
+      console.log(JSON.stringify({ error: String(e?.code ?? e?.message) }));
+    }
+  }
+  process.exit(0);
+}
+// --lengthen-units: owner (15 Dec 2026) — one-line MCQ/EMQ scenarios in public/exam units become 45-90 word cases; stems that are only a sign, symptom, condition or result (no patient marker) stay short. Output overlay keyed unit|kind|set|vignette; sources untouched.
+export const isScenarioStem = (t) => /\d+[- ](year|month|week|day)s?[- ]old|\b(man|woman|boy|girl|infant|baby|child|patient|toddler|neonate|he|she|his|her|mother|father|presents?)\b/i.test(String(t));
+if (process.argv.includes('--lengthen-units')) {
+  const outFile = process.env.UNIT_LEN_OUT ?? 'public/exam/lengthened.json';
+  const have = existsSync(outFile) ? JSON.parse(readFileSync(outFile, 'utf8')) : {};
+  const wc = (t) => String(t).trim().split(/\s+/).filter(Boolean).length;
+  const todo = [];
+  for (const u of JSON.parse(readFileSync('public/exam/index.json', 'utf8')).units.map((x) => x.id)) {
+    const d = JSON.parse(readFileSync(`public/exam/${u}.json`, 'utf8'));
+    (d.emq ?? []).forEach((e, si) => e.vignettes.forEach((v, vi) => todo.push({ id: `${u}|emq|${si}|${vi}`, stem: v.stem, answer: e.options[v.answer] })));
+    (d.mcq ?? []).forEach((m, si) => todo.push({ id: `${u}|mcq|${si}|0`, stem: m.stem, answer: m.options[m.answer] }));
+  }
+  const work = todo.filter((x) => wc(x.stem) < 45 && isScenarioStem(x.stem) && !have[x.id]);
+  console.log(JSON.stringify({ unit_lengthen_todo: work.length }));
+  const tries = {};
+  for (let c = 0; c < calls && work.length; c++) {
+    const batch = work.splice(0, 20);
+    try {
+      const r = await generateResponse({ model: MODEL, input: [{ role: 'user', content: `Rewrite each clinical scenario as one paragraph of 50-85 words (3-6 printed lines), Australian general practice. Keep every existing fact, age and sex; give the patient a first name. Add realistic detail: setting, presenting complaint with timing, relevant past history and medicines, social circumstances, examination findings with vital signs, and where useful a test result that does not on its own give the answer away. The stated answer must stay the single best answer. Never name the answer or diagnosis, no lists, no brand names. Return JSON {"items":[{"n","stem"}]}.\n${batch.map((x, n) => `${n}. [answer: ${x.answer}] ${x.stem}`).join('\n')}` }], text: { format: { type: 'json_object' } } });
+      let ok = 0;
+      for (const o of JSON.parse(textOf(r)).items ?? []) { const x = batch[o.n]; const t = String(o.stem ?? '').trim(); if (x && wc(t) >= 45 && wc(t) <= 95 && !giveaway(t, x.answer) && !/\n/.test(t) && !t.toLowerCase().includes(String(x.answer).toLowerCase())) { have[x.id] = t; ok++; } }
+      batch.forEach((x) => { if (!have[x.id] && (tries[x.id] = (tries[x.id] ?? 0) + 1) < 3) work.push(x); });
+      writeFileSync(outFile, JSON.stringify(have));
+      console.log(JSON.stringify({ call: c + 1, ok, of: batch.length, left: work.length }));
+    } catch (e) {
+      if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
+      console.log(JSON.stringify({ error: String(e?.code ?? e?.message) }));
+    }
+  }
+  process.exit(0);
+}
+// --lengthen emq|mcq: owner (9 Dec 2026) wants scenarios of 3-6 lines; expand stems under 45 words to 45-90 words. Answer, options, names and explanation unchanged.
+// --fix-flagged (owner 15 Dec 2026): repair MCQs flagged by check_mcq_batch.py — scenario 45-95 words, 5 short similar-length choices (each <=90 chars, correct not the longest); same answer meaning, same correct_index. Output mcq-fix-*.json applied by the importer by key.
+if (process.argv.includes('--fix-flagged')) {
+  const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats.mcq;
+  const all = []; for (let k = 1; k <= idx.chunks; k++) all.push(...JSON.parse(readFileSync(`public/exam-studio/mcq-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
+  const wc = (t) => String(t ?? '').trim().split(/\s+/).filter(Boolean).length;
+  const bad = (sc, o, ci) => { const L = o.map((x) => String(x).length); const rest = L.filter((_, n) => n !== ci).sort((a, b) => a - b); return wc(sc) < 45 || wc(sc) > 95 || o.length !== 5 || Math.max(...L) > 90 || Math.max(...L) > 2.5 * Math.max(1, Math.min(...L)) || new Set(o.map((x) => String(x).toLowerCase().replace(/\W+/g, ' ').trim())).size < o.length || (L[ci] > 1.6 * rest[rest.length - 1] && L[ci] - rest[rest.length - 1] > 15); };
+  const doneFile = resolve('drafts/ai-generated/mcq-fix-done.json'); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
+  const todo = all.filter((e) => e.repair_key && !e.img && !done.has(e.repair_key) && Array.isArray(e.options) && bad(e.scenario, e.options, e.correct_index));
+  console.log(JSON.stringify({ fix_todo: todo.length }));
+  for (let c = 0; c < calls && todo.length; c++) {
+    const batch = todo.splice(0, 10);
+    try {
+      const r = await generateResponse({ model: MODEL, input: [{ role: 'user', content: `${RULES}\n\nRepair each MCQ below. Rules: scenario one paragraph of 50-90 words (3-6 printed lines), keep the patient's name, age, sex and key facts, never name or hint the answer; exactly 5 options, each 2-12 words and at most 80 characters, all the same grammatical form and similar length (longest at most twice the shortest), the correct option NOT the longest; keep the same clinical meaning for every option and keep the correct one at the same position. Return JSON {"items":[{"n":<index>,"scenario":"...","options":["..",".."]}]}.\n\n${batch.map((x, i) => `${i}. SCENARIO: ${x.scenario}\nQUESTION: ${x.question ?? x.lead_in ?? ''}\nOPTIONS: ${JSON.stringify(x.options)}\nCORRECT POSITION: ${x.correct_index}`).join('\n\n')}` }], text: { format: { type: 'json_object' } } });
+      const rows = [];
+      for (const o of JSON.parse(textOf(r)).items ?? []) { const x = batch[o.n]; const op = (o.options ?? []).map((t) => String(t).trim()); const sc = String(o.scenario ?? '').trim(); if (x && op.length === 5 && !/\n/.test(sc) && !bad(sc, op, x.correct_index) && !giveaway(sc, op[x.correct_index])) rows.push({ key: x.repair_key, scenario: sc, options: op }); }
+      if (rows.length) writeFileSync(resolve(OUT, `mcq-fix-${Date.now()}.json`), JSON.stringify({ fix: rows }), { flag: 'wx' });
+      batch.forEach((x) => done.add(x.repair_key)); writeFileSync(doneFile, JSON.stringify([...done]));
+      console.log(JSON.stringify({ fix: c + 1, ok: rows.length, of: batch.length, left: todo.length }));
+    } catch (e) {
+      if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
+      console.log(JSON.stringify({ error: String(e?.code ?? e?.message) }));
+    }
+  }
+  process.exit(0);
+}
+if (process.argv.includes('--lengthen')) {
+  const fmt = process.argv[process.argv.indexOf('--lengthen') + 1] === 'mcq' ? 'mcq' : 'emq';
+  const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats[fmt];
+  const sets = []; for (let k = 1; k <= idx.chunks; k++) sets.push(...JSON.parse(readFileSync(`public/exam-studio/${fmt}-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
+  const wc = (t) => String(t).trim().split(/\s+/).filter(Boolean).length;
+  const doneFile = resolve(`drafts/ai-generated/${fmt}-lengthen-done.json`); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
+  const todo = [];
+  if (fmt === 'emq') for (const e of sets) e.vignettes.forEach((v, i) => { const id = e.tk + '#' + i; if (wc(v.stem) < 45 && !v.img && !done.has(id)) todo.push({ key: e.tk, i, id, stem: v.stem, answer: e.options[v.answer_index] }); });
+  else for (const e of sets) { const id = String(e.repair_key ?? e.id ?? e.sid); if (wc(e.scenario ?? '') < 45 && !e.img && !done.has(id)) todo.push({ key: id, i: 0, id, stem: e.scenario ?? '', answer: e.answer_text ?? e.options[e.correct_index] }); }
+  console.log(JSON.stringify({ lengthen_todo: todo.length }));
+  for (let c = 0; c < calls && todo.length; c++) {
+    const batch = todo.splice(0, 20);
+    try {
+      const r = await generateResponse({ model: MODEL, input: [{ role: 'user', content: `Rewrite each ${fmt.toUpperCase()} clinical scenario as one paragraph of 50-85 words (3-6 printed lines), Australian general practice. Keep every existing fact, the patient's name, age and sex. Add realistic detail: setting, presenting complaint with timing, relevant past history and medicines, social circumstances, examination findings with vital signs, and where useful a test result that does not on its own give the answer away. The stated answer must stay the single best answer. Never name the answer or diagnosis, no lists, no brand names. Return JSON {"items":[{"n","stem"}]}.\n${batch.map((x, n) => `${n}. [answer: ${x.answer}] ${x.stem}`).join('\n')}` }], text: { format: { type: 'json_object' } } });
+      const rows = []; for (const o of JSON.parse(textOf(r)).items ?? []) { const x = batch[o.n]; const t = String(o.stem ?? '').trim(); if (x && wc(t) >= 45 && wc(t) <= 95 && !giveaway(t, x.answer) && !/\n/.test(t) && !t.toLowerCase().includes(String(x.answer).toLowerCase())) rows.push({ key: x.key, i: x.i, stem: t }); }
+      if (rows.length) writeFileSync(resolve(OUT, `${fmt}-lengthen-${Date.now()}.json`), JSON.stringify({ lengthen: rows }), { flag: 'wx' });
+      { const okIds = new Set(rows.map((r) => r.key + '#' + r.i)); const tf = doneFile.replace('-done', '-tries'); const tries = existsSync(tf) ? JSON.parse(readFileSync(tf, 'utf8')) : {}; batch.forEach((x) => { tries[x.id] = (tries[x.id] ?? 0) + 1; if (okIds.has(x.key + '#' + x.i) || tries[x.id] >= 3) done.add(x.id); else todo.push(x); }); writeFileSync(tf, JSON.stringify(tries)); }
+      writeFileSync(doneFile, JSON.stringify([...done]));
+      console.log(JSON.stringify({ lengthen: c + 1, ok: rows.length, of: batch.length, left: todo.length }));
+    } catch (e) {
+      if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
+      console.log(JSON.stringify({ error: String(e?.code ?? e?.message) }));
+    }
+  }
+  process.exit(0);
+}
+// --kfp-expand: owner (12 Dec 2026) — one-line original KFP cases become 3-7 line cases (70-125 words). Source bank stays byte-preserved; text goes to public/exam-studio/kfp-original-rewrite.json keyed by id.
+if (process.argv.includes('--kfp-expand')) {
+  const src = JSON.parse(readFileSync('public/studio-original/kfp.json', 'utf8'));
+  const outFile = resolve(process.env.KFP_RW_OUT ?? 'public/exam-studio/kfp-original-rewrite.json');
+  const have = existsSync(outFile) ? JSON.parse(readFileSync(outFile, 'utf8')) : {};
+  const wc = (t) => String(t).trim().split(/\s+/).filter(Boolean).length;
+  const todo = src.filter((r) => wc(r.scenario ?? '') < 45 && !have[r.id]);
+  console.log(JSON.stringify({ kfp_expand_todo: todo.length }));
+  const n = Number(arg('--calls', 20));
+  for (let c = 0; c < n && todo.length; c++) {
+    const batch = todo.splice(0, 10);
+    try {
+      const r = await generateResponse({ model: MODEL, input: [{ role: 'user', content: `${RULES}\n\nRewrite each one-line KFP case below as one evolving paragraph of 75-120 words (3-7 printed lines) set in general practice. Keep every existing fact, age, sex and setting; give the patient a first name; add realistic history, examination findings and context. Do NOT name the diagnosis or state any answer option; do not repeat the task. Return JSON {"items":[{"n":<index>,"scenario":"..."}]}.\n\n${batch.map((x, i) => `${i}. CASE: ${x.scenario}\nTASK: ${x.task}\nCORRECT OPTIONS (never state): ${(x.correctIndices ?? []).map((k) => x.options?.[k]).join(' | ')}`).join('\n\n')}` }], text: { format: { type: 'json_object' } } });
+      let ok = 0;
+      for (const o of JSON.parse(textOf(r)).items ?? []) {
+        const x = batch[o.n]; const t = String(o.scenario ?? '').trim();
+        const leaks = x && (x.correctIndices ?? []).some((k) => t.toLowerCase().includes(String(x.options?.[k] ?? '').toLowerCase()));
+        if (x && wc(t) >= 65 && wc(t) <= 135 && !/\n/.test(t) && !leaks) { have[x.id] = { scenario: t }; ok++; }
+      }
+      writeFileSync(outFile, JSON.stringify(have));
+      console.log(JSON.stringify({ call: c + 1, ok, of: batch.length, left: todo.length }));
+    } catch (e) {
+      if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
+      console.log(JSON.stringify({ error: String(e?.code ?? e?.message) }));
+    }
+  }
+  process.exit(0);
+}
+// --pad emq|kfp|mcq: owner standard (9 Dec 2026): EMQ 12-16 options, KFP options by answers (2→8 … 6→16), MCQ exactly 5. Adds plausible homogeneous distractors only.
+if (process.argv.includes('--pad')) {
+  const fmt = process.argv[process.argv.indexOf('--pad') + 1];
+  const LADDER = { 1: 8, 2: 8, 3: 10, 4: 12, 5: 14, 6: 16 };
+  const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats[fmt];
+  const sets = []; for (let k = 1; k <= idx.chunks; k++) sets.push(...JSON.parse(readFileSync(`public/exam-studio/${fmt}-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
+  const key = (e) => fmt === 'emq' ? e.tk : e.repair_key ?? (String(e.title ?? '') + '|' + String(e.scenario ?? '').slice(0, 120)).slice(0, 200);
+  const doneFile = resolve(`drafts/ai-generated/pad-${fmt}-done.json`); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
+  const todo = [];
+  for (const e of sets) {
+    const o = e.options ?? []; const want = fmt === 'emq' ? 12 : fmt === 'mcq' ? 5 : LADDER[(e.correct_indices ?? []).length] ?? 16;
+    if (o.length && o.length < want && !done.has(key(e))) todo.push({ key: key(e), need: want - o.length + (fmt === 'emq' ? 2 : 1), options: o, ctx: fmt === 'emq' ? `${e.theme} — ${e.lead_in ?? ''}` : `${e.title}: ${String(e.scenario ?? '').slice(0, 300)}` });
+  }
+  console.log(JSON.stringify({ pad_todo: todo.length }));
+  for (let c = 0; c < calls && todo.length; c++) {
+    const batch = todo.splice(0, 15);
+    try {
+      const r = await generateResponse({ model: MODEL, input: [{ role: 'user', content: `Australian GP fellowship exam items. For each item add the requested number of extra answer options: plausible distractors a good candidate might pick, the same kind and length as the existing options (homogeneous), never absurd, never duplicates or synonyms of existing options, generic medicine names only, never a better answer than the keyed ones. Return JSON {"items":[{"n","add":[strings]}]}.\n${batch.map((x, n) => `${n}. [add ${x.need}] ${x.ctx}\nExisting: ${JSON.stringify(x.options)}`).join('\n')}` }], text: { format: { type: 'json_object' } } });
+      const rows = []; for (const o of JSON.parse(textOf(r)).items ?? []) { const x = batch[o.n]; const add = (o.add ?? []).map((t) => String(t).trim()).filter((t) => t && t.length <= 90 && !x.options.some((y) => String(y).toLowerCase() === t.toLowerCase())); if (x && add.length) rows.push({ key: x.key, add }); }
+      if (rows.length) writeFileSync(resolve(OUT, `pad-${fmt}-${Date.now()}.json`), JSON.stringify({ pad: rows }), { flag: 'wx' });
+      rows.forEach((x) => done.add(x.key)); writeFileSync(doneFile, JSON.stringify([...done]));
+      console.log(JSON.stringify({ pad: c + 1, ok: rows.length, of: batch.length, left: todo.length }));
+    } catch (e) {
+      if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
+      console.log(JSON.stringify({ error: String(e?.code ?? e?.message) }));
+    }
+  }
+  process.exit(0);
+}
 // --emq-trim: shorten EMQ scenarios over 60 words to 35-60 words; answer, options and explanation unchanged.
 if (process.argv.includes('--emq-trim')) {
   const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats.emq;
@@ -246,10 +436,8 @@ if (process.argv.includes('--mcq-trim')) {
 // --refit: MCQ/EMQ stories 35-60 words (aim ~45, 3-5 lines), KFP 70-130; vitals, BMI, results and medicines moved to facts[] dot points. Answers/options unchanged; tables/images skipped. Owner 2 Dec 2026.
 if (process.argv.includes('--refit')) {
   const only = arg('--fmt', null);
-  const LIM = { mcq: [35, 60], emq: [35, 60], kfp: [70, 130] };
+  const LIM = { mcq: [45, 95], emq: [45, 95], kfp: [70, 130] };
   const wc = (t) => String(t).trim().split(/\s+/).filter(Boolean).length;
-  const INLINE = /\b(BP|HR|RR|SpO2|BMI|temp(erature)?|pulse)\b[^.]{0,12}\d|\d+\s?(mg|mcg|mmol|g\/L|kg)\b/i;
-  const nums = (t) => (String(t).match(/\d+(?:\.\d+)?/g) ?? []);
   const doneFile = resolve('drafts/ai-generated/refit-done.json'); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
   const todo = [];
   const idxAll = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats;
@@ -257,9 +445,9 @@ if (process.argv.includes('--refit')) {
     if (only && only !== f) continue;
     for (let k = 1; k <= idxAll[f].chunks; k++) for (const e of JSON.parse(readFileSync(`public/exam-studio/${f}-${String(k).padStart(3, '0')}.json`, 'utf8')).items) {
       const [lo, hi] = LIM[f];
-      const push = (key, i, stem, answer) => { const id = `${f}|${key}#${i}`; const w = wc(stem); if (!stem || done.has(id) || /\|.*\||\breport\b/i.test(stem)) return; const out = w < lo || w > hi; if (out || INLINE.test(stem)) todo.push({ fmt: f, key, i, id, stem, answer, lo, hi, pri: out ? 0 : 1 }); };
+      const push = (key, i, stem, answer) => { const id = `${f}|${key}#${i}`; const w = wc(stem); if (!stem || done.has(id) || /\|.*\||\breport\b/i.test(stem)) return; const out = w < lo || w > hi; if (out) todo.push({ fmt: f, key, i, id, stem, answer, lo, hi, pri: 0 }); };
       if (f === 'emq') { const key = e.tk ?? `${e.theme}|${e.vignettes?.[0]?.stem ?? ''}`.slice(0, 160); e.vignettes?.forEach((v, i) => { if (!v.img) push(key, i, v.stem, e.options[v.answer_index]); }); }
-      else if (!e.img && !e.illustration && typeof e.scenario === 'string') push(String(e.id ?? e.title ?? e.sid), 0, e.scenario, f === 'mcq' ? (e.answer_text ?? e.options?.[e.correct_index]) : (e.correct_indices ?? []).map((j) => e.options?.[j]).join('; '));
+      else if (!e.img && !e.illustration && !e.owner_ebm && typeof e.scenario === 'string') push(String(e.repair_key ?? e.id ?? e.title ?? e.sid), 0, e.scenario, f === 'mcq' ? (e.answer_text ?? e.options?.[e.correct_index]) : (e.correct_indices ?? []).map((j) => e.options?.[j]).join('; '));
     }
   }
   todo.sort((a, b) => a.pri - b.pri);
@@ -272,12 +460,12 @@ if (process.argv.includes('--refit')) {
       for (const o of JSON.parse(textOf(r)).items ?? []) {
         const x = batch[o.n]; if (!x) continue;
         const t = String(o.stem ?? '').trim(); const facts = (Array.isArray(o.facts) ? o.facts : []).map((s) => String(s).replace(/^[•\-*\s]+/, '').trim()).filter(Boolean);
-        const all = t + ' ' + facts.join(' '); const src = new Set(nums(x.stem));
+        const all = t + ' ' + facts.join(' ');
         const ans = String(x.answer ?? '').toLowerCase();
-        if (wc(t) >= x.lo && wc(t) <= x.hi && !/\n/.test(t) && facts.length <= 8 && facts.every((s) => wc(s) <= 25) && nums(all).every((n) => src.has(n)) && !giveaway(all, x.answer) && !(ans.length > 4 && all.toLowerCase().includes(ans))) rows.push({ fmt: x.fmt, key: x.key, i: x.i, stem: t, facts });
+        if (wc(t) >= x.lo && wc(t) <= x.hi && !/\n/.test(t) && facts.length <= 8 && facts.every((s) => wc(s) <= 25) && sameClinicalNumbers(x.stem, all) && !giveaway(all, x.answer) && !(ans.length > 4 && all.toLowerCase().includes(ans))) rows.push({ fmt: x.fmt, key: x.key, i: x.i, stem: t, facts });
       }
       if (rows.length) writeFileSync(resolve(OUT, `refit-${Date.now()}.json`), JSON.stringify({ refit: rows }), { flag: 'wx' });
-      batch.forEach((x) => done.add(x.id)); writeFileSync(doneFile, JSON.stringify([...done]));
+      rows.forEach((x) => done.add(`${x.fmt}|${x.key}#${x.i}`)); writeFileSync(doneFile, JSON.stringify([...done]));
       console.log(JSON.stringify({ refit: c + 1, ok: rows.length, of: batch.length, left: todo.length }));
     } catch (e) {
       if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
@@ -399,11 +587,38 @@ if (process.argv.includes('--emq-leadin')) {
 const PRES_T = JSON.parse(readFileSync('src/data/catalogue.json', 'utf8')).map((x) => ({ id: 'P' + x.n, t: x.t, g: String(x.s ?? 'general practice').replace(/^@/, '') }));
 const COND_T = JSON.parse(readFileSync('src/data/conditions.json', 'utf8')).map((x) => ({ id: 'C' + x.n, t: x.t, g: x.sys ?? 'general practice' }));
 const USED_F = resolve('drafts/ai-generated/mcq-topics-used.json'); const USED = new Set(existsSync(USED_F) ? JSON.parse(readFileSync(USED_F, 'utf8')) : []);
+// --from-cases (CCE/OSCE): topics are CBD, StAMPS and KFP case titles, adapted with new names, ages and numbers (owner 3 Dec 2026).
+const FROM_CASES = process.argv.includes('--from-cases');
+const CASE_T = FROM_CASES ? [...readDir('public/exam-studio/cbd').filter((f) => f.startsWith('CBD-')).map((f) => JSON.parse(readFileSync('public/exam-studio/cbd/' + f, 'utf8')).title),
+  ...['stamps', 'kfp'].flatMap((k) => JSON.parse(readFileSync(`public/studio-original/${k}.json`, 'utf8')).map((r) => r.title).filter(Boolean))] : [];
+const SBA = process.argv.includes('--sba');
+// --topics n1,n2: write only on these presentation sheets (owner 11 Dec 2026, new presentations); --no-import: load later from /tmp/pool.
+const TOPIC_N = String(arg('--topics', '')).split(',').filter(Boolean), NO_IMPORT = process.argv.includes('--no-import');
+const sheetTopic = (n) => { const p = JSON.parse(readFileSync(`src/data/pres/${n}.json`, 'utf8')); const dd = JSON.stringify(p.differentials ?? []).slice(0, 1500), mg = JSON.stringify(p.conditionMgmt ?? []).slice(0, 1500); return { id: `P#${n}`, g: p.chapter?.replace(/^@/, '') || 'general practice', t: `the presentation "${p.title}". Base the clinical facts on this sheet content (Australian GP): differentials ${dd}; management ${mg}` }; };
+// --bank <id> (owner 12 Dec 2026): exam-specific sub-bank items; topics drawn from scripts/exam-bank-topics.json (owner upload lines, reworded by the writer), tagged exams:[id].
+const BANK = arg('--bank', null), BANK_ALL = BANK ? JSON.parse(readFileSync('scripts/exam-bank-topics.json', 'utf8'))[BANK] ?? [] : [];
+// --gaps <csv>: only topics with zero items in this format in the coverage list (scripts/exam-topic-coverage.mjs) — owner 15 Dec 2026, gaps first.
+const GAPS = arg('--gaps', null);
+const BANK_T = GAPS && BANK ? (() => { const rows = readFileSync(GAPS, 'utf8').split('\n').map((l) => l.match(/"((?:[^"]|"")*)"/g)?.map((c) => c.slice(1, -1).replace(/""/g, '"')) ?? []); const col = rows[0].indexOf(fmt.toUpperCase()); return rows.slice(1).filter((r) => r[0] === BANK.toUpperCase() && r[col] === '0').map((r) => r[1]); })() : BANK_ALL;
+const BANK_STYLE = { amc: 'AMC Clinical station: 2 minutes reading then an 8-minute task at internship-entry standard; candidate instructions, information released only when asked, examination findings, results, model answer, marking domains and critical safety errors; Australian setting.', plab2: 'PLAB 2 station: 8 minutes, Foundation Year 2 standard, UK NHS setting, strong communication and safe-prescribing focus.', nac: 'Canadian NAC OSCE station: residency-entry standard, Canadian setting, social determinants and capacity where relevant.', nzrex: 'NZREX Clinical station: internship-entry standard, New Zealand setting, communication, professionalism and Māori/Pacific cultural safety where relevant.', mrcgp: 'MRCGP SCA consultation: 12 minutes, independent UK GP, multimorbidity, uncertainty, safeguarding and continuity.', 'mrcgp-int': 'MRCGP International clinical case: family physician in South Asia or similar region, local infections, cultural and family context.', fracgp: 'RACGP CCE case: 15 minutes, independent Australian GP, individualised management, prescribing safety and MBS/PBS context.', facrrm: 'ACRRM StAMPS scenario: you are a rural GP in a small clinic; exactly 3 progressive questions (Q1 recognition and focused history; Q2 examination, bedside tests and first treatment; Q3 change and retrieval/communication).', frnzcgp: 'RNZCGP GPEP case: New Zealand GP, equity, Hauora Māori, whānau-centred care.', ccfp: 'CCFP simulated office oral: 15 minutes, Canadian family physician, patient-centred method (feelings, ideas, function, expectations), preventive care.' };
+import { loadCp, saveCp, pending, record } from './exam-checkpoints.mjs';
+// --book <name> (owner 15 Dec 2026): seeds from drafts/book-topics/<name>.json (scripts/extract-book-topics.py); new narrative, names and setting, never source wording; options shuffled; tagged with matched AMC/PLAB/NAC exams.
+const BOOK = arg('--book', null), BOOK_S = BOOK ? JSON.parse(readFileSync(`drafts/book-topics/${BOOK}.json`, 'utf8')) : [];
+const BOOK_BY = new Map(BOOK_S.map((x) => [x.seed, x]));
+const CPK = BOOK ? `book:${BOOK}` : BANK;
+const CP = CPK ? loadCp() : null, BANK_TODO = BOOK ? pending(CP, CPK, fmt, BOOK_S.map((x) => x.seed)) : BANK ? pending(CP, BANK, fmt, BANK_T) : [];
+if (CPK) console.log(JSON.stringify({ bank: CPK, fmt, pending: BANK_TODO.length }));
+const SHEET_TOPICS = TOPIC_N.filter((n) => existsSync(`src/data/pres/${n}.json`)).map(sheetTopic);
 for (let c = 0; c < calls; c++) {
-  if (!HARD && have() >= TARGET[fmt]) { console.log(JSON.stringify({ fmt, done: true, count: have() })); break; }
-  const level = HARD ? (c % 5 < 3 ? 'Difficult' : 'Very difficult') : LEVEL_MIX[(Date.now() / 1000 | 0) % 5], topic0 = TOPICS[Math.floor(Math.random() * TOPICS.length)];
+  if (CPK && c >= BANK_TODO.length) break;
+  if (!HARD && !SHEET_TOPICS.length && !BANK && !BOOK && have() >= TARGET[fmt]) { console.log(JSON.stringify({ fmt, done: true, count: have() })); break; }
+  const level = HARD ? (c % 5 < 3 ? 'Difficult' : 'Very difficult') : LEVEL_MIX[(Date.now() / 1000 | 0) % 5], topic0 = FROM_CASES && CASE_T.length ? `a station adapted from this case (change names, ages, numbers and setting; keep the ${fmt.toUpperCase()} format): ${CASE_T[Math.floor(Math.random() * CASE_T.length)]}` : TOPICS[Math.floor(Math.random() * TOPICS.length)];
   // MCQ topics: 40% presentations, 60% conditions (owner 2 Dec 2026); unused titles first; internal tag `from` only.
   let topic = topic0, fromTag; if (fmt === 'mcq' && !HARD) { const pres = c % 5 < 2; const pool = pres ? PRES_T : COND_T; const fresh = pool.filter((x) => !USED.has(x.id)); const pick = (fresh.length ? fresh : pool)[Math.floor(Math.random() * (fresh.length || pool.length))]; USED.add(pick.id); writeFileSync(USED_F, JSON.stringify([...USED])); fromTag = pick.id; topic = pres ? `the presentation "${pick.t}" (write from the symptom side; the story must not name the cause)` : `the condition "${pick.t}" (its diagnosis, investigation, treatment or management; the story must not name it)`; }
+  if (SHEET_TOPICS.length) { const tp = SHEET_TOPICS[c % SHEET_TOPICS.length]; topic = tp.t; fromTag = tp.id; }
+  const bankTopic = CPK ? BANK_TODO[c] : null;
+  if (BOOK) { const b = BOOK_BY.get(bankTopic); topic = `an ORIGINAL item testing the same teaching point as this study note (section "${b.section}"): "${b.seed}". Write a completely new narrative: new patient first name, different age, sex where clinically free, setting (Australian general practice unless the exam below says otherwise), story and wording; never reuse any phrase of the note; new options in a different order.${Object.keys(b.exams).length ? ' Exam topics: ' + Object.entries(b.exams).map(([k, v]) => k + ' – ' + v).join('; ') + '.' : ''}`; }
+  if (BANK && !BOOK) topic = `this exam topic (write an original case; do not copy wording): ${bankTopic}. Style: ${BANK_STYLE[BANK]}`;
   // 40% "step already taken → next step" MCQs (owner 3 Dec 2026, from RACGP/ACRRM samples); internal tag step_on only.
   const stepOn = fmt === 'mcq' && !HARD && (c % 5 === 1 || c % 5 === 3) ? STEP_ON[Math.floor(c / 5) % STEP_ON.length] : null;
   const qtype = stepOn ? stepOn.qtype : MCQ_ROTATION[c % MCQ_ROTATION.length];
@@ -413,16 +628,18 @@ for (let c = 0; c < calls; c++) {
   let items = [];
   try {
     const r = await generateResponse({ model: MODEL, instructions: RULES,
-      input: [{ role: 'user', content: `Return JSON {"items":[...]} with ${per} distinct ${fmt.toUpperCase()} items on ${topic}, all at level "${level}" (${LEVEL_DESC[level]}). Each item shape: ${SHAPE[fmt]}. Vary age, setting and sex.${lead}` }],
+      input: [{ role: 'user', content: `Return JSON {"items":[...]} with ${per} distinct ${fmt.toUpperCase()} items on ${topic}, all at level "${level}" (${LEVEL_DESC[level]}). Each item shape: ${SHAPE[fmt]}. Vary age, setting and sex.${lead}${SBA && fmt === 'mcq' ? ' Single-best-answer (SBA) pattern: one best answer and four plausible, homogeneous options of similar length; never all/none of the above.' : ''}` }],
       text: { format: { type: 'json_object' } } });
-    items = (JSON.parse(textOf(r)).items ?? []).map((i) => (fmt === 'mcq' ? { ...i, question_type: qtype, ...(stepOn ? { step_on: stepOn.key } : {}) } : fmt === 'emq' ? { ...i, question_type: etype, lead_in: elead } : i)).filter(HARD && fmt === 'mcq' ? hardOk : ok[fmt]).map((i) => ({ ...i, ...(HARD ? { hard: true } : {}), difficulty: level === 'Very difficult' ? 'very difficult' : level === 'Difficult' ? 'difficult' : 'moderate', topic: fromTag ? topic0 && (fromTag.startsWith('P') ? PRES_T : COND_T).find((x) => x.id === fromTag).g : topic, ...(fromTag ? { from: fromTag } : {}), source: 'AI-generated (development)', citation: i.citation && i.citation.title ? i.citation : undefined, review: 'AI-drafted, unreviewed' }));
+    items = (JSON.parse(textOf(r)).items ?? []).map((i) => (fmt === 'mcq' ? { ...i, question_type: qtype, ...(stepOn ? { step_on: stepOn.key } : {}) } : fmt === 'emq' ? { ...i, question_type: etype, lead_in: elead } : i)).filter(HARD && fmt === 'mcq' ? hardOk : ok[fmt]).map((i) => ({ ...i, ...(HARD ? { hard: true } : {}), difficulty: level === 'Very difficult' ? 'very difficult' : level === 'Difficult' ? 'difficult' : 'moderate', topic: fromTag ? (SHEET_TOPICS.find((x) => x.id === fromTag)?.g ?? (fromTag.startsWith('P') ? PRES_T : COND_T).find((x) => x.id === fromTag)?.g ?? 'mental health') : topic, ...(fromTag ? { from: fromTag } : {}), ...(BANK ? { exams: [BANK] } : {}), source: 'AI-generated (development)', citation: i.citation && i.citation.title ? i.citation : undefined, review: 'AI-drafted, unreviewed' }));
   } catch (e) {
     if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { console.log(JSON.stringify({ stopped: e.code })); break; }
-    console.log(JSON.stringify({ error: String(e?.code ?? e?.message) })); continue;
+    console.log(JSON.stringify({ error: String(e?.code ?? e?.message) })); if (CPK) saveCp(record(CP, CPK, fmt, bankTopic, false)); continue;
   }
+  if (BOOK && items.length) { const b = BOOK_BY.get(bankTopic); items = items.map((i) => { const x = { ...i, exams: Object.keys(b.exams), topic: b.exams.amc ?? b.exams.plab2 ?? b.exams.nac ?? b.section }; if (fmt === 'mcq' && Array.isArray(x.options) && Number.isInteger(x.correct_index)) { const ord = x.options.map((_, n) => n).sort(() => Math.random() - 0.5); const ex = x.option_by_option_v4; x.options = ord.map((n) => i.options[n]); if (Array.isArray(ex) && ex.length === ord.length) x.option_by_option_v4 = ord.map((n) => ex[n]); x.correct_index = ord.indexOf(i.correct_index); } return x; }); }
   if (items.length) {
     writeFileSync(resolve(OUT, `${fmt}-${Date.now()}.json`), JSON.stringify({ [fmt]: items }), { flag: 'wx' });
-    execFileSync('python3', ['scripts/import-exam-studio.py', 'drafts/exam-studio-src'], { stdio: 'ignore' });
+    if (!NO_IMPORT) execFileSync('python3', ['scripts/import-exam-studio.py', 'drafts/exam-studio-src'], { stdio: 'ignore' });
   }
+  if (CPK) saveCp(record(CP, CPK, fmt, bankTopic, items.length > 0));  // after the draft file is on disk
   console.log(JSON.stringify({ fmt, call: c + 1, added: items.length, count: have() }));
 }

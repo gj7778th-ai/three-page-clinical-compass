@@ -357,6 +357,26 @@
   {
    "group": "University Students",
    "advice": "Discuss exam stress, caffeine/stimulant misuse, and meningitis risk in shared housing."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Discuss sleep, physical activity, nutrition, substance use and sexual health without judgement. Offer confidential time alone and explain its limits and how consent is assessed."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "If pregnant or planning pregnancy, discuss folic acid, avoiding alcohol and safe physical activity. Tailor nutrition advice during pregnancy and breastfeeding."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and ask about cultural preferences, food practices and barriers to accessing care. Use accessible information and check understanding."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Discuss locally available opportunities for activity, social connection and healthy food. Offer telehealth or other accessible follow-up where appropriate, while checking privacy."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt activity and nutrition goals to the person's abilities, preferences and support needs. Communicate accessibly and involve carers only with the person's consent where possible."
   }
  ],
  "patientEducation": [
@@ -581,7 +601,421 @@
   }
  ],
  "aiDrafted": [
-  "riskTool"
+  "riskTool",
+  "specialPopulations",
+  "template"
  ],
- "review": "AI-drafted, unreviewed"
+ "review": "AI-drafted, unreviewed",
+ "variantDdx": [
+  {
+   "variant": "Adolescent",
+   "ddx": "Eating disorders including anorexia nervosa and bulimia nervosa, Adjustment disorder",
+   "clue": "Offer private time, assess growth and medical stability, and explain confidentiality and its limits.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman or other person who menstruates",
+   "ddx": "Iron deficiency, Polycystic ovary syndrome",
+   "clue": "Ask about heavy or irregular periods and consider pregnancy testing when relevant.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Iron deficiency, Major depressive disorder with suicidality",
+   "clue": "Ask about mood and safety; assess anaemia and tailor treatment to pregnancy or breastfeeding.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult with a cervix aged 25 or older",
+   "ddx": "Cervical cancer",
+   "clue": "Offer screening when eligible and asymptomatic; investigate abnormal bleeding regardless of screening history.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What would you most like help changing, and what has made it difficult?",
+    "answers": [
+     {
+      "answer": "I want a manageable routine",
+      "pointsTo": "Patient-selected habit goal",
+      "why": "Builds the plan around the person's priorities and circumstances."
+     },
+     {
+      "answer": "I have lost interest in things I used to enjoy",
+      "pointsTo": "Major depressive disorder",
+      "why": "Persistent loss of interest warrants mood and safety assessment."
+     }
+    ]
+   },
+   {
+    "q": "How often do you vape or smoke, and how soon after waking do you first use nicotine?",
+    "answers": [
+     {
+      "answer": "Soon after waking or I struggle to stop",
+      "pointsTo": "Nicotine dependence",
+      "why": "Early use and failed attempts to stop suggest dependence."
+     }
+    ]
+   },
+   {
+    "q": "Have you been restricting food, losing control over eating, vomiting or exercising to compensate?",
+    "answers": [
+     {
+      "answer": "Yes, with fainting or rapid weight loss",
+      "pointsTo": "Eating disorders",
+      "why": "Medical instability can occur at any body size."
+     }
+    ]
+   },
+   {
+    "q": "Have you had increased thirst, frequent urination or unintentional weight loss?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Type 1 diabetes",
+      "why": "Prompt glucose and ketone assessment is needed."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Goals and transition",
+    "q": "What habits would you like to change, what matters most to you, and what have you already tried?",
+    "why": "Identifies priorities, strengths and readiness for change."
+   },
+   {
+    "area": "Home and safety",
+    "q": "Where are you living, do you have reliable food and housing, and do you feel safe in your relationships?",
+    "why": "Identifies practical barriers, violence or coercion."
+   },
+   {
+    "area": "Education and work",
+    "q": "How are study, work, finances and the transition to adult healthcare affecting you?",
+    "why": "Identifies stressors and access needs."
+   },
+   {
+    "area": "Food and eating",
+    "q": "What do you usually eat and drink on a typical day, and are there restrictions, allergies or affordability concerns?",
+    "why": "Identifies nutritional gaps and feasible changes."
+   },
+   {
+    "area": "Eating disorder risk",
+    "q": "Do you worry about your weight or shape, restrict intake, lose control of eating, purge or exercise to compensate?",
+    "why": "Detects disordered eating without relying on weight."
+   },
+   {
+    "area": "Activity",
+    "q": "What movement or sport do you enjoy, how much time do you spend sitting, and are pain or injury limiting activity?",
+    "why": "Supports an achievable and safe activity plan."
+   },
+   {
+    "area": "Sleep",
+    "q": "When do you sleep and wake on workdays and days off, and do you snore, struggle to sleep or feel sleepy during the day?",
+    "why": "Identifies sleep disruption and possible sleep disorders."
+   },
+   {
+    "area": "Mood and anxiety",
+    "q": "Over the past few weeks, how have your mood, enjoyment, worries and ability to study, work or socialise changed?",
+    "why": "Assesses persistence and functional impact."
+   },
+   {
+    "area": "Immediate mental health safety",
+    "q": "Have you thought about self-harm or suicide, and if so, do you have a plan, intent or access to means?",
+    "why": "Identifies immediate safety needs."
+   },
+   {
+    "area": "Nicotine and drugs",
+    "q": "Do you smoke, vape or use cannabis, stimulants or other drugs; how often, and have you had cravings or withdrawal?",
+    "why": "Assesses dependence, exposure and harm."
+   },
+   {
+    "area": "Alcohol",
+    "q": "How often do you drink, how many standard drinks do you usually have, and has drinking caused blackouts, injury or conflict?",
+    "why": "Identifies risky drinking and consequences."
+   },
+   {
+    "area": "Sexual and reproductive health",
+    "q": "Are your sexual relationships consensual, what protection or contraception do you use, and is there any recent STI or pregnancy risk?",
+    "why": "Guides confidential testing, prevention and time-sensitive care."
+   },
+   {
+    "area": "Physical symptoms",
+    "q": "Have you had persistent fatigue, heavy periods, bowel changes, thirst, frequent urination or unintentional weight change?",
+    "why": "Identifies physical conditions that may masquerade as poor habits."
+   },
+   {
+    "area": "Preventive care",
+    "q": "Do you know which vaccines and screening tests you have had, and is there a family history of early heart disease, diabetes or other significant illness?",
+    "why": "Guides individualised prevention and testing."
+   },
+   {
+    "area": "Access and confidentiality",
+    "q": "Would you like time alone, an interpreter or help navigating Medicare, prescriptions and follow-up?",
+    "why": "Supports private, accessible transition to adult care."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC and ferritin",
+    "why": "Persistent fatigue, restricted intake or heavy menstrual bleeding.",
+    "positive": "Low ferritin supports iron deficiency; haemoglobin may be low.",
+    "changes": "Treat iron deficiency and investigate its cause."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Fatigue or weight change with features of hypothyroidism.",
+    "positive": "Raised TSH with low free T4 suggests overt hypothyroidism; normal free T4 suggests subclinical hypothyroidism.",
+    "changes": "Confirm and manage according to results and clinical context."
+   },
+   {
+    "test": "Capillary glucose and blood ketones",
+    "why": "Thirst, polyuria, weight loss or suspected acute diabetes.",
+    "positive": "Elevated glucose, especially with elevated ketones.",
+    "changes": "Arrange urgent assessment; send to ED if ketones or acute illness suggest ketoacidosis."
+   },
+   {
+    "test": "STI testing according to exposure",
+    "why": "Sexual exposure, symptoms or a partner with an STI.",
+    "positive": "Pathogen detected on site-specific nucleic acid testing or positive infection-specific serology.",
+    "changes": "Treat, discuss partner notification and arrange follow-up appropriate to the infection."
+   },
+   {
+    "test": "Lipid profile and HbA1c",
+    "why": "Consider according to family history and individual cardiometabolic risk, not routinely for every young adult.",
+    "positive": "Elevated lipids or HbA1c.",
+    "changes": "Confirm and manage abnormalities in clinical context."
+   },
+   {
+    "test": "Coeliac serology and total IgA",
+    "why": "Persistent gastrointestinal symptoms or unexplained iron deficiency.",
+    "positive": "Positive tissue transglutaminase IgA with adequate total IgA.",
+    "changes": "Refer for diagnostic assessment; continue eating gluten until testing is complete."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Adjustment disorder",
+    "features": "Emotional or behavioural distress following an identifiable life transition.",
+    "discriminator": "Symptoms are linked to the stressor and impair functioning.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Distress and impairment in the context of an identifiable stressor.",
+    "management": "Offer supportive counselling, problem-solving and psychological therapy.",
+    "disposition": "GP review in 2–4 weeks; earlier if safety or functioning deteriorates."
+   },
+   {
+    "tier": "common",
+    "condition": "Iron deficiency",
+    "features": "Fatigue, reduced concentration, heavy menstrual bleeding or low iron intake.",
+    "discriminator": "Low ferritin may occur before anaemia.",
+    "tests": "FBC and ferritin.",
+    "expected": "Low ferritin, with or without low haemoglobin.",
+    "management": "Identify the cause; consider ferrous sulfate 325 mg orally on alternate days.",
+    "disposition": "GP review in 2–4 weeks for tolerance and response; repeat blood tests as clinically indicated."
+   },
+   {
+    "tier": "common",
+    "condition": "Anxiety disorders, including generalised anxiety disorder and social anxiety disorder",
+    "features": "Persistent excessive worry or marked fear of scrutiny with avoidance.",
+    "discriminator": "Generalised worry spans multiple domains; social anxiety centres on feared evaluation.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Characteristic anxiety with functional impairment.",
+    "management": "Offer psychological therapy, especially cognitive behavioural therapy; consider medication if indicated.",
+    "disposition": "GP review in 2–4 weeks; refer to a psychologist according to need."
+   },
+   {
+    "tier": "common",
+    "condition": "Unhealthy weight gain",
+    "features": "Progressive weight gain associated with changes in food intake, activity, sleep or medicines.",
+    "discriminator": "Review the trajectory and context without assuming weight alone explains symptoms.",
+    "tests": "Clinical assessment; consider HbA1c and lipids according to individual risk.",
+    "expected": "Documented weight trajectory; metabolic tests may be elevated.",
+    "management": "Agree on sustainable, non-stigmatising food, movement and sleep goals; offer dietitian support.",
+    "disposition": "GP review in 2–4 weeks or at an agreed interval."
+   },
+   {
+    "tier": "common",
+    "condition": "Nicotine dependence",
+    "features": "Cravings, withdrawal or difficulty stopping smoking or vaping.",
+    "discriminator": "Nicotine use soon after waking suggests greater dependence.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Dependence features on history.",
+    "management": "Offer behavioural support and Quitline; consider nicotine replacement tailored to dependence and age.",
+    "disposition": "GP review within 2–4 weeks, preferably around the quit date."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Binge eating disorder",
+    "features": "Recurrent episodes of eating with loss of control and associated distress.",
+    "discriminator": "Binge episodes occur without regular compensatory behaviours.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Recurrent binge eating with distress on assessment.",
+    "management": "Offer eating-disorder-focused psychological therapy and regular eating support; avoid restrictive dieting advice.",
+    "disposition": "GP review within 2 weeks; refer to an eating-disorder-informed psychologist or service."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Polycystic ovary syndrome",
+    "features": "Irregular cycles and clinical or biochemical hyperandrogenism, such as hirsutism.",
+    "discriminator": "Persistent ovulatory dysfunction with hyperandrogenism after exclusion of mimics.",
+    "tests": "Pregnancy test if relevant; androgen and other tests to assess hyperandrogenism and exclude mimics.",
+    "expected": "Elevated androgens may support the diagnosis; results depend on clinical context.",
+    "management": "Discuss cycle protection, symptom treatment and patient-selected lifestyle goals; consider combined hormonal contraception if appropriate.",
+    "disposition": "GP review after results; refer to gynaecology or endocrinology if diagnosis is uncertain or symptoms are significant."
+   },
+   {
+    "tier": "rare",
+    "condition": "Early-onset inflammatory bowel disease",
+    "features": "Persistent diarrhoea, abdominal pain, weight loss or rectal bleeding.",
+    "discriminator": "Nocturnal symptoms or blood in stool suggest intestinal inflammation.",
+    "tests": "FBC, inflammatory markers and faecal calprotectin; endoscopy to confirm.",
+    "expected": "Anaemia or raised inflammatory markers and faecal calprotectin; endoscopy may show inflammation.",
+    "management": "Assess hydration and nutritional status; arrange gastroenterology assessment.",
+    "disposition": "Urgent ED assessment for severe bleeding, dehydration or systemic illness; otherwise prompt gastroenterology referral."
+   },
+   {
+    "tier": "rare",
+    "condition": "Wilson's disease",
+    "features": "Unexplained liver abnormalities with neurological or psychiatric changes in a young person.",
+    "discriminator": "Combination of hepatic disease and tremor or other neurological signs.",
+    "tests": "Liver function tests, serum caeruloplasmin and specialist-directed copper studies.",
+    "expected": "Liver abnormalities and often low caeruloplasmin; copper studies may be abnormal.",
+    "management": "Arrange specialist assessment; treatment is specialist directed.",
+    "disposition": "Prompt gastroenterology or hepatology referral; ED for acute liver failure or severe neurological deterioration."
+   },
+   {
+    "tier": "rare",
+    "condition": "Coeliac disease",
+    "features": "Bloating, diarrhoea, fatigue or unexplained iron deficiency.",
+    "discriminator": "Iron deficiency or gastrointestinal symptoms with positive coeliac serology.",
+    "tests": "Tissue transglutaminase IgA and total IgA while eating gluten; specialist-directed biopsy.",
+    "expected": "Positive serology and, when confirmed, characteristic small-bowel changes.",
+    "management": "Continue gluten until diagnostic testing is complete; dietitian-supported gluten-free diet after confirmation.",
+    "disposition": "Refer to gastroenterology for confirmation; GP review after results."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Type 1 diabetes",
+    "features": "Thirst, polyuria, weight loss and fatigue; abdominal pain or vomiting may indicate ketoacidosis.",
+    "discriminator": "Rapid symptom progression with hyperglycaemia and possible ketones.",
+    "tests": "Immediate capillary glucose and blood ketones.",
+    "expected": "Elevated glucose; ketones may be elevated.",
+    "management": "Arrange urgent assessment; do not delay transfer for laboratory confirmation if acutely unwell.",
+    "disposition": "ED immediately if ketones are elevated or the person is vomiting, drowsy or otherwise acutely unwell; same-day urgent assessment for suspected new diabetes."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Eating disorders including anorexia nervosa and bulimia nervosa",
+    "features": "Restriction, purging, rapid weight loss, fainting or compulsive exercise.",
+    "discriminator": "Medical instability can occur at any body size; purging can cause electrolyte disturbance.",
+    "tests": "Orthostatic observations, ECG, electrolytes, renal function and glucose.",
+    "expected": "Bradycardia, postural changes, ECG abnormalities or electrolyte disturbance may be present.",
+    "management": "Assess medical and suicide risk; avoid weight-focused advice and arrange eating-disorder-specific care.",
+    "disposition": "ED immediately for syncope, marked bradycardia, significant electrolyte disturbance or other instability; otherwise urgent eating-disorder service assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Major depressive disorder with suicidality",
+    "features": "Persistent depressed mood or loss of interest with functional impairment and suicidal thoughts.",
+    "discriminator": "Suicidal intent, plan or inability to remain safe requires immediate action.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Depressive symptoms and suicide risk identified through direct clinical assessment.",
+    "management": "Assess intent, plan, means and supports; create a safety plan when appropriate and arrange treatment.",
+    "disposition": "For imminent risk, do not leave the person alone; call 000 or arrange immediate ED assessment. Otherwise arrange prompt GP and mental health follow-up."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cervical cancer",
+    "features": "Persistent postcoital, intermenstrual or postmenopausal bleeding, or unexplained unusual discharge.",
+    "discriminator": "Symptoms require diagnostic assessment regardless of screening history.",
+    "tests": "Speculum examination and clinician-collected cervical testing according to the symptomatic pathway.",
+    "expected": "A suspicious cervical lesion or abnormal diagnostic cervical test may be found.",
+    "management": "Arrange appropriate diagnostic testing and urgent gynaecological assessment for a suspicious lesion.",
+    "disposition": "Urgent gynaecology referral for a suspicious cervix; ED for heavy bleeding or instability."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypothyroidism, including subclinical hypothyroidism",
+    "features": "Fatigue, cold intolerance, constipation, dry skin or weight gain.",
+    "discriminator": "Cold intolerance and constipation suggest a physical cause rather than a motivation problem.",
+    "tests": "TSH and free T4.",
+    "expected": "Raised TSH with low free T4 in overt disease; free T4 remains normal in subclinical disease.",
+    "management": "Confirm results and assess symptoms and context; treat overt hypothyroidism and individualise management of subclinical disease.",
+    "disposition": "GP review after results; refer to endocrinology if pregnancy, diagnostic uncertainty or complex disease."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "ferrous sulfate",
+    "dose": "325 mg tablet containing 105 mg elemental iron",
+    "route": "oral",
+    "frequency": "on alternate days",
+    "duration": "Individualise according to response and iron repletion.",
+    "adverse": "Nausea, constipation and dark stools.",
+    "contraindications": "Iron overload or hypersensitivity.",
+    "monitoring": "Tolerance, haemoglobin when anaemic, and ferritin; investigate the cause of deficiency.",
+    "source": "Therapeutic Guidelines: iron deficiency"
+   },
+   {
+    "drug": "sertraline",
+    "dose": "25 mg initially; may increase to 50 mg according to response and tolerability",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Individualise; review regularly.",
+    "adverse": "Nausea, sleep disturbance, initial anxiety and sexual dysfunction.",
+    "contraindications": "Concurrent monoamine oxidase inhibitor use.",
+    "monitoring": "Mood, adverse effects and suicidality, especially early in treatment or after dose changes.",
+    "source": "Therapeutic Guidelines: psychotropic"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 or arrange immediate ED assessment for imminent suicide risk, severe intoxication, acute psychosis or inability to remain safe.",
+    "Seek emergency assessment for fainting with suspected eating disorder, marked weakness, chest pain, severe breathlessness or significant dehydration.",
+    "Seek ED assessment for suspected diabetes with vomiting, drowsiness, abdominal pain or elevated ketones."
+   ],
+   "amber": [
+    "Arrange prompt review for persistent low mood, worsening restriction or purging, unexplained weight loss, persistent fatigue or blood in stool.",
+    "Seek prompt sexual health advice after a recent risk exposure: HIV post-exposure prophylaxis is time-critical and emergency contraception may be available within five days.",
+    "Arrange assessment for unexplained postcoital or intermenstrual bleeding; do not rely on routine screening alone."
+   ],
+   "green": [
+    "If well and safe, choose one or two achievable goals and review progress in 2–4 weeks if useful.",
+    "Contact the practice or an after-hours service if circumstances change; Lifeline is available on 13 11 14 and 1800RESPECT on 1800 737 732."
+   ]
+  },
+  "pearls": [
+   "Offer confidential time alone and explain the limits of confidentiality and applicable safeguarding duties.",
+   "A healthy-habits request does not require a diagnosis or routine blood tests; investigate according to symptoms and individual risk.",
+   "Eating disorders can cause serious medical instability at any body size.",
+   "Review the Australian Immunisation Register and current Australian Immunisation Handbook for catch-up eligibility and schedules.",
+   "Cervical screening is for eligible asymptomatic people; symptoms require a diagnostic pathway."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Adolescent",
+    "ddx": "Eating disorders including anorexia nervosa and bulimia nervosa, Adjustment disorder",
+    "clue": "Offer private time, assess growth and medical stability, and explain confidentiality and its limits."
+   },
+   {
+    "variant": "Adult woman or other person who menstruates",
+    "ddx": "Iron deficiency, Polycystic ovary syndrome",
+    "clue": "Ask about heavy or irregular periods and consider pregnancy testing when relevant."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Iron deficiency, Major depressive disorder with suicidality",
+    "clue": "Ask about mood and safety; assess anaemia and tailor treatment to pregnancy or breastfeeding."
+   },
+   {
+    "variant": "Adult with a cervix aged 25 or older",
+    "ddx": "Cervical cancer",
+    "clue": "Offer screening when eligible and asymptomatic; investigate abnormal bleeding regardless of screening history."
+   }
+  ]
+ }
 }

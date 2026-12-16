@@ -354,6 +354,30 @@
   {
    "group": "Remote Area",
    "advice": "Priority is PIB and RFDS/Ambulance retrieval. Do not attempt to transport by private vehicle if an ambulance is available."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Signs may be subtle, including irritability, vomiting, lethargy or weakness; urgently assess and arrange emergency transfer even if the bite was unwitnessed. If antivenom is indicated, use the same dose as for an adult."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess the adolescent’s capacity to consent to treatment, involving a parent or guardian as appropriate. Do not delay emergency treatment while seeking consent."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Check anticoagulant and antiplatelet use, which may increase bleeding risk or complicate interpretation of coagulation tests. Assess comorbidities and arrange urgent transfer even if initial symptoms appear mild."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe communication and, where available and desired, involve an Aboriginal health worker or liaison officer. Discuss retrieval and family support needs without delaying first aid or emergency transfer."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a professional interpreter to explain pressure immobilisation, assessment and transfer, but do not delay urgent first aid while waiting. Explain that a bite can be serious even when there is little local pain or swelling."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use the person’s preferred communication method and ask about their usual mobility and neurological function when assessing new weakness. Adapt immobilisation and transport to their needs, involving a support person if the patient wishes."
   }
  ],
  "patientEducation": [
@@ -593,5 +617,441 @@
    "ask": "\"Have you used any recreational drugs today that might affect your heart rate or level of alertness?\"",
    "why": "Sympathomimetics may mask or mimic tachycardia and hypertension seen in some envenomations."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Australian snake envenomation",
+   "clue": "Symptoms can be subtle; urgently assess and transfer. If antivenom is indicated, dosing is not reduced solely for body weight.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy",
+   "ddx": "Australian snake envenomation, Anaphylaxis to venom",
+   "clue": "Do not delay maternal resuscitation or indicated antivenom; involve obstetric services after emergency stabilisation.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Australian snake envenomation, Anticoagulant-associated bleeding",
+   "clue": "Ask about anticoagulants and antiplatelets because they can complicate bleeding assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural or remote",
+   "ddx": "Australian snake envenomation",
+   "clue": "Apply pressure immobilisation immediately and arrange ambulance or retrieval early; consult the Poisons Information Centre.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Farming, bushwalking or snake handling",
+   "ddx": "Australian snake envenomation, Tick paralysis",
+   "clue": "Ask about the witnessed exposure and examine for a tick if progressive weakness follows outdoor exposure.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Was a snake bite witnessed or reasonably suspected?",
+    "answers": [
+     {
+      "answer": "Yes or uncertain",
+      "pointsTo": "Suspected Australian snake bite",
+      "why": "Apply pressure immobilisation, keep still and call 000 regardless of symptoms."
+     }
+    ]
+   },
+   {
+    "q": "Did you collapse or notice bleeding?",
+    "answers": [
+     {
+      "answer": "Collapse, oozing or spontaneous bleeding",
+      "pointsTo": "Australian snake envenomation",
+      "why": "Possible venom-induced consumption coagulopathy; emergency assessment is essential."
+     }
+    ]
+   },
+   {
+    "q": "Have your eyelids drooped, or is swallowing or breathing difficult?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Australian snake envenomation",
+      "why": "These can be signs of progressive neurotoxicity."
+     }
+    ]
+   },
+   {
+    "q": "Was the animal or exposure clearly identified?",
+    "answers": [
+     {
+      "answer": "Spider with local pain and sweating",
+      "pointsTo": "Redback spider bite",
+      "why": "The local sweating and evolving pain pattern suggest latrodectism."
+     },
+     {
+      "answer": "Marine sting with immediate severe pain",
+      "pointsTo": "Stingray or fish sting",
+      "why": "Water exposure and a painful puncture suggest a marine spine injury."
+     },
+     {
+      "answer": "Small octopus with weakness",
+      "pointsTo": "Blue-ringed octopus bite",
+      "why": "Rapid paralysis can follow a subtle bite."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Serial INR, aPTT, fibrinogen and D-dimer",
+    "why": "Detect evolving venom-induced coagulopathy; an early normal result does not exclude it.",
+    "positive": "Markedly prolonged clotting times, low fibrinogen and elevated D-dimer suggest consumption coagulopathy.",
+    "changes": "Urgent toxicology-guided antivenom and bleeding management in hospital."
+   },
+   {
+    "test": "Full blood count and blood film",
+    "why": "Assess haemoglobin, platelets and possible thrombotic microangiopathy.",
+    "positive": "Falling platelets and red-cell fragments suggest microangiopathy.",
+    "changes": "Escalate to hospital specialists and monitor renal function."
+   },
+   {
+    "test": "Serial creatine kinase, electrolytes, urea and creatinine",
+    "why": "Detect myotoxicity, hyperkalaemia and kidney injury.",
+    "positive": "Rising creatine kinase, potassium or creatinine supports muscle injury or renal impairment.",
+    "changes": "Guide cardiac monitoring, fluids and specialist management."
+   },
+   {
+    "test": "Urinalysis",
+    "why": "Assess for pigment associated with myolysis or blood from bleeding.",
+    "positive": "Dipstick blood with few red cells on microscopy can suggest myoglobinuria.",
+    "changes": "Prompt creatine kinase and renal assessment; the finding is not specific for snake venom."
+   },
+   {
+    "test": "Snake venom detection kit",
+    "why": "Hospital test to help select antivenom when indicated and the snake type is uncertain.",
+    "positive": "A positive bite-site swab or urine result may identify a venom group.",
+    "changes": "May guide antivenom selection; neither a positive nor negative result alone diagnoses or excludes systemic envenomation."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Dry bite or suspected bite without systemic envenomation",
+    "features": "A witnessed strike or possible contact may leave marks but no systemic signs.",
+    "discriminator": "Absence of envenomation can only be established after appropriate hospital observation and serial assessment; it does not prove no venom was injected.",
+    "tests": "Serial examination, coagulation profile, creatine kinase and renal function as directed by the treating hospital.",
+    "expected": "No evolving venom syndrome and reassuring serial results.",
+    "management": "Initially apply pressure immobilisation and keep still; no antivenom if systemic envenomation is excluded.",
+    "disposition": "Call 000 for ED assessment; hospital determines observation and discharge timing."
+   },
+   {
+    "tier": "common",
+    "condition": "Redback spider bite",
+    "features": "Increasing local pain with sweating at or near the bite; pain can spread regionally.",
+    "discriminator": "A recognised redback and localised sweating favour latrodectism.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Characteristic pain and sweating after a compatible exposure.",
+    "management": "Cold pack and analgesia; hospital toxicology advice for severe or persistent systemic symptoms. Do not apply pressure immobilisation for a confirmed redback bite.",
+    "disposition": "ED for severe pain or systemic symptoms; if snake bite remains possible, treat as snake bite and call 000."
+   },
+   {
+    "tier": "common",
+    "condition": "Lizard bite",
+    "features": "Witnessed lizard bite with local puncture or tearing and sometimes retained debris.",
+    "discriminator": "Direct identification of the biting lizard and local mechanical injury.",
+    "tests": "Clinical diagnosis – no routine investigations required; image if retained foreign body or fracture is suspected.",
+    "expected": "Local wound; imaging may show a retained foreign body or fracture.",
+    "management": "Irrigate the confirmed wound, assess tetanus status and treat infection if present; routine antibiotics are not automatic.",
+    "disposition": "GP wound review in 24–48 hours if significant; ED for deep injury, spreading infection or uncertain snake exposure."
+   },
+   {
+    "tier": "common",
+    "condition": "Stingray or fish sting",
+    "features": "Immediate intense pain after a marine puncture; a spine fragment may remain.",
+    "discriminator": "Water exposure and a puncture from a fish or stingray spine.",
+    "tests": "Wound examination; X-ray or ultrasound if a retained spine is suspected.",
+    "expected": "A retained spine or foreign body may be visible on imaging.",
+    "management": "Immerse the affected area in tolerably hot water, avoiding burns; provide analgesia, wound care and tetanus assessment.",
+    "disposition": "ED for severe pain, deep injury, retained spine or systemic symptoms; GP wound review within 24–48 hours otherwise."
+   },
+   {
+    "tier": "common",
+    "condition": "Insect sting",
+    "features": "Witnessed insect sting with local pain, redness and swelling.",
+    "discriminator": "Visible stinger or a clear insect exposure with a local reaction.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Local sting reaction without systemic features.",
+    "management": "Remove any visible stinger, use a cold pack and provide analgesia.",
+    "disposition": "GP review if swelling or pain worsens; call 000 for breathing difficulty, collapse or other anaphylaxis features."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Tick paralysis",
+    "features": "Progressive weakness, often ascending, after tick exposure; a tick may be hidden in hair or skin folds.",
+    "discriminator": "Attached tick and progressive weakness rather than immediate pain after a strike.",
+    "tests": "Clinical diagnosis – no routine investigations required; examine the entire skin and scalp for a tick.",
+    "expected": "An attached tick with a compatible neurological syndrome.",
+    "management": "Urgent airway assessment and tick removal by an experienced clinician; seek toxicology advice.",
+    "disposition": "Call 000 for weakness, swallowing difficulty or respiratory symptoms; ED assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Psychogenic hyperventilation or panic after encounter",
+    "features": "Rapid breathing, fear, perioral or limb tingling and light-headedness after an encounter.",
+    "discriminator": "Symptoms accompany hyperventilation; diagnosis requires assessment rather than assuming a suspected bite is harmless.",
+    "tests": "Clinical diagnosis – no routine investigations required once envenomation and other acute causes are excluded.",
+    "expected": "Symptoms improve as breathing settles, without evolving venom findings.",
+    "management": "Reassure and support calm breathing; do not use a paper bag.",
+    "disposition": "Suspected snake bite still requires 000 and ED assessment; arrange GP review after discharge if distress persists."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Australian snake envenomation",
+    "features": "May cause early collapse, bleeding, ptosis or bulbar weakness, generalised muscle pain or dark urine; local marks may be absent.",
+    "discriminator": "Serial coagulopathy, neurotoxicity or myotoxicity after a compatible exposure supports systemic envenomation.",
+    "tests": "Serial coagulation profile including fibrinogen and D-dimer, full blood count, creatine kinase, electrolytes and creatinine; serial neurological and respiratory assessment.",
+    "expected": "Possible prolonged INR, low fibrinogen and raised D-dimer, rising creatine kinase or progressive neurological weakness.",
+    "management": "Keep still, apply pressure immobilisation to a bitten limb and call 000; hospital airway support and antivenom when indicated, with toxicology advice.",
+    "disposition": "Immediate ambulance transfer to an ED with resuscitation, laboratory and antivenom access; ICU if severe."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Funnel-web spider bite",
+    "features": "Painful bite followed by sweating, salivation, muscle twitching and possible respiratory or cardiovascular compromise.",
+    "discriminator": "Rapid autonomic and neuromuscular symptoms after a compatible spider exposure.",
+    "tests": "Clinical diagnosis – no routine investigations required to initiate emergency treatment.",
+    "expected": "Evolving cholinergic and neuromuscular signs.",
+    "management": "Pressure immobilisation of the bitten limb, keep still and call 000; hospital antivenom and supportive care when indicated.",
+    "disposition": "Immediate ambulance transfer to ED."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Blue-ringed octopus bite",
+    "features": "Bite may be painless or subtle, followed by weakness and respiratory paralysis.",
+    "discriminator": "Octopus exposure with rapidly progressive paralysis; consciousness may be preserved.",
+    "tests": "Clinical diagnosis – no routine investigations required to initiate emergency treatment.",
+    "expected": "Progressive neuromuscular weakness or respiratory failure after a compatible exposure.",
+    "management": "Call 000, apply pressure immobilisation to the bitten limb, keep still and provide resuscitation or ventilation as needed; there is no specific antivenom.",
+    "disposition": "Immediate ambulance transfer to ED; ICU if ventilation is required."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anaphylaxis to venom",
+    "features": "Rapid onset respiratory compromise or hypotension, sometimes with widespread hives or swelling.",
+    "discriminator": "Rapid multisystem allergic reaction; skin signs can be absent.",
+    "tests": "Clinical diagnosis – no routine investigations required before treatment.",
+    "expected": "Compatible acute airway, breathing or circulatory compromise after exposure.",
+    "management": "Lay flat unless breathing is difficult; give adult adrenaline 0.5 mg intramuscularly into the outer thigh, repeat after 5 minutes if needed, and call 000.",
+    "disposition": "Immediate ambulance transfer to ED for monitoring and further treatment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Alcohol intoxication",
+    "features": "Slurred speech, impaired coordination or reduced consciousness after alcohol consumption.",
+    "discriminator": "History of alcohol intake and global impairment; intoxication can coexist with and obscure envenomation.",
+    "tests": "Clinical assessment including blood glucose; alcohol testing if clinically useful.",
+    "expected": "A compatible history and assessment; a low glucose result identifies a treatable contributor.",
+    "management": "Protect airway, correct hypoglycaemia if present and reassess neurological status.",
+    "disposition": "ED for reduced consciousness or suspected snake bite; call 000."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Anticoagulant-associated bleeding",
+    "features": "Bruising or bleeding in a person taking an anticoagulant.",
+    "discriminator": "Medication history and drug-specific laboratory effects may explain bleeding but do not exclude venom-induced coagulopathy.",
+    "tests": "Full blood count, INR, aPTT and fibrinogen; drug-specific testing if available and advised.",
+    "expected": "Warfarin commonly raises INR; anticoagulant effects vary and normal routine tests do not exclude a direct oral anticoagulant effect.",
+    "management": "Assess bleeding severity and seek hospital advice on anticoagulant reversal when indicated.",
+    "disposition": "ED immediately for major bleeding or suspected snake bite; call 000 for collapse or serious bleeding."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Mechanical limb or back injury",
+    "features": "Localised pain after twisting, falling or recoiling during an encounter.",
+    "discriminator": "Pain reproduced by movement or palpation at the injured site, without generalised muscle tenderness.",
+    "tests": "Clinical diagnosis – no routine investigations required unless fracture or neurological injury is suspected.",
+    "expected": "Local mechanical tenderness; imaging may show a fracture if present.",
+    "management": "Protect the injured area and provide analgesia; assess for fracture or neurological deficit.",
+    "disposition": "GP review within 1–2 days if uncomplicated; suspected snake bite still requires 000 and ED assessment."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Adrenaline",
+    "dose": "0.5 mg of 1 mg/mL solution for adults",
+    "route": "Intramuscular, outer mid-thigh",
+    "frequency": "Immediately; repeat after 5 minutes if needed",
+    "duration": "Acute anaphylaxis",
+    "adverse": "Transient palpitations, tremor and pallor",
+    "contraindications": "No absolute contraindication in anaphylaxis",
+    "monitoring": "Airway, breathing, blood pressure and response",
+    "source": "ASCIA acute management of anaphylaxis"
+   },
+   {
+    "drug": "Paracetamol",
+    "dose": "500 mg–1 g for adults; maximum 4 g in 24 hours",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term",
+    "adverse": "Liver injury in overdose",
+    "contraindications": "Hypersensitivity; seek dose advice in significant liver disease or low body weight",
+    "monitoring": "Pain and total paracetamol from all products",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Snake antivenom",
+    "route": "Intravenous",
+    "frequency": "As directed by toxicology and the relevant product information",
+    "duration": "Hospital treatment for indicated systemic envenomation",
+    "adverse": "Anaphylaxis and delayed serum sickness",
+    "contraindications": "No absolute contraindication when needed for life-threatening envenomation",
+    "monitoring": "Continuous clinical and vital-sign monitoring during administration; observe for delayed serum sickness",
+    "source": "Therapeutic Guidelines: Toxicology and Toxinology; relevant Australian product information"
+   },
+   {
+    "drug": "Diphtheria-tetanus vaccine",
+    "dose": "0.5 mL",
+    "route": "Intramuscular",
+    "frequency": "Once when indicated by wound type and vaccination history",
+    "duration": "Single dose; complete a primary course if required",
+    "adverse": "Local pain and swelling, fever",
+    "contraindications": "Previous anaphylaxis to a vaccine component or previous dose",
+    "monitoring": "Observe after vaccination; assess whether tetanus immunoglobulin is also indicated",
+    "source": "Australian Immunisation Handbook: Tetanus"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Any suspected snake bite: keep still, apply pressure immobilisation to the bitten limb and call 000.",
+    "Collapse, bleeding, drooping eyelids, difficulty swallowing or breathing, generalised muscle pain or dark urine require immediate emergency care.",
+    "After discharge, call 000 for breathing difficulty, collapse or severe bleeding."
+   ],
+   "amber": [
+    "After antivenom, seek prompt medical review for fever, rash or joint pain, which may indicate serum sickness.",
+    "Seek prompt review for increasing wound redness, swelling, discharge or fever.",
+    "Attend arranged renal and blood-test follow-up after myotoxicity, kidney injury or coagulopathy."
+   ],
+   "green": [
+    "Do not wash, cut or suck a suspected snake bite, and do not remove the bandage before hospital staff are ready.",
+    "Do not attempt to catch or kill the snake; a photograph is useful only if it can be taken safely.",
+    "After hospital discharge, review tetanus status and first-aid technique with the GP."
+   ]
+  },
+  "pearls": [
+   "Bite appearance and initial absence of symptoms do not predict safety.",
+   "Apply a broad firm bandage over the bite and the entire limb, splint it and minimise movement; avoid a constricting tourniquet.",
+   "Bandage removal should occur in a monitored hospital setting prepared for deterioration.",
+   "Venom detection kits guide antivenom selection, not the diagnosis or exclusion of envenomation.",
+   "Antivenom dose and selection depend on the clinical syndrome, product and toxicology advice; do not assume every patient needs one vial.",
+   "Observation duration and serial testing should follow local hospital and toxicology guidance; an early normal examination or blood test is insufficient.",
+   "Avoid NSAIDs when venom-related bleeding is possible. Antihistamines and corticosteroids do not replace adrenaline for anaphylaxis.",
+   "Poisons Information Centre: 13 11 26."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Australian snake envenomation",
+    "clue": "Symptoms can be subtle; urgently assess and transfer. If antivenom is indicated, dosing is not reduced solely for body weight."
+   },
+   {
+    "variant": "Pregnancy",
+    "ddx": "Australian snake envenomation, Anaphylaxis to venom",
+    "clue": "Do not delay maternal resuscitation or indicated antivenom; involve obstetric services after emergency stabilisation."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Australian snake envenomation, Anticoagulant-associated bleeding",
+    "clue": "Ask about anticoagulants and antiplatelets because they can complicate bleeding assessment."
+   },
+   {
+    "variant": "Rural or remote",
+    "ddx": "Australian snake envenomation",
+    "clue": "Apply pressure immobilisation immediately and arrange ambulance or retrieval early; consult the Poisons Information Centre."
+   },
+   {
+    "variant": "Farming, bushwalking or snake handling",
+    "ddx": "Australian snake envenomation, Tick paralysis",
+    "clue": "Ask about the witnessed exposure and examine for a tick if progressive weakness follows outdoor exposure."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Exposure",
+    "q": "When did the bite or possible contact happen, and was a strike actually seen or felt?",
+    "why": "Establishes exposure certainty and time for serial assessment."
+   },
+   {
+    "area": "Animal",
+    "q": "What animal was seen, where was it, and is there a safely obtained photograph?",
+    "why": "Helps distinguish snake, spider, lizard and marine exposures without attempting capture."
+   },
+   {
+    "area": "Bite site",
+    "q": "Where were you bitten, and was there immediate pain, a puncture or bleeding?",
+    "why": "Locates the injury and identifies local wound needs; absence of marks does not exclude a bite."
+   },
+   {
+    "area": "First aid",
+    "q": "Was a pressure bandage applied, when, and has the limb been splinted or moved?",
+    "why": "Checks the quality and timing of immobilisation."
+   },
+   {
+    "area": "Wound handling",
+    "q": "Was the site washed, cut, sucked or treated with a tourniquet?",
+    "why": "Identifies potentially harmful first aid and whether a hospital bite-site swab may be useful."
+   },
+   {
+    "area": "Early collapse",
+    "q": "Did you faint, collapse, have a seizure or feel suddenly very unwell after the encounter?",
+    "why": "Early collapse can accompany serious envenomation."
+   },
+   {
+    "area": "Bleeding",
+    "q": "Have you noticed oozing, nose or gum bleeding, unusual bruising, blood in urine or a severe headache?",
+    "why": "Identifies possible coagulopathy or internal bleeding."
+   },
+   {
+    "area": "Neurological",
+    "q": "Are your eyelids drooping, is your vision double, or do you have difficulty speaking, swallowing or lifting your head?",
+    "why": "Screens for bulbar and neuromuscular venom effects."
+   },
+   {
+    "area": "Breathing",
+    "q": "Are you short of breath, wheezing or finding it difficult to take a full breath?",
+    "why": "Identifies respiratory compromise from paralysis or anaphylaxis."
+   },
+   {
+    "area": "Muscle and urine",
+    "q": "Do your muscles ache generally, and has your urine become dark or reduced in volume?",
+    "why": "Screens for myotoxicity and kidney injury."
+   },
+   {
+    "area": "Allergy",
+    "q": "Did you develop widespread hives, facial or tongue swelling, wheeze or dizziness soon after the bite?",
+    "why": "Identifies possible anaphylaxis requiring immediate adrenaline."
+   },
+   {
+    "area": "Associated symptoms",
+    "q": "Have you had vomiting, abdominal pain, sweating or a worsening headache, and when did each begin?",
+    "why": "Documents evolving systemic effects and alternative envenomation syndromes."
+   },
+   {
+    "area": "Medicines and illness",
+    "q": "Do you take anticoagulants or antiplatelets, or have kidney disease, a bleeding disorder or baseline weakness?",
+    "why": "Interprets bleeding, renal tests and neurological findings."
+   },
+   {
+    "area": "Tetanus and previous reactions",
+    "q": "When was your last tetanus vaccine, and have you previously had antivenom or a severe allergic reaction?",
+    "why": "Guides wound prophylaxis and anticipates treatment reactions without delaying emergency care."
+   }
+  ]
+ }
 }

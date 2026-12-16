@@ -721,5 +721,497 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "specialPopulations": [
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess exposure through contaminated air, surfaces, formula or breast milk, and consider their greater exposure relative to body weight. Obtain a history from caregivers and seek early advice from the Poisons Information Centre on 13 11 26 for suspected significant exposure."
+  },
+  {
+   "group": "Children",
+   "advice": "Ask about hand-to-mouth contact, play areas, household chemicals and possible take-home exposure from a worker’s clothing. Assess dose relative to body weight and consider whether the circumstances raise a child-safety concern."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Ask confidentially and without judgement about workplace exposures, hobbies and inhalant use. Assess capacity to consent according to the relevant Australian jurisdiction and explain the limits of confidentiality."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Ask about pregnancy or breastfeeding because some chemicals can affect the fetus or pass into breast milk. Seek chemical-specific advice about assessment, exposure avoidance and feeding; do not routinely advise stopping breastfeeding without such advice."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Consider comorbidities, renal and liver function, frailty and medicines when assessing effects and planning investigations or treatment. Sensory or cognitive impairment may make an exposure harder to recognise or prevent."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care and, if the patient wishes, involve an Aboriginal or Torres Strait Islander health worker. Ask about relevant workplace, household, water or land exposures without making assumptions about the person or community."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and ask about work tasks, chemical names and access to safety information in the patient’s preferred language. Explain confidentiality and discuss how to reduce exposure without assuming the patient can safely change their work conditions."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider agricultural, mining, water and other locally relevant exposures, and assess access to testing, decontamination and follow-up. Call the Poisons Information Centre on 13 11 26 for advice; arrange emergency retrieval when clinically indicated."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and supported decision-making to obtain the person’s account and consent. Consider whether dependence on others, mobility limitations or assistive equipment affects exposure, decontamination or the ability to leave the source."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Children",
+   "ddx": "Caustic ingestion, Heavy metal exposure: lead, mercury or arsenic",
+   "clue": "Ask about hand-to-mouth exposure, chemicals in drink containers and contaminated work clothing brought home; assess the amount relative to body weight.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Carbon monoxide poisoning, Heavy metal exposure: lead, mercury or arsenic",
+   "clue": "Establish pregnancy status and seek urgent toxicology and obstetric advice for significant exposure; fetal risk can differ from maternal symptoms.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Agriculture or pest-control work",
+   "ddx": "Organophosphate/carbamate poisoning",
+   "clue": "Ask about spray concentration, skin contamination, PPE and onset of salivation, diarrhoea or weakness.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Sewer, wastewater or manure-pit work",
+   "ddx": "Hydrogen sulphide poisoning",
+   "clue": "Rapid collapse in a confined space requires emergency services and trained rescue; smell is not a reliable warning.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Battery work, firing ranges or renovation",
+   "ddx": "Heavy metal exposure: lead, mercury or arsenic",
+   "clue": "Identify lead-containing tasks and request venous blood lead when exposure is credible.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Glass etching or metal cleaning",
+   "ddx": "Hydrofluoric acid exposure",
+   "clue": "Check the product label for hydrofluoric acid or fluoride compounds; pain may be delayed.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What product was involved, and can you provide its label or safety data sheet?",
+    "answers": [
+     {
+      "answer": "Acid, alkali or unknown corrosive swallowed",
+      "pointsTo": "Caustic ingestion",
+      "why": "The substance and concentration determine injury risk; absence of mouth burns does not exclude internal injury."
+     },
+     {
+      "answer": "Glass etchant, rust remover or hydrofluoric acid",
+      "pointsTo": "Hydrofluoric acid exposure",
+      "why": "Deep injury and systemic fluoride toxicity can follow apparently minor skin contact."
+     }
+    ]
+   },
+   {
+    "q": "Where did exposure occur, and did anyone else become unwell?",
+    "answers": [
+     {
+      "answer": "Enclosed space with a heater, engine or generator; others have headache",
+      "pointsTo": "Carbon monoxide poisoning",
+      "why": "A shared combustion source suggests a continuing household or workplace hazard."
+     },
+     {
+      "answer": "Sewer, manure pit or other confined space with rapid collapse",
+      "pointsTo": "Hydrogen sulphide poisoning",
+      "why": "High concentrations can rapidly incapacitate patients and rescuers."
+     }
+    ]
+   },
+   {
+    "q": "Were you exposed to insecticide or agricultural spray, and what symptoms followed?",
+    "answers": [
+     {
+      "answer": "Salivation, sweating, diarrhoea, wheeze or muscle twitching",
+      "pointsTo": "Organophosphate/carbamate poisoning",
+      "why": "A cholinergic syndrome requires urgent treatment without waiting for laboratory confirmation."
+     }
+    ]
+   },
+   {
+    "q": "Did a chemical splash into your eye or onto your skin?",
+    "answers": [
+     {
+      "answer": "Eye pain, blurred vision or persistent skin pain",
+      "pointsTo": "Chemical eye or skin injury",
+      "why": "Immediate irrigation and urgent assessment may prevent progressive tissue injury."
+     }
+    ]
+   },
+   {
+    "q": "Was there smoke from a fire or exposure to an oxidising chemical?",
+    "answers": [
+     {
+      "answer": "Enclosed-space fire followed by confusion or collapse",
+      "pointsTo": "Cyanide or carbon monoxide poisoning",
+      "why": "Both can coexist with smoke inhalation injury."
+     },
+     {
+      "answer": "Blue-grey colour after exposure to an oxidising agent",
+      "pointsTo": "Methemoglobinaemia",
+      "why": "Pulse oximetry alone cannot reliably quantify methemoglobin."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Venous or arterial blood gas with co-oximetry",
+    "why": "For suspected carbon monoxide or methemoglobin-forming exposure.",
+    "positive": "Raised carboxyhaemoglobin or methemoglobin fraction.",
+    "changes": "Supports targeted treatment; a low carboxyhaemoglobin after oxygen does not exclude earlier exposure."
+   },
+   {
+    "test": "Blood gas and lactate",
+    "why": "For collapse, shock or suspected severe smoke or cyanide exposure.",
+    "positive": "Metabolic acidosis and elevated lactate.",
+    "changes": "Supports escalation and toxicology consultation; findings are not specific for cyanide."
+   },
+   {
+    "test": "Plasma and red-cell cholinesterase",
+    "why": "When significant organophosphate exposure is suspected and testing is available.",
+    "positive": "Reduced activity, ideally compared with a pre-exposure baseline.",
+    "changes": "Supports diagnosis and follow-up; do not delay treatment while awaiting results."
+   },
+   {
+    "test": "ECG and ionised calcium, magnesium and potassium",
+    "why": "For significant hydrofluoric acid exposure or systemic symptoms.",
+    "positive": "QT prolongation, hypocalcaemia, hypomagnesaemia or hyperkalaemia.",
+    "changes": "Requires monitored emergency treatment and toxicology-directed electrolyte correction."
+   },
+   {
+    "test": "Venous blood lead concentration",
+    "why": "For a credible lead exposure, such as battery work or disturbance of lead paint.",
+    "positive": "Elevated venous blood lead concentration.",
+    "changes": "Guides exposure removal, workplace investigation and toxicology-directed follow-up."
+   },
+   {
+    "test": "Eye examination including visual acuity and ocular pH",
+    "why": "After chemical eye splash, without delaying irrigation.",
+    "positive": "Abnormal pH, reduced acuity or corneal injury.",
+    "changes": "Continue irrigation and arrange urgent ophthalmology or ED assessment."
+   },
+   {
+    "test": "Chest X-ray",
+    "why": "For significant respiratory symptoms after inhalation.",
+    "positive": "New infiltrates or pulmonary oedema.",
+    "changes": "Supports hospital assessment; an initially normal film does not exclude later injury."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Irritant inhalation injury, including cleaning-product fumes, smoke inhalation and chemical pneumonitis",
+    "features": "Cough, throat or eye burning and wheeze soon after inhalation; severe exposure can cause delayed breathlessness.",
+    "discriminator": "Symptoms follow a defined fume, smoke or gas exposure; pneumonitis may evolve after initially mild symptoms.",
+    "tests": "Pulse oximetry; chest X-ray for significant respiratory symptoms.",
+    "expected": "Hypoxaemia or new infiltrates in significant injury; early findings can be normal.",
+    "management": "Fresh air without unsafe rescue; for bronchospasm, salbutamol 100 micrograms per actuation, 4 puffs inhaled via spacer initially.",
+    "disposition": "ED for dyspnoea, hypoxaemia or significant exposure; GP review within 24–72 hours for mild resolving symptoms, sooner if worse."
+   },
+   {
+    "tier": "common",
+    "condition": "Chemical contact dermatitis or contact urticaria",
+    "features": "Localised erythema, itching, dryness or fissuring at exposed skin; urticaria produces transient raised wheals.",
+    "discriminator": "Distribution matches chemical contact or glove exposure and may recur with the task.",
+    "tests": "Clinical diagnosis – no routine investigations required; patch testing if persistent or allergic contact dermatitis is suspected.",
+    "expected": "Patch testing may identify a relevant delayed contact allergen.",
+    "management": "Wash off the agent, avoid further contact and use a fragrance-free emollient; select topical corticosteroid potency for eczematous dermatitis according to site and severity.",
+    "disposition": "GP review in 1–2 weeks; dermatology or occupational physician if persistent or work-related. ED for anaphylaxis."
+   },
+   {
+    "tier": "common",
+    "condition": "Solvent toxicity, acute or chronic",
+    "features": "Acute headache, dizziness, nausea or ataxia during poorly ventilated solvent use; prolonged heavy exposure can cause persistent cognitive symptoms.",
+    "discriminator": "Symptoms relate to solvent tasks and may improve away from exposure; chronic symptoms require assessment of alternative causes.",
+    "tests": "Clinical assessment; liver and renal function tests after significant exposure as advised by toxicology.",
+    "expected": "Some hepatotoxic solvents can cause elevated aminotransferases; normal results do not exclude acute CNS effects.",
+    "management": "Remove from exposure, decontaminate if needed and provide supportive care; do not return to uncontrolled exposure.",
+    "disposition": "ED for confusion, ataxia or significant exposure; GP review within 24–72 hours for mild symptoms. Occupational physician for persistent symptoms or repeated exposure."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Heavy metal exposure: lead, mercury or arsenic",
+    "features": "Lead may cause abdominal colic and neuropathy; mercury may cause tremor; arsenic may cause gastrointestinal illness and neuropathy.",
+    "discriminator": "A specific source and timing guide the metal-specific test; symptoms alone are not diagnostic.",
+    "tests": "Venous blood lead for lead; toxicology-directed blood or urine mercury or speciated urine arsenic for the relevant exposure.",
+    "expected": "Elevated concentration of the relevant metal; recent seafood can elevate total urine arsenic without inorganic arsenic poisoning.",
+    "management": "Stop exposure and seek toxicology advice; chelation is metal- and severity-specific and should not be started empirically in primary care.",
+    "disposition": "ED for acute systemic illness; prompt GP and occupational physician review for confirmed or ongoing exposure, with timing guided by toxicology."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hydrogen sulphide poisoning",
+    "features": "Eye and airway irritation, headache or rapid loss of consciousness after sewer, manure pit or industrial exposure.",
+    "discriminator": "Confined-space exposure with rapid collapse; absence of a rotten-egg smell does not establish safety.",
+    "tests": "Clinical diagnosis – no routine investigations required to initiate treatment; blood gas and lactate assess severity.",
+    "expected": "Severe poisoning can cause metabolic acidosis and elevated lactate.",
+    "management": "Call 000; do not enter the contaminated space without trained rescue personnel. Give oxygen and supportive resuscitation in a safe area.",
+    "disposition": "Immediate ED transfer; symptomatic patients require monitored hospital assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Methemoglobinaemia from oxidising agents",
+    "features": "Cyanosis, headache, dyspnoea or confusion after exposure to an oxidising chemical such as aniline or nitrites.",
+    "discriminator": "Cyanosis or unexpectedly low pulse oximetry that does not correct as expected with oxygen.",
+    "tests": "Blood gas with co-oximetry.",
+    "expected": "Elevated methemoglobin fraction.",
+    "management": "Remove exposure and give oxygen; discuss methylene blue and its risks, including G6PD deficiency, with toxicology.",
+    "disposition": "Immediate ED assessment for cyanosis or systemic symptoms."
+   },
+   {
+    "tier": "rare",
+    "condition": "Vesicant injury from industrial chemicals",
+    "features": "Painful erythema followed by blistering or tissue damage at the site of a vesicant splash; onset can be delayed.",
+    "discriminator": "Exposure to a blister-producing chemical with lesions confined to contact sites.",
+    "tests": "Clinical diagnosis – no routine investigations required; assess depth and extent after decontamination.",
+    "expected": "Blistering or progressive local tissue injury.",
+    "management": "Protect staff, remove contaminated clothing and irrigate according to substance-specific Poisons Information Centre advice; cover with a clean non-adherent dressing.",
+    "disposition": "Urgent ED or burns service for blistering, deep injury, extensive exposure or involvement of face, hands, genitals or joints."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Organophosphate/carbamate poisoning",
+    "features": "Salivation, sweating, diarrhoea, miosis, bronchorrhoea, wheeze and sometimes fasciculations or weakness.",
+    "discriminator": "Cholinergic features after a compatible pesticide exposure, especially respiratory secretions and weakness.",
+    "tests": "Plasma and red-cell cholinesterase where available; treatment is clinical.",
+    "expected": "Reduced cholinesterase activity can support the diagnosis; results must not delay treatment.",
+    "management": "Call 000 and 13 11 26; protect staff and decontaminate. For severe adult poisoning, atropine 1–3 mg IV, repeated every 3–5 minutes and escalated to improve bronchorrhoea and ventilation; pralidoxime is toxicology-directed.",
+    "disposition": "Immediate ED transfer for suspected systemic poisoning; monitor for recurrent symptoms and weakness."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Caustic ingestion",
+    "features": "Drooling, odynophagia, vomiting, chest or abdominal pain, or stridor after swallowing a corrosive.",
+    "discriminator": "A caustic ingestion can cause oesophageal injury even without visible oral burns.",
+    "tests": "Specialist-directed endoscopy when indicated.",
+    "expected": "Oesophageal or gastric mucosal burns; a normal mouth examination does not exclude injury.",
+    "management": "Call 13 11 26; keep nil by mouth pending advice. Do not induce vomiting, neutralise the chemical or routinely give activated charcoal.",
+    "disposition": "Immediate ED assessment for symptoms, significant ingestion or uncertain corrosive exposure; call 000 for airway compromise."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hydrofluoric acid exposure",
+    "features": "Severe or delayed pain after contact, sometimes with initially minor skin changes; systemic toxicity can cause tetany or arrhythmia.",
+    "discriminator": "Exposure to hydrofluoric acid, glass etchant or a fluoride-containing rust remover with disproportionate pain.",
+    "tests": "ECG and ionised calcium, magnesium and potassium for significant exposure.",
+    "expected": "Hypocalcaemia, hypomagnesaemia, hyperkalaemia or QT prolongation in systemic toxicity.",
+    "management": "Remove contaminated clothing and irrigate promptly; apply calcium gluconate gel if available under Poisons Information Centre guidance. Systemic calcium is ED/toxicology-directed.",
+    "disposition": "Urgent ED assessment and burns/toxicology consultation; call 000 for systemic symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cyanide poisoning",
+    "features": "Rapid confusion, seizure, collapse or cardiovascular instability after a compatible industrial exposure or enclosed-space fire.",
+    "discriminator": "Rapid severe toxicity with marked lactic acidosis after a compatible exposure; smoke inhalation can also cause carbon monoxide poisoning.",
+    "tests": "Blood gas and lactate; do not await a cyanide assay before treatment.",
+    "expected": "Severe metabolic acidosis and elevated lactate in significant poisoning.",
+    "management": "Call 000, give oxygen and resuscitate; in suspected severe adult poisoning, hydroxocobalamin 5 g IV over 15 minutes under ED/toxicology guidance.",
+    "disposition": "Immediate monitored ED transfer and clinical toxicology consultation."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Carbon monoxide poisoning",
+    "features": "Headache, dizziness, nausea, confusion or syncope after combustion in an enclosed or poorly ventilated space.",
+    "discriminator": "Multiple people affected or symptoms associated with a heater, generator, engine or fire; routine pulse oximetry can appear normal.",
+    "tests": "Blood co-oximetry for carboxyhaemoglobin; ECG for significant exposure.",
+    "expected": "Raised carboxyhaemoglobin, although it may fall after oxygen or time away from exposure; ECG may show ischaemia.",
+    "management": "Move to fresh air if safe; give oxygen 15 L/min by non-rebreather mask and discuss hyperbaric treatment with a specialist when indicated.",
+    "disposition": "ED for suspected poisoning; call 000 for neurological, cardiac or respiratory symptoms. Assess others exposed and prevent re-entry until the source is made safe."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Salbutamol",
+    "dose": "100 micrograms per actuation; 4 puffs initially",
+    "route": "Inhaled via spacer",
+    "frequency": "Repeat according to clinical response and acute asthma protocol",
+    "duration": "Acute bronchospasm",
+    "adverse": "Tremor, tachycardia and hypokalaemia",
+    "contraindications": "Caution with tachyarrhythmia",
+    "monitoring": "Respiratory effort, oxygen saturation and pulse",
+    "source": "Therapeutic Guidelines: Respiratory; Australian Medicines Handbook"
+   },
+   {
+    "drug": "Atropine",
+    "dose": "Adult: 1–3 mg initially, escalating to control bronchorrhoea and improve ventilation",
+    "route": "IV",
+    "frequency": "Repeat every 3–5 minutes as directed by toxicology",
+    "duration": "Acute organophosphate/carbamate poisoning; ongoing treatment guided by toxicology",
+    "adverse": "Tachycardia, agitation, hyperthermia and urinary retention",
+    "contraindications": "No absolute contraindication in life-threatening cholinergic poisoning",
+    "monitoring": "Secretions, ventilation, heart rate, temperature and conscious state",
+    "source": "Therapeutic Guidelines: Toxicology; Poisons Information Centre 13 11 26"
+   },
+   {
+    "drug": "Calcium gluconate",
+    "dose": "Topical gel applied to affected skin under substance-specific advice",
+    "route": "Topical",
+    "frequency": "As directed by the Poisons Information Centre",
+    "duration": "Until specialist-directed care is established",
+    "adverse": "Local irritation",
+    "contraindications": "Do not let gel application delay irrigation or emergency transfer",
+    "monitoring": "Pain and burn progression; ECG and electrolytes for significant exposure",
+    "source": "Poisons Information Centre 13 11 26"
+   },
+   {
+    "drug": "Hydroxocobalamin",
+    "dose": "Adult: 5 g over 15 minutes; may repeat once for persistent severe toxicity",
+    "route": "IV",
+    "frequency": "Once initially, under ED/toxicology guidance",
+    "duration": "Acute treatment",
+    "adverse": "Transient hypertension, red skin and urine, and laboratory test interference",
+    "contraindications": "Use specialist guidance; do not delay life-saving treatment in severe suspected poisoning",
+    "monitoring": "Haemodynamics, consciousness, lactate and renal function",
+    "source": "Therapeutic Guidelines: Toxicology; Poisons Information Centre 13 11 26"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for breathing difficulty, stridor, collapse, seizure, confusion, chest pain or rapidly worsening symptoms.",
+    "Call 000 for systemic symptoms after suspected organophosphate, cyanide, hydrogen sulphide or hydrofluoric acid exposure.",
+    "Do not enter a contaminated confined space to attempt rescue; alert emergency services.",
+    "For eye splash, begin immediate irrigation and arrange urgent assessment; do not delay irrigation while seeking help."
+   ],
+   "amber": [
+    "Call the Poisons Information Centre on 13 11 26 for unknown, significant, ingested or potentially corrosive exposures.",
+    "Seek urgent reassessment for progressive cough, wheeze, breathlessness, persistent eye pain or blurred vision, or new vomiting or swallowing pain.",
+    "Do not induce vomiting or neutralise a swallowed chemical.",
+    "Avoid returning to the exposure source until it has been assessed and made safe."
+   ],
+   "green": [
+    "For a minor exposure, follow poison-centre advice, record the product and first aid, and arrange GP review if symptoms persist.",
+    "Document the task, timing, PPE and ventilation; bring the product label or safety data sheet if safely available.",
+    "Arrange occupational health review when workplace controls, surveillance or return-to-work advice are needed."
+   ]
+  },
+  "pearls": [
+   "Protect staff and rescuers from secondary contamination; remove contaminated clothing and irrigate promptly when appropriate.",
+   "A normal pulse oximeter reading does not exclude carbon monoxide poisoning; request co-oximetry.",
+   "Some inhaled agents cause delayed lung injury, and hydrofluoric acid pain can be delayed.",
+   "Do not delay antidotal treatment for confirmatory toxicology tests.",
+   "A safety data sheet helps identify ingredients but does not replace individual toxicology advice."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Children",
+    "ddx": "Caustic ingestion, Heavy metal exposure: lead, mercury or arsenic",
+    "clue": "Ask about hand-to-mouth exposure, chemicals in drink containers and contaminated work clothing brought home; assess the amount relative to body weight."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Carbon monoxide poisoning, Heavy metal exposure: lead, mercury or arsenic",
+    "clue": "Establish pregnancy status and seek urgent toxicology and obstetric advice for significant exposure; fetal risk can differ from maternal symptoms."
+   },
+   {
+    "variant": "Agriculture or pest-control work",
+    "ddx": "Organophosphate/carbamate poisoning",
+    "clue": "Ask about spray concentration, skin contamination, PPE and onset of salivation, diarrhoea or weakness."
+   },
+   {
+    "variant": "Sewer, wastewater or manure-pit work",
+    "ddx": "Hydrogen sulphide poisoning",
+    "clue": "Rapid collapse in a confined space requires emergency services and trained rescue; smell is not a reliable warning."
+   },
+   {
+    "variant": "Battery work, firing ranges or renovation",
+    "ddx": "Heavy metal exposure: lead, mercury or arsenic",
+    "clue": "Identify lead-containing tasks and request venous blood lead when exposure is credible."
+   },
+   {
+    "variant": "Glass etching or metal cleaning",
+    "ddx": "Hydrofluoric acid exposure",
+    "clue": "Check the product label for hydrofluoric acid or fluoride compounds; pain may be delayed."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Agent",
+    "q": "What is the exact product name, ingredient and concentration, and can you bring a label or safety data sheet?",
+    "why": "Identifies agent-specific toxicity and first aid."
+   },
+   {
+    "area": "Form and route",
+    "q": "Was it a gas, vapour, dust, liquid or aerosol, and was it inhaled, swallowed, splashed into an eye, or absorbed through skin?",
+    "why": "Route and physical form determine injury and decontamination."
+   },
+   {
+    "area": "Timing",
+    "q": "When did exposure start and stop, when did symptoms begin, and are they improving, recurring or worsening?",
+    "why": "Links symptoms to exposure and identifies delayed effects."
+   },
+   {
+    "area": "Dose",
+    "q": "How much was involved, how long were you exposed, and did clothing or gloves become soaked?",
+    "why": "Estimates exposure intensity and continued absorption."
+   },
+   {
+    "area": "Setting",
+    "q": "Was the area enclosed or ventilated, and was there a fire, engine, spill or mixing of cleaning products?",
+    "why": "Identifies high-risk inhalation and combustion exposures."
+   },
+   {
+    "area": "First aid",
+    "q": "What clothing was removed, what was used to irrigate, for how long, and is any contamination still present?",
+    "why": "Determines whether decontamination is complete."
+   },
+   {
+    "area": "Respiratory and eye symptoms",
+    "q": "Have you had eye pain or blurred vision, throat burning, cough, wheeze, chest tightness or breathlessness?",
+    "why": "Identifies ocular injury and inhalational toxicity."
+   },
+   {
+    "area": "Neurological and cardiac symptoms",
+    "q": "Have you had headache, dizziness, confusion, fainting, seizure, weakness, palpitations or chest pain?",
+    "why": "Screens for systemic poisoning and emergency features."
+   },
+   {
+    "area": "Skin and cholinergic symptoms",
+    "q": "Is there skin pain, blistering or rash, or have you had sweating, salivation, diarrhoea or muscle twitching?",
+    "why": "Distinguishes local injury from possible pesticide toxicity."
+   },
+   {
+    "area": "Ingestion",
+    "q": "If swallowed, what amount and when, was it accidental or intentional, and is there drooling, painful swallowing, vomiting or abdominal pain?",
+    "why": "Assesses corrosive injury, aspiration risk and immediate safety needs."
+   },
+   {
+    "area": "Other people",
+    "q": "Did coworkers, household members or pets develop symptoms, and could anyone still be exposed?",
+    "why": "Identifies a continuing shared hazard and others needing assessment."
+   },
+   {
+    "area": "Repeated exposure and impact",
+    "q": "Has this happened before, do symptoms change on days away from the task, and how has it affected work, sleep or daily activities?",
+    "why": "Assesses ongoing exposure, functional impact and the need for workplace controls."
+   },
+   {
+    "area": "Host factors",
+    "q": "Do you have asthma, heart, kidney or liver disease, or are you pregnant or breastfeeding?",
+    "why": "Changes the risk assessment and follow-up."
+   },
+   {
+    "area": "Workplace controls",
+    "q": "What task were you doing, what PPE and ventilation were used, and has the incident been reported?",
+    "why": "Supports documentation, prevention and safe return-to-work planning."
+   }
+  ]
  }
 }

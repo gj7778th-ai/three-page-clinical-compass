@@ -361,6 +361,26 @@
   {
    "group": "Immunocompromised patients",
    "advice": "Mild viral symptoms can progress quickly. If neutropenic, on chemotherapy/biologics, post-transplant, or asplenic, have a lower threshold for investigation and specialist input."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "A temperature of 38°C or higher in an infant under 3 months requires urgent hospital assessment, even if a viral illness seems likely. Poor feeding, lethargy or breathing difficulty also warrant prompt assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Speak directly with the young person about why antibiotics are unlikely to help and discuss symptom relief and review. Assess their capacity to consent and respect confidentiality, including when a parent is requesting antibiotics."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and explain the expected course of the illness, antibiotic harms and when to seek review. Use teach-back to check understanding rather than relying on family members to interpret."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider travel, pharmacy access and the availability of timely review when agreeing on a safety-net plan. A delayed antibiotic prescription may be appropriate in selected cases under clinical guidance, but is not routinely needed for a viral illness."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt communication and assessment to the person's needs, including accessible information and enough time to discuss antibiotic expectations. Presume capacity, support the person to participate in decisions and involve carers with their permission."
   }
  ],
  "patientEducation": [
@@ -749,5 +769,183 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Understand the request",
+    "ask": "What are you hoping will happen today, and what worries you most?"
+   },
+   {
+    "step": "Explain the decision",
+    "ask": "Would it be helpful if I explained the assessment and why antibiotics are not recommended at present?"
+   },
+   {
+    "step": "Agree on a plan",
+    "ask": "What would help you feel comfortable with the plan and know when to seek review?"
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Expectation of antibiotics",
+    "need": "Understand the patient's reasoning without confrontation.",
+    "solution": "Acknowledge the request, explore previous experiences and explain the decision in plain language."
+   },
+   {
+    "issue": "Concern that something serious may be missed",
+    "need": "Address uncertainty without dismissing the patient.",
+    "solution": "Explain that the assessment may change and agree on how to access reassessment."
+   },
+   {
+    "issue": "Pressure from work, family or limited access to review",
+    "need": "A practical plan that fits the patient's circumstances.",
+    "solution": "Discuss barriers, available support and a feasible review arrangement."
+   },
+   {
+    "issue": "Disagreement about the decision",
+    "need": "Preserve trust while maintaining professional judgement.",
+    "solution": "Listen respectfully, explain the rationale and offer a second opinion if desired."
+   },
+   {
+    "issue": "Communication barriers",
+    "need": "Accessible, culturally safe information.",
+    "solution": "Offer a professional interpreter or communication support and use teach-back."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Shared decision-making",
+    "detail": "Listen to the patient's concerns, explain options and uncertainty, and involve them in the plan.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Professional judgement",
+    "detail": "Make recommendations based on the individual assessment rather than pressure to provide a requested treatment.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Communication and access",
+    "detail": "Provide information in a way the patient can understand and support participation in decisions.",
+    "source": "Australian Commission on Safety and Quality in Health Care, Australian Charter of Healthcare Rights"
+   },
+   {
+    "duty": "Documentation",
+    "detail": "Record the request, concerns, explanation, agreed plan and advice on seeking review.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What were you hoping I could do for you today?",
+    "why": "Clarifies the patient's goal."
+   },
+   {
+    "area": "Timing",
+    "q": "When did you first feel you needed antibiotics, and has that view changed?",
+    "why": "Explores how the request developed."
+   },
+   {
+    "area": "Reasoning",
+    "q": "What makes antibiotics seem like the right choice for you now?",
+    "why": "Identifies beliefs to address respectfully."
+   },
+   {
+    "area": "Expectations",
+    "q": "What are you expecting antibiotics to achieve?",
+    "why": "Identifies the hoped-for benefit."
+   },
+   {
+    "area": "Previous experience",
+    "q": "Have you had a similar request or experience before, and what did you take away from it?",
+    "why": "Explores perceived past benefit or dissatisfaction."
+   },
+   {
+    "area": "Concerns",
+    "q": "What is your biggest concern if antibiotics are not offered today?",
+    "why": "Surfaces the patient's main fear."
+   },
+   {
+    "area": "Influences",
+    "q": "Has anyone or anything influenced your expectation, such as family, work, online information or previous advice?",
+    "why": "Identifies external pressures and information needs."
+   },
+   {
+    "area": "Impact",
+    "q": "What is this situation making difficult for you at work, home or in caring for others?",
+    "why": "Identifies practical priorities."
+   },
+   {
+    "area": "Urgency",
+    "q": "Is there a deadline or particular reason you need a plan today?",
+    "why": "Reveals time pressures."
+   },
+   {
+    "area": "Understanding",
+    "q": "What have you already been told about the assessment and the reason for the recommendation?",
+    "why": "Allows the explanation to build on existing understanding."
+   },
+   {
+    "area": "Preferences",
+    "q": "What else would you find helpful today if antibiotics are not recommended?",
+    "why": "Identifies acceptable alternatives to the requested outcome."
+   },
+   {
+    "area": "Follow-up access",
+    "q": "If you needed another review, what might make it difficult to arrange?",
+    "why": "Helps make the plan feasible."
+   },
+   {
+    "area": "Communication",
+    "q": "Would an interpreter, written information or another support person help you discuss the plan?",
+    "why": "Supports accessible participation."
+   },
+   {
+    "area": "Agreement",
+    "q": "What would help you feel confident about what to do next?",
+    "why": "Checks for unresolved needs before closing."
+   }
+  ],
+  "sampleWording": [
+   "I can see you want to get better quickly. Can you tell me what worries you most?",
+   "Based on our assessment today, antibiotics are not recommended. I understand that may be disappointing.",
+   "If things change or you remain concerned, please contact us for reassessment. Let's agree on how you can do that.",
+   "Can you tell me in your own words what you would do if you needed further help?"
+  ],
+  "documents": [
+   "Accessible written explanation of the agreed plan and how to seek review",
+   "Work or carer documentation if requested and appropriate"
+  ],
+  "actions": [
+   {
+    "action": "Explore the request and explain the recommendation without dismissing concerns.",
+    "who": "GP and patient",
+    "when": "During the consultation"
+   },
+   {
+    "action": "Agree on a feasible route for reassessment and check understanding.",
+    "who": "GP and patient",
+    "when": "Before the consultation ends"
+   },
+   {
+    "action": "Document the discussion, decision and follow-up plan.",
+    "who": "GP",
+    "when": "During or promptly after the consultation"
+   },
+   {
+    "action": "Arrange interpreter support or offer a second opinion if needed.",
+    "who": "GP or practice team",
+    "when": "During the consultation or as soon as practicable"
+   }
+  ],
+  "switchToClinical": [
+   "Return to clinical assessment if the patient's condition changes, new safety concerns arise or the initial assessment is uncertain.",
+   "For an immediate life-threatening emergency, call 000."
+  ]
  }
 }

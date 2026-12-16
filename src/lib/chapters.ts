@@ -1,6 +1,5 @@
 import catalogue from "@/data/catalogue.json";
 import presentationNumbers from "@/data/presentation-numbers.json";
-import conditionsData from "@/data/conditions.json";
 import { appendStandaloneChapters } from "@/lib/guideChapters";
 
 /** s = catalogue section, or "@<Chapter name>" for topics added from textbooks; src = source book. */
@@ -55,7 +54,9 @@ export const CHAPTERS: { name: string; sections?: string[]; match?: RegExp }[] =
   { name: "Dilemmas in General Practice", sections: ["Ethical dilemmas in everyday general practice", "Consent, confidentiality, capacity and professional boundaries", "Death certification, family communication and ethical dilemmas", "Family circumstances, custody and child-related requests", "Missed diagnosis, delayed diagnosis and diagnostic error"], match: /^$/ },
   { name: "Everyday Non-Clinical Scenarios", sections: ["Certificates, Centrelink, work capacity and insurance requests", "Practice access, continuity, referrals and difficult consultations", "Practice systems, clinical governance and health technology"] },
   { name: "Miscellaneous", match: /^$/, sections: ["Public health, evidence-based practice and quality improvement", "Doctors' health, professional conduct and reflective practice", "Forensic medicine, safeguarding and interpersonal violence", "Gaol, prison and correctional medicine"] },
-  { name: "General & Undifferentiated", sections: ["General, undifferentiated and acute presentations"] },
+  { name: "History Taking", match: /^$/ },
+  { name: "Physical Examination", match: /^$/ },
+  { name: "Choosing & Interpreting Pathology", match: /^$/ },
 ];
 
 const used = new Set(CHAPTERS.flatMap((c) => c.sections ?? []));
@@ -63,16 +64,25 @@ const otherSections = [...new Set(catalogueItems.map((i) => i.s))].filter((s) =>
 
 /** Explicit textbook tags and catalogue sections outrank title-keyword fallback. */
 const chapterNames = new Set(CHAPTERS.map((c) => c.name));
+const CHAPTER_ALIASES: Record<string, string> = {
+  "Blood Diseases": "Blood & Bone Marrow (incl. Myeloproliferative & Lymphomas)",
+  "Choosing Pathology Tests": "Choosing & Interpreting Pathology",
+};
 export function chapterFor(i: CatItem): string {
-  if (i.s.startsWith("@")) return chapterNames.has(i.s.slice(1)) ? i.s.slice(1) : "General & Undifferentiated";
+  if (i.s.startsWith("@")) {
+    const name = CHAPTER_ALIASES[i.s.slice(1)] ?? i.s.slice(1);
+    return chapterNames.has(name) ? name : "Miscellaneous";
+  }
   const section = CHAPTERS.find((c) => c.sections?.includes(i.s));
   if (section) return section.name;
   // An official section without a consolidated chapter still owns its topics.
   if (i.s.trim()) return i.s;
-  return CHAPTERS.find((c) => c.match?.test(i.t))?.name ?? "General & Undifferentiated";
+  return CHAPTERS.find((c) => c.match?.test(i.t))?.name ?? "Miscellaneous";
 }
+/** Merged presentations: the old catalogue ID opens the sheet it was merged into (numbers kept). */
+export const MERGED_INTO: Record<number, number> = { 1980: 2029 };
 const home = new Map<number, string>();
-for (const i of catalogueItems) home.set(i.n, chapterFor(i));
+for (const i of catalogueItems) if (!MERGED_INTO[i.n]) home.set(i.n, chapterFor(i));
 
 export const chapters = [
   ...CHAPTERS.map((c) => ({ name: c.name, items: catalogueItems.filter((i) => home.get(i.n) === c.name) })),
@@ -86,19 +96,7 @@ export const presentationChapters = (() => {
   return chapters.map((c) => ({ ...c, items: c.items.map((i) => ({ ...i, seq: numbers[String(i.n)] ?? ++seq })).sort((a, b) => a.seq - b.seq) }));
 })();
 
-/** Part 3: conditions system-wise (MEDCOMPENDS layout), numbered C1… continuously. */
-export type Condition = { n: number; t: string; sys: string; sub: string; src?: string };
-export const conditions = conditionsData as Condition[];
-export const conditionSystems = (() => {
-  const map = new Map<string, Map<string, Condition[]>>();
-  for (const c of conditions) {
-    if (!map.has(c.sys)) map.set(c.sys, new Map());
-    const subs = map.get(c.sys)!;
-    if (!subs.has(c.sub)) subs.set(c.sub, []);
-    subs.get(c.sub)!.push(c);
-  }
-  return [...map].map(([name, subs]) => ({ name, subs: [...subs].map(([name, items]) => ({ name, items })) }));
-})();
+export type { Condition } from "./conditionCatalog";
 
 /** Part 1: clinical skills (history, exam, pathology, imaging, ECG, GP aids), numbered S1…. */
 export const SKILLS: { name: string; topics: string[]; ref?: { slug: string; label: string } }[] = [
@@ -119,7 +117,7 @@ export const SKILLS: { name: string; topics: string[]; ref?: { slug: string; lab
   { name: "Aboriginal & Torres Strait Islander Health", ref: { slug: "indigenous-health", label: "Aboriginal & Torres Strait Islander Health (full guide)" }, topics: ["Cultural safety, MBS 715, key conditions and presentations, preventive extras."] },
   { name: "Health Assessments & Care Plans", ref: { slug: "care-plans", label: "Health Assessments & Care Plans (full guide)" }, topics: ["Health assessments by age/group, chronic condition plans, mental health plans and FPS worked examples."] },
   { name: "Rural & Remote Medicine", ref: { slug: "rural-medicine", label: "Rural & Remote Medicine (full guide)" }, topics: ["Constraints, typical presentations, retrieval and packaging of casualties."] },
-  { name: "Trauma & Initial Management", ref: { slug: "trauma", label: "Trauma & Initial Management (full guide)" }, topics: ["<C>ABCDE, secondary survey, specific injuries, tetanus prophylaxis and transfer."] },
+  { name: "Trauma & Initial Management", ref: { slug: "trauma", label: "Trauma & Initial Management (full guide)" }, topics: ["(C)ABCDE, secondary survey, specific injuries, tetanus prophylaxis and transfer."] },
   { name: "Domestic Violence, Child & Elder Abuse", ref: { slug: "abuse", label: "Domestic Violence, Child & Elder Abuse (full guide)" }, topics: ["Recognition, asking, safety planning, mandatory reporting and workplace abuse."] },
   { name: "Sleep Medicine", ref: { slug: "sleep-medicine", label: "Sleep Medicine (full guide)" }, topics: ["OSA, insomnia, microsleeps, narcolepsy, parasomnias, restless legs and paediatric sleep."] },
   { name: "Older Adults, Capacity & Palliative Care", ref: { slug: "older-adults", label: "Older Adults, Capacity & Palliative Care (full guide)" }, topics: ["Geriatric presentations, memory testing, capacity, advance directives, DNR, palliative care, driving over 70."] },
@@ -160,7 +158,23 @@ export const GUIDE_HOME: Record<string, string> = {
   "Teleconsultation": "Telehealth Consultations",
   "Dermatology Consultation Scheme": "Skin",
   "Health Assessments & Care Plans": "Preventive Care: Health Checks, Care Plans, Immunisation & Screening",
+  "Latest Drug Releases & New Protocols": "Prescribing & Medication Requests",
+  "Occupational Medicine Essentials": "Occupational Medicine",
+  "Therapeutics": "Prescribing & Medication Requests",
+  "System History & Examination Posters": "Physical Examination",
+  "Diagnostic Panels & Investigation Stewardship": "Choosing & Interpreting Pathology",
 };
+/** Display-only names preserve all existing S identifiers and reference URLs. */
+export function chapterLabel(name: string): string {
+  const labels: Record<string, string> = {
+    "Choosing & Interpreting Pathology": "Combined Pathology and Imaging – Test Selection & Interpretation",
+    "Choosing & Interpreting Imaging": "Combined Pathology and Imaging – Diagnostic Imaging & Interpretation",
+    "Genes, Chromosomes & Patterns of Inheritance": "Genetics, Genomics & Genetic Counselling",
+    "Physical Signs: Recognition & Interpretation": "Atlas",
+    "Miscellaneous": "Public Health, Professional Practice & Forensic Medicine",
+  };
+  return labels[name] ?? name;
+}
 export const guidesByChapter = (name: string) => skills.filter((c) => GUIDE_HOME[c.name] === name);
 
 /** Part 3: practical procedures and practice-based topics, numbered PR1…. */
@@ -195,3 +209,10 @@ const GUIDE_MAP: [RegExp, string][] = [
   [/^Polypharmacy (?:and |& )medication review guide$/i, "polypharmacy"],
 ];
 export const guideFor = (t: string) => GUIDE_MAP.find(([r]) => r.test(t))?.[1];
+
+/** "P123" (display number) → catalogue ID, so links typed with the P number open the right sheet. */
+export function catalogueIdForP(param: string): number | undefined {
+  const m = /^p(\d+)$/i.exec(param.trim()); if (!m) return undefined;
+  const seq = Number(m[1]);
+  return presentationChapters.flatMap((c) => c.items).find((i) => i.seq === seq)?.n;
+}

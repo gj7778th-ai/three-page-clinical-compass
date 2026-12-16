@@ -1,7 +1,11 @@
+import { BackToChapter } from "@/components/BackToChapter";
+import { PictureBanner } from "@/components/PictureBanner";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { SIGN_IMAGES } from "@/lib/signs";
+import { useIsOwner } from "@/lib/owner";
 import { SYSTEMS, MODALITIES, filterSigns, type SignItem } from "@/lib/signFilter";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 export const Route = createFileRoute("/signs")({
   head: () => {
@@ -22,6 +26,8 @@ export const Route = createFileRoute("/signs")({
 });
 
 function Page() {
+  const editor = useIsOwner();
+  const [picture, setPicture] = useState<{ src: string; title: string } | null>(null);
   const [q, setQ] = useState(""); const [system, setSystem] = useState(""); const [modality, setModality] = useState("");
   const [ent, setEnt] = useState<SignItem[]>([]);
   useEffect(() => { fetch("/signs/ent-oral.json").then((r) => (r.ok ? r.json() : null)).then((d: Ent | null) => d && setEnt(d.sections.flatMap((s) => s.entries.map((e) => ({ key: "ent-" + (e.num ?? e.title), title: e.title, text: s.title + " " + e.findings.join(" "), image: e.image, num: e.num, alerts: e.alerts }))))).catch(() => {}); }, []);
@@ -29,9 +35,10 @@ function Page() {
   const filtering = !!(q.trim() || system || modality);
   const hits = filtering ? filterSigns(all, q, system, modality) : [];
   return (
-    <main className="mx-auto max-w-6xl px-4 py-6">
+    <main className="mx-auto max-w-6xl px-4 py-6" onDoubleClick={(e) => { if (e.target instanceof HTMLImageElement) setPicture({ src: e.target.src, title: e.target.alt }); }}>
+      <Dialog open={!!picture} onOpenChange={(open) => { if (!open) setPicture(null); }}><DialogContent className="max-h-[90vh] max-w-5xl overflow-y-auto"><DialogHeader><DialogTitle>{picture?.title}</DialogTitle></DialogHeader>{picture && <img src={picture.src} alt={picture.title} className="max-h-[72vh] w-full object-contain" />}</DialogContent></Dialog>
       <nav className="no-print mb-4 flex gap-4">
-        <Link to="/book" className="underline">← Back to book</Link>
+        <BackToChapter className="underline" />
         <Link to="/exam" className="ml-auto rounded bg-sec-red px-3 py-1 font-semibold text-primary-foreground">Next › Physical examination</Link>
       </nav>
 
@@ -48,7 +55,7 @@ function Page() {
       </header>
 
       <Link to="/guide/$slug" params={{ slug: "clinical-picture-atlas" }} className="mb-6 block rounded-lg border-l-4 border-sec-red bg-card p-4 font-semibold shadow-sm">
-        🖼️ Disease pictures: Grand Illustrated Atlas of Clinical Signs, Symptoms and Pathology (head to toe, 340+ pictures) ›
+        🖼️ Disease pictures: Atlas (head to toe, 340+ pictures) ›
       </Link>
       <a href="/signs/radiology-album.html" className="mb-6 block rounded-lg border-l-4 border-sec-red bg-card p-4 shadow-sm">
         <span className="block font-semibold">Family Medicine Radiology Album — X-ray, CT, MRI, ultrasound &amp; nuclear medicine ›</span>
@@ -64,17 +71,17 @@ function Page() {
         <section aria-label="Search results" className="mb-8">
           <p className="mb-3 font-semibold">{hits.length} sign{hits.length === 1 ? "" : "s"} found</p>
           {!hits.length && <p className="text-sm text-muted-foreground">No signs match. Try another word, or open the disease pictures and imaging guides above.</p>}
-          <div className="grid gap-4 sm:grid-cols-2">{hits.map((h) => (
+          <div className="grid grid-cols-2 gap-3">{hits.map((h) => (
             <figure key={h.key} className="sec teal">
-              {h.image ? <img src={h.image} alt={h.title} loading="lazy" className="h-auto w-full rounded-md object-contain" /> : <div className="m-3 rounded-md border border-dashed bg-muted p-3 text-center text-xs text-muted-foreground">Picture to come</div>}
+              {h.image ? <><PictureBanner title={h.title} /><img src={h.image} alt={h.title} loading="lazy" className="atlas-thumbnail" /></> : !editor ? null : <div className="m-3 rounded-md border border-dashed bg-muted p-3 text-center text-xs text-muted-foreground">Picture to come</div>}
               <figcaption className="p-3 text-sm"><span className="font-semibold">{h.num ? `${h.num} · ` : ""}{h.title}</span><span className="block text-muted-foreground">{h.text}</span>{h.alerts?.map((a) => <span key={a} className="mt-1 block font-semibold text-destructive">⚠ {a}</span>)}</figcaption>
             </figure>))}</div>
         </section>
       )}
-      <div className={filtering ? "hidden" : "grid gap-6"}>
+      <div className={filtering ? "hidden" : "grid grid-cols-2 gap-3"}>
         {SIGN_IMAGES.map((s) => (
           <figure key={s.src} className="sec teal">
-            <img src={s.src} alt={s.sign} loading="lazy" width={928} height={720} className="h-auto w-full rounded-md object-contain" />
+            <PictureBanner title={s.sign ?? ""} /><img src={s.src} alt={s.sign} loading="lazy" width={928} height={720} className="atlas-thumbnail" />
             <figcaption className="p-3 text-sm">
               <span className="font-semibold">{s.sign}</span>
               <span className="block text-muted-foreground">{s.caption}</span>
@@ -92,6 +99,7 @@ type Ent = { title: string; range: string; note: string; sections: { n: number; 
 
 /** ENT & oral signs 0122–0171 from public/signs/ent-oral.json (built by scripts/build-ent-signs.py). */
 function EntAtlas() {
+  const editor = useIsOwner();
   const [d, setD] = useState<Ent | null>(null);
   const [err, setErr] = useState(false);
   useEffect(() => { fetch("/signs/ent-oral.json").then((r) => (r.ok ? r.json() : Promise.reject())).then(setD).catch(() => setErr(true)); }, []);
@@ -105,12 +113,12 @@ function EntAtlas() {
       {d.sections.map((s) => (
         <div key={s.n} id={`ent-${s.n}`} className={`tab-${s.n} mb-6 scroll-mt-4 overflow-hidden rounded-lg border`}>
           <h3 className="tab-head px-4 py-2 font-display text-lg font-bold">{s.n}. {s.title}</h3>
-          <div className="grid gap-3 p-3">
+          <div className="grid grid-cols-2 gap-3 p-3">
             {s.entries.map((e) => (
               <article key={e.num ?? e.title} className="rounded-md border bg-card p-3">
                 <h4 className="font-bold"><span className="tab-chip mr-2 rounded px-1.5 py-0.5 font-mono text-xs">{e.num ?? "Plate"}</span>{e.title}</h4>
-                {e.image ? <img src={e.image} alt={e.title} loading="lazy" className="mt-2 h-auto w-full rounded-md object-contain" />
-                  : <div className="mt-2 rounded-md border border-dashed bg-muted p-3 text-center text-xs text-muted-foreground">Picture to come</div>}
+                {e.image ? <><PictureBanner title={e.title} /><img src={e.image} alt={e.title} loading="lazy" className="atlas-thumbnail" /></>
+                  : !editor ? null : <div className="mt-2 rounded-md border border-dashed bg-muted p-3 text-center text-xs text-muted-foreground">Picture to come</div>}
                 <p className="mt-2 text-sm"><b>Characteristic findings:</b> {e.findings.join(" ")}</p>
                 {e.alerts.map((a) => <p key={a} className="mt-2 rounded-md border-l-4 border-destructive bg-destructive/10 p-2 text-sm font-semibold">⚠ {a}</p>)}
               </article>

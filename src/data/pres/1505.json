@@ -461,6 +461,26 @@
   {
    "group": "Remote and rural communities",
    "advice": "Coordinate outreach, transport, and point-of-care testing where appropriate; document follow-up responsibility clearly."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Check that newborn bloodspot and hearing screening were completed and results followed up. Offer scheduled growth, developmental and immunisation checks, involving parents or carers in consent."
+  },
+  {
+   "group": "Children",
+   "advice": "Offer age-appropriate growth, developmental, vision, hearing and immunisation checks. Seek the child’s assent where possible and involve a parent or carer in consent."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer confidential time to discuss mental health, sexual health, substance use and immunisations. Assess the young person’s capacity to consent and explain the limits of confidentiality."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter and review previous screening and immunisation records without assuming they are available. Consider catch-up vaccination and infectious disease screening based on individual history and exposure."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and offer screening based on organs present, age, sexual practices and individual risk rather than gender identity alone. Explain that some people may not receive routine screening invitations and help them access appropriate tests."
   }
  ],
  "patientEducation": [
@@ -886,5 +906,394 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Aboriginal and Torres Strait Islander adults",
+   "ddx": "Overdue routine preventive screening, Undiagnosed chronic disease discovered during screening",
+   "clue": "Offer a culturally safe health assessment and assess CVD risk from age 30 when eligible.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Pregnancy, postpartum care, or preconception needs",
+   "clue": "Confirm pregnancy status when relevant and offer antenatal or postpartum care; pain or bleeding needs urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Hearing loss, vision loss, cognitive impairment, or disability affecting access",
+   "clue": "Ask about function and communication needs and tailor screening to health and preferences.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Practical access barriers rather than refusal, No usual GP or fragmented care",
+   "clue": "Ask about travel and outreach options and nominate who will track results and referrals.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What check are you hoping to organise, and have you received a reminder or an abnormal result?",
+    "answers": [
+     {
+      "answer": "Due or unsure what is due",
+      "pointsTo": "Overdue routine preventive screening",
+      "why": "Review records and agree on priorities."
+     },
+     {
+      "answer": "An abnormal screening result needs follow-up",
+      "pointsTo": "Cancer detected on screening",
+      "why": "A positive screen needs a diagnostic pathway, not another routine screen."
+     }
+    ]
+   },
+   {
+    "q": "What has made it difficult to attend or complete a check?",
+    "answers": [
+     {
+      "answer": "Transport, cost, work or caring responsibilities",
+      "pointsTo": "Practical access barriers rather than refusal",
+      "why": "Navigation and flexible appointments can address the specific barrier."
+     },
+     {
+      "answer": "A previous experience felt unsafe or disrespectful",
+      "pointsTo": "Fear, shame, or prior negative health care experiences",
+      "why": "Ask what would make care feel safer without requiring disclosure of trauma."
+     }
+    ]
+   },
+   {
+    "q": "Is there a regular service that knows your history and can contact you about results?",
+    "answers": [
+     {
+      "answer": "No, or records are split between services",
+      "pointsTo": "No usual GP or fragmented care",
+      "why": "A named clinician and consented record sharing can close follow-up gaps."
+     }
+    ]
+   },
+   {
+    "q": "Could you be pregnant, planning pregnancy or recently postpartum?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Pregnancy, postpartum care, or preconception needs",
+      "why": "Screening and medicine choices may need adjustment."
+     }
+    ]
+   },
+   {
+    "q": "Would you like to talk privately about whether you feel safe at home and have control over attending appointments?",
+    "answers": [
+     {
+      "answer": "Someone restricts access or causes fear",
+      "pointsTo": "Family violence, trauma, or substance use affecting attendance",
+      "why": "Offer a private safety assessment and confidential support."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Purpose",
+    "q": "Which checks, vaccinations or results would you most like help with today?",
+    "why": "Sets a patient-led agenda."
+   },
+   {
+    "area": "Timeline",
+    "q": "When was your last health assessment, and have you received any recalls or abnormal results since?",
+    "why": "Identifies overdue care and unresolved results."
+   },
+   {
+    "area": "Previous care",
+    "q": "Which services have done your checks, and may we request the records you want shared?",
+    "why": "Avoids duplication and identifies gaps."
+   },
+   {
+    "area": "Practical access",
+    "q": "What gets in the way of attending or completing tests: transport, cost, work, caring, housing or distance?",
+    "why": "Targets practical support."
+   },
+   {
+    "area": "Cultural safety",
+    "q": "Have previous services felt safe and respectful, and what would make this visit better?",
+    "why": "Adapts care without assuming the person's preferences."
+   },
+   {
+    "area": "Understanding and choice",
+    "q": "What have you been told about the checks, and what questions or concerns do you have about them?",
+    "why": "Supports informed choice."
+   },
+   {
+    "area": "Communication",
+    "q": "Would an Aboriginal Health Worker or Practitioner, interpreter, chaperone or support person help, and whom would you like involved?",
+    "why": "Offers support under the person's control."
+   },
+   {
+    "area": "Accessibility",
+    "q": "Do hearing, vision, mobility, memory or communication needs make appointments or reminders difficult?",
+    "why": "Allows accessible appointments and results communication."
+   },
+   {
+    "area": "Chronic disease",
+    "q": "Have you been told you have diabetes, high blood pressure, kidney or heart disease, or had an abnormal blood or urine test?",
+    "why": "Distinguishes screening from follow-up of known disease."
+   },
+   {
+    "area": "Family history",
+    "q": "Has a close relative had cancer, heart disease or diabetes, particularly at a young age, or a known inherited cancer variant?",
+    "why": "May change screening and referral."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Could you be pregnant, are you planning pregnancy, or have you recently given birth?",
+    "why": "Changes preventive priorities and medicine safety."
+   },
+   {
+    "area": "Exposures",
+    "q": "Would you like to discuss smoking, vaping, alcohol, sexual health or other exposures that might change checks or vaccines offered?",
+    "why": "Guides individualised prevention without assuming risk."
+   },
+   {
+    "area": "Immediate concerns",
+    "q": "Is there any new symptom or health concern you want assessed rather than waiting for a screening appointment?",
+    "why": "Symptoms require diagnostic assessment."
+   },
+   {
+    "area": "Privacy and safety",
+    "q": "Is it safe to contact you about appointments and results, and is there anything affecting your safety or ability to attend that you would like to discuss privately?",
+    "why": "Plans confidential follow-up and identifies support needs."
+   },
+   {
+    "area": "Follow-through",
+    "q": "What contact method and timing work for you, and what might prevent you completing the agreed plan?",
+    "why": "Makes recall and results follow-up achievable."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Consented review of screening records and Australian Immunisation Register",
+    "why": "Determine what is due and whether previous results were acted on.",
+    "positive": "An overdue test, incomplete vaccine course or unresolved abnormal result.",
+    "changes": "Book the specific test or catch-up and assign responsibility for follow-up."
+   },
+   {
+    "test": "Blood pressure, lipids and Australian CVD risk assessment when eligible",
+    "why": "Identify cardiovascular risk and guide prevention.",
+    "positive": "Persistently elevated blood pressure or elevated calculated risk.",
+    "changes": "Confirm blood pressure and discuss risk reduction and treatment according to the current guideline."
+   },
+   {
+    "test": "HbA1c or fasting plasma glucose",
+    "why": "Screen for diabetes when indicated.",
+    "positive": "A result in the diagnostic range for diabetes, confirmed when required.",
+    "changes": "Arrange diabetes assessment, treatment and complication screening."
+   },
+   {
+    "test": "Serum creatinine and eGFR plus urine albumin-to-creatinine ratio",
+    "why": "Assess kidney disease risk when indicated.",
+    "positive": "Reduced eGFR or elevated urine albumin-to-creatinine ratio, persistent on repeat testing.",
+    "changes": "Assess chronicity and cause, manage kidney risk and consider referral."
+   },
+   {
+    "test": "National cancer screening tests according to eligibility and consent",
+    "why": "Detect possible cancer or precancer in people without relevant symptoms.",
+    "positive": "Positive bowel FIT, detected high-risk HPV, or abnormal screening mammogram.",
+    "changes": "Use the relevant diagnostic or triage pathway and track completion."
+   },
+   {
+    "test": "Pregnancy test when clinically indicated and consented",
+    "why": "Clarify pregnancy status when it affects care.",
+    "positive": "Positive urine or serum hCG.",
+    "changes": "Offer antenatal assessment; pain or bleeding requires urgent assessment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Overdue routine preventive screening",
+    "features": "An eligible check has not been completed within the recommended interval.",
+    "discriminator": "Screening history and eligibility, rather than symptoms, determine what is due.",
+    "tests": "Review consented screening records and eligibility.",
+    "expected": "A missing or overdue age- or risk-appropriate test.",
+    "management": "Explain benefits, limitations and options; arrange chosen tests and a result plan.",
+    "disposition": "Book results review when tests are ordered; recall for future screening."
+   },
+   {
+    "tier": "common",
+    "condition": "No usual GP or fragmented care",
+    "features": "Care and records are spread across services without a clear follow-up clinician.",
+    "discriminator": "No one has been assigned to reconcile results or recalls.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "An incomplete care history or no named service responsible for follow-up.",
+    "management": "With consent, reconcile records and nominate a GP or preferred service and care coordinator.",
+    "disposition": "GP or care coordinator review within 2–4 weeks to confirm records and recalls."
+   },
+   {
+    "tier": "common",
+    "condition": "Practical access barriers rather than refusal",
+    "features": "The person wants care but transport, cost, timing, distance or caring duties prevent attendance.",
+    "discriminator": "A specific, potentially addressable obstacle is identified.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "The person identifies an obstacle to completing care.",
+    "management": "Offer flexible appointments, transport assistance, outreach or care coordination according to preference.",
+    "disposition": "Agree on a contact date and review within 2–4 weeks whether the arranged access worked."
+   },
+   {
+    "tier": "common",
+    "condition": "Low health literacy or uncertainty about what screening means",
+    "features": "The purpose, process or possible outcomes of a proposed screen are unclear to the person.",
+    "discriminator": "The person requests an explanation or cannot describe what the proposed test involves.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A specific information or communication need is identified.",
+    "management": "Use plain language, visual aids or an interpreter; invite teach-back and support an informed choice.",
+    "disposition": "Review understanding and chosen next steps at the next appointment, preferably within 2–4 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pregnancy, postpartum care, or preconception needs",
+    "features": "Current pregnancy, recent birth or intention to conceive changes preventive priorities.",
+    "discriminator": "Pregnancy status or pregnancy intention affects test and medicine choices.",
+    "tests": "Urine or serum hCG if pregnancy status is uncertain and testing is indicated.",
+    "expected": "Positive hCG in an established pregnancy; a negative test does not exclude very early pregnancy.",
+    "management": "Offer antenatal or postpartum care; if planning pregnancy, offer folic acid 0.5 mg orally daily from at least one month before conception until 12 weeks of pregnancy, unless a higher dose is indicated.",
+    "disposition": "Arrange prompt antenatal or preconception review; urgent assessment for pregnancy with pain or bleeding."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hearing loss, vision loss, cognitive impairment, or disability affecting access",
+    "features": "A functional or communication limitation interferes with appointments, consent or reminders.",
+    "discriminator": "The person identifies a particular communication or access adjustment that would help.",
+    "tests": "Focused hearing, vision or cognitive assessment when indicated.",
+    "expected": "An identified deficit on the relevant assessment.",
+    "management": "Adapt communication and booking; offer accessible information, longer visits and chosen supports.",
+    "disposition": "GP review within 2–4 weeks; refer to audiology, optometry or other relevant service according to findings."
+   },
+   {
+    "tier": "rare",
+    "condition": "Complex mistrust due to repeated discrimination or child removal history",
+    "features": "The person describes repeated harmful experiences or separation affecting trust in services.",
+    "discriminator": "The person connects a particular experience with difficulty engaging in care.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "The person identifies trust or safety concerns; disclosure is not required.",
+    "management": "Acknowledge the experience, offer continuity and control over each step, and ask whether community-controlled or trauma-informed support is wanted.",
+    "disposition": "Offer a planned return with the preferred clinician or service; timing agreed with the person."
+   },
+   {
+    "tier": "rare",
+    "condition": "Genetic cancer syndromes or unusual hereditary risk requiring specialist pathways",
+    "features": "A known familial pathogenic variant or a striking pattern of related or early-onset cancers.",
+    "discriminator": "The family history suggests inherited cancer susceptibility rather than average risk.",
+    "tests": "Construct a three-generation cancer family history; genetic testing through a genetics service when indicated.",
+    "expected": "A pedigree meeting specialist assessment criteria or a pathogenic familial variant.",
+    "management": "Explain that routine screening may not be sufficient; seek consent for familial cancer assessment.",
+    "disposition": "Refer to a familial cancer or clinical genetics service; urgency depends on the family history and any current findings."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Undiagnosed chronic disease discovered during screening",
+    "features": "An abnormal blood pressure, glucose, kidney or urine result may occur without symptoms.",
+    "discriminator": "A specific abnormal result persists or is confirmed on appropriate testing.",
+    "tests": "Repeat blood pressure; HbA1c or fasting glucose; creatinine/eGFR and urine albumin-to-creatinine ratio as indicated.",
+    "expected": "Persistently raised blood pressure, confirmed glucose in the diabetes range, or persistent kidney abnormalities.",
+    "management": "Confirm the specific diagnosis, assess cardiovascular risk and complications, and agree on condition-specific treatment.",
+    "disposition": "Arrange GP results review within 1–2 weeks; expedite assessment for markedly abnormal results or symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Family violence, trauma, or substance use affecting attendance",
+    "features": "The person discloses coercion, fear, trauma or substance use that interferes with care or safety.",
+    "discriminator": "Private discussion reveals a specific safety or support need; missed appointments alone do not establish it.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A disclosed safety concern or request for support.",
+    "management": "Speak privately, validate the disclosure, assess immediate safety and offer confidential specialist support with consent.",
+    "disposition": "Immediate emergency response for imminent danger; otherwise arrange a safe follow-up contact and referral promptly."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cancer detected on screening",
+    "features": "A screening test or diagnostic follow-up identifies a suspicious or confirmed cancer finding.",
+    "discriminator": "A positive FIT, abnormal mammogram or cervical screening result needs its own follow-up pathway; it is not itself a cancer diagnosis.",
+    "tests": "Diagnostic colonoscopy after positive FIT, assessment imaging and biopsy for a suspicious breast finding, or guideline-directed cervical triage and colposcopy when indicated.",
+    "expected": "A lesion or tissue diagnosis on the relevant diagnostic pathway.",
+    "management": "Explain the result, arrange the appropriate diagnostic referral and actively track attendance and the outcome.",
+    "disposition": "Refer promptly to the relevant diagnostic service; arrange GP review when the result is received and maintain recall until the pathway is complete."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Fear, shame, or prior negative health care experiences",
+    "features": "The person is concerned about privacy, examination, results or how they may be treated.",
+    "discriminator": "A specific concern becomes clear when choices and privacy are discussed.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "The person identifies a concern or preferred adjustment.",
+    "management": "Offer control over timing and examination, a chosen practitioner or support person, and self-collection for cervical screening when eligible.",
+    "disposition": "Offer a further appointment at a time chosen by the person; do not label deferral as refusal."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Folic acid",
+    "dose": "0.5 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "From at least one month before conception until 12 weeks of pregnancy",
+    "adverse": "Generally well tolerated; gastrointestinal upset or rash can occur.",
+    "contraindications": "Hypersensitivity; assess for vitamin B12 deficiency when clinically indicated.",
+    "monitoring": "Review pregnancy plans and whether a higher folic acid dose is indicated.",
+    "source": "Australian Government: Pregnancy, Birth and Baby; Australian Medicines Handbook."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for chest pain with severe breathlessness, collapse, stroke symptoms or imminent danger.",
+    "Seek emergency assessment for pregnancy with severe pain, heavy bleeding, collapse or suspected ectopic pregnancy.",
+    "Arrange immediate emergency mental health assessment for imminent self-harm risk."
+   ],
+   "amber": [
+    "Contact the clinic promptly about an abnormal screening result or a missed diagnostic appointment; confirm who will arrange the next step.",
+    "New bleeding, a breast lump, unexplained weight loss or another concerning symptom needs diagnostic assessment rather than routine screening."
+   ],
+   "green": [
+    "Choose which checks to proceed with and ask for an explanation or support person at any time.",
+    "Before testing, agree who will contact you with results, how they will contact you safely and when to follow up."
+   ]
+  },
+  "pearls": [
+   "Offer an Aboriginal and Torres Strait Islander health assessment, including MBS item 715 when eligible, without making it a prerequisite for other care.",
+   "Ask about identity, cultural and support preferences respectfully; do not assume that all Aboriginal and Torres Strait Islander people want the same supports.",
+   "Offer screening based on organs present, age, risk and prior results, not gender identity alone.",
+   "A positive FIT requires colonoscopy assessment rather than a repeat FIT; track the referral to completion.",
+   "Do not prescribe medicines solely to improve screening attendance; treat a diagnosed condition using shared decision-making."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Aboriginal and Torres Strait Islander adults",
+    "ddx": "Overdue routine preventive screening, Undiagnosed chronic disease discovered during screening",
+    "clue": "Offer a culturally safe health assessment and assess CVD risk from age 30 when eligible."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Pregnancy, postpartum care, or preconception needs",
+    "clue": "Confirm pregnancy status when relevant and offer antenatal or postpartum care; pain or bleeding needs urgent assessment."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Hearing loss, vision loss, cognitive impairment, or disability affecting access",
+    "clue": "Ask about function and communication needs and tailor screening to health and preferences."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Practical access barriers rather than refusal, No usual GP or fragmented care",
+    "clue": "Ask about travel and outreach options and nominate who will track results and referrals."
+   }
+  ]
  }
 }

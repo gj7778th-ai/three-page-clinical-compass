@@ -327,6 +327,14 @@
   {
    "group": "Children with Developmental Disabilities / ASD",
    "advice": "3-4 times higher risk of experiencing maltreatment. Stereotypic behaviours (head-banging, ear-hitting) must be carefully explored, but never assumed as the cause of sentinel bruising without thorough abuse exclusion."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Any bruising in a non-mobile infant, particularly on the ear, is a red flag for possible inflicted injury and warrants urgent paediatric assessment for occult injury. Consider bleeding disorders without delaying safeguarding assessment."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange urgent in-person assessment, with paediatric or child protection advice by telehealth if local expertise is limited; organise transfer or retrieval when needed. Follow local mandatory reporting requirements if abuse is reasonably suspected."
   }
  ],
  "patientEducation": [
@@ -691,5 +699,395 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant, especially non-mobile or younger than 5 months",
+   "ddx": "Physical child abuse / Non-accidental injury, Vitamin K deficiency bleeding",
+   "clue": "Any bruise in a non-mobile infant is concerning; ask about neonatal vitamin K and arrange urgent paediatric assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child with developmental disability or delayed mobility",
+   "ddx": "Physical child abuse / Non-accidental injury, Accidental ear trauma, including auricular haematoma",
+   "clue": "Assess actual mobility and any observed repetitive behaviour; do not assume self-injury explains an ear bruise.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural or remote child",
+   "ddx": "Physical child abuse / Non-accidental injury, Battle sign / Basilar skull fracture",
+   "clue": "Arrange urgent local assessment and retrieval or transfer; obtain paediatric or child protection advice by telephone if needed.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When was the ear mark first noticed, and what was the child doing immediately beforehand?",
+    "answers": [
+     {
+      "answer": "A witnessed impact to the ear with a consistent account",
+      "pointsTo": "Accidental ear trauma",
+      "why": "The site and injury can be compared with the reported point of impact."
+     },
+     {
+      "answer": "Unexplained injury or an account inconsistent with development or examination",
+      "pointsTo": "Physical child abuse / Non-accidental injury",
+      "why": "Ear bruising in a child under 4 years is a TEN-4-FACESp screening concern requiring further assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is the discoloration on the ear itself or over the bone behind it?",
+    "answers": [
+     {
+      "answer": "Behind the ear after a head injury",
+      "pointsTo": "Battle sign / Basilar skull fracture",
+      "why": "Delayed mastoid bruising can indicate a skull-base fracture."
+     },
+     {
+      "answer": "On a swollen, tender, fluctuant pinna",
+      "pointsTo": "Accidental ear trauma, including auricular haematoma",
+      "why": "A subperichondrial collection needs prompt assessment for drainage."
+     }
+    ]
+   },
+   {
+    "q": "Has the child had nosebleeds, gum bleeding, widespread pinpoint spots or unusually prolonged bleeding?",
+    "answers": [
+     {
+      "answer": "New widespread petechiae or mucosal bleeding",
+      "pointsTo": "Immune thrombocytopenia",
+      "why": "Thrombocytopenia commonly causes petechiae and mucosal bleeding."
+     },
+     {
+      "answer": "Recurrent mucosal bleeding or bleeding after procedures",
+      "pointsTo": "von Willebrand disease",
+      "why": "A mucocutaneous bleeding pattern suggests impaired primary haemostasis."
+     }
+    ]
+   },
+   {
+    "q": "Has there been vomiting, unusual sleepiness, a seizure, weakness or a change in behaviour?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Physical child abuse / Non-accidental injury; Battle sign / Basilar skull fracture",
+      "why": "Possible intracranial injury requires emergency assessment; call 000 for significant neurological symptoms."
+     }
+    ]
+   },
+   {
+    "q": "Has the mark always been present, or did it appear after contact with a plant, skin product or sun?",
+    "answers": [
+     {
+      "answer": "A stable blue-grey patch present since infancy",
+      "pointsTo": "Congenital dermal melanocytosis",
+      "why": "A longstanding, non-tender patch can resemble a bruise."
+     },
+     {
+      "answer": "Streaking or inflammation after exposure",
+      "pointsTo": "Phytophotodermatitis or contact dermatitis",
+      "why": "The distribution and exposure history may identify a skin mimic."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC and blood film",
+    "why": "Assess for thrombocytopenia, anaemia and abnormal cells in a child with concerning bruising.",
+    "positive": "Isolated low platelets may support ITP; blasts or multiple cytopenias raise concern for leukaemia.",
+    "changes": "Urgent paediatric or haematology assessment; an abnormal result does not exclude abuse."
+   },
+   {
+    "test": "PT/INR, APTT and fibrinogen",
+    "why": "Screen for selected coagulation abnormalities when clinically indicated.",
+    "positive": "Prolonged PT may occur with vitamin K deficiency; isolated prolonged APTT may occur with haemophilia.",
+    "changes": "Discuss abnormal results with paediatrics or haematology; normal results do not exclude all bleeding disorders."
+   },
+   {
+    "test": "von Willebrand factor antigen and activity, and factor VIII",
+    "why": "Investigate a suggestive mucocutaneous or family bleeding history in consultation with paediatrics or haematology.",
+    "positive": "Reduced von Willebrand factor quantity or activity, sometimes with reduced factor VIII.",
+    "changes": "Haematology-directed confirmation and bleeding management."
+   },
+   {
+    "test": "Paediatric skeletal survey",
+    "why": "Identify occult fractures when physical abuse is suspected, particularly in children under 2 years; consider individually in older toddlers.",
+    "positive": "Previously unrecognised fractures, including rib or metaphyseal fractures.",
+    "changes": "Paediatric treatment and safeguarding assessment; a follow-up survey around 10–14 days may reveal initially occult fractures."
+   },
+   {
+    "test": "Non-contrast head CT",
+    "why": "Assess urgent neurological symptoms or suspected significant head injury; imaging in other high-risk children is guided by paediatrics.",
+    "positive": "Intracranial haemorrhage or skull fracture.",
+    "changes": "Immediate paediatric emergency and neurosurgical management as indicated."
+   },
+   {
+    "test": "AST, ALT, lipase and urinalysis; contrast abdominal CT when indicated",
+    "why": "Assess for occult abdominal injury when the history, examination or safeguarding assessment raises concern.",
+    "positive": "Elevated transaminases or lipase, haematuria, or organ injury on CT.",
+    "changes": "Urgent paediatric surgical or trauma assessment; normal screening tests do not exclude all injury."
+   },
+   {
+    "test": "Dilated ophthalmological examination",
+    "why": "Assess for retinal injury when abusive head trauma is suspected.",
+    "positive": "Retinal haemorrhages or other retinal injury.",
+    "changes": "Contributes to the multidisciplinary assessment; findings are interpreted in clinical context."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Physical child abuse / Non-accidental injury",
+    "features": "Ear, neck or torso bruising; patterned marks; additional injuries or an explanation inconsistent with development or findings.",
+    "discriminator": "TEN-4-FACESp is a screening rule, not proof of abuse; a bleeding disorder and inflicted injury can coexist.",
+    "tests": "Paediatric injury assessment, FBC and coagulation screen; skeletal survey and head or abdominal imaging as clinically indicated.",
+    "expected": "Additional occult fractures, intracranial or abdominal injury may be found; investigations can also be normal.",
+    "management": "Ensure immediate safety, document findings and the account objectively, provide analgesia, and consult paediatrics or a child protection service. Report on reasonable suspicion according to local law.",
+    "disposition": "Immediate paediatric ED assessment and direct handover; call 000 for instability or immediate danger."
+   },
+   {
+    "tier": "common",
+    "condition": "Accidental ear trauma, including auricular haematoma",
+    "features": "Focal bruise or abrasion at a reported impact site; a haematoma causes tender, fluctuant pinna swelling and obscured cartilage contours.",
+    "discriminator": "A witnessed, developmentally plausible impact with matching findings supports accidental injury; sibling play or a pet scratch still requires a compatible account and examination.",
+    "tests": "Clinical diagnosis – no routine investigations required for an isolated superficial injury.",
+    "expected": "Local findings match the described contact; a haematoma is a fluctuant collection over the cartilage.",
+    "management": "Provide paracetamol for pain; prompt ED or ENT assessment for possible evacuation of an auricular haematoma. Independently assess any safeguarding concerns.",
+    "disposition": "Toddler ear bruising warrants immediate paediatric assessment, particularly if unexplained; prompt ED or ENT review for a swollen, fluctuant pinna."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Immune thrombocytopenia",
+    "features": "Abrupt petechiae and purpura, often with nose or gum bleeding in an otherwise well child.",
+    "discriminator": "Isolated thrombocytopenia with otherwise reassuring blood count and film supports the diagnosis.",
+    "tests": "FBC and blood film.",
+    "expected": "Low platelet count without another explanatory blood-film abnormality.",
+    "management": "Avoid medicines that impair platelet function; paediatrics or haematology determines observation or treatment according to bleeding severity.",
+    "disposition": "Urgent paediatric assessment; ED immediately for significant mucosal bleeding, head injury or neurological symptoms."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "von Willebrand disease",
+    "features": "Recurrent epistaxis, gum bleeding or prolonged bleeding after procedures, sometimes with a family history.",
+    "discriminator": "Mucocutaneous bleeding is more characteristic than isolated deep joint bleeding.",
+    "tests": "von Willebrand factor antigen and activity and factor VIII, with haematology advice.",
+    "expected": "Reduced von Willebrand factor quantity or activity; results may need repeat testing.",
+    "management": "Avoid platelet-inhibiting medicines and arrange a haematology-directed bleeding plan.",
+    "disposition": "Paediatric haematology referral; ED for uncontrolled bleeding. Assess the ear bruise and safeguarding concerns separately without delay."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Haemophilia A or B",
+    "features": "Deep soft-tissue haematomas, painful swollen joints or prolonged bleeding after trauma or procedures.",
+    "discriminator": "Low factor VIII or IX activity distinguishes the type; family history may be absent.",
+    "tests": "APTT and factor VIII and IX assays with haematology advice.",
+    "expected": "APTT may be prolonged; the relevant factor activity is reduced.",
+    "management": "Avoid intramuscular injections and platelet-inhibiting medicines when possible; factor replacement is directed urgently by haematology.",
+    "disposition": "Urgent paediatric haematology assessment; ED immediately for head injury, deep bleeding or a painful swollen joint."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "IgA vasculitis",
+    "features": "Palpable purpura predominantly on the legs and buttocks, often with abdominal pain or joint symptoms.",
+    "discriminator": "A typical dependent purpuric rash with a normal platelet count supports IgA vasculitis; isolated ear bruising is atypical.",
+    "tests": "Urinalysis and blood pressure; FBC if needed to assess alternative causes.",
+    "expected": "Urine may show haematuria or proteinuria; platelet count is usually normal.",
+    "management": "Provide hydration and pain relief; monitor urine and blood pressure for renal involvement.",
+    "disposition": "Paediatric assessment for significant abdominal pain, renal findings or diagnostic uncertainty; arrange serial GP urine and blood pressure follow-up under local paediatric guidance."
+   },
+   {
+    "tier": "rare",
+    "condition": "Vitamin K deficiency bleeding",
+    "features": "Unexpected bleeding in an infant without vitamin K prophylaxis or with cholestasis or malabsorption.",
+    "discriminator": "The infant age, prophylaxis and liver history are important; late deficiency is less typical in a healthy toddler.",
+    "tests": "PT/INR, APTT and liver assessment.",
+    "expected": "Prolonged PT/INR, sometimes with prolonged APTT.",
+    "management": "Urgent hospital treatment with phytomenadione and bleeding support under paediatric guidance.",
+    "disposition": "Immediate ED assessment for suspected active bleeding, especially possible intracranial bleeding."
+   },
+   {
+    "tier": "rare",
+    "condition": "Ehlers-Danlos syndrome or collagen vascular disorder",
+    "features": "Easy bruising with joint hypermobility, skin hyperextensibility, unusual scarring or a suggestive family history.",
+    "discriminator": "Connective-tissue findings across multiple sites support a systemic disorder rather than an isolated ear injury.",
+    "tests": "Clinical assessment; targeted genetic testing when indicated by a specialist.",
+    "expected": "Characteristic connective-tissue signs; a pathogenic variant may be identified in some types.",
+    "management": "Protect against injury and arrange subtype-specific assessment; do not assume the disorder explains every injury.",
+    "disposition": "Paediatric or clinical genetics referral; immediate paediatric assessment remains appropriate for unexplained ear bruising."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Battle sign / Basilar skull fracture",
+    "features": "Delayed bruising over the mastoid after head trauma, haemotympanum, or clear fluid from the nose or ear.",
+    "discriminator": "The bruise is behind the ear over the mastoid, rather than confined to the pinna.",
+    "tests": "Urgent non-contrast head CT with appropriate bone assessment.",
+    "expected": "Skull fracture and possibly associated intracranial haemorrhage.",
+    "management": "Stabilise airway and cervical spine as indicated; urgent trauma and neurosurgical assessment.",
+    "disposition": "Call 000 for emergency transfer, particularly with neurological symptoms, suspected CSF leak or instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute lymphoblastic leukaemia",
+    "features": "Bruising or petechiae with pallor, fatigue, fever, bone pain or hepatosplenomegaly.",
+    "discriminator": "Multiple cytopenias or blasts suggest marrow disease rather than isolated uncomplicated bruising.",
+    "tests": "Urgent FBC and blood film.",
+    "expected": "Cytopenias and sometimes circulating blasts; absence of blasts does not exclude leukaemia.",
+    "management": "Urgent paediatric haematology assessment and supportive care; avoid delaying referral for further primary-care testing.",
+    "disposition": "Same-day paediatric hospital assessment; ED immediately if unwell, febrile or bleeding."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Congenital dermal melanocytosis",
+    "features": "Flat, non-tender blue-grey patch, usually present since birth or early infancy and often over the lumbosacral area.",
+    "discriminator": "A stable lesion without recent injury or bruise evolution supports a birthmark; an atypical site needs careful assessment.",
+    "tests": "Clinical diagnosis – no routine investigations required for a typical lesion.",
+    "expected": "Stable, flat pigmentation without tenderness or swelling.",
+    "management": "Document site, size and appearance to help avoid future misinterpretation.",
+    "disposition": "Routine GP review if the lesion is confidently identified and there are no other concerns; seek paediatric advice if uncertain."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Phytophotodermatitis or contact dermatitis",
+    "features": "Streaked or splash-shaped discoloration after plant and sun exposure, or an eczematous eruption in the distribution of a contactant.",
+    "discriminator": "A matching exposure and skin pattern, sometimes with preceding redness or blistering, suggests a dermatitis rather than a bruise.",
+    "tests": "Clinical diagnosis – no routine investigations required when typical.",
+    "expected": "Distribution corresponds to the exposure; phytophotodermatitis may leave irregular hyperpigmentation.",
+    "management": "Remove or avoid the identified trigger and use gentle skin care; treat inflammation according to severity.",
+    "disposition": "GP review if not improving or diagnosis is uncertain; unexplained true ear bruising still requires immediate paediatric assessment."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "paracetamol",
+    "dose": "15 mg/kg per dose; maximum 60 mg/kg in 24 hours",
+    "route": "oral",
+    "frequency": "every 4–6 hours as needed",
+    "duration": "short term",
+    "adverse": "Overdose can cause serious liver injury; hypersensitivity is rare.",
+    "contraindications": "Hypersensitivity; seek specialist advice in severe hepatic impairment.",
+    "monitoring": "Use an accurate current weight and check all other paracetamol-containing products.",
+    "source": "Royal Children's Hospital Melbourne, clinical guidance on pain management"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for altered consciousness, seizure, breathing difficulty, shock, severe abdominal pain or immediate danger.",
+    "Suspected skull fracture, repeated vomiting, new weakness, significant bleeding or suspected CSF leak requires emergency assessment.",
+    "Do not delay safe transfer or a required child protection report while awaiting tests."
+   ],
+   "amber": [
+    "Arrange immediate paediatric ED assessment for unexplained toddler ear bruising or other concerning injuries, even if the child appears well.",
+    "A tense or fluctuant pinna needs prompt ED or ENT assessment.",
+    "Discuss reporting thresholds with the relevant state or territory service; requirements depend on jurisdiction and professional role."
+   ],
+   "green": [
+    "After hospital assessment, follow the agreed child safety and review plan; the paediatric team coordinates any repeat skeletal survey.",
+    "If a lesion is confidently identified as a benign birthmark and there are no other concerns, document it and provide routine follow-up."
+   ]
+  },
+  "pearls": [
+   "TEN-4-FACESp is a screening tool for children with bruising under 4 years; a positive result prompts assessment, not a diagnosis of abuse.",
+   "Any bruise in a non-mobile infant warrants urgent assessment. The TEN-4-FACESp age component is any bruise in an infant younger than 5 months.",
+   "Document the caregiver's account in their own words, developmental abilities and objective injury findings; do not date a bruise from colour.",
+   "Normal screening coagulation tests do not exclude all bleeding disorders, and a bleeding disorder does not exclude inflicted injury.",
+   "Use an accredited interpreter when needed and provide culturally safe, non-accusatory care while prioritising the child's safety."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant, especially non-mobile or younger than 5 months",
+    "ddx": "Physical child abuse / Non-accidental injury, Vitamin K deficiency bleeding",
+    "clue": "Any bruise in a non-mobile infant is concerning; ask about neonatal vitamin K and arrange urgent paediatric assessment."
+   },
+   {
+    "variant": "Child with developmental disability or delayed mobility",
+    "ddx": "Physical child abuse / Non-accidental injury, Accidental ear trauma, including auricular haematoma",
+    "clue": "Assess actual mobility and any observed repetitive behaviour; do not assume self-injury explains an ear bruise."
+   },
+   {
+    "variant": "Rural or remote child",
+    "ddx": "Physical child abuse / Non-accidental injury, Battle sign / Basilar skull fracture",
+    "clue": "Arrange urgent local assessment and retrieval or transfer; obtain paediatric or child protection advice by telephone if needed."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When was the mark first noticed, and has its size, swelling or appearance changed?",
+    "why": "Establishes the timeline and whether swelling is progressing."
+   },
+   {
+    "area": "Event",
+    "q": "Please tell me what happened from the beginning, including the surface or object contacted and which part of the child struck it first.",
+    "why": "Assesses whether the reported mechanism matches the injury."
+   },
+   {
+    "area": "Witnesses and care",
+    "q": "Who was present or caring for your child before the mark was noticed, and did anyone witness an injury?",
+    "why": "Clarifies the available account without presuming a cause."
+   },
+   {
+    "area": "Development",
+    "q": "Can your child sit, crawl, cruise, walk, run or climb independently?",
+    "why": "Tests whether the described activity is developmentally possible."
+   },
+   {
+    "area": "Ear symptoms",
+    "q": "Is the ear painful, swollen or soft and fluctuant? Is there hearing change, bleeding or fluid from the ear?",
+    "why": "Identifies auricular haematoma and possible deeper injury."
+   },
+   {
+    "area": "Head injury",
+    "q": "Was there a head impact, loss of consciousness, repeated vomiting, unusual sleepiness, seizure or change in walking or behaviour?",
+    "why": "Screens for urgent intracranial injury."
+   },
+   {
+    "area": "Other injury",
+    "q": "Have you noticed marks elsewhere, mouth bleeding, limb swelling, reluctance to use an arm or leg, or pain when being handled?",
+    "why": "Identifies possible additional soft-tissue or skeletal injuries."
+   },
+   {
+    "area": "Abdominal symptoms",
+    "q": "Has your child had abdominal pain, swelling, vomiting, blood in the urine or difficulty feeding since the mark appeared?",
+    "why": "Screens for possible abdominal injury."
+   },
+   {
+    "area": "Bleeding history",
+    "q": "Has your child had frequent nosebleeds, gum bleeding, widespread pinpoint spots, prolonged bleeding after procedures or previous large bruises?",
+    "why": "Identifies a possible bleeding disorder."
+   },
+   {
+    "area": "Family and newborn history",
+    "q": "Does anyone in the family have a bleeding disorder or unusual bleeding? Did your child receive vitamin K after birth?",
+    "why": "Assesses inherited bleeding disorders and vitamin K deficiency risk."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "Has your child taken aspirin, anticoagulants, other medicines or traditional remedies, or had recent contact with plants or skin products?",
+    "why": "Identifies bleeding risks and skin mimics."
+   },
+   {
+    "area": "Function and impact",
+    "q": "How are feeding, sleep, play and usual movement compared with normal?",
+    "why": "Detects pain, neurological change or occult injury."
+   },
+   {
+    "area": "Safety",
+    "q": "When we can speak privately: do you or your child feel unsafe at home, or has anyone threatened or hurt either of you?",
+    "why": "Supports immediate safety planning for the child and caregiver."
+   },
+   {
+    "area": "Previous care",
+    "q": "Were there earlier injuries or previous medical visits for bruising, bleeding or fractures, and what was found?",
+    "why": "Helps assess the pattern and obtain relevant records."
+   }
+  ]
  }
 }

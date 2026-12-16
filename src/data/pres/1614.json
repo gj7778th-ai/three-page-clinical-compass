@@ -550,6 +550,26 @@
   {
    "group": "Adolescents and young adults",
    "advice": "Assess family context, consent, school/work impact, and neurodevelopmental risk. Involve guardians where appropriate and safe."
+  },
+  {
+   "group": "Children",
+   "advice": "Consider whether distress relates to a family member’s service, separation or injury, and assess substance use, safety and developmental needs. Explain confidentiality and its limits, involve a parent or trusted adult where safe and appropriate, and follow child protection requirements."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter rather than relying on family members, and explain confidentiality before discussing substance use or trauma. Ask about service and migration experiences without assuming their nature, and consider culturally appropriate supports."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Assess access to withdrawal services, transport, reliable communication and follow-up; offer telehealth where appropriate. Arrange local support or transfer if withdrawal is high risk, particularly with heavy alcohol or benzodiazepine use."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt communication and assessment to the person’s needs, and offer supported decision-making while obtaining their own consent wherever possible. Ask privately about dependence on carers, safety and barriers to accessing substance-use and veteran services."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person’s affirmed name and pronouns, and ask sensitively whether discrimination or concealment during service contributes to distress or substance use. Explain confidentiality and offer inclusive services and support people of their choice."
   }
  ],
  "patientEducation": [
@@ -967,5 +987,445 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Alcohol use disorder, Opioid use disorder, Benzodiazepine misuse or dependence",
+   "clue": "Ask about pregnancy possibility and offer testing where relevant; arrange prompt antenatal and specialist AOD advice without abrupt unsupervised withdrawal.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Benzodiazepine misuse or dependence, Alcohol use disorder",
+   "clue": "Review prescribed sedatives, falls and cognition; assess hepatic and renal function before selecting medicines.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Injecting drug use",
+   "ddx": "Opioid use disorder, Stimulant use disorder",
+   "clue": "Ask privately about injecting equipment and offer hepatitis B, hepatitis C and HIV testing, vaccination assessment and sterile equipment access.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Alcohol use disorder, Benzodiazepine misuse or dependence",
+   "clue": "Limited access to monitoring can change withdrawal disposition; arrange local support, telehealth or transfer when risk is high.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What are you using, how much, by which route, and when was your last use?",
+    "answers": [
+     {
+      "answer": "Daily heavy drinking with morning tremor or previous withdrawal",
+      "pointsTo": "Alcohol use disorder",
+      "why": "Suggests dependence and potentially dangerous withdrawal."
+     },
+     {
+      "answer": "Opioids taken more often than intended, with cravings or withdrawal between doses",
+      "pointsTo": "Opioid use disorder",
+      "why": "Suggests loss of control and opioid dependence."
+     }
+    ]
+   },
+   {
+    "q": "What are you hoping the substance will help with?",
+    "answers": [
+     {
+      "answer": "Nightmares, intrusive memories or feeling constantly on guard",
+      "pointsTo": "PTSD with maladaptive coping",
+      "why": "Trauma symptoms may drive use and need assessment in their own right."
+     },
+     {
+      "answer": "Persistent low mood, loss of interest or hopelessness",
+      "pointsTo": "Depression or anxiety with self-medication",
+      "why": "Mood symptoms and suicide risk need direct assessment."
+     }
+    ]
+   },
+   {
+    "q": "What happens when you miss or reduce sleeping or anxiety tablets?",
+    "answers": [
+     {
+      "answer": "Rebound anxiety, tremor or seizures",
+      "pointsTo": "Benzodiazepine misuse or dependence",
+      "why": "Abrupt cessation can cause dangerous withdrawal."
+     }
+    ]
+   },
+   {
+    "q": "Have you had thoughts of ending your life, a plan, or access to weapons or medicines?",
+    "answers": [
+     {
+      "answer": "Current intent or a plan with access to means",
+      "pointsTo": "Suicidal crisis",
+      "why": "Requires immediate safety measures and emergency assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "AUDIT-C or full AUDIT and substance-use history",
+    "why": "Quantify alcohol use and harms; assess dependence clinically.",
+    "positive": "Elevated score or a history of impaired control, harm or withdrawal.",
+    "changes": "Guides brief intervention and withdrawal assessment; a score alone does not diagnose dependence."
+   },
+   {
+    "test": "CIWA-Ar or COWS when clinically appropriate",
+    "why": "Track alcohol or opioid withdrawal in a patient who can participate in assessment.",
+    "positive": "Increasing withdrawal symptoms and signs on serial assessment.",
+    "changes": "Escalate monitoring and treatment according to the clinical state; do not use a score alone to determine disposition."
+   },
+   {
+    "test": "Bedside glucose",
+    "why": "Identify a reversible cause of confusion or reduced consciousness.",
+    "positive": "Low glucose.",
+    "changes": "Treat hypoglycaemia immediately; do not delay glucose while arranging thiamine."
+   },
+   {
+    "test": "FBE, electrolytes, renal function, liver tests, magnesium and phosphate",
+    "why": "Assess complications of heavy use, poor nutrition or vomiting.",
+    "positive": "Anaemia or macrocytosis, electrolyte abnormalities, renal impairment or abnormal liver enzymes.",
+    "changes": "Correct abnormalities, assess liver disease and adjust medication choices; results do not establish a substance use disorder."
+   },
+   {
+    "test": "Hepatitis B and C and HIV testing with consent",
+    "why": "Offer when injecting or other exposure risks are present.",
+    "positive": "Evidence of infection on appropriate screening and confirmatory testing.",
+    "changes": "Arrange treatment, prevention counselling and hepatitis B vaccination if non-immune."
+   },
+   {
+    "test": "ECG and troponin when chest pain or cardiac toxicity is suspected",
+    "why": "Assess possible stimulant-related ischaemia or arrhythmia.",
+    "positive": "Ischaemic ECG changes, arrhythmia or elevated troponin.",
+    "changes": "Urgent emergency assessment and monitored cardiac management."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Alcohol use disorder",
+    "features": "Craving, impaired control, continued drinking despite harm or withdrawal after reduction.",
+    "discriminator": "Morning drinking or prior withdrawal seizures suggest physiological dependence.",
+    "tests": "AUDIT-C or AUDIT and clinical dependence assessment.",
+    "expected": "Elevated screening score and a pattern of alcohol-related impairment; screening alone is not diagnostic.",
+    "management": "Agree on harm-reduction or abstinence goals; do not stop dependent drinking without a withdrawal plan. Consider thiamine 100 mg orally daily when intake is poor or drinking is heavy; consider naltrexone 50 mg orally daily after checking opioid use and liver status.",
+    "disposition": "GP review within 1 week; same-day AOD assessment if withdrawal risk is significant; ED for severe withdrawal."
+   },
+   {
+    "tier": "common",
+    "condition": "Cannabis use disorder",
+    "features": "Repeated cannabis use despite cognitive, relationship or work harms, with difficulty cutting down.",
+    "discriminator": "Irritability and sleep disturbance after reduction can support withdrawal.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Impaired control or continued use despite harm on clinical assessment.",
+    "management": "Offer motivational interviewing, psychological support and a reduction or cessation plan; avoid substituting sedatives.",
+    "disposition": "GP review in 1–2 weeks; refer to AOD services if dependence or repeated unsuccessful attempts to stop."
+   },
+   {
+    "tier": "common",
+    "condition": "Opioid use disorder",
+    "features": "Craving, taking more than intended, loss of control or continued opioid use despite harm.",
+    "discriminator": "Withdrawal between doses or escalating non-prescribed use supports dependence; prescribed tolerance alone does not establish the disorder.",
+    "tests": "Clinical assessment; COWS if withdrawal is suspected.",
+    "expected": "Opioid-related impairment or withdrawal signs such as yawning, sweating and dilated pupils.",
+    "management": "Offer take-home naloxone and discuss opioid agonist treatment; arrange buprenorphine-naloxone induction with an authorised or experienced prescriber, using an individualised dose.",
+    "disposition": "AOD or opioid treatment service promptly; GP review within 2–7 days. Call 000 for suspected overdose."
+   },
+   {
+    "tier": "common",
+    "condition": "Benzodiazepine misuse or dependence",
+    "features": "Dose escalation, impaired control or use despite sedation and functional harm.",
+    "discriminator": "Rebound anxiety, tremor or seizures after a missed dose suggest dependence.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Consistent use and withdrawal history, with medicine reconciliation.",
+    "management": "Avoid abrupt cessation; coordinate an individualised gradual taper, sometimes using diazepam under an agreed plan.",
+    "disposition": "GP review within 2–7 days when changing doses; specialist AOD advice for high-dose or complex dependence."
+   },
+   {
+    "tier": "common",
+    "condition": "PTSD with maladaptive coping",
+    "features": "Trauma-related intrusions, avoidance, altered mood or thinking, and hyperarousal with functional impairment.",
+    "discriminator": "Nightmares or reminders of service experiences trigger substance use.",
+    "tests": "Clinical trauma and mental health assessment; PTSD checklist may support assessment.",
+    "expected": "Characteristic persistent trauma symptoms and impairment; a checklist alone does not establish diagnosis.",
+    "management": "Offer trauma-informed care and trauma-focused psychological treatment alongside substance-use treatment; avoid ongoing benzodiazepines for PTSD.",
+    "disposition": "GP review within 1–2 weeks and refer to a trauma-skilled psychologist or psychiatrist; emergency assessment for immediate suicide risk."
+   },
+   {
+    "tier": "common",
+    "condition": "Depression or anxiety with self-medication",
+    "features": "Persistent low mood and loss of interest, or excessive anxiety, associated with impairment.",
+    "discriminator": "Symptoms occurring outside intoxication or withdrawal support an independent disorder.",
+    "tests": "Clinical assessment; PHQ-9 or GAD-7 may help track symptoms.",
+    "expected": "Depressive or anxiety symptoms with impairment; screening scores are not diagnostic.",
+    "management": "Assess suicide risk directly; offer psychological treatment and consider sertraline 25 mg orally daily initially, then 50 mg daily as tolerated when indicated.",
+    "disposition": "GP review within 1–2 weeks, sooner after treatment changes or if risk increases; ED for imminent self-harm risk."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Stimulant use disorder",
+    "features": "Repeated amphetamine or cocaine use despite harms, craving or impaired control.",
+    "discriminator": "Binge use followed by sleep deprivation and a low-mood crash.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A pattern of impaired control and stimulant-related harm.",
+    "management": "Offer motivational interviewing and psychological treatment; assess cardiovascular and psychosis symptoms. No routine first-line medicine for withdrawal.",
+    "disposition": "GP review within 1 week and AOD referral if dependent; ED for chest pain, hyperthermia or severe agitation."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Kava or other sedative-hypnotic use",
+    "features": "Use of kava or non-benzodiazepine sedatives to relax or sleep, with sedation or functional harm.",
+    "discriminator": "Identify the specific preparation, dose and co-use; heavy prolonged kava use can cause a dry scaly rash.",
+    "tests": "Clinical assessment and medicine or product reconciliation.",
+    "expected": "A temporally related pattern of use and impairment.",
+    "management": "Discuss reducing harm and avoiding alcohol or other depressants; seek AOD advice before stopping if sedative dependence is suspected.",
+    "disposition": "GP review within 1 week; urgent assessment for marked sedation or withdrawal."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Medication misuse, including pregabalin or gabapentinoids",
+    "features": "Taking more than intended, obtaining medicines from multiple sources or using them for their psychoactive effects.",
+    "discriminator": "Early repeat requests or dose escalation of pregabalin with sedation.",
+    "tests": "Medicine reconciliation and available real-time prescription monitoring.",
+    "expected": "A discrepancy between prescribed and actual use or multiple supplies.",
+    "management": "Coordinate prescribing and staged supply where appropriate; taper pregabalin individually rather than stopping abruptly.",
+    "disposition": "GP review within 1 week; AOD or pain-service referral for complex dependence."
+   },
+   {
+    "tier": "rare",
+    "condition": "Psychosis induced by substances",
+    "features": "Hallucinations or delusions arising during or soon after substance intoxication or withdrawal.",
+    "discriminator": "Psychotic symptoms temporally follow use and may resolve with sustained abstinence; persistence needs reassessment.",
+    "tests": "Clinical mental state assessment; targeted tests for alternative medical causes.",
+    "expected": "Psychosis linked in time to substance exposure, without a better explanation on assessment.",
+    "management": "Provide a low-stimulation environment and urgent assessment; treat agitation in a monitored setting under local protocols.",
+    "disposition": "Same-day ED or acute mental health assessment, particularly with agitation, unsafe behaviour or inability to care for self."
+   },
+   {
+    "tier": "rare",
+    "condition": "Alcohol-related liver disease",
+    "features": "Heavy alcohol exposure with possible jaundice, ascites, bruising or hepatomegaly.",
+    "discriminator": "Jaundice or ascites suggests significant liver injury rather than uncomplicated alcohol use.",
+    "tests": "Liver tests, FBE and INR; ultrasound when indicated.",
+    "expected": "Abnormal liver tests or synthetic function; ultrasound may show fatty or cirrhotic changes.",
+    "management": "Arrange supported alcohol cessation with a safe withdrawal plan and nutritional assessment; assess for complications and other liver disease causes.",
+    "disposition": "Urgent ED assessment for new jaundice with confusion, bleeding or acute deterioration; otherwise prompt GP review and hepatology referral as indicated."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Wernicke encephalopathy",
+    "features": "Confusion, gait ataxia or ocular movement abnormalities in a person at nutritional risk.",
+    "discriminator": "The complete triad is often absent; any suggestive neurological feature warrants presumptive treatment.",
+    "tests": "Clinical diagnosis – no routine investigation should delay treatment.",
+    "expected": "Compatible neurological signs in a person with malnutrition or heavy alcohol use.",
+    "management": "Give urgent parenteral thiamine according to hospital protocol; do not delay glucose if hypoglycaemic.",
+    "disposition": "Call 000 or arrange immediate ED transfer."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Delirium tremens",
+    "features": "Delirium with severe autonomic overactivity after reduction or cessation of heavy alcohol use.",
+    "discriminator": "Fluctuating confusion or hallucinations with tremor, sweating and tachycardia.",
+    "tests": "Clinical assessment, vital signs, glucose and electrolytes.",
+    "expected": "Delirium and autonomic instability; electrolyte abnormalities may coexist.",
+    "management": "Arrange monitored emergency treatment, including benzodiazepines and parenteral thiamine under hospital protocol.",
+    "disposition": "Call 000 for immediate ED transfer."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Mixed overdose with respiratory depression",
+    "features": "Reduced consciousness and slow or irregular breathing after possible opioid and other sedative exposure.",
+    "discriminator": "Respiratory depression is the immediate danger; naloxone reverses opioid effects but not other sedatives.",
+    "tests": "Airway, respiratory rate, oxygen saturation, consciousness and bedside glucose.",
+    "expected": "Reduced respiratory rate or consciousness; oxygen saturation may be low.",
+    "management": "Call 000, support airway and breathing, and administer naloxone if opioid exposure is possible; repeat according to product instructions.",
+    "disposition": "Emergency transport and observation even if the person initially responds to naloxone."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Traumatic brain injury",
+    "features": "Persistent headache, memory difficulty, irritability or impaired concentration after head injury.",
+    "discriminator": "Symptoms began after a service-related head injury and persist outside intoxication or withdrawal.",
+    "tests": "Clinical neurological and cognitive assessment; brain imaging if acute injury red flags are present.",
+    "expected": "A consistent injury history and relevant cognitive or neurological findings; imaging may be normal in mild injury.",
+    "management": "Address sleep, headache and substance use; offer rehabilitation and cognitive support tailored to the deficits.",
+    "disposition": "GP review within 1–2 weeks and refer to rehabilitation or neurology if persistent; ED for new focal deficits, worsening headache or reduced consciousness."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Thiamine",
+    "dose": "100 mg",
+    "route": "Oral",
+    "frequency": "Daily",
+    "duration": "Individualise to nutritional risk",
+    "adverse": "Usually well tolerated.",
+    "contraindications": "Known hypersensitivity.",
+    "monitoring": "Nutrition and neurological symptoms; oral dosing is inadequate treatment for suspected Wernicke encephalopathy.",
+    "source": "Australian Alcohol Treatment Guidelines; Australian Medicines Handbook"
+   },
+   {
+    "drug": "Naltrexone",
+    "dose": "50 mg",
+    "route": "Oral",
+    "frequency": "Daily",
+    "duration": "Individualise and review response",
+    "adverse": "Nausea, headache and possible liver enzyme elevation.",
+    "contraindications": "Current opioid use or dependence; acute hepatitis or severe liver failure.",
+    "monitoring": "Confirm opioid-free status, assess liver function and review drinking and mood.",
+    "source": "Australian Alcohol Treatment Guidelines; Australian Medicines Handbook"
+   },
+   {
+    "drug": "Sertraline",
+    "dose": "25 mg initially, increasing to 50 mg as tolerated",
+    "route": "Oral",
+    "frequency": "Daily",
+    "duration": "Individualise to indication and response",
+    "adverse": "Nausea, sleep disturbance, sexual dysfunction and initial agitation.",
+    "contraindications": "Concurrent monoamine oxidase inhibitor use; assess for bipolar disorder before treatment.",
+    "monitoring": "Mood, suicidality and adverse effects, especially after starting or changing dose.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Naloxone",
+    "dose": "Use the supplied nasal or injectable product according to its instructions; repeat doses may be needed.",
+    "route": "Intranasal or intramuscular",
+    "frequency": "During suspected opioid overdose",
+    "duration": "Emergency use while awaiting ambulance",
+    "adverse": "May precipitate opioid withdrawal.",
+    "contraindications": "Do not withhold in a life-threatening suspected opioid overdose.",
+    "monitoring": "Breathing and consciousness; overdose can recur after an initial response.",
+    "source": "Australian Government Take Home Naloxone program"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for slow breathing, unresponsiveness, collapse or suspected overdose; give naloxone if available and opioid exposure is possible.",
+    "Call 000 for a seizure, severe confusion, hallucinations with withdrawal, chest pain or severe agitation.",
+    "For current suicidal intent or a plan with access to means, do not leave the person alone; arrange immediate emergency assessment."
+   ],
+   "amber": [
+    "Seek same-day assessment for worsening tremor, sweating, vomiting or agitation after reducing alcohol or sedatives.",
+    "Seek prompt assessment for new jaundice, fever, injection-site infection or worsening mental health.",
+    "Do not abruptly stop heavy alcohol or regular benzodiazepines without a clinician-supported withdrawal plan."
+   ],
+   "green": [
+    "Agree on a practical follow-up appointment and a safer-use or treatment goal.",
+    "Avoid combining alcohol, opioids, benzodiazepines and other sedatives.",
+    "If opioids are involved, carry naloxone and teach a trusted person how to use it."
+   ]
+  },
+  "pearls": [
+   "Ask what the substance does for the person before negotiating change; treatment of trauma and substance use can proceed together.",
+   "Ask about chronic pain, gambling and gaming when relevant: each may contribute to coping or harm without being a substance diagnosis.",
+   "A normal liver test or a negative drug screen does not exclude harmful use; urine testing is not routine and requires a clear clinical purpose.",
+   "AUDIT-C cut-offs vary by context; interpret the score alongside the history rather than using the sheet's bands as a diagnosis.",
+   "Explain confidentiality and its limits, including any service-related reporting obligations, before seeking sensitive details.",
+   "With consent, offer veteran-specific support such as Open Arms and coordinate with DVA or AOD services."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Alcohol use disorder, Opioid use disorder, Benzodiazepine misuse or dependence",
+    "clue": "Ask about pregnancy possibility and offer testing where relevant; arrange prompt antenatal and specialist AOD advice without abrupt unsupervised withdrawal."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Benzodiazepine misuse or dependence, Alcohol use disorder",
+    "clue": "Review prescribed sedatives, falls and cognition; assess hepatic and renal function before selecting medicines."
+   },
+   {
+    "variant": "Injecting drug use",
+    "ddx": "Opioid use disorder, Stimulant use disorder",
+    "clue": "Ask privately about injecting equipment and offer hepatitis B, hepatitis C and HIV testing, vaccination assessment and sterile equipment access."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Alcohol use disorder, Benzodiazepine misuse or dependence",
+    "clue": "Limited access to monitoring can change withdrawal disposition; arrange local support, telehealth or transfer when risk is high."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did you first start using to cope, and how has your use changed since service, injury or discharge?",
+    "why": "Establishes chronology and escalation."
+   },
+   {
+    "area": "Substances and quantity",
+    "q": "What alcohol, prescribed medicines, non-prescribed drugs or supplements do you use, in what amounts and by which routes?",
+    "why": "Identifies substances, dose and exposure risks."
+   },
+   {
+    "area": "Pattern and last use",
+    "q": "On a typical day and a heavy day, how much do you use, and when was the last dose or drink?",
+    "why": "Assesses intoxication and timing of possible withdrawal."
+   },
+   {
+    "area": "Purpose and triggers",
+    "q": "What happens just before you use: nightmares, memories, pain, loneliness, anger or difficulty sleeping?",
+    "why": "Links use to treatable distress and relapse triggers."
+   },
+   {
+    "area": "Dependence",
+    "q": "Have you tried to cut down, found yourself using more than planned, or spent a lot of time obtaining or recovering from use?",
+    "why": "Assesses impaired control and functional impact."
+   },
+   {
+    "area": "Withdrawal",
+    "q": "What happens when you miss a drink or dose; have you ever had severe tremor, hallucinations, seizures or hospital treatment?",
+    "why": "Identifies potentially dangerous withdrawal."
+   },
+   {
+    "area": "Overdose and combinations",
+    "q": "Have you mixed alcohol, opioids, sleeping tablets or other sedatives, or ever needed help because you were difficult to wake?",
+    "why": "Identifies respiratory depression and overdose risk."
+   },
+   {
+    "area": "Trauma symptoms",
+    "q": "Do reminders of service bring intrusive memories, nightmares, avoidance, guilt or a feeling of being constantly on guard?",
+    "why": "Identifies possible PTSD and treatment targets."
+   },
+   {
+    "area": "Mood and suicide",
+    "q": "Have you felt hopeless or lost interest, or thought about harming yourself or not waking up? Do you have a plan or access to weapons or medicines?",
+    "why": "Identifies immediate mental health and suicide risk."
+   },
+   {
+    "area": "Physical and cognitive symptoms",
+    "q": "Do pain, headaches, memory problems or poor concentration follow a service injury, and do they change when you are not using?",
+    "why": "Assesses pain and possible traumatic brain injury."
+   },
+   {
+    "area": "Stimulant complications",
+    "q": "After stimulant use, have you had chest pain, palpitations, overheating, severe anxiety or paranoia?",
+    "why": "Identifies acute cardiac and psychiatric complications."
+   },
+   {
+    "area": "Injecting and infection",
+    "q": "Have you ever injected or shared equipment, and have you had skin infections or hepatitis or HIV testing?",
+    "why": "Guides infection assessment, testing and prevention."
+   },
+   {
+    "area": "Function and safety",
+    "q": "How has use affected work, driving, relationships, finances, housing or safety-sensitive duties?",
+    "why": "Assesses harms and practical priorities."
+   },
+   {
+    "area": "Treatment and support",
+    "q": "What has helped before, what are you hoping to change, and whom would you like involved? Are there confidentiality or access concerns?",
+    "why": "Supports a feasible, patient-led plan."
+   }
+  ]
  }
 }

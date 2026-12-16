@@ -389,6 +389,34 @@
   {
    "group": "Pregnancy",
    "advice": "CKD increases risk of pre-eclampsia. ACEi/ARBs are strictly contraindicated (teratogenic)."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Interpret creatinine against age-specific ranges; neonatal levels initially reflect maternal creatinine, and standard adult eGFR equations are unsuitable. Urgently assess possible acute kidney injury, dehydration or urinary obstruction with paediatric support."
+  },
+  {
+   "group": "Children",
+   "advice": "Use age-appropriate creatinine ranges and a validated paediatric, height-based eGFR equation rather than an adult equation. Oedema, hypertension, reduced urine output or rapidly worsening function warrant urgent paediatric assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Ask confidentially about supplements, creatine, medicines and eating or exercise patterns that may affect kidney tests. Assess decision-making capacity and involve the young person in planning follow-up and transition to adult care when appropriate."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter and ask about previous kidney disease, medicines, traditional remedies and relevant exposures in countries of origin or transit. Explain the need for repeat blood and urine tests in the person's preferred language."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Plan accessible repeat blood and urine testing, result review and follow-up, using telehealth or local services where appropriate. Arrange timely retrieval or hospital assessment if acute kidney injury or another urgent complication is suspected."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Low muscle mass can make creatinine-based eGFR overestimate kidney function; consider cystatin C when available. Provide accessible communication and supported decision-making, and plan any assistance needed for blood or urine collection."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Gender-affirming hormone therapy can change muscle mass and affect creatinine-based eGFR; interpret results in clinical context and consider cystatin C when appropriate. Ask respectfully about relevant medicines and avoid assumptions about anatomy or treatment."
   }
  ],
  "patientEducation": [
@@ -741,6 +769,455 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Medication effect; dehydration; chronic kidney disease; polypharmacy; frailty-related causes · Less common: Adrenal disease; SIADH; renal tubular disorder; atypical infection; multimorbidity",
    "clue": "Must not miss: Life-threatening arrhythmia; severe symptomatic hyponatraemia; acute renal failure; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Reflux Nephropathy (scarred kidneys on US), Glomerulonephritis (IgA, Post-infectious), Alport Syndrome (hearing loss + renal failure)",
+   "clue": "Ask about recurrent urinary tract infections, recent infection, hearing loss and family history; check urine for blood and protein.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Dehydration / Pre-renal AKI (reversible with fluids), Medication induced (NSAIDs, ACEi initiation), Multiple Myeloma (normal dipstick but high protein, hypercalcaemia)",
+   "clue": "Review volume status and medicines; if myeloma is suspected, order serum protein electrophoresis and serum free light chains.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult man",
+   "ddx": "Prostatic Obstruction (elderly males, hydronephrosis)",
+   "clue": "Ask about urinary hesitancy, weak stream and retention; assess bladder and arrange renal tract ultrasound if obstruction is suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Dehydration / Pre-renal AKI (reversible with fluids), Medication induced (NSAIDs, ACEi initiation)",
+   "clue": "Check blood pressure and urine protein; urgently assess for pre-eclampsia from 20 weeks’ gestation or postpartum.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Aboriginal and Torres Strait Islander people",
+   "ddx": "Diabetic Nephropathy (progressive, proteinuria), Hypertensive Nephrosclerosis (long-standing HTN)",
+   "clue": "Assess individual diabetes and blood pressure risk; check urine albumin-to-creatinine ratio alongside kidney function.",
+   "kind": "age-sex"
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When was the abnormal result obtained, and what were your previous creatinine, eGFR and urine ACR results?",
+    "answers": [
+     {
+      "answer": "A rapid rise in creatinine over days",
+      "pointsTo": "Possible acute kidney injury",
+      "why": "The rate of change determines urgency; eGFR is less reliable when creatinine is changing."
+     },
+     {
+      "answer": "Abnormal results persisting for at least 3 months",
+      "pointsTo": "Possible chronic kidney disease",
+      "why": "Persistence establishes chronicity, provided the abnormality meets CKD criteria."
+     }
+    ]
+   },
+   {
+    "q": "Are you passing much less urine, or do you have breathlessness, confusion, chest pain or severe weakness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible complicated kidney failure",
+      "why": "Oliguria, pulmonary oedema, uraemia or hyperkalaemia may need emergency treatment."
+     }
+    ]
+   },
+   {
+    "q": "Have you had vomiting, diarrhoea, poor intake or a recent medicine change?",
+    "answers": [
+     {
+      "answer": "Fluid loss or NSAID use",
+      "pointsTo": "Hypovolaemic or medication-associated AKI",
+      "why": "Reduced perfusion and nephrotoxins can cause reversible kidney injury."
+     }
+    ]
+   },
+   {
+    "q": "Is your urine red or cola-coloured, or have you developed rash, joint symptoms or coughing up blood?",
+    "answers": [
+     {
+      "answer": "Yes, particularly with a rapid decline in kidney function",
+      "pointsTo": "Possible glomerulonephritis or pulmonary-renal syndrome",
+      "why": "Active urinary sediment and systemic features require urgent assessment."
+     }
+    ]
+   },
+   {
+    "q": "Do you have burning urine, fever, rigors or flank pain?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Urinary tract infection or pyelonephritis",
+      "why": "Infection can precipitate AKI; systemic illness or obstruction requires urgent hospital assessment."
+     }
+    ]
+   },
+   {
+    "q": "Have you recently used creatine, eaten a large cooked-meat meal or exercised unusually hard?",
+    "answers": [
+     {
+      "answer": "Yes, without other evidence of kidney damage",
+      "pointsTo": "Possible non-GFR influence on creatinine",
+      "why": "Repeat testing and, when appropriate, cystatin C may clarify kidney function."
+     },
+     {
+      "answer": "Severe muscle pain or weakness with dark urine",
+      "pointsTo": "Possible rhabdomyolysis",
+      "why": "This can cause AKI and dangerous electrolyte abnormalities; urgent assessment is needed."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Result and course",
+    "q": "Which result was abnormal, when was it collected, and can we obtain previous blood and urine results?",
+    "why": "Establishes severity and acute versus chronic change."
+   },
+   {
+    "area": "Urine output",
+    "q": "How much urine have you passed today compared with usual, and have you stopped passing urine?",
+    "why": "Marked oliguria or anuria suggests urgent kidney dysfunction or obstruction."
+   },
+   {
+    "area": "Urine appearance",
+    "q": "Have you noticed visible blood, cola-coloured urine or persistent froth?",
+    "why": "Haematuria and froth can indicate glomerular disease."
+   },
+   {
+    "area": "Voiding symptoms",
+    "q": "Do you have hesitancy, a weak stream, dribbling, incomplete emptying or lower abdominal fullness?",
+    "why": "Suggests bladder outlet obstruction or retention."
+   },
+   {
+    "area": "Acute illness and fluid loss",
+    "q": "Have you had vomiting, diarrhoea, fever, bleeding, heavy sweating or reduced fluid intake?",
+    "why": "Identifies potentially reversible hypovolaemia."
+   },
+   {
+    "area": "Infection",
+    "q": "Have you had painful urination, frequency, fever, shaking chills or flank pain?",
+    "why": "Suggests urinary infection or pyelonephritis."
+   },
+   {
+    "area": "Emergency symptoms",
+    "q": "Any new breathlessness, rapidly increasing swelling, chest pain, palpitations, severe weakness or confusion?",
+    "why": "Screens for pulmonary oedema, uraemia and possible hyperkalaemia."
+   },
+   {
+    "area": "Systemic and glomerular symptoms",
+    "q": "Any rash, joint pain, sinus symptoms, coughing up blood or new facial swelling?",
+    "why": "May identify systemic vasculitis or glomerulonephritis."
+   },
+   {
+    "area": "Medicines",
+    "q": "What prescribed and over-the-counter medicines have you started or changed, including NSAIDs, blood pressure medicines, diuretics and antibiotics?",
+    "why": "Identifies nephrotoxins and medicine-related haemodynamic changes."
+   },
+   {
+    "area": "Exposures",
+    "q": "Have you used herbal remedies, creatine or recreational drugs, or had recent contrast imaging?",
+    "why": "Identifies possible nephrotoxicity or altered creatinine interpretation."
+   },
+   {
+    "area": "Kidney and metabolic history",
+    "q": "Do you have diabetes, high blood pressure, previous kidney injury, recurrent infections, stones or known protein in the urine?",
+    "why": "Identifies common causes and reduced renal reserve."
+   },
+   {
+    "area": "Family history",
+    "q": "Has anyone in your family had kidney cysts, kidney failure, dialysis or hearing loss?",
+    "why": "Suggests inherited kidney disease."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Could you be pregnant, or have you recently given birth?",
+    "why": "Changes interpretation, urgency and medicine choices."
+   },
+   {
+    "area": "Impact and access",
+    "q": "How is this affecting your energy, work and daily activities, and can you access repeat testing and urgent care if needed?",
+    "why": "Assesses functional impact and makes the follow-up plan feasible."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Previous and repeat creatinine, eGFR, urea, electrolytes and bicarbonate",
+    "why": "Determine trajectory and detect complications; timing depends on acuity.",
+    "positive": "Rising creatinine, hyperkalaemia or low bicarbonate supports acute deterioration or complications.",
+    "changes": "Urgent same-day assessment or ED for significant AKI or dangerous abnormalities; do not wait 1–2 weeks if acutely unwell."
+   },
+   {
+    "test": "Urine dipstick, microscopy and urine ACR",
+    "why": "Identify haematuria, urinary sediment and albuminuria.",
+    "positive": "Red cell casts suggest glomerulonephritis; raised ACR indicates albuminuria.",
+    "changes": "Active sediment with falling function warrants urgent nephrology assessment; confirm persistent albuminuria when infection and transient causes have resolved."
+   },
+   {
+    "test": "Midstream urine culture when infection is suspected",
+    "why": "Identify a urinary pathogen and guide treatment.",
+    "positive": "Significant growth of a urinary pathogen with compatible symptoms.",
+    "changes": "Adjust antibiotics to susceptibility; systemic illness or suspected infected obstruction warrants urgent hospital assessment."
+   },
+   {
+    "test": "Renal tract ultrasound with bladder assessment",
+    "why": "Assess obstruction, kidney size, cysts and structural disease.",
+    "positive": "Hydronephrosis or a distended bladder suggests obstruction; bilateral enlarged cystic kidneys suggest polycystic kidney disease.",
+    "changes": "Arrange urgent decompression and urology assessment when obstructive AKI is suspected; early obstruction may not show hydronephrosis."
+   },
+   {
+    "test": "ECG when hyperkalaemia or significant AKI is suspected",
+    "why": "Assess for cardiac effects of potassium disturbance.",
+    "positive": "Peaked T waves, loss of P waves or widened QRS can occur with hyperkalaemia.",
+    "changes": "ECG changes require emergency treatment; a normal ECG does not exclude dangerous hyperkalaemia."
+   },
+   {
+    "test": "Full blood count, HbA1c and calcium",
+    "why": "Assess anaemia, diabetes and hypercalcaemia when clinically indicated.",
+    "positive": "Low haemoglobin, elevated HbA1c or hypercalcaemia may direct further assessment.",
+    "changes": "Investigate anaemia rather than assuming CKD is its cause; hypercalcaemia with kidney dysfunction raises concern for myeloma."
+   },
+   {
+    "test": "ANCA, anti-GBM antibodies, complement and other immune tests guided by presentation",
+    "why": "Investigate suspected inflammatory glomerular disease.",
+    "positive": "Disease-specific antibodies or low complement can support particular causes.",
+    "changes": "Discuss urgently with nephrology when rapidly progressive glomerulonephritis is suspected; do not delay referral for results."
+   },
+   {
+    "test": "Serum protein electrophoresis, immunofixation and serum free light chains, with urine studies as advised",
+    "why": "Investigate suspected monoclonal gammopathy or myeloma.",
+    "positive": "A monoclonal protein or abnormal free light-chain pattern supports a plasma-cell disorder.",
+    "changes": "Urgent haematology and nephrology assessment if myeloma with kidney injury is suspected."
+   },
+   {
+    "test": "Cystatin C-based eGFR when available and clinically useful",
+    "why": "Clarify kidney function when creatinine is unreliable because of unusual muscle mass or other non-GFR factors.",
+    "positive": "Cystatin C-based eGFR differs substantially from creatinine-based eGFR.",
+    "changes": "Reassess CKD classification and drug dosing in clinical context."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Diabetic kidney disease",
+    "features": "Long-standing diabetes with gradually increasing albuminuria and declining eGFR.",
+    "discriminator": "Diabetic retinopathy and a gradual course support the diagnosis; active sediment or rapid decline suggests another cause.",
+    "tests": "Urine ACR, creatinine/eGFR and HbA1c",
+    "expected": "Persistent albuminuria with progressive eGFR decline; HbA1c reflects glycaemic control.",
+    "management": "Optimise glucose and blood pressure; use irbesartan 75 mg orally daily initially if indicated and appropriate, and consider dapagliflozin 10 mg orally daily when eligible.",
+    "disposition": "GP review of treatment and kidney function in 1–2 weeks after starting or changing irbesartan; refer to nephrology for advanced, rapidly progressive or atypical disease."
+   },
+   {
+    "tier": "common",
+    "condition": "Hypertensive nephrosclerosis",
+    "features": "Long-standing hypertension with slowly progressive kidney impairment and usually modest albuminuria.",
+    "discriminator": "A long history of hypertension and hypertensive end-organ changes support the diagnosis.",
+    "tests": "Creatinine/eGFR, urine ACR and renal ultrasound",
+    "expected": "Chronic eGFR reduction, usually modest albuminuria and sometimes small kidneys.",
+    "management": "Control blood pressure and reduce sodium intake; consider irbesartan 75 mg orally daily initially when indicated.",
+    "disposition": "GP review within 1–2 weeks after starting or changing irbesartan; nephrology referral for rapid decline or advanced CKD."
+   },
+   {
+    "tier": "common",
+    "condition": "Hypovolaemic pre-renal AKI",
+    "features": "Recent vomiting, diarrhoea, poor intake or fluid loss with thirst, postural dizziness or oliguria.",
+    "discriminator": "Creatinine rises during fluid loss and improves after restoration of circulating volume.",
+    "tests": "Serial creatinine and electrolytes",
+    "expected": "Creatinine rises from baseline and falls as perfusion is restored.",
+    "management": "Replace fluid orally if mild and safe; review medicines and temporarily withhold contributing medicines under a sick-day plan.",
+    "disposition": "Same-day assessment for significant AKI; ED for hypotension, inability to maintain intake, marked oliguria or severe biochemical disturbance."
+   },
+   {
+    "tier": "common",
+    "condition": "Medication-associated kidney dysfunction",
+    "features": "Creatinine rises after NSAID exposure, a new medicine or dose increase, especially during dehydration.",
+    "discriminator": "Temporal relationship to exposure; an ACE inhibitor or ARB can cause an initial haemodynamic creatinine rise.",
+    "tests": "Serial creatinine and potassium with medicine reconciliation",
+    "expected": "Creatinine increase from baseline, sometimes with hyperkalaemia.",
+    "management": "Stop NSAIDs; review other contributing medicines and volume status. Do not automatically stop a stable ACE inhibitor or ARB without assessing the magnitude and context of change.",
+    "disposition": "Repeat bloods and GP review within 1–2 weeks after an ACE inhibitor or ARB change, sooner for a substantial rise or illness; ED for severe AKI or dangerous potassium."
+   },
+   {
+    "tier": "common",
+    "condition": "Prostatic bladder outlet obstruction",
+    "features": "Weak stream, hesitancy, incomplete emptying or painless retention.",
+    "discriminator": "A distended bladder and high post-void residual support retention.",
+    "tests": "Bladder scan and renal tract ultrasound",
+    "expected": "High residual urine and sometimes bilateral hydronephrosis.",
+    "management": "Arrange prompt bladder drainage when retention is present; tamsulosin 400 micrograms orally daily may be used for ongoing lower urinary tract symptoms when appropriate.",
+    "disposition": "Same-day ED or urgent urology assessment for retention with AKI, infection or significant hydronephrosis; monitor for post-obstructive diuresis after drainage."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "IgA nephropathy",
+    "features": "Recurrent visible haematuria occurring during or soon after an upper respiratory infection.",
+    "discriminator": "Haematuria coinciding with a mucosal infection is characteristic.",
+    "tests": "Urine microscopy and ACR, creatinine/eGFR; kidney biopsy when advised",
+    "expected": "Glomerular haematuria and albuminuria; biopsy can show mesangial IgA deposits.",
+    "management": "Control blood pressure and albuminuria; consider irbesartan 75 mg orally daily initially when appropriate.",
+    "disposition": "Refer to nephrology; same-day discussion or ED if kidney function is rapidly declining or systemic illness is present."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Post-infectious glomerulonephritis",
+    "features": "Haematuria, oedema and hypertension after a recent throat or skin infection.",
+    "discriminator": "Glomerular symptoms follow an infection after an interval rather than coinciding with it.",
+    "tests": "Urine microscopy, complement C3 and evidence of recent streptococcal infection",
+    "expected": "Red cell casts or dysmorphic red cells, low C3 and evidence of preceding infection.",
+    "management": "Treat active infection if present and manage fluid overload and blood pressure; seek specialist advice.",
+    "disposition": "Urgent nephrology assessment; ED if oliguria, pulmonary oedema, severe hypertension or rapidly worsening kidney function."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Reflux nephropathy",
+    "features": "History of childhood vesicoureteric reflux or recurrent febrile urinary infections, sometimes with hypertension.",
+    "discriminator": "Renal scarring in the context of prior reflux or recurrent childhood infections.",
+    "tests": "Renal ultrasound and urine ACR",
+    "expected": "Small or asymmetrically scarred kidneys, sometimes with albuminuria.",
+    "management": "Control blood pressure and treat symptomatic urinary infection; address recurrent infection or structural issues.",
+    "disposition": "GP review within 3 months if stable; refer to nephrology for progressive CKD and urology for recurrent infection or structural concerns."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Autosomal dominant polycystic kidney disease",
+    "features": "Family history of kidney failure, flank discomfort, haematuria or hypertension.",
+    "discriminator": "Multiple bilateral kidney cysts with a compatible family history.",
+    "tests": "Renal ultrasound and creatinine/eGFR",
+    "expected": "Multiple bilateral renal cysts, often with enlarged kidneys.",
+    "management": "Control blood pressure; avoid nephrotoxins and discuss genetic implications and family assessment.",
+    "disposition": "Refer to nephrology for confirmation and progression-risk assessment; urgent assessment for severe pain, fever or heavy haematuria."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Atherosclerotic renal artery stenosis",
+    "features": "Resistant hypertension, vascular disease or recurrent flash pulmonary oedema.",
+    "discriminator": "A substantial creatinine rise after ACE inhibitor or ARB initiation can raise suspicion, particularly with bilateral disease.",
+    "tests": "Renal artery duplex ultrasound or specialist-directed vascular imaging",
+    "expected": "Haemodynamically significant renal artery narrowing.",
+    "management": "Optimise cardiovascular risk and blood pressure; review RAAS blockade if creatinine rises substantially and seek specialist advice.",
+    "disposition": "Refer to nephrology or a vascular specialist; ED for acute pulmonary oedema or severe AKI."
+   },
+   {
+    "tier": "rare",
+    "condition": "Alport syndrome",
+    "features": "Persistent haematuria with family history of kidney failure, sensorineural hearing loss or ocular abnormalities.",
+    "discriminator": "Haematuria combined with inherited hearing or ocular features.",
+    "tests": "Urine microscopy and ACR, audiology and specialist-directed genetic testing",
+    "expected": "Persistent glomerular haematuria; a pathogenic collagen gene variant may confirm the diagnosis.",
+    "management": "Control blood pressure and albuminuria; offer genetic counselling and family assessment.",
+    "disposition": "Refer to nephrology and clinical genetics; audiology review for hearing symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "ANCA-associated vasculitis",
+    "features": "Rapid kidney decline with haematuria, constitutional symptoms, purpura or sinus disease.",
+    "discriminator": "Rapidly progressive glomerulonephritis with systemic vasculitic features.",
+    "tests": "Creatinine, urine microscopy and ANCA; kidney biopsy as directed by nephrology",
+    "expected": "Rapidly rising creatinine, red cell casts and often positive ANCA; biopsy may show pauci-immune crescentic glomerulonephritis.",
+    "management": "Arrange immediate specialist assessment; immunosuppression is specialist-directed after appropriate assessment.",
+    "disposition": "Same-day ED and nephrology discussion for suspected rapidly progressive disease; do not wait for antibody results."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Multiple myeloma",
+    "features": "Kidney dysfunction with bone pain, fatigue, anaemia or hypercalcaemia.",
+    "discriminator": "Light-chain kidney disease may have substantial proteinuria despite a weak urine albumin dipstick.",
+    "tests": "Full blood count, calcium, serum protein electrophoresis and immunofixation, serum free light chains and urine protein studies",
+    "expected": "Monoclonal protein or abnormal free light-chain pattern, sometimes with anaemia or hypercalcaemia.",
+    "management": "Avoid nephrotoxins, assess hydration and arrange urgent disease-specific haematology treatment.",
+    "disposition": "Urgent haematology and nephrology discussion; ED for AKI, significant hypercalcaemia or systemic illness."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anti-glomerular basement membrane disease",
+    "features": "Rapidly progressive kidney failure with glomerular haematuria, sometimes accompanied by haemoptysis.",
+    "discriminator": "Pulmonary haemorrhage together with rapidly progressive glomerulonephritis.",
+    "tests": "Anti-GBM antibodies, urine microscopy and specialist-directed kidney biopsy",
+    "expected": "Anti-GBM antibodies and red cell casts; biopsy may show linear IgG staining.",
+    "management": "Immediate hospital assessment; plasma exchange and immunosuppression are specialist-directed.",
+    "disposition": "Immediate ED and nephrology discussion; call 000 for significant haemoptysis, respiratory distress or instability."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypothyroidism",
+    "features": "Fatigue, cold intolerance, constipation and weight gain with an otherwise unexplained creatinine rise.",
+    "discriminator": "Kidney function may improve after correction of overt hypothyroidism.",
+    "tests": "TSH and free T4",
+    "expected": "Elevated TSH with low free T4 in primary overt hypothyroidism.",
+    "management": "Treat confirmed overt hypothyroidism with levothyroxine; individualise the starting dose, especially in older adults or cardiac disease.",
+    "disposition": "GP review and repeat thyroid and kidney function after treatment adjustment; endocrine advice if interpretation or treatment is complex."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "irbesartan",
+    "dose": "75 mg initially; titrate according to blood pressure, kidney function and tolerance",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "ongoing if tolerated and indicated",
+    "adverse": "Hyperkalaemia, hypotension and increased creatinine",
+    "contraindications": "Pregnancy; avoid in bilateral renal artery stenosis",
+    "monitoring": "Blood pressure, creatinine and potassium before treatment and 1–2 weeks after starting or dose changes",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "dapagliflozin",
+    "dose": "10 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "ongoing if eligible and tolerated",
+    "adverse": "Genital fungal infection, volume depletion and ketoacidosis",
+    "contraindications": "Assess suitability carefully in type 1 diabetes, pregnancy and people at risk of ketoacidosis",
+    "monitoring": "eGFR, volume status and symptoms; provide sick-day and perioperative instructions",
+    "source": "Australian Medicines Handbook; Kidney Health Australia"
+   },
+   {
+    "drug": "tamsulosin",
+    "dose": "400 micrograms",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "review ongoing need and response",
+    "adverse": "Postural hypotension, dizziness and ejaculatory disturbance",
+    "contraindications": "History of orthostatic hypotension",
+    "monitoring": "Blood pressure, dizziness, voiding symptoms and residual urine when indicated",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathlessness, collapse, significant haemoptysis, severe confusion or chest pain.",
+    "Attend ED immediately for anuria, rapidly worsening illness, suspected severe AKI, dangerous potassium or ECG changes, or suspected rapidly progressive glomerulonephritis.",
+    "A normal ECG does not rule out dangerous hyperkalaemia."
+   ],
+   "amber": [
+    "Arrange same-day assessment for markedly reduced urine output, vomiting with poor intake, fever with flank pain, new visible haematuria or a significant creatinine rise.",
+    "Seek prompt review after a new medicine-associated creatinine rise or persistent high blood pressure."
+   ],
+   "green": [
+    "For stable results, agree on a specific date for repeat blood and urine tests and result review.",
+    "Avoid NSAIDs unless specifically advised; use an individualised sick-day plan and know when to restart medicines.",
+    "Keep previous kidney results and an up-to-date medicine list available."
+   ]
+  },
+  "pearls": [
+   "One abnormal eGFR does not establish CKD: assess prior results and confirm chronicity over at least 3 months.",
+   "Stage CKD using both eGFR and urine ACR; eGFR alone misses albuminuric disease.",
+   "During acute illness or rapidly changing creatinine, calculated eGFR is less reliable and repeat testing may be needed the same day.",
+   "Confirm albuminuria after transient causes such as infection have resolved; do not delay urgent assessment of active urine sediment.",
+   "Avoid combining an ACE inhibitor with an ARB; review creatinine and potassium after starting or titrating either.",
+   "Anaemia in a person with CKD still warrants assessment for iron deficiency, blood loss and other causes.",
+   "Pregnancy requires pregnancy-specific kidney assessment; ACE inhibitors and ARBs must not be used."
+  ]
+ }
 }

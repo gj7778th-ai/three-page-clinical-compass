@@ -284,6 +284,18 @@
   {
    "group": "Pregnancy",
    "advice": "Discuss options, benefits, harms and uncertainty without assumptions; use an interpreter or support person chosen by the patient."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Communicate with parents or caregivers, attend to the infant’s non-verbal cues and explain findings and plans in plain language. Consider safeguarding concerns and seek an interpreter when needed."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Discuss access to telehealth, local services and travel, including privacy and connectivity constraints. Agree on a practical follow-up and escalation plan."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask about the patient’s name and pronouns and avoid assumptions about identity, partners or anatomy. Explain confidentiality and ask permission before sharing sensitive information."
   }
  ],
  "patientEducation": [
@@ -530,6 +542,340 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Delirium, Dementia, Hearing impairment mistaken for cognitive impairment",
+   "clue": "Establish baseline cognition, hearing and onset; acute fluctuating inattention needs same-day assessment.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What were you hoping we could address today?",
+    "answers": [
+     {
+      "answer": "My main concern is different from what we have discussed.",
+      "pointsTo": "Mismatched expectations or agenda",
+      "why": "The patient and clinician may have different priorities."
+     }
+    ]
+   },
+   {
+    "q": "What language or communication method works best for you?",
+    "answers": [
+     {
+      "answer": "I would prefer another language or an interpreter.",
+      "pointsTo": "Language discordance",
+      "why": "Information may not be accessible in the language used."
+     }
+    ]
+   },
+   {
+    "q": "What have you understood so far?",
+    "answers": [
+     {
+      "answer": "There was too much information or unfamiliar terminology.",
+      "pointsTo": "Information overload",
+      "why": "The explanation may need to be simplified and paced."
+     }
+    ]
+   },
+   {
+    "q": "Did the difficulty communicating start suddenly?",
+    "answers": [
+     {
+      "answer": "Yes, speech or understanding changed suddenly.",
+      "pointsTo": "Acute stroke",
+      "why": "Sudden aphasia can be a time-critical neurological emergency."
+     },
+     {
+      "answer": "Confusion and attention have fluctuated over hours or days.",
+      "pointsTo": "Delirium",
+      "why": "An acute fluctuating change in attention suggests delirium."
+     }
+    ]
+   },
+   {
+    "q": "Is anyone making it difficult for you to speak freely or make your own decisions?",
+    "answers": [
+     {
+      "answer": "Yes, I am afraid of what someone will do.",
+      "pointsTo": "Coercion or family violence",
+      "why": "Fear or control may prevent safe, autonomous discussion."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "No routine investigations for a communication barrier",
+    "why": "A communication difficulty alone does not indicate a blood test or scan.",
+    "positive": "Not applicable; identify the barrier through supported conversation.",
+    "changes": "Provide the requested communication support and reassess understanding."
+   },
+   {
+    "test": "Decision-specific capacity assessment",
+    "why": "Use when capacity is reasonably in doubt despite appropriate supports.",
+    "positive": "The person cannot understand, retain, use or weigh relevant information or communicate a choice despite feasible support.",
+    "changes": "Document the assessment and seek senior and jurisdiction-specific substitute-decision-making advice."
+   },
+   {
+    "test": "Hearing assessment",
+    "why": "Persistent difficulty hearing may be mistaken for poor comprehension.",
+    "positive": "Hearing loss demonstrated on appropriate audiological testing.",
+    "changes": "Adapt communication and arrange audiology management."
+   },
+   {
+    "test": "Acute delirium assessment and targeted investigations",
+    "why": "Acute fluctuating inattention requires assessment for reversible causes.",
+    "positive": "Acute change with inattention and a fluctuating course; targeted tests may identify a precipitant.",
+    "changes": "Arrange urgent assessment and treat the identified cause."
+   },
+   {
+    "test": "Urgent brain imaging for suspected stroke",
+    "why": "Sudden focal speech or comprehension change may be stroke.",
+    "positive": "CT may show haemorrhage or ischaemic change; early ischaemic stroke can have a normal CT.",
+    "changes": "Emergency stroke assessment and imaging guide time-critical treatment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Mismatched expectations or agenda",
+    "features": "The patient's main concern or desired outcome differs from the proposed agenda.",
+    "discriminator": "Ask what matters most and what they hoped to achieve today.",
+    "tests": "Clinical assessment – no routine investigations required.",
+    "expected": "Different priorities become apparent when each agenda is stated.",
+    "management": "Acknowledge the difference and negotiate a shared agenda.",
+    "disposition": "Address the priority today where safe; arrange GP review for outstanding issues."
+   },
+   {
+    "tier": "common",
+    "condition": "Information overload or unfamiliar terminology",
+    "features": "Difficulty explaining key information after a long or jargon-heavy discussion.",
+    "discriminator": "Understanding improves when information is rephrased in small chunks.",
+    "tests": "Clinical assessment – no routine investigations required.",
+    "expected": "Teach-back identifies an explanation gap; it is not a test of the patient.",
+    "management": "Use plain language, pause for questions and repeat teach-back.",
+    "disposition": "Clarify the plan before leaving; review unresolved questions at a planned GP follow-up."
+   },
+   {
+    "tier": "common",
+    "condition": "Language discordance",
+    "features": "The patient prefers a language or communication method not shared by the clinician.",
+    "discriminator": "Ask the patient's preferred language and whether an interpreter would help.",
+    "tests": "Clinical assessment – no routine investigations required.",
+    "expected": "The patient identifies a preferred language or interpreter need.",
+    "management": "Arrange an accredited interpreter; speak directly to the patient and check understanding.",
+    "disposition": "Arrange interpreter-supported review before a complex decision where feasible; do not delay emergency care."
+   },
+   {
+    "tier": "common",
+    "condition": "Distress associated with bad news or uncertainty",
+    "features": "Fear, grief or anger emerges in relation to the information or its implications.",
+    "discriminator": "Ask what is most upsetting and allow space for the response.",
+    "tests": "Clinical assessment – no routine investigations required.",
+    "expected": "The patient identifies an emotional response or concern.",
+    "management": "Acknowledge emotion, use silence and give clear information in small chunks.",
+    "disposition": "Arrange GP follow-up within a few days after significant bad news, or sooner according to need."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Dementia",
+    "features": "Progressive cognitive decline affecting daily function, rather than an isolated communication mismatch.",
+    "discriminator": "Ask about change over time and function, with collateral history and consent where possible.",
+    "tests": "Cognitive assessment with appropriate language, hearing and other supports; investigate reversible contributors as indicated.",
+    "expected": "Persistent cognitive impairment with functional decline; a test score alone does not establish capacity.",
+    "management": "Support communication and decision-making; assess and manage contributing conditions.",
+    "disposition": "Arrange GP review for assessment and follow-up; refer to a relevant specialist if diagnosis or management is uncertain."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Aphasia",
+    "features": "Difficulty producing or understanding language despite adequate hearing or interpretation support.",
+    "discriminator": "Explore whether the difficulty involves speech production, comprehension, reading or writing and whether onset was sudden.",
+    "tests": "Speech and language assessment; neurological assessment and imaging guided by onset and suspected cause.",
+    "expected": "An acquired language deficit is identified on assessment.",
+    "management": "Use supported communication and refer to speech pathology; investigate the cause.",
+    "disposition": "Call 000 for sudden new aphasia; otherwise arrange timely GP and speech pathology assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Complex dispute about substitute decision-making",
+    "features": "Unresolved disagreement about a decision-maker's authority or an advance care directive.",
+    "discriminator": "Clarify the specific decision, the patient's wishes and the relevant documents and jurisdiction.",
+    "tests": "Decision-specific capacity assessment when reasonably indicated; review relevant legal documents.",
+    "expected": "Assessment may show absent capacity for the decision, or documents may reveal disputed authority.",
+    "management": "Support the patient to participate; seek senior, ethics or legal advice under applicable law.",
+    "disposition": "Escalate urgently if a time-critical decision is affected; otherwise arrange prompt GP and appropriate legal or specialist follow-up."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Delirium",
+    "features": "Acute or fluctuating change in attention and awareness, often with altered thinking.",
+    "discriminator": "Establish the baseline and onset with the patient and an informant where possible.",
+    "tests": "Clinical delirium assessment and targeted investigations for the suspected cause.",
+    "expected": "Acute fluctuating inattention; tests may reveal a precipitating illness or other contributor.",
+    "management": "Maintain safety and urgently assess and treat the underlying cause; support orientation and communication.",
+    "disposition": "Same-day emergency assessment; call 000 if severely unwell or unsafe to transport."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute stroke",
+    "features": "Sudden speech or comprehension difficulty, potentially with facial weakness or arm weakness.",
+    "discriminator": "Determine when the person was last known well and assess for other sudden focal neurological deficits.",
+    "tests": "Urgent stroke assessment and brain imaging in hospital.",
+    "expected": "A focal neurological deficit; imaging may show haemorrhage or ischaemia but can initially be normal in ischaemic stroke.",
+    "management": "Call 000 and provide the last-known-well time; do not delay transfer for routine GP investigations.",
+    "disposition": "Immediate ambulance transfer to ED, even if symptoms resolve."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Coercion or family violence",
+    "features": "Fear of a companion, restricted opportunity to speak or concern about consequences of disclosure.",
+    "discriminator": "Offer a private conversation and an independent interpreter; ask about immediate safety.",
+    "tests": "Clinical assessment – no routine investigations required.",
+    "expected": "Disclosure or observations suggest control, threats or lack of safety.",
+    "management": "Respond without judgement, assess immediate safety, discuss safe contact and explain confidentiality limits.",
+    "disposition": "Call 000 for immediate danger; otherwise offer prompt family violence or social work support with consent, subject to applicable reporting obligations."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Apparent non-adherence due to access or preference",
+    "features": "The agreed treatment has not been used as expected because of cost, adverse effects, access or a different preference.",
+    "discriminator": "Ask non-judgementally what made the plan difficult or unsuitable.",
+    "tests": "Clinical assessment – no routine investigations required.",
+    "expected": "A practical barrier, unwanted effect or preference is identified.",
+    "management": "Agree on a feasible alternative that respects the patient's priorities.",
+    "disposition": "Arrange GP review at an interval appropriate to the underlying treatment and risk."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hearing impairment mistaken for cognitive impairment",
+    "features": "Apparent misunderstanding improves when the patient can hear or use a preferred communication aid.",
+    "discriminator": "Ask about hearing and optimise hearing aids, positioning and background noise.",
+    "tests": "Audiological assessment when indicated.",
+    "expected": "Hearing loss on testing or improved communication with suitable support.",
+    "management": "Address the patient directly, reduce background noise and use preferred hearing supports.",
+    "disposition": "Arrange GP review and audiology referral for persistent hearing difficulty."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for sudden new speech difficulty or other stroke symptoms, even if they resolve.",
+    "Call 000 for an immediate suicide attempt, imminent serious violence or another life-threatening emergency; move to safety if threatened."
+   ],
+   "amber": [
+    "Arrange same-day emergency assessment for acute fluctuating confusion or inattention.",
+    "Contact the practice within 24 hours if the agreed plan cannot be understood or carried out, an essential interpreter is unavailable, or a promised urgent result has not arrived.",
+    "Seek prompt help if coercion or family violence is suspected; discuss a safe way to contact the patient."
+   ],
+   "green": [
+    "Agree who will communicate results, how and by when; contact the practice if results have not arrived by the agreed date.",
+    "Arrange follow-up after significant bad news within a few days or sooner according to urgency and preference."
+   ]
+  },
+  "pearls": [
+   "Teach-back checks the clarity of the explanation, not the patient's intelligence or global capacity.",
+   "Presume capacity, provide decision-making supports and assess capacity for the specific decision only when reasonably in doubt.",
+   "Use an accredited interpreter for complex or sensitive discussions; do not rely on a child or a potentially controlling companion.",
+   "After serious news, respond to emotion before moving to options and next steps."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Delirium, Dementia, Hearing impairment mistaken for cognitive impairment",
+    "clue": "Establish baseline cognition, hearing and onset; acute fluctuating inattention needs same-day assessment."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Agenda",
+    "q": "What would you most like us to address today, and what were you hoping would happen?",
+    "why": "Identifies priorities and mismatched expectations."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did the difficulty communicating or understanding begin, and has it been sudden, gradual or fluctuating?",
+    "why": "Distinguishes a possible acute neurological change or delirium from a longstanding barrier."
+   },
+   {
+    "area": "Character",
+    "q": "Is the main difficulty hearing, finding words, understanding, reading, remembering or expressing a choice?",
+    "why": "Directs communication support and assessment."
+   },
+   {
+    "area": "Triggers and supports",
+    "q": "What makes communication easier or harder, such as noise, fatigue, an interpreter or a hearing aid?",
+    "why": "Identifies practical adjustments."
+   },
+   {
+    "area": "Perception",
+    "q": "What have you already been told, and what is your understanding of the situation?",
+    "why": "Establishes the starting point for explanation."
+   },
+   {
+    "area": "Information preferences",
+    "q": "How much detail would you like today, and would written, visual or audio information help?",
+    "why": "Matches the pace and format to the patient's preference."
+   },
+   {
+    "area": "Language and access",
+    "q": "Which language or communication method do you prefer, and would you like an accredited interpreter or other aid?",
+    "why": "Identifies access needs without assumptions."
+   },
+   {
+    "area": "Emotion",
+    "q": "What is most worrying or upsetting you about what has happened?",
+    "why": "Invites the patient's concerns and emotional response."
+   },
+   {
+    "area": "Associated neurological change",
+    "q": "Have you noticed new facial weakness, arm weakness, difficulty speaking or another sudden change?",
+    "why": "Identifies possible stroke requiring emergency action."
+   },
+   {
+    "area": "Attention and baseline",
+    "q": "Have you or someone close to you noticed new confusion, difficulty paying attention or changes that come and go?",
+    "why": "Identifies possible delirium and the need for urgent assessment."
+   },
+   {
+    "area": "Privacy and safety",
+    "q": "Can we speak privately? Is anyone making it hard for you to speak freely or make your own decisions?",
+    "why": "Provides an opportunity to identify coercion or family violence."
+   },
+   {
+    "area": "Immediate risk",
+    "q": "When distress is severe: have you had thoughts of harming yourself or someone else, and is there an immediate plan or access to means?",
+    "why": "Assesses immediate safety when indicated."
+   },
+   {
+    "area": "Impact and access",
+    "q": "How is this affecting daily life or your ability to use the plan, including costs, transport and other responsibilities?",
+    "why": "Identifies functional and practical barriers."
+   },
+   {
+    "area": "Support and consent",
+    "q": "Who, if anyone, would you like involved in discussions or decisions, and what may we share with them?",
+    "why": "Supports patient choice and confidentiality."
+   },
+   {
+    "area": "Medicines and substances",
+    "q": "With your permission, what medicines, supplements, alcohol or other drugs are you using, and have any recently changed?",
+    "why": "May identify contributors to confusion or barriers to the plan."
+   },
+   {
+    "area": "Closing and follow-up",
+    "q": "What questions remain, and can you tell me the agreed plan and how you will get the results in your own words?",
+    "why": "Uses teach-back to check the explanation and result-follow-up plan."
+   }
+  ]
+ }
 }

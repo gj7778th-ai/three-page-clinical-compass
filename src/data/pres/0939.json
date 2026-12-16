@@ -351,6 +351,38 @@
   {
    "group": "Pregnancy",
    "advice": "Unknown teratogenicity; high risk of placental abruption with synthetic stimulants. Urgent OBGYN referral."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Ask sensitively about possible exposure during pregnancy, breastfeeding or through accidental ingestion. An unwell infant or suspected ingestion needs urgent assessment; call the Poisons Information Centre on 13 11 26."
+  },
+  {
+   "group": "Children",
+   "advice": "Consider accidental ingestion as well as intentional use, and assess for agitation, altered consciousness, seizures or abnormal temperature. For suspected ingestion, call the Poisons Information Centre on 13 11 26; call 000 for severe symptoms."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Review prescribed and non-prescribed medicines, cardiovascular disease and cognition, as interactions and comorbidities may increase harm. Acute confusion or chest pain warrants urgent assessment."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe, non-judgemental care and, with the person's consent, connection to an Aboriginal Community Controlled Health Service or Aboriginal health worker. Ask about preferred family or community involvement rather than making assumptions."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and explain confidentiality before discussing drug use; avoid relying on family members to interpret. Ask about unfamiliar product names and possible barriers to accessing care."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Discuss local alcohol and other drug services, telehealth and transport options for follow-up. Have a plan for emergency transfer if severe toxicity occurs, as retrieval may take time."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and allow extra time or communication supports when discussing substances and consent. Assess decision-making capacity for the specific decision, involving a support person with the patient's agreement where possible."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive, non-judgemental language and ask about the context of use without assuming it relates to identity or sex. If substances are used during sex, offer relevant sexual health assessment and harm-reduction support."
   }
  ],
  "patientEducation": [
@@ -617,5 +649,377 @@
    "ask": "\"Do you ever share needles, spoons, or water with anyone else?\"",
    "reason": "Assesses immediate risk of BBV transmission and need for PEP/PrEP."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Synthetic cannabinoid intoxication, Opioid overdose",
+   "clue": "Consider accidental ingestion; call the Poisons Information Centre promptly and 000 for severe symptoms.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Synthetic cathinone intoxication",
+   "clue": "Abdominal pain, bleeding, severe hypertension or reduced fetal movements requires urgent obstetric assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Injecting drug use",
+   "ddx": "Meningitis or encephalitis, Opioid overdose",
+   "clue": "Ask about shared equipment and possible opioid exposure; offer blood-borne virus testing and sterile equipment.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Are you very hot, confused, having chest pain, fitting or difficult to wake?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Acute toxicity",
+      "why": "Immediate ABCDE assessment and ambulance transfer are needed."
+     }
+    ]
+   },
+   {
+    "q": "Do you have muscle jerking or stiffness after a serotonergic medicine or stimulant?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Serotonin syndrome",
+      "why": "Clonus and hyperreflexia are important clues; urgent assessment is needed."
+     }
+    ]
+   },
+   {
+    "q": "Do hallucinations or suspicious thoughts continue when you are not using?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Primary psychotic disorder",
+      "why": "Symptoms independent of substance exposure warrant mental health assessment."
+     }
+    ]
+   },
+   {
+    "q": "What happens when you stop or reduce your use?",
+    "answers": [
+     {
+      "answer": "Sweating, insomnia or agitation",
+      "pointsTo": "Synthetic cannabinoid withdrawal",
+      "why": "Withdrawal is possible after regular use, although symptoms are not specific."
+     },
+     {
+      "answer": "Tremor, hallucinations or seizures after reducing alcohol",
+      "pointsTo": "Alcohol withdrawal",
+      "why": "Severe withdrawal can progress to delirium and requires emergency care."
+     }
+    ]
+   },
+   {
+    "q": "Have you taken opioids or a product that might contain them?",
+    "answers": [
+     {
+      "answer": "Yes, and I am unusually sleepy or breathing slowly",
+      "pointsTo": "Opioid overdose",
+      "why": "Give naloxone if available, support breathing and call 000."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Point-of-care glucose",
+    "why": "Rapidly assess altered consciousness.",
+    "positive": "Low glucose supports hypoglycaemia as a cause or contributor.",
+    "changes": "Treat hypoglycaemia promptly; do not assume intoxication."
+   },
+   {
+    "test": "ECG",
+    "why": "Assess chest pain, palpitations or significant stimulant toxicity.",
+    "positive": "Ischaemic ST changes, arrhythmia or prolonged QTc.",
+    "changes": "Urgent ED assessment and cardiac monitoring when abnormal or clinically indicated."
+   },
+   {
+    "test": "Creatine kinase, electrolytes and creatinine",
+    "why": "Assess suspected rhabdomyolysis after prolonged agitation, hyperthermia or seizures.",
+    "positive": "Raised creatine kinase, hyperkalaemia or rising creatinine.",
+    "changes": "ED management with fluids and monitoring for kidney injury and arrhythmia."
+   },
+   {
+    "test": "Urine drug screen",
+    "why": "May identify some conventional drugs when the result will inform care and consent is obtained.",
+    "positive": "Detection of an included drug class; a negative result does not exclude NPS exposure.",
+    "changes": "Interpret with timing and assay limitations; manage the clinical toxidrome rather than the screen."
+   },
+   {
+    "test": "HIV, hepatitis B and hepatitis C testing",
+    "why": "Offer after injecting exposure, with consent.",
+    "positive": "Reactive screening test or detectable viral RNA as appropriate.",
+    "changes": "Arrange confirmatory testing, treatment and prevention; offer hepatitis B vaccination if non-immune."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Investigate persistent tremor, tachycardia or weight loss outside intoxication.",
+    "positive": "Suppressed TSH with elevated free T4 supports overt thyrotoxicosis.",
+    "changes": "Arrange assessment and treatment of thyrotoxicosis."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Synthetic cannabinoid intoxication",
+    "features": "Recent use of a product sold as a synthetic cannabinoid followed by agitation, vomiting, sedation or seizures.",
+    "discriminator": "Effects may be more severe or unpredictable than expected from cannabis; product labels do not reliably identify contents.",
+    "tests": "Clinical assessment; ECG and renal function if significantly unwell.",
+    "expected": "Possible tachycardia, ECG abnormalities or elevated creatinine; a routine urine screen may be negative.",
+    "management": "Low-stimulus environment and supportive care; contact the Poisons Information Centre on 13 11 26.",
+    "disposition": "ED for seizures, marked agitation, abnormal observations or reduced consciousness; otherwise GP review within 48–72 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Synthetic cathinone intoxication",
+    "features": "Recent use followed by agitation, sweating, dilated pupils and tachycardia.",
+    "discriminator": "A sympathomimetic pattern with hyperthermia or chest pain suggests serious stimulant toxicity.",
+    "tests": "Temperature, ECG, electrolytes, creatinine and creatine kinase when symptomatic.",
+    "expected": "Possible sinus tachycardia, ischaemic changes or elevated creatine kinase.",
+    "management": "Reduce stimulation, initiate cooling if hyperthermic and seek toxicology advice.",
+    "disposition": "Call 000 for hyperthermia, chest pain, severe agitation or seizures; stable patients need early GP review."
+   },
+   {
+    "tier": "common",
+    "condition": "Synthetic cannabinoid withdrawal",
+    "features": "Insomnia, irritability, sweating, nausea and anxiety after reducing regular use.",
+    "discriminator": "Symptoms begin after reduction or cessation rather than immediately after dosing.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A compatible history of regular use and symptoms after cessation.",
+    "management": "Support hydration and sleep, assess other substance withdrawal and arrange individualised withdrawal support.",
+    "disposition": "GP review within 48–72 hours if stable; same-day drug and alcohol advice for complex withdrawal; ED for severe symptoms."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Primary psychotic disorder",
+    "features": "Persistent delusions, hallucinations or functional decline outside periods of intoxication or withdrawal.",
+    "discriminator": "Psychotic symptoms precede substance use or persist during sustained abstinence.",
+    "tests": "Mental state examination and assessment of substance timing.",
+    "expected": "Psychotic symptoms not fully explained by intoxication or withdrawal.",
+    "management": "Assess suicide risk, vulnerability and capacity; arrange psychiatric assessment rather than assuming all symptoms are drug-induced.",
+    "disposition": "Same-day emergency mental health assessment or ED if unsafe or acutely psychotic; otherwise prompt psychiatry referral."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Alcohol withdrawal with delirium",
+    "features": "Agitation, confusion, tremor and autonomic overactivity after reducing heavy regular alcohol use.",
+    "discriminator": "Fluctuating attention and disorientation distinguish delirium from uncomplicated anxiety.",
+    "tests": "Clinical assessment, glucose, electrolytes and liver function.",
+    "expected": "Delirium with possible electrolyte abnormalities.",
+    "management": "Urgent monitored withdrawal treatment with benzodiazepines and thiamine under an appropriate protocol.",
+    "disposition": "Call 000 or transfer immediately to ED."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Opioid overdose",
+    "features": "Reduced consciousness and slow or absent breathing after known or possible opioid exposure.",
+    "discriminator": "Respiratory depression with pinpoint pupils is suggestive, although pupils are not always pinpoint.",
+    "tests": "Clinical diagnosis – no routine investigations required before treatment.",
+    "expected": "Reduced respiratory rate or inadequate breathing.",
+    "management": "Call 000, support breathing and give naloxone 1.8 mg intranasally; repeat after 2–3 minutes if not responding, using a new device.",
+    "disposition": "Ambulance to ED even if naloxone initially works, because sedation can recur."
+   },
+   {
+    "tier": "rare",
+    "condition": "Autoimmune encephalitis",
+    "features": "Subacute behavioural change or psychosis with seizures, memory impairment or abnormal movements.",
+    "discriminator": "Progressive neurological features or dyskinesia are not readily explained by substance timing alone.",
+    "tests": "Hospital neurological assessment, MRI, EEG and cerebrospinal fluid testing.",
+    "expected": "Possible inflammatory CSF, EEG abnormalities or disease-associated antibodies; initial tests can be normal.",
+    "management": "Urgent specialist assessment; immunotherapy is directed by the treating neurology team after assessment for infection.",
+    "disposition": "Immediate ED referral for acute encephalopathy or seizures."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Serotonin syndrome",
+    "features": "Agitation, sweating, tremor and diarrhoea after serotonergic drug exposure.",
+    "discriminator": "Clonus and hyperreflexia, especially with fever, strongly suggest serotonin toxicity.",
+    "tests": "Clinical neuromuscular examination; creatine kinase, electrolytes and creatinine if moderate or severe.",
+    "expected": "Clonus and hyperreflexia; possible elevated creatine kinase or kidney injury.",
+    "management": "Stop serotonergic agents, provide supportive care and cooling if hyperthermic; contact the Poisons Information Centre.",
+    "disposition": "Immediate ED transfer for clonus, rigidity, fever or altered mental state; call 000 if severely unwell."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Rhabdomyolysis",
+    "features": "Muscle pain, weakness or dark urine after prolonged agitation, hyperthermia or seizures.",
+    "discriminator": "Muscle injury with markedly elevated creatine kinase can cause acute kidney injury.",
+    "tests": "Creatine kinase, electrolytes, creatinine and urinalysis.",
+    "expected": "Elevated creatine kinase; urine dipstick may be positive for blood with few red cells on microscopy.",
+    "management": "Prompt monitored fluid treatment and correction of complications in hospital.",
+    "disposition": "Urgent ED referral for suspected rhabdomyolysis."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Meningitis or encephalitis",
+    "features": "Fever, headache and altered mental state, sometimes with neck stiffness or seizures.",
+    "discriminator": "Fever and persistent or progressive confusion should not be attributed to drug use without assessment.",
+    "tests": "Hospital blood cultures, brain imaging when indicated and lumbar puncture when safe.",
+    "expected": "CSF may show elevated white cells or a pathogen on testing.",
+    "management": "Urgent hospital assessment and empiric antimicrobial treatment when indicated; do not delay transfer for investigations.",
+    "disposition": "Call 000 for suspected acute CNS infection with altered consciousness or seizures."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Anxiety or panic disorder",
+    "features": "Episodes of fear with palpitations, breathlessness and trembling.",
+    "discriminator": "Recurrent episodes outside intoxication or withdrawal, with rapid escalation of fear and symptoms.",
+    "tests": "Clinical diagnosis – no routine investigations required when assessment supports panic and no concerning features are present.",
+    "expected": "Recurrent panic symptoms with a compatible clinical history.",
+    "management": "Explain panic symptoms, offer psychological therapy and address substance triggers.",
+    "disposition": "GP review within 1–2 weeks; urgent assessment for suicidality or concerning physical symptoms."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Thyrotoxicosis",
+    "features": "Persistent tachycardia, tremor, heat intolerance and weight loss.",
+    "discriminator": "Symptoms persist independently of drug use; goitre may be present.",
+    "tests": "TSH and free T4.",
+    "expected": "Suppressed TSH with elevated free T4 in overt thyrotoxicosis.",
+    "management": "Assess cause and severity and arrange treatment with specialist input as appropriate.",
+    "disposition": "Prompt GP review of results and endocrinology referral; ED for severe systemic illness or arrhythmia."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Naloxone",
+    "dose": "1.8 mg; repeat after 2–3 minutes if needed using a new device",
+    "route": "Intranasal",
+    "frequency": "As needed for suspected opioid overdose while awaiting ambulance",
+    "duration": "Until help arrives or breathing improves",
+    "adverse": "May precipitate acute opioid withdrawal.",
+    "contraindications": "No contraindication should delay use in suspected opioid overdose.",
+    "monitoring": "Breathing and consciousness; sedation can recur after initial response.",
+    "source": "Australian Government Department of Health, Take Home Naloxone program"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for chest pain, seizures, severe agitation, dangerous overheating, collapse, slow breathing or difficulty waking.",
+    "Call 000 for sudden severe headache, new weakness, severe confusion or fever with altered consciousness.",
+    "For suspected opioid overdose, give naloxone if available, support breathing and follow ambulance instructions."
+   ],
+   "amber": [
+    "Seek same-day medical advice for worsening withdrawal, persistent palpitations, dark urine, muscle pain or new hallucinations.",
+    "Call the Poisons Information Centre on 13 11 26 for advice about an unknown product or exposure."
+   ],
+   "green": [
+    "If stable, arrange GP and alcohol and other drug follow-up; review community withdrawal within 48–72 hours.",
+    "Avoid mixing substances, do not use alone, and use sterile injecting equipment if injecting.",
+    "A negative routine drug screen does not prove a product was safe or did not contain an NPS."
+   ]
+  },
+  "pearls": [
+   "Treat the clinical toxidrome and complications, not the product name: contents and potency vary.",
+   "Standard urine screens often miss NPS; a negative screen does not establish NPS use or exclude other drugs.",
+   "Extreme agitation with hyperthermia is an emergency; avoid relying on the contested label 'excited delirium' as a diagnosis.",
+   "Consider conventional stimulant intoxication, benzodiazepine misuse, mania, phaeochromocytoma and other causes of acute encephalopathy when the history or examination suggests them.",
+   "Modified alcohol or opioid withdrawal scores are not validated severity tools for all NPS; use observations and clinical assessment.",
+   "Do not prescribe quetiapine routinely for withdrawal-related insomnia; consider misuse and sedation risks.",
+   "Offer take-home naloxone where opioid exposure is possible, including unexpected contamination.",
+   "Explore the person's reasons for use without assuming self-medication is the cause."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Synthetic cannabinoid intoxication, Opioid overdose",
+    "clue": "Consider accidental ingestion; call the Poisons Information Centre promptly and 000 for severe symptoms."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Synthetic cathinone intoxication",
+    "clue": "Abdominal pain, bleeding, severe hypertension or reduced fetal movements requires urgent obstetric assessment."
+   },
+   {
+    "variant": "Injecting drug use",
+    "ddx": "Meningitis or encephalitis, Opioid overdose",
+    "clue": "Ask about shared equipment and possible opioid exposure; offer blood-borne virus testing and sterile equipment."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Product",
+    "q": "What names or descriptions were on the product, and do you have the packaging or a photo?",
+    "why": "Helps toxicology assessment, although labels may be unreliable."
+   },
+   {
+    "area": "Timing",
+    "q": "When did you first use it, when was the last dose, and when did the symptoms start?",
+    "why": "Relates symptoms to intoxication or withdrawal."
+   },
+   {
+    "area": "Amount and pattern",
+    "q": "How much do you take, how often, and have you needed more for the same effect?",
+    "why": "Assesses exposure, tolerance and dependence."
+   },
+   {
+    "area": "Route",
+    "q": "Do you smoke, swallow, snort or inject it, and has the route recently changed?",
+    "why": "Identifies exposure and route-specific harms."
+   },
+   {
+    "area": "Desired and unwanted effects",
+    "q": "What effect are you seeking, and what unpleasant effects occur during or after use?",
+    "why": "Clarifies goals and the likely clinical pattern."
+   },
+   {
+    "area": "Emergency symptoms",
+    "q": "Have you had chest pain, fainting, severe overheating, seizures, severe headache or trouble breathing?",
+    "why": "Identifies complications needing emergency care."
+   },
+   {
+    "area": "Neurological symptoms",
+    "q": "Have you noticed muscle jerking, stiffness, severe weakness, confusion or dark urine?",
+    "why": "Screens for serotonin toxicity, encephalopathy and muscle injury."
+   },
+   {
+    "area": "Mental health",
+    "q": "Have you felt watched, heard voices, had periods needing much less sleep, or had thoughts of harming yourself or others?",
+    "why": "Assesses psychosis, mania and immediate safety."
+   },
+   {
+    "area": "Symptom independence",
+    "q": "Did anxiety, hallucinations or mood changes occur before substance use or continue during abstinence?",
+    "why": "Helps distinguish substance-related symptoms from a primary disorder."
+   },
+   {
+    "area": "Co-ingestants",
+    "q": "What alcohol, other drugs, prescribed medicines or supplements have you taken, including antidepressants or opioids?",
+    "why": "Identifies interactions, mixed toxicity and withdrawal risks."
+   },
+   {
+    "area": "Withdrawal",
+    "q": "What happened during previous attempts to cut down, including tremor, sweating, hallucinations or seizures?",
+    "why": "Helps plan safe withdrawal and identify risk of severe complications."
+   },
+   {
+    "area": "Injecting and sexual exposure",
+    "q": "Have you shared needles, syringes, spoons or water, or had sex while using substances?",
+    "why": "Guides blood-borne virus and sexual health prevention and testing."
+   },
+   {
+    "area": "Impact and support",
+    "q": "How has use affected sleep, work, relationships, money or safety, and who can support you?",
+    "why": "Assesses harms and practical supports."
+   },
+   {
+    "area": "Goals",
+    "q": "What would you like to change, what has helped before, and what might make follow-up difficult?",
+    "why": "Supports a shared, achievable treatment plan."
+   }
+  ]
+ }
 }

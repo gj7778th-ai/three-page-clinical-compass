@@ -1,4 +1,5 @@
-import { presentationChapters, conditions } from "@/lib/chapters";
+import { presentationChapters } from "@/lib/chapters";
+import type { Condition } from "@/lib/conditionCatalog";
 import manifest from "@/data/sheet-manifest.json";
 
 export type CoverageRow = { id: number; label: string; title: string; chapter: string; available: boolean; kind: "presentations" | "conditions" };
@@ -15,8 +16,12 @@ export const atlasCoverage = buildCoverage([
   ...presentationChapters.flatMap((chapter) => chapter.items.map((item) => ({
     id: item.n, label: `P${item.seq}`, title: item.t, chapter: chapter.name, kind: "presentations" as const,
   }))),
-  ...conditions.map((item) => ({ id: item.n, label: `C${item.n}`, title: item.t, chapter: item.sys, kind: "conditions" as const })),
 ], manifest);
+
+/** Condition rows come from the locked catalogue, loaded only for the owner and editors. */
+export function conditionCoverage(conditions: Condition[]): CoverageRow[] {
+  return buildCoverage(conditions.map((item) => ({ id: item.n, label: `C${item.n}`, title: item.t, chapter: item.sys, kind: "conditions" as const })), manifest);
+}
 
 export function filterCoverage(rows: CoverageRow[], query: string, chapter: string, status: string) {
   const term = query.trim().toLocaleLowerCase("en-AU");

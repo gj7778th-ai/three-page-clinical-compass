@@ -413,6 +413,26 @@
   {
    "group": "Adoption, donor conception, or limited family information",
    "advice": "Explain that risk assessment may be incomplete without biological family history. Document uncertainty and consider specialist genetics input if phenotype suggests a hereditary disorder."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Refer promptly to clinical genetics if a familial condition may affect health in infancy or childhood. Testing generally requires parental consent; predictive testing for adult-onset conditions is usually deferred unless there is a childhood medical benefit."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Consider referral regardless of age when the family pattern suggests an inherited condition, as results may guide the patient's care and relatives' risk assessment. Where possible, testing an affected relative first may be more informative."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Offer telehealth genetic counselling where available and help arrange local sample collection if testing is recommended. Discuss travel, costs and how results and follow-up will be communicated."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and communication supports, and involve a trusted support person if the patient wishes. Do not assume impaired decision-making capacity; use supported decision-making and follow applicable consent requirements."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and ask about biological relatives without assuming family structure, gender or reproductive plans. Discuss relevant reproductive options and privacy when sharing genetic information with relatives."
   }
  ],
  "patientEducation": [
@@ -807,5 +827,363 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant or child",
+   "ddx": "Autosomal recessive carrier state with affected siblings, Unrecognised chromosomal rearrangement or copy number variant, Imprinting disorder or uniparental disomy",
+   "clue": "Developmental regression, congenital anomalies or an affected sibling prompt paediatric assessment and expedited genetics input.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy or preconception",
+   "ddx": "Autosomal recessive carrier state with affected siblings, Unrecognised chromosomal rearrangement or copy number variant",
+   "clue": "Obtain the familial report and arrange timely reproductive genetics counselling; partner testing may be relevant.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Specific ancestry with a known familial founder variant",
+   "ddx": "Autosomal recessive carrier state with affected siblings, Hereditary cancer syndrome",
+   "clue": "Ask about biological ancestry and the exact familial report; do not infer a diagnosis from ethnicity alone.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which relatives are affected, what were their diagnoses and ages at onset, and are reports available?",
+    "answers": [
+     {
+      "answer": "Similar confirmed diagnoses across successive generations",
+      "pointsTo": "Autosomal dominant single-gene disorder with variable penetrance",
+      "why": "Vertical transmission supports, but does not prove, dominant inheritance."
+     },
+     {
+      "answer": "Affected siblings with unaffected parents",
+      "pointsTo": "Autosomal recessive carrier state with affected siblings",
+      "why": "Both parents may be carriers."
+     }
+    ]
+   },
+   {
+    "q": "Has a relative had genetic testing, and can they share the report?",
+    "answers": [
+     {
+      "answer": "A familial pathogenic variant is documented",
+      "pointsTo": "Targeted cascade testing",
+      "why": "The exact variant identifies the appropriate predictive test."
+     },
+     {
+      "answer": "No familial variant is known",
+      "pointsTo": "Testing an affected relative first",
+      "why": "An unaffected person's negative result may be uninformative."
+     }
+    ]
+   },
+   {
+    "q": "Has anyone had sudden unexplained death, exertional fainting or a diagnosed aortic aneurysm?",
+    "answers": [
+     {
+      "answer": "Sudden death or exertional syncope",
+      "pointsTo": "Inherited arrhythmia or cardiomyopathy",
+      "why": "Cardiac assessment may be time-critical."
+     },
+     {
+      "answer": "Aortic aneurysm or dissection",
+      "pointsTo": "Aortic syndrome",
+      "why": "At-risk relatives may need aortic imaging."
+     }
+    ]
+   },
+   {
+    "q": "Are you pregnant or considering a pregnancy, and is a familial diagnosis known?",
+    "answers": [
+     {
+      "answer": "Currently pregnant with a known severe familial disorder",
+      "pointsTo": "Reproductive genetic counselling",
+      "why": "Testing options depend on the diagnosis and pregnancy timing."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Three-generation pedigree and confirmation of diagnoses",
+    "why": "Assess biological relationships, age at onset and whether the same condition truly recurs.",
+    "positive": "A verified pattern of related diagnoses or an existing familial pathogenic variant.",
+    "changes": "Guides referral urgency, affected-relative testing and interim surveillance; it does not establish inheritance by itself."
+   },
+   {
+    "test": "Genetic testing of an affected relative",
+    "why": "Usually the most informative first genetic test when the familial cause is unknown.",
+    "positive": "A pathogenic or likely pathogenic variant consistent with the phenotype.",
+    "changes": "May enable targeted testing of relatives; an uninformative result does not exclude inherited risk."
+   },
+   {
+    "test": "Targeted familial variant test",
+    "why": "Assess an at-risk person when the familial pathogenic variant is documented.",
+    "positive": "The specified familial pathogenic or likely pathogenic variant is detected.",
+    "changes": "Enables syndrome-specific surveillance and cascade counselling; interpretation depends on the inheritance pattern."
+   },
+   {
+    "test": "ECG",
+    "why": "Evaluate a concerning family history of sudden death or inherited arrhythmia.",
+    "positive": "A disease-consistent abnormality such as prolonged QT.",
+    "changes": "Abnormal results prompt cardiology assessment; a normal ECG does not exclude inherited cardiac disease."
+   },
+   {
+    "test": "Echocardiography",
+    "why": "Assess an at-risk relative when familial cardiomyopathy or thoracic aortic disease is suspected.",
+    "positive": "Disease-consistent ventricular abnormality or aortic dilatation.",
+    "changes": "Guides cardiology referral and surveillance; a normal study does not eliminate future risk."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Autosomal dominant single-gene disorder with variable penetrance",
+    "features": "A related phenotype in successive generations; severity or age at onset may vary.",
+    "discriminator": "Male-to-male transmission, when present, supports autosomal rather than X-linked inheritance.",
+    "tests": "Confirm the affected relative's diagnosis and offer phenotype-directed genetic testing through genetics.",
+    "expected": "A heterozygous pathogenic variant consistent with the family phenotype.",
+    "management": "Provide condition-specific surveillance once the diagnosis is established; offer counselling about predictive and cascade testing.",
+    "disposition": "Refer routinely to clinical genetics; GP review within 4–6 weeks to check referral and interim surveillance."
+   },
+   {
+    "tier": "common",
+    "condition": "Autosomal recessive carrier state with affected siblings",
+    "features": "Affected siblings may have unaffected parents; consanguinity can increase the likelihood.",
+    "discriminator": "A confirmed affected individual may have two disease-causing variants in the same gene.",
+    "tests": "Test an affected relative first; offer targeted parental or partner testing when the familial variants are known.",
+    "expected": "Two disease-causing variants in the affected person; carriers typically have one.",
+    "management": "Explain carrier and reproductive risks after the diagnosis is confirmed; offer reproductive counselling.",
+    "disposition": "Refer to genetics, prioritising current pregnancy; GP review within 4–6 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Mitochondrial inheritance",
+    "features": "Variable combinations of hearing loss, diabetes, muscle weakness or neurological disease in maternal relatives.",
+    "discriminator": "An affected mother may transmit mitochondrial DNA variants to children of either sex; affected fathers do not transmit mitochondrial DNA.",
+    "tests": "Specialist-directed mitochondrial genetic testing in an affected relative, with tissue selection based on phenotype.",
+    "expected": "A pathogenic mitochondrial DNA variant consistent with the phenotype, sometimes at varying proportions between tissues.",
+    "management": "Arrange organ-specific assessment and genetic counselling; discuss variable expression and reproductive options.",
+    "disposition": "Refer to clinical genetics or a mitochondrial disease service; GP review within 4–6 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "X-linked inheritance",
+    "features": "Affected males may be related through unaffected or mildly affected women.",
+    "discriminator": "No father-to-son transmission of an X-linked variant; expression in females can vary.",
+    "tests": "Phenotype-directed testing in an affected relative, then targeted testing of relevant relatives.",
+    "expected": "A pathogenic variant in an X-linked gene that explains the phenotype.",
+    "management": "Arrange disease-specific assessment and carrier or reproductive counselling where appropriate.",
+    "disposition": "Refer to clinical genetics; GP review within 4–6 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Unrecognised chromosomal rearrangement or copy number variant",
+    "features": "Developmental differences, congenital anomalies or recurrent pregnancy loss may occur in a family.",
+    "discriminator": "A balanced parental rearrangement can be associated with unbalanced chromosomal changes in offspring.",
+    "tests": "Genetics-directed chromosomal microarray or karyotype, chosen according to the clinical question.",
+    "expected": "A clinically relevant copy number change on microarray or a rearrangement on karyotype.",
+    "management": "Arrange phenotype-specific care and counselling about recurrence and reproductive options.",
+    "disposition": "Refer to clinical genetics; expedite referral in an ongoing pregnancy or an unwell infant."
+   },
+   {
+    "tier": "rare",
+    "condition": "Imprinting disorder or uniparental disomy",
+    "features": "A characteristic developmental, growth or congenital phenotype may depend on the parent of origin.",
+    "discriminator": "Disease results from abnormal parent-specific gene expression or inheritance of both chromosome copies from one parent.",
+    "tests": "Specialist-directed methylation and, where indicated, uniparental disomy testing.",
+    "expected": "An abnormal parent-specific methylation pattern or demonstrated uniparental inheritance.",
+    "management": "Arrange syndrome-specific developmental and medical care and counselling about recurrence.",
+    "disposition": "Refer to clinical genetics and, for a child, paediatrics; urgency depends on clinical needs."
+   },
+   {
+    "tier": "rare",
+    "condition": "Repeat expansion disorder",
+    "features": "Progressive neurological or muscle disease in relatives, sometimes with earlier onset in later generations.",
+    "discriminator": "Anticipation and a compatible phenotype suggest a repeat expansion.",
+    "tests": "Disease-specific repeat expansion testing in an affected relative after counselling.",
+    "expected": "A pathogenic repeat expansion in the relevant gene.",
+    "management": "Provide condition-specific neurological care; discuss predictive testing and the right not to know.",
+    "disposition": "Refer to neurology and clinical genetics; predictive testing of an asymptomatic person requires pre-test counselling."
+   },
+   {
+    "tier": "rare",
+    "condition": "Mosaicism or mosaic segmental syndrome",
+    "features": "Patchy or segmental skin, growth or tissue changes, sometimes with an apparently unaffected parent.",
+    "discriminator": "A variant may be present in only some tissues and may be missed in blood.",
+    "tests": "Genetics-directed testing of affected tissue and, when appropriate, blood.",
+    "expected": "A pathogenic variant detected in a proportion of cells, potentially only in affected tissue.",
+    "management": "Arrange care for the affected organs and discuss uncertainty in recurrence risk.",
+    "disposition": "Refer to clinical genetics; add the relevant specialty according to organ involvement."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hereditary cancer syndrome",
+    "features": "Early-onset cancer, multiple primary cancers or a characteristic combination of cancers on one side of the family.",
+    "discriminator": "A confirmed ovarian cancer or colorectal and endometrial cancer pattern may identify a syndrome-specific referral pathway.",
+    "tests": "Obtain pathology and genetic reports from an affected relative; family cancer clinic directs tumour or germline testing.",
+    "expected": "A syndrome-consistent tumour finding or germline pathogenic variant.",
+    "management": "Arrange risk-based screening while awaiting specialist advice; confirm the syndrome before recommending syndrome-specific prevention.",
+    "disposition": "Refer to a family cancer clinic; GP review within 2–4 weeks to confirm interim screening and referral."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Inherited arrhythmia or cardiomyopathy",
+    "features": "Sudden unexplained death, exertional syncope, seizures associated with collapse or a known familial cardiac diagnosis.",
+    "discriminator": "A first-degree relative with unexplained sudden death or a documented inherited cardiac disease warrants cardiac assessment.",
+    "tests": "ECG and, as indicated, echocardiography; specialist-directed testing of an affected relative.",
+    "expected": "A disease-consistent ECG or ventricular abnormality, or a familial pathogenic variant.",
+    "management": "Arrange cardiac assessment and advise avoiding strenuous exertion pending urgent assessment if exertional symptoms are present.",
+    "disposition": "Exertional syncope or collapse: emergency assessment; otherwise arrange prompt cardiology review and clinical genetics input."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Aortic syndrome",
+    "features": "Family history of thoracic aortic aneurysm or dissection, sometimes with lens dislocation or connective tissue features.",
+    "discriminator": "A documented thoracic aortic dissection in a close relative is a strong reason for aortic assessment.",
+    "tests": "Echocardiography for aortic root assessment; specialist-directed imaging of the remainder of the aorta as indicated.",
+    "expected": "Aortic root or thoracic aortic dilatation.",
+    "management": "Arrange aortic imaging and specialist surveillance; counsel about condition-specific activity and blood pressure management.",
+    "disposition": "Sudden severe chest or back pain or focal neurological symptoms: call 000. Otherwise arrange prompt cardiology or aortic clinic review."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Familial clustering from shared lifestyle or environment",
+    "features": "The same illness occurs among relatives who share a household, occupation, diet, smoke or other exposure.",
+    "discriminator": "Illness also occurs in unrelated people with the same exposure.",
+    "tests": "Investigate the suspected exposure and affected person's illness according to the specific history.",
+    "expected": "Evidence of the relevant shared exposure or an exposure-related clinical finding.",
+    "management": "Reduce or remove the identified exposure and treat the resulting illness; do not assume shared exposure excludes genetic risk.",
+    "disposition": "GP review within 2–4 weeks; involve occupational or public health services when indicated."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse or exertional syncope, sudden severe chest or back pain, new focal neurological deficit, or severe breathing difficulty.",
+    "Call 000 for tongue swelling, stridor, rapidly progressive weakness or bulbar symptoms."
+   ],
+   "amber": [
+    "Contact the GP promptly for new palpitations, a new familial sudden death, aortic diagnosis or a confirmed pathogenic variant.",
+    "If pregnant or planning pregnancy, contact the GP early so referral and testing can be timed appropriately.",
+    "Contact the GP if the referral has not progressed or if new relevant symptoms develop."
+   ],
+   "green": [
+    "Collect relatives' diagnoses, ages at onset and reports with their permission.",
+    "Keep the planned GP review and update the family history when new information becomes available."
+   ]
+  },
+  "pearls": [
+   "Test an affected relative first whenever feasible; if this is not possible, genetics can discuss the limitations of alternatives.",
+   "A variant of uncertain significance should not be treated as a confirmed familial cause or used alone for predictive testing.",
+   "A negative result is most informative when the family's pathogenic variant is known and the correct targeted test was performed.",
+   "Multifactorial or polygenic predisposition, shared environment and chance clustering can all produce a family history without a single-gene cause.",
+   "A de novo variant can cause a disorder without an affected parent; parental mosaicism can complicate recurrence counselling.",
+   "Discuss privacy, potential implications for relatives and current Australian insurance arrangements before testing; seek current specialist advice rather than assuming rules are unchanged.",
+   "Predictive testing of children for adult-onset conditions is generally deferred unless there is a childhood medical benefit.",
+   "A vague family label may conceal different diagnoses; confirm pathology, imaging or genetic reports before assigning inherited risk."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant or child",
+    "ddx": "Autosomal recessive carrier state with affected siblings, Unrecognised chromosomal rearrangement or copy number variant, Imprinting disorder or uniparental disomy",
+    "clue": "Developmental regression, congenital anomalies or an affected sibling prompt paediatric assessment and expedited genetics input."
+   },
+   {
+    "variant": "Pregnancy or preconception",
+    "ddx": "Autosomal recessive carrier state with affected siblings, Unrecognised chromosomal rearrangement or copy number variant",
+    "clue": "Obtain the familial report and arrange timely reproductive genetics counselling; partner testing may be relevant."
+   },
+   {
+    "variant": "Specific ancestry with a known familial founder variant",
+    "ddx": "Autosomal recessive carrier state with affected siblings, Hereditary cancer syndrome",
+    "clue": "Ask about biological ancestry and the exact familial report; do not infer a diagnosis from ethnicity alone."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Purpose",
+    "q": "What prompted the request now, and are you most concerned about your own health, children, screening or explaining risk to relatives?",
+    "why": "Clarifies the patient's goals and urgency."
+   },
+   {
+    "area": "Family diagnoses",
+    "q": "Which biological relatives have the condition, what was each diagnosis and how was it confirmed?",
+    "why": "Checks whether relatives truly share the same disorder."
+   },
+   {
+    "area": "Onset and course",
+    "q": "How old was each relative when symptoms began or the diagnosis was made, and how has the condition progressed?",
+    "why": "Early onset and progression can distinguish inherited phenotypes."
+   },
+   {
+    "area": "Pedigree",
+    "q": "On which side of the family are affected relatives, and who among their parents, siblings and children is unaffected and at what age?",
+    "why": "Supports a three-generation assessment and interpretation of penetrance."
+   },
+   {
+    "area": "Family records",
+    "q": "Has an affected relative had pathology, imaging or genetic testing, and could they share the original report with their consent?",
+    "why": "A verified diagnosis or exact variant guides testing."
+   },
+   {
+    "area": "Cancer clues",
+    "q": "Has anyone had cancer at a young age, more than one primary cancer, or ovarian, pancreatic, colorectal or endometrial cancer?",
+    "why": "Identifies potentially actionable hereditary cancer patterns."
+   },
+   {
+    "area": "Cardiac red flags",
+    "q": "Has anyone died suddenly or had unexplained drowning, seizures with collapse, exertional fainting, palpitations or a diagnosed cardiomyopathy?",
+    "why": "Identifies possible inherited arrhythmia or cardiomyopathy."
+   },
+   {
+    "area": "Aortic red flags",
+    "q": "Has anyone had an aortic aneurysm or dissection, sudden severe chest or back pain, lens dislocation or a connective tissue diagnosis?",
+    "why": "Identifies possible heritable thoracic aortic disease."
+   },
+   {
+    "area": "Patient symptoms",
+    "q": "Have you had any features resembling the family condition, when did they start, and do exercise or other triggers bring them on?",
+    "why": "Distinguishes diagnostic assessment from predictive testing."
+   },
+   {
+    "area": "Development and neurology",
+    "q": "Are there relatives with developmental differences, hearing loss, seizures, progressive weakness, movement problems or loss of skills?",
+    "why": "May reveal neurogenetic or mitochondrial patterns."
+   },
+   {
+    "area": "Reproductive history",
+    "q": "Are you pregnant or planning pregnancy, and have there been miscarriages, stillbirths, infant deaths, congenital anomalies or infertility in the family?",
+    "why": "Identifies time-sensitive reproductive or chromosomal concerns."
+   },
+   {
+    "area": "Biological ancestry",
+    "q": "What is your biological family's ancestry, and are any biological parents related to each other?",
+    "why": "May identify founder variants or increased recessive risk without assuming a diagnosis."
+   },
+   {
+    "area": "Shared exposures",
+    "q": "Did affected relatives share smoking, housing, diet, infection, farming or other work exposures, and were unrelated people also affected?",
+    "why": "Tests an environmental explanation for clustering."
+   },
+   {
+    "area": "Impact and choices",
+    "q": "How is this concern affecting sleep, work, relationships or reproductive decisions, and what information would you prefer to receive or not receive?",
+    "why": "Identifies distress and supports informed, voluntary decisions."
+   },
+   {
+    "area": "Family communication",
+    "q": "Would you like help obtaining records or discussing the issue with relatives, and are there privacy or family safety concerns?",
+    "why": "Plans consent, practical support and sensitive family communication."
+   }
+  ]
  }
 }

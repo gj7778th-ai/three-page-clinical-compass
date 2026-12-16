@@ -399,6 +399,18 @@
   {
    "group": "Immunocompromised children",
    "advice": "Fever may signal serious infection with subtle signs; use a lower threshold for urgent hospital assessment."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter when needed to assess fever duration, rash and other symptoms, and explain when to seek urgent care. Ask about relevant travel and vaccination history without assuming risk based on background."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange urgent transfer or paediatric advice for a child who is systemically unwell or has features concerning for Kawasaki disease. Consider travel time and access to follow-up when planning review."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and examination adjustments, involving the child and their carers as appropriate. Ask about the child’s usual behaviour and intake, as changes may help identify illness when symptoms are difficult to describe."
   }
  ],
  "patientEducation": [
@@ -707,6 +719,401 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infants and young children",
+   "ddx": "Kawasaki disease",
+   "clue": "Incomplete presentations occur; seek early paediatric assessment when fever and mucocutaneous signs raise suspicion.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "School-age children",
+   "ddx": "Scarlet fever",
+   "clue": "Ask about school or household GAS exposure and examine for pharyngitis and a sandpaper rash.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Aboriginal and Torres Strait Islander children in high-incidence communities",
+   "ddx": "Scarlet fever",
+   "clue": "Use culturally safe care and local high-risk sore-throat guidance; individual risk should not be assumed from ethnicity alone.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is the child alert, breathing comfortably and able to swallow?",
+    "answers": [
+     {
+      "answer": "No: collapse, severe breathing difficulty or reduced responsiveness",
+      "pointsTo": "Sepsis or airway emergency",
+      "why": "Immediate ABCDE support and ambulance transfer are needed."
+     },
+     {
+      "answer": "Drooling, muffled voice or inability to swallow",
+      "pointsTo": "Epiglottitis or deep neck infection",
+      "why": "The airway may deteriorate; avoid upsetting the child or forcing a throat examination."
+     }
+    ]
+   },
+   {
+    "q": "Is there fever and a rough rash with sore throat?",
+    "answers": [
+     {
+      "answer": "Yes, with a sandpaper rash or Pastia lines",
+      "pointsTo": "Scarlet fever",
+      "why": "This pattern is compatible with toxin-mediated group A streptococcal infection."
+     },
+     {
+      "answer": "Cough, runny nose or mouth ulcers predominate",
+      "pointsTo": "Viral pharyngitis or viral exanthem",
+      "why": "These features favour a viral cause; a positive GAS test can reflect carriage."
+     }
+    ]
+   },
+   {
+    "q": "How long has the fever lasted, and are the eyes, lips, hands or feet affected?",
+    "answers": [
+     {
+      "answer": "Red eyes without discharge, cracked lips or swollen hands or feet",
+      "pointsTo": "Kawasaki disease",
+      "why": "Arrange same-day assessment without waiting for five days of fever."
+     },
+     {
+      "answer": "Fever with abdominal pain, vomiting or diarrhoea after SARS-CoV-2 exposure",
+      "pointsTo": "PIMS-TS/MIS-C",
+      "why": "Systemic inflammation and cardiac involvement require hospital assessment."
+     }
+    ]
+   },
+   {
+    "q": "Did the tongue change follow a food, drink or mouth product, or do patches move?",
+    "answers": [
+     {
+      "answer": "Transient colour after a red food or drink, otherwise well",
+      "pointsTo": "Food colouring or transient irritation",
+      "why": "A temporal relationship without systemic illness supports a benign cause."
+     },
+     {
+      "answer": "Smooth red patches with pale borders that change position",
+      "pointsTo": "Benign migratory glossitis",
+      "why": "Migration and a serpiginous border are characteristic."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Tonsillar and posterior pharyngeal swab for GAS culture or molecular testing",
+    "why": "Assess suspected GAS when the result will guide treatment; follow local high-risk sore-throat guidance.",
+    "positive": "GAS detected.",
+    "changes": "Supports treatment in a compatible illness; carriage is possible and a positive result does not exclude Kawasaki disease."
+   },
+   {
+    "test": "FBC, CRP and ESR in hospital",
+    "why": "Assess suspected Kawasaki disease, PIMS-TS/MIS-C or invasive infection.",
+    "positive": "Raised inflammatory markers; thrombocytosis may develop after the first week of Kawasaki disease.",
+    "changes": "Supports further assessment but is nonspecific; normal early results do not exclude serious disease."
+   },
+   {
+    "test": "Echocardiography",
+    "why": "Assess coronary arteries and cardiac function in suspected Kawasaki disease or PIMS-TS/MIS-C.",
+    "positive": "Coronary dilatation or aneurysm, or impaired cardiac function.",
+    "changes": "Guides specialist treatment and follow-up; a normal early study does not exclude Kawasaki disease or justify delaying treatment."
+   },
+   {
+    "test": "Blood cultures and lactate",
+    "why": "Hospital assessment of suspected sepsis or toxic shock.",
+    "positive": "A pathogen in blood culture or elevated lactate.",
+    "changes": "Helps direct antibiotics and resuscitation; do not delay transfer or time-critical treatment to obtain samples."
+   },
+   {
+    "test": "FBC, ferritin, vitamin B12 and folate",
+    "why": "Investigate persistent glossitis with dietary or malabsorption risk.",
+    "positive": "Anaemia or a low ferritin, B12 or folate using age-appropriate ranges.",
+    "changes": "Directs replacement and investigation of the cause; ferritin may rise during inflammation."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Scarlet fever",
+    "features": "Fever and GAS pharyngitis with a diffuse fine, rough rash and prominent tongue papillae.",
+    "discriminator": "Pastia lines and circumoral pallor support the characteristic rash pattern.",
+    "tests": "Throat GAS culture or molecular test when the result will guide treatment.",
+    "expected": "GAS detected; interpret in context because carriage occurs.",
+    "management": "When antibiotics are indicated, phenoxymethylpenicillin 15 mg/kg orally every 12 hours, maximum 500 mg per dose, for 10 days; offer fluids and paracetamol if needed.",
+    "disposition": "GP review if not improving within 24–48 hours; review the swab result. Stay home until clinically well and at least 24 hours after appropriate antibiotics, subject to local rules."
+   },
+   {
+    "tier": "common",
+    "condition": "Viral pharyngitis or viral exanthem",
+    "features": "Red throat or tongue with cough, coryza, hoarseness or oral ulcers.",
+    "discriminator": "Prominent respiratory or ulcerative symptoms favour a viral cause.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Viral symptoms and examination findings without a need for pathogen testing in an uncomplicated illness.",
+    "management": "Fluids and paracetamol 15 mg/kg orally every 4–6 hours as needed; maximum four doses and 60 mg/kg in 24 hours. Antibiotics are not indicated for an isolated viral illness.",
+    "disposition": "GP review within 24–48 hours if not improving, or sooner if intake or general condition worsens."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Kawasaki disease",
+    "features": "Fever with bilateral non-purulent conjunctival injection, red cracked lips, rash, extremity swelling or cervical lymphadenopathy.",
+    "discriminator": "Several mucocutaneous features with fever warrant assessment even before day 5; incomplete disease occurs.",
+    "tests": "Hospital FBC, CRP, ESR and echocardiography.",
+    "expected": "Inflammatory markers may be raised, platelets may rise after the first week, and coronary dilatation may be present; early tests can be normal.",
+    "management": "Same-day paediatric assessment; immunoglobulin, normal 2 g/kg IV as a single infusion and aspirin are specialist-directed. Do not delay referral for tests.",
+    "disposition": "Same-day paediatric or ED assessment; the treating team arranges coronary follow-up."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Oral candidiasis",
+    "features": "White oral plaques or erythematous soreness, particularly after antibiotics or with immunosuppression.",
+    "discriminator": "Typical white plaques can be wiped away, leaving an erythematous surface.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Characteristic removable plaques or compatible erythematous lesions.",
+    "management": "Address predisposing factors and use an appropriate topical antifungal according to current paediatric guidance.",
+    "disposition": "GP review if not improving or recurrent; assess for an underlying cause when indicated."
+   },
+   {
+    "tier": "rare",
+    "condition": "Paediatric inflammatory multisystem syndrome temporally associated with SARS-CoV-2 (PIMS-TS/MIS-C)",
+    "features": "Fever with systemic inflammation, often abdominal pain, vomiting or diarrhoea, rash and possible cardiac dysfunction.",
+    "discriminator": "Recent SARS-CoV-2 infection or exposure with multisystem illness raises suspicion.",
+    "tests": "Hospital inflammatory markers, cardiac assessment including echocardiography, and SARS-CoV-2 testing guided by the treating team.",
+    "expected": "Raised inflammatory markers and sometimes cardiac dysfunction; SARS-CoV-2 evidence may support a temporal association.",
+    "management": "Urgent hospital assessment and supportive care; immunomodulation is specialist-directed.",
+    "disposition": "Same-day paediatric or ED assessment; call 000 for shock or rapid deterioration."
+   },
+   {
+    "tier": "rare",
+    "condition": "Staphylococcal scalded skin syndrome",
+    "features": "Fever, tender widespread erythema and superficial blistering or peeling.",
+    "discriminator": "Fragile skin with superficial desquamation and usually spared mucous membranes.",
+    "tests": "Hospital clinical assessment and cultures from suspected primary infection sites.",
+    "expected": "Compatible superficial skin loss; cultures from a primary focus may grow Staphylococcus aureus.",
+    "management": "Hospital treatment with antistaphylococcal antibiotics, fluids and skin care under paediatric guidance.",
+    "disposition": "Urgent same-day ED assessment; call 000 if shocked or rapidly deteriorating."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Streptococcal or staphylococcal toxic shock syndrome",
+    "features": "Rapid systemic illness with vomiting, diffuse rash, severe pain, hypotension or a wound infection.",
+    "discriminator": "Shock or severe pain out of proportion with rapidly progressive illness is an emergency.",
+    "tests": "Hospital blood cultures, lactate and cultures from a suspected focus.",
+    "expected": "Elevated lactate or growth of a causative organism may be found; negative early tests do not exclude it.",
+    "management": "Call 000, support ABCDE and arrange immediate hospital resuscitation and IV antibiotics under the paediatric sepsis pathway.",
+    "disposition": "Immediate ambulance transfer to ED."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Meningococcal sepsis",
+    "features": "Fever with rapidly worsening illness, poor perfusion, altered responsiveness or a non-blanching rash.",
+    "discriminator": "A non-blanching rash in an unwell child is particularly concerning; its absence does not exclude sepsis.",
+    "tests": "Hospital blood cultures, pathogen testing and lactate.",
+    "expected": "Meningococcus may be detected in blood; lactate may be elevated.",
+    "management": "Call 000, support ABCDE and give time-critical antibiotics according to the local paediatric sepsis pathway without delaying transfer.",
+    "disposition": "Immediate ambulance transfer to ED."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Epiglottitis",
+    "features": "Fever, severe throat pain, drooling, difficulty swallowing and a muffled voice or stridor.",
+    "discriminator": "Drooling with respiratory distress or a preferred sitting posture suggests a threatened airway.",
+    "tests": "Urgent airway-aware hospital assessment; do not force a throat examination.",
+    "expected": "Specialist airway assessment may show an inflamed epiglottis.",
+    "management": "Keep the child calm and in their preferred position; call 000 for airway compromise. Airway management and IV antibiotics are hospital-directed.",
+    "disposition": "Immediate ED transfer; ambulance for airway compromise."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Benign migratory glossitis (geographic tongue)",
+    "features": "Well child with smooth red tongue patches and pale, irregular borders.",
+    "discriminator": "Patches change shape or location over time.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Migratory depapillated patches with serpiginous pale borders.",
+    "management": "Reassure; avoid acidic or spicy foods if they cause discomfort.",
+    "disposition": "GP review if painful, atypical or persistent without the expected changing pattern."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Nutritional glossitis",
+    "features": "Persistent smooth, sore or red tongue with restricted intake or possible malabsorption.",
+    "discriminator": "A persistent depapillated tongue with nutritional risk or anaemia is more suggestive than an acute febrile rash.",
+    "tests": "FBC, ferritin, vitamin B12 and folate.",
+    "expected": "Anaemia or a deficiency using age-specific laboratory ranges.",
+    "management": "Correct the identified deficiency and investigate and address its dietary or absorptive cause.",
+    "disposition": "GP review of results and response; refer to paediatrics or dietetics if the cause is unclear or intake is significantly restricted."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Food colouring or transient irritation",
+    "features": "Tongue colour change or mild soreness after a coloured food, drink or oral product in an otherwise well child.",
+    "discriminator": "A clear exposure followed by resolution supports staining or irritation.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Colour fades after the exposure is stopped.",
+    "management": "Stop the suspected product and offer fluids; avoid irritants while sore.",
+    "disposition": "GP review if the change persists beyond 2 weeks, progresses or systemic symptoms develop."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Phenoxymethylpenicillin",
+    "dose": "15 mg/kg per dose, maximum 500 mg per dose",
+    "route": "Oral",
+    "frequency": "Every 12 hours",
+    "duration": "10 days",
+    "adverse": "Nausea, diarrhoea, rash; rarely anaphylaxis.",
+    "contraindications": "Previous immediate or severe penicillin hypersensitivity.",
+    "monitoring": "Check current weight, allergy phenotype, adherence, clinical response and swab result.",
+    "source": "Existing sheet; confirm against current local guidance and Therapeutic Guidelines."
+   },
+   {
+    "drug": "Paracetamol",
+    "dose": "15 mg/kg per dose; maximum 60 mg/kg in 24 hours",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed; maximum four doses in 24 hours",
+    "duration": "While needed for pain or fever causing distress",
+    "adverse": "Overdose can cause severe liver injury.",
+    "contraindications": "Hypersensitivity; seek dose advice in significant liver disease or malnutrition.",
+    "monitoring": "Check total daily dose and avoid duplicate paracetamol-containing products.",
+    "source": "Existing sheet; confirm against Australian Medicines Handbook Children's Dosing Companion."
+   },
+   {
+    "drug": "Immunoglobulin, normal",
+    "dose": "2 g/kg as a single infusion",
+    "route": "IV",
+    "frequency": "Once, under paediatric specialist direction",
+    "duration": "Single infusion; specialist determines regimen",
+    "adverse": "Infusion reaction, headache, aseptic meningitis or haemolysis.",
+    "contraindications": "Previous severe reaction requires specialist assessment.",
+    "monitoring": "Infusion observations and fever response; check live-vaccine timing after treatment.",
+    "source": "Royal Children's Hospital Melbourne, Kawasaki disease guideline; Australian Immunisation Handbook."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe breathing difficulty, marked drowsiness, shock or a rapidly spreading non-blanching rash in an unwell child.",
+    "For drooling with respiratory distress or suspected airway obstruction, keep the child calm, do not force a throat examination and call 000.",
+    "Call 000 for rapid deterioration, severe pain with poor perfusion, or suspected toxic shock."
+   ],
+   "amber": [
+    "Arrange same-day paediatric or ED assessment for fever with new red eyes, cracked lips, swollen hands or feet, or suspected PIMS-TS/MIS-C.",
+    "Seek urgent same-day assessment for inability to swallow, persistent vomiting, markedly reduced urine, unilateral neck swelling, trismus or muffled voice.",
+    "Seek urgent assessment for painful blistering or peeling skin, especially with mouth or eye involvement after a medicine.",
+    "Seek same-day review for dark urine, facial swelling, reduced urine or significant joint symptoms in the weeks after infection.",
+    "Review within 24–48 hours if not improving on treatment, sooner if worsening."
+   ],
+   "green": [
+    "Offer fluids and weight-appropriate pain relief; complete prescribed antibiotics.",
+    "For scarlet fever, stay home until clinically well and at least 24 hours after starting appropriate antibiotics, subject to local rules.",
+    "Review a persistent unexplained tongue change within 2 weeks, earlier if painful, ulcerated or progressive."
+   ]
+  },
+  "pearls": [
+   "A strawberry tongue is a sign, not a diagnosis.",
+   "A positive GAS test can reflect carriage and does not exclude Kawasaki disease.",
+   "Do not wait for five days of fever before referring a child with convincing Kawasaki features.",
+   "Consider acute rheumatic fever after GAS infection if fever and migratory joint symptoms or cardiac features develop; the tongue appearance is not diagnostic.",
+   "Check local sore-throat guidance in communities at high risk of acute rheumatic fever."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infants and young children",
+    "ddx": "Kawasaki disease",
+    "clue": "Incomplete presentations occur; seek early paediatric assessment when fever and mucocutaneous signs raise suspicion."
+   },
+   {
+    "variant": "School-age children",
+    "ddx": "Scarlet fever",
+    "clue": "Ask about school or household GAS exposure and examine for pharyngitis and a sandpaper rash."
+   },
+   {
+    "variant": "Aboriginal and Torres Strait Islander children in high-incidence communities",
+    "ddx": "Scarlet fever",
+    "clue": "Use culturally safe care and local high-risk sore-throat guidance; individual risk should not be assumed from ethnicity alone."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the tongue change first appear, and did fever or sore throat start before or after it?",
+    "why": "Establishes the sequence and duration of illness."
+   },
+   {
+    "area": "Fever",
+    "q": "What temperatures have you measured, on which days, and has the fever resolved or returned?",
+    "why": "Defines fever duration and a concerning persistent or recurrent course."
+   },
+   {
+    "area": "Tongue appearance",
+    "q": "Was there a white coating with red bumps, or are there smooth red patches that change position?",
+    "why": "Helps distinguish a strawberry tongue from geographic tongue."
+   },
+   {
+    "area": "Pain and swallowing",
+    "q": "Is the tongue or throat painful, and can your child swallow saliva without drooling or a change in voice?",
+    "why": "Identifies discomfort and possible airway or deep neck complications."
+   },
+   {
+    "area": "Rash",
+    "q": "Is there a rough rash, where did it start, and does it fade when pressed?",
+    "why": "Looks for scarlet fever features and non-blanching lesions."
+   },
+   {
+    "area": "Eyes and lips",
+    "q": "Are both eyes red without discharge, or are the lips red or cracked?",
+    "why": "Screens for Kawasaki mucocutaneous features."
+   },
+   {
+    "area": "Hands, feet and neck",
+    "q": "Have the hands or feet become red, swollen or peeling, or is there a swollen neck gland?",
+    "why": "Identifies further Kawasaki features."
+   },
+   {
+    "area": "Respiratory and oral symptoms",
+    "q": "Is there cough, runny nose, hoarseness, mouth ulcers or difficulty breathing?",
+    "why": "Viral features help with diagnosis; breathing difficulty requires urgent action."
+   },
+   {
+    "area": "Hydration and impact",
+    "q": "How much is your child drinking, when did they last pass urine, and are they alert and able to do usual activities?",
+    "why": "Assesses hydration and change from baseline."
+   },
+   {
+    "area": "Systemic deterioration",
+    "q": "Has there been severe pain, dizziness, fainting, unusual sleepiness, vomiting, diarrhoea or rapid worsening?",
+    "why": "Screens for shock, toxic illness and multisystem inflammation."
+   },
+   {
+    "area": "Infectious exposures",
+    "q": "Has anyone at home or school had strep throat or scarlet fever, or has your child recently had COVID-19 or a skin or wound infection?",
+    "why": "Identifies relevant GAS, SARS-CoV-2 and invasive infection exposures."
+   },
+   {
+    "area": "Food and oral products",
+    "q": "Did a red food or drink, acidic food, toothpaste or mouth product precede the colour or soreness?",
+    "why": "Identifies staining or local irritation."
+   },
+   {
+    "area": "Medicines and allergy",
+    "q": "What medicines has your child recently started, and what exactly happened with any previous antibiotic reaction?",
+    "why": "Identifies drug reactions and guides safe antibiotic selection."
+   },
+   {
+    "area": "Nutrition and prior episodes",
+    "q": "Has the tongue change occurred before, and are there restricted foods, weight concerns or known malabsorption?",
+    "why": "Identifies recurrent benign changes and nutritional deficiency risk."
+   },
+   {
+    "area": "Later complications",
+    "q": "Have you noticed dark urine, facial swelling or painful swollen joints, especially after a recent sore throat?",
+    "why": "Screens for possible post-streptococcal complications."
+   }
+  ]
+ }
 }

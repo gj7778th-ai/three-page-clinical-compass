@@ -505,6 +505,18 @@
   {
    "group": "Culturally and linguistically diverse patients",
    "advice": "Use an interpreter if needed. Ensure the patient understands what the certificate can and cannot say, especially where there may be pressure from family or institutions."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care and involve an Aboriginal health worker if the patient wishes. Discuss what information the certificate will disclose and obtain consent before sharing health details."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Telehealth may help when travel or local appointment availability is a barrier, provided the assessment is adequate. Check the education provider’s certificate requirements and document the assessment date accurately."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient’s affirmed name and pronouns, and discuss how their name will appear on the certificate. Do not disclose sexuality, gender identity or related care without consent."
   }
  ],
  "patientEducation": [
@@ -884,5 +896,179 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify",
+    "ask": "What outcome and documentation is the education provider requesting?"
+   },
+   {
+    "step": "Establish scope",
+    "ask": "Is this a request for confirmation of attendance, an opinion about exam-related impairment, or a longer-term support letter?"
+   },
+   {
+    "step": "Agree on next steps",
+    "ask": "What can be accurately documented now, and is a separate clinical appointment needed?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What would you like the certificate or form to help you obtain?",
+    "why": "Distinguishes deferral from other academic support."
+   },
+   {
+    "area": "Exam",
+    "q": "Which exam is affected, when is it scheduled, and is it written, practical or oral?",
+    "why": "Establishes the relevant date and demands."
+   },
+   {
+    "area": "Institution",
+    "q": "What does your education provider require, and do you have its form or policy?",
+    "why": "Identifies the required documentation."
+   },
+   {
+    "area": "Deadline",
+    "q": "When must the application be submitted, and has the exam already taken place?",
+    "why": "Clarifies urgency and whether the request is retrospective."
+   },
+   {
+    "area": "Timeline",
+    "q": "Which dates do you want the document to cover, and when did the circumstances affecting the exam begin?",
+    "why": "Defines the period for which support is requested."
+   },
+   {
+    "area": "Function",
+    "q": "Which parts of attending or completing the exam have been affected, and how?",
+    "why": "Connects the request to exam-related function."
+   },
+   {
+    "area": "Course",
+    "q": "Have the circumstances changed since they began, and what do you expect may affect your next exam date?",
+    "why": "Helps define the scope of any opinion or review."
+   },
+   {
+    "area": "Prior contact",
+    "q": "Have you already been seen or received documentation about this period, and may we use it?",
+    "why": "Identifies relevant records and consent."
+   },
+   {
+    "area": "Existing application",
+    "q": "Have you notified the institution or submitted an application, and what response did you receive?",
+    "why": "Avoids duplication and identifies unresolved requirements."
+   },
+   {
+    "area": "Disclosure",
+    "q": "What information are you comfortable sharing, and does the form ask for more detail than you want disclosed?",
+    "why": "Supports informed, limited disclosure."
+   },
+   {
+    "area": "Alternatives",
+    "q": "Would special consideration, an exam adjustment or disability support better meet your needs?",
+    "why": "Identifies alternatives to deferral."
+   },
+   {
+    "area": "Access",
+    "q": "Do you need an interpreter, accessible format, support person or help navigating the application?",
+    "why": "Makes the process accessible."
+   },
+   {
+    "area": "Communication",
+    "q": "Who should receive the document, and would you prefer to submit it yourself?",
+    "why": "Agrees on a confidential delivery method."
+   },
+   {
+    "area": "Follow-up",
+    "q": "If the requested opinion cannot be supported today, what further appointment or other documentation would be useful?",
+    "why": "Sets a practical next step without promising certification."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Unclear institutional requirements",
+    "need": "Confirm the form, deadline and requested opinion.",
+    "solution": "Review the provider's requirements with the patient; acceptance remains the provider's decision."
+   },
+   {
+    "issue": "Retrospective request",
+    "need": "Distinguish the issue date from the period described.",
+    "solution": "Date the document when issued and clearly distinguish patient-reported history from a supported professional opinion."
+   },
+   {
+    "issue": "Insufficient basis for an opinion",
+    "need": "Avoid unsupported claims about incapacity or recovery.",
+    "solution": "Offer an attendance confirmation, further appointment or other appropriate documentation; explain any limits."
+   },
+   {
+    "issue": "Privacy",
+    "need": "Share only relevant information with the patient's agreement.",
+    "solution": "Discuss the wording and recipient; omit a diagnosis unless needed and authorised."
+   },
+   {
+    "issue": "Repeated or prolonged disruption",
+    "need": "Consider support beyond a one-off certificate.",
+    "solution": "Discuss the institution's disability or accessibility service and possible adjustments."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Be accurate and honest",
+    "detail": "Provide certificates and reports only within the limits of professional knowledge, and do not make misleading statements.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Protect confidentiality",
+    "detail": "Obtain appropriate consent before disclosing health information, unless disclosure is otherwise authorised or required by law.",
+    "source": "Medical Board of Australia, Good medical practice; Office of the Australian Information Commissioner, Australian Privacy Principles"
+   },
+   {
+    "duty": "Keep records",
+    "detail": "Record the request, relevant information, basis and limits of any opinion, consent and a copy of the document.",
+    "source": "Medical Board of Australia, Good medical practice"
+   }
+  ],
+  "sampleWording": [
+   "I saw [name] on [issue date].",
+   "In my opinion, based on [basis], [name] was affected in their ability to undertake the examination on [date or period].",
+   "The information about [earlier period] was reported by the patient; I did not assess them at that time."
+  ],
+  "documents": [
+   "Institution's deferral or special-consideration form and requirements",
+   "Relevant prior records or certificates, with permission",
+   "Copy of the completed certificate or report"
+  ],
+  "actions": [
+   {
+    "action": "Bring the form, exam details and submission deadline.",
+    "who": "Patient",
+    "when": "Before or during the appointment"
+   },
+   {
+    "action": "Discuss the basis, limitations and proposed wording; issue only supportable documentation.",
+    "who": "GP",
+    "when": "During the appointment"
+   },
+   {
+    "action": "Submit the application and check the provider's response.",
+    "who": "Patient",
+    "when": "By the institution's deadline"
+   },
+   {
+    "action": "Arrange further review or contact accessibility services if needed.",
+    "who": "Patient and GP",
+    "when": "As agreed"
+   }
+  ],
+  "switchToClinical": [
+   "The patient requests assessment or care for a health concern.",
+   "A professional opinion about health-related impairment requires an assessment beyond this administrative discussion.",
+   "The patient raises an immediate health or safety concern; prioritise appropriate urgent care."
+  ]
  }
 }

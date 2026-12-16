@@ -11,19 +11,26 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccountRouteImport } from './routes/account'
+import { Route as AmcTopicsRouteImport } from './routes/amc-topics'
+import { Route as AtlasRouteImport } from './routes/atlas'
 import { Route as AtlasDashboardRouteImport } from './routes/atlas-dashboard'
 import { Route as BookRouteImport } from './routes/book'
 import { Route as CceStationsRouteImport } from './routes/cce-stations'
+import { Route as ClinicalPlatesRouteImport } from './routes/clinical-plates'
 import { Route as ContentsRouteImport } from './routes/contents'
 import { Route as EmergenciesRouteImport } from './routes/emergencies'
 import { Route as ExamBankRouteImport } from './routes/exam-bank'
+import { Route as ExamReviewRouteImport } from './routes/exam-review'
 import { Route as ExamStudioRouteImport } from './routes/exam-studio'
 import { Route as ForewordRouteImport } from './routes/foreword'
+import { Route as FreebiesRouteImport } from './routes/freebies'
 import { Route as GpDomainsRouteImport } from './routes/gp-domains'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as OwnerRouteImport } from './routes/owner'
 import { Route as PanelsRouteImport } from './routes/panels'
+import { Route as PictureLibraryRouteImport } from './routes/picture-library'
 import { Route as PreviewRouteImport } from './routes/preview'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReferenceUpdatesRouteImport } from './routes/reference-updates'
 import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
@@ -32,14 +39,19 @@ import { Route as SignsRouteImport } from './routes/signs'
 import { Route as SubscribeRouteImport } from './routes/subscribe'
 import { Route as SymptomsRouteImport } from './routes/symptoms'
 import { Route as TelehealthNoteRouteImport } from './routes/telehealth-note'
+import { Route as TemplatesRouteImport } from './routes/templates'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as CNumRouteImport } from './routes/c.$num'
 import { Route as CarePlanIndexRouteImport } from './routes/care-plan.index'
 import { Route as CarePlanSlugRouteImport } from './routes/care-plan.$slug'
+import { Route as EcgIndexRouteImport } from './routes/ecg.index'
 import { Route as EcgSlugRouteImport } from './routes/ecg.$slug'
 import { Route as EmergencyIdRouteImport } from './routes/emergency.$id'
+import { Route as ExamStudioCbdRouteImport } from './routes/exam-studio_.cbd'
 import { Route as ExamStudioFpsRouteImport } from './routes/exam-studio_.fps'
 import { Route as ExamStudioKfpRouteImport } from './routes/exam-studio_.kfp'
 import { Route as ExamStudioMockRouteImport } from './routes/exam-studio_.mock'
+import { Route as ExamStudioPesciRouteImport } from './routes/exam-studio_.pesci'
 import { Route as ExamStudioProgressRouteImport } from './routes/exam-studio_.progress'
 import { Route as ExamIndexRouteImport } from './routes/exam.index'
 import { Route as ExamSlugRouteImport } from './routes/exam.$slug'
@@ -55,7 +67,9 @@ import { Route as ProcedureSlugRouteImport } from './routes/procedure.$slug'
 import { Route as ProceduresIndexRouteImport } from './routes/procedures.index'
 import { Route as ProceduresSlugRouteImport } from './routes/procedures.$slug'
 import { Route as RefSlugRouteImport } from './routes/ref.$slug'
+import { Route as SubscribeCourseRouteImport } from './routes/subscribe.$course'
 import { Route as TIdRouteImport } from './routes/t.$id'
+import { Route as ApiPublicCourseAccessRouteImport } from './routes/api/public/course-access'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const IndexRoute = IndexRouteImport.update({
@@ -66,6 +80,16 @@ const IndexRoute = IndexRouteImport.update({
 const AccountRoute = AccountRouteImport.update({
   id: '/account',
   path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AmcTopicsRoute = AmcTopicsRouteImport.update({
+  id: '/amc-topics',
+  path: '/amc-topics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AtlasRoute = AtlasRouteImport.update({
+  id: '/atlas',
+  path: '/atlas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AtlasDashboardRoute = AtlasDashboardRouteImport.update({
@@ -83,6 +107,11 @@ const CceStationsRoute = CceStationsRouteImport.update({
   path: '/cce-stations',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ClinicalPlatesRoute = ClinicalPlatesRouteImport.update({
+  id: '/clinical-plates',
+  path: '/clinical-plates',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContentsRoute = ContentsRouteImport.update({
   id: '/contents',
   path: '/contents',
@@ -98,6 +127,11 @@ const ExamBankRoute = ExamBankRouteImport.update({
   path: '/exam-bank',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExamReviewRoute = ExamReviewRouteImport.update({
+  id: '/exam-review',
+  path: '/exam-review',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExamStudioRoute = ExamStudioRouteImport.update({
   id: '/exam-studio',
   path: '/exam-studio',
@@ -106,6 +140,11 @@ const ExamStudioRoute = ExamStudioRouteImport.update({
 const ForewordRoute = ForewordRouteImport.update({
   id: '/foreword',
   path: '/foreword',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FreebiesRoute = FreebiesRouteImport.update({
+  id: '/freebies',
+  path: '/freebies',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GpDomainsRoute = GpDomainsRouteImport.update({
@@ -128,9 +167,19 @@ const PanelsRoute = PanelsRouteImport.update({
   path: '/panels',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PictureLibraryRoute = PictureLibraryRouteImport.update({
+  id: '/picture-library',
+  path: '/picture-library',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PreviewRoute = PreviewRouteImport.update({
   id: '/preview',
   path: '/preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReferenceUpdatesRoute = ReferenceUpdatesRouteImport.update({
@@ -173,6 +222,16 @@ const TelehealthNoteRoute = TelehealthNoteRouteImport.update({
   path: '/telehealth-note',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TemplatesRoute = TemplatesRouteImport.update({
+  id: '/templates',
+  path: '/templates',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CNumRoute = CNumRouteImport.update({
   id: '/c/$num',
   path: '/c/$num',
@@ -188,6 +247,11 @@ const CarePlanSlugRoute = CarePlanSlugRouteImport.update({
   path: '/care-plan/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EcgIndexRoute = EcgIndexRouteImport.update({
+  id: '/ecg/',
+  path: '/ecg/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EcgSlugRoute = EcgSlugRouteImport.update({
   id: '/ecg/$slug',
   path: '/ecg/$slug',
@@ -196,6 +260,11 @@ const EcgSlugRoute = EcgSlugRouteImport.update({
 const EmergencyIdRoute = EmergencyIdRouteImport.update({
   id: '/emergency/$id',
   path: '/emergency/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExamStudioCbdRoute = ExamStudioCbdRouteImport.update({
+  id: '/exam-studio_/cbd',
+  path: '/exam-studio/cbd',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExamStudioFpsRoute = ExamStudioFpsRouteImport.update({
@@ -211,6 +280,11 @@ const ExamStudioKfpRoute = ExamStudioKfpRouteImport.update({
 const ExamStudioMockRoute = ExamStudioMockRouteImport.update({
   id: '/exam-studio_/mock',
   path: '/exam-studio/mock',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExamStudioPesciRoute = ExamStudioPesciRouteImport.update({
+  id: '/exam-studio_/pesci',
+  path: '/exam-studio/pesci',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExamStudioProgressRoute = ExamStudioProgressRouteImport.update({
@@ -288,9 +362,19 @@ const RefSlugRoute = RefSlugRouteImport.update({
   path: '/ref/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SubscribeCourseRoute = SubscribeCourseRouteImport.update({
+  id: '/$course',
+  path: '/$course',
+  getParentRoute: () => SubscribeRoute,
+} as any)
 const TIdRoute = TIdRouteImport.update({
   id: '/t/$id',
   path: '/t/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCourseAccessRoute = ApiPublicCourseAccessRouteImport.update({
+  id: '/api/public/course-access',
+  path: '/api/public/course-access',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicPaymentsWebhookRoute =
@@ -303,34 +387,45 @@ const ApiPublicPaymentsWebhookRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
+  '/amc-topics': typeof AmcTopicsRoute
+  '/atlas': typeof AtlasRoute
   '/atlas-dashboard': typeof AtlasDashboardRoute
   '/book': typeof BookRoute
   '/cce-stations': typeof CceStationsRoute
+  '/clinical-plates': typeof ClinicalPlatesRoute
   '/contents': typeof ContentsRoute
   '/emergencies': typeof EmergenciesRoute
   '/exam-bank': typeof ExamBankRoute
+  '/exam-review': typeof ExamReviewRoute
   '/exam-studio': typeof ExamStudioRoute
   '/foreword': typeof ForewordRoute
+  '/freebies': typeof FreebiesRoute
   '/gp-domains': typeof GpDomainsRoute
   '/library': typeof LibraryRoute
   '/owner': typeof OwnerRoute
   '/panels': typeof PanelsRoute
+  '/picture-library': typeof PictureLibraryRoute
   '/preview': typeof PreviewRoute
+  '/privacy': typeof PrivacyRoute
   '/reference-updates': typeof ReferenceUpdatesRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/review': typeof ReviewRoute
   '/signs': typeof SignsRoute
-  '/subscribe': typeof SubscribeRoute
+  '/subscribe': typeof SubscribeRouteWithChildren
   '/symptoms': typeof SymptomsRoute
   '/telehealth-note': typeof TelehealthNoteRoute
+  '/templates': typeof TemplatesRoute
+  '/terms': typeof TermsRoute
   '/c/$num': typeof CNumRoute
   '/care-plan/$slug': typeof CarePlanSlugRoute
   '/ecg/$slug': typeof EcgSlugRoute
   '/emergency/$id': typeof EmergencyIdRoute
+  '/exam-studio/cbd': typeof ExamStudioCbdRoute
   '/exam-studio/fps': typeof ExamStudioFpsRoute
   '/exam-studio/kfp': typeof ExamStudioKfpRoute
   '/exam-studio/mock': typeof ExamStudioMockRoute
+  '/exam-studio/pesci': typeof ExamStudioPesciRoute
   '/exam-studio/progress': typeof ExamStudioProgressRoute
   '/exam/$slug': typeof ExamSlugRoute
   '/gp-aids/$slug': typeof GpAidsSlugRoute
@@ -341,46 +436,60 @@ export interface FileRoutesByFullPath {
   '/procedure/$slug': typeof ProcedureSlugRoute
   '/procedures/$slug': typeof ProceduresSlugRoute
   '/ref/$slug': typeof RefSlugRoute
+  '/subscribe/$course': typeof SubscribeCourseRoute
   '/t/$id': typeof TIdRoute
   '/care-plan/': typeof CarePlanIndexRoute
+  '/ecg/': typeof EcgIndexRoute
   '/exam/': typeof ExamIndexRoute
   '/gp-aids/': typeof GpAidsIndexRoute
   '/guide/': typeof GuideIndexRoute
   '/pathways/': typeof PathwaysIndexRoute
   '/procedures/': typeof ProceduresIndexRoute
+  '/api/public/course-access': typeof ApiPublicCourseAccessRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
+  '/amc-topics': typeof AmcTopicsRoute
+  '/atlas': typeof AtlasRoute
   '/atlas-dashboard': typeof AtlasDashboardRoute
   '/book': typeof BookRoute
   '/cce-stations': typeof CceStationsRoute
+  '/clinical-plates': typeof ClinicalPlatesRoute
   '/contents': typeof ContentsRoute
   '/emergencies': typeof EmergenciesRoute
   '/exam-bank': typeof ExamBankRoute
+  '/exam-review': typeof ExamReviewRoute
   '/exam-studio': typeof ExamStudioRoute
   '/foreword': typeof ForewordRoute
+  '/freebies': typeof FreebiesRoute
   '/gp-domains': typeof GpDomainsRoute
   '/library': typeof LibraryRoute
   '/owner': typeof OwnerRoute
   '/panels': typeof PanelsRoute
+  '/picture-library': typeof PictureLibraryRoute
   '/preview': typeof PreviewRoute
+  '/privacy': typeof PrivacyRoute
   '/reference-updates': typeof ReferenceUpdatesRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/review': typeof ReviewRoute
   '/signs': typeof SignsRoute
-  '/subscribe': typeof SubscribeRoute
+  '/subscribe': typeof SubscribeRouteWithChildren
   '/symptoms': typeof SymptomsRoute
   '/telehealth-note': typeof TelehealthNoteRoute
+  '/templates': typeof TemplatesRoute
+  '/terms': typeof TermsRoute
   '/c/$num': typeof CNumRoute
   '/care-plan/$slug': typeof CarePlanSlugRoute
   '/ecg/$slug': typeof EcgSlugRoute
   '/emergency/$id': typeof EmergencyIdRoute
+  '/exam-studio/cbd': typeof ExamStudioCbdRoute
   '/exam-studio/fps': typeof ExamStudioFpsRoute
   '/exam-studio/kfp': typeof ExamStudioKfpRoute
   '/exam-studio/mock': typeof ExamStudioMockRoute
+  '/exam-studio/pesci': typeof ExamStudioPesciRoute
   '/exam-studio/progress': typeof ExamStudioProgressRoute
   '/exam/$slug': typeof ExamSlugRoute
   '/gp-aids/$slug': typeof GpAidsSlugRoute
@@ -391,47 +500,61 @@ export interface FileRoutesByTo {
   '/procedure/$slug': typeof ProcedureSlugRoute
   '/procedures/$slug': typeof ProceduresSlugRoute
   '/ref/$slug': typeof RefSlugRoute
+  '/subscribe/$course': typeof SubscribeCourseRoute
   '/t/$id': typeof TIdRoute
   '/care-plan': typeof CarePlanIndexRoute
+  '/ecg': typeof EcgIndexRoute
   '/exam': typeof ExamIndexRoute
   '/gp-aids': typeof GpAidsIndexRoute
   '/guide': typeof GuideIndexRoute
   '/pathways': typeof PathwaysIndexRoute
   '/procedures': typeof ProceduresIndexRoute
+  '/api/public/course-access': typeof ApiPublicCourseAccessRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
+  '/amc-topics': typeof AmcTopicsRoute
+  '/atlas': typeof AtlasRoute
   '/atlas-dashboard': typeof AtlasDashboardRoute
   '/book': typeof BookRoute
   '/cce-stations': typeof CceStationsRoute
+  '/clinical-plates': typeof ClinicalPlatesRoute
   '/contents': typeof ContentsRoute
   '/emergencies': typeof EmergenciesRoute
   '/exam-bank': typeof ExamBankRoute
+  '/exam-review': typeof ExamReviewRoute
   '/exam-studio': typeof ExamStudioRoute
   '/foreword': typeof ForewordRoute
+  '/freebies': typeof FreebiesRoute
   '/gp-domains': typeof GpDomainsRoute
   '/library': typeof LibraryRoute
   '/owner': typeof OwnerRoute
   '/panels': typeof PanelsRoute
+  '/picture-library': typeof PictureLibraryRoute
   '/preview': typeof PreviewRoute
+  '/privacy': typeof PrivacyRoute
   '/reference-updates': typeof ReferenceUpdatesRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/review': typeof ReviewRoute
   '/signs': typeof SignsRoute
-  '/subscribe': typeof SubscribeRoute
+  '/subscribe': typeof SubscribeRouteWithChildren
   '/symptoms': typeof SymptomsRoute
   '/telehealth-note': typeof TelehealthNoteRoute
+  '/templates': typeof TemplatesRoute
+  '/terms': typeof TermsRoute
   '/c/$num': typeof CNumRoute
   '/care-plan/$slug': typeof CarePlanSlugRoute
   '/ecg/$slug': typeof EcgSlugRoute
   '/emergency/$id': typeof EmergencyIdRoute
+  '/exam-studio_/cbd': typeof ExamStudioCbdRoute
   '/exam-studio_/fps': typeof ExamStudioFpsRoute
   '/exam-studio_/kfp': typeof ExamStudioKfpRoute
   '/exam-studio_/mock': typeof ExamStudioMockRoute
+  '/exam-studio_/pesci': typeof ExamStudioPesciRoute
   '/exam-studio_/progress': typeof ExamStudioProgressRoute
   '/exam/$slug': typeof ExamSlugRoute
   '/gp-aids/$slug': typeof GpAidsSlugRoute
@@ -442,13 +565,16 @@ export interface FileRoutesById {
   '/procedure/$slug': typeof ProcedureSlugRoute
   '/procedures/$slug': typeof ProceduresSlugRoute
   '/ref/$slug': typeof RefSlugRoute
+  '/subscribe/$course': typeof SubscribeCourseRoute
   '/t/$id': typeof TIdRoute
   '/care-plan/': typeof CarePlanIndexRoute
+  '/ecg/': typeof EcgIndexRoute
   '/exam/': typeof ExamIndexRoute
   '/gp-aids/': typeof GpAidsIndexRoute
   '/guide/': typeof GuideIndexRoute
   '/pathways/': typeof PathwaysIndexRoute
   '/procedures/': typeof ProceduresIndexRoute
+  '/api/public/course-access': typeof ApiPublicCourseAccessRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRouteTypes {
@@ -456,19 +582,26 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/account'
+    | '/amc-topics'
+    | '/atlas'
     | '/atlas-dashboard'
     | '/book'
     | '/cce-stations'
+    | '/clinical-plates'
     | '/contents'
     | '/emergencies'
     | '/exam-bank'
+    | '/exam-review'
     | '/exam-studio'
     | '/foreword'
+    | '/freebies'
     | '/gp-domains'
     | '/library'
     | '/owner'
     | '/panels'
+    | '/picture-library'
     | '/preview'
+    | '/privacy'
     | '/reference-updates'
     | '/refund-policy'
     | '/reset-password'
@@ -477,13 +610,17 @@ export interface FileRouteTypes {
     | '/subscribe'
     | '/symptoms'
     | '/telehealth-note'
+    | '/templates'
+    | '/terms'
     | '/c/$num'
     | '/care-plan/$slug'
     | '/ecg/$slug'
     | '/emergency/$id'
+    | '/exam-studio/cbd'
     | '/exam-studio/fps'
     | '/exam-studio/kfp'
     | '/exam-studio/mock'
+    | '/exam-studio/pesci'
     | '/exam-studio/progress'
     | '/exam/$slug'
     | '/gp-aids/$slug'
@@ -494,31 +631,41 @@ export interface FileRouteTypes {
     | '/procedure/$slug'
     | '/procedures/$slug'
     | '/ref/$slug'
+    | '/subscribe/$course'
     | '/t/$id'
     | '/care-plan/'
+    | '/ecg/'
     | '/exam/'
     | '/gp-aids/'
     | '/guide/'
     | '/pathways/'
     | '/procedures/'
+    | '/api/public/course-access'
     | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/account'
+    | '/amc-topics'
+    | '/atlas'
     | '/atlas-dashboard'
     | '/book'
     | '/cce-stations'
+    | '/clinical-plates'
     | '/contents'
     | '/emergencies'
     | '/exam-bank'
+    | '/exam-review'
     | '/exam-studio'
     | '/foreword'
+    | '/freebies'
     | '/gp-domains'
     | '/library'
     | '/owner'
     | '/panels'
+    | '/picture-library'
     | '/preview'
+    | '/privacy'
     | '/reference-updates'
     | '/refund-policy'
     | '/reset-password'
@@ -527,13 +674,17 @@ export interface FileRouteTypes {
     | '/subscribe'
     | '/symptoms'
     | '/telehealth-note'
+    | '/templates'
+    | '/terms'
     | '/c/$num'
     | '/care-plan/$slug'
     | '/ecg/$slug'
     | '/emergency/$id'
+    | '/exam-studio/cbd'
     | '/exam-studio/fps'
     | '/exam-studio/kfp'
     | '/exam-studio/mock'
+    | '/exam-studio/pesci'
     | '/exam-studio/progress'
     | '/exam/$slug'
     | '/gp-aids/$slug'
@@ -544,31 +695,41 @@ export interface FileRouteTypes {
     | '/procedure/$slug'
     | '/procedures/$slug'
     | '/ref/$slug'
+    | '/subscribe/$course'
     | '/t/$id'
     | '/care-plan'
+    | '/ecg'
     | '/exam'
     | '/gp-aids'
     | '/guide'
     | '/pathways'
     | '/procedures'
+    | '/api/public/course-access'
     | '/api/public/payments/webhook'
   id:
     | '__root__'
     | '/'
     | '/account'
+    | '/amc-topics'
+    | '/atlas'
     | '/atlas-dashboard'
     | '/book'
     | '/cce-stations'
+    | '/clinical-plates'
     | '/contents'
     | '/emergencies'
     | '/exam-bank'
+    | '/exam-review'
     | '/exam-studio'
     | '/foreword'
+    | '/freebies'
     | '/gp-domains'
     | '/library'
     | '/owner'
     | '/panels'
+    | '/picture-library'
     | '/preview'
+    | '/privacy'
     | '/reference-updates'
     | '/refund-policy'
     | '/reset-password'
@@ -577,13 +738,17 @@ export interface FileRouteTypes {
     | '/subscribe'
     | '/symptoms'
     | '/telehealth-note'
+    | '/templates'
+    | '/terms'
     | '/c/$num'
     | '/care-plan/$slug'
     | '/ecg/$slug'
     | '/emergency/$id'
+    | '/exam-studio_/cbd'
     | '/exam-studio_/fps'
     | '/exam-studio_/kfp'
     | '/exam-studio_/mock'
+    | '/exam-studio_/pesci'
     | '/exam-studio_/progress'
     | '/exam/$slug'
     | '/gp-aids/$slug'
@@ -594,47 +759,61 @@ export interface FileRouteTypes {
     | '/procedure/$slug'
     | '/procedures/$slug'
     | '/ref/$slug'
+    | '/subscribe/$course'
     | '/t/$id'
     | '/care-plan/'
+    | '/ecg/'
     | '/exam/'
     | '/gp-aids/'
     | '/guide/'
     | '/pathways/'
     | '/procedures/'
+    | '/api/public/course-access'
     | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccountRoute: typeof AccountRoute
+  AmcTopicsRoute: typeof AmcTopicsRoute
+  AtlasRoute: typeof AtlasRoute
   AtlasDashboardRoute: typeof AtlasDashboardRoute
   BookRoute: typeof BookRoute
   CceStationsRoute: typeof CceStationsRoute
+  ClinicalPlatesRoute: typeof ClinicalPlatesRoute
   ContentsRoute: typeof ContentsRoute
   EmergenciesRoute: typeof EmergenciesRoute
   ExamBankRoute: typeof ExamBankRoute
+  ExamReviewRoute: typeof ExamReviewRoute
   ExamStudioRoute: typeof ExamStudioRoute
   ForewordRoute: typeof ForewordRoute
+  FreebiesRoute: typeof FreebiesRoute
   GpDomainsRoute: typeof GpDomainsRoute
   LibraryRoute: typeof LibraryRoute
   OwnerRoute: typeof OwnerRoute
   PanelsRoute: typeof PanelsRoute
+  PictureLibraryRoute: typeof PictureLibraryRoute
   PreviewRoute: typeof PreviewRoute
+  PrivacyRoute: typeof PrivacyRoute
   ReferenceUpdatesRoute: typeof ReferenceUpdatesRoute
   RefundPolicyRoute: typeof RefundPolicyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ReviewRoute: typeof ReviewRoute
   SignsRoute: typeof SignsRoute
-  SubscribeRoute: typeof SubscribeRoute
+  SubscribeRoute: typeof SubscribeRouteWithChildren
   SymptomsRoute: typeof SymptomsRoute
   TelehealthNoteRoute: typeof TelehealthNoteRoute
+  TemplatesRoute: typeof TemplatesRoute
+  TermsRoute: typeof TermsRoute
   CNumRoute: typeof CNumRoute
   CarePlanSlugRoute: typeof CarePlanSlugRoute
   EcgSlugRoute: typeof EcgSlugRoute
   EmergencyIdRoute: typeof EmergencyIdRoute
+  ExamStudioCbdRoute: typeof ExamStudioCbdRoute
   ExamStudioFpsRoute: typeof ExamStudioFpsRoute
   ExamStudioKfpRoute: typeof ExamStudioKfpRoute
   ExamStudioMockRoute: typeof ExamStudioMockRoute
+  ExamStudioPesciRoute: typeof ExamStudioPesciRoute
   ExamStudioProgressRoute: typeof ExamStudioProgressRoute
   ExamSlugRoute: typeof ExamSlugRoute
   GpAidsSlugRoute: typeof GpAidsSlugRoute
@@ -647,11 +826,13 @@ export interface RootRouteChildren {
   RefSlugRoute: typeof RefSlugRoute
   TIdRoute: typeof TIdRoute
   CarePlanIndexRoute: typeof CarePlanIndexRoute
+  EcgIndexRoute: typeof EcgIndexRoute
   ExamIndexRoute: typeof ExamIndexRoute
   GpAidsIndexRoute: typeof GpAidsIndexRoute
   GuideIndexRoute: typeof GuideIndexRoute
   PathwaysIndexRoute: typeof PathwaysIndexRoute
   ProceduresIndexRoute: typeof ProceduresIndexRoute
+  ApiPublicCourseAccessRoute: typeof ApiPublicCourseAccessRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
 
@@ -669,6 +850,20 @@ declare module '@tanstack/react-router' {
       path: '/account'
       fullPath: '/account'
       preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/amc-topics': {
+      id: '/amc-topics'
+      path: '/amc-topics'
+      fullPath: '/amc-topics'
+      preLoaderRoute: typeof AmcTopicsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/atlas': {
+      id: '/atlas'
+      path: '/atlas'
+      fullPath: '/atlas'
+      preLoaderRoute: typeof AtlasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/atlas-dashboard': {
@@ -692,6 +887,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CceStationsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/clinical-plates': {
+      id: '/clinical-plates'
+      path: '/clinical-plates'
+      fullPath: '/clinical-plates'
+      preLoaderRoute: typeof ClinicalPlatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contents': {
       id: '/contents'
       path: '/contents'
@@ -713,6 +915,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExamBankRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/exam-review': {
+      id: '/exam-review'
+      path: '/exam-review'
+      fullPath: '/exam-review'
+      preLoaderRoute: typeof ExamReviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/exam-studio': {
       id: '/exam-studio'
       path: '/exam-studio'
@@ -725,6 +934,13 @@ declare module '@tanstack/react-router' {
       path: '/foreword'
       fullPath: '/foreword'
       preLoaderRoute: typeof ForewordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/freebies': {
+      id: '/freebies'
+      path: '/freebies'
+      fullPath: '/freebies'
+      preLoaderRoute: typeof FreebiesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gp-domains': {
@@ -755,11 +971,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PanelsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/picture-library': {
+      id: '/picture-library'
+      path: '/picture-library'
+      fullPath: '/picture-library'
+      preLoaderRoute: typeof PictureLibraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/preview': {
       id: '/preview'
       path: '/preview'
       fullPath: '/preview'
       preLoaderRoute: typeof PreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reference-updates': {
@@ -818,6 +1048,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TelehealthNoteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/templates': {
+      id: '/templates'
+      path: '/templates'
+      fullPath: '/templates'
+      preLoaderRoute: typeof TemplatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/c/$num': {
       id: '/c/$num'
       path: '/c/$num'
@@ -839,6 +1083,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CarePlanSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ecg/': {
+      id: '/ecg/'
+      path: '/ecg'
+      fullPath: '/ecg/'
+      preLoaderRoute: typeof EcgIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ecg/$slug': {
       id: '/ecg/$slug'
       path: '/ecg/$slug'
@@ -851,6 +1102,13 @@ declare module '@tanstack/react-router' {
       path: '/emergency/$id'
       fullPath: '/emergency/$id'
       preLoaderRoute: typeof EmergencyIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exam-studio_/cbd': {
+      id: '/exam-studio_/cbd'
+      path: '/exam-studio/cbd'
+      fullPath: '/exam-studio/cbd'
+      preLoaderRoute: typeof ExamStudioCbdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/exam-studio_/fps': {
@@ -872,6 +1130,13 @@ declare module '@tanstack/react-router' {
       path: '/exam-studio/mock'
       fullPath: '/exam-studio/mock'
       preLoaderRoute: typeof ExamStudioMockRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exam-studio_/pesci': {
+      id: '/exam-studio_/pesci'
+      path: '/exam-studio/pesci'
+      fullPath: '/exam-studio/pesci'
+      preLoaderRoute: typeof ExamStudioPesciRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/exam-studio_/progress': {
@@ -979,11 +1244,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RefSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/subscribe/$course': {
+      id: '/subscribe/$course'
+      path: '/$course'
+      fullPath: '/subscribe/$course'
+      preLoaderRoute: typeof SubscribeCourseRouteImport
+      parentRoute: typeof SubscribeRoute
+    }
     '/t/$id': {
       id: '/t/$id'
       path: '/t/$id'
       fullPath: '/t/$id'
       preLoaderRoute: typeof TIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/course-access': {
+      id: '/api/public/course-access'
+      path: '/api/public/course-access'
+      fullPath: '/api/public/course-access'
+      preLoaderRoute: typeof ApiPublicCourseAccessRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/payments/webhook': {
@@ -996,37 +1275,60 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface SubscribeRouteChildren {
+  SubscribeCourseRoute: typeof SubscribeCourseRoute
+}
+
+const SubscribeRouteChildren: SubscribeRouteChildren = {
+  SubscribeCourseRoute: SubscribeCourseRoute,
+}
+
+const SubscribeRouteWithChildren = SubscribeRoute._addFileChildren(
+  SubscribeRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccountRoute: AccountRoute,
+  AmcTopicsRoute: AmcTopicsRoute,
+  AtlasRoute: AtlasRoute,
   AtlasDashboardRoute: AtlasDashboardRoute,
   BookRoute: BookRoute,
   CceStationsRoute: CceStationsRoute,
+  ClinicalPlatesRoute: ClinicalPlatesRoute,
   ContentsRoute: ContentsRoute,
   EmergenciesRoute: EmergenciesRoute,
   ExamBankRoute: ExamBankRoute,
+  ExamReviewRoute: ExamReviewRoute,
   ExamStudioRoute: ExamStudioRoute,
   ForewordRoute: ForewordRoute,
+  FreebiesRoute: FreebiesRoute,
   GpDomainsRoute: GpDomainsRoute,
   LibraryRoute: LibraryRoute,
   OwnerRoute: OwnerRoute,
   PanelsRoute: PanelsRoute,
+  PictureLibraryRoute: PictureLibraryRoute,
   PreviewRoute: PreviewRoute,
+  PrivacyRoute: PrivacyRoute,
   ReferenceUpdatesRoute: ReferenceUpdatesRoute,
   RefundPolicyRoute: RefundPolicyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ReviewRoute: ReviewRoute,
   SignsRoute: SignsRoute,
-  SubscribeRoute: SubscribeRoute,
+  SubscribeRoute: SubscribeRouteWithChildren,
   SymptomsRoute: SymptomsRoute,
   TelehealthNoteRoute: TelehealthNoteRoute,
+  TemplatesRoute: TemplatesRoute,
+  TermsRoute: TermsRoute,
   CNumRoute: CNumRoute,
   CarePlanSlugRoute: CarePlanSlugRoute,
   EcgSlugRoute: EcgSlugRoute,
   EmergencyIdRoute: EmergencyIdRoute,
+  ExamStudioCbdRoute: ExamStudioCbdRoute,
   ExamStudioFpsRoute: ExamStudioFpsRoute,
   ExamStudioKfpRoute: ExamStudioKfpRoute,
   ExamStudioMockRoute: ExamStudioMockRoute,
+  ExamStudioPesciRoute: ExamStudioPesciRoute,
   ExamStudioProgressRoute: ExamStudioProgressRoute,
   ExamSlugRoute: ExamSlugRoute,
   GpAidsSlugRoute: GpAidsSlugRoute,
@@ -1039,11 +1341,13 @@ const rootRouteChildren: RootRouteChildren = {
   RefSlugRoute: RefSlugRoute,
   TIdRoute: TIdRoute,
   CarePlanIndexRoute: CarePlanIndexRoute,
+  EcgIndexRoute: EcgIndexRoute,
   ExamIndexRoute: ExamIndexRoute,
   GpAidsIndexRoute: GpAidsIndexRoute,
   GuideIndexRoute: GuideIndexRoute,
   PathwaysIndexRoute: PathwaysIndexRoute,
   ProceduresIndexRoute: ProceduresIndexRoute,
+  ApiPublicCourseAccessRoute: ApiPublicCourseAccessRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
 export const routeTree = rootRouteImport

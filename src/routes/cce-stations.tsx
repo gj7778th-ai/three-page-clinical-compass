@@ -75,7 +75,7 @@ function CceStations() {
           </div>
           <div className="flex gap-3 text-sm">
             <Link to="/exam-studio" className="underline text-muted-foreground">Exam Studio</Link>
-            <Link to="/" className="underline text-muted-foreground">Home</Link>
+            <Link to="/atlas" className="underline text-muted-foreground">Home</Link>
           </div>
         </div>
       </header>

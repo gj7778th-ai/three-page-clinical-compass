@@ -337,6 +337,26 @@
   {
    "group": "Adolescents / Young Mothers (<18 years)",
    "advice": "High vulnerability to coercive control and exploitation. Assess Gillick competence, mandatory child protection reporting requirements, and link with young-parent specialist antenatal programs."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Plan for the infant’s safety before and after birth, including safe access to postnatal care. Arrange urgent assessment of any suspected infant injury and follow local child-protection reporting requirements."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Ask privately about reproductive coercion and safety, and offer a confidential referral to a family violence service. Arrange urgent obstetric assessment for abdominal trauma, vaginal bleeding or reduced fetal movements."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider transport, limited local services and privacy in small communities when planning care. Offer telehealth or phone support only if the patient has a safe, private way to use it."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Offer accessible communication and a private consultation without the partner or carer, who may be the person using abuse. Ask about control of personal care, mobility aids, medication or finances, and support the patient’s decisions."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient’s name, pronouns and terms for relationships, and do not assume the abusive person’s gender. Ask privately about threats to disclose identity or restrict access to gender-affirming care, and offer inclusive specialist support."
   }
  ],
  "patientEducation": [
@@ -707,5 +727,173 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Private conversation",
+    "ask": "Is it safe to speak now, without your partner, family member or carer present?"
+   },
+   {
+    "step": "Patient priorities",
+    "ask": "What would you most like help with today?"
+   },
+   {
+    "step": "Agree on next steps",
+    "ask": "Which options feel safe and useful to you? We can go at your pace."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Current safety",
+    "q": "Are you safe to talk here, and is anyone waiting for you or monitoring this conversation?",
+    "why": "Determines whether a private discussion is possible."
+   },
+   {
+    "area": "Request",
+    "q": "What prompted you to seek help today, and what would you like from this appointment?",
+    "why": "Identifies the patient's priorities."
+   },
+   {
+    "area": "Pattern",
+    "q": "When did the controlling or abusive behaviour start, and has it changed during pregnancy?",
+    "why": "Identifies onset and escalation."
+   },
+   {
+    "area": "Control",
+    "q": "Does anyone control where you go, whom you see, your money, or your access to antenatal care?",
+    "why": "Identifies practical restrictions and support needs."
+   },
+   {
+    "area": "Threats",
+    "q": "Has anyone threatened to harm you, your baby, other children, pets or themselves, or have they access to weapons?",
+    "why": "Identifies serious safety concerns."
+   },
+   {
+    "area": "Neck pressure",
+    "q": "Has anyone put pressure on your neck or stopped you breathing, and when did this last happen?",
+    "why": "Identifies a serious safety concern requiring urgent clinical attention."
+   },
+   {
+    "area": "Reproductive autonomy",
+    "q": "Has anyone pressured you about becoming pregnant or about continuing or ending this pregnancy?",
+    "why": "Identifies coercion and support for autonomous decisions."
+   },
+   {
+    "area": "Sexual coercion",
+    "q": "Has anyone pressured or forced you into sexual activity? You do not need to give details unless you wish to.",
+    "why": "Offers an opening for confidential specialist support."
+   },
+   {
+    "area": "Children",
+    "q": "Are there other children involved, and are you worried about their safety or what they have witnessed?",
+    "why": "Informs family safety planning and reporting obligations."
+   },
+   {
+    "area": "Leaving and housing",
+    "q": "Are you considering leaving or changing where you stay, and what might make that safer or harder?",
+    "why": "Identifies accommodation needs and potential escalation."
+   },
+   {
+    "area": "Digital safety",
+    "q": "Can anyone access your phone, location, messages, appointments or health records? Is there a safer way to contact you?",
+    "why": "Reduces the risk of unsafe communication."
+   },
+   {
+    "area": "Support and access",
+    "q": "Is there someone you trust, or an interpreter, Aboriginal health worker or disability support person you would like involved privately?",
+    "why": "Supports accessible, culturally safe care."
+   },
+   {
+    "area": "Practical needs",
+    "q": "Do you need help with transport, money, accommodation, legal advice, visa concerns or attending pregnancy appointments?",
+    "why": "Guides practical referrals."
+   },
+   {
+    "area": "Follow-up",
+    "q": "Would you like us to contact a specialist service with you, and when and how could we safely follow up?",
+    "why": "Enables a patient-directed referral and safe review."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Immediate safety",
+    "need": "A plan tailored to the patient's circumstances, including children.",
+    "solution": "If safe, discuss a trusted contact, possible safe destination and emergency options; do not pressure the patient to leave."
+   },
+   {
+    "issue": "Digital monitoring",
+    "need": "Avoid alerting the person using abuse.",
+    "solution": "Agree on safe contact and device use. Do not routinely clear history or disable tracking, as changes may be noticed."
+   },
+   {
+    "issue": "Confidentiality",
+    "need": "Understand who may see records and communications.",
+    "solution": "Discuss record and portal access and their limits; do not promise absolute privacy or that information can never be shared."
+   },
+   {
+    "issue": "Legal and reporting uncertainty",
+    "need": "Accurate advice for the relevant jurisdiction.",
+    "solution": "Check current state or territory law and local policy; coercive-control offences and reporting duties vary."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Respect autonomy and provide trauma-informed support",
+    "detail": "Listen, validate, ask permission and offer choices without blaming or forcing disclosure.",
+    "source": "RACGP, Abuse and violence: Working with our patients in general practice (White Book)"
+   },
+   {
+    "duty": "Protect confidentiality",
+    "detail": "Explain privacy limits and discuss the risks of shared records, messages and devices before documenting or sharing information.",
+    "source": "RACGP White Book; Office of the Australian Information Commissioner, Australian Privacy Principles"
+   },
+   {
+    "duty": "Consider child safety and mandatory reporting",
+    "detail": "Check applicable state or territory requirements and seek advice when uncertain. Explain any required disclosure where safe and appropriate.",
+    "source": "Relevant state or territory child protection legislation; RACGP White Book"
+   }
+  ],
+  "sampleWording": [
+   "I believe you. What is happening is not your fault.",
+   "You do not have to make a decision about leaving today. We can discuss options that feel safe for you.",
+   "Before we record or share anything, let's talk about who might be able to see it and any limits to confidentiality."
+  ],
+  "documents": [
+   "Record the patient's account in their own words where appropriate, and document agreed actions and any referral consent.",
+   "Check local record and portal access arrangements before entering or sharing sensitive information; avoid unsafe patient-held material."
+  ],
+  "actions": [
+   {
+    "action": "If there is immediate danger, call 000 when safe to do so.",
+    "who": "Patient or practice team",
+    "when": "Immediately"
+   },
+   {
+    "action": "Offer a warm referral to 1800RESPECT on 1800 737 732 or a local specialist family violence service, using a safe phone or device.",
+    "who": "GP and patient",
+    "when": "Today, if the patient agrees"
+   },
+   {
+    "action": "Offer antenatal social work and practical or legal support, with consent and a safe communication plan.",
+    "who": "GP and patient",
+    "when": "As soon as feasible"
+   },
+   {
+    "action": "Agree on a safe way and time to review the plan; do not send messages unless safe.",
+    "who": "GP and patient",
+    "when": "Before the consultation ends"
+   }
+  ],
+  "switchToClinical": [
+   "Recent neck compression or strangulation: arrange urgent medical assessment, even if the person feels well.",
+   "Abdominal assault, vaginal bleeding, severe abdominal pain or reduced fetal movements: urgent maternity or emergency assessment; call 000 if immediate danger or urgent transport is needed.",
+   "Immediate risk of serious harm or imminent self-harm: call 000 and arrange emergency support."
+  ]
  }
 }

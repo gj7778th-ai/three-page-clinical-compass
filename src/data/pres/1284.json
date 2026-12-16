@@ -6,7 +6,7 @@
  "subtitle": "Comprehensive general practice assessment, luteal phase support, and risk stratification after assisted reproductive technology",
  "objectives": [
   "Accurately calculate gestational age and estimated date of delivery (EDD) based on embryo transfer details (Day 3 vs Day 5 blastocyst)",
-  "Manage luteal phase support medications (progesterone, oestrogen, clexane, aspirin) safely in coordination with the fertility clinic",
+  "Manage luteal phase support medications (progesterone, oestrogen, enoxaparin, aspirin) safely in coordination with the fertility clinic",
   "Differentiate and urgently identify red-flag early pregnancy complications (heterotopic pregnancy, ectopic pregnancy, late-onset OHSS, early pregnancy loss)",
   "Implement evidence-based first-trimester routine antenatal screening, immunisations, and genetic counseling aligned with pre-implantation genetic testing (PGT) status",
   "Address heightened psychological vulnerability, anxiety, and transition from specialized fertility care to community shared maternity care"
@@ -392,6 +392,34 @@
   {
    "group": "Multiple Gestation (Twins/Triplets)",
    "advice": "Significantly higher risk of hyperemesis, OHSS, gestational diabetes, pre-eclampsia, preterm birth, and twin-to-twin transfusion if monochorionic. Refer early to maternal-fetal medicine (MFM)."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess decision-making capacity and explain confidentiality and its limits; involve a trusted support person if the patient wishes. Offer age-appropriate, non-judgemental antenatal care and assess safety and support needs."
+  },
+  {
+   "group": "Older adults",
+   "advice": "For older recipients, including postmenopausal patients using donor eggs, arrange early obstetric review of cardiovascular health, comorbidities and medicines. Individualise care rather than making assumptions based on age alone."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care and, if the patient wishes, involvement of an Aboriginal and Torres Strait Islander health worker or Aboriginal Community Controlled Health Service. Discuss preferred location of antenatal care and birth, including connections to family and Country."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified healthcare interpreter rather than relying on family or a partner. Explain the timing of scans and antenatal care and check understanding of prescribed fertility medicines and how to obtain them."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Coordinate early ultrasound and antenatal referral locally where possible, and confirm a reliable supply of prescribed fertility medicines. Agree on an emergency plan for severe abdominal pain, fainting or heavy bleeding, including transport to urgent care."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about accessible communication, examination and appointment needs, and offer support for decision-making without assuming incapacity. Obtain the patient's own consent wherever they have capacity and involve support people according to their preferences."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient's name, pronouns and preferred terms for their body and family, and do not assume partner identity or reproductive history. Discuss donor conception or parentage sensitively where relevant, while respecting privacy and consent."
   }
  ],
  "patientEducation": [
@@ -758,6 +786,434 @@
     "Caesarean scar pregnancy",
     "Non-viable biochemical pregnancy"
    ]
+  },
+  {
+   "variant": "Pregnancy after fresh stimulated embryo transfer",
+   "ddx": "Late-onset ovarian hyperstimulation syndrome, Adnexal torsion",
+   "clue": "Rapid distension, oliguria or sudden unilateral pain requires urgent assessment and pelvic ultrasound.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Post-menopause",
+   "ddx": "Viable normal intrauterine pregnancy, Early pregnancy loss, including threatened, anembryonic, inevitable or incomplete miscarriage",
+   "clue": "After donor-oocyte treatment, confirm location and viability and arrange early obstetric review of comorbidities and medicines.",
+   "kind": "age-sex"
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When was the embryo transferred and how old was it?",
+    "answers": [
+     {
+      "answer": "Day 5 embryo transferred",
+      "pointsTo": "IVF pregnancy dating",
+      "why": "Gestational age on transfer day was 2 weeks and 5 days; EDD is transfer date plus 261 days."
+     },
+     {
+      "answer": "Day 3 embryo transferred",
+      "pointsTo": "IVF pregnancy dating",
+      "why": "Gestational age on transfer day was 2 weeks and 3 days; EDD is transfer date plus 263 days."
+     }
+    ]
+   },
+   {
+    "q": "Are you experiencing one-sided pelvic pain, shoulder-tip pain or fainting?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Ectopic pregnancy; heterotopic pregnancy",
+      "why": "Rupture can cause haemoperitoneum; call 000 for severe pain, fainting or collapse."
+     }
+    ]
+   },
+   {
+    "q": "Has your abdomen enlarged rapidly, or has your urine output fallen after ovarian stimulation?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Late-onset ovarian hyperstimulation syndrome",
+      "why": "Pregnancy-related hCG can worsen fluid shifts after a stimulated cycle."
+     }
+    ]
+   },
+   {
+    "q": "Is there sudden severe unilateral pelvic pain with vomiting?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Adnexal torsion",
+      "why": "An enlarged ovary can twist and requires urgent assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is there sudden breathlessness, chest pain or unilateral leg swelling?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Venous thromboembolism",
+      "why": "Pulmonary embolism or DVT needs emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Does light spotting occur immediately after inserting vaginal progesterone?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Cervical or vaginal irritation",
+      "why": "Local irritation is possible, but bleeding still warrants pregnancy assessment."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Dating and cycle",
+    "q": "What were the transfer date, embryo age in days and fresh or frozen transfer protocol?",
+    "why": "Establish IVF gestational age and assess stimulation-related risks."
+   },
+   {
+    "area": "Embryos and testing",
+    "q": "How many embryos were transferred, and was PGT-A or PGT-M performed?",
+    "why": "Assess multiple-pregnancy risk and explain residual genetic risk."
+   },
+   {
+    "area": "Pregnancy confirmation",
+    "q": "When was the first positive test, have hCG levels been measured, and what has the fertility clinic told you?",
+    "why": "Clarify the timeline and avoid duplicating tests."
+   },
+   {
+    "area": "Pain",
+    "q": "When did pain start, where is it, is it one-sided or sudden, and does it radiate to the shoulder or rectum?",
+    "why": "Identify ectopic pregnancy, torsion or intra-abdominal bleeding."
+   },
+   {
+    "area": "Bleeding",
+    "q": "Is there spotting or fresh bleeding, how many pads are used, and have you passed clots or tissue?",
+    "why": "Assess severity and possible pregnancy loss."
+   },
+   {
+    "area": "Collapse",
+    "q": "Have you felt dizzy or faint, collapsed, or become unusually weak?",
+    "why": "Identify possible haemodynamic compromise."
+   },
+   {
+    "area": "Ovarian stimulation",
+    "q": "Was this a stimulated fresh cycle, how many eggs were collected, and were you told you had or were at risk of OHSS?",
+    "why": "Identify risk of late-onset OHSS."
+   },
+   {
+    "area": "Fluid shifts",
+    "q": "Has abdominal girth or weight increased quickly, are you vomiting, and how much urine are you passing?",
+    "why": "Assess OHSS severity and hydration."
+   },
+   {
+    "area": "Thrombosis",
+    "q": "Have you had sudden breathlessness, pleuritic chest pain, coughing blood, or a painful swollen leg?",
+    "why": "Identify possible pulmonary embolism or DVT."
+   },
+   {
+    "area": "Urinary and infection symptoms",
+    "q": "Do you have dysuria, frequency, fever, flank pain or unusual discharge?",
+    "why": "Identify urinary or genital infection."
+   },
+   {
+    "area": "Medication reconciliation",
+    "q": "What progesterone, oestradiol, aspirin, anticoagulants, supplements and other medicines are you taking, at what doses, and what stop dates were advised?",
+    "why": "Prevent unintended changes and identify bleeding or interaction risks."
+   },
+   {
+    "area": "Previous history",
+    "q": "Have you had an ectopic pregnancy, tubal surgery, pelvic infection, miscarriage, thrombosis or a significant medical condition?",
+    "why": "Individualise risk and antenatal care."
+   },
+   {
+    "area": "Nausea and function",
+    "q": "Are you able to keep down food, fluids and medicines, and how are symptoms affecting work and daily activities?",
+    "why": "Assess dehydration and need for treatment."
+   },
+   {
+    "area": "Wellbeing and safety",
+    "q": "How are you coping after treatment, do you feel safe and supported at home, and have you had thoughts of harming yourself?",
+    "why": "Identify perinatal distress and urgent safety needs."
+   },
+   {
+    "area": "Exposures",
+    "q": "Are you using alcohol, tobacco, vapes, recreational drugs or herbal products, and have you had any relevant infection exposures?",
+    "why": "Guide pregnancy-specific harm reduction and screening."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Transvaginal ultrasound",
+    "why": "Confirm location, viability and number of pregnancies; examine both adnexa. Coordinate routine scanning at 6–7 weeks or arrange earlier for symptoms.",
+    "positive": "An intrauterine yolk sac or embryo confirms an intrauterine pregnancy; a separate adnexal gestational sac suggests ectopic pregnancy.",
+    "changes": "Urgent gynaecology assessment for suspected ectopic or heterotopic pregnancy; an intrauterine pregnancy does not exclude heterotopic pregnancy."
+   },
+   {
+    "test": "Serial quantitative serum hCG, approximately 48 hours apart",
+    "why": "Assist follow-up when pregnancy location or viability is uncertain.",
+    "positive": "A plateau, fall or slower-than-expected rise raises concern for an abnormal pregnancy but does not establish its location.",
+    "changes": "Arrange repeat imaging and early-pregnancy service review; do not diagnose ectopic pregnancy from an hCG threshold alone."
+   },
+   {
+    "test": "Full blood count, electrolytes, creatinine and liver function",
+    "why": "Assess suspected OHSS, dehydration or significant bleeding.",
+    "positive": "Haemoconcentration, renal impairment, electrolyte disturbance or raised liver enzymes support significant OHSS; falling haemoglobin may accompany bleeding.",
+    "changes": "Escalate to same-day specialist assessment or ED according to symptoms and severity."
+   },
+   {
+    "test": "Blood group and antibody screen",
+    "why": "Routine antenatal assessment and management planning if bleeding occurs.",
+    "positive": "RhD-negative status or a clinically significant red-cell antibody.",
+    "changes": "Follow current local guidance on anti-D after sensitising events and refer for antibody management where needed; first-trimester bleeding does not automatically require anti-D."
+   },
+   {
+    "test": "Midstream urine culture",
+    "why": "Screen at booking for asymptomatic bacteriuria and investigate urinary symptoms.",
+    "positive": "Significant growth of a urinary pathogen.",
+    "changes": "Treat with a pregnancy-appropriate antibiotic guided by susceptibility and arrange a test-of-cure culture."
+   },
+   {
+    "test": "First-trimester antenatal blood tests",
+    "why": "Offer blood count, HIV, hepatitis B, hepatitis C and syphilis testing and immunity assessment according to local antenatal guidance.",
+    "positive": "A positive infection screen, anaemia or non-immunity requiring follow-up.",
+    "changes": "Confirm and treat or refer as appropriate; defer live rubella and varicella vaccines until after pregnancy."
+   },
+   {
+    "test": "Thyroid function tests",
+    "why": "Assess known thyroid disease or other clinical indications, including relevant fertility-clinic findings.",
+    "positive": "TSH outside the pregnancy- and assay-specific reference range, with free T4 helping classify thyroid dysfunction.",
+    "changes": "Interpret in context and seek obstetric or endocrine advice when indicated; a TSH above 2.5 alone does not mandate levothyroxine."
+   },
+   {
+    "test": "Compression ultrasound; pregnancy-adapted pulmonary embolism imaging",
+    "why": "Investigate suspected DVT or pulmonary embolism urgently.",
+    "positive": "A non-compressible vein indicates DVT; a pulmonary arterial filling defect on CTPA or a compatible ventilation-perfusion scan supports PE.",
+    "changes": "Emergency treatment and specialist-led anticoagulation; do not delay indicated imaging solely because of pregnancy."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Viable normal intrauterine pregnancy",
+    "features": "Positive test after transfer; mild cramping or light spotting may occur.",
+    "discriminator": "Appropriately located intrauterine pregnancy with cardiac activity at the expected gestation.",
+    "tests": "Transvaginal ultrasound at 6–7 weeks, earlier if symptomatic.",
+    "expected": "Intrauterine embryo with cardiac activity when development is sufficiently advanced.",
+    "management": "Continue the clinic-prescribed luteal support; folic acid 500 micrograms orally daily and iodine 150 micrograms orally daily unless individually contraindicated.",
+    "disposition": "Review scan with GP or fertility clinic at 6–7 weeks; arrange antenatal booking."
+   },
+   {
+    "tier": "common",
+    "condition": "Subchorionic haematoma",
+    "features": "Vaginal spotting or bleeding, sometimes with mild cramping.",
+    "discriminator": "A collection adjacent to the gestational sac on ultrasound.",
+    "tests": "Transvaginal ultrasound; blood group and antibody screen if not known.",
+    "expected": "Perigestational hypoechoic collection; viability assessed separately.",
+    "management": "Expectant management if stable; continue prescribed progesterone and assess anti-D need under local guidance.",
+    "disposition": "GP or early-pregnancy service review within days, with repeat ultrasound if clinically indicated; ED for heavy bleeding, severe pain or fainting."
+   },
+   {
+    "tier": "common",
+    "condition": "Early pregnancy loss, including threatened, anembryonic, inevitable or incomplete miscarriage",
+    "features": "Bleeding and cramps; tissue passage or an open cervix may occur with an incomplete or inevitable loss.",
+    "discriminator": "Ultrasound and examination distinguish a continuing pregnancy from confirmed loss and identify retained tissue.",
+    "tests": "Transvaginal ultrasound; blood group and antibody screen; serial hCG or repeat ultrasound when findings are uncertain.",
+    "expected": "Confirmed loss requires accepted ultrasound criteria or appropriate interval findings; retained intrauterine tissue may be seen after incomplete loss.",
+    "management": "If stable, discuss expectant, medical or surgical options with the early-pregnancy service after diagnosis is confirmed; review prescribed hormones with the fertility clinic.",
+    "disposition": "Same-day early-pregnancy assessment for significant bleeding or pain; ED for haemodynamic symptoms, heavy bleeding, fever or severe pain."
+   },
+   {
+    "tier": "common",
+    "condition": "Corpus luteum cyst, including rupture",
+    "features": "Unilateral pelvic discomfort; sudden pain may follow cyst rupture.",
+    "discriminator": "Adnexal cyst arising from the ovary; rupture may cause free fluid or haemoperitoneum.",
+    "tests": "Transvaginal ultrasound and full blood count.",
+    "expected": "Ovarian cyst, sometimes with surrounding free fluid; haemoglobin may fall with significant haemorrhage.",
+    "management": "For stable mild pain, paracetamol 1 g orally up to four times daily as needed, maximum 4 g daily; significant bleeding requires gynaecological management.",
+    "disposition": "Same-day assessment for new unilateral pain; ED immediately for severe pain, syncope or suspected bleeding."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Higher-order multiple gestation",
+    "features": "More likely after transfer of multiple embryos; occasionally follows embryo splitting.",
+    "discriminator": "Three or more intrauterine gestations identified on ultrasound.",
+    "tests": "Early obstetric ultrasound.",
+    "expected": "Multiple gestational sacs or embryos; document chorionicity and amnionicity where possible.",
+    "management": "Continue prescribed luteal support and arrange individualised high-risk antenatal care.",
+    "disposition": "Prompt obstetric or maternal-fetal medicine referral after confirmation."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Urinary tract infection or asymptomatic bacteriuria",
+    "features": "Dysuria and frequency with cystitis; bacteriuria may cause no symptoms.",
+    "discriminator": "A urinary pathogen on culture; fever or flank pain suggests upper-tract infection.",
+    "tests": "Midstream urine culture and susceptibility testing.",
+    "expected": "Significant growth of a urinary pathogen.",
+    "management": "For uncomplicated lower infection or bacteriuria, cefalexin 500 mg orally twice daily for 5 days when appropriate to susceptibility and allergy history; arrange test-of-cure culture.",
+    "disposition": "GP review when culture returns and after treatment; same-day hospital assessment for fever, flank pain, vomiting or systemic illness."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Late-onset ovarian hyperstimulation syndrome",
+    "features": "After ovarian stimulation, progressive abdominal distension, nausea, rapid weight gain or reduced urine output.",
+    "discriminator": "Enlarged multicystic ovaries and ascites in the appropriate post-stimulation setting.",
+    "tests": "Pelvic ultrasound, full blood count, electrolytes, creatinine and liver function.",
+    "expected": "Ovarian enlargement and free fluid; significant disease may show haemoconcentration, renal impairment or electrolyte disturbance.",
+    "management": "Mild stable disease: drink to thirst, record daily weight and urine output, and use paracetamol 1 g orally up to four times daily as needed, maximum 4 g daily. Thromboprophylaxis and fluid management require specialist assessment.",
+    "disposition": "Contact fertility clinic the same day; ED for severe pain, breathlessness, oliguria, persistent vomiting or rapidly increasing distension."
+   },
+   {
+    "tier": "rare",
+    "condition": "Heterotopic pregnancy",
+    "features": "Pelvic pain, bleeding, shoulder-tip pain or collapse after assisted reproduction.",
+    "discriminator": "A concurrent intrauterine pregnancy does not exclude an extrauterine pregnancy.",
+    "tests": "Urgent transvaginal ultrasound including both adnexa and assessment for free fluid.",
+    "expected": "Intrauterine pregnancy plus a separate extrauterine gestation or suspicious adnexal mass.",
+    "management": "Urgent gynaecological management, often surgery; systemic methotrexate is contraindicated when an ongoing intrauterine pregnancy is intended.",
+    "disposition": "Immediate ED and on-call gynaecology; call 000 for severe pain, syncope or instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Tubal or non-tubal ectopic pregnancy",
+    "features": "Unilateral pelvic pain or bleeding; rupture can cause shoulder-tip pain and collapse.",
+    "discriminator": "Extrauterine gestational sac or suspicious adnexal mass; location can initially remain unknown.",
+    "tests": "Urgent transvaginal ultrasound and quantitative hCG; full blood count and blood group if bleeding.",
+    "expected": "Extrauterine gestational sac or adnexal mass, sometimes with free fluid; hCG alone cannot establish location.",
+    "management": "Urgent gynaecology assessment for surgery, medical treatment or close surveillance according to stability and findings.",
+    "disposition": "Same-day emergency assessment; call 000 if severe pain, fainting or instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Adnexal torsion",
+    "features": "Sudden severe unilateral pelvic pain, often with nausea or vomiting, particularly with an enlarged ovary.",
+    "discriminator": "Abrupt severe pain with an enlarged ovary; preserved Doppler flow does not exclude torsion.",
+    "tests": "Urgent pelvic ultrasound with Doppler; diagnosis may require surgery.",
+    "expected": "Enlarged ovary, peripheral follicles or twisted pedicle; blood flow may still be present.",
+    "management": "Urgent gynaecological assessment for operative detorsion; provide analgesia while arranging transfer.",
+    "disposition": "Immediate ED and on-call gynaecology."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Venous thromboembolism",
+    "features": "Unilateral painful leg swelling with DVT; sudden breathlessness, pleuritic pain or haemoptysis with pulmonary embolism.",
+    "discriminator": "Objective vascular imaging confirms thrombosis; risk is increased with significant OHSS.",
+    "tests": "Compression ultrasound for suspected DVT; CTPA or ventilation-perfusion imaging for suspected PE as directed by the emergency team.",
+    "expected": "Non-compressible thrombosed vein or imaging evidence of pulmonary embolism.",
+    "management": "Emergency assessment and anticoagulation under the treating team, balancing bleeding risk.",
+    "disposition": "Immediate ED; call 000 for severe breathlessness, chest pain, collapse or haemoptysis."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Cervical or vaginal irritation from progesterone pessaries",
+    "features": "Light contact spotting or local soreness after pessary insertion.",
+    "discriminator": "Visible local irritation with no other identified cause; timing alone does not exclude pregnancy complications.",
+    "tests": "Clinical diagnosis – no routine investigations required for confirmed local irritation; assess pregnancy-related bleeding as indicated.",
+    "expected": "Local mucosal irritation may be visible on a gently performed speculum examination.",
+    "management": "Continue prescribed progesterone; ask the fertility clinic about an alternative preparation or route if irritation persists.",
+    "disposition": "Contact GP or fertility clinic promptly for bleeding; ED for heavy bleeding, severe pain or fainting."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "progesterone",
+    "dose": "Continue the individual fertility clinic's prescribed dose; do not substitute or stop without its advice.",
+    "route": "As prescribed",
+    "frequency": "As prescribed",
+    "duration": "As directed by the fertility clinic",
+    "adverse": "Vaginal irritation or discharge, bloating, drowsiness.",
+    "contraindications": "Check the prescribed formulation and individual contraindications; seek urgent review for new significant bleeding.",
+    "monitoring": "Adherence and adverse effects; progesterone testing only if directed by the fertility clinic.",
+    "source": "Australian Medicines Handbook; treating fertility clinic protocol"
+   },
+   {
+    "drug": "folic acid",
+    "dose": "500 micrograms",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Until the end of the first trimester",
+    "adverse": "Usually well tolerated; occasional gastrointestinal upset.",
+    "contraindications": "Hypersensitivity; investigate possible vitamin B12 deficiency when relevant.",
+    "monitoring": "Check supplement contents and whether a higher dose is indicated.",
+    "source": "Australian pregnancy care guidelines"
+   },
+   {
+    "drug": "potassium iodide",
+    "dose": "Amount providing 150 micrograms iodine",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "During pregnancy",
+    "adverse": "Occasional gastrointestinal upset; excess iodine can affect thyroid function.",
+    "contraindications": "Seek individual advice for pre-existing thyroid disease.",
+    "monitoring": "Check total iodine in supplements and review thyroid history.",
+    "source": "Australian pregnancy care guidelines"
+   },
+   {
+    "drug": "paracetamol",
+    "dose": "1 g, maximum 4 g in 24 hours",
+    "route": "oral",
+    "frequency": "Up to four times daily as needed",
+    "duration": "Short term",
+    "adverse": "Overdose can cause serious liver injury.",
+    "contraindications": "Hypersensitivity; use caution with liver disease, low body weight or other paracetamol-containing products.",
+    "monitoring": "Total daily dose and persistence or worsening of pain.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "cefalexin",
+    "dose": "500 mg",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "5 days",
+    "adverse": "Nausea, diarrhoea, rash.",
+    "contraindications": "Serious immediate hypersensitivity to cefalexin or a relevant beta-lactam antibiotic.",
+    "monitoring": "Urine culture susceptibility, symptom response and test-of-cure culture.",
+    "source": "Therapeutic Guidelines: urinary tract infection in pregnancy"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe pelvic or shoulder-tip pain with fainting or collapse, severe breathlessness or chest pain, or heavy bleeding with weakness or dizziness.",
+    "Attend ED immediately for sudden severe unilateral pain, suspected torsion, rapidly increasing abdominal swelling with reduced urine, or inability to keep fluids down.",
+    "An intrauterine pregnancy on ultrasound does not rule out a concurrent ectopic pregnancy."
+   ],
+   "amber": [
+    "Contact the fertility clinic or GP the same day for new bleeding, pelvic pain, increasing bloating, rapid weight gain, urinary symptoms or uncertainty about medicines.",
+    "If prescribed progesterone, oestradiol, aspirin or anticoagulation, do not change the regimen independently; seek urgent advice if significant bleeding or another suspected adverse effect occurs."
+   ],
+   "green": [
+    "Keep the planned 6–7 week scan and review, or arrange earlier assessment if symptoms develop.",
+    "Take pregnancy supplements, confirm the clinic's medication plan and arrange antenatal booking.",
+    "Ask for psychological support or a review sooner if anxiety or functioning worsens."
+   ]
+  },
+  "pearls": [
+   "IVF dating uses transfer date and embryo age rather than the last menstrual period.",
+   "PGT does not replace the offer of standard prenatal screening or diagnostic testing and structural ultrasound.",
+   "An isolated hCG value or an empty uterus above a fixed hCG threshold does not by itself diagnose ectopic pregnancy.",
+   "Normal ovarian Doppler flow does not exclude torsion.",
+   "Other existing considerations include hydatidiform mole, acute appendicitis, hyperemesis gravidarum, gastroenteritis and constipation; investigate according to their individual clinical clues.",
+   "OHSS anticoagulation is usually prophylactic when indicated; therapeutic dosing is for a separate indication such as confirmed thrombosis, not OHSS alone."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy after fresh stimulated embryo transfer",
+    "ddx": "Late-onset ovarian hyperstimulation syndrome, Adnexal torsion",
+    "clue": "Rapid distension, oliguria or sudden unilateral pain requires urgent assessment and pelvic ultrasound."
+   },
+   {
+    "variant": "Post-menopause",
+    "ddx": "Viable normal intrauterine pregnancy, Early pregnancy loss, including threatened, anembryonic, inevitable or incomplete miscarriage",
+    "clue": "After donor-oocyte treatment, confirm location and viability and arrange early obstetric review of comorbidities and medicines."
+   }
+  ]
+ }
 }

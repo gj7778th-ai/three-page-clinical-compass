@@ -274,6 +274,22 @@
   {
    "group": "Limited access or vulnerability",
    "advice": "Offer an accredited interpreter, accessible collection and a reliable contact plan; discuss privacy, cost and practical barriers."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Use age-specific reference intervals and minimise blood volume, coordinating collections where possible. Fever in an infant under 3 months requires urgent clinical assessment; do not let routine testing delay referral."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Check local collection availability, specimen transport requirements and costs before ordering, and use point-of-care tests appropriately. Agree on how results will be communicated and acted on, including after-hours results."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and reasonable adjustments for specimen collection, and support the person to participate in consent and decisions. Do not assume a carer can consent on their behalf."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Choose tests according to anatomy, symptoms and relevant exposures rather than identity, and discuss sensitive tests confidentially. Interpret results using appropriate reference intervals, taking gender-affirming hormone therapy into account where relevant."
   }
  ],
  "patientEducation": [
@@ -501,6 +517,332 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy",
+   "ddx": "Evidence-based screening due",
+   "clue": "Discuss antenatal screening, including urine culture for asymptomatic bacteriuria, and use pregnancy-specific interpretation.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Infant under 3 months",
+   "ddx": "Suspected sepsis",
+   "clue": "Fever requires urgent clinical assessment; routine collection must not delay referral.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Incidental abnormality",
+   "clue": "Do not routinely test urine for asymptomatic bacteriuria; interpret results in the context of function, medicines and goals of care.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What are you hoping the test will explain or prevent?",
+    "answers": [
+     {
+      "answer": "A particular symptom or sign",
+      "pointsTo": "Targeted diagnostic testing",
+      "why": "The clinical finding determines the differential and appropriate test."
+     },
+     {
+      "answer": "A check-up without symptoms",
+      "pointsTo": "Evidence-based screening",
+      "why": "Screening depends on eligibility and a plan for abnormal results."
+     }
+    ]
+   },
+   {
+    "q": "Will the result change a decision now?",
+    "answers": [
+     {
+      "answer": "No",
+      "pointsTo": "Defer testing",
+      "why": "An unhelpful test can cause false positives and unnecessary follow-up."
+     },
+     {
+      "answer": "Yes",
+      "pointsTo": "Select a targeted test",
+      "why": "Agree on the actions for both positive and negative results."
+     }
+    ]
+   },
+   {
+    "q": "Does an unexpected result fit the clinical picture and previous results?",
+    "answers": [
+     {
+      "answer": "No",
+      "pointsTo": "Specimen error or analytical interference",
+      "why": "Check urgency, collection conditions and medicines, and seek laboratory advice."
+     }
+    ]
+   },
+   {
+    "q": "Is the patient acutely deteriorating or is there an actionable critical result?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Immediate clinical assessment and escalation",
+      "why": "Repeat testing must not delay emergency care."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Previous results and laboratory records",
+    "why": "Establish trends and avoid unnecessary duplication.",
+    "positive": "A relevant earlier abnormality, trend or outstanding result is identified.",
+    "changes": "Directs confirmation, follow-up or escalation according to clinical urgency."
+   },
+   {
+    "test": "HbA1c for suspected diabetes in an appropriate non-pregnant adult",
+    "why": "Provides a diagnostic test when clinically indicated and reliable.",
+    "positive": "HbA1c ≥48 mmol/mol (6.5%); confirm on another day if asymptomatic and there is no unequivocal hyperglycaemia.",
+    "changes": "Confirmed diabetes prompts condition-specific assessment and management; consider factors affecting HbA1c reliability."
+   },
+   {
+    "test": "Faecal immunochemical test in an eligible asymptomatic person",
+    "why": "Evidence-based bowel screening can identify occult blood.",
+    "positive": "Blood detected in the stool sample.",
+    "changes": "Arrange diagnostic follow-up, usually colonoscopy; a negative screening test does not explain symptoms."
+   },
+   {
+    "test": "Laboratory review of a discordant result",
+    "why": "Specimen problems or assay interference can produce misleading values.",
+    "positive": "Laboratory identifies haemolysis, an unsuitable specimen or evidence of interference.",
+    "changes": "Arrange an appropriate repeat or alternative method without delaying care for a dangerous result."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Targeted diagnostic testing",
+    "features": "A symptom, sign or examination finding creates a specific diagnostic question.",
+    "discriminator": "The result would change a defined clinical decision.",
+    "tests": "Select an indication-specific test; for example, HbA1c when diabetes is suspected in an appropriate non-pregnant adult.",
+    "expected": "HbA1c ≥48 mmol/mol (6.5%) supports diabetes; confirmation may be required.",
+    "management": "Treat the established or strongly suspected condition using its specific guideline.",
+    "disposition": "Arrange review when the result is expected; escalate earlier if clinically unwell."
+   },
+   {
+    "tier": "common",
+    "condition": "Evidence-based screening due",
+    "features": "An asymptomatic person meets the eligibility criteria for a screening program.",
+    "discriminator": "Screening is preventive, not a substitute for investigating symptoms.",
+    "tests": "For eligible bowel screening, faecal immunochemical test.",
+    "expected": "A positive test detects blood in the sample.",
+    "management": "Explain benefits, false positives and the diagnostic pathway before testing.",
+    "disposition": "Track and communicate the result; arrange colonoscopy referral after a positive result."
+   },
+   {
+    "tier": "common",
+    "condition": "Monitoring of a known condition or medicine",
+    "features": "A known condition, medicine change or guideline-specified interval makes a result relevant to ongoing care.",
+    "discriminator": "The result can determine whether treatment or monitoring needs to change.",
+    "tests": "Select the analyte and timing for the condition or medicine; for example, serum creatinine for renal function monitoring.",
+    "expected": "A clinically important rise in creatinine or fall in estimated glomerular filtration rate may indicate deterioration.",
+    "management": "Review the trend, clinical state and relevant medicines; act according to the condition-specific guideline.",
+    "disposition": "Review at the agreed monitoring interval; arrange earlier assessment for significant deterioration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pre-analytical specimen error",
+    "features": "Haemolysis, contamination, collection in an unsuitable tube or delayed transport may distort a result.",
+    "discriminator": "The laboratory identifies a specimen problem or the collection history is inconsistent with test requirements.",
+    "tests": "Laboratory specimen-quality review and, when appropriate, repeat collection.",
+    "expected": "A flagged unsuitable specimen or a discordant repeat result supports collection error.",
+    "management": "Discuss specimen requirements with the laboratory and recollect correctly when needed.",
+    "disposition": "Review the repeat at the expected turnaround time; do not delay urgent assessment for a dangerous result."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Biotin assay interference",
+    "features": "An immunoassay result conflicts with the clinical picture in a person taking biotin.",
+    "discriminator": "The assay is susceptible to biotin and the result changes after an appropriate interval or with an alternative method.",
+    "tests": "Discuss assay interference and confirmation with the laboratory.",
+    "expected": "A discordant result on an alternative method or repeat after laboratory-advised withholding supports interference.",
+    "management": "Agree on any supplement withholding interval with the laboratory; do not stop prescribed medicines without a plan.",
+    "disposition": "Review the confirmed result promptly; escalate according to clinical risk."
+   },
+   {
+    "tier": "rare",
+    "condition": "Hereditary haemochromatosis",
+    "features": "Possible iron overload, abnormal iron studies or a relevant family history prompts targeted assessment.",
+    "discriminator": "Persistently elevated transferrin saturation with raised ferritin supports iron overload; ferritin alone is non-specific.",
+    "tests": "Iron studies, followed by HFE testing when clinically indicated.",
+    "expected": "Elevated transferrin saturation and ferritin; a relevant HFE genotype may support the diagnosis.",
+    "management": "Assess iron overload and organ involvement; specialist-directed venesection may be indicated.",
+    "disposition": "Arrange GP review of results and refer to an appropriate specialist when iron overload or organ involvement is suspected."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Suspected sepsis",
+    "features": "Suspected infection with acute deterioration or signs of organ dysfunction.",
+    "discriminator": "Clinical instability requires urgent treatment even before pathology confirms infection.",
+    "tests": "Blood cultures and other investigations as directed by the acute assessment.",
+    "expected": "Cultures may identify a pathogen, but negative cultures do not exclude sepsis.",
+    "management": "Arrange immediate emergency assessment; initiate time-critical treatment according to the local sepsis pathway without delaying transfer.",
+    "disposition": "Call 000 for an unstable patient and transfer to ED immediately."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Critical or unreceived result",
+    "features": "A result is reported as critical, or an ordered result has not been received by the expected date.",
+    "discriminator": "A critical result needs immediate clinical action; an outstanding result needs active tracing.",
+    "tests": "Check the laboratory report or contact the laboratory to trace the specimen and result.",
+    "expected": "An actionable critical value or an uncollected, unreported or misdirected result is identified.",
+    "management": "Contact and assess the patient immediately for a critical result; document action and trace outstanding tests.",
+    "disposition": "Arrange same-day assessment or ED transfer according to risk; review outstanding results as soon as available."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Clinically significant abnormal result dismissed as error",
+    "features": "An abnormal value could represent serious disease, even when a specimen problem is possible.",
+    "discriminator": "The value and clinical context carry potential harm if action is delayed.",
+    "tests": "Prompt clinical assessment and laboratory discussion; confirm or repeat when appropriate.",
+    "expected": "A repeat or alternative test may confirm the abnormality, but confirmation may not be available immediately.",
+    "management": "Act on the potential clinical risk while checking specimen integrity; do not wait for repeat testing before urgent care.",
+    "disposition": "Same-day assessment or ED according to the abnormality and patient condition."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Incidental abnormality",
+    "features": "A borderline result is found in a low-risk patient and does not fit the original clinical question.",
+    "discriminator": "The finding may be unrelated to symptoms and is not automatically disease.",
+    "tests": "Compare previous results and the reporting laboratory's reference interval; repeat only if clinically justified.",
+    "expected": "A stable or normal repeat may support a non-progressive incidental finding.",
+    "management": "Explain uncertainty and avoid an indiscriminate cascade of further tests.",
+    "disposition": "Agree on a specific GP review date if repeat testing or clinical observation is warranted."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "False-negative test in high-risk disease",
+    "features": "A normal result conflicts with a concerning history or examination.",
+    "discriminator": "Early testing or limited test sensitivity can miss disease.",
+    "tests": "Reassess test timing and performance; select further testing for the suspected disease.",
+    "expected": "A later or alternative test may identify disease despite the initial negative result.",
+    "management": "Do not dismiss persistent high-risk findings because of a negative test.",
+    "disposition": "Urgent assessment or referral according to the suspected disease and clinical stability."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe breathing difficulty, new stroke symptoms, severe chest pain or other immediate danger; do not wait for pathology.",
+    "Act immediately on a critical result and arrange emergency care when clinically required."
+   ],
+   "amber": [
+    "Seek same-day assessment for rapid deterioration or a new concerning symptom, even if tests are pending or were normal.",
+    "If a result is unexpected, assess clinical urgency before arranging confirmation."
+   ],
+   "green": [
+    "Agree on when and how every result will be communicated.",
+    "If no result has been communicated by the next business day after the agreed date, contact the practice."
+   ]
+  },
+  "pearls": [
+   "Define what a positive or negative result would change before ordering.",
+   "A reference interval is not necessarily a diagnostic threshold.",
+   "Use the smallest appropriate test set; routine broad panels increase incidental findings.",
+   "Do not routinely order ESR with CRP, thyroid antibodies with a normal TSH, or ANA/ENA for non-specific fatigue without signs of systemic autoimmune disease; exceptions depend on the clinical indication.",
+   "Ordering includes responsibility for tracking, reviewing, communicating and acting on results.",
+   "Check the RCPA Manual for specimen requirements and the current MBS for claiming rules and costs."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy",
+    "ddx": "Evidence-based screening due",
+    "clue": "Discuss antenatal screening, including urine culture for asymptomatic bacteriuria, and use pregnancy-specific interpretation."
+   },
+   {
+    "variant": "Infant under 3 months",
+    "ddx": "Suspected sepsis",
+    "clue": "Fever requires urgent clinical assessment; routine collection must not delay referral."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Incidental abnormality",
+    "clue": "Do not routinely test urine for asymptomatic bacteriuria; interpret results in the context of function, medicines and goals of care."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Purpose",
+    "q": "What prompted the request, and what are you hoping the tests will explain or prevent?",
+    "why": "Defines the patient's concern and the clinical question."
+   },
+   {
+    "area": "Symptoms",
+    "q": "Do you have a particular symptom or finding, or are you seeking screening without symptoms?",
+    "why": "Distinguishes diagnostic testing from screening."
+   },
+   {
+    "area": "Onset and course",
+    "q": "If you have symptoms, when did they start and are they improving, stable or worsening?",
+    "why": "Changes urgency and the appropriate timing of tests."
+   },
+   {
+    "area": "Character and triggers",
+    "q": "What is the symptom like, and is it related to exertion, meals, medicines, the menstrual cycle or another trigger?",
+    "why": "Helps select a condition-specific investigation."
+   },
+   {
+    "area": "Associated features",
+    "q": "What other symptoms have occurred, and how is the problem affecting your usual activities?",
+    "why": "Identifies relevant discriminators and functional impact."
+   },
+   {
+    "area": "Urgent symptoms",
+    "q": "Have you had rapid deterioration, severe breathlessness, chest pain, collapse, new weakness or another severe symptom?",
+    "why": "Identifies need for assessment without waiting for pathology."
+   },
+   {
+    "area": "Previous testing",
+    "q": "Which tests have already been done, when and where, and what were the results?",
+    "why": "Avoids duplication and establishes trends."
+   },
+   {
+    "area": "Unexpected result",
+    "q": "If a result was abnormal, were you unwell at collection, and were there any collection or transport problems?",
+    "why": "Identifies clinical and pre-analytical explanations."
+   },
+   {
+    "area": "Medicines and supplements",
+    "q": "What prescribed medicines, over-the-counter products and supplements, including biotin, are you taking or have recently changed?",
+    "why": "Identifies monitoring needs and potential result interference."
+   },
+   {
+    "area": "Risk and exposure",
+    "q": "Is there a relevant family history, occupation, travel, sexual exposure or other exposure related to the condition being considered?",
+    "why": "Refines pre-test probability and test selection."
+   },
+   {
+    "area": "Reproductive context",
+    "q": "When relevant, is pregnancy possible, or are you pregnant or recently postpartum?",
+    "why": "May change test indications and reference intervals."
+   },
+   {
+    "area": "Consent and consequences",
+    "q": "What concerns do you have about testing, including false results, incidental findings, privacy or cost?",
+    "why": "Supports informed and shared decision-making."
+   },
+   {
+    "area": "Collection",
+    "q": "Are there barriers to collection or preparation, such as fasting, transport, accessibility or distress with needles?",
+    "why": "Makes collection feasible and reduces specimen problems."
+   },
+   {
+    "area": "Result follow-up",
+    "q": "How can we contact you confidentially, and what will you do if you have not heard by the agreed result date?",
+    "why": "Reduces the risk of a missed result."
+   }
+  ]
+ }
 }

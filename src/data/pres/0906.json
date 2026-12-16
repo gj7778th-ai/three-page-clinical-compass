@@ -346,6 +346,38 @@
   {
    "group": "Aboriginal & Torres Strait Islander",
    "advice": "Higher rates of skin and soft tissue infections. Consider risk of TB in specific regional communities."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Consider congenital lesions, infection and, where relevant, BCG-associated lymphadenitis. An infant under 3 months with fever or an unwell infant with a lump needs urgent hospital assessment."
+  },
+  {
+   "group": "Children",
+   "advice": "Reactive lymph nodes may follow skin infections, recent immunisation or cat scratches. Assess for infection and investigate persistent, enlarging or firm nodes, or associated systemic symptoms."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Consider hidradenitis suppurativa, especially with recurrent painful lumps, drainage or scarring. Offer confidential assessment and involve the adolescent in consent according to their maturity and applicable law."
+  },
+  {
+   "group": "Older adults",
+   "advice": "A persistent, hard or fixed axillary lump warrants prompt assessment for malignancy, including breast cancer, lymphoma or metastatic skin cancer. Examine the breast and skin and arrange imaging and biopsy as indicated."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and ask sensitively about past residence, travel and infection exposures; consider tuberculosis when risk factors or findings support it. Explain the examination and investigation plan in the person's preferred language."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange timely access to ultrasound and, if indicated, biopsy or specialist assessment, using telehealth and local services where appropriate. Agree on a review plan and safety-net instructions while investigations or travel are being arranged."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible communication, positioning and examination facilities, and allow extra time if needed. Obtain consent directly from the person wherever possible and include a support person according to their wishes."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person's preferred name and pronouns and ask permission before examining the chest or axilla. Consider existing breast or chest tissue, hormone use and prior surgery when assessing the lump; cancer assessment remains relevant across genders."
   }
  ],
  "patientEducation": [
@@ -565,5 +597,447 @@
    "ask": "\"Have you noticed any rashes or sores elsewhere, like on your trunk or genitals?\"",
    "reason": "Secondary syphilis or HIV seroconversion can present with lymphadenopathy."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Reactive lymphadenopathy (infection/vaccination), Axillary abscess / folliculitis",
+   "clue": "Ask about recent BCG vaccination and examine for infection; fever under 3 months or an unwell infant requires urgent hospital assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Reactive lymphadenopathy (infection/vaccination), Cat scratch disease",
+   "clue": "Ask about recent immunisation and cat scratches; reassess persistent, firm or enlarging nodes.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Hidradenitis suppurativa",
+   "clue": "Ask about recurrent painful nodules, drainage and scars in axillae or groin.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Accessory axillary breast tissue (ectopic breast tissue), Breast cancer metastasis",
+   "clue": "Lactation-related fullness may occur, but a discrete persistent mass needs assessment; ultrasound is usually the first imaging test.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Breast cancer metastasis, Lymphoma, Melanoma metastasis",
+   "clue": "A persistent hard or fixed node warrants prompt examination, imaging and biopsy.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Tuberculosis lymphadenitis",
+   "clue": "Ask about prior residence and tuberculosis exposure; use a professional interpreter when needed.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Injecting drug use",
+   "ddx": "Axillary abscess / folliculitis, Reactive lymphadenopathy (infection/vaccination)",
+   "clue": "Ask sensitively about arm or hand injection sites and inspect for infection.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Was there a recent vaccination, wound or skin infection on this side?",
+    "answers": [
+     {
+      "answer": "Yes, with a small mobile node",
+      "pointsTo": "Reactive lymphadenopathy",
+      "why": "The node drains the exposed arm; document the timing and ensure resolution."
+     }
+    ]
+   },
+   {
+    "q": "Is the lump red, hot, rapidly painful or draining?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Axillary abscess / folliculitis",
+      "why": "A focal pustule or fluctuance suggests a skin infection or collection."
+     }
+    ]
+   },
+   {
+    "q": "Have similar lumps recurred in the armpits or groin, leaving scars or tunnels?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Hidradenitis suppurativa",
+      "why": "Recurrence at typical flexural sites with scarring is characteristic."
+     }
+    ]
+   },
+   {
+    "q": "Is there a breast or nipple change, or is the node hard, fixed or enlarging?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Breast cancer metastasis",
+      "why": "A suspicious axillary node may be the presenting sign of breast cancer."
+     }
+    ]
+   },
+   {
+    "q": "Have you had drenching night sweats, unexplained fever, weight loss or lumps elsewhere?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Lymphoma",
+      "why": "Systemic symptoms or generalised nodes warrant prompt assessment and tissue diagnosis."
+     }
+    ]
+   },
+   {
+    "q": "Was there a cat scratch or bite on the same arm before the lump appeared?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Cat scratch disease",
+      "why": "A local inoculation lesion followed by regional tender nodes is suggestive."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Axillary ultrasound",
+    "why": "Characterise an unexplained lump and guide sampling when indicated.",
+    "positive": "A collection supports abscess; a rounded node with cortical thickening or loss of fatty hilum is suspicious.",
+    "changes": "Drain a suitable collection; arrange biopsy and urgent referral for suspicious nodes."
+   },
+   {
+    "test": "Diagnostic breast imaging",
+    "why": "Investigate suspicious axillary nodes or breast findings in any sex; select ultrasound and/or mammography according to age and clinical context.",
+    "positive": "A suspicious breast mass or calcifications may identify a primary lesion.",
+    "changes": "Arrange urgent breast specialist assessment and image-guided biopsy. Normal imaging alone does not exclude cancer."
+   },
+   {
+    "test": "Ultrasound-guided core biopsy",
+    "why": "Obtain tissue from a suspicious unexplained node.",
+    "positive": "Malignant cells or characteristic tissue pathology establish a diagnosis.",
+    "changes": "Direct urgent breast, melanoma or haematology referral; lymphoma may require excisional biopsy for architecture."
+   },
+   {
+    "test": "Full blood count and film",
+    "why": "Assess systemic illness or suspected haematological malignancy.",
+    "positive": "Cytopenias or abnormal circulating cells may support a haematological disorder.",
+    "changes": "Urgent haematology assessment if concerning; a normal result does not exclude lymphoma."
+   },
+   {
+    "test": "Bartonella henselae serology",
+    "why": "Support cat scratch disease when exposure and regional lymphadenopathy fit.",
+    "positive": "Compatible positive serology supports the diagnosis but is not definitive alone.",
+    "changes": "Supports targeted management; persistent or atypical nodes still need reassessment."
+   },
+   {
+    "test": "Mycobacterial culture and PCR on node tissue",
+    "why": "Investigate suspected tuberculosis lymphadenitis with relevant exposure or findings.",
+    "positive": "Mycobacterial PCR or culture positive for tuberculosis.",
+    "changes": "Prompt tuberculosis service referral and public health management."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Reactive lymphadenopathy (infection/vaccination)",
+    "features": "Mobile, sometimes tender node after an ipsilateral vaccine, wound or skin infection.",
+    "discriminator": "Timing and drainage territory match the exposure; the node should regress.",
+    "tests": "Clinical diagnosis – no routine investigations required when the cause is clear and examination is reassuring.",
+    "expected": "Node decreases over follow-up.",
+    "management": "Treat the identified skin infection if present; document vaccine site and date.",
+    "disposition": "GP review in 2–4 weeks; image or investigate earlier if enlarging or suspicious."
+   },
+   {
+    "tier": "common",
+    "condition": "Axillary abscess / folliculitis",
+    "features": "Painful red skin lesion; a pustule centred on a hair follicle or a fluctuant collection.",
+    "discriminator": "Superficial follicular pustules or a focal pus collection rather than a deep painless node.",
+    "tests": "Clinical diagnosis – no routine investigations required; ultrasound if an occult collection is suspected.",
+    "expected": "Ultrasound shows a localised fluid collection if an abscess is present.",
+    "management": "Drain a fluctuant abscess; consider flucloxacillin 500 mg orally four times daily for 5–7 days if surrounding cellulitis warrants antibiotics.",
+    "disposition": "Review within 48 hours after drainage; ED for systemic illness, rapidly spreading infection or severe pain."
+   },
+   {
+    "tier": "common",
+    "condition": "Epidermoid cyst",
+    "features": "Well-circumscribed superficial nodule, sometimes with a central punctum.",
+    "discriminator": "Attached to the skin and may express keratin; inflammation alone does not prove infection.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Typical skin-based cyst with punctum.",
+    "management": "Avoid squeezing; consider elective complete excision after inflammation settles. Drain if a true abscess develops.",
+    "disposition": "GP review in 2–4 weeks or earlier if red, painful or enlarging."
+   },
+   {
+    "tier": "common",
+    "condition": "Lipoma",
+    "features": "Soft, mobile, usually painless subcutaneous mass.",
+    "discriminator": "Doughy texture and slow growth without a punctum or inflammatory skin change.",
+    "tests": "Clinical diagnosis – no routine investigations required for a typical superficial lipoma; ultrasound if uncertain.",
+    "expected": "Ultrasound shows a circumscribed subcutaneous fatty mass.",
+    "management": "Reassure if typical; consider excision if symptomatic or diagnosis uncertain.",
+    "disposition": "GP review if changing; refer promptly for a deep, rapidly growing or otherwise suspicious mass."
+   },
+   {
+    "tier": "common",
+    "condition": "Hidradenitis suppurativa",
+    "features": "Recurrent painful axillary nodules or abscesses, sometimes with drainage.",
+    "discriminator": "Double-headed comedones, scars or sinus tracts in axillae or other flexural sites.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Characteristic recurrent lesions at typical sites.",
+    "management": "For mild localised disease, clindamycin 1% topically twice daily; reduce friction and offer smoking-cessation and weight support where relevant.",
+    "disposition": "GP review in 4–6 weeks; dermatology referral for recurrent, scarring or extensive disease."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Cat scratch disease",
+    "features": "Tender regional node after a cat scratch or bite, sometimes with an inoculation papule.",
+    "discriminator": "Cat exposure on the ipsilateral hand or arm precedes axillary lymphadenopathy.",
+    "tests": "Bartonella henselae serology when the diagnosis needs support.",
+    "expected": "Compatible positive serology supports infection.",
+    "management": "Often self-limited; for selected symptomatic cases, azithromycin 500 mg orally on day 1, then 250 mg daily on days 2–5.",
+    "disposition": "GP review in 2–4 weeks; investigate persistent, enlarging or atypical nodes and refer if systemic illness or immunocompromise."
+   },
+   {
+    "tier": "rare",
+    "condition": "Sarcoidosis",
+    "features": "Peripheral lymphadenopathy with possible respiratory symptoms, uveitis or erythema nodosum.",
+    "discriminator": "Bilateral hilar lymphadenopathy or compatible multisystem findings.",
+    "tests": "Chest X-ray and, when indicated, tissue biopsy after assessing for infection.",
+    "expected": "Bilateral hilar lymphadenopathy and non-caseating granulomas on biopsy support the diagnosis.",
+    "management": "Confirm the diagnosis and assess organ involvement; specialist-directed treatment if clinically indicated.",
+    "disposition": "Refer to respiratory or relevant specialty; urgent assessment for eye symptoms or significant breathlessness."
+   },
+   {
+    "tier": "rare",
+    "condition": "Tuberculosis lymphadenitis",
+    "features": "Persistent, sometimes matted lymph nodes, occasionally with constitutional symptoms.",
+    "discriminator": "Tuberculosis exposure or residence in a high-incidence setting with chronic lymphadenopathy.",
+    "tests": "Node tissue for mycobacterial PCR, culture and histology; chest X-ray.",
+    "expected": "Positive tuberculosis PCR or culture; granulomatous inflammation may be present.",
+    "management": "Arrange tissue sampling and tuberculosis service assessment; treatment is specialist-directed.",
+    "disposition": "Prompt tuberculosis service or infectious diseases referral; assess urgently for possible pulmonary tuberculosis and infection-control needs."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Breast cancer metastasis",
+    "features": "Persistent hard or abnormal axillary node, sometimes with a breast mass, skin dimpling or nipple change.",
+    "discriminator": "An axillary node may be the only presenting sign; examine the breast or chest tissue in any sex.",
+    "tests": "Diagnostic breast and axillary imaging and image-guided core biopsy.",
+    "expected": "Suspicious breast lesion or abnormal node, with malignant cells on biopsy.",
+    "management": "Arrange triple assessment and tissue diagnosis; do not assume recent vaccination explains a suspicious node.",
+    "disposition": "Urgent breast specialist referral; expedite imaging and biopsy."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Lymphoma",
+    "features": "Persistent, often painless rubbery nodes; possible drenching sweats, fever, weight loss or generalised nodes.",
+    "discriminator": "Persistent lymphadenopathy with systemic symptoms, splenomegaly or abnormal blood count.",
+    "tests": "Full blood count and film; node core or excisional biopsy coordinated with haematology.",
+    "expected": "Biopsy demonstrates lymphoma; blood count may be abnormal or normal.",
+    "management": "Arrange tissue diagnosis; avoid corticosteroids before biopsy unless urgently required after specialist advice.",
+    "disposition": "Urgent haematology referral; ED for airway compromise, facial swelling with venous distension, or acute neurological deficit."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Melanoma metastasis",
+    "features": "Persistent abnormal axillary node with a known or suspicious melanoma in the arm, trunk or upper back.",
+    "discriminator": "A changing pigmented lesion or previous melanoma in the nodal drainage territory.",
+    "tests": "Full skin examination and biopsy of the suspicious node or primary lesion.",
+    "expected": "Histopathology shows melanoma.",
+    "management": "Arrange tissue diagnosis and specialist staging; do not delay referral while monitoring.",
+    "disposition": "Urgent referral to a melanoma or surgical oncology service."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Accessory axillary breast tissue (ectopic breast tissue)",
+    "features": "Soft axillary fullness that may change with the menstrual cycle or lactation.",
+    "discriminator": "Cyclical tenderness or milk-related enlargement, sometimes with an accessory nipple.",
+    "tests": "Ultrasound if the diagnosis is uncertain or a discrete mass is present.",
+    "expected": "Breast-like fibroglandular tissue in the axilla.",
+    "management": "Reassure if typical; assess any discrete or persistent suspicious mass using the appropriate breast pathway.",
+    "disposition": "GP review after the relevant hormonal change; prompt breast specialist referral for suspicious findings."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Flucloxacillin",
+    "dose": "500 mg",
+    "route": "oral",
+    "frequency": "four times daily",
+    "duration": "5–7 days",
+    "adverse": "Diarrhoea, rash; rare cholestatic liver injury.",
+    "contraindications": "Penicillin hypersensitivity or previous flucloxacillin-associated liver dysfunction.",
+    "monitoring": "Review clinical response; consider liver function monitoring with prolonged treatment.",
+    "source": "Existing sheet; verify against current Therapeutic Guidelines."
+   },
+   {
+    "drug": "Clindamycin",
+    "dose": "1% preparation, applied to affected skin",
+    "route": "topical",
+    "frequency": "twice daily",
+    "adverse": "Local irritation; antibiotic-associated diarrhoea is uncommon.",
+    "contraindications": "Hypersensitivity; use caution with a history of antibiotic-associated colitis.",
+    "monitoring": "Skin irritation and clinical response.",
+    "source": "Existing sheet; verify against current Therapeutic Guidelines."
+   },
+   {
+    "drug": "Azithromycin",
+    "dose": "500 mg on day 1, then 250 mg on days 2–5",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "5 days",
+    "adverse": "Gastrointestinal upset; QT prolongation.",
+    "contraindications": "Macrolide hypersensitivity; assess QT risk and interacting medicines.",
+    "monitoring": "Clinical response and adverse effects.",
+    "source": "Existing sheet; verify against current Therapeutic Guidelines."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for airway compromise, severe systemic illness, or facial swelling with breathing difficulty.",
+    "Attend ED urgently for rapidly spreading redness with fever, severe pain or an acute arm neurological deficit."
+   ],
+   "amber": [
+    "Seek prompt reassessment for rapid growth, a hard or fixed lump, breast or nipple changes, unexplained fever, drenching sweats or weight loss.",
+    "Return if an infected lump worsens or does not improve after drainage or treatment."
+   ],
+   "green": [
+    "For a reassuring reactive node, arrange GP review in 2–4 weeks and check that it is shrinking.",
+    "Avoid squeezing or repeatedly irritating the lump."
+   ]
+  },
+  "pearls": [
+   "Examine the axilla, breast or chest tissue, ipsilateral arm and skin, with consent.",
+   "A recent vaccination does not exclude malignancy; investigate suspicious or persistent nodes.",
+   "Normal mammography and ultrasound do not by themselves rule out occult breast cancer when clinical suspicion persists.",
+   "Ask about medicines such as phenytoin and allopurinol if lymphadenopathy is generalised; assess for associated rash or systemic illness.",
+   "Referred musculoskeletal pain or repeated palpation may cause axillary discomfort, but neither explains an objectively persistent mass without further assessment."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Reactive lymphadenopathy (infection/vaccination), Axillary abscess / folliculitis",
+    "clue": "Ask about recent BCG vaccination and examine for infection; fever under 3 months or an unwell infant requires urgent hospital assessment."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Reactive lymphadenopathy (infection/vaccination), Cat scratch disease",
+    "clue": "Ask about recent immunisation and cat scratches; reassess persistent, firm or enlarging nodes."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Hidradenitis suppurativa",
+    "clue": "Ask about recurrent painful nodules, drainage and scars in axillae or groin."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Accessory axillary breast tissue (ectopic breast tissue), Breast cancer metastasis",
+    "clue": "Lactation-related fullness may occur, but a discrete persistent mass needs assessment; ultrasound is usually the first imaging test."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Breast cancer metastasis, Lymphoma, Melanoma metastasis",
+    "clue": "A persistent hard or fixed node warrants prompt examination, imaging and biopsy."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Tuberculosis lymphadenitis",
+    "clue": "Ask about prior residence and tuberculosis exposure; use a professional interpreter when needed."
+   },
+   {
+    "variant": "Injecting drug use",
+    "ddx": "Axillary abscess / folliculitis, Reactive lymphadenopathy (infection/vaccination)",
+    "clue": "Ask sensitively about arm or hand injection sites and inspect for infection."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did you first notice the lump, and has it grown, fluctuated or stayed the same?",
+    "why": "Persistence or growth changes the urgency of investigation."
+   },
+   {
+    "area": "Pain and inflammation",
+    "q": "Is it painful, hot or red, and did the pain come on quickly?",
+    "why": "Helps identify an acute skin infection or abscess."
+   },
+   {
+    "area": "Skin changes",
+    "q": "Has it formed a head, drained pus or material, or left a punctum?",
+    "why": "Helps distinguish a follicular lesion, abscess or epidermoid cyst."
+   },
+   {
+    "area": "Recurrence",
+    "q": "Have similar lumps occurred in either armpit, the groin or under the breasts, and did they leave scars or tunnels?",
+    "why": "A recurrent flexural pattern suggests hidradenitis suppurativa."
+   },
+   {
+    "area": "Breast symptoms",
+    "q": "Have you noticed a breast or chest lump, skin dimpling, nipple change or discharge?",
+    "why": "Identifies features requiring urgent breast assessment."
+   },
+   {
+    "area": "Systemic symptoms",
+    "q": "Have you had unexplained fever, drenching night sweats, weight loss or unusual fatigue?",
+    "why": "Raises concern for systemic infection or malignancy."
+   },
+   {
+    "area": "Other nodes",
+    "q": "Have you noticed lumps in your neck, above the collarbone, in the other armpit or in the groin?",
+    "why": "Distinguishes localised from generalised lymphadenopathy."
+   },
+   {
+    "area": "Arm and skin exposures",
+    "q": "Have you had cuts, shaving irritation, a rash, an infection or an injection in that arm or hand?",
+    "why": "Identifies a source in the axillary drainage territory."
+   },
+   {
+    "area": "Vaccination",
+    "q": "Have you had a vaccination in either arm recently, and on what date?",
+    "why": "An ipsilateral vaccine can cause a reactive node, but follow-up remains important."
+   },
+   {
+    "area": "Animals and environment",
+    "q": "Have you been scratched or bitten by a cat, or had a gardening injury to that arm?",
+    "why": "Guides consideration of exposure-related infection."
+   },
+   {
+    "area": "Cancer history",
+    "q": "Have you had breast cancer, lymphoma, melanoma or a changing skin spot, or is there a relevant family history?",
+    "why": "Changes the likelihood of malignancy and urgency."
+   },
+   {
+    "area": "Tuberculosis exposure",
+    "q": "Have you lived or travelled where tuberculosis is common, or had close contact with someone with tuberculosis?",
+    "why": "Guides testing for tuberculosis lymphadenitis."
+   },
+   {
+    "area": "Life stage and hormonal pattern",
+    "q": "Does the fullness change with your menstrual cycle, pregnancy or breastfeeding?",
+    "why": "May identify accessory breast tissue."
+   },
+   {
+    "area": "Medicines and systemic clues",
+    "q": "Have you started medicines such as phenytoin or allopurinol, or developed a widespread rash or fever?",
+    "why": "Drug reactions can cause generalised lymphadenopathy and systemic illness."
+   },
+   {
+    "area": "Impact and urgent symptoms",
+    "q": "Is it limiting arm movement or sleep, or causing arm swelling, numbness, weakness or breathlessness?",
+    "why": "Assesses functional impact and possible compression or serious disease."
+   }
+  ]
+ }
 }

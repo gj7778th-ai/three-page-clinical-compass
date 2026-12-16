@@ -415,6 +415,34 @@
   {
    "group": "Elderly Multilingual Patients",
    "advice": "Dementia and stroke often cause second-language attrition, reverting the patient to their native tongue. Do not mistake linguistic reversion for psychiatric delirium; always test cognition in their primary language using RUDAS."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Offer a qualified interpreter for parents or carers when discussing the infant’s assessment, treatment and consent. Do not delay urgent care while arranging an interpreter."
+  },
+  {
+   "group": "Children",
+   "advice": "Use a qualified interpreter for the child and their parent or carer as needed, and communicate directly with the child in an age-appropriate way. Do not rely on children to interpret for family members."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer a confidential interpreter-assisted conversation without family present when appropriate. Assess the young person’s capacity to consent and explain the limits of confidentiality."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Ask which language or dialect the person prefers and arrange an appropriate Aboriginal or Torres Strait Islander language interpreter; conversational English does not necessarily mean medical information is understood. Ask about preferences concerning gender, kinship and community relationships, and involve Aboriginal health workers with the patient’s agreement."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Book a telephone or video interpreter when an in-person interpreter is unavailable, using a private space and checking connectivity. Arrange the service ahead of appointments where possible, but do not delay urgent care."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask the person about their preferred communication method and provide appropriate supports, such as an Auslan or deafblind interpreter, communication aids or accessible information. Speak directly to the patient and support their participation in decisions and consent."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask privately about interpreter preferences and use the patient’s chosen name and pronouns. Explain interpreter confidentiality and offer an alternative interpreter if a community connection or concern about being outed makes the patient uncomfortable."
   }
  ],
  "patientEducation": [
@@ -725,6 +753,24 @@
   {
    "variant": "Culturally sensitive female gynaecological exam in tight-knit community",
    "detail": "Patient fears community interpreter will breach confidentiality regarding sexual health; requires remote phone or interstate video interpreter from an unfamiliar dialect pool."
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Refugee or humanitarian entrant with trauma-related multimorbidity, Active pulmonary tuberculosis",
+   "clue": "Ask about migration and exposure history without assuming disease; tailor infectious screening and trauma-informed care.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Neurocognitive disorder with first-language reversion",
+   "clue": "Establish whether language ability changed progressively and obtain collateral history with consent.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Aboriginal and Torres Strait Islander people",
+   "ddx": "Limited English Proficiency (LEP) / Non-English speaking background migrant",
+   "clue": "Ask for the person's preferred Aboriginal or Torres Strait Islander language and dialect; conversational English may not be sufficient for medical decisions.",
+   "kind": "age-sex"
   }
  ],
  "openingQuestions": [
@@ -736,5 +782,340 @@
   "Can you explain back to me through our interpreter what you understand about the treatment plan we agreed on today?",
   "How will you take each of your medications, and would you like us to provide instructions translated into your language?",
   "Would you like us to automatically book a professional interpreter for your follow-up appointment next week?"
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Which language and dialect would you prefer for discussing your health?",
+    "answers": [
+     {
+      "answer": "A spoken language other than English",
+      "pointsTo": "Limited English Proficiency (LEP) / Non-English speaking background migrant",
+      "why": "Arrange a professional interpreter in the requested language and dialect."
+     },
+     {
+      "answer": "Auslan",
+      "pointsTo": "Deaf or hard of hearing patient requiring Auslan / Deaf interpreter",
+      "why": "Arrange a suitable Auslan interpreter rather than assuming written English is sufficient."
+     }
+    ]
+   },
+   {
+    "q": "Has your ability to speak or understand your usual languages changed?",
+    "answers": [
+     {
+      "answer": "Suddenly",
+      "pointsTo": "Post-stroke dysphasia",
+      "why": "Sudden language loss can indicate stroke; call 000."
+     },
+     {
+      "answer": "Gradually, with memory or daily functioning problems",
+      "pointsTo": "Neurocognitive disorder with first-language reversion",
+      "why": "Assess cognition in the preferred language and obtain collateral history with consent."
+     }
+    ]
+   },
+   {
+    "q": "Would you like to speak with me privately, using an independent interpreter?",
+    "answers": [
+     {
+      "answer": "Yes, or a companion prevents the patient answering",
+      "pointsTo": "Coercive control / domestic abuse",
+      "why": "Offer a private conversation and assess safety without assuming abuse is present."
+     }
+    ]
+   },
+   {
+    "q": "Can you show me how you take each medicine?",
+    "answers": [
+     {
+      "answer": "The schedule differs from the prescription",
+      "pointsTo": "Unrecognized severe drug toxicity",
+      "why": "A daily-versus-weekly error can require immediate assessment."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Interpreter service eligibility and language match",
+    "why": "Identify an appropriate communication pathway before elective decisions.",
+    "positive": "The requested language, dialect and acceptable interpreter are available; service eligibility is confirmed.",
+    "changes": "Connect or book the interpreter and record the patient's preferences."
+   },
+   {
+    "test": "Observed medication reconciliation and teach-back",
+    "why": "Identify potentially harmful differences between the prescribed and actual regimen.",
+    "positive": "The patient describes daily use of a medicine prescribed weekly, or duplicate use of the same generic medicine.",
+    "changes": "Stop the unsafe regimen pending urgent clinical assessment; contact the prescriber, pharmacist or Poisons Information Centre as appropriate."
+   },
+   {
+    "test": "RUDAS with a suitable interpreter",
+    "why": "Support assessment of progressive cognitive concerns in a multilingual patient.",
+    "positive": "An impaired score, interpreted alongside education, sensory function, history and daily function.",
+    "changes": "Assess reversible contributors and consider memory-service referral; the score alone does not diagnose dementia."
+   },
+   {
+    "test": "Audiometry",
+    "why": "Assess suspected hearing loss when communication is impaired.",
+    "positive": "Elevated hearing thresholds on pure-tone testing.",
+    "changes": "Arrange audiology management and communication supports; consider ENT referral when indicated."
+   },
+   {
+    "test": "Chest X-ray and sputum tuberculosis testing",
+    "why": "Investigate possible pulmonary tuberculosis in a patient with compatible symptoms or exposure.",
+    "positive": "An infiltrate or cavity on imaging, or Mycobacterium tuberculosis detected on sputum testing.",
+    "changes": "Urgent TB service assessment and infection-control measures; imaging alone does not establish active or latent TB."
+   },
+   {
+    "test": "Strongyloides serology",
+    "why": "Assess relevant exposure, particularly before immunosuppression.",
+    "positive": "Positive Strongyloides antibodies suggest current or past infection.",
+    "changes": "Seek treatment advice in context; urgent specialist advice is warranted if immunosuppression or hyperinfection is possible."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Limited English Proficiency (LEP) / Non-English speaking background migrant",
+    "features": "Can communicate more fully in a language other than English.",
+    "discriminator": "Difficulty is specific to English, without a newly acquired loss of the preferred language.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Patient identifies a preferred language and need for an interpreter.",
+    "management": "Arrange a qualified interpreter; speak directly to the patient and use teach-back.",
+    "disposition": "Complete the consultation with an interpreter; book GP follow-up within 1–2 weeks if matters remain unresolved."
+   },
+   {
+    "tier": "common",
+    "condition": "Language barrier compounded by low health literacy in primary language",
+    "features": "Difficulty understanding health instructions even when spoken in the preferred language.",
+    "discriminator": "Translated written material alone does not resolve difficulty explaining the plan.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Teach-back reveals a specific misunderstanding.",
+    "management": "Use plain language, demonstration and patient-appropriate visual aids; confirm understanding without shaming.",
+    "disposition": "GP review within 1–2 weeks for important medication or care-plan changes."
+   },
+   {
+    "tier": "common",
+    "condition": "Deaf or hard of hearing patient requiring Auslan / Deaf interpreter",
+    "features": "Patient identifies Auslan or another visual communication method as preferred.",
+    "discriminator": "Auslan is a distinct language; English reading ability varies between individuals.",
+    "tests": "Clinical diagnosis – no routine investigations required for interpreter need",
+    "expected": "Patient confirms the communication method and interpreter support that works.",
+    "management": "Book an appropriate Auslan or Deaf interpreter; arrange audiology if hearing assessment is clinically indicated.",
+    "disposition": "Book interpreter-supported follow-up; audiology referral as indicated."
+   },
+   {
+    "tier": "common",
+    "condition": "Refugee or humanitarian entrant with trauma-related multimorbidity",
+    "features": "Displacement or conflict exposure with current distress, sleep difficulty or multiple health needs.",
+    "discriminator": "Symptoms and functional impact, rather than refugee status alone, guide diagnosis and assessment.",
+    "tests": "Clinical assessment – no routine investigations required to establish trauma-related symptoms",
+    "expected": "Patient reports relevant symptoms or health concerns through an interpreter.",
+    "management": "Offer a staged, trauma-informed assessment and refugee health screening tailored to exposure; do not press for a trauma narrative.",
+    "disposition": "GP review within 1–2 weeks; refer to refugee health or torture and trauma services with consent when indicated."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Cultural idioms of distress / somatisation masking depression or anxiety",
+    "features": "Persistent bodily complaints accompanied by low mood, anxiety, sleep change or impaired function.",
+    "discriminator": "The patient's own explanation of distress and associated mood symptoms emerge during an interpreter-assisted assessment.",
+    "tests": "Clinical diagnosis – no routine investigations required for depression or anxiety",
+    "expected": "Clinical assessment identifies a compatible symptom pattern and functional impairment.",
+    "management": "Assess suicide risk and physical contributors; offer culturally appropriate psychological support and shared treatment planning.",
+    "disposition": "GP review within 1–2 weeks; urgent mental health assessment or ED for imminent suicide risk."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Neurocognitive disorder with first-language reversion",
+    "features": "Gradual memory or functional decline with reduced use of a previously acquired language.",
+    "discriminator": "Progressive change from the person's previous multilingual ability, supported by collateral history.",
+    "tests": "Interpreter-assisted cognitive assessment, including RUDAS when appropriate",
+    "expected": "Impaired performance alongside corroborated cognitive and functional decline.",
+    "management": "Assess sensory impairment, medicines and reversible contributors; support decision-making and daily function.",
+    "disposition": "GP review of assessment and results within 2–4 weeks; refer to a memory service or geriatrician when indicated."
+   },
+   {
+    "tier": "rare",
+    "condition": "Rare dialect with no readily available local accredited interpreter",
+    "features": "Requested language or dialect cannot be matched through the initial service.",
+    "discriminator": "Patient cannot reliably understand the offered interpreter despite a nominal language match.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Patient reports mismatch or cannot complete teach-back with the offered interpreter.",
+    "management": "Ask the interpreting service about remote, alternative or relay options; document limitations and do not delay emergency care.",
+    "disposition": "Arrange a matched interpreter and prompt GP review; escalate service-access difficulties to the practice or health service."
+   },
+   {
+    "tier": "rare",
+    "condition": "Pre-lingually deaf immigrant with no formal sign language acquisition",
+    "features": "Communication uses individual or family-developed signs rather than established Auslan.",
+    "discriminator": "A standard spoken-language or Auslan interpreter alone may not provide effective communication.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Patient demonstrates a preferred individual communication method.",
+    "management": "Seek specialist Deaf interpreting and communication support; involve a familiar supporter only with the patient's agreement and appropriate safeguards.",
+    "disposition": "Arrange supported follow-up promptly and refer to specialist communication services."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Coercive control / domestic abuse where perpetrator enforces language dependency",
+    "features": "A companion controls access to communication or the patient discloses fear or harm.",
+    "discriminator": "Private, independent interpreter-assisted discussion may reveal coercion; a companion's presence alone does not establish abuse.",
+    "tests": "Clinical assessment – no routine investigations required",
+    "expected": "Patient discloses abuse, fear or an immediate safety concern.",
+    "management": "Speak privately with a professional interpreter; assess immediate danger and make a patient-led safety plan.",
+    "disposition": "Call 000 for immediate danger; otherwise arrange prompt follow-up and offer specialist family violence support."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Active pulmonary tuberculosis",
+    "features": "Persistent cough, fever, night sweats, weight loss or haemoptysis with relevant exposure.",
+    "discriminator": "Compatible respiratory illness plus a TB exposure risk requires urgent evaluation.",
+    "tests": "Chest X-ray and sputum TB nucleic acid testing, microscopy and culture",
+    "expected": "Compatible imaging or detection of Mycobacterium tuberculosis in sputum.",
+    "management": "Arrange infection-control precautions and urgent TB service advice; treatment is coordinated by the TB service.",
+    "disposition": "Same-day TB service assessment; ED if severely unwell, with advance notification of suspected TB."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Unrecognized severe drug toxicity",
+    "features": "Incorrect dosing identified on medicine reconciliation, potentially with nausea, mouth ulcers, bleeding or illness.",
+    "discriminator": "Daily ingestion of methotrexate prescribed weekly is a high-risk dosing error.",
+    "tests": "Medication reconciliation; FBE, renal function and liver tests when methotrexate toxicity is suspected",
+    "expected": "A dosing error and potentially cytopenias or renal or liver abnormalities; early results may be normal.",
+    "management": "Withhold further methotrexate and obtain immediate toxicology advice; do not wait for abnormal blood results.",
+    "disposition": "Immediate ED assessment for suspected repeated daily methotrexate dosing; call Poisons Information Centre on 13 11 26."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Dissociative stupor or catatonia following severe torture or re-traumatisation",
+    "features": "Markedly reduced movement or speech, staring, posturing or refusal of food or fluids.",
+    "discriminator": "Motor and behavioural abnormalities persist despite effective communication support; medical causes must also be assessed.",
+    "tests": "Urgent clinical assessment and targeted investigations for medical causes",
+    "expected": "Catatonic signs on examination, with possible dehydration or abnormal results reflecting a medical cause.",
+    "management": "Provide supportive care and urgent medical and psychiatric assessment; treatment is supervised in an acute setting.",
+    "disposition": "Immediate ED transfer; call 000 if unable to transfer safely."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for sudden speech or facial weakness, severe breathing difficulty, collapse, imminent suicide risk or immediate danger from violence.",
+    "Suspected repeated daily methotrexate instead of weekly dosing requires immediate ED assessment and Poisons Information Centre advice on 13 11 26.",
+    "Do not delay emergency assessment or resuscitation while arranging an interpreter."
+   ],
+   "amber": [
+    "Arrange same-day assessment for possible active TB and notify the receiving service before arrival.",
+    "Seek urgent advice for possible Strongyloides exposure before starting immunosuppression; severe illness requires ED assessment.",
+    "Rebook promptly if the interpreter's dialect, confidentiality or communication method is unacceptable to the patient."
+   ],
+   "green": [
+    "Book a professional interpreter for the next appointment and record the patient's preferences with consent.",
+    "Bring medicine packets and use interpreter-assisted teach-back to confirm the plan.",
+    "Review unresolved concerns and results with the GP, generally within 1–2 weeks."
+   ]
+  },
+  "pearls": [
+   "Interpreter need is a communication-access requirement, not a diagnosis.",
+   "Use a qualified independent interpreter for clinical discussions wherever practicable; family members, especially children, are not a substitute for professional interpreting. In emergencies, use available communication while providing necessary care.",
+   "TIS National can be contacted on 131 450. Check eligibility for the Free Interpreting Service; availability and funding vary by service and setting.",
+   "Ask about Auslan, Deaf interpreter or other communication needs rather than assuming lip-reading or written English is adequate.",
+   "The named RACGP-CALD score on the existing sheet should not be used as a validated risk tool.",
+   "RUDAS is a screening aid, not proof of dementia or an instrument free of all language and education effects.",
+   "Sources for practice: RACGP Standards for general practices; TIS National Free Interpreting Service; National Auslan Interpreter Booking and Payment Service; Australian Refugee Health Practice Guide."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Refugee or humanitarian entrant with trauma-related multimorbidity, Active pulmonary tuberculosis",
+    "clue": "Ask about migration and exposure history without assuming disease; tailor infectious screening and trauma-informed care."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Neurocognitive disorder with first-language reversion",
+    "clue": "Establish whether language ability changed progressively and obtain collateral history with consent."
+   },
+   {
+    "variant": "Aboriginal and Torres Strait Islander people",
+    "ddx": "Limited English Proficiency (LEP) / Non-English speaking background migrant",
+    "clue": "Ask for the person's preferred Aboriginal or Torres Strait Islander language and dialect; conversational English may not be sufficient for medical decisions."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Reason for request",
+    "q": "What would you like help communicating about at today's appointment?",
+    "why": "Identifies the immediate task and consultation priorities."
+   },
+   {
+    "area": "Preferred language",
+    "q": "Which language and regional dialect do you prefer for discussing health and private matters?",
+    "why": "Improves interpreter matching."
+   },
+   {
+    "area": "Communication method",
+    "q": "Do you prefer a spoken-language interpreter, Auslan, a Deaf interpreter or another communication method?",
+    "why": "Avoids assuming spoken language or written English is accessible."
+   },
+   {
+    "area": "Interpreter preferences",
+    "q": "Would you prefer a particular interpreter gender, or telephone, video or in-person interpreting?",
+    "why": "Supports comfort and access."
+   },
+   {
+    "area": "Privacy",
+    "q": "Would you be uncomfortable with an interpreter who knows you or belongs to your local community?",
+    "why": "Identifies confidentiality concerns and enables an alternative."
+   },
+   {
+    "area": "Past experience",
+    "q": "Have previous interpreters understood your dialect and explained your concerns accurately?",
+    "why": "Identifies prior mismatches or barriers."
+   },
+   {
+    "area": "Literacy and accessibility",
+    "q": "What forms of information work best for you: spoken explanation, written material, pictures, demonstration or video?",
+    "why": "Tailors information without assuming literacy."
+   },
+   {
+    "area": "Change over time",
+    "q": "Has your ability to understand, speak or sign in your usual language changed suddenly or gradually?",
+    "why": "Distinguishes longstanding communication needs from acquired impairment."
+   },
+   {
+    "area": "Hearing and vision",
+    "q": "Do hearing, vision, hearing aids or the room environment affect how you communicate?",
+    "why": "Identifies sensory and practical barriers."
+   },
+   {
+    "area": "Appointment needs",
+    "q": "Which upcoming appointments or decisions need an interpreter, and how soon are they?",
+    "why": "Allows timely booking and adequate consultation time."
+   },
+   {
+    "area": "Medicines",
+    "q": "Can you bring or show me all your medicines, including traditional or overseas products, and explain how you take them?",
+    "why": "Supports reconciliation and detects dosing misunderstandings."
+   },
+   {
+    "area": "Safety and confidentiality",
+    "q": "Would you like time to speak privately with me using an independent interpreter?",
+    "why": "Creates an opportunity to disclose sensitive concerns safely."
+   },
+   {
+    "area": "Migration and prior care",
+    "q": "If relevant to your care, where have you lived or travelled, and are there records or health concerns you would like us to review?",
+    "why": "Guides tailored screening without assuming visa status or illness."
+   },
+   {
+    "area": "Understanding and follow-up",
+    "q": "Through the interpreter, can you explain your understanding of the plan and tell me what support you need to carry it out?",
+    "why": "Checks the clarity of the explanation and identifies practical barriers."
+   }
+  ]
+ }
 }

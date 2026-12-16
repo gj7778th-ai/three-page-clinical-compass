@@ -598,5 +598,371 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "specialPopulations": [
+  {
+   "group": "Neonates and infants",
+   "advice": "If a certificate is requested for an infant, check the insurer’s and airline’s age requirements and assess any relevant prematurity, neonatal illness or current health concerns. Obtain the history and consent from a parent or authorised guardian."
+  },
+  {
+   "group": "Children",
+   "advice": "Clarify whether the certificate concerns the child’s own health or a parent’s travel claim, and seek consent from an authorised parent or guardian as appropriate. Include only relevant conditions and treatment; the insurer determines coverage."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess the young person’s capacity to consent and discuss what information will be shared, especially if a parent holds the policy. Do not disclose sensitive health information without appropriate consent."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "For pregnancy-related requests, document the gestation, expected delivery date and relevant complications where known and authorised. Check the insurer’s specific requirements; an insurance certificate does not replace any airline fitness-to-fly documentation."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Review relevant chronic conditions, recent hospitalisations and treatment stability using available records. Describe findings and any uncertainty rather than assuming that age alone makes travel unsafe or uninsurable."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Ask how the person would like family or an Aboriginal health worker involved, and explain what information the insurer will receive. Consider whether travel to access records or assessment affects the certificate’s timing."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter to explain the insurer’s request and obtain informed consent; avoid relying on children to interpret. If overseas records are unavailable, state the limits of the information available rather than implying the history is complete."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider telehealth and access to local records or examination when appropriate, while checking whether the insurer accepts the proposed certificate. Document any assessment limitations and allow time for records or further review."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Offer accessible communication, additional consultation time or a support person as requested, while obtaining the patient’s consent wherever possible. Describe individual health needs relevant to the request rather than equating disability with inability to travel."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Confirm the patient’s name and pronouns and discuss exactly what will be disclosed, particularly when the policy is shared with family or a partner. Include sensitive information only when relevant and authorised."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "C",
+  "id": "p-1416",
+  "presentation": "I need a travel insurance medical certificate.",
+  "title": "Travel insurance medical certificate",
+  "shortTitle": "Travel insurance certificate",
+  "subtitle": "Factual certification, disclosure and assessment of relevant travel risks",
+  "objectives": [
+   "Clarify the insurer’s exact request and the proposed journey.",
+   "Assess relevant medical stability and functional needs.",
+   "Provide an accurate, appropriately authorised report without guaranteeing cover."
+  ],
+  "triage": {
+   "abcde": [
+    {
+     "letter": "A",
+     "label": "Airway",
+     "detail": "Assess urgently if airway compromise is suspected."
+    },
+    {
+     "letter": "B",
+     "label": "Breathing",
+     "detail": "Urgently assess severe breathlessness or suspected pulmonary embolism."
+    },
+    {
+     "letter": "C",
+     "label": "Circulation",
+     "detail": "Urgently assess chest pain, collapse or suspected acute vascular disease."
+    },
+    {
+     "letter": "D",
+     "label": "Disability",
+     "detail": "Assess acute neurological change, confusion and immediate mental health risk."
+    },
+    {
+     "letter": "E",
+     "label": "Exposure",
+     "detail": "Assess serious infection, bleeding or other acute illness when indicated."
+    }
+   ],
+   "call000": [
+    "Current severe chest pain, severe breathlessness or collapse.",
+    "Suspected stroke, anaphylaxis or another immediate life-threatening emergency."
+   ]
+  },
+  "openingQuestions": [
+   {
+    "patientSays": "I need a certificate for travel insurance.",
+    "ask": "Can we look at the insurer’s exact questions and discuss what you consent to sharing?",
+    "pointsTo": "Defines the task and disclosure."
+   }
+  ],
+  "history": {
+   "mnemonic": "TRAVEL CERT",
+   "items": [
+    {
+     "letter": "T",
+     "label": "Trip",
+     "detail": "Dates, destinations, transport, activities and access to care."
+    },
+    {
+     "letter": "R",
+     "label": "Request",
+     "detail": "Exact questions, deadline, recipient and purpose."
+    },
+    {
+     "letter": "C",
+     "label": "Clinical information",
+     "detail": "Relevant diagnoses, recent care, treatment changes and functional limitations."
+    },
+    {
+     "letter": "C",
+     "label": "Consent",
+     "detail": "Confirm the information and recipient authorised for disclosure."
+    }
+   ]
+  },
+  "riskFactors": [
+   {
+    "group": "Recent clinical change",
+    "detail": "Recent admission, procedure, deterioration or unresolved investigation."
+   },
+   {
+    "group": "Journey",
+    "detail": "Long travel, remote locations or limited access to usual treatment."
+   },
+   {
+    "group": "Individual needs",
+    "detail": "Relevant mobility, respiratory, pregnancy, medication or care-support needs."
+   }
+  ],
+  "examination": [
+   {
+    "area": "Targeted assessment",
+    "detail": "Examine and record observations only as indicated by the history and certificate request."
+   }
+  ],
+  "investigations": [
+   {
+    "test": "Targeted investigations",
+    "detail": "Order only when clinically indicated; insurer certification alone does not require routine testing."
+   }
+  ],
+  "discriminators": [
+   {
+    "cause": "Stable condition",
+    "question": "Is the condition at its usual baseline, with treatment and function unchanged?",
+    "positive": "Consistent history and available records support stability.",
+    "followUp": "Document the evidence and assessment date."
+   },
+   {
+    "cause": "Uncertain or unstable condition",
+    "question": "Has relevant treatment, function or clinical status recently changed?",
+    "positive": "Deterioration, unresolved assessment or insufficient information.",
+    "followUp": "Assess further, seek treating-team input if needed and state uncertainty."
+   }
+  ],
+  "positiveFindings": {
+   "exam": [
+    {
+     "sign": "Acute distress or abnormal observations",
+     "suggests": "A need for clinical assessment before administrative certification."
+    }
+   ],
+   "investigations": [
+    {
+     "test": "Relevant recent investigation",
+     "result": "Unresolved abnormality",
+     "suggests": "Further assessment may be needed before commenting on stability."
+    }
+   ]
+  },
+  "conditionMgmt": [
+   {
+    "condition": "Stable chronic disease",
+    "medicines": "Review the existing regimen and travel supply; do not change treatment solely to complete a form.",
+    "monitoring": "Document relevant function, treatment and any limitations.",
+    "notes": "Stability is a clinical observation, not a guarantee of future health or insurance cover."
+   },
+   {
+    "condition": "Recent deterioration or unresolved illness",
+    "medicines": "Manage according to the clinical problem.",
+    "monitoring": "Arrange appropriate reassessment or specialist input.",
+    "notes": "Explain any uncertainty and consider advising against travel until assessed."
+   }
+  ],
+  "drugs": [],
+  "interactionAlerts": [
+   "Review relevant interactions and sedation risks in the patient’s actual medication list."
+  ],
+  "homeRemedies": [],
+  "homeCare": [
+   "Carry an up-to-date medication list and adequate supplies in hand luggage.",
+   "Check destination requirements for medicines and medical devices.",
+   "Tell the insurer if relevant information changes after certification."
+  ],
+  "procedures": [
+   {
+    "procedure": "Complete insurer certificate",
+    "indication": "An authorised request for relevant medical information.",
+    "steps": [
+     "Review the exact questions, records and any assessment requirements.",
+     "Confirm identity, capacity and consent for the intended disclosure.",
+     "Record relevant facts, dates, sources and limitations; distinguish reported history from verified findings.",
+     "Sign and date only statements that can be supported; retain a copy."
+    ]
+   }
+  ],
+  "gpDomains": {
+   "healthChecks": [
+    "Offer a separate pre-travel consultation when destination-specific advice is needed."
+   ],
+   "carePlan": [
+    "Coordinate continuity of existing treatment if the journey may interrupt care."
+   ],
+   "immunisations": [
+    "Check destination-specific recommendations in the Australian Immunisation Handbook."
+   ],
+   "screening": [
+    "Undertake additional screening only when clinically indicated."
+   ],
+   "gpAids": [
+    "Insurer form, current medication list and relevant specialist correspondence."
+   ],
+   "populationHealth": [
+    "Offer an interpreter or accessible communication support when needed."
+   ]
+  },
+  "referral": [
+   {
+    "specialist": "Treating specialist",
+    "when": "When specialist records or an opinion are needed to answer the request."
+   },
+   {
+    "specialist": "Travel medicine service",
+    "when": "For complex destination-specific travel health needs."
+   },
+   {
+    "specialist": "Emergency department",
+    "when": "For symptoms requiring urgent emergency assessment."
+   }
+  ],
+  "safetyNet": [
+   "Seek urgent care for new severe chest pain, severe breathlessness, collapse or stroke symptoms.",
+   "Reassess if relevant health or treatment changes before departure.",
+   "The insurer decides coverage; a medical certificate cannot guarantee it."
+  ],
+  "references": [
+   "Medical Board of Australia: Good medical practice: a code of conduct for doctors in Australia",
+   "Australian Immunisation Handbook",
+   "Privacy Act 1988 (Cth)"
+  ],
+  "specialPopulations": [
+   {
+    "group": "Children and adolescents",
+    "advice": "Consider the young person’s capacity and the authority of anyone requesting disclosure."
+   },
+   {
+    "group": "Pregnancy",
+    "advice": "Document relevant gestation and complications if known and authorised; check separate airline requirements."
+   },
+   {
+    "group": "People needing communication support",
+    "advice": "Offer a qualified interpreter or accessible format and confirm informed consent."
+   }
+  ],
+  "issues": [
+   "The insurer may request a factual report, a retrospective opinion or a fitness-to-travel statement; these are different tasks.",
+   "The existing sheet contains medication doses and prophylaxis suggestions that require independent verification before use.",
+   "The existing suggestion that pregnancy under 28 weeks with risk factors will likely require deferral is not a general rule; assess individual circumstances."
+  ],
+  "duties": [
+   "Provide honest, accurate and supportable statements within the clinician’s knowledge and competence.",
+   "Obtain valid consent and disclose only the information authorised and relevant to the request.",
+   "Do not backdate or assert past fitness without an adequate basis; identify uncertainty and unavailable records."
+  ],
+  "documents": [
+   "Insurer’s full form or written questions, including the relevant dates and deadline.",
+   "Relevant clinical records, medication list and specialist correspondence where available.",
+   "Signed certificate or report, with a copy retained in the medical record."
+  ],
+  "actions": [
+   "Agree on the scope, recipient, timeframe and any fee before proceeding.",
+   "Arrange a separate assessment or obtain records if the questions cannot be answered reliably.",
+   "Provide a factual report or explain why a requested statement cannot be supported.",
+   "Document consent, information disclosed, assessment limits and follow-up arrangements."
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "Can you show me the complete form or the insurer’s exact written questions?",
+    "why": "Defines what must be answered."
+   },
+   {
+    "area": "Purpose",
+    "q": "Is this for a new policy, disclosure of a condition, a claim or cancellation of a trip?",
+    "why": "Different purposes require different information."
+   },
+   {
+    "area": "Timing",
+    "q": "What dates does the insurer want covered, and when is the form due?",
+    "why": "Identifies retrospective questions and deadlines."
+   },
+   {
+    "area": "Journey",
+    "q": "What are the travel dates, destinations, transport methods and planned activities?",
+    "why": "Provides context for any travel opinion."
+   },
+   {
+    "area": "Care access",
+    "q": "Will the itinerary include remote areas, a cruise or places where your usual care may be difficult to access?",
+    "why": "Identifies continuity-of-care needs."
+   },
+   {
+    "area": "Specific wording",
+    "q": "Does the insurer ask about diagnosis, treatment stability, fitness to travel or something else?",
+    "why": "Avoids answering a different question."
+   },
+   {
+    "area": "Records",
+    "q": "Which clinicians or hospitals hold records relevant to the period the insurer is asking about?",
+    "why": "Helps verify the history."
+   },
+   {
+    "area": "Recent care",
+    "q": "Have there been relevant admissions, procedures, treatment changes or investigations that the form asks us to report?",
+    "why": "Identifies information needed for an accurate response."
+   },
+   {
+    "area": "Existing advice",
+    "q": "Has a treating clinician already provided travel advice or a letter, and may I review it?",
+    "why": "Informs the report and identifies specialist input."
+   },
+   {
+    "area": "Practical needs",
+    "q": "Will you need medication supplies, equipment, assistance or arrangements for treatment while away?",
+    "why": "Identifies relevant logistical needs."
+   },
+   {
+    "area": "Disclosure",
+    "q": "Who will receive the report, and which information do you understand and agree will be shared?",
+    "why": "Supports informed consent."
+   },
+   {
+    "area": "Shared policy",
+    "q": "Is the policy shared with anyone, and do you have concerns about who might see the information?",
+    "why": "Identifies confidentiality concerns."
+   },
+   {
+    "area": "Assessment requirements",
+    "q": "Does the insurer require an examination, a particular form or a report from a specialist?",
+    "why": "Clarifies whether this consultation can meet the request."
+   },
+   {
+    "area": "Communication and logistics",
+    "q": "Would you like an interpreter, accessible format or support person, and how should the completed report be sent?",
+    "why": "Supports understanding and secure delivery."
+   }
+  ]
  }
 }

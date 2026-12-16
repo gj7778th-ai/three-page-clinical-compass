@@ -35,7 +35,7 @@ export function needsEcg(n: number, title: string): boolean {
 }
 
 /** Counselling and reproductive topics stay on the clinical format even when worded like a request. */
-const STAY_CLINICAL = /pregnan|terminat|abortion|miscarri|stillbirth|prenatal|fetus|grief|reproductive|obstetric|substance use/i;
+const STAY_CLINICAL = /pregnan|terminat|abortion|miscarri|stillbirth|prenatal|fetus|grief|reproductive|obstetric|substance use|confirmed skin cancer/i;
 
 export type AdminKind = "certificate" | "forms" | "complaint" | "ethical" | "planning" | "work" | "safeguarding";
 const KINDS: [AdminKind, RegExp][] = [
@@ -53,3 +53,35 @@ export function adminKind(n: number, title: string): AdminKind | null {
   if (!isNonClinical(n, title)) return null;
   return KINDS.find(([, re]) => re.test(title))?.[0] ?? "ethical";
 }
+
+const MH_CHAPTER = /mental health|psychological presentations|bereavement/i;
+export const MH_CRISIS = /suicid|self-?harm|overdos|poison|delirium|confus|catatoni|aggress|agitat|violent|psychosis|psychotic|hallucinat|neuroleptic|serotonin|withdrawal|intoxicat|eating disorder|anorexia/i;
+
+/** Routine mental health presentations open with history and MSE, not ABCDE; crisis topics keep ABCDE. */
+export function isRoutineMentalHealth(n: number, title: string): boolean {
+  return MH_CHAPTER.test(chapterOf.get(n) ?? "") && !MH_CRISIS.test(title);
+}
+
+const REQUEST_TITLE = /\b(request|wants?|asking for|would like|need)\b.*\b(test|tests|blood|bloods|scan|x-?ray|imaging|mri|ct|ultrasound|referral|letter|certificate|form|report|repeat)\b|\b(centrelink|workcover|insurance form|medical certificate|referral letter|clearance|medicolegal|court report|ndis|disability support|fitness to (drive|fly|dive|work)|pre-employment|licen[cs]e medical)\b/i;
+
+/** Test/imaging requests, letters, referrals for a known condition, paperwork, legal reports, past-history assessments: no SOCRATES, no medicines. */
+export function isRequestPresentation(n: number, title: string): boolean {
+  if (STAY_CLINICAL.test(title)) return false;
+  if (/\b(pain|bleed|lump|rash|fever|injur|cancer)\b/i.test(title) && !/certificate|report|form|letter|referral/i.test(title)) return false;
+  return REQUEST_TITLE.test(title) || adminKind(n, title) === "certificate" || adminKind(n, title) === "forms" || adminKind(n, title) === "work";
+}
+
+export type ConsultTemplate = "A" | "B" | "C";
+const MIXED = /\b(work ?cover|workers'? comp|compensation|fitness to (drive|fly|dive|work)|pre-employment|return to work|injur(y|ed) at work|work injur|insurance medical|driv(er|ing) licen[cs]e)\b/i;
+
+/** Owner template selection (13 Dec 2026): A clinical, B non-clinical/advisory, C mixed (clinical issue with paperwork/statutory duties). */
+export function consultTemplate(n: number, title: string): ConsultTemplate {
+  if (MIXED.test(title)) return "C";
+  if (isNonClinical(n, title)) return "B";
+  return "A";
+}
+export const TEMPLATE_LABEL: Record<ConsultTemplate, string> = {
+  A: "Template A · Clinical presentation",
+  B: "Template B · Non-clinical / advisory consultation",
+  C: "Template C · Mixed clinical + administrative",
+};

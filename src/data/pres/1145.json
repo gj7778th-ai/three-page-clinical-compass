@@ -337,6 +337,42 @@
   {
    "group": "Chronic Kidney Disease",
    "advice": "Mandatory dose review for eGFR <60; many medications require dose reduction or cessation to avoid toxicity."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Review whether medicines started for neonatal conditions are still needed, and check doses against current weight and gestational age. Discuss changes with caregivers and the treating paediatric or neonatal team."
+  },
+  {
+   "group": "Children",
+   "advice": "Review ongoing indications, current weight-based doses and the burden of administration with the child and caregivers. Plan monitoring and taper medicines when needed rather than stopping abruptly."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Include the young person in decisions and discuss medicines confidentially where appropriate, assessing their capacity to consent. Review adherence, adverse effects and whether treatments remain appropriate as they transition to adult care."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Review the benefits and risks of each medicine for the parent and baby, including medicines used before conception. Do not stop essential treatment without a shared plan; use pregnancy and lactation resources or seek specialist advice when needed."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Ask about the person's priorities and preferences for involving family or an Aboriginal health worker, without making assumptions. Offer a culturally safe review and discuss practical barriers to obtaining and taking medicines."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter and review all medicines, including those obtained overseas and complementary products. Use teach-back and translated information where available to confirm the agreed changes."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider pharmacy access, travel and availability of pathology when planning medicine changes and monitoring. Coordinate follow-up with local services or telehealth and ensure an adequate supply during transitions."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and allow extra time or communication support to enable informed decisions. With the person's consent, involve supporters or carers in implementing and monitoring the plan."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and ask about all prescribed and non-prescribed medicines, including gender-affirming treatments, without assumptions. Respect confidentiality and consider interactions and continuity of access when agreeing on changes."
   }
  ],
  "patientEducation": [
@@ -579,6 +615,402 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Age-related screening need; medication adverse effects; incidental benign result; polypharmacy; frailty-related causes · Less common: Unrecognised chronic disease; false-positive screening; clinically significant drug interaction; atypical infection; multimorbidity",
    "clue": "Must not miss: Occult malignancy; critical laboratory abnormality; urgent incidental imaging finding; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Overtreatment, Drug-induced delirium, Accumulation due to age-related renal or hepatic decline",
+   "clue": "Check baseline cognition, falls, standing blood pressure and renal function where indicated.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Duplicate therapy, Drug-drug interactions causing unexpected toxicity",
+   "clue": "Ask about medicines obtained overseas and offer a qualified interpreter for reconciliation.",
+   "kind": "age-sex"
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Did a second medicine start after a new symptom appeared with the first?",
+    "answers": [
+     {
+      "answer": "Yes: ankle swelling followed amlodipine, then a diuretic was added.",
+      "pointsTo": "Prescribing cascade",
+      "why": "Amlodipine can cause dose-dependent peripheral oedema."
+     }
+    ]
+   },
+   {
+    "q": "Do you feel dizzy on standing or have you fallen since a blood pressure medicine changed?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Overtreatment",
+      "why": "Postural symptoms may indicate treatment burden exceeds benefit."
+     }
+    ]
+   },
+   {
+    "q": "Are there two packets with the same active ingredient?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Duplicate therapy",
+      "why": "Different brands can conceal duplicate dosing."
+     }
+    ]
+   },
+   {
+    "q": "Have confusion or alertness changed abruptly after a medicine change?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Drug-induced delirium",
+      "why": "Acute fluctuating attention and cognition require urgent assessment of medicines and other causes."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Goals",
+    "q": "Which medicines worry you most, and what would you hope to gain from changing them?",
+    "why": "Align the review with the person's priorities."
+   },
+   {
+    "area": "Reconciliation",
+    "q": "Can you show me every prescription, pharmacy, over-the-counter, herbal and overseas medicine you actually take, including packs and inhalers?",
+    "why": "Find discrepancies, duplicates and interactions."
+   },
+   {
+    "area": "Indication",
+    "q": "What was each medicine started for, when was it started, and has that problem or its treatment goal changed?",
+    "why": "Identify expired indications and medicines still providing benefit."
+   },
+   {
+    "area": "Effectiveness",
+    "q": "Which medicines have helped, and what symptoms returned when a dose was missed or changed?",
+    "why": "Distinguish ongoing benefit, recurrence and withdrawal."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did any new dizziness, sleepiness, confusion, constipation or swelling begin relative to medicine or dose changes?",
+    "why": "Assess timing of possible adverse effects and cascades."
+   },
+   {
+    "area": "Falls and blood pressure",
+    "q": "Have you fallen, fainted or felt light-headed on standing, and how does this relate to dosing, meals or dehydration?",
+    "why": "Identify possible postural hypotension or sedative harm."
+   },
+   {
+    "area": "Bleeding",
+    "q": "Have you had black stools, vomiting blood, unusual bruising or bleeding, especially while taking an anti-inflammatory or blood thinner?",
+    "why": "Detect potentially serious haemorrhage."
+   },
+   {
+    "area": "Sedation and breathing",
+    "q": "Have you been unusually drowsy, difficult to wake or had slower breathing after pain or sleeping medicines or alcohol?",
+    "why": "Identify opioid and sedative toxicity."
+   },
+   {
+    "area": "High-risk exposures",
+    "q": "Do you take a benzodiazepine, opioid, antipsychotic, anti-inflammatory, anticoagulant or diabetes medicine, and who prescribes each?",
+    "why": "Prioritise harm and coordinate changes."
+   },
+   {
+    "area": "Adherence and administration",
+    "q": "What doses do you miss, double or change yourself, and are cost, swallowing, memory or the dose pack difficult?",
+    "why": "Avoid increasing treatment when non-adherence is the issue."
+   },
+   {
+    "area": "Withdrawal",
+    "q": "Have you previously had tremor, anxiety, insomnia, sweating or seizures after reducing a medicine?",
+    "why": "Plan an individual taper and escalation."
+   },
+   {
+    "area": "Prescribing cascade",
+    "q": "Was any medicine added to treat a symptom that began after another medicine was started?",
+    "why": "Identify a potentially avoidable cascade."
+   },
+   {
+    "area": "Transitions",
+    "q": "What changed after your last hospital stay or specialist visit, and do your current packs match the discharge list?",
+    "why": "Find unintended continuation or duplication."
+   },
+   {
+    "area": "Support and follow-up",
+    "q": "Who helps with your medicines, may we involve them and your pharmacist, and how can we best contact you after a change?",
+    "why": "Make the agreed plan safe and workable."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Medication reconciliation using packets, patient account and prescribing records",
+    "why": "Establish actual use and indications.",
+    "positive": "Duplicate active ingredient, unexplained discrepancy or medicine without a current indication.",
+    "changes": "Clarify with prescribers and agree on a corrected list before changing treatment."
+   },
+   {
+    "test": "Lying and standing blood pressure and pulse",
+    "why": "Assess standing dizziness or falls when cardiovascular medicines are used.",
+    "positive": "A sustained fall in systolic pressure of at least 20 mmHg or diastolic pressure of at least 10 mmHg on standing.",
+    "changes": "Review contributing medicines, hydration and other causes; adjust only after assessing their indications."
+   },
+   {
+    "test": "Electrolytes, urea and creatinine",
+    "why": "Assess renal function and complications when relevant medicines or symptoms warrant testing.",
+    "positive": "Reduced kidney function or an electrolyte abnormality.",
+    "changes": "Review renal dosing and nephrotoxic medicines; use the renal estimate specified for the individual drug."
+   },
+   {
+    "test": "Capillary glucose and HbA1c",
+    "why": "Assess possible hypoglycaemia and longer-term control in people using glucose-lowering medicines.",
+    "positive": "Low capillary glucose during symptoms or HbA1c below the person's agreed target.",
+    "changes": "Treat hypoglycaemia promptly and review insulin or sulfonylurea exposure; HbA1c alone does not diagnose hypoglycaemia."
+   },
+   {
+    "test": "Full blood count",
+    "why": "Investigate fatigue, breathlessness or suspected blood loss.",
+    "positive": "Low haemoglobin or a fall from baseline.",
+    "changes": "Assess severity and investigate the cause, including bleeding where indicated."
+   },
+   {
+    "test": "TSH and free T4 if indicated",
+    "why": "Investigate fatigue or cognitive slowing that may not be medicine-related.",
+    "positive": "Raised TSH with low free T4.",
+    "changes": "Assess and treat hypothyroidism rather than attributing symptoms solely to medicines."
+   },
+   {
+    "test": "Vitamin B12 or magnesium, when clinically indicated",
+    "why": "Investigate compatible symptoms, risk factors or an unexplained abnormality in a person taking a long-term PPI.",
+    "positive": "Low B12 or magnesium.",
+    "changes": "Treat the deficiency, investigate other causes and reassess the PPI indication."
+   },
+   {
+    "test": "Home Medicines Review",
+    "why": "Obtain a pharmacist assessment when medicine use is complex or safety concerns exist.",
+    "positive": "A clinically important discrepancy, interaction, administration problem or possible adverse effect.",
+    "changes": "GP and patient agree on a management plan with the pharmacist; referral depends on eligibility and clinical need."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Prescribing cascade",
+    "features": "Ankle oedema after starting amlodipine, followed by a diuretic for the swelling.",
+    "discriminator": "The symptom begins after the trigger medicine and before the medicine used to treat it.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Reconciliation supports the temporal sequence.",
+    "management": "Review the amlodipine indication and consider dose reduction or an alternative; reassess the need for the diuretic and other causes of oedema.",
+    "disposition": "GP review within 1–2 weeks after a change, sooner if swelling worsens."
+   },
+   {
+    "tier": "common",
+    "condition": "Overtreatment",
+    "features": "Standing dizziness or falls after intensification of blood pressure treatment.",
+    "discriminator": "Symptoms coincide with low standing blood pressure or a postural fall.",
+    "tests": "Lying and standing blood pressure and pulse",
+    "expected": "Sustained systolic fall of at least 20 mmHg or diastolic fall of at least 10 mmHg on standing.",
+    "management": "Review targets, hydration and indications; consider reducing one contributing antihypertensive with an agreed monitoring plan.",
+    "disposition": "GP review within 1–2 weeks; urgent assessment for syncope, injury or persistent severe symptoms."
+   },
+   {
+    "tier": "common",
+    "condition": "Duplicate therapy",
+    "features": "Two differently branded packets contain the same active ingredient.",
+    "discriminator": "The patient is taking both products rather than substituting one for the other.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Packets and prescribing records confirm duplicate use.",
+    "management": "Stop the unintended duplicate, check the amount taken and correct the medicine list and dose pack.",
+    "disposition": "Contact Poisons Information on 13 11 26 for a potentially excessive dose; GP review within 1 week, or ED if symptomatic or severe."
+   },
+   {
+    "tier": "common",
+    "condition": "Expired indication",
+    "features": "A PPI continues long after treatment of uncomplicated reflux or ulcer healing.",
+    "discriminator": "No ongoing indication is found after checking the original diagnosis and bleeding risk.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Records confirm the original indication has resolved and no ongoing gastroprotection indication remains.",
+    "management": "Agree on step-down to the lowest effective PPI dose or cessation; discuss temporary rebound symptoms.",
+    "disposition": "GP review in 2–4 weeks; investigate alarm symptoms promptly."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Drug-drug interactions causing unexpected toxicity",
+    "features": "New bradycardia after verapamil is added to metoprolol.",
+    "discriminator": "Two medicines with additive effects precede the bradycardia.",
+    "tests": "Pulse and ECG",
+    "expected": "Sinus bradycardia or atrioventricular conduction delay.",
+    "management": "Urgently review both drugs and withhold further doses when clinically indicated; obtain acute care for symptomatic bradycardia.",
+    "disposition": "ED for syncope, chest pain, hypotension or marked symptomatic bradycardia; otherwise same-day GP assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Accumulation due to age-related renal or hepatic decline",
+    "features": "Increasing drowsiness or ataxia on a previously tolerated gabapentin dose as kidney function falls.",
+    "discriminator": "Exposure to a renally cleared medicine with a new decline in renal function.",
+    "tests": "Creatinine and renal function estimate",
+    "expected": "Kidney function reduced relative to baseline or the drug's dosing requirements.",
+    "management": "Review gabapentin dose against renal function and the current indication; reduce or withhold as clinically appropriate, avoiding abrupt long-term cessation without a plan.",
+    "disposition": "Same-day review for significant sedation or acute kidney injury; ED for inability to stay awake or respiratory compromise."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Non-adherence masking the need for dose reduction",
+    "features": "A prescribed dose appears ineffective, but the patient has been taking it intermittently.",
+    "discriminator": "Pack, dispensing or patient history differs from the prescribed schedule.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Reconciliation identifies missed or altered doses.",
+    "management": "Explore barriers without blame; agree on a feasible regimen before interpreting response or increasing the prescribed dose.",
+    "disposition": "GP and pharmacist review within 1–2 weeks, sooner for high-risk medicines."
+   },
+   {
+    "tier": "rare",
+    "condition": "Tardive dyskinesia",
+    "features": "Persistent involuntary lip smacking, tongue or chewing movements after prolonged dopamine-blocking medicine exposure.",
+    "discriminator": "Choreiform or stereotyped movements occur with sustained antipsychotic or metoclopramide exposure.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Characteristic involuntary movements on examination and a compatible exposure history.",
+    "management": "Review the causative medicine with its prescriber; consider gradual reduction or an alternative, balancing psychiatric or other treatment needs.",
+    "disposition": "Refer to psychiatry or neurology for assessment; GP review within 2–4 weeks."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Drug-induced delirium",
+    "features": "Acute fluctuating confusion and inattention after exposure to an anticholinergic or sedative.",
+    "discriminator": "A rapid change from baseline attention and awareness, rather than slowly progressive memory loss.",
+    "tests": "Delirium assessment such as CAM; targeted glucose, blood count and electrolytes",
+    "expected": "Acute fluctuating inattention with disorganised thinking or altered consciousness; tests may identify a contributor.",
+    "management": "Urgently review and withhold a suspected causative medicine where safe; assess for infection, metabolic disturbance and other causes.",
+    "disposition": "Same-day emergency assessment; call 000 for sudden severe confusion, reduced consciousness or inability to transfer safely."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "GI haemorrhage",
+    "features": "Melaena or haematemesis during NSAID or anticoagulant use, sometimes with weakness or syncope.",
+    "discriminator": "Black tarry stool or blood in vomit suggests upper gastrointestinal bleeding.",
+    "tests": "Full blood count and observations; hospital assessment",
+    "expected": "Haemoglobin may be low or falling; an early result can be normal.",
+    "management": "Arrange emergency assessment; withhold suspected contributing NSAID and seek urgent advice about anticoagulants while transferring.",
+    "disposition": "Call 000 for haematemesis, melaena with instability, collapse or severe weakness; otherwise urgent ED assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Serotonin syndrome from multi-agent polypharmacy",
+    "features": "Agitation, sweating and tremor after a serotonergic medicine is added or increased.",
+    "discriminator": "Clonus and hyperreflexia, particularly with hyperthermia, support serotonin toxicity.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Compatible serotonergic exposure with clonus or hyperreflexia on examination.",
+    "management": "Stop serotonergic medicines and arrange urgent supportive care; do not delay transfer for investigations.",
+    "disposition": "ED immediately; call 000 for hyperthermia, significant agitation, rigidity or deterioration."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypothyroidism",
+    "features": "Fatigue, cold intolerance, constipation and cognitive slowing.",
+    "discriminator": "Symptoms persist without a convincing relationship to a medicine change and are accompanied by thyroid dysfunction.",
+    "tests": "TSH and free T4",
+    "expected": "Raised TSH with low free T4 in primary overt hypothyroidism.",
+    "management": "Assess the cause and treat confirmed overt hypothyroidism with individualised levothyroxine dosing.",
+    "disposition": "GP review when results return, usually within 1–2 weeks; urgent assessment for severe hypothermia or reduced consciousness."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "diazepam",
+    "dose": "Individualise from the current dose; consider reductions of 10–25% every 2 weeks, slower if withdrawal occurs.",
+    "route": "oral",
+    "frequency": "As specified in the written taper",
+    "duration": "Individualised; may take months",
+    "adverse": "Sedation, falls; withdrawal can include seizures.",
+    "contraindications": "Do not abruptly cease established long-term use; severe respiratory impairment requires particular caution.",
+    "monitoring": "Withdrawal symptoms, sleep, anxiety and falls; review within 1–2 weeks of reductions.",
+    "source": "Australian Medicines Handbook; NSW deprescribing guides"
+   },
+   {
+    "drug": "pantoprazole",
+    "dose": "Reduce from the current dose to the lowest effective dose, then consider stopping if appropriate.",
+    "route": "oral",
+    "frequency": "Individualised",
+    "duration": "Review 2–4 weeks after step-down",
+    "adverse": "Rebound acid symptoms after stopping; headache.",
+    "contraindications": "Do not deprescribe without reviewing ongoing indications such as Barrett's oesophagus or required gastroprotection.",
+    "monitoring": "Reflux recurrence and alarm symptoms.",
+    "source": "Therapeutic Guidelines; Australian Medicines Handbook"
+   },
+   {
+    "drug": "risperidone",
+    "dose": "Individualise any gradual reduction from the current dose with the treating prescriber.",
+    "route": "oral",
+    "frequency": "As specified in the written taper",
+    "duration": "Individualised",
+    "adverse": "Sedation, extrapyramidal effects and increased cerebrovascular risk in dementia.",
+    "contraindications": "Particular caution in Parkinson's disease and dementia with Lewy bodies.",
+    "monitoring": "Target symptoms, distress, sedation and involuntary movements.",
+    "source": "Australian Medicines Handbook; NSW deprescribing guides"
+   },
+   {
+    "drug": "oxycodone",
+    "dose": "Individualise a gradual taper from the current regular dose; do not abruptly stop established long-term treatment.",
+    "route": "oral",
+    "frequency": "As specified in the written taper",
+    "duration": "Individualised",
+    "adverse": "Sedation, constipation, respiratory depression and withdrawal.",
+    "contraindications": "Respiratory depression; caution with benzodiazepines and alcohol.",
+    "monitoring": "Pain, function, withdrawal, sedation and bowel function.",
+    "source": "Therapeutic Guidelines; Australian Medicines Handbook"
+   },
+   {
+    "drug": "metoprolol",
+    "dose": "Individualise any gradual reduction from the current dose.",
+    "route": "oral",
+    "frequency": "As specified in the written taper",
+    "duration": "Individualised",
+    "adverse": "Bradycardia and fatigue; abrupt cessation can cause rebound symptoms.",
+    "contraindications": "Significant bradycardia or heart block; review asthma and the cardiac indication.",
+    "monitoring": "Heart rate, blood pressure and recurrence of angina or palpitations.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for reduced consciousness, slow breathing, suspected serious overdose, collapse, major bleeding, or severe confusion.",
+    "Seek emergency care for clonus with agitation or fever, severe withdrawal, or seizures."
+   ],
+   "amber": [
+    "Seek same-day advice for new confusion, repeated falls, significant sedation, worsening dizziness, possible bleeding or troublesome withdrawal.",
+    "Do not restart, stop abruptly or alter other medicines independently; follow the written plan or contact the prescriber."
+   ],
+   "green": [
+    "Keep a symptom and dose diary and attend the agreed review, usually within 1–2 weeks after a higher-risk change.",
+    "Share the updated medicine list and individualised action plan with the pharmacist and, with consent, carers and other prescribers."
+   ]
+  },
+  "pearls": [
+   "Use CEASE to review indication, benefit, harm, stopping and evaluation; preserve medicines that still meet the person's goals.",
+   "Prioritise one change at a time where safe, and document what to monitor and who to contact.",
+   "A suspected adverse effect does not exclude anaemia, depression, dementia or another illness; investigate according to symptoms.",
+   "Consider drug-nutrient problems and rare immune reactions such as drug-induced lupus when the clinical pattern and exposure support them.",
+   "Do not automatically stop preventive or symptom-relieving medicines in palliative care; individualise the benefit, burden and time to benefit.",
+   "An HMR is based on clinical need and eligibility, not automatically required annually for everyone taking five medicines."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Overtreatment, Drug-induced delirium, Accumulation due to age-related renal or hepatic decline",
+    "clue": "Check baseline cognition, falls, standing blood pressure and renal function where indicated."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Duplicate therapy, Drug-drug interactions causing unexpected toxicity",
+    "clue": "Ask about medicines obtained overseas and offer a qualified interpreter for reconciliation."
+   }
+  ]
+ }
 }

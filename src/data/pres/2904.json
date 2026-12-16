@@ -345,6 +345,22 @@
   {
    "group": "Communication or access barriers",
    "advice": "Offer a professional interpreter, accessible written instructions and assistance booking review; check contact details and safe methods of communication."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer confidential time without a parent or carer and assess capacity and consent according to the young person’s maturity and local requirements. Explore psychosocial concerns and safety while taking physical symptoms seriously."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Account for travel time, local investigation and referral availability when deciding on assessment and review. Agree on clear escalation triggers and a feasible plan for urgent transfer if symptoms worsen."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about baseline function, usual communication and changes that may indicate illness; involve a chosen support person when helpful. Provide reasonable adjustments and support the person’s participation in decisions and follow-up."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use affirming language and ask relevant, non-assumptive questions about anatomy, sexual exposures and pregnancy possibility. Explain why sensitive questions matter and protect confidentiality."
   }
  ],
  "patientEducation": [
@@ -649,6 +665,445 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy or postpartum",
+   "ddx": "Ectopic pregnancy",
+   "clue": "Offer hCG testing with consent when pregnancy is possible; pain, bleeding or collapse needs urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Acute coronary syndrome without typical chest pain, sepsis",
+   "clue": "New confusion, functional decline or unexplained breathlessness may be the presenting change; compare with baseline and assess urgently.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman with heavy menstrual bleeding",
+   "ddx": "Iron deficiency with or without anaemia",
+   "clue": "Ask about menstrual blood loss and consider FBC and ferritin.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When did you last feel like yourself, and how have things changed since?",
+    "answers": [
+     {
+      "answer": "Rapid deterioration or new confusion",
+      "pointsTo": "Sepsis or other acute illness",
+      "why": "Trajectory can signal danger even with initially normal observations."
+     },
+     {
+      "answer": "Stable or improving",
+      "pointsTo": "Self-limited viral infection or another non-emergency cause",
+      "why": "A reassuring trajectory supports planned review but does not establish a diagnosis."
+     }
+    ]
+   },
+   {
+    "q": "Have you had fever, shivering or a new cough or urinary symptom?",
+    "answers": [
+     {
+      "answer": "Fever with confusion or reduced urine",
+      "pointsTo": "Sepsis",
+      "why": "Possible infection with organ dysfunction needs emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Any bleeding, heavy periods, black stools or craving ice?",
+    "answers": [
+     {
+      "answer": "Heavy bleeding or pica",
+      "pointsTo": "Iron deficiency with or without anaemia",
+      "why": "Blood loss or pica suggests iron deficiency."
+     }
+    ]
+   },
+   {
+    "q": "Have any medicines, supplements, alcohol or other drugs been started, changed or stopped?",
+    "answers": [
+     {
+      "answer": "Symptoms followed a change or abrupt cessation",
+      "pointsTo": "Medication adverse effect or withdrawal",
+      "why": "Timing may identify a reversible cause."
+     }
+    ]
+   },
+   {
+    "q": "Could you be pregnant, and have you had pelvic pain or bleeding?",
+    "answers": [
+     {
+      "answer": "Pregnancy possible with pain, bleeding or shoulder-tip pain",
+      "pointsTo": "Ectopic pregnancy",
+      "why": "Ectopic pregnancy can cause life-threatening haemorrhage."
+     }
+    ]
+   },
+   {
+    "q": "Any new breathlessness, nausea, sweating or discomfort with exertion?",
+    "answers": [
+     {
+      "answer": "Unexplained acute breathlessness or sweating",
+      "pointsTo": "Acute coronary syndrome without typical chest pain",
+      "why": "Acute coronary syndrome can present without typical chest pain."
+     }
+    ]
+   },
+   {
+    "q": "Do you snore, stop breathing during sleep or wake unrefreshed?",
+    "answers": [
+     {
+      "answer": "Witnessed apnoeas and daytime sleepiness",
+      "pointsTo": "Obstructive sleep apnoea",
+      "why": "This pattern suggests sleep-disordered breathing."
+     }
+    ]
+   },
+   {
+    "q": "What worries you most, and can you return or access help if things change?",
+    "answers": [
+     {
+      "answer": "Difficulty accessing review",
+      "pointsTo": "Follow-up risk",
+      "why": "An unreliable review pathway lowers the threshold for earlier assessment or referral."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC and ferritin",
+    "why": "Assess suspected iron deficiency or anaemia when fatigue, pica or blood loss is present.",
+    "positive": "Low haemoglobin indicates anaemia; ferritin below 30 micrograms/L generally supports iron deficiency.",
+    "changes": "Treat deficiency and investigate its source; inflammation can raise ferritin and mask deficiency."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Assess suspected hypothyroidism when symptoms or examination support it.",
+    "positive": "Elevated TSH with low free T4 supports primary hypothyroidism.",
+    "changes": "Arrange thyroid hormone replacement and follow-up."
+   },
+   {
+    "test": "Vitamin B12",
+    "why": "Assess neuropathy, macrocytosis or dietary and absorption risks.",
+    "positive": "Low serum B12 supports deficiency; borderline results may need further assessment.",
+    "changes": "Replace B12 and investigate the cause; neurological symptoms require prompt assessment."
+   },
+   {
+    "test": "Urine or serum hCG",
+    "why": "Offer with consent when pregnancy is possible and the result changes care.",
+    "positive": "A positive result establishes pregnancy but not its location.",
+    "changes": "Pain or bleeding with possible pregnancy requires urgent ectopic assessment; an early negative result may need repeat assessment."
+   },
+   {
+    "test": "12-lead ECG",
+    "why": "Assess relevant chest symptoms, unexplained acute breathlessness, palpitations or presyncope.",
+    "positive": "New ischaemic ST-segment changes support acute coronary syndrome.",
+    "changes": "Arrange emergency transfer when acute coronary syndrome is suspected; a normal ECG does not exclude it."
+   },
+   {
+    "test": "Blood cultures and lactate",
+    "why": "Support assessment of suspected sepsis in an emergency setting.",
+    "positive": "A pathogenic organism in blood culture or elevated lactate supports serious infection or impaired perfusion.",
+    "changes": "Guide antimicrobial treatment and resuscitation; normal lactate or negative cultures do not exclude sepsis. Do not delay transfer."
+   },
+   {
+    "test": "Morning cortisol and ACTH",
+    "why": "Assess suspected adrenal insufficiency in a stable patient.",
+    "positive": "Low morning cortisol with elevated ACTH suggests primary adrenal insufficiency; confirmatory testing is usually needed.",
+    "changes": "Seek endocrinology advice; suspected adrenal crisis requires immediate treatment and transfer without waiting for results."
+   },
+   {
+    "test": "Sleep study",
+    "why": "Assess suspected obstructive sleep apnoea with snoring, witnessed apnoeas and sleepiness.",
+    "positive": "Recurrent obstructive respiratory events during sleep support the diagnosis.",
+    "changes": "Guide sleep-service treatment, including consideration of continuous positive airway pressure."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Self-limited viral infection or post-infectious symptoms",
+    "features": "Recent viral symptoms followed by fatigue, with gradual improvement.",
+    "discriminator": "A recognisable infection and improving trajectory support this cause.",
+    "tests": "Clinical diagnosis – no routine investigations required when typical and improving.",
+    "expected": "No specific routine positive test.",
+    "management": "Rest, fluids and symptom relief; paracetamol 500–1000 mg orally every 4–6 hours as needed in adults, maximum 4 g in 24 hours.",
+    "disposition": "GP review within 1–2 weeks if not improving; earlier for deterioration."
+   },
+   {
+    "tier": "common",
+    "condition": "Medication adverse effect or withdrawal",
+    "features": "Symptoms begin after a medicine or substance is started, increased, reduced or stopped.",
+    "discriminator": "A close temporal relationship and a known effect of the product support causation.",
+    "tests": "Medication reconciliation; targeted drug levels or organ-function tests only when indicated.",
+    "expected": "A plausible dose or timing relationship; a drug level or organ-function abnormality may support toxicity.",
+    "management": "Review all prescribed, pharmacy and complementary products; adjust or deprescribe the implicated medicine safely. Avoid abrupt cessation of dependence-forming medicines.",
+    "disposition": "GP review within days after a change; ED for severe toxicity, overdose or dangerous withdrawal."
+   },
+   {
+    "tier": "common",
+    "condition": "Iron deficiency with or without anaemia",
+    "features": "Fatigue, reduced exercise tolerance, pica or blood loss.",
+    "discriminator": "Pica or heavy menstrual or gastrointestinal blood loss makes iron deficiency more likely.",
+    "tests": "FBC and ferritin.",
+    "expected": "Ferritin below 30 micrograms/L generally supports iron deficiency; haemoglobin may be low.",
+    "management": "Consider ferrous sulfate providing 65 mg elemental iron orally on alternate days; investigate and address the cause of deficiency.",
+    "disposition": "GP review within 2–4 weeks to assess tolerance, blood count and investigation of the source; urgent assessment for significant active bleeding."
+   },
+   {
+    "tier": "common",
+    "condition": "Depression",
+    "features": "Persistent low mood or loss of interest with impaired function, sleep or appetite change.",
+    "discriminator": "Sustained anhedonia or low mood with associated impairment supports depression.",
+    "tests": "Clinical diagnosis – no routine investigations required; targeted tests may assess concurrent physical symptoms.",
+    "expected": "Clinical assessment identifies depressive symptoms, duration, impairment and safety concerns.",
+    "management": "Offer psychological care and practical support; discuss treatment options according to severity and preference.",
+    "disposition": "GP review within 1–2 weeks or sooner according to risk; immediate crisis assessment for imminent suicide risk."
+   },
+   {
+    "tier": "common",
+    "condition": "Hypothyroidism",
+    "features": "Fatigue with cold intolerance, constipation, dry skin or slowed thinking.",
+    "discriminator": "Cold intolerance and constipation together with thyroid dysfunction support hypothyroidism.",
+    "tests": "TSH and free T4.",
+    "expected": "Elevated TSH and low free T4 in primary hypothyroidism.",
+    "management": "Start levothyroxine with an individualised dose according to age, cardiac disease and current Australian guidance.",
+    "disposition": "GP review after diagnosis; repeat TSH after dose initiation or adjustment according to guidance."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Vitamin B12 deficiency",
+    "features": "Fatigue, paraesthesia, gait change or cognitive symptoms; macrocytosis may be present.",
+    "discriminator": "Neurological symptoms with dietary restriction or impaired absorption suggest B12 deficiency.",
+    "tests": "FBC and serum vitamin B12.",
+    "expected": "Low B12; macrocytosis or anaemia may occur but can be absent.",
+    "management": "Replace vitamin B12 and investigate the cause; use a neurological-deficiency regimen where appropriate.",
+    "disposition": "Prompt GP review; urgent neurological or hospital assessment for rapidly progressive weakness or gait impairment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Adrenal insufficiency, including Addison disease",
+    "features": "Progressive fatigue, weight loss, postural dizziness, nausea or hyperpigmentation.",
+    "discriminator": "Hyperpigmentation and postural hypotension suggest primary adrenal insufficiency.",
+    "tests": "Electrolytes, morning cortisol and ACTH; specialist confirmatory testing.",
+    "expected": "Low cortisol with elevated ACTH suggests primary disease; hyponatraemia or hyperkalaemia may occur.",
+    "management": "Seek endocrinology advice for replacement. If adrenal crisis is suspected, give hydrocortisone 100 mg IV or IM immediately if available and arrange emergency transfer.",
+    "disposition": "Prompt endocrinology assessment if stable; call 000 for suspected crisis."
+   },
+   {
+    "tier": "rare",
+    "condition": "Lymphoma",
+    "features": "Persistent lymphadenopathy, unexplained fever, drenching night sweats or weight loss.",
+    "discriminator": "Persistent enlarging lymph nodes with constitutional symptoms raise suspicion.",
+    "tests": "FBC and targeted imaging; lymph-node tissue biopsy for diagnosis.",
+    "expected": "Biopsy showing lymphoma; FBC may be normal or abnormal.",
+    "management": "Arrange diagnostic assessment and tissue diagnosis; avoid empiric corticosteroids before biopsy unless urgently advised by a specialist.",
+    "disposition": "Urgent haematology referral for suspicious persistent or enlarging nodes; ED for acute airway compromise or severe deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis",
+    "features": "Possible infection with rapid deterioration, confusion, poor perfusion or reduced urine.",
+    "discriminator": "Acute functional decline or organ dysfunction in the setting of infection raises concern even with initially normal observations.",
+    "tests": "Blood cultures and lactate in the emergency setting, plus source-directed tests.",
+    "expected": "Cultures may identify a pathogen and lactate may be elevated; neither is always positive.",
+    "management": "ABCDE, urgent transfer and emergency treatment within local capability; do not delay transfer for tests.",
+    "disposition": "Call 000 for suspected sepsis with deterioration or organ dysfunction."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Ectopic pregnancy",
+    "features": "Possible pregnancy with pelvic pain, vaginal bleeding, shoulder-tip pain or collapse.",
+    "discriminator": "Pain or bleeding when pregnancy is possible requires ectopic pregnancy to be considered.",
+    "tests": "Urine or serum hCG and urgent transvaginal ultrasound in the appropriate setting.",
+    "expected": "Positive hCG without a confirmed intrauterine pregnancy may represent ectopic pregnancy; an adnexal pregnancy on ultrasound supports diagnosis.",
+    "management": "Arrange urgent assessment; manage shock and bleeding within competence. Do not delay transfer for testing.",
+    "disposition": "Immediate ED or gynaecology assessment; call 000 for collapse, severe pain or suspected haemorrhage."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Acute coronary syndrome without typical chest pain",
+    "features": "Acute unexplained breathlessness, nausea, diaphoresis or fatigue without typical chest pain.",
+    "discriminator": "A sudden or exertional cardiopulmonary symptom pattern raises suspicion.",
+    "tests": "ECG and serial troponins in the emergency setting.",
+    "expected": "New ischaemic ECG changes or a rise and fall in troponin may support the diagnosis; an initial ECG can be normal.",
+    "management": "Call 000; give aspirin 300 mg orally to chew if not contraindicated and consistent with emergency advice or local protocol.",
+    "disposition": "Immediate ambulance transfer to ED."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Obstructive sleep apnoea",
+    "features": "Fatigue or cognitive difficulty with unrefreshing sleep, snoring and daytime sleepiness.",
+    "discriminator": "Witnessed apnoeas or choking during sleep suggest obstructive sleep apnoea.",
+    "tests": "Sleep study.",
+    "expected": "Recurrent obstructive breathing events during sleep.",
+    "management": "Discuss sleep and driving safety; consider continuous positive airway pressure after sleep-service assessment.",
+    "disposition": "GP review and sleep-service referral; urgently address driving risk if sleepy while driving."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "500–1000 mg; maximum 4 g in 24 hours in adults",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term",
+    "adverse": "Overdose can cause severe liver injury.",
+    "contraindications": "Hypersensitivity; use caution with significant liver disease, malnutrition, low body weight or chronic heavy alcohol use.",
+    "monitoring": "Total daily intake, including combination products; reassess persistent symptoms.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "Ferrous sulfate",
+    "dose": "Amount providing 65 mg elemental iron",
+    "route": "Oral",
+    "frequency": "Alternate days",
+    "duration": "Individualise to response and iron-store replacement.",
+    "adverse": "Nausea, constipation and dark stools.",
+    "contraindications": "Iron overload or hypersensitivity; keep away from children because overdose is dangerous.",
+    "monitoring": "Tolerance, haemoglobin and ferritin; investigate the cause of deficiency.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Hydrocortisone",
+    "dose": "100 mg",
+    "route": "IV or IM",
+    "frequency": "Immediately as a single initial emergency dose for suspected adrenal crisis",
+    "duration": "Initial emergency treatment; subsequent treatment in hospital.",
+    "adverse": "Hyperglycaemia and gastrointestinal effects.",
+    "contraindications": "Do not withhold emergency treatment for suspected adrenal crisis because of concerns about adverse effects.",
+    "monitoring": "Airway, circulation, glucose and electrolytes during emergency care.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "Aspirin",
+    "dose": "300 mg",
+    "route": "Oral, chewed",
+    "frequency": "Once for suspected acute coronary syndrome, if appropriate",
+    "duration": "Initial emergency dose",
+    "adverse": "Bleeding, gastrointestinal irritation and hypersensitivity.",
+    "contraindications": "Known serious aspirin hypersensitivity or active major bleeding.",
+    "monitoring": "Bleeding and clinical status during emergency transfer.",
+    "source": "Therapeutic Guidelines; Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe breathing difficulty, persistent concerning chest pain, new facial droop or one-sided weakness, uncontrolled bleeding or sudden severe confusion.",
+    "Call 000 for rapidly deteriorating illness, suspected adrenal crisis or suspected ectopic pregnancy with collapse or severe pain.",
+    "For immediate suicide danger, do not leave the person alone; call 000 if urgent safety cannot otherwise be arranged."
+   ],
+   "amber": [
+    "Contact the practice or urgent care within 24 hours for new fever, worsening weakness, reduced urine, inability to keep fluids down or a clear decline in function.",
+    "Seek earlier review if symptoms are worsening, the expected improvement does not occur or test results are overdue."
+   ],
+   "green": [
+    "Keep the agreed review within 1–2 weeks if stable, even if initial tests are normal.",
+    "Confirm who will review and communicate each result and how to access help after hours."
+   ]
+  },
+  "pearls": [
+   "Name the working diagnosis and plausible alternatives; explain what remains uncertain.",
+   "A normal observation or test does not exclude an early or evolving serious illness.",
+   "Reassess trajectory and function, not just the original test results.",
+   "Use an interpreter and teach-back when needed; agree on a feasible review and escalation plan."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy or postpartum",
+    "ddx": "Ectopic pregnancy",
+    "clue": "Offer hCG testing with consent when pregnancy is possible; pain, bleeding or collapse needs urgent assessment."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Acute coronary syndrome without typical chest pain, sepsis",
+    "clue": "New confusion, functional decline or unexplained breathlessness may be the presenting change; compare with baseline and assess urgently."
+   },
+   {
+    "variant": "Adult woman with heavy menstrual bleeding",
+    "ddx": "Iron deficiency with or without anaemia",
+    "clue": "Ask about menstrual blood loss and consider FBC and ferritin."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did you last feel at your usual baseline, and did this start suddenly or gradually?",
+    "why": "Establishes onset and urgency."
+   },
+   {
+    "area": "Trajectory",
+    "q": "Is it constant or episodic, and is it improving, stable or worsening?",
+    "why": "A worsening trajectory may require earlier escalation."
+   },
+   {
+    "area": "Character",
+    "q": "Is the main problem tiredness, actual loss of strength, dizziness, pain, breathlessness or something else?",
+    "why": "Separates symptom types and directs examination."
+   },
+   {
+    "area": "Triggers",
+    "q": "What happens with exertion, standing, meals, rest or a medicine dose?",
+    "why": "Identifies cardiopulmonary, postural, metabolic or medicine-related patterns."
+   },
+   {
+    "area": "Function",
+    "q": "What can you no longer do compared with normal, and how quickly has that changed?",
+    "why": "Measures severity and functional decline."
+   },
+   {
+    "area": "Infection",
+    "q": "Have you had fever, shivering, cough, urinary symptoms, rash, confusion or reduced urine?",
+    "why": "Looks for an infection source and sepsis features."
+   },
+   {
+    "area": "Cardiopulmonary",
+    "q": "Have you noticed chest discomfort, sudden or exertional breathlessness, palpitations, fainting or one swollen leg?",
+    "why": "Identifies urgent cardiac or thromboembolic clues."
+   },
+   {
+    "area": "Bleeding and nutrition",
+    "q": "Have you had heavy periods, black stools, visible blood, weight loss, dietary restriction or a craving for ice?",
+    "why": "Assesses blood loss, iron deficiency and nutritional risk."
+   },
+   {
+    "area": "Neurological and metabolic",
+    "q": "Is there focal weakness, trouble speaking, new numbness, excessive thirst or frequent urination?",
+    "why": "Distinguishes focal neurological and metabolic presentations."
+   },
+   {
+    "area": "Reproductive health",
+    "q": "With your permission, could pregnancy be possible, and have you had a missed period, pelvic pain or bleeding?",
+    "why": "Identifies pregnancy-related causes including ectopic pregnancy."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "What prescribed, pharmacy, herbal or recreational substances do you use, and what has recently changed or stopped?",
+    "why": "Identifies adverse effects, toxicity and withdrawal."
+   },
+   {
+    "area": "Sleep",
+    "q": "Do you wake refreshed, snore, stop breathing during sleep or feel sleepy while driving?",
+    "why": "Identifies sleep apnoea and immediate driving risk."
+   },
+   {
+    "area": "Mood and safety",
+    "q": "How have your mood and interest been, and have you felt unsafe or had thoughts of harming yourself?",
+    "why": "Assesses distress and immediate safety without assuming a psychological cause."
+   },
+   {
+    "area": "Context and prior testing",
+    "q": "What tests have already been done, what worries you most, and is anything likely to make review difficult?",
+    "why": "Checks the limits of previous testing, patient concerns and follow-up reliability."
+   }
+  ]
+ }
 }

@@ -411,6 +411,34 @@
   {
    "group": "People with limited health literacy",
    "advice": "Use plain language, one change at a time, and written medication lists. Explain the reason for not prescribing as clearly as you explain a prescription."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "A fever of 38°C or higher in an infant under 3 months warrants urgent assessment, even if the infant appears well; do not withhold indicated investigations or antibiotics in the name of stewardship."
+  },
+  {
+   "group": "Children",
+   "advice": "Explain to parents or carers when a likely viral illness does not need antibiotics, and provide clear advice on expected recovery and when to seek review. Avoid investigations unlikely to change management, but reassess a child who is deteriorating."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess the young person's capacity to participate in decisions and offer confidential discussion where appropriate. Ask about prescribed medicines, supplements and treatments obtained without a prescription before agreeing on changes."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter to discuss the purpose of tests and medicines, including why antibiotics may not help. Ask about medicines obtained overseas or from other practitioners before simplifying treatment."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider travel, pharmacy access and the availability of timely review when choosing observation or a delayed antibiotic prescription. Agree on a safety-net plan that the patient can realistically use if symptoms worsen."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and communication support, involving a supporter or substitute decision-maker as appropriate. Review medicines for benefit, adverse effects and treatment burden without attributing new symptoms to the person's disability."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Take an inclusive, non-judgemental medicines history, including gender-affirming treatment or HIV prevention and treatment medicines where relevant. Check for interactions and discuss the person's goals before changing long-term therapy."
   }
  ],
  "patientEducation": [
@@ -791,5 +819,425 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant under 3 months",
+   "ddx": "Sepsis",
+   "clue": "Temperature of 38°C or higher warrants urgent assessment, even if the infant appears well.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Polypharmacy-related delirium, falls, or anorexia, Drug interaction causing bleeding, sedation, or kidney injury",
+   "clue": "A new acute change in attention, falls or reduced function warrants medication reconciliation and assessment for other precipitants.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy",
+   "ddx": "Occult bacterial infection with focal features",
+   "clue": "Pregnancy changes urine screening and treatment decisions; do not apply the usual non-pregnant approach to asymptomatic bacteriuria.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Injecting drug use",
+   "ddx": "Endocarditis, Sepsis",
+   "clue": "Persistent fever or systemic illness warrants urgent assessment and blood cultures when appropriate.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What decision would the proposed test change?",
+    "answers": [
+     {
+      "answer": "Neither a normal nor an abnormal result would change the plan",
+      "pointsTo": "Potentially low-value investigation",
+      "why": "Discuss deferral, uncertainty and a review trigger."
+     },
+     {
+      "answer": "A result would direct treatment or clarify a concerning finding",
+      "pointsTo": "Targeted investigation",
+      "why": "Stewardship should not delay indicated care."
+     }
+    ]
+   },
+   {
+    "q": "Did the symptom begin after a medicine was started or its dose changed?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Medication adverse effects mistaken for disease progression",
+      "why": "The timing supports a possible adverse effect."
+     }
+    ]
+   },
+   {
+    "q": "Was another medicine started to treat that new symptom?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Prescribing cascade",
+      "why": "Reviewing the original medicine may reduce the need for the second."
+     }
+    ]
+   },
+   {
+    "q": "What happens when a regular sedative or opioid dose is missed?",
+    "answers": [
+     {
+      "answer": "Tremor, sweating, agitation or other new symptoms",
+      "pointsTo": "Adverse drug withdrawal syndrome",
+      "why": "A supervised taper may be needed."
+     }
+    ]
+   },
+   {
+    "q": "What worries you most about not having the test or antibiotic?",
+    "answers": [
+     {
+      "answer": "A serious illness might be missed",
+      "pointsTo": "Anxiety about missed diagnosis",
+      "why": "Explore the concern while still assessing symptoms and red flags."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Priorities",
+    "q": "Which tests, antibiotics or medicines would you most like to review, and why now?",
+    "why": "Identify the patient's goals and the immediate decision."
+   },
+   {
+    "area": "Test request",
+    "q": "Who suggested the test, what question is it meant to answer, and what would you hope to do with the result?",
+    "why": "Determine whether the result could change management."
+   },
+   {
+    "area": "Symptoms and course",
+    "q": "What symptoms prompted the proposed test or antibiotic, when did they start, and are they improving or worsening?",
+    "why": "Estimate illness trajectory and need for reassessment."
+   },
+   {
+    "area": "Infection features",
+    "q": "Have you had fever or rigors, breathlessness, urinary symptoms, a painful focal area or worsening after initial improvement?",
+    "why": "Identify a possible bacterial source or serious illness."
+   },
+   {
+    "area": "Urgent harms",
+    "q": "Have you had new confusion, a fall, fainting, black stools, bleeding, severe sleepiness or trouble breathing?",
+    "why": "Identify urgent illness or medicine-related harm."
+   },
+   {
+    "area": "Previous treatment",
+    "q": "Which antibiotics or other treatments have you tried for this problem, and what benefit or adverse effects followed?",
+    "why": "Avoid repeating ineffective or harmful treatment."
+   },
+   {
+    "area": "Medicine reconciliation",
+    "q": "Can we review every prescription, as-needed medicine, inhaler, over-the-counter product, vitamin and herbal supplement you actually take?",
+    "why": "Identify omissions, duplication and interactions."
+   },
+   {
+    "area": "Indications",
+    "q": "What were your long-term medicines started for, which prescribers manage them, and which still help you?",
+    "why": "Compare ongoing benefit with burden before changing treatment."
+   },
+   {
+    "area": "Temporal relationship",
+    "q": "Did a new symptom begin after starting or increasing a medicine, and was another medicine then added for it?",
+    "why": "Look for an adverse effect or prescribing cascade."
+   },
+   {
+    "area": "Withdrawal",
+    "q": "Have you missed or reduced regular sleeping tablets, opioids or other long-term medicines, and what happened afterwards?",
+    "why": "Identify dependence, withdrawal or recurrence requiring a taper."
+   },
+   {
+    "area": "Allergy",
+    "q": "Which antibiotic caused a reaction, what exactly happened, how soon, and have you taken it since?",
+    "why": "Distinguish intolerance from potentially serious allergy."
+   },
+   {
+    "area": "Risk and exposures",
+    "q": "Do you have kidney or liver disease, pregnancy or breastfeeding, or use alcohol or other sedatives?",
+    "why": "Adjust the safety assessment and monitoring plan."
+   },
+   {
+    "area": "Impact",
+    "q": "How do symptoms or the medicine regimen affect sleep, falls, daily activities, work and your ability to manage tablets?",
+    "why": "Measure function and treatment burden."
+   },
+   {
+    "area": "Preferences and access",
+    "q": "What concerns you about changing treatment or waiting, and can you access a GP, pharmacy or emergency care if the plan needs review?",
+    "why": "Make a shared safety-net plan the patient can use."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "No routine test for an uncomplicated viral upper respiratory infection",
+    "why": "Testing generally does not alter management when the clinical picture is mild and typical.",
+    "positive": "Clinical diagnosis – no routine investigations required",
+    "changes": "Reassess and investigate if new focal findings or deterioration develop."
+   },
+   {
+    "test": "Orthostatic blood pressure",
+    "why": "Assess dizziness or falls during antihypertensive review.",
+    "positive": "A symptomatic postural blood pressure drop",
+    "changes": "Review volume status and potentially contributing medicines; reassess after changes."
+   },
+   {
+    "test": "Creatinine, eGFR and electrolytes",
+    "why": "Assess suspected medicine-related kidney injury or electrolyte disturbance.",
+    "positive": "A rise in creatinine or hyperkalaemia compared with baseline",
+    "changes": "Urgently review implicated medicines and arrange repeat testing or hospital assessment according to severity."
+   },
+   {
+    "test": "INR",
+    "why": "Assess a patient taking warfarin with bleeding or a relevant interaction.",
+    "positive": "INR above the patient's therapeutic range",
+    "changes": "Manage bleeding and adjust warfarin according to urgency and current guidance."
+   },
+   {
+    "test": "Chest X-ray",
+    "why": "Investigate suspected pneumonia when compatible focal chest findings would change management.",
+    "positive": "A new focal pulmonary infiltrate",
+    "changes": "Guide pneumonia treatment and disposition."
+   },
+   {
+    "test": "Blood cultures",
+    "why": "Investigate suspected sepsis or endocarditis before antibiotics when this will not delay urgent treatment.",
+    "positive": "Growth of a clinically relevant pathogen",
+    "changes": "Guide antibiotic selection and source investigation."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Viral upper respiratory infection",
+    "features": "Coryza, sore throat and cough with a gradual, self-limited course.",
+    "discriminator": "A typical mild viral syndrome without a focal bacterial source.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Typical upper respiratory symptoms on assessment.",
+    "management": "Explain expected recovery; offer fluids and paracetamol 500 mg–1 g orally every 4–6 hours as needed in adults, maximum 4 g daily.",
+    "disposition": "GP review if worsening or not following the expected course; urgent assessment for severe breathlessness or systemic deterioration."
+   },
+   {
+    "tier": "common",
+    "condition": "Uncomplicated musculoskeletal pain",
+    "features": "Localised pain related to movement or loading, with reproducible tenderness.",
+    "discriminator": "A mechanical pattern without neurological deficit, systemic features or significant trauma.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Pain reproduced by relevant movement or palpation.",
+    "management": "Encourage graded activity and consider physiotherapy; paracetamol 500 mg–1 g orally every 4–6 hours as needed in adults, maximum 4 g daily.",
+    "disposition": "GP review in 1–2 weeks if not improving; earlier for new weakness or systemic symptoms."
+   },
+   {
+    "tier": "common",
+    "condition": "Anxiety about missed diagnosis",
+    "features": "Persistent fear of serious illness and repeated reassurance-seeking despite appropriate assessment.",
+    "discriminator": "The fear and checking persist even after an agreed explanation and follow-up plan.",
+    "tests": "Clinical assessment; no routine investigations solely for reassurance",
+    "expected": "A pattern of health-related worry and its functional impact.",
+    "management": "Acknowledge uncertainty, agree on planned reviews and offer psychological therapy such as CBT.",
+    "disposition": "GP review in 2–4 weeks; refer to a psychologist if persistent or impairing."
+   },
+   {
+    "tier": "common",
+    "condition": "Functional symptoms or self-limited illness",
+    "features": "Symptoms may fluctuate and affect function; functional symptoms may show positive internal inconsistency on examination.",
+    "discriminator": "Make a functional diagnosis using relevant positive signs, not merely normal tests; a self-limited illness should have a compatible improving course.",
+    "tests": "Targeted assessment based on symptoms and positive examination signs",
+    "expected": "For functional weakness, for example, a positive Hoover sign when appropriately elicited.",
+    "management": "Explain the clinical findings and support function with graded rehabilitation or symptom-directed care.",
+    "disposition": "GP review in 1–4 weeks; investigate or refer if the pattern changes or new objective findings emerge."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Occult bacterial infection with focal features",
+    "features": "Localised symptoms or findings such as pleuritic pain with focal chest signs.",
+    "discriminator": "A focal source and compatible clinical course make a bacterial diagnosis more plausible than an undifferentiated viral illness.",
+    "tests": "For suspected pneumonia, chest X-ray when indicated.",
+    "expected": "A new focal infiltrate on chest X-ray.",
+    "management": "For confirmed or clinically likely pneumonia, select a guideline-directed antibiotic based on severity, allergy and patient factors.",
+    "disposition": "Review within 48–72 hours if managed in the community; ED for hypoxaemia, severe illness or deterioration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Polypharmacy-related delirium, falls, or anorexia",
+    "features": "Acute fluctuating attention, recurrent falls or reduced appetite after medicine changes, particularly with sedatives or anticholinergics.",
+    "discriminator": "A temporal relationship to medicine exposure and an acute change from baseline; assess for other delirium causes as well.",
+    "tests": "Medication reconciliation and targeted assessment including glucose, electrolytes and renal function.",
+    "expected": "A potential culprit medicine or interaction; targeted tests may show hypoglycaemia, electrolyte disturbance or kidney injury.",
+    "management": "Address the precipitating medicine and other identified causes; avoid abrupt withdrawal of dependent medicines.",
+    "disposition": "Same-day assessment for new delirium; ED if severe, unsafe at home or acutely unwell. Arrange geriatric review for recurrent falls or complex frailty."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Adverse drug withdrawal syndrome",
+    "features": "New tremor, sweating, anxiety or insomnia after reducing a regular benzodiazepine; opioid withdrawal may cause yawning, diarrhoea and myalgia.",
+    "discriminator": "Symptoms begin after a dose reduction or missed doses and fit the medicine's withdrawal pattern.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "A compatible reduction history and withdrawal features.",
+    "management": "Avoid further abrupt reduction; agree on an individual, slower taper and seek specialist advice when complex.",
+    "disposition": "Same-day GP review for significant symptoms; ED for seizure, severe confusion or severe withdrawal."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Drug interaction causing bleeding, sedation, or kidney injury",
+    "features": "For example, reduced urine output or rising creatinine after adding an NSAID to an ACE inhibitor or ARB and a diuretic.",
+    "discriminator": "The interacting combination and timing support medicine-related acute kidney injury.",
+    "tests": "Creatinine, eGFR and electrolytes compared with baseline.",
+    "expected": "A rising creatinine, sometimes with hyperkalaemia.",
+    "management": "Stop the implicated NSAID, assess hydration and review the other medicines and sick-day plan.",
+    "disposition": "Same-day assessment; ED for severe kidney injury, significant hyperkalaemia, oliguria or systemic illness. Repeat bloods according to severity."
+   },
+   {
+    "tier": "rare",
+    "condition": "Endocarditis",
+    "features": "Persistent fever, malaise or weight loss, sometimes with a new murmur or embolic signs.",
+    "discriminator": "Persistent systemic illness with valve disease, prosthetic material or injecting drug use raises suspicion.",
+    "tests": "Multiple blood cultures before antibiotics when feasible without delaying urgent treatment; echocardiography.",
+    "expected": "Positive blood cultures and/or valvular vegetation.",
+    "management": "Arrange hospital assessment for pathogen-directed intravenous antibiotics and evaluation for valve complications.",
+    "disposition": "Same-day ED or hospital referral; urgent infectious diseases and cardiology input."
+   },
+   {
+    "tier": "rare",
+    "condition": "Autoimmune disease requiring targeted work-up",
+    "features": "For example, persistent symmetrical small-joint swelling and prolonged morning stiffness in inflammatory arthritis.",
+    "discriminator": "Objective synovitis and inflammatory stiffness distinguish inflammatory arthritis from uncomplicated mechanical pain.",
+    "tests": "For suspected rheumatoid arthritis, consider anti-CCP antibodies and inflammatory markers.",
+    "expected": "Anti-CCP may be positive and inflammatory markers elevated; normal or negative results do not exclude disease.",
+    "management": "Arrange early rheumatology assessment for disease-modifying treatment; provide symptom relief while awaiting review.",
+    "disposition": "Prompt rheumatology referral for persistent synovitis; GP review while awaiting appointment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis",
+    "features": "Suspected infection with acute confusion, hypotension, marked tachypnoea or other signs of organ dysfunction.",
+    "discriminator": "Rapid deterioration or organ dysfunction in the context of infection.",
+    "tests": "Urgent lactate, blood cultures and source-directed tests in hospital; do not delay treatment to obtain cultures.",
+    "expected": "Lactate may be elevated and cultures may grow a pathogen; normal results do not exclude sepsis.",
+    "management": "Activate emergency response, support airway and circulation, and arrange urgent antibiotics and fluids under the emergency pathway.",
+    "disposition": "Call 000 for emergency transfer to ED."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anaphylaxis or angioedema",
+    "features": "Acute airway swelling, wheeze, persistent dizziness or collapse after a possible exposure; skin signs may be absent.",
+    "discriminator": "Acute airway, breathing or circulatory compromise suggests anaphylaxis.",
+    "tests": "Clinical diagnosis – no routine investigations required before treatment",
+    "expected": "Compatible acute airway, breathing or circulatory features.",
+    "management": "Give adrenaline 0.01 mg/kg intramuscularly into the outer mid-thigh, maximum 0.5 mg per dose; repeat after 5 minutes if needed. Lay the patient flat unless breathing difficulty requires sitting with legs extended.",
+    "disposition": "Call 000 and transfer to ED; arrange allergy assessment after stabilisation."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medication adverse effects mistaken for disease progression",
+    "features": "A new symptom such as ankle oedema after starting or increasing amlodipine.",
+    "discriminator": "Bilateral oedema beginning after the dose change without another convincing cause suggests a medicine effect.",
+    "tests": "Clinical assessment and medicine timeline; investigate alternative causes if indicated.",
+    "expected": "A compatible temporal relationship and improvement after a supervised dose reduction or substitution.",
+    "management": "Review the amlodipine indication and consider dose reduction or substitution rather than automatically adding a diuretic.",
+    "disposition": "GP review in 1–2 weeks after a change; earlier if breathlessness or rapid deterioration."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Prescribing cascade",
+    "features": "A second medicine is prescribed for an adverse effect of the first, such as a diuretic for amlodipine-associated ankle oedema.",
+    "discriminator": "The symptom followed the first medicine and preceded the second prescription.",
+    "tests": "Medication reconciliation and clinical assessment.",
+    "expected": "A plausible sequence linking the first medicine, symptom and subsequent prescription.",
+    "management": "Review whether amlodipine can be reduced or substituted, then reassess whether the diuretic remains necessary.",
+    "disposition": "GP review in 1–2 weeks, with blood pressure and renal function monitoring when clinically indicated."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Cancer presenting with non-specific symptoms",
+    "features": "Persistent unexplained weight loss, fatigue, bleeding, focal pain or a new mass.",
+    "discriminator": "A progressive course or objective red flag should not be attributed to anxiety or medicines without assessment.",
+    "tests": "Site-directed investigation; for example, diagnostic imaging of a suspicious palpable mass.",
+    "expected": "A suspicious mass or lesion requiring tissue diagnosis; normal initial tests do not exclude cancer.",
+    "management": "Arrange timely diagnostic assessment and biopsy through the appropriate service when indicated.",
+    "disposition": "Urgent site-appropriate specialist referral for suspicious findings; GP follow-up to confirm investigation and referral completion."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "paracetamol",
+    "dose": "500 mg–1 g; maximum 4 g in 24 hours for adults",
+    "route": "oral",
+    "frequency": "every 4–6 hours as needed",
+    "duration": "short term; review if symptoms persist",
+    "adverse": "Liver injury in overdose",
+    "contraindications": "Use caution and consider a lower maximum dose in patients with liver disease, low body weight, malnutrition or heavy alcohol use.",
+    "monitoring": "Check total intake from all products.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "adrenaline",
+    "dose": "0.01 mg/kg, maximum 0.5 mg per dose",
+    "route": "intramuscular, outer mid-thigh",
+    "frequency": "repeat after 5 minutes if anaphylaxis persists",
+    "duration": "emergency treatment until response and transfer",
+    "adverse": "Palpitations, tremor and anxiety",
+    "contraindications": "No absolute contraindication when treating anaphylaxis.",
+    "monitoring": "Airway, breathing, circulation and response; call 000.",
+    "source": "Australasian Society of Clinical Immunology and Allergy anaphylaxis guidelines"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathing difficulty, airway swelling, collapse, seizure, major bleeding or suspected sepsis with acute deterioration.",
+    "Seek emergency assessment for severe sedation, new severe confusion or severe withdrawal."
+   ],
+   "amber": [
+    "Arrange same-day assessment for new delirium, significant withdrawal, worsening focal infection or suspected medicine-related kidney injury.",
+    "Reassess an infection within 48–72 hours if not improving after antibiotics, or sooner if worse.",
+    "Contact the GP promptly if symptoms recur or adverse effects develop after a medicine change."
+   ],
+   "green": [
+    "Keep an updated medicine list and a written plan for any taper, monitoring and review.",
+    "After deferring a test or antibiotic, agree on the expected course and a specific trigger and time for review."
+   ]
+  },
+  "pearls": [
+   "Stewardship means avoiding care unlikely to help, not withholding indicated investigation or treatment.",
+   "Reconcile medicines across prescribers and transitions of care before changing repeats.",
+   "Review the original drug in a suspected prescribing cascade before adding treatment for its adverse effect.",
+   "Avoid abrupt cessation of medicines with clinically important withdrawal risk.",
+   "Do not routinely test or treat asymptomatic bacteriuria outside specific indications such as pregnancy; pregnancy screening is an exception."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant under 3 months",
+    "ddx": "Sepsis",
+    "clue": "Temperature of 38°C or higher warrants urgent assessment, even if the infant appears well."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Polypharmacy-related delirium, falls, or anorexia, Drug interaction causing bleeding, sedation, or kidney injury",
+    "clue": "A new acute change in attention, falls or reduced function warrants medication reconciliation and assessment for other precipitants."
+   },
+   {
+    "variant": "Pregnancy",
+    "ddx": "Occult bacterial infection with focal features",
+    "clue": "Pregnancy changes urine screening and treatment decisions; do not apply the usual non-pregnant approach to asymptomatic bacteriuria."
+   },
+   {
+    "variant": "Injecting drug use",
+    "ddx": "Endocarditis, Sepsis",
+    "clue": "Persistent fever or systemic illness warrants urgent assessment and blood cultures when appropriate."
+   }
+  ]
  }
 }

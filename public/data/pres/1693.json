@@ -366,6 +366,22 @@
   {
    "group": "Adults with Intellectual or Developmental Disability",
    "advice": "Apply supported decision-making frameworks. Tailor communication to baseline receptive abilities using Easy Read documentation, visual schedules, or speech pathology assistance. Past reliance on family does not equate to incapacity."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Speak with the patient alone about any pressure concerning pregnancy, contraception or infant feeding, including reproductive coercion. Discuss support and safety options without assuming a partner or family member should be involved."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Ask privately about pressure over finances, accommodation or medical decisions, and consider elder abuse. Optimise hearing and communication when assessing capacity; do not assume that dependence on family means the person lacks capacity."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange a private consultation where family or community members cannot overhear, including when using telehealth. Discuss safe ways to access support when local services are limited or confidentiality is a concern."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask privately whether family pressure includes threats to disclose the person's identity or restrict access to care. Use the person's affirmed name and pronouns, protect confidentiality, and ask whom they want involved in decisions."
   }
  ],
  "patientEducation": [
@@ -721,5 +737,407 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Elder financial abuse / predatory inheritance behaviour, Alzheimer's dementia, Vascular dementia, Sensory deprivation / severe hearing loss, Subdural haematoma",
+   "clue": "Ask privately about financial control and falls; optimise hearing before capacity assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Aboriginal and Torres Strait Islander people",
+   "ddx": "Alzheimer's dementia, Vascular dementia",
+   "clue": "Offer culturally safe assessment and an Aboriginal health worker if desired; use a culturally appropriate cognitive tool and do not mistake kinship involvement for coercion.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Sensory deprivation / severe hearing loss, Undue influence / coercive control",
+   "clue": "Use an independent accredited interpreter rather than a family member, and check hearing and language needs before judging comprehension.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Undue influence / coercive control, Major depressive disorder",
+   "clue": "Ask privately about reproductive pressure, safety and mood; assess urgently if there is imminent harm.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Undue influence / coercive control, Elder financial abuse / predatory inheritance behaviour",
+   "clue": "Arrange a private consultation and safe contact method where family or community members cannot overhear.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What do you want to happen, and what might happen if you say no?",
+    "answers": [
+     {
+      "answer": "I would choose differently, but I fear retaliation.",
+      "pointsTo": "Undue influence / coercive control",
+      "why": "Fear may compromise voluntariness even when capacity is intact."
+     }
+    ]
+   },
+   {
+    "q": "Has thinking changed suddenly or fluctuated over hours or days?",
+    "answers": [
+     {
+      "answer": "Yes, with difficulty paying attention.",
+      "pointsTo": "Acute or hypoactive delirium",
+      "why": "Acute fluctuating inattention requires urgent medical assessment."
+     }
+    ]
+   },
+   {
+    "q": "Has walking become slow and shuffling along with new urinary urgency and cognitive change?",
+    "answers": [
+     {
+      "answer": "Yes, gradually.",
+      "pointsTo": "Normal pressure hydrocephalus",
+      "why": "This pattern warrants assessment and brain imaging; it is not diagnostic on its own."
+     }
+    ]
+   },
+   {
+    "q": "Has cognition deteriorated rapidly over weeks or months, with jerks or unsteadiness?",
+    "answers": [
+     {
+      "answer": "Yes.",
+      "pointsTo": "Prion disease",
+      "why": "Rapidly progressive cognitive decline warrants urgent neurology assessment."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Decision context",
+    "q": "What decision or document is involved, who requested the assessment, and when is a response expected?",
+    "why": "Defines the decision, urgency and potential conflict of interest."
+   },
+   {
+    "area": "Understanding",
+    "q": "In your own words, what would signing or refusing mean for your money, home or care?",
+    "why": "Assesses understanding of relevant consequences."
+   },
+   {
+    "area": "Options and reasoning",
+    "q": "What other options have you considered, and what matters most to you about each?",
+    "why": "Assesses use and weighing of information without judging the choice."
+   },
+   {
+    "area": "Retention and communication",
+    "q": "After we discuss the options, can you tell me the key points and communicate your choice in the way that works best for you?",
+    "why": "Assesses retention long enough to decide and supported communication."
+   },
+   {
+    "area": "Personal preference",
+    "q": "What would you choose if nobody else had a preference, and has your wish changed over time?",
+    "why": "Explores the person's own values and the course of the decision."
+   },
+   {
+    "area": "Pressure and threats",
+    "q": "Has anyone pressured, frightened or threatened you about this decision, including threatening to withdraw care or contact?",
+    "why": "Identifies possible coercion and dependence."
+   },
+   {
+    "area": "Financial control",
+    "q": "Who can access your accounts or documents, and have there been transfers, signatures or changes you did not understand or agree to?",
+    "why": "Identifies possible financial exploitation."
+   },
+   {
+    "area": "Immediate safety",
+    "q": "Do you feel safe returning home today? Has anyone hurt you, restricted your movements or withheld food, medicines or care?",
+    "why": "Identifies urgent violence, confinement or neglect."
+   },
+   {
+    "area": "Cognitive course",
+    "q": "Have memory, attention, personality or everyday skills changed, and did this happen suddenly, fluctuate or progress gradually?",
+    "why": "Distinguishes acute illness from progressive cognitive change."
+   },
+   {
+    "area": "Associated neurological features",
+    "q": "Have you had a fall or head injury, headache, weakness, new walking difficulty, urinary urgency or involuntary jerks?",
+    "why": "Identifies neurological red flags and alternative causes."
+   },
+   {
+    "area": "Mood and suicide risk",
+    "q": "Have you lost interest or felt persistently low or hopeless? Have you thought about harming yourself or ending your life?",
+    "why": "Identifies depression and immediate suicide risk."
+   },
+   {
+    "area": "Medicines and alcohol",
+    "q": "What medicines, alcohol or other substances do you use, who administers them, and have recent changes made you sleepy or confused?",
+    "why": "Identifies toxicity, withdrawal or possible chemical restraint."
+   },
+   {
+    "area": "Communication support",
+    "q": "Is hearing, vision, language or speaking making this discussion difficult? What support or independent interpreter would help?",
+    "why": "Removes barriers before assessing capacity."
+   },
+   {
+    "area": "Safe contact",
+    "q": "Who would you like involved, and is it safe to call, send messages or provide written information?",
+    "why": "Supports autonomy while reducing retaliation and confidentiality risks."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Supported decision-specific capacity interview",
+    "why": "Assess understanding, retention, use or weighing of information and communication at the relevant time.",
+    "positive": "Persistent inability to perform a relevant function despite appropriate support.",
+    "changes": "Document verbatim responses; consider further assessment and the applicable substitute-decision pathway. A screening score alone does not establish incapacity."
+   },
+   {
+    "test": "Private coercion and safety assessment",
+    "why": "Capacity and freedom from pressure are separate questions.",
+    "positive": "The person describes threats, unwanted control or fear of consequences for refusing.",
+    "changes": "Agree a safe contact and safety plan; offer independent advocacy or legal advice and respond urgently to immediate danger."
+   },
+   {
+    "test": "Cognitive screening, selected for language and culture",
+    "why": "Characterise cognitive domains when impairment is suspected.",
+    "positive": "Errors in memory, attention or executive tasks compared with expected function.",
+    "changes": "Investigate the cause and consider specialist assessment; do not use a cutoff as proof of legal capacity or incapacity."
+   },
+   {
+    "test": "FBC, electrolytes, renal function, calcium, glucose, TSH and vitamin B12",
+    "why": "Identify potentially reversible contributors when cognitive impairment or delirium is suspected.",
+    "positive": "A relevant abnormality such as hyponatraemia, hypercalcaemia, hypothyroidism or B12 deficiency.",
+    "changes": "Treat the abnormality and reassess cognition and the decision when clinically appropriate."
+   },
+   {
+    "test": "Medication reconciliation",
+    "why": "Identify sedative, opioid or anticholinergic exposure and recent dose changes.",
+    "positive": "Temporal association between exposure and sedation or confusion.",
+    "changes": "Address toxicity and review prescribing; do not abruptly stop dependence-forming medicines without a plan."
+   },
+   {
+    "test": "Non-contrast CT brain",
+    "why": "Investigate suspected subdural haematoma after head injury or with progressive headache or focal signs.",
+    "positive": "Subdural collection, with or without mass effect.",
+    "changes": "Urgent emergency and neurosurgical assessment."
+   },
+   {
+    "test": "Brain imaging and specialist assessment for suspected normal pressure hydrocephalus",
+    "why": "Investigate progressive gait disturbance with cognitive and urinary symptoms.",
+    "positive": "Ventricular enlargement compatible with the clinical syndrome.",
+    "changes": "Refer for specialist assessment of possible treatment; imaging alone is not diagnostic."
+   },
+   {
+    "test": "Neurology assessment and MRI for rapidly progressive cognitive decline",
+    "why": "Investigate suspected prion disease and other urgent causes.",
+    "positive": "Characteristic diffusion-restriction pattern on MRI may support prion disease.",
+    "changes": "Urgent neurology-led investigation and care."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Undue influence / coercive control",
+    "features": "Fear of retaliation, abandonment or loss of care if the person refuses.",
+    "discriminator": "The private preference differs from the choice made under pressure.",
+    "tests": "Clinical assessment – no routine investigations required.",
+    "expected": "A disclosure of pressure or threats may support concern; absence of disclosure does not exclude coercion.",
+    "management": "Interview privately, document the person's words and offer independent legal and advocacy support.",
+    "disposition": "Address immediate danger through 000; otherwise arrange a safe GP review within 1 week."
+   },
+   {
+    "tier": "common",
+    "condition": "Elder financial abuse / predatory inheritance behaviour",
+    "features": "Unexplained transfers, missing funds or a relative controlling access to financial documents.",
+    "discriminator": "A transaction occurred without the person's informed agreement or benefit.",
+    "tests": "Clinical assessment – no routine investigations required; review records only with appropriate consent.",
+    "expected": "The person's account or available records indicate an unexplained or unauthorised transaction.",
+    "management": "Offer independent legal advice and elder-abuse support; discuss safe banking measures with the person.",
+    "disposition": "Arrange prompt legal or safeguarding support and GP review within 1 week; follow jurisdiction-specific reporting duties."
+   },
+   {
+    "tier": "common",
+    "condition": "Alzheimer's dementia",
+    "features": "Gradual progressive difficulty learning and retaining recent information, affecting daily function.",
+    "discriminator": "Prominent episodic memory loss precedes other cognitive problems.",
+    "tests": "Cognitive assessment and functional history; targeted reversible-cause blood tests.",
+    "expected": "Impaired delayed recall and progressive functional decline; blood tests may be normal.",
+    "management": "Support decision-making and daily function; consider donepezil 5 mg orally daily after diagnosis and suitability assessment.",
+    "disposition": "GP review within 4 weeks; refer to a geriatrician or memory service when diagnosis or capacity is uncertain."
+   },
+   {
+    "tier": "common",
+    "condition": "Vascular dementia",
+    "features": "Cognitive and functional decline with slowed processing or executive dysfunction and vascular disease.",
+    "discriminator": "Stroke history, focal signs or stepwise deterioration support a vascular contribution.",
+    "tests": "Cognitive assessment and brain CT or MRI when indicated.",
+    "expected": "Executive impairment and vascular lesions consistent with the clinical history.",
+    "management": "Manage vascular risk factors and support decision-making and function.",
+    "disposition": "GP review within 2–4 weeks; refer to geriatrics or neurology if the diagnosis or decision-specific assessment is uncertain."
+   },
+   {
+    "tier": "common",
+    "condition": "Major depressive disorder",
+    "features": "Persistent low mood or anhedonia with impaired concentration, hopelessness or psychomotor slowing.",
+    "discriminator": "Cognitive complaints occur alongside a sustained depressive syndrome.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A clinical assessment identifies depressive symptoms, functional impact and suicide risk.",
+    "management": "Offer psychological treatment; consider sertraline 25 mg orally daily initially, then 50 mg daily if tolerated.",
+    "disposition": "Review within 1 week if risk or treatment is newly identified; immediate ED or crisis assessment for imminent suicide risk."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Frontotemporal dementia, behavioural variant",
+    "features": "Progressive personality and behaviour change, disinhibition, apathy or loss of empathy.",
+    "discriminator": "Early social judgement and behaviour change may be more prominent than memory loss.",
+    "tests": "Cognitive and functional assessment; brain MRI or CT through specialist assessment.",
+    "expected": "Executive or behavioural impairment, sometimes with frontal or temporal atrophy.",
+    "management": "Provide structured support and assess safety and decision-specific function; avoid assuming preserved memory means preserved judgement.",
+    "disposition": "Refer to neurology or geriatrics; GP review within 2–4 weeks."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Alcohol-related brain damage",
+    "features": "Persistent memory or executive impairment in the context of substantial alcohol exposure and nutritional risk.",
+    "discriminator": "Marked new-learning difficulty or confabulation may occur after Wernicke encephalopathy.",
+    "tests": "Clinical assessment, nutritional evaluation and targeted blood tests.",
+    "expected": "Memory or executive deficits with an alcohol and nutritional history consistent with the diagnosis; blood tests may be normal.",
+    "management": "Offer alcohol treatment and nutritional support; suspected acute Wernicke encephalopathy requires urgent parenteral thiamine.",
+    "disposition": "Same-day ED for suspected Wernicke encephalopathy; otherwise arrange addiction or specialist assessment and GP review within 1–2 weeks."
+   },
+   {
+    "tier": "rare",
+    "condition": "Pathological grooming / romance scam",
+    "features": "A relationship formed or maintained through deception, followed by escalating financial requests or secrecy.",
+    "discriminator": "A supposed partner discourages independent verification while requesting money.",
+    "tests": "Clinical assessment – no routine investigations required; review communications only with consent.",
+    "expected": "The person describes deceptive requests or communications that support concern.",
+    "management": "Use a non-judgemental approach; offer independent fraud, banking and legal advice without removing the person's agency.",
+    "disposition": "Arrange GP review within 1 week and prompt fraud-support referral if the person agrees."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute or hypoactive delirium",
+    "features": "Acute fluctuating inattention, altered alertness or disorganised thinking, sometimes with quiet withdrawal.",
+    "discriminator": "Change develops over hours to days rather than a gradual stable decline.",
+    "tests": "4AT or clinical delirium assessment; observations and targeted blood, urine or imaging tests according to symptoms.",
+    "expected": "Acute fluctuation and inattention; targeted tests may identify a precipitant.",
+    "management": "Treat the cause, support hydration and orientation, and avoid unnecessary sedatives. Address urgent decisions with appropriate support.",
+    "disposition": "Same-day urgent assessment; ED for severe delirium, physiological instability or an unsafe setting."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Medication toxicity / oversedation",
+    "features": "New drowsiness, confusion or respiratory depression after sedative, opioid or anticholinergic exposure.",
+    "discriminator": "Symptoms follow a dose change or administration and may improve as the drug effect resolves.",
+    "tests": "Observations, medication reconciliation and targeted investigations.",
+    "expected": "Reduced alertness or respiratory rate with a plausible exposure.",
+    "management": "Withhold the suspected agent during acute toxicity and arrange urgent treatment; plan supervised tapering if dependence is possible.",
+    "disposition": "Call 000 for reduced consciousness or respiratory depression; otherwise same-day assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Subdural haematoma",
+    "features": "Headache, progressive confusion, gait change or focal weakness after a fall or head injury, sometimes minor.",
+    "discriminator": "Delayed neurological decline after trauma, particularly with anticoagulant exposure.",
+    "tests": "Non-contrast CT brain.",
+    "expected": "A subdural blood collection, sometimes with mass effect.",
+    "management": "Arrange urgent assessment and neurosurgical advice; manage anticoagulation in hospital.",
+    "disposition": "Immediate ED; call 000 for reduced consciousness, severe symptoms or new focal deficit."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Sensory deprivation / severe hearing loss",
+    "features": "Apparent confusion or passivity when spoken information cannot be heard.",
+    "discriminator": "Understanding improves with a hearing aid, amplifier or written communication.",
+    "tests": "Otoscopy and hearing assessment when indicated.",
+    "expected": "Hearing impairment or a reversible obstruction such as impacted wax.",
+    "management": "Optimise hearing and communication, treat reversible obstruction and repeat the supported assessment.",
+    "disposition": "GP review within 2–4 weeks; refer for audiology if hearing difficulty persists."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "donepezil",
+    "dose": "5 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Ongoing if beneficial and tolerated; reassess before dose escalation after at least 4 weeks.",
+    "adverse": "Nausea, diarrhoea, weight loss, bradycardia and syncope.",
+    "contraindications": "Hypersensitivity; use caution with cardiac conduction disease or bradycardia.",
+    "monitoring": "Pulse, weight, adverse effects and clinical benefit; consider ECG when cardiac risk is present.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "sertraline",
+    "dose": "25 mg initially; increase to 50 mg if tolerated",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Individualise and review response.",
+    "adverse": "Nausea, diarrhoea, sleep disturbance, hyponatraemia and increased bleeding risk.",
+    "contraindications": "Concurrent monoamine oxidase inhibitor or pimozide use.",
+    "monitoring": "Mood, suicide risk, adverse effects and sodium in patients at risk of hyponatraemia.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for imminent violence, confinement, serious injury, respiratory depression or immediate suicide risk.",
+    "Send to ED urgently for severe acute confusion, suspected Wernicke encephalopathy, new focal neurological deficit or suspected intracranial bleeding.",
+    "If home is unsafe because of severe neglect or threats, arrange an immediate safe pathway; do not assume the accompanying relative is safe."
+   ],
+   "amber": [
+    "Arrange prompt private review and independent legal or elder-abuse support when pressure, unauthorised transactions or unsafe dependence is suspected.",
+    "Escalate rapidly progressive cognition, changing gait or concerning medication-related sedation for urgent clinical assessment.",
+    "Check jurisdiction-specific reporting obligations and seek advice; avoid promising absolute confidentiality."
+   ],
+   "green": [
+    "Agree a safe contact method and follow-up date with the person.",
+    "Offer 1800 ELDERHelp on 1800 353 374 or 1800RESPECT where safe and relevant.",
+    "Provide communication aids and an independent accredited interpreter when needed."
+   ]
+  },
+  "pearls": [
+   "Presume capacity and assess the particular decision at the particular time, with practical supports in place.",
+   "An unwise decision or a cognitive screening score alone does not establish incapacity.",
+   "Capacity and voluntariness are distinct; a person may have capacity and still be coerced.",
+   "Interview privately, with an independent interpreter where needed; document questions, verbatim answers, supports and reasoning.",
+   "Do not sign a certificate when the required legal criteria cannot be established; legal tests and reporting duties vary by jurisdiction.",
+   "Reassess as delirium improves when needed; urgent decisions may still require a supported assessment or lawful substitute pathway.",
+   "A head-turning sign, bruising pattern or test score is not proof of abuse, incapacity or a specific diagnosis."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Elder financial abuse / predatory inheritance behaviour, Alzheimer's dementia, Vascular dementia, Sensory deprivation / severe hearing loss, Subdural haematoma",
+    "clue": "Ask privately about financial control and falls; optimise hearing before capacity assessment."
+   },
+   {
+    "variant": "Aboriginal and Torres Strait Islander people",
+    "ddx": "Alzheimer's dementia, Vascular dementia",
+    "clue": "Offer culturally safe assessment and an Aboriginal health worker if desired; use a culturally appropriate cognitive tool and do not mistake kinship involvement for coercion."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Sensory deprivation / severe hearing loss, Undue influence / coercive control",
+    "clue": "Use an independent accredited interpreter rather than a family member, and check hearing and language needs before judging comprehension."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Undue influence / coercive control, Major depressive disorder",
+    "clue": "Ask privately about reproductive pressure, safety and mood; assess urgently if there is imminent harm."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Undue influence / coercive control, Elder financial abuse / predatory inheritance behaviour",
+    "clue": "Arrange a private consultation and safe contact method where family or community members cannot overhear."
+   }
+  ]
  }
 }

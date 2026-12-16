@@ -334,6 +334,18 @@
   {
    "group": "Older people",
    "advice": "Review atypical presentations, polypharmacy, sensory needs, function and possible cognitive impairment."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Do not attribute persistent feeding difficulties, poor weight gain or unusual distress solely to parental anxiety or normal infant behaviour; assess for physical illness. A temperature of 38°C or higher in an infant under 3 months requires urgent assessment."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange timely examination and investigations rather than relying on an anxiety label when follow-up is difficult. Use telehealth and local services where appropriate, with a clear plan for urgent transfer if red flags develop."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Avoid attributing physical symptoms to anxiety about gender identity or sexuality without appropriate assessment. Ask respectfully about relevant anatomy, medicines and hormone use, and offer an inclusive, confidential environment."
   }
  ],
  "patientEducation": [
@@ -621,6 +633,432 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Adult woman with menstrual blood loss",
+   "ddx": "Iron deficiency or anaemia",
+   "clue": "Ask about heavy menstrual bleeding and check full blood count and ferritin when indicated; still assess other possible sources of blood loss.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Pulmonary embolism, Hyperthyroidism",
+   "clue": "New breathlessness or pleuritic pain needs urgent assessment; consider pregnancy and postpartum thyroid disease when symptoms fit.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Acute coronary syndrome, Adverse medicine or stimulant effect",
+   "clue": "Acute coronary syndrome may present with breathlessness or reduced function rather than classic chest pain; reconcile recent medicine changes.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Postural orthostatic tachycardia syndrome",
+   "clue": "Ask whether symptoms occur on standing and improve lying down; interpret orthostatic measurements using age-appropriate criteria.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What diagnosis was later found, and what evidence established it?",
+    "answers": [
+     {
+      "answer": "A diagnosis was confirmed by testing or specialist assessment.",
+      "pointsTo": "Confirmed medical condition",
+      "why": "Review the report, current treatment and whether it explains the present symptoms."
+     },
+     {
+      "answer": "The diagnosis is provisional or the evidence is unavailable.",
+      "pointsTo": "Diagnostic uncertainty",
+      "why": "Obtain records with consent and reassess without treating either label as definitive."
+     }
+    ]
+   },
+   {
+    "q": "Are there severe or rapidly worsening symptoms now?",
+    "answers": [
+     {
+      "answer": "Severe chest pain, breathlessness, collapse or a new focal neurological deficit.",
+      "pointsTo": "Emergency assessment",
+      "why": "A potentially time-critical illness takes priority over retrospective review."
+     },
+     {
+      "answer": "Symptoms are stable and manageable.",
+      "pointsTo": "Structured reassessment",
+      "why": "Review the timeline, diagnostic evidence and outstanding care."
+     }
+    ]
+   },
+   {
+    "q": "Does a rapid heartbeat start and stop abruptly?",
+    "answers": [
+     {
+      "answer": "Yes, with stereotyped episodes.",
+      "pointsTo": "Paroxysmal supraventricular tachycardia",
+      "why": "An intermittent rhythm may not appear on a resting ECG."
+     },
+     {
+      "answer": "The heartbeat varies with posture.",
+      "pointsTo": "Postural orthostatic tachycardia syndrome",
+      "why": "Orthostatic symptoms warrant a structured standing assessment."
+     }
+    ]
+   },
+   {
+    "q": "What would you most like addressed about the earlier care?",
+    "answers": [
+     {
+      "answer": "An explanation, acknowledgement or review.",
+      "pointsTo": "Open disclosure and clinical governance",
+      "why": "A respectful timeline review can identify unanswered questions and possible process gaps."
+     },
+     {
+      "answer": "Treatment, a second opinion or help coordinating care.",
+      "pointsTo": "Shared care plan",
+      "why": "Agree on responsible clinicians, referrals and a dated review."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Existing pathology, ECGs, imaging and specialist reports",
+    "why": "Confirm the later diagnosis and identify missing results or referrals.",
+    "positive": "A report documents findings supporting the diagnosis or an unacted abnormal result.",
+    "changes": "Treat the established condition, close result loops and review potential process gaps."
+   },
+   {
+    "test": "TSH and free T4, with free T3 when indicated",
+    "why": "Assess compatible persistent tachycardia, tremor, heat intolerance or weight loss.",
+    "positive": "Suppressed TSH with elevated free T4 and/or free T3 supports overt hyperthyroidism.",
+    "changes": "Assess the cause and severity, and arrange treatment and thyroid follow-up."
+   },
+   {
+    "test": "12-lead ECG and symptom-matched ambulatory ECG",
+    "why": "Investigate episodic palpitations or suspected arrhythmia.",
+    "positive": "A tachyarrhythmia recorded during symptoms links the rhythm to the episode.",
+    "changes": "Guide urgency, rhythm management and cardiology referral; a normal interval ECG does not exclude intermittent arrhythmia."
+   },
+   {
+    "test": "Full blood count and ferritin",
+    "why": "Investigate fatigue, breathlessness or palpitations when iron deficiency is plausible.",
+    "positive": "Low ferritin supports iron deficiency; low haemoglobin identifies anaemia.",
+    "changes": "Replace iron and investigate the source of deficiency or blood loss."
+   },
+   {
+    "test": "Bedside glucose during symptoms",
+    "why": "Assess sweating, tremor or confusion suggestive of hypoglycaemia.",
+    "positive": "Low glucose measured during symptoms supports hypoglycaemia.",
+    "changes": "Treat promptly and investigate the cause; do not delay emergency care in a severely unwell person."
+   },
+   {
+    "test": "Coeliac serology, including total IgA, while eating gluten",
+    "why": "Investigate compatible bowel symptoms, iron deficiency or weight loss.",
+    "positive": "Positive coeliac-specific antibodies support suspected coeliac disease.",
+    "changes": "Refer for diagnostic confirmation before starting a gluten-free diet."
+   },
+   {
+    "test": "Pulmonary embolism pathway",
+    "why": "Assess acute unexplained breathlessness or pleuritic chest pain according to clinical probability.",
+    "positive": "Imaging demonstrates pulmonary arterial thrombus; D-dimer is interpreted within the local probability pathway.",
+    "changes": "Arrange urgent treatment; do not delay emergency transfer for outpatient testing."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Hyperthyroidism",
+    "features": "Heat intolerance, tremor, weight loss, frequent stools and tachycardia.",
+    "discriminator": "Persistent adrenergic symptoms with thyroid signs or weight loss rather than isolated episodic fear.",
+    "tests": "TSH and free T4; free T3 when indicated.",
+    "expected": "Suppressed TSH with elevated free T4 and/or free T3.",
+    "management": "For selected symptomatic adults, propranolol 10–40 mg orally three times daily may relieve symptoms; assess cause and suitability for definitive treatment.",
+    "disposition": "Prompt GP review and endocrine referral according to severity; suspected thyroid storm requires ED."
+   },
+   {
+    "tier": "common",
+    "condition": "Iron deficiency or anaemia",
+    "features": "Fatigue, exertional breathlessness, palpitations or reduced exercise tolerance; possible menstrual or gastrointestinal blood loss.",
+    "discriminator": "Low ferritin or haemoglobin provides objective evidence; identify the cause.",
+    "tests": "Full blood count and ferritin; directed investigation for blood loss.",
+    "expected": "Low ferritin and, if anaemic, low haemoglobin.",
+    "management": "Treat the cause and consider oral iron providing 100 mg elemental iron daily if appropriate.",
+    "disposition": "GP review in 2–4 weeks to assess tolerance and response; urgent assessment for severe symptoms or active major bleeding."
+   },
+   {
+    "tier": "common",
+    "condition": "Anxiety or panic disorder",
+    "features": "Recurrent fear or panic with autonomic symptoms and associated avoidance or impaired function.",
+    "discriminator": "Diagnosis requires a compatible clinical history; it can coexist with physical disease.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A clinical assessment supports the diagnosis after considering other explanations for the presenting symptoms.",
+    "management": "Offer psychological treatment and shared planning; do not prescribe solely because the patient is distressed about earlier care.",
+    "disposition": "GP review within 1–2 weeks or sooner according to risk; urgent mental-health assessment if safety is uncertain."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Postural orthostatic tachycardia syndrome",
+    "features": "Palpitations, light-headedness and fatigue on standing, relieved by lying down.",
+    "discriminator": "Symptoms and heart-rate change are reproducibly related to upright posture, after considering other causes.",
+    "tests": "Supine and standing heart rate and blood pressure; targeted tests for alternative causes.",
+    "expected": "Sustained orthostatic tachycardia without significant orthostatic hypotension in a compatible clinical context.",
+    "management": "Consider hydration, gradual conditioning and compression if appropriate; individualise salt advice to comorbidities.",
+    "disposition": "GP review within 1–2 weeks; refer to a clinician experienced in dysautonomia if persistent or diagnosis is uncertain."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Coeliac disease",
+    "features": "Persistent diarrhoea, abdominal symptoms, weight loss or unexplained iron deficiency.",
+    "discriminator": "Coeliac-specific antibodies while eating gluten support the diagnosis.",
+    "tests": "Coeliac serology including total IgA while consuming gluten; specialist-directed duodenal biopsy.",
+    "expected": "Positive coeliac-specific serology and compatible small-bowel changes on biopsy.",
+    "management": "Continue gluten until diagnostic testing is complete; after confirmation, arrange a gluten-free diet with dietitian support.",
+    "disposition": "Refer to gastroenterology for confirmation; GP review within 1–2 weeks to track results and referral."
+   },
+   {
+    "tier": "rare",
+    "condition": "Phaeochromocytoma",
+    "features": "Episodic headache, sweating and palpitations, often with hypertension.",
+    "discriminator": "Stereotyped spells with marked hypertension or an adrenal lesion warrant targeted assessment.",
+    "tests": "Plasma free metanephrines or urinary fractionated metanephrines, using the laboratory collection protocol.",
+    "expected": "Elevated metanephrines support catecholamine excess.",
+    "management": "Arrange specialist-directed treatment; do not give a beta blocker alone because alpha blockade must precede beta blockade.",
+    "disposition": "Prompt endocrinology referral; ED for severe hypertension, chest pain or acute deterioration."
+   },
+   {
+    "tier": "rare",
+    "condition": "Adrenal insufficiency",
+    "features": "Progressive fatigue, weight loss, postural dizziness, nausea and sometimes hyperpigmentation.",
+    "discriminator": "Hypotension, hyperpigmentation or unexplained hyponatraemia strengthens suspicion of primary adrenal insufficiency.",
+    "tests": "Morning cortisol, electrolytes and specialist-directed ACTH testing.",
+    "expected": "Low cortisol with an inadequate response to ACTH supports adrenal insufficiency; primary disease may cause hyponatraemia and hyperkalaemia.",
+    "management": "Arrange urgent diagnostic and endocrine assessment; suspected adrenal crisis requires immediate emergency treatment without waiting for outpatient confirmation.",
+    "disposition": "Same-day assessment if clinically unwell; call 000 for collapse, severe hypotension or suspected adrenal crisis."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute coronary syndrome",
+    "features": "Chest pressure or discomfort, possibly with sweating, nausea or breathlessness.",
+    "discriminator": "New persistent or exertional chest discomfort, particularly with associated autonomic symptoms.",
+    "tests": "Urgent ECG and serial troponins in an emergency pathway.",
+    "expected": "Ischaemic ECG changes and/or a dynamic troponin rise or fall may support acute coronary syndrome.",
+    "management": "Call 000; give aspirin 300 mg orally to chew if acute coronary syndrome is suspected and there is no aspirin allergy or active bleeding, following local protocol.",
+    "disposition": "Immediate ED transfer by ambulance; do not delay transfer for outpatient tests."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pulmonary embolism",
+    "features": "New breathlessness, pleuritic chest pain, tachypnoea or syncope; sometimes unilateral leg swelling.",
+    "discriminator": "Acute symptoms with thromboembolic risk factors or signs of deep-vein thrombosis.",
+    "tests": "Clinical probability assessment and appropriate D-dimer or imaging pathway.",
+    "expected": "CT pulmonary angiography or other appropriate imaging demonstrates pulmonary embolus.",
+    "management": "Arrange urgent emergency assessment and condition-specific anticoagulation under the treating team.",
+    "disposition": "ED urgently; call 000 for severe breathlessness, collapse or haemodynamic compromise."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hypoglycaemia",
+    "features": "Sweating, tremor, hunger, palpitations, confusion or altered consciousness.",
+    "discriminator": "Symptoms coincide with a low measured glucose and improve after glucose is corrected.",
+    "tests": "Immediate bedside blood glucose during symptoms.",
+    "expected": "Low blood glucose during the episode.",
+    "management": "If alert and able to swallow, give 15 g rapid-acting oral carbohydrate and recheck glucose after 15 minutes; repeat if still low. If unable to swallow safely, call 000 and do not give oral intake.",
+    "disposition": "ED for severe, recurrent or unexplained hypoglycaemia; otherwise arrange same-day review of the cause and medicines."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Paroxysmal supraventricular tachycardia",
+    "features": "Episodes of rapid, usually regular palpitations with abrupt onset and offset.",
+    "discriminator": "A documented rhythm during a stereotyped episode distinguishes SVT from symptoms alone; the resting ECG may be normal.",
+    "tests": "12-lead ECG and ambulatory ECG matched to episode frequency.",
+    "expected": "Regular tachycardia captured during symptoms, often narrow-complex.",
+    "management": "For a stable episode, consider a vagal manoeuvre if appropriate; sustained or unstable episodes need urgent treatment.",
+    "disposition": "ED for syncope, chest pain, severe breathlessness or haemodynamic compromise; arrange cardiology review for documented or recurrent episodes."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Adverse medicine or stimulant effect",
+    "features": "Palpitations, tremor, sweating or sleep disturbance after exposure, dose change or withdrawal.",
+    "discriminator": "A reproducible temporal relationship to a specific medicine, caffeine or other stimulant.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Symptoms and timing are compatible with the identified exposure; targeted tests may be needed if toxicity or another cause is suspected.",
+    "management": "Review the specific substance and interactions; reduce or stop safely with the prescriber, avoiding abrupt withdrawal when harmful.",
+    "disposition": "GP review within 1 week or sooner if worsening; ED for severe toxicity, chest pain, collapse or confusion."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "propranolol",
+    "dose": "10–40 mg",
+    "route": "oral",
+    "frequency": "three times daily, individualised",
+    "duration": "Short term while adrenergic symptoms are controlled and thyroid treatment is arranged",
+    "adverse": "Bradycardia, hypotension, fatigue and bronchospasm; may mask hypoglycaemia.",
+    "contraindications": "Asthma, significant bradycardia, heart block or decompensated heart failure; do not use alone for suspected phaeochromocytoma.",
+    "monitoring": "Pulse, blood pressure, respiratory symptoms and thyroid treatment response.",
+    "source": "Australian Medicines Handbook; verify current dosing and suitability."
+   },
+   {
+    "drug": "ferrous sulfate",
+    "dose": "An amount providing 100 mg elemental iron",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Individualise according to response and iron-store replacement.",
+    "adverse": "Nausea, abdominal discomfort, constipation and dark stools.",
+    "contraindications": "Iron overload or anaemia not caused by iron deficiency; check formulation and interactions.",
+    "monitoring": "Tolerance, haemoglobin response and ferritin; investigate the cause of deficiency.",
+    "source": "Australian Medicines Handbook; check elemental iron content of the selected formulation."
+   },
+   {
+    "drug": "aspirin",
+    "dose": "300 mg",
+    "route": "oral, chewed",
+    "frequency": "once",
+    "duration": "Single initial dose for suspected acute coronary syndrome under local emergency protocol.",
+    "adverse": "Bleeding and hypersensitivity.",
+    "contraindications": "Aspirin allergy or active major bleeding.",
+    "monitoring": "Clinical status and bleeding during emergency transfer.",
+    "source": "Therapeutic Guidelines; local acute coronary syndrome protocol."
+   },
+   {
+    "drug": "glucose",
+    "dose": "15 g rapid-acting carbohydrate",
+    "route": "oral",
+    "frequency": "Once, then repeat after 15 minutes if glucose remains low.",
+    "duration": "Until the immediate hypoglycaemia is corrected and further care is arranged.",
+    "adverse": "Nausea; aspiration risk if swallowing is unsafe.",
+    "contraindications": "Do not give orally to a person unable to swallow safely.",
+    "monitoring": "Recheck blood glucose after 15 minutes and assess consciousness.",
+    "source": "Australian Medicines Handbook; local hypoglycaemia protocol."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe chest pain, severe breathlessness, collapse, new focal weakness or speech difficulty, or severe confusion.",
+    "Call 000 for severe bleeding, suspected adrenal crisis or immediate self-harm danger; stay with the person where safe.",
+    "If hypoglycaemic and unable to swallow safely, call 000 and do not give oral food or fluid."
+   ],
+   "amber": [
+    "Seek same-day assessment for worsening symptoms, significant palpitations with dizziness, marked illness or a serious treatment reaction.",
+    "Seek review within 24 hours for new or worsening symptoms that are not severe enough for emergency care.",
+    "Contact the practice on the agreed date if an expected result or referral has not arrived."
+   ],
+   "green": [
+    "For stable symptoms, agree on a written plan, a clinician responsible for results and a review within 1–2 weeks.",
+    "Seek earlier review if the diagnosis or treatment no longer fits the course."
+   ]
+  },
+  "pearls": [
+   "Validate the experience: anxiety and physical illness can coexist, and neither diagnosis excludes the other.",
+   "These differential rows are examples, not an exhaustive list; direct assessment to the patient's actual symptoms and established diagnosis.",
+   "A later diagnosis alone does not establish negligence. Review what information was available at each decision point.",
+   "With consent, reconstruct the timeline, preserve the original record and offer open disclosure, a second opinion and appropriate governance review.",
+   "Use an interpreter or support person if preferred; assign responsibility for every result, referral and follow-up."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Adult woman with menstrual blood loss",
+    "ddx": "Iron deficiency or anaemia",
+    "clue": "Ask about heavy menstrual bleeding and check full blood count and ferritin when indicated; still assess other possible sources of blood loss."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Pulmonary embolism, Hyperthyroidism",
+    "clue": "New breathlessness or pleuritic pain needs urgent assessment; consider pregnancy and postpartum thyroid disease when symptoms fit."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Acute coronary syndrome, Adverse medicine or stimulant effect",
+    "clue": "Acute coronary syndrome may present with breathlessness or reduced function rather than classic chest pain; reconcile recent medicine changes."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Postural orthostatic tachycardia syndrome",
+    "clue": "Ask whether symptoms occur on standing and improve lying down; interpret orthostatic measurements using age-appropriate criteria."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Current priorities",
+    "q": "What is happening now, and what is your biggest concern today?",
+    "why": "Establishes immediate needs and the patient's priorities."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did the symptoms start, and have they been intermittent, progressive or suddenly worse?",
+    "why": "Distinguishes an evolving emergency from a stable course."
+   },
+   {
+    "area": "Symptom character",
+    "q": "What do the symptoms feel like, where do they occur, and how long does each episode last?",
+    "why": "Defines the presenting symptom and guides targeted assessment."
+   },
+   {
+    "area": "Triggers",
+    "q": "Are symptoms related to exertion, standing, meals, medicines, sleep or stress, and what relieves them?",
+    "why": "Identifies potentially discriminating physiological triggers without assuming a psychological cause."
+   },
+   {
+    "area": "Cardiorespiratory red flags",
+    "q": "Have you had chest pain, breathlessness, fainting, coughing blood or one-sided leg swelling?",
+    "why": "Identifies possible acute cardiac disease or pulmonary embolism."
+   },
+   {
+    "area": "Palpitations",
+    "q": "Does a rapid heartbeat start and stop abruptly, feel regular, or occur mainly when you stand?",
+    "why": "Helps distinguish episodic arrhythmia from orthostatic symptoms."
+   },
+   {
+    "area": "Neurological and metabolic symptoms",
+    "q": "Have you had new weakness, speech or vision changes, confusion, sweating, tremor or episodes of altered awareness?",
+    "why": "Identifies neurological emergencies or possible hypoglycaemia."
+   },
+   {
+    "area": "Constitutional and thyroid symptoms",
+    "q": "Have you noticed fever, weight change, heat intolerance, increased sweating, bowel change or persistent fatigue?",
+    "why": "Directs assessment toward endocrine, inflammatory or other systemic illness."
+   },
+   {
+    "area": "Gastrointestinal and bleeding symptoms",
+    "q": "Have you had persistent diarrhoea, abdominal pain, blood in the stool, black stools or heavy menstrual bleeding?",
+    "why": "Identifies possible gastrointestinal disease or blood loss."
+   },
+   {
+    "area": "Later diagnosis",
+    "q": "What condition was later identified, who diagnosed it, and what tests or treatment supported that diagnosis?",
+    "why": "Distinguishes a confirmed diagnosis from a provisional explanation."
+   },
+   {
+    "area": "Care timeline",
+    "q": "When was anxiety first suggested, what tests or referrals were arranged, and were any results or follow-up missed?",
+    "why": "Builds a timeline and identifies outstanding actions or possible process gaps."
+   },
+   {
+    "area": "Treatment and exposures",
+    "q": "What prescribed, non-prescribed or complementary medicines, caffeine, alcohol or other substances have you started, changed or stopped?",
+    "why": "Assesses adverse effects, interactions and withdrawal."
+   },
+   {
+    "area": "Relevant risks",
+    "q": "Is pregnancy possible, or have there been recent childbirth, surgery, immobility, travel or relevant family illness?",
+    "why": "Identifies condition-specific risks and testing or treatment constraints."
+   },
+   {
+    "area": "Impact and safety",
+    "q": "How have symptoms and the earlier experience affected daily life, sleep and trust in care; have you felt unsafe or had thoughts of harming yourself?",
+    "why": "Assesses function, distress and immediate safety without dismissing physical symptoms."
+   },
+   {
+    "area": "Care preferences",
+    "q": "Would you like a support person, interpreter, second opinion or information about open disclosure and feedback?",
+    "why": "Supports informed, coordinated and respectful care."
+   }
+  ]
+ }
 }

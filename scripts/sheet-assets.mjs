@@ -10,13 +10,16 @@ export function syncSheetAssets(root = process.cwd()) {
   for (const [directory, kind] of [['cardio', 'presentations'], ['pres', 'presentations'], ['cond', 'conditions']]) {
     const source = resolve(root, 'src/data', directory);
     const output = resolve(root, 'public/data', directory);
-    mkdirSync(output, { recursive: true });
+    // Conditions (Part 5) are unfinished: never published as static files; they live in the private hidden-sheets bundle (scripts/upload-hidden-sheets.py).
+    const hidden = directory === 'cond';
+    if (!hidden) mkdirSync(output, { recursive: true });
     for (const file of readdirSync(source).sort()) {
       if (!/^\d+\.json$/.test(file)) continue;
       const text = readFileSync(resolve(source, file), 'utf8');
       JSON.parse(text); // Invalid files fail packaging rather than silently disappearing.
       const hash = createHash('sha256').update(text).digest('hex').slice(0, 16);
-      manifest[kind][Number(file.slice(0, -5))] = `/data/${directory}/${file}?v=${hash}`;
+      manifest[kind][Number(file.slice(0, -5))] = hidden ? `hidden:${hash}` : `/data/${directory}/${file}?v=${hash}`;
+      if (hidden) { count++; continue; }
       const destination = resolve(output, file);
       let current;
       try { current = readFileSync(destination, 'utf8'); } catch { /* New asset. */ }
@@ -35,14 +38,28 @@ export function syncSheetAssets(root = process.cwd()) {
   return { count, bytes };
 }
 
+/** Reference pages are served as static files (not bundled) so a withdrawn page can be left out of the build. */
+export function syncRefAssets(root = process.cwd()) {
+  const files = JSON.parse(readFileSync(resolve(root, 'src/data/refs/ref-files.json'), 'utf8'));
+  const output = resolve(root, 'public/refs');
+  mkdirSync(output, { recursive: true });
+  for (const file of new Set(Object.values(files))) {
+    const text = readFileSync(resolve(root, 'src/data/refs', file), 'utf8');
+    let current;
+    try { current = readFileSync(resolve(output, file), 'utf8'); } catch { /* New asset. */ }
+    if (current !== text) writeFileSync(resolve(output, file), text);
+  }
+}
+
 export function sheetAssetsPlugin() {
   let root;
   return {
     name: 'gp-atlas-static-sheets',
-    configResolved(config) { root = config.root; syncSheetAssets(root); },
+    configResolved(config) { root = config.root; syncSheetAssets(root); syncRefAssets(root); },
     configureServer(server) {
       server.watcher.on('all', (_event, file) => {
         if (/[\\/]src[\\/]data[\\/](cardio|pres|cond)[\\/]\d+\.json$/.test(file)) syncSheetAssets(root);
+        if (/[\\/]src[\\/]data[\\/]refs[\\/][\w-]+\.html$/.test(file)) syncRefAssets(root);
       });
     },
   };

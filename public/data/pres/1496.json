@@ -412,6 +412,22 @@
   {
    "group": "Aboriginal and Torres Strait Islander peoples",
    "advice": "Use a culturally safe, trauma-informed approach. Offer the patient choice about family or Aboriginal health worker involvement. Address trust explicitly and support continuity through the usual care team where possible."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Explain the error openly to the parent or guardian and assess the infant promptly for harm, including checking weight-based doses and concentrations if a medicine was involved. Escalate suspected significant harm urgently to paediatric or emergency services."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Plan follow-up around travel, transport and local service availability, using telehealth or local clinicians where appropriate. Arrange urgent transfer or retrieval if the patient's condition requires care unavailable locally."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide an accessible explanation and support the patient to participate in decisions, using their preferred communication method and support people. Seek consent directly from the patient where they have decision-making capacity; involve a legally authorised substitute decision-maker when required."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Discuss the error without assumptions about identity, anatomy or relationships, and protect privacy when involving partners or family. If relevant, review whether the error affected gender-affirming treatment, sexual health care or disclosure of sensitive information."
   }
  ],
  "patientEducation": [
@@ -774,5 +790,356 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Neonates and infants",
+   "ddx": "Medication error or adverse drug event",
+   "clue": "Check current weight, prescribed dose, concentration and administered volume; escalate suspected significant harm urgently to paediatrics or ED.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Medication error or adverse drug event, Major bleeding or anticoagulant complication",
+   "clue": "Reconcile medicines after transitions of care and check renal function and anticoagulant exposure.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Medication error or adverse drug event",
+   "clue": "Check pregnancy-specific medicine exposure and arrange obstetric advice when maternal or fetal safety may be affected.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What changed after the treatment, and are you unwell now?",
+    "answers": [
+     {
+      "answer": "Breathing difficulty, faintness or rapidly worsening symptoms",
+      "pointsTo": "Anaphylaxis or another acute complication",
+      "why": "Immediate assessment and emergency treatment may be needed."
+     },
+     {
+      "answer": "Symptoms followed a medicine change",
+      "pointsTo": "Medication error or adverse drug event",
+      "why": "The medicine, dose and timing need reconciliation."
+     }
+    ]
+   },
+   {
+    "q": "What follow-up were you expecting, and what happened?",
+    "answers": [
+     {
+      "answer": "An abnormal result was not communicated or acted on",
+      "pointsTo": "Test result follow-up failure",
+      "why": "The result may still require urgent action."
+     },
+     {
+      "answer": "Different clinicians gave conflicting instructions",
+      "pointsTo": "Communication failure or poor handover",
+      "why": "The current plan and responsible clinician need clarification."
+     }
+    ]
+   },
+   {
+    "q": "How has this affected your mood and sense of safety?",
+    "answers": [
+     {
+      "answer": "I feel unable to keep myself safe",
+      "pointsTo": "Immediate suicide risk",
+      "why": "Urgent direct risk assessment and emergency support are required."
+     },
+     {
+      "answer": "I am avoiding care or cannot sleep",
+      "pointsTo": "Psychological impact",
+      "why": "Assess distress and offer support alongside disclosure."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Event",
+    "q": "Can you describe what happened from the beginning, in your own words?",
+    "why": "Establishes the patient's account without assuming the cause."
+   },
+   {
+    "area": "Timeline",
+    "q": "When did the treatment, suspected error and any change in your health occur?",
+    "why": "Helps assess sequence and urgency."
+   },
+   {
+    "area": "Current harm",
+    "q": "What symptoms do you have now, and are they improving, stable or worsening?",
+    "why": "Identifies ongoing harm."
+   },
+   {
+    "area": "Red flags",
+    "q": "Have you had trouble breathing, fainting, severe bleeding, chest pain, weakness or rapidly worsening illness?",
+    "why": "Identifies time-critical complications."
+   },
+   {
+    "area": "Medicines",
+    "q": "What medicines, doses and devices were you using before and after the event, including non-prescription products?",
+    "why": "Detects omissions, duplication and exposure discrepancies."
+   },
+   {
+    "area": "Reaction",
+    "q": "If you reacted to a medicine, what happened, how soon, and have you taken it before or since?",
+    "why": "Distinguishes immediate allergy from intolerance or another cause."
+   },
+   {
+    "area": "Procedure",
+    "q": "Was there a procedure, and have you noticed pain, bleeding, discharge or loss of function at the site?",
+    "why": "Targets procedural complications."
+   },
+   {
+    "area": "Results and referrals",
+    "q": "Were you expecting a result, appointment or referral, and who said they would contact you?",
+    "why": "Identifies an unresolved follow-up responsibility."
+   },
+   {
+    "area": "Information and consent",
+    "q": "What were you told about the treatment, its risks and alternatives, and what did you understand?",
+    "why": "Explores a possible consent or communication gap."
+   },
+   {
+    "area": "Records",
+    "q": "Do you have prescriptions, discharge papers, messages or results we can review together?",
+    "why": "Supports an accurate timeline and medicines reconciliation."
+   },
+   {
+    "area": "Impact",
+    "q": "How has this affected your daily activities, work, sleep, relationships or willingness to seek care?",
+    "why": "Assesses functional and psychological consequences."
+   },
+   {
+    "area": "Safety",
+    "q": "Have you felt hopeless or had thoughts of harming yourself or ending your life?",
+    "why": "Identifies a need for direct suicide risk assessment."
+   },
+   {
+    "area": "Context",
+    "q": "Did language, accessibility, discrimination, pressure from another person or difficulty making decisions affect your care?",
+    "why": "Identifies barriers, safeguarding concerns and support needs."
+   },
+   {
+    "area": "Preferences",
+    "q": "What would you like addressed first, and would you like an interpreter, support person or another clinician involved?",
+    "why": "Guides a patient-led plan and accessible disclosure."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Clinical record, result and referral review",
+    "why": "Reconstruct the timeline and identify outstanding actions.",
+    "positive": "An abnormal result or referral has no documented acknowledgement or completed action.",
+    "changes": "Act on the result according to urgency and assign a named clinician to close the loop."
+   },
+   {
+    "test": "Medicines reconciliation",
+    "why": "Compare actual use with the intended regimen across prescriptions, packaging and discharge records.",
+    "positive": "An unintended omission, duplication, dose or medicine discrepancy is found.",
+    "changes": "Clarify the intended regimen and correct it safely with the treating team."
+   },
+   {
+    "test": "Targeted clinical examination and observations",
+    "why": "Assess possible current harm rather than assuming the complaint is solely administrative.",
+    "positive": "Abnormal observations or a new focal finding relevant to the event.",
+    "changes": "Determine urgency and arrange syndrome-specific testing or emergency transfer."
+   },
+   {
+    "test": "Full blood count, renal function and INR when indicated",
+    "why": "Assess suspected bleeding, medicine toxicity or warfarin effect.",
+    "positive": "Low haemoglobin, acute kidney injury or elevated INR, respectively.",
+    "changes": "Escalate according to severity and review the implicated treatment."
+   },
+   {
+    "test": "Direct suicide risk assessment",
+    "why": "Clarify safety when distress, hopelessness or self-harm thoughts are disclosed.",
+    "positive": "Current suicidal intent, a plan or inability to stay safe.",
+    "changes": "Arrange immediate emergency mental health assessment; do not leave the patient alone."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Medication error or adverse drug event",
+    "features": "New symptoms or deterioration after a medicine was started, changed, duplicated or omitted.",
+    "discriminator": "The medicine actually taken differs from the intended regimen or symptoms track a plausible exposure.",
+    "tests": "Medicines reconciliation; renal function or other toxicity tests directed by the agent.",
+    "expected": "A regimen discrepancy or agent-specific evidence of toxicity.",
+    "management": "Withhold a suspected harmful medicine when clinically appropriate; seek agent-specific advice and correct the regimen safely rather than automatically restarting it.",
+    "disposition": "ED for severe toxicity; otherwise GP review within 24–72 hours, sooner if deteriorating."
+   },
+   {
+    "tier": "common",
+    "condition": "Delayed diagnosis",
+    "features": "Persistent or progressive symptoms preceding a later diagnosis.",
+    "discriminator": "The later diagnosis plausibly explains the earlier symptom course.",
+    "tests": "Review prior records and undertake investigations directed by current symptoms.",
+    "expected": "Findings supporting the current diagnosis or earlier unaddressed warning signs.",
+    "management": "Assess and treat the current condition; explain uncertainty about causation while the timeline is reviewed.",
+    "disposition": "ED for time-critical deterioration; otherwise arrange diagnosis-specific specialist referral and GP review within 24–72 hours."
+   },
+   {
+    "tier": "common",
+    "condition": "Test result follow-up failure",
+    "features": "An expected result was not received, communicated or acted on.",
+    "discriminator": "The result exists but its action or handover cannot be verified.",
+    "tests": "Retrieve the original result, notifications and follow-up record.",
+    "expected": "An unacknowledged abnormal result or incomplete action.",
+    "management": "Contact the patient, act on the result according to its clinical urgency and assign responsibility for completion.",
+    "disposition": "Same-day action for a critical result; otherwise GP review within 24–72 hours and confirm closure."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Communication failure or poor handover",
+    "features": "Conflicting instructions or no clear clinician responsible for the next step.",
+    "discriminator": "The discharge plan and the patient's or receiving clinician's instructions differ.",
+    "tests": "Compare discharge summary, correspondence and patient account.",
+    "expected": "A material discrepancy or missing handover action.",
+    "management": "Clarify the agreed plan with the relevant clinicians and provide the patient with written next steps.",
+    "disposition": "GP review within 24–72 hours; escalate urgently if the unclear plan creates immediate risk."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Procedure-related complication",
+    "features": "New site-specific pain, bleeding, discharge or loss of function after a procedure.",
+    "discriminator": "The abnormality is anatomically and temporally related to the procedure.",
+    "tests": "Examine the procedure site; imaging or microbiology if indicated by the finding.",
+    "expected": "A procedure-specific abnormality such as a haematoma or purulent discharge.",
+    "management": "Provide appropriate wound care and contact the procedural team; treat the identified complication according to its cause.",
+    "disposition": "Same-day procedural or surgical review for significant symptoms; ED for severe bleeding or rapid deterioration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Consent misunderstanding",
+    "features": "The patient reports that a material risk, alternative or intended treatment was not understood.",
+    "discriminator": "The patient's account differs from the documented pre-treatment discussion.",
+    "tests": "Review consent documentation and discuss the patient's recollection.",
+    "expected": "A discrepancy in accounts or an incompletely documented discussion; absent documentation alone does not establish lack of consent.",
+    "management": "Listen, explain what is known and uncertain, and offer a senior clinician review and open disclosure.",
+    "disposition": "Arrange a dedicated GP or treating-clinician discussion within 1–2 weeks, sooner if further treatment is pending."
+   },
+   {
+    "tier": "rare",
+    "condition": "Retention of foreign body",
+    "features": "Persistent focal pain, discharge or a non-healing wound after a procedure.",
+    "discriminator": "Symptoms remain localised to the procedural site without another clear explanation.",
+    "tests": "Review procedure records and request site-appropriate imaging.",
+    "expected": "A retained object identified on imaging or confirmed at exploration.",
+    "management": "Do not blindly explore; contact the procedural or surgical team for removal planning.",
+    "disposition": "Urgent surgical review if infection or significant symptoms; ED if systemically unwell."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anaphylaxis",
+    "features": "Rapid onset airway swelling, wheeze, breathing difficulty or hypotension after exposure; skin signs may be absent.",
+    "discriminator": "Acute airway, breathing or circulatory compromise after a plausible exposure.",
+    "tests": "Clinical diagnosis – no routine investigations required before treatment.",
+    "expected": "Compatible acute clinical findings.",
+    "management": "Give adrenaline 500 microgram intramuscularly into the adult outer mid-thigh; repeat every 5 minutes if needed. Lay flat or position for breathing, call 000 and monitor.",
+    "disposition": "All patients require ambulance transfer to ED, even if improving."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis",
+    "features": "Suspected infection with acute deterioration, confusion, hypotension or other abnormal observations.",
+    "discriminator": "Systemic illness in association with a plausible infectious source.",
+    "tests": "Observations and source assessment; hospital blood cultures and lactate as indicated.",
+    "expected": "Abnormal observations, possible raised lactate or positive cultures; normal tests do not exclude sepsis.",
+    "management": "Arrange emergency transfer and initiate local sepsis pathway; do not delay transfer for tests.",
+    "disposition": "Call 000 or arrange immediate ED assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Major bleeding or anticoagulant complication",
+    "features": "Heavy bleeding, collapse, hypotension, or new severe headache after anticoagulant exposure.",
+    "discriminator": "Haemodynamic compromise or suspected bleeding into a critical site.",
+    "tests": "Observations, full blood count and coagulation testing including INR for warfarin; imaging according to suspected site.",
+    "expected": "Haemodynamic instability, falling haemoglobin, elevated INR with warfarin or imaging evidence of bleeding.",
+    "management": "Apply direct pressure to accessible bleeding, withhold further anticoagulant pending emergency assessment and arrange urgent reversal by the hospital team when indicated.",
+    "disposition": "Call 000 for major bleeding, collapse or suspected intracranial bleeding."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Allergic reaction or intolerance mistaken for disease progression",
+    "features": "New rash, cough, diarrhoea or dizziness after medicine exposure may resemble worsening disease.",
+    "discriminator": "Symptoms track the medicine exposure; isolated gastrointestinal symptoms suggest intolerance rather than immediate allergy.",
+    "tests": "Clinical diagnosis – no routine investigations required for an uncomplicated intolerance.",
+    "expected": "A consistent exposure and symptom history without features of immediate allergy.",
+    "management": "Review the medicine and document the specific reaction; avoid automatically labelling intolerance as allergy.",
+    "disposition": "GP review within 24–72 hours; allergy specialist referral for suspected significant hypersensitivity."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Health record or identity mismatch",
+    "features": "A result, prescription or procedure in the record does not match the patient's account.",
+    "discriminator": "Identifiers or source documents do not match the patient.",
+    "tests": "Verify identity using approved identifiers and compare original source records.",
+    "expected": "A demonstrable identifier or record mismatch.",
+    "management": "Protect the patient from acting on another person's information; notify the relevant service and correct records through its formal process.",
+    "disposition": "Same-day escalation if treatment or a critical result is affected; otherwise GP follow-up within 24–72 hours."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Adrenaline",
+    "dose": "500 microgram adult dose",
+    "route": "Intramuscular, outer mid-thigh",
+    "frequency": "Repeat every 5 minutes if needed",
+    "duration": "During acute anaphylaxis until emergency care takes over",
+    "adverse": "Tremor, palpitations and tachycardia",
+    "contraindications": "No absolute contraindication in anaphylaxis",
+    "monitoring": "Airway, breathing, circulation and response",
+    "source": "ASCIA acute management of anaphylaxis guidelines"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for breathing or airway compromise, collapse, severe bleeding, stroke symptoms or rapidly worsening illness.",
+    "Call 000 or attend ED immediately for chest pain, suspected sepsis, or inability to remain safe from self-harm."
+   ],
+   "amber": [
+    "Seek same-day assessment for worsening pain, fever, spreading redness, new confusion, a significant medicine error or an unresolved critical result.",
+    "Contact the GP promptly if the plan, medicine instructions or referral responsibility is unclear."
+   ],
+   "green": [
+    "Keep the agreed review appointment and bring medicines and relevant records.",
+    "Ask who will contact you about each result or referral and what to do if you do not hear back."
+   ]
+  },
+  "pearls": [
+   "Treat current harm first; a complaint does not exclude a new or unrelated illness.",
+   "Acknowledge the concern and apologise for the harm or experience; distinguish known facts from uncertainty and avoid speculation.",
+   "Document the patient's account, clinical findings and agreed plan objectively; use the separate local incident-reporting process.",
+   "Offer internal patient liaison or complaints support and, if requested, information about the relevant state or territory health complaints body or Ahpra.",
+   "Assign a named clinician and timeframe for every outstanding result, referral and disclosure update."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Neonates and infants",
+    "ddx": "Medication error or adverse drug event",
+    "clue": "Check current weight, prescribed dose, concentration and administered volume; escalate suspected significant harm urgently to paediatrics or ED."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Medication error or adverse drug event, Major bleeding or anticoagulant complication",
+    "clue": "Reconcile medicines after transitions of care and check renal function and anticoagulant exposure."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Medication error or adverse drug event",
+    "clue": "Check pregnancy-specific medicine exposure and arrange obstetric advice when maternal or fetal safety may be affected."
+   }
+  ]
  }
 }

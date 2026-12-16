@@ -4,6 +4,7 @@ Usage: build-pdf-chapter.py SRC.pdf SLUG "Start heading"  (pictures cropped at 1
 uploaded by the caller with lovable-assets; pointer map read from src/assets/chapters/<slug>/map.json if present).
 Text is copied verbatim; chat headers/footers and the request prompt are dropped. No AI."""
 import sys, re, html, json, os, subprocess, pdfplumber
+from chapter_layout import repair_layout
 src, slug, start = sys.argv[1], sys.argv[2], sys.argv[3]
 crop_dir=f"/tmp/pdfchap/{slug}"; os.makedirs(crop_dir, exist_ok=True)
 mapf=f"src/assets/chapters/{slug}/map.json"; urlmap=json.load(open(mapf)) if os.path.exists(mapf) else {}
@@ -26,8 +27,9 @@ def cells(line):
     else: cur+=(' ' if c['x0']-last>1.5 and not cur.endswith(' ') and c['text']!=' ' else '')+c['text']
     last=c['x1']
   cs.append((x,cur.strip())); return [c for c in cs if c[1]]
-pdf=pdfplumber.open(src); nimg=0
+pdf=pdfplumber.open(src); nimg=0; total_images=0; missing_images=[]
 for pn,page in enumerate(pdf.pages,1):
+  nsmall=0
   items=[]
   for l in page.extract_text_lines():
     t=l['text'].strip()
@@ -35,7 +37,6 @@ for pn,page in enumerate(pdf.pages,1):
     items.append((l['top'],'t',l))
   for im in page.images:
     w,h=im['x1']-im['x0'],im['bottom']-im['top']
-    if w<60 or h<60: continue
     items.append((im['top'],'i',im))
   items.sort(key=lambda x:x[0])
   for top,k,o in items:
@@ -62,13 +63,19 @@ for pn,page in enumerate(pdf.pages,1):
       else: para.append(t)
     else:
       if not started: continue
-      fp(); ft(); nimg+=1; name=f"p{pn:03d}-{nimg:03d}.jpg"
+      fp(); ft(); total_images+=1
+      if o['x1']-o['x0']<60 or o['bottom']-o['top']<60:
+        nsmall+=1; name=f"p{pn:03d}-small-{nsmall:03d}.jpg"
+      else:
+        nimg+=1; name=f"p{pn:03d}-{nimg:03d}.jpg"
       bb=(max(0,o['x0']),max(0,o['top']),min(page.width,o['x1']),min(page.height,o['bottom']))
       path=f"{crop_dir}/{name}"
-      if not os.path.exists(path): page.crop(bb).to_image(resolution=150).original.convert('RGB').save(path,quality=85)
+      if not os.path.exists(path) and name not in urlmap: page.crop(bb).to_image(resolution=150).original.convert('RGB').save(path,quality=85)
       u=urlmap.get(name)
       if u: out.append(f'<figure><img src="{u}" alt="" loading="lazy" style="max-width:100%;height:auto"/></figure>')
+      else: missing_images.append(name)
 fp(); ft()
+if missing_images: raise ValueError(f'Upload these pictures before rebuilding; refusing to drop them: {missing_images}')
 os.makedirs("public/chat-guides",exist_ok=True)
-open(f"public/chat-guides/{slug}.html","w").write("\n".join(out)+"\n")
-print(slug,len(out),"blocks",nimg,"pictures",len(urlmap),"mapped")
+open(f"public/chat-guides/{slug}.html","w").write(repair_layout("\n".join(out)+"\n", slug))
+print(slug,len(out),"blocks",total_images,"pictures",len(urlmap),"mapped")

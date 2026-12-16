@@ -372,6 +372,38 @@
   {
    "group": "Solo Travellers",
    "advice": "Inability to perform certain self-first aid (e.g., PIB on arm). PLB is mandatory."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Infants can become hypothermic rapidly after injury; keep them warm and dry while avoiding overheating. Arrange urgent medical advice and have a low threshold for evacuation, especially after a head injury or if feeding or responsiveness changes."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess the young person's capacity to consent and offer private discussion where practical, while involving a parent or carer as appropriate. Consider safeguarding concerns if the injury history suggests violence or abuse."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Arrange urgent assessment after abdominal trauma or if there is vaginal bleeding, abdominal pain or reduced fetal movements. If late in pregnancy and feeling faint while lying flat, position the person on their left side if injuries permit."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Ask about preferred communication, support people and cultural needs, and involve an Aboriginal health worker or local Aboriginal Community Controlled Health Service where available. Discuss evacuation plans respectfully, including the possible impact of leaving Country and family."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter by phone when available, rather than relying on children or family members, to explain first aid and evacuation. Do not delay emergency care while arranging an interpreter."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Call 000 when a connection is available and provide the location, access route and hazards; use a personal locator beacon or satellite emergency service if there is no phone coverage and urgent rescue is needed. Seek remote clinical advice about stabilisation and arrange retrieval early when deterioration or prolonged travel is likely."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask the person how they communicate and what assistance they need, including mobility aids, support people and equipment. Plan evacuation around their usual supports and check for injuries or pain that may be difficult for them to communicate."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person's affirmed name and pronouns, ask whom they want involved, and protect privacy during assessment and evacuation. Avoid assumptions about partners, anatomy or medical treatment that could discourage disclosure or care."
   }
  ],
  "patientEducation": [
@@ -619,6 +651,384 @@
    "topic": "Performance Enhancing Drugs",
    "ask": "\"Are you taking any supplements or steroids to help with your endurance or strength for this trip?\" - Identifies cardiovascular risk.",
    "why": "Anabolic steroids or stimulants increase the risk of heat stroke and sudden cardiac events during strenuous activity."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Location and access",
+    "q": "Where are you, what are your coordinates or nearest landmark, and is there phone, satellite or radio coverage?",
+    "why": "Enables early rescue and clinical contact."
+   },
+   {
+    "area": "Mechanism",
+    "q": "What happened, when, and was there a fall, crush, vehicle impact, penetrating object or blast?",
+    "why": "Identifies injury patterns and hidden trauma."
+   },
+   {
+    "area": "Course",
+    "q": "What symptoms appeared immediately, and what has improved or worsened since?",
+    "why": "Identifies evolving bleeding, neurological injury or infection."
+   },
+   {
+    "area": "Pain",
+    "q": "Where is the pain, how severe is it, and does movement or passive stretching make it worse?",
+    "why": "Helps localise injury and identify possible compartment syndrome."
+   },
+   {
+    "area": "Bleeding and wounds",
+    "q": "Is bleeding controlled, and was the wound contaminated with soil, water, animal material or a retained object?",
+    "why": "Guides haemorrhage control and wound assessment."
+   },
+   {
+    "area": "Head injury",
+    "q": "Was there a head strike, loss of consciousness, vomiting, worsening headache, confusion or a seizure?",
+    "why": "Identifies possible intracranial injury."
+   },
+   {
+    "area": "Chest and abdomen",
+    "q": "Is there breathlessness, chest or abdominal pain, faintness, or pain at the tip of the shoulder?",
+    "why": "Identifies possible chest injury or internal bleeding."
+   },
+   {
+    "area": "Limb and spine",
+    "q": "Is there deformity, inability to bear weight, neck or back pain, numbness, weakness or a cold limb?",
+    "why": "Identifies fracture, spinal injury or threatened circulation."
+   },
+   {
+    "area": "Exposure",
+    "q": "What heat, cold, wet conditions or altitude have you encountered, and how quickly did you ascend?",
+    "why": "Identifies environmental illness."
+   },
+   {
+    "area": "Bites and stings",
+    "q": "Was there a witnessed or possible bite or sting, where did it occur, and has there been vomiting, weakness or difficulty breathing?",
+    "why": "Identifies envenomation and anaphylaxis."
+   },
+   {
+    "area": "Fluids and food",
+    "q": "What have you drunk and eaten, when did you last pass urine, and have you had vomiting or diarrhoea?",
+    "why": "Assesses fluid loss and ability to rehydrate."
+   },
+   {
+    "area": "Background and treatment",
+    "q": "Do you have diabetes or other illness, take anticoagulants or other medicines, have allergies, or have you already taken pain relief?",
+    "why": "Identifies complications and avoids medication errors."
+   },
+   {
+    "area": "Tetanus",
+    "q": "When was your last tetanus vaccination, and have you completed the primary course?",
+    "why": "Guides wound prophylaxis."
+   },
+   {
+    "area": "Function and evacuation",
+    "q": "Can you walk safely, who is with you, what first-aid supplies are available, and what are the weather and transport conditions?",
+    "why": "Determines safe stabilisation and evacuation options."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Is there uncontrolled bleeding, collapse, breathing difficulty or reduced consciousness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Immediate life threat",
+      "why": "Call 000 or activate satellite SOS or a personal locator beacon; follow dispatcher instructions and begin DRSABCD."
+     }
+    ]
+   },
+   {
+    "q": "Is limb pain severe and increasing, especially with passive movement?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Acute compartment syndrome",
+      "why": "Requires emergency surgical assessment; a pulse does not exclude it."
+     }
+    ]
+   },
+   {
+    "q": "Was a snake bite witnessed or reasonably suspected?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Snake envenomation",
+      "why": "Symptoms may be delayed; immobilise and arrange emergency retrieval even if initially well."
+     }
+    ]
+   },
+   {
+    "q": "After a head strike, is there worsening headache, repeated vomiting, confusion or a new weakness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Intracranial haemorrhage",
+      "why": "A previously alert patient can deteriorate."
+     }
+    ]
+   },
+   {
+    "q": "Is there confusion or ataxia after ascent to high altitude?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "High-altitude cerebral oedema",
+      "why": "Requires urgent descent and emergency support."
+     }
+    ]
+   },
+   {
+    "q": "Does the person have diabetes or take glucose-lowering medicines?",
+    "answers": [
+     {
+      "answer": "Yes, with sweating, confusion or collapse",
+      "pointsTo": "Hypoglycaemia",
+      "why": "Check glucose promptly if available; do not assume confusion is due to injury or heat."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Serial observations and neurological examination",
+    "why": "Detect deterioration during a potentially prolonged wait for retrieval.",
+    "positive": "Falling consciousness, increasing respiratory rate, hypotension or a new focal deficit.",
+    "changes": "Escalate to emergency retrieval and relay trends to the retrieval team."
+   },
+   {
+    "test": "Capillary blood glucose",
+    "why": "Identify a treatable cause of altered consciousness when a meter is available.",
+    "positive": "Glucose below 4 mmol/L.",
+    "changes": "Treat hypoglycaemia immediately and recheck glucose and consciousness."
+   },
+   {
+    "test": "Limb neurovascular examination",
+    "why": "Detect threatened perfusion or nerve injury before and after splinting.",
+    "positive": "New pallor or coolness, absent distal pulse, weakness or sensory loss.",
+    "changes": "Arrange emergency retrieval and report the change; do not delay for imaging."
+   },
+   {
+    "test": "X-ray of the injured limb at a facility",
+    "why": "Confirm fracture or dislocation and guide definitive treatment.",
+    "positive": "Cortical break or loss of normal joint alignment.",
+    "changes": "Direct orthopaedic treatment; immobilise while awaiting assessment."
+   },
+   {
+    "test": "CT brain at hospital",
+    "why": "Assess suspected significant traumatic intracranial injury.",
+    "positive": "Acute intracranial blood or mass effect.",
+    "changes": "Urgent emergency and neurosurgical management."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Ankle sprain",
+    "features": "Twisting injury with swelling and ligament tenderness.",
+    "discriminator": "Focal lateral ligament tenderness after inversion, without focal bony tenderness.",
+    "tests": "Clinical assessment; ankle X-ray if indicated by examination and Ottawa ankle rules.",
+    "expected": "Ligament tenderness; X-ray, if obtained, shows no fracture.",
+    "management": "Support with a bandage or brace, protect from further injury and use paracetamol if needed.",
+    "disposition": "If able to walk safely and symptoms are mild, arrange GP review within 2–3 days; seek urgent assessment if unable to bear weight or deformity develops."
+   },
+   {
+    "tier": "common",
+    "condition": "Simple laceration",
+    "features": "Localised skin break and bleeding after a cut.",
+    "discriminator": "Superficial wound without loss of sensation or tendon function.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A visible superficial wound with intact distal function.",
+    "management": "Apply direct pressure, irrigate with clean potable water, cover with a clean dressing and assess tetanus protection.",
+    "disposition": "Arrange same-day assessment if closure may be needed; otherwise GP or nurse review within 2–3 days, sooner for spreading redness or fever."
+   },
+   {
+    "tier": "common",
+    "condition": "Heat exhaustion",
+    "features": "Heavy sweating, weakness, nausea and thirst after heat exposure.",
+    "discriminator": "Alert mental state with improvement after rest, cooling and fluids.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Heat exposure with preserved consciousness and no persistent neurological impairment.",
+    "management": "Move to shade, remove excess clothing, cool with water and fanning, and give oral fluids if fully alert and able to swallow.",
+    "disposition": "Seek urgent medical advice if not improving promptly; altered consciousness or collapse requires 000 and emergency cooling."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Closed non-displaced fracture",
+    "features": "Focal bony pain, tenderness and swelling after trauma.",
+    "discriminator": "Point tenderness over bone, sometimes without visible deformity.",
+    "tests": "Limb X-ray at a facility.",
+    "expected": "A fracture line without significant displacement.",
+    "management": "Splint in the position found, check distal circulation and sensation before and after splinting, and give paracetamol if appropriate.",
+    "disposition": "Arrange assessment and imaging as soon as practicable, preferably the same day; emergency retrieval for a cold, pulseless or increasingly numb limb."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Shoulder dislocation",
+    "features": "Severe shoulder pain and inability to move the arm after trauma.",
+    "discriminator": "Flattened shoulder contour with the arm held away from the body.",
+    "tests": "Shoulder X-ray at a facility.",
+    "expected": "Loss of normal alignment of the humeral head with the glenoid.",
+    "management": "Support the arm in its position of comfort, check distal circulation and sensation, and provide analgesia. Do not force a reduction in the field.",
+    "disposition": "Urgent same-day ED assessment; emergency retrieval if distal circulation or neurological function is impaired."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Snake envenomation",
+    "features": "Known or suspected snake bite, sometimes followed by vomiting, weakness or bleeding.",
+    "discriminator": "A bite may leave little visible evidence and early absence of symptoms does not exclude envenomation.",
+    "tests": "Hospital serial coagulation studies and other tests guided by the treating team.",
+    "expected": "Envenomation may cause abnormal clotting results or other syndrome-specific abnormalities.",
+    "management": "Keep the person still; apply a pressure immobilisation bandage to a bitten limb and splint it. Do not wash the bite or remove the bandage before hospital assessment.",
+    "disposition": "Call 000 or activate satellite SOS or a personal locator beacon immediately; urgent ambulance or aeromedical retrieval even if initially well."
+   },
+   {
+    "tier": "rare",
+    "condition": "High-altitude cerebral oedema",
+    "features": "New ataxia or altered consciousness after ascent to high altitude.",
+    "discriminator": "Difficulty walking in a straight line or progressive confusion in the altitude exposure setting.",
+    "tests": "Clinical diagnosis – no routine investigations required before descent.",
+    "expected": "Ataxia or altered mental state after ascent.",
+    "management": "Stop ascent, arrange immediate assisted descent and give supplemental oxygen if available; seek remote medical advice.",
+    "disposition": "Emergency evacuation and hospital assessment; do not leave the person to descend alone."
+   },
+   {
+    "tier": "rare",
+    "condition": "Necrotising fasciitis",
+    "features": "Rapidly progressive wound pain and swelling with systemic illness.",
+    "discriminator": "Pain out of proportion to early skin findings, sometimes followed by blistering or skin discoloration.",
+    "tests": "Urgent surgical assessment and exploration.",
+    "expected": "Necrotic tissue and poorly viable fascia at exploration.",
+    "management": "Arrange emergency retrieval for surgical debridement and hospital-directed intravenous antibiotics; do not delay for imaging.",
+    "disposition": "Immediate ED and surgical assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Traumatic intracranial haemorrhage",
+    "features": "Head trauma followed by worsening headache, vomiting, confusion or reduced consciousness.",
+    "discriminator": "Deterioration or a focal neurological deficit after a head strike, including after an initially lucid period.",
+    "tests": "Urgent CT brain at hospital.",
+    "expected": "Acute intracranial blood, sometimes with mass effect.",
+    "management": "Maintain airway and oxygenation, monitor consciousness and arrange emergency retrieval.",
+    "disposition": "Immediate ED assessment; neurosurgical input as directed by the receiving hospital."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Splenic injury with internal bleeding",
+    "features": "Left upper abdominal pain or faintness after blunt abdominal trauma.",
+    "discriminator": "Left shoulder-tip pain or signs of shock after an abdominal impact.",
+    "tests": "Hospital trauma assessment, ultrasound or CT as appropriate to stability.",
+    "expected": "Free intraperitoneal fluid or splenic injury.",
+    "management": "Call for emergency retrieval, minimise movement, prevent heat loss and monitor circulation; do not give food or drink.",
+    "disposition": "Immediate ED and trauma surgical assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute compartment syndrome",
+    "features": "Increasing severe pain and swelling after limb injury.",
+    "discriminator": "Pain out of proportion and pain on passive stretch; distal pulses can remain present.",
+    "tests": "Urgent clinical surgical assessment; compartment pressure measurement if the diagnosis is uncertain.",
+    "expected": "Tense compartment with severe pain on passive stretch; pressure may be elevated.",
+    "management": "Remove constricting jewellery or dressings, keep the limb supported and arrange immediate retrieval; definitive treatment is urgent surgical decompression.",
+    "disposition": "Immediate ED and orthopaedic surgical assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypoglycaemia",
+    "features": "Sweating, tremor, confusion or collapse, particularly in a person using insulin or a sulfonylurea.",
+    "discriminator": "Low capillary glucose with improvement after glucose treatment.",
+    "tests": "Capillary blood glucose.",
+    "expected": "Glucose below 4 mmol/L.",
+    "management": "If fully alert and able to swallow, give fast-acting oral glucose and recheck glucose after 15 minutes. Do not give oral intake if consciousness is impaired; seek emergency assistance.",
+    "disposition": "Call 000 for impaired consciousness, seizure or failure to improve; arrange prompt medical review after recovery, especially if a sulfonylurea was involved."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "Adults: 500 mg to 1 g; maximum 4 g in 24 hours",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term; seek review if pain persists or worsens.",
+    "adverse": "Liver injury with overdose.",
+    "contraindications": "Hypersensitivity; seek advice before use with significant liver disease or low body weight.",
+    "monitoring": "Record all doses and check other products for paracetamol.",
+    "source": "Australian Medicines Handbook: paracetamol"
+   },
+   {
+    "drug": "Adrenaline",
+    "dose": "Adult: 0.5 mg of 1 mg/mL solution for anaphylaxis",
+    "route": "Intramuscular, mid-outer thigh",
+    "frequency": "Repeat after 5 minutes if anaphylaxis persists.",
+    "duration": "Emergency treatment while awaiting ambulance care.",
+    "adverse": "Tremor, palpitations and anxiety.",
+    "contraindications": "No absolute contraindication in life-threatening anaphylaxis.",
+    "monitoring": "Breathing, consciousness and circulation; recurrence can occur.",
+    "source": "Australasian Society of Clinical Immunology and Allergy: acute management of anaphylaxis"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 or activate satellite SOS or a personal locator beacon for severe bleeding, breathing difficulty, collapse, reduced consciousness or rapidly worsening symptoms.",
+    "Emergency retrieval is needed for suspected snake bite, a cold or pulseless limb, severe progressive limb pain, or suspected major head, chest, abdominal or spinal injury.",
+    "Confusion or collapse in the heat may indicate heatstroke: start rapid cooling and arrange emergency retrieval.",
+    "Severe cold exposure with confusion, reduced consciousness or loss of shivering requires emergency retrieval and gentle handling.",
+    "After a bite or sting, breathing difficulty, throat swelling or collapse may be anaphylaxis: give intramuscular adrenaline and call 000."
+   ],
+   "amber": [
+    "Seek urgent advice for inability to bear weight, suspected dislocation, increasing wound redness, fever, persistent vomiting or symptoms not improving with initial care.",
+    "Seek advice about significant sunburn, friction blisters, gastroenteritis, spider bites or marine stings if symptoms are worsening, function is impaired or evacuation is difficult.",
+    "Recheck and document consciousness, breathing, circulation and the injured limb while awaiting help."
+   ],
+   "green": [
+    "For a minor stable injury, protect the area, keep wounds clean and covered, and arrange a safe return with a review plan.",
+    "Avoid walking out alone if mobility is impaired or conditions make self-evacuation unsafe."
+   ]
+  },
+  "pearls": [
+   "Call 000 when connected; if urgent rescue is needed without phone coverage, use satellite SOS or a personal locator beacon. Give coordinates, hazards and access details.",
+   "Evacuation time targets are not guaranteed; the retrieval service determines urgency and transport according to clinical state, terrain and weather.",
+   "Protect the cervical spine when indicated, but avoid forcing movement or delaying airway care.",
+   "Do not rely on tracheal deviation to recognise a serious chest injury or on a normal pulse to exclude compartment syndrome.",
+   "Water needs vary with exertion and environment; avoid prescribing a fixed hourly intake for every traveller.",
+   "Tetanus prophylaxis depends on wound type and vaccination history, not travel alone.",
+   "In children, use weight-based medicine doses and seek urgent clinical advice; adult doses above do not apply."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Dehydration and heat exhaustion, Minor gastroenteritis",
+   "clue": "Assess hydration early; lethargy, reduced urine output or inability to drink warrants urgent evacuation.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Traumatic brain injury (epidural/subdural), Dehydration and heat exhaustion",
+   "clue": "After a head injury, check for anticoagulant use and neurological change; arrange urgent assessment and consider CT.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "High-altitude traveller",
+   "ddx": "High altitude pulmonary/cerebral oedema (HAPE/HACE)",
+   "clue": "Breathlessness at rest or new ataxia at altitude requires immediate descent and oxygen if available.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Marine activity",
+   "ddx": "Envenomation (spider, snake, jellyfish)",
+   "clue": "A sting followed by severe pain, breathing difficulty or collapse requires emergency assistance.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Farming or contaminated-wound exposure",
+   "ddx": "Infected wounds (cellulitis), Necrotising fasciitis from contaminated wound",
+   "clue": "Rapidly spreading infection, systemic illness or pain out of proportion requires urgent evacuation and surgical assessment.",
+   "kind": "age-sex"
   }
  ]
 }

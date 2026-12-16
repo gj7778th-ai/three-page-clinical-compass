@@ -533,6 +533,26 @@
   {
    "group": "Aboriginal and Torres Strait Islander peoples",
    "advice": "Use culturally safe communication, check for transport or access barriers, and ensure certificates and plans align with local ACCHO or specialist care pathways."
+  },
+  {
+   "group": "Children",
+   "advice": "Assess the child's illness and functional impact, and involve a parent or guardian while considering the child's views and safeguarding needs. Provide the school only with the information needed to support the absence or adjustment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess the young person's capacity to consent and explain confidentiality and its safeguarding limits. Discuss what can be shared with parents or the school before issuing a certificate."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter rather than relying on family members, and explain what the certificate does and does not disclose. Check the institution's requirements and clarify the dates and functional impact in plain language."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider telehealth where appropriate and document the date and mode of assessment. If the illness occurred before review, distinguish the patient's reported history from your clinical findings rather than backdating the certificate."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask which name should appear on the certificate and whether it needs to match the institution's enrolment record. Avoid disclosing gender identity, sexuality or related care without consent, as this could inadvertently out the patient."
   }
  ],
  "patientEducation": [
@@ -699,5 +719,173 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify",
+    "ask": "What consideration or adjustment are you requesting, and what evidence does the institution require?"
+   },
+   {
+    "step": "Establish scope",
+    "ask": "Which dates, assessments and study activities are affected, and what can be supported by the available information?"
+   },
+   {
+    "step": "Agree on disclosure",
+    "ask": "What information are you comfortable sharing, and who should receive it?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "Are you seeking an extension, a deferred assessment, absence documentation or another adjustment?",
+    "why": "Identifies the purpose of the document."
+   },
+   {
+    "area": "Institution",
+    "q": "Which school or university is involved, and is there a specific form or policy?",
+    "why": "Clarifies the required format and evidence."
+   },
+   {
+    "area": "Dates",
+    "q": "What are the assessment dates, affected dates and submission deadline?",
+    "why": "Defines the period and urgency."
+   },
+   {
+    "area": "Course",
+    "q": "When did the circumstances affecting study begin, and are they ongoing or resolved?",
+    "why": "Clarifies the requested timeframe."
+   },
+   {
+    "area": "Impact",
+    "q": "Which activities were affected, such as attending, travelling, concentrating, writing or completing a placement?",
+    "why": "Supports a relevant functional description."
+   },
+   {
+    "area": "Extent",
+    "q": "What could you still do, and what could you not reasonably complete during the affected period?",
+    "why": "Avoids overstating incapacity."
+   },
+   {
+    "area": "Context",
+    "q": "Is the request related to a health issue, treatment, caring responsibilities, bereavement or another circumstance?",
+    "why": "Helps identify the appropriate type of evidence."
+   },
+   {
+    "area": "Previous care",
+    "q": "Who, if anyone, supported you at the time, and are there existing records or letters you want considered?",
+    "why": "Identifies available supporting information."
+   },
+   {
+    "area": "Retrospective request",
+    "q": "If the affected period has passed, what information is available from that time?",
+    "why": "Helps distinguish reported history from contemporaneous information."
+   },
+   {
+    "area": "Alternatives",
+    "q": "Has the institution said whether an attendance note, statutory declaration or other evidence would be accepted?",
+    "why": "May identify a more suitable option."
+   },
+   {
+    "area": "Ongoing needs",
+    "q": "Is this a one-off request, or would ongoing access arrangements help with recurring barriers?",
+    "why": "Distinguishes short-term consideration from ongoing support."
+   },
+   {
+    "area": "Privacy",
+    "q": "What details are you willing to disclose, and does the institution actually require a diagnosis?",
+    "why": "Limits unnecessary disclosure."
+   },
+   {
+    "area": "Communication",
+    "q": "What name should appear on the document, and would an interpreter or help navigating the process be useful?",
+    "why": "Supports accurate and accessible communication."
+   },
+   {
+    "area": "Recipient",
+    "q": "Who should receive the document, and would you prefer to submit it yourself?",
+    "why": "Agrees on a safe delivery method."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Evidence requested after the event",
+    "need": "An accurate account of what is known and when.",
+    "solution": "Use the actual issue date; distinguish the student's report from information independently supported. Do not imply an earlier consultation occurred."
+   },
+   {
+    "issue": "Certificate cannot be supported",
+    "need": "A defensible alternative.",
+    "solution": "Explain the limitation and discuss whether an attendance note, statutory declaration or existing document is acceptable under the institution's policy."
+   },
+   {
+    "issue": "Repeated or ongoing barriers",
+    "need": "Sustainable study adjustments.",
+    "solution": "With the student's agreement, consider a functional support letter and referral to the institution's disability or access service."
+   },
+   {
+    "issue": "Sensitive information",
+    "need": "Control over disclosure.",
+    "solution": "Agree on the recipient and include only information needed for the request; avoid diagnosis details unless necessary and consented to."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Accuracy",
+    "detail": "Provide honest, not misleading documentation within the limits of available knowledge; do not guarantee the institution's decision.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Confidentiality",
+    "detail": "Discuss consent and disclosure before sharing information; consider the young person's capacity and applicable confidentiality limits.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Privacy",
+    "detail": "Handle personal information in accordance with applicable privacy obligations and use a secure delivery method.",
+    "source": "Office of the Australian Information Commissioner, Australian Privacy Principles"
+   }
+  ],
+  "sampleWording": [
+   "I consulted [name] on [actual consultation date]. In my opinion, their health affected their ability to [relevant activity] during [supported period].",
+   "On [consultation date], [name] reported that their ability to [activity] was affected during [past period]. This statement records their report and does not imply an earlier consultation."
+  ],
+  "documents": [
+   "Institution's special consideration form and policy",
+   "Assessment timetable and submission deadline",
+   "Relevant existing letters or records, if the student wishes to provide them",
+   "Attendance note or statutory declaration, if accepted by the institution"
+  ],
+  "actions": [
+   {
+    "action": "Check the evidence requirements and deadline with the institution.",
+    "who": "Student or nominated support person",
+    "when": "Before submission"
+   },
+   {
+    "action": "Document the request, relevant functional impact, evidence available and agreed disclosure.",
+    "who": "GP",
+    "when": "During the consultation"
+   },
+   {
+    "action": "Issue a truthful document if supportable, or explain its limits and discuss alternatives.",
+    "who": "GP",
+    "when": "After review of available information"
+   },
+   {
+    "action": "Contact the disability or access service about ongoing adjustments if wanted.",
+    "who": "Student, with GP support and consent",
+    "when": "When ongoing needs are identified"
+   }
+  ],
+  "switchToClinical": [
+   "If a current health concern or immediate safety issue emerges, pause the administrative discussion and arrange an appropriate clinical assessment.",
+   "If there is immediate danger, call 000."
+  ]
  }
 }

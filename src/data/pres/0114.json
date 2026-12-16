@@ -334,6 +334,30 @@
   {
    "group": "Prior Colonoscopy",
    "advice": "If a high-quality colonoscopy was done <2 years ago, NBCSP iFOBT can be deferred."
+  },
+  {
+   "group": "Children",
+   "advice": "Routine bowel cancer screening is not recommended for children. A strong family history or suspected hereditary syndrome warrants referral to a familial cancer service for age-appropriate advice."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "An iFOBT can be used during pregnancy or breastfeeding, although non-urgent colonoscopy is generally deferred until after pregnancy. Assess bowel symptoms separately rather than relying on a screening test."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and translated screening information. Explain how to complete and return the kit, and how an abnormal result will be followed up."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Discuss kit delivery and prompt sample return according to the instructions. Plan early for colonoscopy access, travel and accommodation if the result is positive."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and reasonable assistance with sample collection if needed, while supporting the person's consent and privacy. Check that follow-up colonoscopy services can meet their access and support needs."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Offer screening according to age and risk regardless of gender identity or sexual orientation. Use inclusive language and discuss any privacy or previous healthcare concerns that may affect participation or follow-up."
   }
  ],
  "patientEducation": [
@@ -429,9 +453,14 @@
    {
     "sign": "Conjunctival pallor",
     "suggests": "Iron deficiency anaemia",
-    "sn": "Sn 5-12%",
-    "sp": "Sp 97%",
-    "lr": "LR+ 4.0"
+    "lr": "LR+ 4.49; LR− 0.61",
+    "legacyAccuracy": {
+     "sn": "Sn 5-12%",
+     "sp": "Sp 97%",
+     "lr": "LR+ 4.0"
+    },
+    "source": "https://pubmed.ncbi.nlm.nih.gov/9051559/",
+    "context": "Severe anaemia, Hb ≤90 g/L, adult inpatients (Sheth, 1997)"
    }
   ],
   "ecg": [],
@@ -646,6 +675,351 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Age-related screening need; medication adverse effects; incidental benign result; polypharmacy; frailty-related causes · Less common: Unrecognised chronic disease; false-positive screening; clinically significant drug interaction; atypical infection; multimorbidity",
    "clue": "Must not miss: Occult malignancy; critical laboratory abnormality; urgent incidental imaging finding; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Child or adolescent with a family history of polyposis",
+   "ddx": "FAP",
+   "clue": "Refer for genetic assessment and age-appropriate surveillance; routine population screening does not apply.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult aged 45–49",
+   "ddx": "Large adenomatous polyps, Colorectal Adenocarcinoma",
+   "clue": "If asymptomatic and at average risk, request an Australian National Bowel Cancer Screening Program stool test; repeat every two years.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult aged 50–74",
+   "ddx": "Large adenomatous polyps, Colorectal Adenocarcinoma",
+   "clue": "If asymptomatic and at average risk, use the program’s mailed stool test every two years.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult aged 75+",
+   "ddx": "Large adenomatous polyps, Colorectal Adenocarcinoma",
+   "clue": "Screening is not routinely provided through the national program; discuss potential benefit, harms, health status and preferences.",
+   "kind": "age-sex"
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Reason for consultation",
+    "q": "What prompted your screening question, and what are you most concerned about?",
+    "why": "Identifies the patient's goals and whether symptoms or family history prompted the request."
+   },
+   {
+    "area": "Age and eligibility",
+    "q": "How old are you, and have you received or requested a bowel screening kit?",
+    "why": "Establishes eligibility and whether a kit needs to be requested."
+   },
+   {
+    "area": "Bleeding",
+    "q": "Have you seen blood on the paper, coating or mixed with stool, or noticed black, tarry stools? When did it start and how much is there?",
+    "why": "Characterises bleeding and identifies potentially urgent blood loss."
+   },
+   {
+    "area": "Bowel habit",
+    "q": "Has your usual bowel pattern changed, including stool frequency, consistency, urgency or incomplete emptying? For how long?",
+    "why": "A persistent new change needs diagnostic assessment rather than screening alone."
+   },
+   {
+    "area": "Pain and obstruction",
+    "q": "Do you have abdominal or anal pain? Is it related to eating or defecation? Any distension, vomiting or inability to pass wind?",
+    "why": "Distinguishes local symptoms from possible obstruction."
+   },
+   {
+    "area": "Systemic symptoms",
+    "q": "Have you lost weight without trying, developed unusual tiredness or breathlessness, or been told you have anaemia?",
+    "why": "Identifies possible occult blood loss or malignancy."
+   },
+   {
+    "area": "Severity and impact",
+    "q": "Are symptoms disrupting sleep, eating, work or daily activities, and are they getting worse?",
+    "why": "Helps assess severity and urgency."
+   },
+   {
+    "area": "Family history",
+    "q": "Which blood relatives had bowel cancer or advanced polyps, how old were they at diagnosis, and were they on the same side of the family?",
+    "why": "The relationship, age and pattern determine familial risk."
+   },
+   {
+    "area": "Hereditary cancer",
+    "q": "Has anyone in your family had Lynch syndrome, familial adenomatous polyposis, multiple bowel polyps, endometrial cancer or several primary cancers?",
+    "why": "Identifies patterns needing familial cancer assessment."
+   },
+   {
+    "area": "Personal history",
+    "q": "Have you had bowel cancer, polyps, ulcerative colitis or Crohn's disease affecting the colon?",
+    "why": "These can require individualised surveillance."
+   },
+   {
+    "area": "Previous colonoscopy",
+    "q": "When was your last colonoscopy, was it complete, what did the pathology show, and when was the next one recommended?",
+    "why": "The report and pathology determine surveillance timing."
+   },
+   {
+    "area": "Previous stool testing",
+    "q": "When was your last stool screening test, what was the result, and did you have a colonoscopy if it was positive?",
+    "why": "Identifies overdue screening or incomplete follow-up."
+   },
+   {
+    "area": "Exposures and medicines",
+    "q": "Do you smoke or drink alcohol, and do you take aspirin, anticoagulants, anti-inflammatories or iron?",
+    "why": "Identifies modifiable risks and medicines relevant to bleeding or stool appearance."
+   },
+   {
+    "area": "Access and preferences",
+    "q": "What might make collecting or returning a kit, or attending colonoscopy, difficult? Would an interpreter or other support help?",
+    "why": "Supports informed choice and practical follow-up."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Are you well, aged 45–74 and without a personal or family history requiring surveillance?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Average-risk population screening",
+      "why": "Offer biennial iFOBT; people aged 45–49 request their first kit, while eligible people aged 50–74 are generally mailed kits."
+     }
+    ]
+   },
+   {
+    "q": "Have you noticed rectal bleeding, a persistent bowel change, weight loss or symptoms of anaemia?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Diagnostic assessment",
+      "why": "Do not rely on a screening iFOBT or a previous negative result to assess symptoms."
+     }
+    ]
+   },
+   {
+    "q": "Was a previous iFOBT positive, and was colonoscopy completed?",
+    "answers": [
+     {
+      "answer": "Positive without completed colonoscopy",
+      "pointsTo": "Prompt colonoscopy referral and tracked follow-up",
+      "why": "Repeating iFOBT does not negate a positive result."
+     }
+    ]
+   },
+   {
+    "q": "Do close relatives have bowel cancer, advanced polyps or a hereditary cancer syndrome?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Formal familial risk assessment",
+      "why": "Number, relationship, age at diagnosis and lineage guide screening and genetic referral."
+     }
+    ]
+   },
+   {
+    "q": "Have you had polyps, colorectal cancer or colonic inflammatory bowel disease?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Individualised colonoscopic surveillance",
+      "why": "Obtain previous endoscopy and pathology reports rather than automatically using the population pathway."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "iFOBT",
+    "why": "Population screening in eligible asymptomatic people at average risk.",
+    "positive": "Human haemoglobin detected in stool.",
+    "changes": "Refer for colonoscopy and track completion; do not repeat iFOBT to dismiss the result."
+   },
+   {
+    "test": "Colonoscopy with biopsy or polypectomy",
+    "why": "Investigates a positive iFOBT or concerning symptoms and establishes polyp pathology.",
+    "positive": "A lesion or polyp is identified; histology may show adenoma or carcinoma.",
+    "changes": "Histology and procedure quality guide treatment and surveillance."
+   },
+   {
+    "test": "Full blood count and ferritin",
+    "why": "Assess suspected anaemia or occult blood loss.",
+    "positive": "Low haemoglobin with low ferritin supports iron deficiency anaemia; MCV may be low.",
+    "changes": "Treat iron deficiency and investigate its cause; normal results do not exclude colorectal cancer."
+   },
+   {
+    "test": "CT colonography",
+    "why": "Consider when colonoscopy is incomplete or unsuitable, with specialist advice.",
+    "positive": "A colonic mass or polyp is visualised.",
+    "changes": "A suspicious finding generally requires endoscopic or specialist assessment for tissue diagnosis."
+   },
+   {
+    "test": "Familial cancer assessment and targeted genetic testing",
+    "why": "Assess a suggestive hereditary cancer or polyposis pattern.",
+    "positive": "A pathogenic variant consistent with a hereditary syndrome is identified.",
+    "changes": "Guides individualised surveillance and testing of relatives."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Haemorrhoids",
+    "features": "Bright red blood on paper or dripping after defecation; possible prolapse.",
+    "discriminator": "Typically painless bleeding with an internal haemorrhoid.",
+    "tests": "Anorectal examination, including proctoscopy where appropriate.",
+    "expected": "Visible haemorrhoidal cushions or prolapse.",
+    "management": "Optimise fibre and fluids and avoid straining.",
+    "disposition": "GP review if bleeding persists; investigate according to age, symptoms and risk rather than attributing all bleeding to haemorrhoids."
+   },
+   {
+    "tier": "common",
+    "condition": "Anal fissure",
+    "features": "Sharp anal pain during and after defecation with small-volume bright red bleeding.",
+    "discriminator": "Pain provoked by stool passage with a visible anal tear.",
+    "tests": "Gentle perianal inspection.",
+    "expected": "A visible anal canal tear, commonly posterior.",
+    "management": "Keep stools soft, avoid straining and use warm baths; consider topical treatment if persistent.",
+    "disposition": "GP review in 2–4 weeks; refer if persistent, atypical or recurrent."
+   },
+   {
+    "tier": "common",
+    "condition": "Irritable bowel syndrome",
+    "features": "Recurrent abdominal pain associated with defecation and a change in stool frequency or form.",
+    "discriminator": "Longstanding symptom pattern without progressive or alarm features.",
+    "tests": "Clinical diagnosis supported by targeted tests when indicated.",
+    "expected": "No structural abnormality identified on appropriate assessment.",
+    "management": "Discuss triggers, regular meals and symptom-directed dietary measures.",
+    "disposition": "GP review in 4–6 weeks; reassess promptly if alarm features develop."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Colorectal adenomatous polyp",
+    "features": "Often asymptomatic; may be detected after a positive screening test.",
+    "discriminator": "Adenomatous histology identifies a precursor lesion.",
+    "tests": "Colonoscopy with polypectomy and histology.",
+    "expected": "Adenoma with dysplasia on histology.",
+    "management": "Endoscopic removal when feasible; determine surveillance from size, number, histology and examination quality.",
+    "disposition": "GP reviews the report and records the endoscopist's recommended recall interval."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Inflammatory bowel disease",
+    "features": "Persistent diarrhoea, urgency, blood or mucus; symptoms may occur overnight.",
+    "discriminator": "Chronic colonic inflammation confirmed on biopsy.",
+    "tests": "Faecal calprotectin and colonoscopy with biopsy.",
+    "expected": "Elevated calprotectin and inflammatory mucosal and histological changes.",
+    "management": "Arrange gastroenterology-directed treatment and colitis surveillance.",
+    "disposition": "Prompt gastroenterology referral; ED for severe bleeding, systemic illness or severe abdominal pain."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Colonic angiodysplasia",
+    "features": "Intermittent painless bleeding or iron deficiency, particularly in older adults.",
+    "discriminator": "Characteristic vascular lesions on colonoscopy.",
+    "tests": "Colonoscopy.",
+    "expected": "Flat red vascular ectasias in the colonic mucosa.",
+    "management": "Treat iron deficiency and consider endoscopic therapy for a bleeding lesion.",
+    "disposition": "Gastroenterology referral; ED for heavy bleeding or instability."
+   },
+   {
+    "tier": "rare",
+    "condition": "Familial adenomatous polyposis",
+    "features": "Numerous colorectal adenomas, often developing from adolescence; family history may be present.",
+    "discriminator": "A polyposis phenotype or pathogenic APC variant.",
+    "tests": "Endoscopy and familial cancer assessment with genetic testing.",
+    "expected": "Numerous colorectal adenomas or a pathogenic APC variant.",
+    "management": "Specialist-directed surveillance and consideration of prophylactic colorectal surgery.",
+    "disposition": "Refer promptly to a familial cancer service and gastroenterology."
+   },
+   {
+    "tier": "rare",
+    "condition": "Gastrointestinal stromal tumour",
+    "features": "May present with occult bleeding, anaemia or abdominal mass.",
+    "discriminator": "A gastrointestinal wall mass with characteristic biopsy findings.",
+    "tests": "CT and specialist-directed tissue biopsy.",
+    "expected": "Gastrointestinal wall mass with compatible tumour histology and immunohistochemistry.",
+    "management": "Specialist staging and tumour-directed treatment.",
+    "disposition": "Urgent specialist referral for a suspicious mass."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Colorectal adenocarcinoma",
+    "features": "Rectal bleeding, persistent bowel change, unexplained iron deficiency, weight loss or a mass; may be asymptomatic.",
+    "discriminator": "Malignant colorectal lesion confirmed by biopsy.",
+    "tests": "Colonoscopy with biopsy.",
+    "expected": "Mass or suspicious lesion with adenocarcinoma on histology.",
+    "management": "Arrange staging and multidisciplinary cancer treatment after diagnosis.",
+    "disposition": "Urgent diagnostic referral; ED for obstruction, peritonitis or major bleeding."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Lynch syndrome",
+    "features": "Personal or family history of early colorectal, endometrial or other Lynch-associated cancers.",
+    "discriminator": "A pathogenic germline variant in a Lynch-associated gene.",
+    "tests": "Familial cancer assessment and genetic testing; tumour mismatch repair testing when appropriate.",
+    "expected": "Pathogenic germline variant or tumour evidence of mismatch repair deficiency.",
+    "management": "Offer syndrome-specific surveillance and cascade testing through a familial cancer service.",
+    "disposition": "Prompt familial cancer service referral."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Ischaemic colitis",
+    "features": "Sudden abdominal pain followed by bloody diarrhoea, often in an older person.",
+    "discriminator": "Acute pain preceding rectal bleeding.",
+    "tests": "CT abdomen and specialist-directed colonoscopy when appropriate.",
+    "expected": "Segmental colonic wall thickening or mucosal changes consistent with ischaemia.",
+    "management": "Hospital assessment, resuscitation and treatment according to severity.",
+    "disposition": "Same-day ED assessment; call 000 if unstable or severely unwell."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Iron deficiency anaemia",
+    "features": "Fatigue, pallor or exertional breathlessness without visible gastrointestinal bleeding.",
+    "discriminator": "Low haemoglobin with iron deficiency on iron studies.",
+    "tests": "Full blood count and ferritin.",
+    "expected": "Low haemoglobin and ferritin, sometimes with low MCV.",
+    "management": "Replace iron and investigate the cause; do not let iron treatment delay investigation.",
+    "disposition": "Prompt GP review and diagnostic referral according to age, sex and clinical context; ED if unstable or severely symptomatic."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "ferrous sulfate",
+    "dose": "325 mg dried ferrous sulfate, containing 105 mg elemental iron",
+    "route": "oral",
+    "frequency": "daily or on alternate days",
+    "duration": "Individualise to haemoglobin response and iron-store replenishment",
+    "adverse": "Nausea, constipation and dark stools",
+    "contraindications": "Iron overload or non-iron-deficiency anaemia",
+    "monitoring": "Recheck full blood count and iron stores; investigate the cause of deficiency.",
+    "source": "Confirm formulation and elemental iron content in the Australian Medicines Handbook or product information."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe weakness or shock with heavy rectal bleeding.",
+    "Attend ED urgently for severe abdominal pain, rigid abdomen, or distension with vomiting and inability to pass stool or wind."
+   ],
+   "amber": [
+    "Arrange prompt GP assessment for rectal bleeding, persistent bowel change, unexplained weight loss or symptoms of anaemia, even after a negative iFOBT.",
+    "A positive iFOBT requires prompt colonoscopy referral; contact the practice if no appointment is received."
+   ],
+   "green": [
+    "If asymptomatic and eligible for average-risk screening, complete the kit as instructed and repeat every two years.",
+    "Keep a record of colonoscopy and pathology results and the recommended recall date."
+   ]
+  },
+  "pearls": [
+   "NBCSP screening is available from age 45: people aged 45–49 request their first kit; eligible people aged 50–74 are generally sent kits automatically. This supersedes the sheet's repeated 50–74 starting-age statements.",
+   "A negative iFOBT does not rule out cancer; a positive result should not be followed by a repeat stool test instead of colonoscopy.",
+   "Use current Cancer Council Australia or RACGP familial-risk guidance rather than the sheet's conflicting category labels and intervals.",
+   "Post-polypectomy surveillance depends on the complete colonoscopy and pathology report, not simply the date of the procedure.",
+   "Diverticular disease and infectious gastroenteritis remain considerations for compatible symptoms. Depression, diabetes-related autonomic dysfunction and hypothyroidism can also alter bowel habits, but do not explain away alarm features.",
+   "Do not routinely start aspirin solely from this sheet's prevention advice; discuss current guidance and individual bleeding risk.",
+   "Smoking, alcohol and diet are prevention topics; they do not by themselves mandate earlier colonoscopy."
+  ]
+ }
 }

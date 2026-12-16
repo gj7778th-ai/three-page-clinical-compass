@@ -321,6 +321,34 @@
   {
    "group": "Pet Owners",
    "detail": "Management will fail unless pets and the home environment are treated simultaneously."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Consider scabies and other causes of papules rather than assuming flea bites. An infant under 3 months with a temperature of 38°C or higher needs urgent assessment; check age-specific suitability before using antihistamines or topical treatments."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer a private discussion and obtain the adolescent’s consent before examining affected skin, especially covered areas. Assess their capacity to consent and involve a parent or carer as appropriate."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Consider scabies, eczema and blistering pemphigoid when itchy lesions are attributed to fleas. Check for skin breakdown or secondary infection and whether the person can manage pet and home treatment."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Provide culturally safe assessment without assuming the cause or living circumstances; consider scabies where clinically indicated. Discuss practical access to pet and environmental treatment, and offer involvement of an Aboriginal health worker if desired."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter when needed to assess symptoms, explain treatment and check understanding. Ask about access to pet and home treatment, including whether help from a landlord or housing service is needed."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Plan treatment around access to veterinary care, suitable environmental products and follow-up. Arrange timely in-person assessment if there are signs of significant infection or the diagnosis is uncertain."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt communication and examination to the person’s needs, and obtain their consent before involving a support person. Check for unnoticed scratching or infection and whether assistance is needed to treat the home or pets."
   }
  ],
  "patientEducation": [
@@ -518,7 +546,450 @@
   }
  ],
  "aiDrafted": [
-  "drugSexHistory"
+  "drugSexHistory",
+  "specialPopulations",
+  "template"
  ],
- "review": "AI-drafted, unreviewed"
+ "review": "AI-drafted, unreviewed",
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Papular urticaria (hypersensitivity to bites), Scabies (Sarcoptes scabiei)",
+   "clue": "Recurrent bite hypersensitivity is common in children; examine for burrows and itchy household contacts and use age-appropriate treatment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Infant",
+   "ddx": "Scabies (Sarcoptes scabiei)",
+   "clue": "Scabies may involve the scalp, palms and soles; check age-specific treatment instructions. Fever of 38°C or higher in an infant under 3 months needs urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller",
+   "ddx": "Tungiasis",
+   "clue": "Ask about barefoot exposure to sandy soil in endemic regions and examine toes and soles for a lesion with a central dark dot.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Occupation or activity involving animals or bird nests",
+   "ddx": "Flea bites, Mite dermatitis",
+   "clue": "Ask about affected pets, animal bedding and nearby bird nests; identify a collected arthropod when possible.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Are the itchy spots mainly around your ankles, and are pets scratching or fleas visible?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Flea bites",
+      "why": "Lower-leg papules with a relevant pet or household exposure support flea bites."
+     }
+    ]
+   },
+   {
+    "q": "Do new spots appear after sleeping, especially on exposed arms or the face?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Bedbug bites",
+      "why": "Overnight exposure and signs in mattress seams support bedbugs; the pattern alone is not diagnostic."
+     }
+    ]
+   },
+   {
+    "q": "Is the itch worse at night, and are close contacts also itchy?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Scabies",
+      "why": "Nocturnal itch and affected contacts warrant examination for burrows."
+     }
+    ]
+   },
+   {
+    "q": "Is there expanding redness, increasing pain or fever?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Secondary cellulitis",
+      "why": "Spreading warmth, tenderness and systemic symptoms need prompt assessment."
+     }
+    ]
+   },
+   {
+    "q": "Have you felt crawling sensations or found material you think might be insects?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Delusional infestation",
+      "why": "Examine specimens and skin respectfully and assess other causes; this answer alone does not establish a diagnosis."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Skin examination and exposure assessment",
+    "why": "Most bite reactions are diagnosed clinically; examine morphology, distribution and signs of infection.",
+    "positive": "Grouped itchy papules with puncta on exposed skin and a compatible exposure.",
+    "changes": "Supports symptomatic treatment and targeted environmental assessment; morphology alone does not identify the insect."
+   },
+   {
+    "test": "Arthropod specimen identification",
+    "why": "An identified specimen can establish the exposure.",
+    "positive": "A flea or other arthropod is identified by an appropriate laboratory or pest specialist.",
+    "changes": "Directs species-appropriate environmental and animal treatment."
+   },
+   {
+    "test": "Dermoscopy or scraping of a suspected scabies burrow",
+    "why": "Confirms infestation when mites or their products are found.",
+    "positive": "Mite, eggs or faecal pellets on microscopy; a mite may be visible on dermoscopy.",
+    "changes": "Supports scabies treatment and simultaneous treatment of close contacts. A negative result does not exclude scabies."
+   },
+   {
+    "test": "Swab of pus or crust from suspected secondary infection",
+    "why": "Useful when infection is extensive, recurrent, atypical or not responding to treatment.",
+    "positive": "Growth of a relevant pathogen, such as Staphylococcus aureus or Streptococcus pyogenes.",
+    "changes": "Guides antibiotic choice using susceptibility results; do not delay treatment of clinically significant infection."
+   },
+   {
+    "test": "Skin biopsy and urinalysis for suspected cutaneous vasculitis",
+    "why": "Palpable purpura requires confirmation and assessment for renal involvement.",
+    "positive": "Biopsy shows leukocytoclastic vasculitis; urine may show blood or protein.",
+    "changes": "Renal abnormalities or systemic illness prompt urgent specialist or hospital assessment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Flea bites",
+    "features": "Itchy grouped papules, sometimes with puncta, often on ankles and lower legs.",
+    "discriminator": "Exposure to an infested pet or home, particularly with an identified jumping flea.",
+    "tests": "Clinical diagnosis – no routine investigations required; identify a collected insect if uncertain.",
+    "expected": "Compatible papules and exposure; specimen identification may confirm a flea.",
+    "management": "Cool compresses; hydrocortisone 1% cream thinly twice daily for up to 7 days. Treat pets through a veterinarian and vacuum and clean the environment concurrently.",
+    "disposition": "GP review in 1 week if ongoing or not healing; pest-control assistance for persistent infestation."
+   },
+   {
+    "tier": "common",
+    "condition": "Papular urticaria (hypersensitivity to bites)",
+    "features": "Recurrent crops of intensely itchy papules, sometimes with central puncta; older lesions may reactivate.",
+    "discriminator": "Persistent hypersensitivity to arthropod exposure, particularly in children, with lesions at different stages.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Recurrent itchy papules with a compatible exposure history.",
+    "management": "Avoid the identified arthropod exposure; hydrocortisone 1% cream thinly twice daily for up to 7 days for inflamed lesions.",
+    "disposition": "GP review in 1–2 weeks; dermatology referral if severe, persistent or uncertain."
+   },
+   {
+    "tier": "common",
+    "condition": "Bedbug bites",
+    "features": "Itchy papules on exposed skin after sleeping, sometimes grouped or linear.",
+    "discriminator": "Bedbugs, shed skins or dark faecal spotting in mattress seams; a linear pattern alone is not diagnostic.",
+    "tests": "Clinical diagnosis – no routine investigations required; arrange insect identification if a specimen is found.",
+    "expected": "Compatible exposure or an identified bedbug.",
+    "management": "Hydrocortisone 1% cream thinly twice daily for up to 7 days; arrange professional inspection and eradication of the sleeping environment.",
+    "disposition": "GP review in 1–2 weeks if lesions continue; pest-control review for confirmed infestation."
+   },
+   {
+    "tier": "common",
+    "condition": "Mosquito or midge bites",
+    "features": "Itchy wheals or papules on exposed skin after outdoor exposure.",
+    "discriminator": "Onset after exposure to biting insects outdoors, often near water or during dusk.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Compatible exposed-site lesions and outdoor exposure.",
+    "management": "Cool compresses; hydrocortisone 1% cream thinly twice daily for up to 7 days. Use protective clothing and an appropriate insect repellent.",
+    "disposition": "GP review if lesions persist, become painful or develop signs of infection."
+   },
+   {
+    "tier": "common",
+    "condition": "Contact dermatitis",
+    "features": "Itchy erythematous or vesicular eczema, sometimes with scaling or weeping.",
+    "discriminator": "Distribution matches contact with a new cream, repellent, clothing or animal-treatment product.",
+    "tests": "Clinical diagnosis – no routine investigations required; patch testing if persistent allergic contact dermatitis is suspected.",
+    "expected": "Rash in contact areas; relevant delayed reaction on patch testing if allergic.",
+    "management": "Stop the suspected product, use a bland moisturiser and apply hydrocortisone 1% cream thinly twice daily for up to 7 days to mild affected areas.",
+    "disposition": "GP review in 1–2 weeks; dermatology referral for persistent disease or patch testing."
+   },
+   {
+    "tier": "common",
+    "condition": "Scabies (Sarcoptes scabiei)",
+    "features": "Intense itch, often worse at night, with papules or burrows on finger webs, wrists, waist or genitals.",
+    "discriminator": "A burrow or an itchy close contact supports scabies; absence of either does not exclude it.",
+    "tests": "Clinical diagnosis – no routine investigations required; dermoscopy or scraping of a burrow if confirmation is needed.",
+    "expected": "Mite, eggs or faecal pellets if microscopy is positive.",
+    "management": "Permethrin 5% cream to the whole body from neck down, including under nails, leave for 8–14 hours and repeat after 7 days; treat close contacts simultaneously. Follow age-specific application advice for infants and older adults.",
+    "disposition": "GP review in 1–2 weeks if treatment is uncertain or new lesions continue; urgent specialist advice for suspected crusted scabies."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Mite dermatitis",
+    "features": "Itchy papules on exposed skin, sometimes with a crawling sensation.",
+    "discriminator": "Recent bird nesting near the home or an affected pet; mites may be found in the environment.",
+    "tests": "Clinical diagnosis – no routine investigations required; identify a collected mite if available.",
+    "expected": "Compatible exposure or an identified mite.",
+    "management": "Remove the source safely, arrange veterinary assessment of affected pets or pest control, and apply hydrocortisone 1% cream thinly twice daily for up to 7 days.",
+    "disposition": "GP review in 1–2 weeks if ongoing; pest-control or veterinary review to address the source."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Bullous insect bite reaction",
+    "features": "Localised tense blister arising at a bite site, sometimes with surrounding itch and swelling.",
+    "discriminator": "Blister develops at a discrete site after a credible arthropod exposure.",
+    "tests": "Clinical diagnosis – no routine investigations required; biopsy if blistering is unexplained or recurrent.",
+    "expected": "A localised bite-associated blister; biopsy may help exclude another blistering disorder.",
+    "management": "Protect with a non-adherent dressing, avoid rupturing the blister and use cool compresses; assess for secondary infection.",
+    "disposition": "GP review within 1–2 days if extensive or diagnostically uncertain; urgent assessment for mucosal involvement or systemic illness."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Folliculitis",
+    "features": "Follicle-centred pustules or papules, often in shaved, occluded or friction-exposed areas.",
+    "discriminator": "Each pustule is centred on a hair follicle rather than a bite punctum.",
+    "tests": "Clinical diagnosis – no routine investigations required; swab pustule contents if recurrent or treatment-resistant.",
+    "expected": "Follicular pustules; swab may grow Staphylococcus aureus.",
+    "management": "Avoid shaving and friction, use warm compresses and address the cause; select antimicrobial treatment according to severity and results when indicated.",
+    "disposition": "GP review in 1 week if not improving; earlier review for spreading pain or redness."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pityriasis rosea",
+    "features": "Oval scaly patches on the trunk, often following a larger herald patch.",
+    "discriminator": "Fine collarette scale and a trunk-predominant cleavage-line distribution, rather than discrete punctate bites.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Typical herald patch and subsequent oval scaly eruption.",
+    "management": "Reassure about the usually self-limited course; apply hydrocortisone 1% cream thinly twice daily for up to 7 days to itchy areas.",
+    "disposition": "GP review if atypical, persistent or worsening; dermatology referral if diagnosis is uncertain."
+   },
+   {
+    "tier": "rare",
+    "condition": "Dermatitis herpetiformis",
+    "features": "Very itchy grouped papules or small vesicles, often excoriated, on extensor elbows, knees, buttocks or scalp.",
+    "discriminator": "Symmetrical extensor distribution and association with coeliac disease.",
+    "tests": "Perilesional skin biopsy for direct immunofluorescence and coeliac serology.",
+    "expected": "Granular IgA deposition in dermal papillae; coeliac serology may be positive.",
+    "management": "Refer for diagnostic confirmation and coeliac assessment; specialist-directed gluten-free diet and treatment.",
+    "disposition": "Refer to dermatology and gastroenterology; GP review while awaiting assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Tungiasis",
+    "features": "Painful or itchy embedded lesion, usually on a toe or sole, with a central dark dot.",
+    "discriminator": "Recent barefoot exposure to sandy soil in an endemic tropical region.",
+    "tests": "Clinical examination and dermoscopy if available.",
+    "expected": "Characteristic embedded flea lesion with a central dark opening.",
+    "management": "Arrange sterile removal by an appropriately trained clinician, wound care and tetanus-status review.",
+    "disposition": "Prompt GP or travel-medicine assessment; urgent assessment for spreading infection."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Secondary cellulitis",
+    "features": "Expanding area of warmth, erythema, swelling and tenderness, sometimes with fever.",
+    "discriminator": "Progressive painful inflammation extending beyond a scratched bite.",
+    "tests": "Clinical diagnosis – no routine investigations required; swab any associated pus or open wound.",
+    "expected": "Clinically spreading inflammation; a purulent swab may identify a causative bacterium.",
+    "management": "For uncomplicated non-purulent cellulitis in an adult, cefalexin 500 mg orally four times daily for 5 days if appropriate; mark the edge and assess for an abscess.",
+    "disposition": "Review within 24–48 hours; ED immediately for systemic toxicity, rapid progression, severe pain or inability to take oral treatment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Leukocytoclastic vasculitis",
+    "features": "Palpable non-blanching purpura, commonly on the lower legs; may have joint, abdominal or renal symptoms.",
+    "discriminator": "Non-blanching purpuric lesions rather than blanching itchy bite papules.",
+    "tests": "Skin biopsy, urinalysis, renal function and blood count.",
+    "expected": "Biopsy shows small-vessel leukocytoclastic vasculitis; urine may contain blood or protein.",
+    "management": "Review potential drug triggers and arrange assessment for systemic involvement; specialist-directed treatment depends on the cause and severity.",
+    "disposition": "Same-day assessment if new purpura with systemic symptoms or abnormal urine; ED for severe systemic illness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Delusional infestation (Morgellons)",
+    "features": "Persistent fixed belief of infestation despite appropriate assessment; excoriations may be present.",
+    "discriminator": "Belief persists after careful skin, specimen and relevant medical assessment; absence of visible bites alone is insufficient.",
+    "tests": "Examine skin and offered specimens; use targeted investigations for relevant medical, neurological, medication or substance-related causes.",
+    "expected": "No causative parasite identified after appropriate assessment; targeted tests may identify a contributing condition.",
+    "management": "Acknowledge distress without reinforcing or dismissing the belief; treat skin injury, review medicines and substances, and offer collaborative dermatology and mental-health care.",
+    "disposition": "Arrange a planned GP review within 1–2 weeks and offer specialist referral; urgent mental-health assessment for unsafe self-treatment, suicidality or acute psychosis."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Hydrocortisone 1% cream",
+    "dose": "Apply a thin layer",
+    "route": "Topical",
+    "frequency": "Twice daily",
+    "duration": "Up to 7 days",
+    "adverse": "Local irritation; skin thinning with prolonged use.",
+    "contraindications": "Avoid on untreated skin infection unless specifically advised.",
+    "monitoring": "Review persistent inflammation or signs of infection.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Cetirizine",
+    "dose": "10 mg for adults",
+    "route": "Oral",
+    "frequency": "Once daily",
+    "duration": "While needed for itch",
+    "adverse": "Drowsiness and dry mouth.",
+    "contraindications": "Hypersensitivity; check renal function and use an appropriate adjusted dose in renal impairment.",
+    "monitoring": "Itch relief and sedation; check age-appropriate dosing for children.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Permethrin 5% cream",
+    "dose": "Apply to the whole body from neck down, including under nails; leave for 8–14 hours, then wash off",
+    "route": "Topical",
+    "frequency": "Repeat application after 7 days",
+    "duration": "Two applications",
+    "adverse": "Transient stinging, irritation or increased itch.",
+    "contraindications": "Known hypersensitivity to permethrin or the preparation.",
+    "monitoring": "Check correct application and simultaneous treatment of close contacts; follow age-specific advice for head and scalp application.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Cefalexin",
+    "dose": "500 mg for adults with uncomplicated non-purulent cellulitis",
+    "route": "Oral",
+    "frequency": "Four times daily",
+    "duration": "5 days",
+    "adverse": "Nausea, diarrhoea and rash.",
+    "contraindications": "Serious immediate hypersensitivity to cefalexin or other relevant beta-lactam antibiotics; assess allergy history.",
+    "monitoring": "Review cellulitis within 24–48 hours; monitor INR if taking warfarin and adjust for renal impairment when appropriate.",
+    "source": "Therapeutic Guidelines: Antibiotic"
+   },
+   {
+    "drug": "Mupirocin 2% ointment",
+    "dose": "Apply to localised impetigo lesions",
+    "route": "Topical",
+    "frequency": "Three times daily",
+    "duration": "5 days",
+    "adverse": "Local burning or irritation.",
+    "contraindications": "Hypersensitivity to mupirocin or the preparation.",
+    "monitoring": "Review if infection spreads or fails to improve; avoid repeated unnecessary courses.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for breathing difficulty, tongue or throat swelling, collapse, or suspected anaphylaxis.",
+    "Attend ED for rapidly spreading painful redness with fever or systemic illness, severe pain, or rapidly progressive infection.",
+    "Seek urgent assessment for non-blanching purpura with fever, severe abdominal pain, reduced urine or other systemic illness.",
+    "Urgent mental-health assessment is needed for suicidal thoughts, dangerous attempts to remove perceived parasites, or acute psychosis."
+   ],
+   "amber": [
+    "Seek same-day assessment for expanding redness, increasing tenderness, pus, fever or a large blister.",
+    "Arrange review if close contacts are itchy or scabies treatment was incomplete.",
+    "Return if new lesions continue after exposure control, the diagnosis remains uncertain, or scratching is breaking the skin."
+   ],
+   "green": [
+    "For uncomplicated bites, use cool compresses, avoid scratching and follow the treatment plan.",
+    "Treat the source as well as the symptoms: use veterinary advice for pets and appropriate household or pest-control measures.",
+    "Arrange GP review in 1–2 weeks if itch or lesions are not settling."
+   ]
+  },
+  "pearls": [
+   "An ankle-predominant or linear bite pattern is suggestive, not proof of a particular arthropod.",
+   "Inspect specimens respectfully; a specimen container or crawling sensation does not by itself diagnose delusional infestation.",
+   "Honey-coloured crusting suggests impetigo; swab when infection is extensive, recurrent or not responding.",
+   "Itch can persist after effective scabies treatment; assess for new burrows, treatment errors and untreated contacts before retreating.",
+   "Veterinary flea products are not for application to human skin."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Papular urticaria (hypersensitivity to bites), Scabies (Sarcoptes scabiei)",
+    "clue": "Recurrent bite hypersensitivity is common in children; examine for burrows and itchy household contacts and use age-appropriate treatment."
+   },
+   {
+    "variant": "Infant",
+    "ddx": "Scabies (Sarcoptes scabiei)",
+    "clue": "Scabies may involve the scalp, palms and soles; check age-specific treatment instructions. Fever of 38°C or higher in an infant under 3 months needs urgent assessment."
+   },
+   {
+    "variant": "Returned traveller",
+    "ddx": "Tungiasis",
+    "clue": "Ask about barefoot exposure to sandy soil in endemic regions and examine toes and soles for a lesion with a central dark dot."
+   },
+   {
+    "variant": "Occupation or activity involving animals or bird nests",
+    "ddx": "Flea bites, Mite dermatitis",
+    "clue": "Ask about affected pets, animal bedding and nearby bird nests; identify a collected arthropod when possible."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the first spots appear, and are new ones appearing in crops or continuously?",
+    "why": "Distinguishes ongoing exposure from a resolving or recurrent eruption."
+   },
+   {
+    "area": "Morphology",
+    "q": "Did the spots start as bumps, wheals, blisters or pustules, and did you notice a central dot?",
+    "why": "Helps distinguish bite reactions, blistering disease and folliculitis."
+   },
+   {
+    "area": "Distribution",
+    "q": "Where did the spots start, and are they on ankles, exposed skin, finger webs, wrists or genitals?",
+    "why": "Distribution helps distinguish fleas, bedbugs and scabies."
+   },
+   {
+    "area": "Timing",
+    "q": "Is the itch worse at night, or do you notice new spots after sleeping?",
+    "why": "Nocturnal itch suggests scabies; lesions noticed after sleep may suggest bedbug exposure."
+   },
+   {
+    "area": "Pets",
+    "q": "Do you have contact with cats or dogs, are they scratching, and when were they last treated for fleas?",
+    "why": "Identifies a potential flea source and barriers to treating it."
+   },
+   {
+    "area": "Home environment",
+    "q": "Have you seen jumping insects, flea dirt, bedbugs, mattress spots or bird nests near the home?",
+    "why": "Directs specimen identification and environmental control."
+   },
+   {
+    "area": "Close contacts",
+    "q": "Is anyone you live with, share a bed with or have close skin contact with also itchy?",
+    "why": "Affected contacts increase suspicion of scabies or a shared exposure."
+   },
+   {
+    "area": "Travel and activities",
+    "q": "Have you travelled, stayed in unfamiliar accommodation, walked barefoot on sand or worked around animals or birds?",
+    "why": "Identifies bedbug, tungiasis and mite exposures."
+   },
+   {
+    "area": "Infection",
+    "q": "Have any spots become increasingly painful, hot, swollen, crusted or filled with pus?",
+    "why": "Screens for secondary impetigo, abscess or cellulitis."
+   },
+   {
+    "area": "Systemic red flags",
+    "q": "Have you had fever, rigors, severe pain, rapidly spreading redness, trouble breathing or swelling of the lips or tongue?",
+    "why": "Identifies severe infection or systemic allergic reactions requiring urgent care."
+   },
+   {
+    "area": "Alternative exposures",
+    "q": "Have you started a new medicine, repellent, cream, detergent or pet treatment before the rash began?",
+    "why": "Identifies possible drug-related itch or contact dermatitis."
+   },
+   {
+    "area": "Substances and sensations",
+    "q": "Have you felt crawling sensations, and have alcohol or recreational substances such as stimulants been involved?",
+    "why": "Assesses formication and possible contributing intoxication or withdrawal without excluding infestation."
+   },
+   {
+    "area": "Previous treatment",
+    "q": "What have you applied to your skin or used in the home, and did it help or cause irritation?",
+    "why": "Identifies treatment failure, unsafe products and contact irritation."
+   },
+   {
+    "area": "Impact and safety",
+    "q": "How is the itch affecting sleep and daily life, and have you injured your skin or used chemicals to try to remove anything?",
+    "why": "Assesses severity, distress and harmful self-treatment."
+   }
+  ]
+ }
 }

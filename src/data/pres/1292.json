@@ -394,6 +394,34 @@
   {
    "group": "Psychosocial vulnerability",
    "advice": "Multiple pregnancy can amplify fatigue, financial stress, family strain, and risk of antenatal/postnatal depression. Offer early mental health support and practical care coordination."
+  },
+  {
+   "group": "Children",
+   "advice": "Pregnancy in a child requires urgent specialist obstetric assessment and a trauma-informed safeguarding assessment. Follow applicable state or territory child protection reporting requirements."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Arrange early obstetric care and assess nutritional, psychosocial and safeguarding needs. Discuss confidentiality and assess the adolescent’s capacity to consent, involving a parent or support person where appropriate."
+  },
+  {
+   "group": "Older adults",
+   "advice": "At advanced reproductive age, multiple pregnancy can compound risks of pre-eclampsia, gestational diabetes and chromosomal conditions. Offer early obstetric review and discuss prenatal screening options."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and explain the pregnancy findings and surveillance plan in the person’s preferred language. Ask about access barriers and provide culturally responsive care without relying on family members to interpret sensitive discussions."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Plan early for specialist ultrasound surveillance, travel and possible relocation near an appropriate birthing service because preterm birth is more likely. Provide a clear plan for urgent assessment if symptoms develop."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about accessible communication, examination and transport needs when planning frequent appointments and ultrasound surveillance. Support the person to make informed decisions, using their preferred communication or supports."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person’s affirmed name and language, and ask whom they want involved in discussions and decisions. Provide inclusive antenatal and perinatal care that recognises their family structure."
   }
  ],
  "patientEducation": [
@@ -812,5 +840,446 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy and postpartum",
+   "ddx": "Peripartum cardiomyopathy, Venous thromboembolism, Gestational hypertension or pre-eclampsia",
+   "clue": "New orthopnoea, chest pain or severe headache after birth still warrants urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older reproductive age",
+   "ddx": "Gestational diabetes mellitus, Gestational hypertension or pre-eclampsia",
+   "clue": "Review prior metabolic and blood pressure history and arrange recommended antenatal screening.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural or remote",
+   "ddx": "Threatened preterm labour, Twin-to-twin transfusion syndrome in monochorionic twins",
+   "clue": "Arrange specialist scan access, emergency transport and possible relocation planning early.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What did the first ultrasound say about the number of babies, placentas and amniotic sacs?",
+    "answers": [
+     {
+      "answer": "One shared placenta",
+      "pointsTo": "Chorionicity-related obstetric risk in twin pregnancy",
+      "why": "Monochorionic twins need closer surveillance for shared-placenta complications."
+     },
+     {
+      "answer": "Chorionicity is unknown",
+      "pointsTo": "Chorionicity-related obstetric risk in twin pregnancy",
+      "why": "Obtain the early scan report or arrange expert ultrasound assessment."
+     }
+    ]
+   },
+   {
+    "q": "Have you had regular tightenings, pelvic pressure or a gush or ongoing trickle of fluid?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Threatened preterm labour",
+      "why": "Possible labour or membrane rupture requires immediate maternity assessment."
+     }
+    ]
+   },
+   {
+    "q": "Have you had a persistent headache, visual changes, upper abdominal pain or a high blood pressure reading?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Gestational hypertension or pre-eclampsia",
+      "why": "These can indicate severe hypertensive disease."
+     }
+    ]
+   },
+   {
+    "q": "Has a scan shown that one baby is smaller or that fluid around the babies differs?",
+    "answers": [
+     {
+      "answer": "Yes, with a shared placenta and unequal fluid",
+      "pointsTo": "Twin-to-twin transfusion syndrome in monochorionic twins",
+      "why": "Discordant fluid is a key ultrasound clue."
+     },
+     {
+      "answer": "One baby is persistently small",
+      "pointsTo": "Selective fetal growth restriction",
+      "why": "Serial growth and Doppler assessment are needed."
+     }
+    ]
+   },
+   {
+    "q": "Do you have breathlessness at rest, chest pain, fainting, or a painful swollen leg?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Venous thromboembolism",
+      "why": "Possible pulmonary embolism or deep vein thrombosis needs emergency assessment."
+     },
+     {
+      "answer": "Breathlessness with orthopnoea around birth or postpartum",
+      "pointsTo": "Peripartum cardiomyopathy",
+      "why": "Heart failure can be mistaken for normal pregnancy discomfort."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "First-trimester obstetric ultrasound and review of original images",
+    "why": "Confirm fetal number, viability, dating, chorionicity and amnionicity.",
+    "positive": "Two fetuses with a lambda sign suggest dichorionicity; a T-sign suggests monochorionic diamniotic twins.",
+    "changes": "Determines surveillance and specialist referral; seek expert review if uncertain."
+   },
+   {
+    "test": "Serial specialist fetal ultrasound",
+    "why": "Assess each fetus's growth, fluid and, when indicated, Dopplers.",
+    "positive": "A small fetus with growth discordance suggests selective growth restriction; marked fluid discordance in monochorionic twins suggests twin-to-twin transfusion syndrome.",
+    "changes": "Abnormal findings prompt maternal-fetal medicine review and a revised surveillance or delivery plan."
+   },
+   {
+    "test": "Blood pressure, urine protein-to-creatinine ratio, full blood examination, creatinine and liver function tests",
+    "why": "Assess suspected hypertensive disease and maternal organ involvement.",
+    "positive": "New hypertension with proteinuria or thrombocytopenia, renal impairment or elevated liver enzymes supports pre-eclampsia.",
+    "changes": "Urgent obstetric assessment; severe symptoms or severe hypertension require emergency transfer."
+   },
+   {
+    "test": "Full blood examination and ferritin",
+    "why": "Identify iron deficiency and anaemia.",
+    "positive": "Low haemoglobin with low ferritin supports iron deficiency anaemia.",
+    "changes": "Start iron replacement and check response; investigate an inadequate response."
+   },
+   {
+    "test": "Pregnancy oral glucose tolerance test",
+    "why": "Screen for gestational diabetes, usually at 24–28 weeks or earlier when indicated.",
+    "positive": "Glucose values meeting the laboratory's pregnancy diagnostic thresholds.",
+    "changes": "Refer to the obstetric diabetes team for glucose monitoring and treatment."
+   },
+   {
+    "test": "Targeted assessment for suspected VTE",
+    "why": "Investigate unilateral leg symptoms, pleuritic chest pain or unexplained dyspnoea.",
+    "positive": "Compression ultrasound showing DVT or pulmonary imaging showing embolism.",
+    "changes": "Urgent hospital anticoagulation and obstetric planning."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Normal counselling request after twin confirmation from IVF",
+    "features": "Confirmed viable twins without current warning symptoms.",
+    "discriminator": "The person seeks advice rather than reporting a complication.",
+    "tests": "Review early obstetric ultrasound and IVF dating records.",
+    "expected": "Two viable fetuses with documented gestational age and pregnancy type.",
+    "management": "Discuss prematurity, maternal risks, surveillance and neonatal support; folic acid 0.5 mg orally daily until 12 weeks and iodine 150 micrograms orally daily, subject to thyroid advice.",
+    "disposition": "Arrange obstetric-led care; GP review after the scan and referral plan, typically within 1–2 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Chorionicity-related obstetric risk in twin pregnancy",
+    "features": "Twins may share a placenta or an amniotic sac.",
+    "discriminator": "Chorionicity and amnionicity determine surveillance; fetal sex alone does not reliably establish placental sharing.",
+    "tests": "Review first-trimester ultrasound; expert obstetric ultrasound if uncertain.",
+    "expected": "Lambda sign supports dichorionicity; T-sign supports monochorionic diamniotic twins; absence of a dividing membrane suggests monoamniotic twins.",
+    "management": "Document pregnancy type and arrange the specialist surveillance schedule; discuss aspirin prophylaxis with the obstetric team.",
+    "disposition": "Refer to obstetrics at diagnosis; prompt maternal-fetal medicine review for monochorionic, monoamniotic or uncertain pregnancies."
+   },
+   {
+    "tier": "common",
+    "condition": "Maternal anaemia and nutritional deficiency",
+    "features": "Fatigue, pallor, exertional breathlessness or pica; intake may be limited by nausea.",
+    "discriminator": "Low ferritin identifies iron deficiency rather than physiological tiredness alone.",
+    "tests": "Full blood examination and ferritin; assess other deficiencies if indicated.",
+    "expected": "Low haemoglobin and ferritin in iron deficiency anaemia.",
+    "management": "For confirmed iron deficiency, elemental iron 30–65 mg orally daily or on alternate days; address dietary intake.",
+    "disposition": "GP review of tolerance and blood count in 4–6 weeks; prompt obstetric review for severe or symptomatic anaemia."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Gestational diabetes mellitus",
+    "features": "Usually asymptomatic; previous gestational diabetes increases concern.",
+    "discriminator": "Diagnosed by pregnancy-specific glucose testing, not symptoms alone.",
+    "tests": "Pregnancy oral glucose tolerance test at 24–28 weeks, or earlier if indicated.",
+    "expected": "Glucose meets the laboratory's pregnancy diagnostic thresholds.",
+    "management": "Dietary advice and glucose monitoring; metformin or insulin may be required under the diabetes team.",
+    "disposition": "Refer to obstetric diabetes service promptly after diagnosis; GP follow-up alongside the service."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Selective fetal growth restriction",
+    "features": "One twin is small or has slowed growth on serial scans.",
+    "discriminator": "Persistent growth difference and fetal Dopplers distinguish the affected fetus and guide surveillance.",
+    "tests": "Specialist ultrasound for estimated fetal weights, fluid and umbilical artery Dopplers.",
+    "expected": "One fetus is growth restricted, potentially with abnormal Doppler flow.",
+    "management": "Individualise ultrasound surveillance and delivery timing with maternal-fetal medicine.",
+    "disposition": "Prompt maternal-fetal medicine referral; same-day assessment for abnormal Dopplers or reduced movements."
+   },
+   {
+    "tier": "rare",
+    "condition": "Triplet or higher-order pregnancy complications",
+    "features": "Three or more fetuses, with increased risk of early birth and maternal complications.",
+    "discriminator": "Fetal number and placental arrangements on early ultrasound.",
+    "tests": "Expert ultrasound for number, viability, dating, chorionicity and amnionicity.",
+    "expected": "Three or more fetuses with documented placental and sac arrangements.",
+    "management": "Individualised counselling about risks, surveillance, birth setting and available options, including reduction where appropriate and lawful.",
+    "disposition": "Prompt referral to maternal-fetal medicine and a hospital with appropriate neonatal capability."
+   },
+   {
+    "tier": "rare",
+    "condition": "Cervical insufficiency with extreme preterm birth",
+    "features": "Painless cervical dilatation or a previous very early birth after minimal contractions.",
+    "discriminator": "Painless cervical shortening or dilatation before viability.",
+    "tests": "Specialist transvaginal cervical ultrasound and obstetric assessment.",
+    "expected": "Shortened cervix or cervical dilatation.",
+    "management": "Urgent specialist assessment; decisions about progesterone or cerclage in twins depend on the individual circumstances.",
+    "disposition": "Immediate maternity assessment for pressure, fluid loss or suspected dilatation; otherwise prompt maternal-fetal medicine referral."
+   },
+   {
+    "tier": "rare",
+    "condition": "Maternal cardiac decompensation in pre-existing disease",
+    "features": "Known cardiac disease with worsening orthopnoea, exertional limitation, oedema or pulmonary congestion.",
+    "discriminator": "Deterioration from the person's cardiac baseline, especially with orthopnoea or hypoxia.",
+    "tests": "ECG, echocardiography and hospital assessment.",
+    "expected": "Evidence of ventricular or valvular dysfunction or elevated cardiac filling pressures.",
+    "management": "Hospital-directed treatment of heart failure and the underlying cardiac lesion.",
+    "disposition": "ED immediately for dyspnoea at rest, chest pain, syncope or hypoxia; otherwise urgent obstetric cardiology review."
+   },
+   {
+    "tier": "rare",
+    "condition": "Placenta accreta spectrum after prior uterine surgery",
+    "features": "Low-lying placenta or placenta previa with a previous caesarean or uterine surgery.",
+    "discriminator": "Placental invasion risk rises when a low placenta overlies a uterine scar.",
+    "tests": "Expert placental ultrasound; MRI if advised by the specialist team.",
+    "expected": "Abnormal placental lacunae or loss of the normal uteroplacental interface.",
+    "management": "Plan delivery and haemorrhage preparedness with a specialist multidisciplinary team.",
+    "disposition": "Prompt referral to a specialist accreta centre; emergency maternity assessment for bleeding."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Gestational hypertension or pre-eclampsia",
+    "features": "New hypertension after 20 weeks; headache, visual disturbance or epigastric pain may indicate severe disease.",
+    "discriminator": "Hypertension with proteinuria or maternal organ dysfunction supports pre-eclampsia.",
+    "tests": "Blood pressure, urine protein-to-creatinine ratio, full blood examination, creatinine and liver function tests.",
+    "expected": "Raised blood pressure, with proteinuria or thrombocytopenia, renal impairment or elevated liver enzymes in pre-eclampsia.",
+    "management": "Aspirin 100 mg orally nightly from 12 to 36 weeks may be used for prevention in at-risk pregnancy after obstetric assessment; hospital-directed antihypertensives and magnesium sulfate when indicated for severe disease.",
+    "disposition": "Same-day obstetric assessment for suspected disease; emergency transfer for severe symptoms, severe hypertension or seizure."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Threatened preterm labour",
+    "features": "Regular painful tightenings, pelvic pressure, back pain or fluid leakage before term.",
+    "discriminator": "Contractions with cervical change indicate labour; a gush or persistent trickle raises concern for membrane rupture.",
+    "tests": "Hospital obstetric assessment of contractions and cervix; sterile speculum assessment for suspected membrane rupture.",
+    "expected": "Cervical change with contractions or visible pooling of amniotic fluid.",
+    "management": "Obstetric team considers antenatal corticosteroids and other birth-specific treatment according to gestation and clinical findings.",
+    "disposition": "Immediate assessment in a maternity unit; call 000 for imminent birth, collapse or inability to travel safely."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Placenta previa or antepartum haemorrhage",
+    "features": "Placenta previa often causes painless bleeding; abruption may cause pain and uterine tenderness, sometimes with concealed bleeding.",
+    "discriminator": "Placental location and pain or uterine tenderness guide assessment; a normal scan does not exclude abruption.",
+    "tests": "Urgent obstetric assessment, blood count, group and antibody screen, and placental ultrasound.",
+    "expected": "Placenta covering or close to the cervix in previa; abruption may be a clinical diagnosis despite normal ultrasound.",
+    "management": "Stabilise and manage bleeding in hospital; avoid digital vaginal examination until previa is excluded.",
+    "disposition": "Immediate maternity or ED assessment; call 000 for heavy bleeding, collapse or severe pain."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Twin-to-twin transfusion syndrome in monochorionic twins",
+    "features": "Monochorionic twins with unequal amniotic fluid; rapid abdominal enlargement or discomfort can occur.",
+    "discriminator": "Shared placenta with an oligohydramnios–polyhydramnios sequence.",
+    "tests": "Specialist ultrasound of fluid pockets, fetal bladders and Dopplers.",
+    "expected": "Low fluid around the donor and excess fluid around the recipient.",
+    "management": "Maternal-fetal medicine assessment for stage-specific treatment, including possible fetoscopic laser therapy.",
+    "disposition": "Urgent maternal-fetal medicine referral when suspected; immediate maternity assessment if symptomatic."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Venous thromboembolism",
+    "features": "Unilateral painful leg swelling or sudden dyspnoea, pleuritic chest pain or haemoptysis.",
+    "discriminator": "Unilateral leg findings or sudden cardiopulmonary symptoms are not typical uncomplicated pregnancy discomfort.",
+    "tests": "Compression ultrasound for suspected DVT; hospital-directed pulmonary imaging for suspected pulmonary embolism.",
+    "expected": "Venous thrombus or pulmonary arterial embolus.",
+    "management": "Hospital-directed anticoagulation, commonly with low-molecular-weight heparin, unless contraindicated.",
+    "disposition": "Immediate ED assessment; call 000 for severe breathlessness, chest pain, syncope or instability."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Peripartum cardiomyopathy",
+    "features": "Late-pregnancy or postpartum breathlessness, orthopnoea, fatigue and oedema can resemble expected pregnancy or newborn-related fatigue.",
+    "discriminator": "Progressive orthopnoea, pulmonary congestion or hypoxia is not normal pregnancy discomfort.",
+    "tests": "ECG, echocardiography and hospital assessment.",
+    "expected": "Reduced left ventricular systolic function without another sufficient explanation.",
+    "management": "Hospital-directed heart failure treatment and coordinated cardiology and obstetric care.",
+    "disposition": "ED immediately for dyspnoea at rest, hypoxia, chest pain or syncope; urgent cardiology review for suspected heart failure."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Folic acid",
+    "dose": "0.5 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "From before conception until 12 weeks of pregnancy",
+    "adverse": "Usually well tolerated.",
+    "contraindications": "Hypersensitivity.",
+    "monitoring": "Check adherence and whether a higher dose is indicated.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Iodine",
+    "dose": "150 micrograms",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Pregnancy and breastfeeding",
+    "adverse": "Excess iodine can worsen thyroid dysfunction.",
+    "contraindications": "Seek specialist advice for significant thyroid disease.",
+    "monitoring": "Review total supplement intake and thyroid history.",
+    "source": "Australian Government pregnancy supplementation advice"
+   },
+   {
+    "drug": "Aspirin",
+    "dose": "100 mg",
+    "route": "oral",
+    "frequency": "nightly",
+    "duration": "From 12 until 36 weeks, according to obstetric advice",
+    "adverse": "Dyspepsia, bruising and bleeding.",
+    "contraindications": "Aspirin hypersensitivity, active bleeding or active peptic ulcer disease.",
+    "monitoring": "Bleeding symptoms, blood pressure and obstetric plan.",
+    "source": "RANZCOG pre-eclampsia guidance; Australian Medicines Handbook"
+   },
+   {
+    "drug": "Ferrous sulfate",
+    "dose": "An amount providing 30–65 mg elemental iron",
+    "route": "oral",
+    "frequency": "daily or on alternate days",
+    "duration": "Individualise to haemoglobin and iron-store recovery.",
+    "adverse": "Constipation, nausea and dark stools.",
+    "contraindications": "Iron overload or hypersensitivity.",
+    "monitoring": "Tolerance, full blood examination and ferritin; reassess in 4–6 weeks.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, seizure, severe chest pain, severe breathlessness or heavy bleeding.",
+    "Seek immediate maternity-unit or ED assessment for reduced or absent fetal movements, regular contractions, fluid leakage, vaginal bleeding or severe abdominal pain.",
+    "Seek immediate hospital assessment for severe headache, visual disturbance, severe upper abdominal pain or severe hypertension."
+   ],
+   "amber": [
+    "Contact the maternity team the same day for new headache, blood pressure concerns, fever, uterine tenderness or worsening swelling.",
+    "Contact the obstetric team promptly if a scan appointment is missed or chorionicity remains unclear."
+   ],
+   "green": [
+    "Keep the planned GP, obstetric and ultrasound appointments and carry the pregnancy record.",
+    "Review supplements and the birth, transport and postnatal support plan with the care team."
+   ]
+  },
+  "pearls": [
+   "Obtain the earliest ultrasound report: chorionicity and amnionicity determine surveillance intensity.",
+   "Monochorionic twins require specialist surveillance for twin-to-twin transfusion syndrome and growth problems, even when the patient feels well.",
+   "Do not attribute orthopnoea, breathlessness at rest or progressive cardiopulmonary symptoms to normal pregnancy.",
+   "Abruption is often a clinical diagnosis; a normal ultrasound does not exclude it.",
+   "Routine bed rest is not a substitute for surveillance or an evidence-based preterm birth prevention plan."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy and postpartum",
+    "ddx": "Peripartum cardiomyopathy, Venous thromboembolism, Gestational hypertension or pre-eclampsia",
+    "clue": "New orthopnoea, chest pain or severe headache after birth still warrants urgent assessment."
+   },
+   {
+    "variant": "Older reproductive age",
+    "ddx": "Gestational diabetes mellitus, Gestational hypertension or pre-eclampsia",
+    "clue": "Review prior metabolic and blood pressure history and arrange recommended antenatal screening."
+   },
+   {
+    "variant": "Rural or remote",
+    "ddx": "Threatened preterm labour, Twin-to-twin transfusion syndrome in monochorionic twins",
+    "clue": "Arrange specialist scan access, emergency transport and possible relocation planning early."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Priorities",
+    "q": "What have you been told about the pregnancy, and what worries you most about your own health or the babies?",
+    "why": "Tailors counselling and identifies misunderstandings."
+   },
+   {
+    "area": "Dating and conception",
+    "q": "What is your due date, how was it established, and was conception spontaneous or assisted?",
+    "why": "Establishes gestation and timing of screening and surveillance."
+   },
+   {
+    "area": "Ultrasound",
+    "q": "How many babies, placentas and sacs were seen, and do you have the first scan report?",
+    "why": "Chorionicity and amnionicity determine risk and follow-up."
+   },
+   {
+    "area": "Pregnancy course",
+    "q": "Has anything changed since the last scan, including growth, fluid levels or concern about one baby?",
+    "why": "Identifies possible fetal growth or shared-placenta complications."
+   },
+   {
+    "area": "Pain and contractions",
+    "q": "Have you had abdominal or back pain, pelvic pressure or regular tightenings? When did they start and how often do they occur?",
+    "why": "Assesses possible preterm labour."
+   },
+   {
+    "area": "Bleeding and fluid",
+    "q": "Have you had vaginal bleeding or a gush or ongoing trickle of fluid? How much and is there pain?",
+    "why": "Identifies haemorrhage or possible membrane rupture."
+   },
+   {
+    "area": "Fetal movements",
+    "q": "Once movements have been established, have you noticed a reduction or change from the usual pattern?",
+    "why": "Reduced movements require immediate maternity assessment."
+   },
+   {
+    "area": "Hypertensive symptoms",
+    "q": "Have you had a persistent headache, visual changes, upper abdominal pain, sudden swelling or a high blood pressure reading?",
+    "why": "Screens for pre-eclampsia."
+   },
+   {
+    "area": "Cardiopulmonary symptoms",
+    "q": "Are you breathless at rest or when lying flat, or have you had chest pain, fainting or a painful swollen leg?",
+    "why": "Identifies possible pulmonary embolism or cardiac decompensation."
+   },
+   {
+    "area": "Nutrition and anaemia",
+    "q": "Have fatigue, dizziness, pica or vomiting affected eating, drinking or taking supplements?",
+    "why": "Assesses iron deficiency, dehydration and nutritional impact."
+   },
+   {
+    "area": "Previous pregnancies",
+    "q": "Have you previously had preterm birth, pre-eclampsia, growth restriction, caesarean birth or major bleeding?",
+    "why": "Changes the risk and specialist birth plan."
+   },
+   {
+    "area": "Medical conditions and medicines",
+    "q": "Do you have hypertension, diabetes, kidney, thyroid or heart disease, and what prescribed medicines, aspirin, anticoagulants or supplements do you take?",
+    "why": "Identifies comorbidities, medicine risks and supplement duplication."
+   },
+   {
+    "area": "Exposures",
+    "q": "Do you smoke or vape, drink alcohol, or use recreational drugs or herbal products?",
+    "why": "Offers non-judgemental risk reduction and medicine-safety advice."
+   },
+   {
+    "area": "Care access and support",
+    "q": "Who is providing antenatal care, can you reach the maternity unit quickly, and what practical or emotional support will you have if birth is early?",
+    "why": "Supports surveillance, emergency access and postnatal planning."
+   }
+  ]
  }
 }

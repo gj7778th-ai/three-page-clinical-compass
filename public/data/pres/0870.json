@@ -289,6 +289,30 @@
   {
    "group": "Pregnancy",
    "advice": "Avoid doxycycline. Amoxicillin+Clavulanate is generally safe."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess consent capacity and offer private discussion where appropriate, while involving a parent or carer with the adolescent’s agreement. Check for tendon or nerve injury in hand bites and arrange timely wound review."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Fragile skin, diabetes and immunosuppression can complicate healing; assess carefully for deep injury and infection. Consider renal function when selecting and dosing antibiotics."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care and involve an Aboriginal health worker if the patient wishes. Discuss practical access to wound review, antibiotics and tetanus vaccination, particularly when travel is required."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a professional interpreter to explain wound care and follow-up. Ask where the bite occurred: animal bites overseas may require urgent assessment for rabies post-exposure prophylaxis."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange timely wound assessment and a practical review plan; complex hand, facial or deep bites may need transfer. Any bat bite or scratch requires urgent public health advice about Australian bat lyssavirus post-exposure prophylaxis."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt communication and the examination to the person’s needs, and offer support for decision-making without assuming incapacity. Sensory or mobility impairment may make a wound harder to notice or care for, so agree on an accessible wound-care and review plan."
   }
  ],
  "patientEducation": [
@@ -508,6 +532,444 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Common viral illness; uncomplicated bacterial infection; polypharmacy; frailty-related causes · Less common: Tuberculosis; infectious mononucleosis; travel-acquired infection; atypical infection; multimorbidity",
    "clue": "Must not miss: Sepsis; malaria; meningococcaemia; invasive fungal infection; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Infant",
+   "ddx": "Retained foreign body, Necrotising fasciitis",
+   "clue": "Head and facial bites may penetrate deeply; urgently assess for skull or intracranial injury.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller",
+   "ddx": "Lyssavirus infection: Australian bat lyssavirus or rabies",
+   "clue": "Ask the country, species and exact exposure; urgently check any overseas post-exposure treatment with public health.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Bat handler or wildlife worker",
+   "ddx": "Lyssavirus infection: Australian bat lyssavirus or rabies",
+   "clue": "Ask about bites, scratches and saliva contact, including through damaged gloves; prior vaccination changes but does not remove the need for urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy",
+   "ddx": "Pasteurella multocida infection, Simple cellulitis",
+   "clue": "Assess bite infection and prophylaxis as usual, but avoid doxycycline and check pregnancy-safe alternatives for penicillin allergy.",
+   "kind": "age-sex"
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Was the bite or scratch from a bat, or did bat saliva contact broken skin or a mucous membrane?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Australian bat lyssavirus infection",
+      "why": "Requires immediate wound washing and urgent post-exposure prophylaxis assessment."
+     }
+    ]
+   },
+   {
+    "q": "Did the exposure occur overseas, and what animal was involved?",
+    "answers": [
+     {
+      "answer": "Mammal bite or saliva exposure in a rabies-risk country",
+      "pointsTo": "Rabies",
+      "why": "Urgent post-exposure prophylaxis assessment is needed, even if some treatment was given overseas."
+     }
+    ]
+   },
+   {
+    "q": "How quickly did redness and pain develop after the bite?",
+    "answers": [
+     {
+      "answer": "Within hours, particularly after a cat bite",
+      "pointsTo": "Pasteurella multocida infection",
+      "why": "Rapid-onset wound infection is characteristic."
+     }
+    ]
+   },
+   {
+    "q": "Can you straighten and bend the bitten finger, and does passive straightening hurt?",
+    "answers": [
+     {
+      "answer": "Finger held flexed with pain on passive extension",
+      "pointsTo": "Flexor tenosynovitis",
+      "why": "Suggests infection of the flexor tendon sheath requiring emergency hand assessment."
+     }
+    ]
+   },
+   {
+    "q": "Have fever, rigors or rapidly worsening illness developed, and do you have a spleen?",
+    "answers": [
+     {
+      "answer": "Systemically unwell after a dog or cat bite, especially with asplenia",
+      "pointsTo": "Capnocytophaga canimorsus sepsis",
+      "why": "Asplenia greatly increases the risk of fulminant infection."
+     }
+    ]
+   },
+   {
+    "q": "Has a lump developed near the drainage area of a cat scratch or bite?",
+    "answers": [
+     {
+      "answer": "Tender regional node appearing over the following weeks",
+      "pointsTo": "Cat scratch disease",
+      "why": "Delayed regional lymphadenopathy is a characteristic clue."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Animal",
+    "q": "What species bit or scratched you, and was it a domestic animal, wild animal or bat?",
+    "why": "Species changes infection and lyssavirus risk."
+   },
+   {
+    "area": "Exposure",
+    "q": "Exactly when and where did it happen, including the country and any fresh- or salt-water exposure?",
+    "why": "Timing, geography and environment change likely pathogens and prophylaxis."
+   },
+   {
+    "area": "Contact",
+    "q": "Was there a bite, scratch, or saliva contact with broken skin, eyes or mouth?",
+    "why": "Defines the type of exposure and need for lyssavirus assessment."
+   },
+   {
+    "area": "Wound",
+    "q": "Where are all the wounds, and were they punctures, tears or crush injuries?",
+    "why": "Location and mechanism identify deep-structure and infection risk."
+   },
+   {
+    "area": "Animal details",
+    "q": "Is the animal identifiable and available for assessment, and was it behaving unusually?",
+    "why": "Helps public health assess relevant exposures without delaying prophylaxis."
+   },
+   {
+    "area": "Initial care",
+    "q": "What washing, dressings, closure or antibiotics have already been used?",
+    "why": "Identifies immediate care still needed and previous treatment."
+   },
+   {
+    "area": "Pain and course",
+    "q": "Is pain increasing rapidly or severe when the limb or finger is moved?",
+    "why": "May indicate deep infection or compartment syndrome."
+   },
+   {
+    "area": "Local infection",
+    "q": "When did redness, swelling, discharge or red streaking begin, and are they spreading?",
+    "why": "Establishes progression and guides investigation."
+   },
+   {
+    "area": "Systemic symptoms",
+    "q": "Have you had fever, rigors, dizziness, confusion or felt suddenly very unwell?",
+    "why": "Identifies possible sepsis."
+   },
+   {
+    "area": "Function",
+    "q": "Can you fully move and feel the affected fingers or toes, and has grip or walking changed?",
+    "why": "Screens for tendon, nerve, joint or vascular injury."
+   },
+   {
+    "area": "Foreign body",
+    "q": "Did a tooth break, or is there a persistent focal pain or sensation of something in the wound?",
+    "why": "Raises suspicion of a retained tooth or debris."
+   },
+   {
+    "area": "Host risk",
+    "q": "Do you have diabetes, liver disease, a missing or poorly functioning spleen, or take immunosuppressive medicines?",
+    "why": "These increase the risk of severe infection."
+   },
+   {
+    "area": "Immunisation",
+    "q": "How many tetanus vaccines have you had, when was the last dose, and have you previously received rabies vaccine or immunoglobulin?",
+    "why": "Determines wound prophylaxis and the appropriate lyssavirus regimen."
+   },
+   {
+    "area": "Medicines and follow-up",
+    "q": "Have you had a penicillin reaction, what medicines do you take, and can you return for review within 24–48 hours?",
+    "why": "Guides antibiotic choice, interaction checks and a feasible review plan."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Swab or aspirate of an infected wound for microscopy and culture",
+    "why": "Only if there is discharge or clinical infection; a fresh uninfected wound does not need routine culture.",
+    "positive": "Growth of a relevant organism such as Pasteurella multocida.",
+    "changes": "Tailor antibiotics to culture, susceptibility and clinical response."
+   },
+   {
+    "test": "Plain X-ray of the affected area",
+    "why": "For suspected tooth fragment, fracture, bone involvement or gas.",
+    "positive": "Radiopaque tooth fragment, fracture, bony change or soft-tissue gas.",
+    "changes": "Guides removal and urgency of surgical assessment; a normal film does not exclude deep infection."
+   },
+   {
+    "test": "Blood cultures before antibiotics if feasible",
+    "why": "For fever or systemic illness, particularly in an asplenic patient.",
+    "positive": "Growth of a bloodstream pathogen, including Capnocytophaga species.",
+    "changes": "Tailor treatment; do not delay urgent antibiotics or transfer."
+   },
+   {
+    "test": "Full blood count, CRP and renal function",
+    "why": "For significant infection, systemic illness or anticipated intravenous treatment.",
+    "positive": "Leucocytosis or elevated CRP may support inflammation; impaired renal function affects treatment.",
+    "changes": "Supports severity assessment and antibiotic dosing, but normal results do not exclude serious infection."
+   },
+   {
+    "test": "Lyssavirus exposure assessment",
+    "why": "Bat contact or a relevant overseas mammal exposure requires urgent assessment by public health.",
+    "positive": "A qualifying bite, scratch or saliva exposure to broken skin or mucosa.",
+    "changes": "Start indicated vaccine and, when appropriate, rabies immunoglobulin without waiting for symptoms or animal testing."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Pasteurella multocida infection",
+    "features": "Painful erythema and swelling developing rapidly after a cat or dog bite.",
+    "discriminator": "Onset within hours, especially after a cat puncture.",
+    "tests": "Culture discharge or aspirate if present.",
+    "expected": "Pasteurella multocida growth.",
+    "management": "Irrigate and treat uncomplicated adult infection with amoxicillin-clavulanate 875/125 mg orally twice daily, typically 7–10 days; tailor to response and culture.",
+    "disposition": "Review within 24–48 hours; ED if rapidly progressive or systemically unwell."
+   },
+   {
+    "tier": "common",
+    "condition": "Simple cellulitis",
+    "features": "Expanding warmth, erythema and tenderness around the bite.",
+    "discriminator": "Superficial spreading inflammation without evidence of a deeper collection or structural involvement.",
+    "tests": "Clinical diagnosis; culture any purulent discharge.",
+    "expected": "Spreading erythema; culture may identify causative organisms.",
+    "management": "Irrigate, elevate and mark the border; for uncomplicated adult bite-associated infection use amoxicillin-clavulanate 875/125 mg orally twice daily, typically 7–10 days.",
+    "disposition": "Review within 24–48 hours; ED sooner for rapid spread, severe pain or systemic illness."
+   },
+   {
+    "tier": "common",
+    "condition": "Retained foreign body",
+    "features": "Persistent focal pain, a palpable fragment or delayed healing after a bite.",
+    "discriminator": "A broken animal tooth or focal tenderness at a puncture.",
+    "tests": "Plain X-ray; ultrasound if a radiolucent fragment is suspected.",
+    "expected": "Visible tooth fragment or a focal foreign body.",
+    "management": "Irrigate and remove an accessible fragment if safe; arrange surgical removal if deep or near important structures.",
+    "disposition": "Urgent surgical assessment for deep or neurovascularly adjacent fragments; otherwise review wound within 24–48 hours."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Cat scratch disease",
+    "features": "Papule at a cat scratch or bite followed by tender regional lymphadenopathy.",
+    "discriminator": "Regional node enlargement developing over 1–3 weeks after cat contact.",
+    "tests": "Usually clinical; Bartonella henselae serology if diagnosis is uncertain.",
+    "expected": "Compatible regional lymphadenopathy; supportive positive Bartonella serology when tested.",
+    "management": "Usually supportive care and analgesia; seek infectious diseases advice for severe or atypical disease.",
+    "disposition": "GP review within 1–2 weeks; earlier review for worsening nodes, fever or systemic illness."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Septic arthritis",
+    "features": "Hot, swollen joint with marked pain and restricted active and passive movement after a bite.",
+    "discriminator": "Puncture directly over a joint with painful restricted joint movement.",
+    "tests": "Urgent joint aspiration for cell count and culture, with blood cultures when appropriate.",
+    "expected": "Purulent inflammatory synovial fluid or positive culture.",
+    "management": "Urgent joint drainage and intravenous antibiotics directed by the treating hospital; do not delay transfer.",
+    "disposition": "Immediate ED and orthopaedic or hand surgical assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Osteomyelitis",
+    "features": "Persistent deep focal pain, swelling or a non-healing wound after a bite.",
+    "discriminator": "Deep puncture to bone or persistent focal bony tenderness.",
+    "tests": "Plain X-ray initially; MRI and bone sampling when indicated.",
+    "expected": "MRI marrow changes or a positive bone culture; early X-ray may be normal.",
+    "management": "Obtain specialist advice on bone sampling, prolonged antibiotics and possible debridement.",
+    "disposition": "Urgent orthopaedic and infectious diseases assessment; ED if systemically unwell."
+   },
+   {
+    "tier": "rare",
+    "condition": "Lyssavirus infection: Australian bat lyssavirus or rabies",
+    "features": "Exposure may initially be asymptomatic; established disease can cause progressive encephalitis, hydrophobia or paralysis.",
+    "discriminator": "Australian bat exposure or a relevant mammal exposure overseas; do not wait for symptoms.",
+    "tests": "Exposure assessment for prophylaxis; specialist PCR testing of appropriate samples if clinical disease is suspected.",
+    "expected": "A qualifying exposure prompts prophylaxis; PCR may detect lyssavirus in established disease.",
+    "management": "Wash immediately with soap and running water for 15 minutes; urgently arrange rabies vaccine and, if indicated, rabies immunoglobulin according to exposure and prior vaccination status.",
+    "disposition": "Immediate public health advice and urgent assessment for post-exposure prophylaxis; suspected clinical disease requires immediate ED and infectious diseases involvement."
+   },
+   {
+    "tier": "rare",
+    "condition": "Tetanus",
+    "features": "Trismus, muscle rigidity and painful spasms after a contaminated wound.",
+    "discriminator": "Generalised rigidity or spasms in a person with incomplete or uncertain tetanus vaccination.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Characteristic trismus, rigidity or stimulus-triggered spasms.",
+    "management": "Urgent hospital treatment including tetanus immunoglobulin, wound care, spasm control and vaccination as directed by specialists.",
+    "disposition": "Immediate ED transfer; call 000 for spasms, breathing difficulty or instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Flexor tenosynovitis",
+    "features": "Finger held flexed, fusiform swelling, flexor sheath tenderness and pain on passive extension.",
+    "discriminator": "Pain on passive extension with tenderness along the flexor sheath after a finger puncture.",
+    "tests": "Primarily clinical; blood tests and imaging must not delay surgical assessment.",
+    "expected": "Characteristic flexor sheath signs; signs can be incomplete.",
+    "management": "Urgent hand surgical assessment, intravenous antibiotics and operative washout when indicated.",
+    "disposition": "Immediate ED and hand surgery referral."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Capnocytophaga canimorsus sepsis",
+    "features": "Fever, rigors and rapidly progressive sepsis after dog or cat saliva exposure.",
+    "discriminator": "Asplenia, cirrhosis or immunosuppression with systemic illness after a bite.",
+    "tests": "Blood cultures, lactate and sepsis assessment.",
+    "expected": "Blood culture may grow Capnocytophaga; elevated lactate may indicate severe illness.",
+    "management": "Immediate sepsis resuscitation and intravenous antibiotics in hospital; do not wait for culture results.",
+    "disposition": "Immediate ED transfer; call 000 for shock, confusion or rapid deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Necrotising fasciitis",
+    "features": "Rapidly progressive severe pain and swelling, potentially with skin discolouration, bullae or systemic toxicity.",
+    "discriminator": "Pain out of proportion and rapid progression after a bite.",
+    "tests": "Clinical diagnosis; imaging or blood tests must not delay surgery.",
+    "expected": "Rapidly progressive soft-tissue findings; imaging may show gas but absence does not exclude it.",
+    "management": "Immediate surgical debridement, resuscitation and broad intravenous antibiotics under hospital guidance.",
+    "disposition": "Immediate ED transfer and surgical referral; call 000 if unstable."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Compartment syndrome",
+    "features": "Severe escalating pain, tense swelling and pain on passive stretch after a crush bite.",
+    "discriminator": "Pain out of proportion with pain on passive stretch; pulses may still be present.",
+    "tests": "Primarily clinical; compartment pressure measurement if the diagnosis is uncertain and assessment is available.",
+    "expected": "Tense compartment with severe stretch pain or elevated compartment pressure.",
+    "management": "Remove constricting dressings and arrange immediate surgical assessment for possible fasciotomy.",
+    "disposition": "Immediate ED transfer and surgical referral."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Diabetes mellitus",
+    "features": "Delayed wound healing or unusually severe infection may reveal previously unrecognised diabetes.",
+    "discriminator": "Poor healing with hyperglycaemic symptoms or recurrent infections.",
+    "tests": "Blood glucose and HbA1c.",
+    "expected": "Elevated glucose or HbA1c meeting diagnostic criteria on appropriate confirmation.",
+    "management": "Manage the wound and arrange diabetes assessment and treatment according to glucose level and clinical status.",
+    "disposition": "Prompt GP review of results; ED for marked hyperglycaemia with vomiting, dehydration or altered consciousness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Anxiety",
+    "features": "Persistent fear of rabies despite assessment showing no relevant exposure.",
+    "discriminator": "Distress persists after a clear exposure history and risk explanation.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Anxiety linked to the perceived exposure without a qualifying lyssavirus exposure.",
+    "management": "Validate concerns, explain the exposure assessment and offer appropriate psychological support.",
+    "disposition": "GP review within 1–2 weeks if distress persists; reassess urgently if new exposure information emerges."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Spinal dysfunction",
+    "features": "Limb pain or altered sensation in a distribution extending beyond the bite wound.",
+    "discriminator": "Neck or back pain with a dermatomal pattern not confined to the wound.",
+    "tests": "Clinical neurological and spinal examination; imaging only when indicated.",
+    "expected": "A reproducible spinal or radicular pattern on examination.",
+    "management": "Treat the bite separately and manage the spinal condition according to examination findings.",
+    "disposition": "GP review within 1–2 weeks; urgent assessment for progressive weakness, saddle sensory loss or bladder or bowel dysfunction."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "875/125 mg",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "Adults: 3–5 days for high-risk bite prophylaxis; typically 7–10 days for established uncomplicated infection",
+    "adverse": "Diarrhoea, nausea, rash",
+    "contraindications": "Serious penicillin hypersensitivity or previous amoxicillin-clavulanate-associated cholestatic jaundice",
+    "monitoring": "Review wound within 24–48 hours; check renal function when indicated and INR if taking warfarin.",
+    "source": "Therapeutic Guidelines: bite wounds"
+   },
+   {
+    "drug": "doxycycline",
+    "dose": "100 mg",
+    "route": "oral",
+    "frequency": "twice daily, with metronidazole when used as the adult penicillin-allergy alternative",
+    "adverse": "Photosensitivity, oesophagitis, nausea",
+    "contraindications": "Pregnancy; check age and allergy suitability.",
+    "monitoring": "Review clinical response; separate from iron, calcium and antacids.",
+    "source": "Therapeutic Guidelines: bite wounds"
+   },
+   {
+    "drug": "metronidazole",
+    "dose": "400 mg",
+    "route": "oral",
+    "frequency": "twice daily, with doxycycline when used as the adult penicillin-allergy alternative",
+    "adverse": "Nausea, metallic taste",
+    "contraindications": "Hypersensitivity; check pregnancy suitability and interactions.",
+    "monitoring": "Review clinical response and interactions, including warfarin.",
+    "source": "Therapeutic Guidelines: bite wounds"
+   },
+   {
+    "drug": "diphtheria-tetanus vaccine",
+    "dose": "0.5 mL",
+    "route": "intramuscular",
+    "frequency": "single dose when indicated for wound management",
+    "duration": "As determined by vaccination history",
+    "adverse": "Injection-site pain, fever",
+    "contraindications": "Anaphylaxis to a previous dose or vaccine component",
+    "monitoring": "Observe after vaccination and arrange completion of the primary course if required.",
+    "source": "Australian Immunisation Handbook: tetanus"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for uncontrolled bleeding, breathing difficulty, confusion, collapse or rapidly progressive severe illness.",
+    "Go immediately to ED for rapidly increasing or disproportionate pain, a painful swollen finger held flexed, inability to move a joint, numbness, or rapidly spreading redness.",
+    "Any bat bite, scratch or saliva contact with broken skin or mucosa, or relevant overseas mammal exposure, needs immediate washing and urgent public health-guided prophylaxis assessment."
+   ],
+   "amber": [
+    "Arrange review within 24–48 hours for a high-risk bite or treated wound infection; seek earlier review for increasing redness, swelling, discharge or fever.",
+    "Contact the GP if antibiotics cause a rash, troublesome diarrhoea or vomiting, or if wound care and review are difficult to access."
+   ],
+   "green": [
+    "Wash the wound, keep the dressing clean, elevate the limb and follow the agreed wound-care plan.",
+    "Take prescribed antibiotics as directed and attend the planned review."
+   ]
+  },
+  "pearls": [
+   "Wash immediately with soap and running water for 15 minutes after a possible lyssavirus exposure; do not wait for animal testing before arranging indicated prophylaxis.",
+   "Document distal sensation, movement and perfusion; a small puncture can conceal tendon or joint penetration.",
+   "Do not routinely culture a fresh uninfected wound; sample discharge when infection is present.",
+   "Check tetanus primary vaccination and booster history: immunoglobulin may also be needed for a tetanus-prone wound when vaccination is incomplete or uncertain.",
+   "Avoid primary closure of infected wounds and high-risk hand punctures; suitable facial wounds may be closed after thorough assessment and irrigation.",
+   "For penicillin allergy, confirm the reaction and check an appropriate alternative and duration against current Australian guidance, especially in pregnancy or children."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Retained foreign body, Necrotising fasciitis",
+    "clue": "Head and facial bites may penetrate deeply; urgently assess for skull or intracranial injury."
+   },
+   {
+    "variant": "Returned traveller",
+    "ddx": "Lyssavirus infection: Australian bat lyssavirus or rabies",
+    "clue": "Ask the country, species and exact exposure; urgently check any overseas post-exposure treatment with public health."
+   },
+   {
+    "variant": "Bat handler or wildlife worker",
+    "ddx": "Lyssavirus infection: Australian bat lyssavirus or rabies",
+    "clue": "Ask about bites, scratches and saliva contact, including through damaged gloves; prior vaccination changes but does not remove the need for urgent assessment."
+   },
+   {
+    "variant": "Pregnancy",
+    "ddx": "Pasteurella multocida infection, Simple cellulitis",
+    "clue": "Assess bite infection and prophylaxis as usual, but avoid doxycycline and check pregnancy-safe alternatives for penicillin allergy."
+   }
+  ]
+ }
 }

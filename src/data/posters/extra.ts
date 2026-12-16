@@ -9,12 +9,15 @@ import cervical_spine_examination_clinical_guide from "@/assets/exam-plates/cerv
 import clinical_facial_features_reference_chart from "@/assets/exam-plates/clinical-facial-features-reference-chart.webp.asset.json";
 import cns_examination_clinical_reference_poster from "@/assets/exam-plates/cns-examination-clinical-reference-poster.webp.asset.json";
 import comprehensive_abdominal_examination_infographic from "@/assets/exam-plates/comprehensive-abdominal-examination-infographic.webp.asset.json";
+import ankle_exam_key_tests from "@/assets/clinical-plates/08_Clinical_Examination_and_Signs/ankle-examination-key-tests-and-positive-findings.webp.asset.json";
+import apophysitis_sites from "@/assets/clinical-plates/08_Clinical_Examination_and_Signs/apophysitis-typical-sites-and-key-points.webp.asset.json";
 import comprehensive_ankle_examination_clinical_infographic from "@/assets/exam-plates/comprehensive-ankle-examination-clinical-infographic.webp.asset.json";
 import comprehensive_facial_and_ocular_signs_atlas from "@/assets/exam-plates/comprehensive-facial-and-ocular-signs-atlas.webp.asset.json";
 import comprehensive_foot_examination_clinical_guide from "@/assets/exam-plates/comprehensive-foot-examination-clinical-guide.webp.asset.json";
 import comprehensive_shoulder_examination_infographic from "@/assets/exam-plates/comprehensive-shoulder-examination-infographic.webp.asset.json";
 import elbow_examination_key_findings_and_management from "@/assets/exam-plates/elbow-examination-key-findings-and-management.webp.asset.json";
 import ent_examination_normal_and_positive_findings from "@/assets/exam-plates/ent-examination-normal-and-positive-findings.webp.asset.json";
+import general_vision_tests from "@/assets/uploaded-teaching/general-vision-tests.webp.asset.json";
 import eye_examination_positive_findings_guide from "@/assets/exam-plates/eye-examination-positive-findings-guide.webp.asset.json";
 import fundoscopy_and_iop_positive_findings_guide from "@/assets/exam-plates/fundoscopy-and-iop-positive-findings-guide.webp.asset.json";
 import general_appearance_positive_findings from "@/assets/exam-plates/general-appearance-positive-findings.webp.asset.json";
@@ -50,7 +53,7 @@ export const PLATES: Record<string, Plate[]> = {
   ent: [pl(ent_examination_normal_and_positive_findings, "Ear, nose and throat – normal vs positive findings"), pl(mouth_throat_and_neck_examination_guide, "Mouth, throat and neck examination"), pl(special_senses_examination_guide, "Special senses – hearing, smell and taste")],
   neuro: [pl(cns_examination_clinical_reference_poster, "Central nervous system examination – cranial nerves, cerebellum, higher function")],
   pns: [pl(peripheral_nervous_system_examination_guide, "Peripheral nervous system examination guide"), pl(peripheral_nervous_system_examination_guide_1, "Peripheral nervous system – tone, power, reflexes"), pl(peripheral_nervous_system_examination_guide_2, "Peripheral nervous system – sensation, coordination, gait")],
-  eye: [pl(visual_function_assessment_guide, "Visual function – acuity, fields, colour, pupils"), pl(anterior_segment_eye_exam_guide, "Anterior segment – lids, conjunctiva, cornea, iris"), pl(eye_examination_positive_findings_guide, "Eye examination – positive findings"), pl(fundoscopy_and_iop_positive_findings_guide, "Fundoscopy and intraocular pressure – positive findings"), pl(special_senses_examination_guide, "Special senses overview")],
+  eye: [pl(general_vision_tests, "General vision tests – acuity, fields and core eye assessment"), pl(visual_function_assessment_guide, "Visual function – acuity, fields, colour, pupils"), pl(anterior_segment_eye_exam_guide, "Anterior segment – lids, conjunctiva, cornea, iris"), pl(eye_examination_positive_findings_guide, "Eye examination – positive findings"), pl(fundoscopy_and_iop_positive_findings_guide, "Fundoscopy and intraocular pressure – positive findings"), pl(special_senses_examination_guide, "Special senses overview")],
   face: [pl(general_appearance_positive_findings, "General appearance – positive findings"), pl(head_scalp_and_face_examination_findings, "Head, scalp and face findings"), pl(head_face_and_neck_examination_guide, "Head, face and neck examination"), pl(comprehensive_facial_and_ocular_signs_atlas, "Facial and ocular signs atlas"), pl(various_facies_in_disease_syndromes, "Facies in disease and syndromes"), pl(clinical_facial_features_reference_chart, "Clinical facial features reference")],
   breast: [pl(breast_examination_clinical_approach_infographic, "Breast examination – clinical approach")],
   paeds: [pl(paediatric_examination_clinical_guide_infographic, "Paediatric examination – approach by age"), pl(paediatric_examination_key_clinical_signs, "Paediatric examination – key clinical signs")],
@@ -58,7 +61,7 @@ export const PLATES: Record<string, Plate[]> = {
   mse: [pl(psychiatric_examination_mental_state_examination_guide, "Mental state examination guide")],
   foot: [pl(comprehensive_foot_examination_clinical_guide, "Foot examination incl. diabetic foot")],
   lymph: [pl(lymphatic_system_examination_infographic, "Lymphatic system – node groups and examination")],
-  msk: [pl(cervical_spine_examination_clinical_guide, "Cervical spine"), pl(thoracic_spine_examination_clinical_guide, "Thoracic spine"), pl(lumbosacral_spine_examination_clinical_guide, "Lumbosacral spine"), pl(comprehensive_shoulder_examination_infographic, "Shoulder"), pl(elbow_examination_key_findings_and_management, "Elbow"), pl(wrist_and_hand_examination_clinical_infographic, "Wrist and hand"), pl(hip_examination_clinical_infographic, "Hip"), pl(hip_examination_clinical_cheat_sheet, "Hip – cheat sheet"), pl(knee_examination_clinical_approach_infographic, "Knee"), pl(comprehensive_ankle_examination_clinical_infographic, "Ankle")],
+  msk: [pl(cervical_spine_examination_clinical_guide, "Cervical spine"), pl(thoracic_spine_examination_clinical_guide, "Thoracic spine"), pl(lumbosacral_spine_examination_clinical_guide, "Lumbosacral spine"), pl(comprehensive_shoulder_examination_infographic, "Shoulder"), pl(elbow_examination_key_findings_and_management, "Elbow"), pl(wrist_and_hand_examination_clinical_infographic, "Wrist and hand"), pl(hip_examination_clinical_infographic, "Hip"), pl(hip_examination_clinical_cheat_sheet, "Hip – cheat sheet"), pl(knee_examination_clinical_approach_infographic, "Knee"), pl(comprehensive_ankle_examination_clinical_infographic, "Ankle"), pl(ankle_exam_key_tests, "Ankle – key tests and positive findings"), pl(apophysitis_sites, "Apophysitis – typical sites")],
 };
 
 const H = (h: string, icon: string, items: string[]) => ({ h, icon, items });

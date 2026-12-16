@@ -1,3 +1,10 @@
+import { SelectionToolbar } from "@/components/SelectionToolbar";
+import { PictureTools } from "@/components/PictureTools";
+import { HeadingPictureSpaces } from "@/components/PictureSpaces";
+import { useIsOwner } from "@/lib/owner";
+import { SiteHeader } from "@/components/SiteHeader";
+import { useSiteStatus, showOffline } from "@/lib/siteStatus";
+import { useRouterState } from "@tanstack/react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -9,6 +16,8 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+
+import { blockReadingShortcut, isEditingTarget } from "@/lib/readingProtection";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -81,12 +90,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" },
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
   }),
   shellComponent: RootShell,
@@ -109,14 +118,60 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function OfflineGate({ children }: { children: ReactNode }) {
+  const staff = useIsOwner();
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  const { data } = useSiteStatus();
+  if (!showOffline(data, staff, path)) return <>{children}</>;
+  return (
+    <main className="mx-auto flex min-h-[70vh] max-w-xl flex-col items-center justify-center px-6 text-center">
+      <h1 className="font-display text-3xl font-bold text-navy">GP Atlas is offline for maintenance</h1>
+      <p className="mt-4 text-base">{data?.message || "We are updating GP Atlas and will be back shortly. Thank you for your patience."}</p>
+    </main>
+  );
+}
+
+function OwnerLink() {
+  const staff = useIsOwner();
+  if (!staff) return null;
+  return (
+    <Link to="/owner" data-testid="owner-link" className="fixed bottom-3 left-3 z-50 rounded-full border border-navy bg-background/95 px-3 py-1.5 text-xs font-semibold text-navy shadow-md hover:bg-secondary print:hidden">
+      Owner dashboard
+    </Link>
+  );
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  // Content protection: no right-click menu, no print or save shortcuts.
+  return (
+    <QueryClientProvider client={queryClient}>
+      <ReadingGuard />
+      <SelectionToolbar />
+      <PictureTools />
+      <HeadingPictureSpaces />
+      <OwnerLink />
+      <OfflineGate>
+      <SiteHeader />
+      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <div id="main-content" tabIndex={-1} className="outline-hidden"><Outlet /></div>
+      </OfflineGate>
+      <p role="note" data-testid="accuracy-notice" className="border-t bg-secondary/60 px-4 py-3 pb-14 text-center text-xs text-muted-foreground print:hidden">
+        ⚠ Please note: there may be inaccuracies in statistics, text, doses, images and other content. We are working on them continuously to provide correct information. Always check doses and clinical decisions against current guidelines.
+      </p>
+    </QueryClientProvider>
+  );
+}
+
+/** Readers: no right-click, print, save or copy. Owner/editors: everything allowed (select, copy, paste, print). */
+function ReadingGuard() {
+  const privileged = useIsOwner();
   useEffect(() => {
+    document.body.classList.toggle("privileged", privileged);
+    if (privileged) return;
     const noMenu = (e: MouseEvent) => e.preventDefault();
     const noKeys = (e: KeyboardEvent) => {
       const k = e.key.toLowerCase();
-      if ((e.ctrlKey || e.metaKey) && (k === "p" || k === "s")) e.preventDefault();
+      if (blockReadingShortcut(k, e.ctrlKey || e.metaKey, isEditingTarget(e.target))) e.preventDefault();
     };
     const noCopy = (e: Event) => { const t = e.target as HTMLElement | null; if (!t?.closest?.("input,textarea,[contenteditable]")) e.preventDefault(); };
     document.addEventListener("contextmenu", noMenu);
@@ -124,12 +179,6 @@ function RootComponent() {
     document.addEventListener("copy", noCopy);
     document.addEventListener("dragstart", noCopy);
     return () => { document.removeEventListener("contextmenu", noMenu); document.removeEventListener("keydown", noKeys); document.removeEventListener("copy", noCopy); document.removeEventListener("dragstart", noCopy); };
-  }, []);
-
-  return (
-    <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
-    </QueryClientProvider>
-  );
+  }, [privileged]);
+  return null;
 }

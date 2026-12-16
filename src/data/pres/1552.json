@@ -595,6 +595,22 @@
   {
    "group": "Culturally and linguistically diverse patients",
    "advice": "Use an interpreter for result disclosure and confirm understanding with teach-back. Written recall letters may need translation or supported explanation."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "For an abnormal newborn bloodspot screen, follow the screening program’s instructions promptly, as some conditions require urgent assessment or treatment. Explain the result and next steps to the parent or carer, including whether a repeat sample or specialist review is needed."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange follow-up that accounts for travel, local test availability and sample transport, using telehealth where appropriate. Agree on a reliable recall plan and ensure urgent results are not delayed by access barriers."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide results in an accessible format and offer communication or decision-making support suited to the person’s needs. Assess consent individually and arrange accessible facilities and any practical assistance needed for follow-up testing."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person’s name and pronouns and discuss screening eligibility based on organs present, relevant history and exposure rather than assumptions about gender or sexuality. Explain follow-up options sensitively and protect confidentiality."
   }
  ],
  "patientEducation": [
@@ -790,5 +806,348 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Screen-detected asymptomatic disease requiring immediate specialised intervention, Inadequate sample or pre-analytical error",
+   "clue": "For an abnormal newborn bloodspot result, follow the screening laboratory's instructions immediately; some results need urgent specialist assessment rather than routine repeat sampling.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Occupational or pregnancy-related screening pathway",
+   "clue": "Identify gestation and the exact antenatal result; a clinically significant red-cell antibody needs prompt maternity and transfusion-service liaison.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman or other person with a cervix",
+   "ddx": "True positive screening result needing confirmation and staging",
+   "clue": "Use the precise HPV type, cytology and screening history to select the National Cervical Screening Program pathway.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Occupation or activity with a relevant exposure",
+   "ddx": "Occupational or pregnancy-related screening pathway",
+   "clue": "Identify the agent, exposure dates and workplace testing protocol; involve occupational medicine when indicated.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What does the original report say, and which screening programme sent it?",
+    "answers": [
+     {
+      "answer": "Positive bowel screening result",
+      "pointsTo": "True positive screening result needing confirmation and staging",
+      "why": "A positive faecal immunochemical test needs diagnostic follow-up, usually colonoscopy; it is not a cancer diagnosis."
+     },
+     {
+      "answer": "Inadequate sample",
+      "pointsTo": "Inadequate sample or pre-analytical error",
+      "why": "The programme should advise whether and when to repeat collection."
+     },
+     {
+      "answer": "Urgent or critical result",
+      "pointsTo": "Screen-detected asymptomatic disease requiring immediate specialised intervention",
+      "why": "The exact value and clinical context determine the urgency."
+     }
+    ]
+   },
+   {
+    "q": "Do you have new symptoms despite a normal result?",
+    "answers": [
+     {
+      "answer": "Yes, symptoms were present at the time of screening",
+      "pointsTo": "False-negative screen with ongoing symptoms",
+      "why": "A negative screen cannot exclude symptomatic disease."
+     },
+     {
+      "answer": "Yes, symptoms developed after screening",
+      "pointsTo": "Interval disease arising after a recent normal screen",
+      "why": "New symptoms require diagnostic assessment rather than waiting for the next screen."
+     }
+    ]
+   },
+   {
+    "q": "Has a next step been arranged, and who is tracking it?",
+    "answers": [
+     {
+      "answer": "No appointment or recall has been arranged",
+      "pointsTo": "System failure causing missed recall or delayed diagnosis",
+      "why": "A named clinician should clarify and track the pathway."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Original screening report and programme recommendation",
+    "why": "Verify identity, test, result category and recommended action.",
+    "positive": "A documented positive, inadequate or urgent result.",
+    "changes": "Determines whether diagnostic referral, repeat collection or urgent assessment is needed."
+   },
+   {
+    "test": "Colonoscopy after positive bowel screening",
+    "why": "Investigate blood detected by faecal immunochemical testing.",
+    "positive": "A colorectal lesion or polyp, with histology where sampled.",
+    "changes": "Histology and findings guide treatment and surveillance."
+   },
+   {
+    "test": "Diagnostic breast assessment after a screening recall",
+    "why": "Characterise the recalled imaging finding.",
+    "positive": "A suspicious lesion on targeted imaging or malignancy on biopsy.",
+    "changes": "Guides biopsy, specialist treatment or return to the advised screening pathway."
+   },
+   {
+    "test": "Repeat potassium on a promptly collected non-haemolysed sample, with ECG",
+    "why": "Assess a critical potassium result and possible sample artefact.",
+    "positive": "Persistently elevated potassium or ECG changes such as peaked T waves.",
+    "changes": "Confirmed or suspected significant hyperkalaemia requires urgent treatment; do not delay transfer for repeat results."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "True positive screening result needing confirmation and staging",
+    "features": "Positive bowel faecal immunochemical test in a person without bowel symptoms.",
+    "discriminator": "The test detects human blood, not its source or cancer itself.",
+    "tests": "Colonoscopy with biopsy or polypectomy where indicated.",
+    "expected": "A bleeding colorectal lesion or polyp; histology identifies its nature.",
+    "management": "Explain uncertainty and arrange diagnostic colonoscopy; do not repeat the screening test instead of referral.",
+    "disposition": "Refer for colonoscopy promptly under the bowel screening pathway; track appointment and histology."
+   },
+   {
+    "tier": "common",
+    "condition": "Borderline or false-positive screening result",
+    "features": "A screening abnormality is not confirmed on the pathway's diagnostic assessment.",
+    "discriminator": "A complete diagnostic work-up does not identify the suspected disease.",
+    "tests": "Programme-directed diagnostic assessment, such as targeted breast imaging and biopsy if indicated.",
+    "expected": "No suspicious lesion or benign pathology concordant with imaging.",
+    "management": "Explain the completed assessment and follow the service's recommended surveillance.",
+    "disposition": "GP review when the assessment report is available; return to the advised screening schedule."
+   },
+   {
+    "tier": "common",
+    "condition": "Inadequate sample or pre-analytical error",
+    "features": "The report states that the sample was unsatisfactory or could not be analysed.",
+    "discriminator": "No valid positive or negative result was produced.",
+    "tests": "Repeat collection as directed by the relevant programme.",
+    "expected": "A satisfactory sample yielding a reportable result.",
+    "management": "Explain collection instructions and correct the identified collection or transport problem.",
+    "disposition": "Arrange repeat within the programme's specified timeframe and track the result."
+   },
+   {
+    "tier": "common",
+    "condition": "Expected abnormality in the setting of known disease or treatment",
+    "features": "The finding is consistent with a documented diagnosis or treatment and prior results.",
+    "discriminator": "Prior reports demonstrate a stable, previously assessed abnormality.",
+    "tests": "Compare current and prior results; order disease-specific monitoring only if indicated.",
+    "expected": "A result consistent with the established baseline or expected treatment effect.",
+    "management": "Continue the documented disease-specific plan; do not assume a new change is expected without assessment.",
+    "disposition": "GP or treating specialist review according to the existing plan."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hereditary syndrome needing genetic counselling",
+    "features": "Strong family history or a known familial pathogenic variant in an otherwise well person.",
+    "discriminator": "Multiple related cancers, early diagnoses or a documented familial variant suggest inherited risk.",
+    "tests": "Verify family diagnoses and offer genetic counselling; testing is selected by the genetics service.",
+    "expected": "A pathogenic familial variant may be identified when testing is appropriate.",
+    "management": "Discuss inherited risk and tailored surveillance without assuming disease is present.",
+    "disposition": "Refer to familial cancer or clinical genetics service; timing depends on the family history."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "False-negative screen with ongoing symptoms",
+    "features": "Persistent symptoms were present despite a negative screening result.",
+    "discriminator": "For example, a persistent breast lump requires assessment even after a normal mammogram.",
+    "tests": "Diagnostic breast imaging and biopsy if clinically indicated.",
+    "expected": "A corresponding lesion may be identified on targeted imaging or biopsy.",
+    "management": "Investigate the symptom diagnostically rather than repeating routine screening.",
+    "disposition": "Prompt GP assessment and breast specialist referral according to findings."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Interval disease arising after a recent normal screen",
+    "features": "A new symptom or lesion develops after a previously normal screen.",
+    "discriminator": "The symptom arose between scheduled screens rather than being present at the prior test.",
+    "tests": "Symptom-directed diagnostic assessment, such as breast imaging and biopsy for a new suspicious lump.",
+    "expected": "A new lesion may be identified and characterised on imaging or histology.",
+    "management": "Do not wait for the next screening invitation; assess the new finding.",
+    "disposition": "Prompt GP review and specialty referral based on the clinical findings."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Laboratory/sample mix-up or clerical error",
+    "features": "Patient identifiers, collection details or reported results conflict with the clinical record.",
+    "discriminator": "The discrepancy cannot be reconciled with the request or specimen details.",
+    "tests": "Ask the laboratory to verify identifiers and specimen chain; recollect if advised.",
+    "expected": "A confirmed identification discrepancy or a valid result from a correctly identified repeat sample.",
+    "management": "Notify the laboratory and document the discrepancy; avoid acting on an unverified attribution.",
+    "disposition": "Resolve promptly with the laboratory; urgent clinical abnormalities still require immediate assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Test interference from heterophile antibodies or unusual biological variation",
+    "features": "An immunoassay result is repeatedly inconsistent with the clinical picture or other tests.",
+    "discriminator": "The result changes with an alternative assay or interference-blocking method.",
+    "tests": "Discuss alternative assay or interference studies with the laboratory.",
+    "expected": "Discordant results between methods or correction after interference testing.",
+    "management": "Avoid diagnosis or treatment based solely on the disputed assay while the discrepancy is investigated.",
+    "disposition": "GP review of laboratory advice and relevant specialist referral if unresolved."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Screen-detected asymptomatic disease requiring immediate specialised intervention",
+    "features": "A critical potassium result is reported, even if the person feels well.",
+    "discriminator": "The actual potassium value, ECG and renal context determine immediate risk; symptoms may be absent.",
+    "tests": "Urgent ECG and repeat potassium on a non-haemolysed sample; assess renal function.",
+    "expected": "Persistent hyperkalaemia and possibly peaked T waves or other conduction changes.",
+    "management": "Arrange urgent assessment and treatment according to the result and ECG; do not delay transfer while waiting for repeat testing.",
+    "disposition": "Immediate ED assessment for significant hyperkalaemia, ECG changes or symptoms; use ambulance if unstable."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Occupational or pregnancy-related screening pathway",
+    "features": "Antenatal testing identifies a clinically significant maternal red-cell antibody.",
+    "discriminator": "Antibody specificity and titre, previous affected pregnancy and gestation guide fetal risk.",
+    "tests": "Blood group and antibody identification, with antibody monitoring and fetal assessment as advised.",
+    "expected": "A clinically significant antibody is identified; rising titres or abnormal fetal assessment may indicate risk.",
+    "management": "Discuss the result with the maternity and transfusion services; follow their antibody-specific plan.",
+    "disposition": "Prompt obstetric referral; same-day maternity assessment if advised by the service or if pregnancy danger symptoms are present."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "System failure causing missed recall or delayed diagnosis",
+    "features": "An abnormal result has no documented completed follow-up or the patient was not contacted.",
+    "discriminator": "The recommended appointment, investigation or result cannot be verified as completed.",
+    "tests": "Audit the original report, referral, booking and outcome with the patient and receiving service.",
+    "expected": "An overdue or missing follow-up step is identified.",
+    "management": "Contact the patient, arrange the outstanding step and assign a named clinician to track completion.",
+    "disposition": "Review promptly; use the original result and current symptoms to set urgency."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe breathing difficulty, stroke symptoms, severe chest pain, uncontrolled bleeding or immediate danger of self-harm.",
+    "Seek immediate ED or maternity assessment for severe abdominal pain, heavy pregnancy bleeding, serious post-procedure symptoms or a critical result when directed."
+   ],
+   "amber": [
+    "Contact the GP or screening service promptly if the result is labelled urgent, symptoms develop despite a normal screen, or the recommended appointment has not been arranged.",
+    "If a repeat sample cannot be collected or a referral is delayed, contact the named follow-up clinician rather than waiting for the next routine screen."
+   ],
+   "green": [
+    "Keep the report and written follow-up plan, including the appointment date and who will check the result.",
+    "Ask for an interpreter or support person and use teach-back to confirm the next step."
+   ]
+  },
+  "pearls": [
+   "A positive screening result is not necessarily a diagnosis; a negative result does not rule out disease in a symptomatic person.",
+   "Use the exact programme pathway: repeating a positive bowel screening test does not replace diagnostic colonoscopy.",
+   "Do not start, stop or alter anticoagulants or other medicines solely because a screening procedure is planned; agree on a procedure-specific plan with the treating team.",
+   "Document informed refusal, the discussion of consequences and a plan to revisit the decision; track outstanding results and referrals."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Screen-detected asymptomatic disease requiring immediate specialised intervention, Inadequate sample or pre-analytical error",
+    "clue": "For an abnormal newborn bloodspot result, follow the screening laboratory's instructions immediately; some results need urgent specialist assessment rather than routine repeat sampling."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Occupational or pregnancy-related screening pathway",
+    "clue": "Identify gestation and the exact antenatal result; a clinically significant red-cell antibody needs prompt maternity and transfusion-service liaison."
+   },
+   {
+    "variant": "Adult woman or other person with a cervix",
+    "ddx": "True positive screening result needing confirmation and staging",
+    "clue": "Use the precise HPV type, cytology and screening history to select the National Cervical Screening Program pathway."
+   },
+   {
+    "variant": "Occupation or activity with a relevant exposure",
+    "ddx": "Occupational or pregnancy-related screening pathway",
+    "clue": "Identify the agent, exposure dates and workplace testing protocol; involve occupational medicine when indicated."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Result",
+    "q": "Which test and programme produced the result, when was it collected, and can we see the original report?",
+    "why": "Establishes the exact pathway and wording."
+   },
+   {
+    "area": "Result category",
+    "q": "Was it described as positive, borderline, inadequate, negative or urgent, and what explanation were you given?",
+    "why": "These categories have different next steps."
+   },
+   {
+    "area": "Immediate safety",
+    "q": "Were you contacted urgently, given a critical value or told to attend hospital today?",
+    "why": "Identifies potentially time-critical results."
+   },
+   {
+    "area": "Current red flags",
+    "q": "Do you currently have severe pain, heavy bleeding, breathlessness, fainting, confusion, fever or pregnancy-related bleeding?",
+    "why": "Symptoms may require urgent assessment regardless of the screening pathway."
+   },
+   {
+    "area": "Symptoms",
+    "q": "Have you noticed a lump, bleeding, bowel change, cough, weight loss or another new symptom, and when did it start?",
+    "why": "Symptoms require diagnostic assessment even after a negative screen."
+   },
+   {
+    "area": "Reason for screening",
+    "q": "Was this routine screening, follow-up of a previous abnormal result, or testing because of symptoms or an exposure?",
+    "why": "Clarifies whether the result belongs to a screening or diagnostic pathway."
+   },
+   {
+    "area": "Previous results",
+    "q": "Have you had the same test before, an abnormal result, a biopsy or relevant treatment? What were the outcomes?",
+    "why": "Prior findings can change interpretation and follow-up."
+   },
+   {
+    "area": "Risk and exposure",
+    "q": "Is there a relevant family history, known familial variant, smoking history, infection exposure or workplace exposure?",
+    "why": "May change risk assessment and the appropriate pathway."
+   },
+   {
+    "area": "Collection",
+    "q": "Was the sample collected and transported as instructed, and were you told there was a labelling or collection problem?",
+    "why": "Identifies invalid or potentially misattributed results."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Could you be pregnant, or was this an antenatal result? If so, what is the gestation and who provides your maternity care?",
+    "why": "Some results need prompt maternity-specific follow-up."
+   },
+   {
+    "area": "Medicines",
+    "q": "What medicines and supplements do you take, including anticoagulants, and have you been asked to change any before a procedure?",
+    "why": "Supports safe interpretation and a clinician-directed procedure plan."
+   },
+   {
+    "area": "Next step",
+    "q": "What repeat test, diagnostic assessment or referral was recommended, and has an appointment actually been booked?",
+    "why": "Identifies an outstanding step or delay."
+   },
+   {
+    "area": "Tracking",
+    "q": "Who will receive and explain the next result, and how will you contact them if you hear nothing?",
+    "why": "Assigns responsibility for closing the follow-up loop."
+   },
+   {
+    "area": "Impact and support",
+    "q": "What worries you most about the result, and do you need an interpreter, support person, transport or help with costs?",
+    "why": "Supports understanding, shared decisions and access to follow-up."
+   }
+  ]
  }
 }

@@ -379,6 +379,30 @@
   {
    "group": "Alcohol use",
    "advice": "Risk of thrombocytopenia from direct marrow suppression and splenic sequestration."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Any unexplained bruise in a non-mobile infant warrants urgent same-day assessment, including consideration of bleeding disorders, vitamin K deficiency and possible inflicted injury. Do not delay medical assessment while safeguarding concerns are addressed."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Ask privately about heavy menstrual bleeding, recurrent nosebleeds, medicines and family history, which may suggest an inherited bleeding disorder. Explain confidentiality and its limits, including when safety concerns require disclosure."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe care, including an Aboriginal health worker or practitioner if the patient wishes. Discuss practical access to blood tests and follow-up without making assumptions about the cause of bruising."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter for the bleeding and medicine history and consent discussion, rather than relying on family members. Consider nutritional deficiencies or infections when supported by the history and examination."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange timely access to a full blood count and coagulation tests where indicated, with a clear plan to communicate results. Escalate urgently for significant bleeding, widespread new bruising or an acutely unwell patient, arranging transfer if local assessment is unavailable."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and support the person to participate in consent and describe any injuries or bleeding. Consider bruising related to transfers or equipment, but also assess unexplained injuries and safeguarding concerns without assuming their cause."
   }
  ],
  "patientEducation": [
@@ -687,6 +711,466 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Iron deficiency; medication-related bruising; reactive lymphadenopathy; polypharmacy; frailty-related causes · Less common: B12 deficiency; immune thrombocytopenia; chronic inflammation; atypical infection; multimorbidity",
    "clue": "Must not miss: Leukaemia; lymphoma; thrombotic microangiopathy; DIC; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Non-mobile infant",
+   "ddx": "Non-accidental injury, Haemophilia A or B",
+   "clue": "Any unexplained bruise requires urgent same-day assessment for both injury and a bleeding disorder.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Immune thrombocytopenia, Henoch-Schönlein purpura",
+   "clue": "Petechiae suggest thrombocytopenia; palpable leg purpura with abdominal pain warrants urine and blood pressure assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent with menstrual bleeding",
+   "ddx": "von Willebrand disease",
+   "clue": "Heavy periods from menarche with recurrent nosebleeds warrant a bleeding history and von Willebrand testing.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Senile purpura, Medication-induced bruising",
+   "clue": "Examine sun-exposed forearms for skin thinning and reconcile prescribed and over-the-counter medicines.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Contact sport or active occupation",
+   "ddx": "Traumatic bruising",
+   "clue": "Ask whether bruise sites and timing correspond to contact or equipment use.",
+   "kind": "age-sex"
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Are there pinpoint spots, mouth blisters or bleeding from your gums?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Immune thrombocytopenia",
+      "why": "Petechiae and mucosal bleeding suggest a platelet disorder; obtain an urgent FBC."
+     }
+    ]
+   },
+   {
+    "q": "Have nosebleeds or heavy periods occurred since childhood or menarche?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "von Willebrand disease",
+      "why": "Lifelong mucosal bleeding suggests an inherited bleeding disorder."
+     }
+    ]
+   },
+   {
+    "q": "Are the marks mainly on the backs of your hands and forearms, where the skin is thin?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Senile purpura",
+      "why": "This distribution is characteristic of sun-related dermal fragility."
+     }
+    ]
+   },
+   {
+    "q": "Are the spots raised, especially over the legs, with abdominal pain or dark urine?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Henoch-Schönlein purpura",
+      "why": "Palpable purpura with abdominal or renal features suggests IgA vasculitis."
+     }
+    ]
+   },
+   {
+    "q": "Have you recently started or changed a blood thinner, pain medicine, antidepressant or steroid?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Medication-induced bruising",
+      "why": "Temporal association can identify drug-related bleeding or skin fragility."
+     }
+    ]
+   },
+   {
+    "q": "Have you had fever, weight loss, fatigue or recurrent infections as well?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Acute leukaemia",
+      "why": "Systemic symptoms and bruising may indicate marrow disease; arrange urgent assessment and FBC."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC and blood film",
+    "why": "Assess platelets, other cell lines and morphology.",
+    "positive": "Low platelets, blasts or schistocytes; findings depend on the cause.",
+    "changes": "Blasts or schistocytes require urgent specialist or ED assessment; isolated thrombocytopenia prompts assessment for ITP and other causes."
+   },
+   {
+    "test": "PT/INR and APTT",
+    "why": "Screen coagulation pathways and assess warfarin effect.",
+    "positive": "Prolonged PT/INR, APTT or both.",
+    "changes": "An unexplained prolonged APTT warrants further investigation, including an inhibitor when appropriate; normal results do not exclude von Willebrand disease."
+   },
+   {
+    "test": "Liver function tests",
+    "why": "Assess for liver disease when history or examination suggests it.",
+    "positive": "Abnormal bilirubin, albumin or liver enzymes.",
+    "changes": "Investigate the cause and severity; liver enzyme results alone do not establish bleeding risk."
+   },
+   {
+    "test": "Creatinine and electrolytes",
+    "why": "Identify kidney dysfunction that may contribute to platelet dysfunction or affect treatment.",
+    "positive": "Elevated creatinine or reduced estimated GFR.",
+    "changes": "Assess severity and need for renal referral; adjust renally cleared medicines."
+   },
+   {
+    "test": "von Willebrand factor antigen and activity, and factor VIII",
+    "why": "Investigate a suggestive lifelong mucocutaneous bleeding history, even if routine coagulation tests are normal.",
+    "positive": "Reduced von Willebrand factor antigen or activity, sometimes with reduced factor VIII.",
+    "changes": "Discuss interpretation and repeat testing or subtype assessment with haematology."
+   },
+   {
+    "test": "Urinalysis and urine protein assessment",
+    "why": "Look for renal involvement when palpable purpura suggests IgA vasculitis.",
+    "positive": "Haematuria or proteinuria.",
+    "changes": "Assess renal function and arrange appropriate urgent referral if significant or worsening."
+   },
+   {
+    "test": "Plasma vitamin C",
+    "why": "Support suspected scurvy in a patient with restricted intake and characteristic signs.",
+    "positive": "Low vitamin C concentration.",
+    "changes": "Supports replacement and nutrition assessment; do not delay treatment when suspicion is high."
+   },
+   {
+    "test": "Mixing study and factor assays",
+    "why": "Investigate an unexplained prolonged APTT after considering anticoagulant exposure.",
+    "positive": "Correction suggests factor deficiency; failure to correct may indicate an inhibitor. Factor assays identify deficient activity.",
+    "changes": "Discuss promptly with haematology; new significant bleeding with suspected acquired factor inhibitor warrants ED assessment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Senile purpura",
+    "features": "Flat ecchymoses on thin, sun-damaged skin of the hands and forearms.",
+    "discriminator": "Older age and exposed-site distribution without other bleeding.",
+    "tests": "Clinical diagnosis – no routine investigations required when typical.",
+    "expected": "Thin, fragile skin with superficial purpura.",
+    "management": "Reassure; protect skin from trauma and sun and use emollients.",
+    "disposition": "GP review if the pattern changes, bruising becomes extensive or other bleeding develops."
+   },
+   {
+    "tier": "common",
+    "condition": "Medication-induced bruising",
+    "features": "Bruising after starting or changing an antiplatelet, anticoagulant, NSAID, SSRI or corticosteroid.",
+    "discriminator": "Temporal relationship or a combination of medicines affecting haemostasis.",
+    "tests": "FBC and, if taking warfarin, INR.",
+    "expected": "INR may be above the prescribed target with excess warfarin; platelet count is often normal.",
+    "management": "Review indication, interactions and dose; avoid unnecessary NSAIDs. Do not stop prescribed antithrombotics without weighing thrombosis risk.",
+    "disposition": "Prompt GP medication review; ED for major bleeding."
+   },
+   {
+    "tier": "common",
+    "condition": "Benign easy bruising",
+    "features": "Small, recurrent bruises without significant mucosal, surgical or spontaneous bleeding.",
+    "discriminator": "Longstanding stable pattern and reassuring bleeding history and examination.",
+    "tests": "Clinical diagnosis – no routine investigations required when the history and examination are convincingly benign.",
+    "expected": "No systemic features or clinically significant bleeding history.",
+    "management": "Reassure and discuss protection from minor knocks.",
+    "disposition": "GP review if bruising increases or other bleeding appears."
+   },
+   {
+    "tier": "common",
+    "condition": "von Willebrand disease",
+    "features": "Recurrent epistaxis, gum bleeding or heavy menstrual bleeding, often since youth.",
+    "discriminator": "Lifelong mucocutaneous bleeding or bleeding after dental work, sometimes with family history.",
+    "tests": "von Willebrand factor antigen and activity, factor VIII; FBC.",
+    "expected": "Reduced von Willebrand factor antigen or activity; iron deficiency may accompany heavy bleeding.",
+    "management": "Avoid unnecessary NSAIDs; discuss tranexamic acid for mucosal bleeding with a clinician, and plan procedures with haematology.",
+    "disposition": "Refer to haematology; ED for heavy or uncontrolled bleeding."
+   },
+   {
+    "tier": "common",
+    "condition": "Traumatic bruising",
+    "features": "Bruises at sites exposed to bumps during sport, work or daily activity.",
+    "discriminator": "Location and timing fit plausible contact or injury.",
+    "tests": "Clinical diagnosis – no routine investigations required when the explanation and examination are consistent.",
+    "expected": "Localised bruising corresponding to the reported contact.",
+    "management": "Cold compress and protection from further injury; address recurrent hazards.",
+    "disposition": "GP review if bruising is recurrent without a plausible explanation or does not resolve."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Immune thrombocytopenia",
+    "features": "New petechiae, ecchymoses and sometimes oral or nasal bleeding.",
+    "discriminator": "Isolated thrombocytopenia after alternative causes are assessed; ITP is a diagnosis of exclusion.",
+    "tests": "FBC and blood film.",
+    "expected": "Low platelet count, usually with otherwise preserved cell lines and no blasts.",
+    "management": "Avoid platelet-affecting medicines where possible; haematology directs treatment, including prednisolone when indicated.",
+    "disposition": "Same-day assessment for mucosal bleeding or rapidly spreading petechiae; ED for major bleeding or platelets below 20 × 10⁹/L."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Liver disease",
+    "features": "Bruising with jaundice, ascites, spider naevi or splenomegaly.",
+    "discriminator": "Known liver disease, alcohol exposure or hepatitis risk with signs of impaired liver function.",
+    "tests": "FBC, liver function tests and PT/INR; abdominal ultrasound if indicated.",
+    "expected": "Possible thrombocytopenia, low albumin or prolonged INR; ultrasound may show chronic liver changes or splenomegaly.",
+    "management": "Address the underlying cause, review bleeding-risk medicines and assess for decompensation.",
+    "disposition": "Arrange gastroenterology or hepatology referral; ED for haematemesis, melaena, confusion or instability."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Chronic kidney disease",
+    "features": "Bruising or mucosal bleeding in advanced kidney disease.",
+    "discriminator": "Known advanced kidney dysfunction with bleeding despite a potentially normal platelet count.",
+    "tests": "Creatinine, estimated GFR and FBC.",
+    "expected": "Marked kidney impairment; platelet count may be normal despite uraemic platelet dysfunction.",
+    "management": "Review kidney-toxic and bleeding-risk medicines and address uraemia with the renal team.",
+    "disposition": "Renal referral according to severity; ED for significant bleeding or acute deterioration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Vitamin C deficiency",
+    "features": "Perifollicular haemorrhages, corkscrew hairs and swollen or bleeding gums.",
+    "discriminator": "Markedly restricted intake of fresh fruit and vegetables.",
+    "tests": "Plasma vitamin C if available.",
+    "expected": "Low vitamin C concentration.",
+    "management": "Ascorbic acid 250 mg orally twice daily for 1 month; improve dietary intake and address barriers to nutrition.",
+    "disposition": "GP review in 1–2 weeks for clinical response; consider dietitian referral."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute leukaemia",
+    "features": "Bruising with fatigue, fever, recurrent infections, bone pain or lymphadenopathy.",
+    "discriminator": "Bruising accompanied by abnormalities in multiple blood cell lines or circulating blasts.",
+    "tests": "Urgent FBC and blood film.",
+    "expected": "Possible anaemia, thrombocytopenia and blasts; a normal-looking film does not exclude leukaemia.",
+    "management": "Arrange urgent specialist assessment; treatment is haematology-directed.",
+    "disposition": "Same-day haematology discussion or ED assessment; ED immediately if acutely unwell."
+   },
+   {
+    "tier": "rare",
+    "condition": "Haemophilia A or B",
+    "features": "Deep muscle bleeding, haemarthrosis or prolonged bleeding after injury or procedures.",
+    "discriminator": "Lifelong deep bleeding, often in a male patient, or a compatible family history.",
+    "tests": "APTT and factor VIII and IX assays.",
+    "expected": "Reduced factor VIII or IX activity; APTT may be prolonged.",
+    "management": "Avoid unnecessary NSAIDs and intramuscular injections; factor replacement is directed by a haemophilia treatment centre.",
+    "disposition": "Refer to haematology; ED urgently for suspected joint, deep muscle or head bleeding."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Cushing’s syndrome",
+    "features": "Easy bruising with thin skin, broad purple striae, proximal weakness or central weight gain.",
+    "discriminator": "Characteristic skin changes and proximal myopathy, with or without glucocorticoid exposure.",
+    "tests": "For suspected endogenous disease, arrange an appropriate screening test such as an overnight dexamethasone suppression test after specialist discussion.",
+    "expected": "Failure of cortisol to suppress appropriately supports further investigation.",
+    "management": "Review all glucocorticoid exposure; do not abruptly stop long-term steroids. Treat the cause with specialist guidance.",
+    "disposition": "Refer to endocrinology for suspected endogenous Cushing’s syndrome."
+   },
+   {
+    "tier": "rare",
+    "condition": "Henoch-Schönlein purpura",
+    "features": "Palpable purpura, usually on the legs or buttocks, with joint or abdominal pain.",
+    "discriminator": "Purpura with renal findings or abdominal symptoms, particularly in a child.",
+    "tests": "Urinalysis, blood pressure, creatinine and platelet count.",
+    "expected": "Haematuria or proteinuria may occur; platelet count is typically normal.",
+    "management": "Provide supportive care and monitor urine and blood pressure; manage renal or abdominal complications with specialists.",
+    "disposition": "Same-day assessment for severe abdominal pain, reduced urine or significant renal findings; arrange serial GP review of urine and blood pressure."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Meningococcaemia",
+    "features": "Rapidly developing non-blanching rash with fever or systemic illness.",
+    "discriminator": "Rapid deterioration, shock or a spreading purpuric rash; fever can be absent.",
+    "tests": "Blood cultures and meningococcal PCR when feasible without delaying treatment.",
+    "expected": "Meningococcal DNA or organism may be detected; early tests can be negative.",
+    "management": "Call 000; give immediate parenteral antibiotics according to local sepsis guidance if available, without delaying transfer.",
+    "disposition": "Immediate ED transfer by ambulance."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Non-accidental injury",
+    "features": "Unexplained bruising, patterned marks or bruises on ears, neck, torso or other protected areas.",
+    "discriminator": "Injury inconsistent with the history or developmental ability; any unexplained bruise in a non-mobile infant is concerning.",
+    "tests": "Clinical safeguarding assessment; FBC and coagulation tests when indicated to assess for a bleeding disorder.",
+    "expected": "A concerning pattern or discrepancy may be identified; normal blood tests do not prove inflicted injury.",
+    "management": "Document findings objectively, assess immediate safety and follow local safeguarding and reporting requirements; also assess for medical causes.",
+    "disposition": "Same-day paediatric or safeguarding assessment for an unexplained bruise in a non-mobile infant; ED if injured or unsafe."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "ascorbic acid",
+    "dose": "250 mg",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "1 month",
+    "adverse": "Nausea or diarrhoea.",
+    "contraindications": "Use caution with hyperoxaluria or a history of oxalate stones.",
+    "monitoring": "Clinical improvement and adequacy of diet.",
+    "source": "Existing sheet; verify current dosing with Australian Medicines Handbook."
+   },
+   {
+    "drug": "tranexamic acid",
+    "dose": "1 g",
+    "route": "oral",
+    "frequency": "three times daily",
+    "duration": "Up to 4 days for heavy menstrual bleeding, if appropriate.",
+    "adverse": "Nausea and diarrhoea; thrombosis is a concern in susceptible patients.",
+    "contraindications": "Active thromboembolic disease; renal impairment requires assessment and dose adjustment.",
+    "monitoring": "Bleeding response, haemoglobin and renal function.",
+    "source": "Existing sheet; verify suitability and current dosing with Australian Medicines Handbook."
+   },
+   {
+    "drug": "prednisolone",
+    "dose": "1 mg/kg daily, maximum 80 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "2–4 weeks when directed by haematology for ITP.",
+    "adverse": "Insomnia, hyperglycaemia and gastrointestinal effects.",
+    "contraindications": "Systemic fungal infection; assess infection risk before treatment.",
+    "monitoring": "Platelet response, glucose, blood pressure and adverse effects.",
+    "source": "Existing sheet; specialist initiation and current local guidance required."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for a rapidly spreading non-blanching rash with illness, collapse, or suspected sepsis.",
+    "Call 000 for severe headache, confusion, new neurological symptoms, major uncontrolled bleeding or signs of shock.",
+    "Go to ED for vomiting blood, black tarry stools, significant oral bleeding or suspected deep muscle or joint bleeding."
+   ],
+   "amber": [
+    "Seek same-day assessment for new widespread petechiae, rapidly increasing bruising, fever or mucosal bleeding.",
+    "An unexplained bruise in a non-mobile infant needs urgent same-day assessment.",
+    "Seek prompt review if a bruise pattern is unexplained or there are concerns about safety."
+   ],
+   "green": [
+    "For a minor bleed, apply firm direct pressure; seek urgent care if it does not stop.",
+    "Avoid unnecessary NSAIDs and protect fragile skin from bumps.",
+    "Keep the planned review and blood-test appointment; return earlier if bruising or bleeding increases."
+   ]
+  },
+  "pearls": [
+   "Normal PT and APTT do not exclude von Willebrand disease or platelet dysfunction.",
+   "A platelet count above 50 × 10⁹/L does not by itself exclude serious bleeding, TTP or other dangerous disease.",
+   "New severe bruising or deep bleeding with an isolated prolonged APTT can indicate acquired haemophilia; discuss urgently with haematology.",
+   "Thrombocytopenia with schistocytes, neurological symptoms or kidney injury raises concern for thrombotic microangiopathy and requires emergency assessment.",
+   "An abnormal bleeding-assessment score supports investigation but is not a diagnosis; interpret it in clinical context.",
+   "Do not use a normal temperature or a negative early test to rule out meningococcal sepsis."
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the bruising begin, and is it stable, recurrent or rapidly worsening?",
+    "why": "Distinguishes longstanding patterns from an acute acquired disorder."
+   },
+   {
+    "area": "Appearance and distribution",
+    "q": "Where are the marks, how large are they, and are any pinpoint, raised or painful?",
+    "why": "Petechiae, palpable purpura and deep painful bruises suggest different mechanisms."
+   },
+   {
+    "area": "Injury and activity",
+    "q": "Could sport, work, falls, equipment or ordinary bumps explain the location and timing?",
+    "why": "Assesses plausible trauma and prevention opportunities."
+   },
+   {
+    "area": "Other bleeding",
+    "q": "Have you had nosebleeds, bleeding gums, blood in urine, black stools or bleeding that is difficult to stop?",
+    "why": "Identifies mucosal or internal bleeding."
+   },
+   {
+    "area": "Menstrual and obstetric bleeding",
+    "q": "If relevant, have periods been heavy since menarche, or was bleeding excessive after childbirth?",
+    "why": "A longstanding pattern can suggest an inherited bleeding disorder."
+   },
+   {
+    "area": "Procedural bleeding",
+    "q": "Did you bleed excessively after dental work, surgery, injections or an injury?",
+    "why": "Detects previous haemostatic challenges."
+   },
+   {
+    "area": "Family history",
+    "q": "Do relatives have frequent bleeding, heavy periods, haemophilia or a diagnosed bleeding disorder?",
+    "why": "Supports an inherited cause."
+   },
+   {
+    "area": "Medicines",
+    "q": "What prescribed and over-the-counter medicines do you take, including anticoagulants, aspirin, NSAIDs, antidepressants and steroid tablets, creams or inhalers?",
+    "why": "Identifies medicines that affect haemostasis or skin fragility."
+   },
+   {
+    "area": "Supplements and interactions",
+    "q": "Have you started any supplements, herbal products or antibiotics, or changed a medicine dose?",
+    "why": "May identify a temporal trigger or interaction, particularly with warfarin."
+   },
+   {
+    "area": "Systemic symptoms",
+    "q": "Have you had fever, night sweats, weight loss, unusual fatigue, bone pain or recurrent infections?",
+    "why": "Screens for serious infection or marrow disease."
+   },
+   {
+    "area": "Organ and joint symptoms",
+    "q": "Have you noticed dark urine, abdominal pain, jaundice, swollen joints or painful muscle swelling?",
+    "why": "Looks for renal, liver, vasculitic or deep bleeding features."
+   },
+   {
+    "area": "Diet and alcohol",
+    "q": "How varied is your diet, including fruit and vegetables, and how much alcohol do you drink?",
+    "why": "Assesses vitamin C deficiency and alcohol-related liver or marrow effects."
+   },
+   {
+    "area": "Medical background",
+    "q": "Do you have kidney or liver disease, an autoimmune condition, or unusually stretchy skin or mobile joints?",
+    "why": "Identifies conditions associated with platelet dysfunction or tissue fragility."
+   },
+   {
+    "area": "Impact and safety",
+    "q": "How does the bruising affect your activities, and do you feel safe at home and in your relationships?",
+    "why": "Assesses impact and provides a private opportunity to disclose harm."
+   }
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Non-mobile infant",
+    "ddx": "Non-accidental injury, Haemophilia A or B",
+    "clue": "Any unexplained bruise requires urgent same-day assessment for both injury and a bleeding disorder."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Immune thrombocytopenia, Henoch-Schönlein purpura",
+    "clue": "Petechiae suggest thrombocytopenia; palpable leg purpura with abdominal pain warrants urine and blood pressure assessment."
+   },
+   {
+    "variant": "Adolescent with menstrual bleeding",
+    "ddx": "von Willebrand disease",
+    "clue": "Heavy periods from menarche with recurrent nosebleeds warrant a bleeding history and von Willebrand testing."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Senile purpura, Medication-induced bruising",
+    "clue": "Examine sun-exposed forearms for skin thinning and reconcile prescribed and over-the-counter medicines."
+   },
+   {
+    "variant": "Contact sport or active occupation",
+    "ddx": "Traumatic bruising",
+    "clue": "Ask whether bruise sites and timing correspond to contact or equipment use."
+   }
+  ]
+ }
 }

@@ -8,11 +8,14 @@ describe("quick look", () => {
       discriminators: [{ question: "Fever?" }],
       investigations: [{ test: "FBC", detail: "anaemia" }],
     });
-    expect(rows.map((r) => r.title)).toEqual(["Common causes", "Rarer causes", "Key questions to ask", "Must-do investigations"]);
-    expect(rows[1]!.items).toEqual(["B", "C"]);
+    expect(rows.map((r) => r.title)).toEqual(["Key questions to ask", "Common causes", "Rarer causes", "Must-do investigations"]);
+    expect(rows.find((r) => r.title === "Rarer causes")?.items).toEqual(["B", "C"]);
   });
   it("non-clinical card gives numbered steps", () => {
     expect(stepwiseQuickLook("certificate").steps.length).toBeGreaterThan(2);
+  });
+  it("includes focused examination findings from the sheet", () => {
+    expect(clinicalQuickLook({ examination: [{ area: "Otoscopy", detail: "Vesicles in the ear canal" }] }).find((r) => r.title === "Focused physical examination")?.items).toEqual(["Otoscopy: Vesicles in the ear canal"]);
   });
   it("mental-health card gives questions, risk indicators and assessments", () => {
     expect(isMentalHealth(99999, "Low mood")).toBe(true);

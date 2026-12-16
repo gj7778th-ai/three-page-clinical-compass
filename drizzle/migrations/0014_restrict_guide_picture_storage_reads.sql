@@ -1,0 +1,1 @@
+ALTER POLICY "Readers view guide teaching files" ON storage.objects TO authenticated USING (bucket_id = 'guide-pictures' AND owner_id = (SELECT auth.uid()::text));

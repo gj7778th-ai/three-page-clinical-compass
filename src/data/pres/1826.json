@@ -361,6 +361,22 @@
   {
    "group": "Pregnancy or breastfeeding",
    "advice": "For a pregnant or breastfeeding adolescent, check medicine and vaccine suitability individually; do not delay treatment of serious infection."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a professional interpreter and review immunisation records, previous infection treatment and relevant overseas exposures. Consider tuberculosis or other infections based on exposure and symptoms, without assuming risk from migration status."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange timely specimen collection and paediatric or immunology advice, using telehealth where available. Plan urgent transfer for a seriously unwell child and do not delay initial treatment while arranging transport."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Consider aspiration, impaired cough or device-related infection where relevant. Adapt communication and examination to the child’s needs, involve their carers appropriately and seek the child’s assent or consent according to their capacity."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and offer adolescents confidential time to discuss relevant sexual exposures. Consider HIV testing based on clinical findings and exposure risk, not identity."
   }
  ],
  "patientEducation": [
@@ -666,6 +682,396 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Young infant",
+   "ddx": "Severe combined immunodeficiency, Sepsis or meningitis",
+   "clue": "Poor feeding, lethargy, fever or hypothermia requires same-day assessment; persistent thrush or poor growth warrants urgent immunology discussion.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child with relevant perinatal exposure",
+   "ddx": "HIV",
+   "clue": "Use age-appropriate virological testing in infants and arrange paediatric infectious diseases advice.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child with swallowing or neurological impairment",
+   "ddx": "Aspiration from swallowing dysfunction",
+   "clue": "Coughing or choking during feeds warrants swallow assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Male infant or child",
+   "ddx": "X-linked agammaglobulinaemia",
+   "clue": "Recurrent bacterial infections after maternal antibody wanes, particularly with a compatible family history, warrant age-adjusted immunoglobulins and B-cell assessment.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is your child completely well and growing between episodes?",
+    "answers": [
+     {
+      "answer": "Yes, with brief colds after childcare exposure",
+      "pointsTo": "Normal recurrent viral upper respiratory tract infections",
+      "why": "Recovery and normal growth are reassuring."
+     },
+     {
+      "answer": "No, with poor growth, persistent thrush or diarrhoea",
+      "pointsTo": "Severe combined immunodeficiency",
+      "why": "Persistent symptoms and growth faltering raise concern for cellular immune deficiency."
+     }
+    ]
+   },
+   {
+    "q": "Does the cough persist between illnesses, and are stools bulky or greasy?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Cystic fibrosis",
+      "why": "Chronic respiratory symptoms with malabsorption warrant CF assessment."
+     }
+    ]
+   },
+   {
+    "q": "Did chest symptoms start suddenly after choking?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Airway foreign body",
+      "why": "A choking event followed by persistent focal symptoms suggests obstruction."
+     }
+    ]
+   },
+   {
+    "q": "Do fever episodes recur in a similar pattern with mouth ulcers or sore throat and complete recovery?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "PFAPA syndrome",
+      "why": "Stereotyped episodes with well intervals suggest a periodic fever syndrome."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC and blood film",
+    "why": "Assess concerning infection patterns for lymphopenia, neutropenia or other blood abnormalities.",
+    "positive": "Absolute lymphocyte or neutrophil count below the age-specific reference range; infant lymphocytes below 3.0 × 10^9/L raise concern for SCID.",
+    "changes": "Urgently discuss concerning cytopenias with paediatrics; a normal count does not exclude immune deficiency."
+   },
+   {
+    "test": "Serum IgG, IgA and IgM",
+    "why": "Assess suspected antibody deficiency in a child with significant bacterial infections.",
+    "positive": "One or more immunoglobulins below age-specific reference ranges.",
+    "changes": "Discuss abnormal results with paediatric immunology; interpret alongside age and infection history."
+   },
+   {
+    "test": "T-, B- and NK-cell lymphocyte subsets",
+    "why": "Investigate possible cellular immunodeficiency, including SCID.",
+    "positive": "Markedly reduced T cells, with a variable B- and NK-cell pattern.",
+    "changes": "Arrange urgently with paediatric immunology; do not delay hospital assessment while awaiting results."
+   },
+   {
+    "test": "Vaccine-specific antibody titres",
+    "why": "Assess functional antibody responses when recurrent bacterial infections suggest antibody deficiency.",
+    "positive": "Inadequate protective responses for age and documented vaccination history.",
+    "changes": "Discuss interpretation and any vaccine challenge with immunology."
+   },
+   {
+    "test": "Sweat chloride",
+    "why": "Assess a child with chronic wet cough, poor growth or malabsorptive stools for cystic fibrosis.",
+    "positive": "Chloride at least 60 mmol/L supports CF in the appropriate clinical context; 30–59 mmol/L is intermediate.",
+    "changes": "Refer to a CF-accredited service for confirmation and management."
+   },
+   {
+    "test": "Chest X-ray",
+    "why": "Assess suspected pneumonia or persistent focal respiratory signs.",
+    "positive": "Focal consolidation or persistent localised opacity.",
+    "changes": "Compare previous imaging and arrange respiratory assessment if focal changes persist; a normal film does not exclude an inhaled foreign body."
+   },
+   {
+    "test": "Targeted culture",
+    "why": "Identify the organism in a clinically suspected bacterial infection.",
+    "positive": "Growth of a clinically relevant pathogen from an appropriate specimen.",
+    "changes": "Tailor antimicrobial treatment to the site, susceptibility and clinical response; do not delay urgent treatment."
+   },
+   {
+    "test": "HIV testing with consent",
+    "why": "Assess unexplained opportunistic or severe infections when HIV is clinically plausible.",
+    "positive": "Reactive screening test confirmed by the appropriate laboratory algorithm; infant testing requires age-appropriate virological methods.",
+    "changes": "Arrange prompt paediatric infectious diseases care and treatment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Normal recurrent viral upper respiratory tract infections",
+    "features": "Brief coryza and cough, often after childcare exposure, with normal growth and recovery between episodes.",
+    "discriminator": "Discrete self-limited illnesses without invasive or opportunistic infection.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Normal growth and usual health between episodes.",
+    "management": "Fluids and comfort measures; paracetamol 15 mg/kg orally every 4–6 hours as needed, maximum four doses and 60 mg/kg in 24 hours; use age-specific infant advice. Antibiotics are not indicated for uncomplicated viral infection.",
+    "disposition": "GP review in 2–3 months, or earlier if the pattern changes."
+   },
+   {
+    "tier": "common",
+    "condition": "Recurrent acute otitis media",
+    "features": "Distinct episodes of ear pain or fever with acute inflammatory middle-ear findings.",
+    "discriminator": "A bulging, inflamed tympanic membrane during an acute episode.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Acute tympanic membrane bulging with middle-ear effusion.",
+    "management": "Provide analgesia; observe or use amoxicillin when indicated: 15 mg/kg orally three times daily, maximum 500 mg per dose, commonly for 5 days; check local guidance for age and severity.",
+    "disposition": "Review within 48–72 hours if not improving; refer to ENT and audiology for recurrent episodes or hearing concerns."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Chronic suppurative lung disease or bronchiectasis",
+    "features": "Persistent wet cough, recurrent lower respiratory infections and sometimes clubbing.",
+    "discriminator": "Wet cough persists between apparent infections.",
+    "tests": "Chest X-ray; paediatric respiratory-directed chest CT.",
+    "expected": "CT may show bronchial dilatation and airway wall thickening.",
+    "management": "Arrange respiratory-guided airway clearance and treatment of bacterial exacerbations; investigate the underlying cause.",
+    "disposition": "Refer to paediatric respiratory service promptly; ED for respiratory distress or hypoxaemia."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Aspiration from swallowing dysfunction",
+    "features": "Coughing or choking with feeds and recurrent lower respiratory symptoms.",
+    "discriminator": "Symptoms occur during feeding, particularly in a child with swallowing impairment.",
+    "tests": "Speech pathology swallow assessment and, when indicated, instrumental swallow study.",
+    "expected": "Swallow study demonstrates material entering the airway.",
+    "management": "Arrange an individualised feeding and swallow plan; treat associated infection when confirmed.",
+    "disposition": "Refer promptly to paediatrics and speech pathology; urgent hospital assessment if feeding is unsafe or respiratory distress develops."
+   },
+   {
+    "tier": "rare",
+    "condition": "X-linked agammaglobulinaemia",
+    "features": "Recurrent bacterial ear, sinus or chest infections after maternal antibody wanes; tonsils may be small or absent.",
+    "discriminator": "Markedly reduced immunoglobulins with very low circulating B cells.",
+    "tests": "Age-adjusted immunoglobulins and lymphocyte subsets.",
+    "expected": "Low IgG, IgA and IgM with markedly reduced B cells.",
+    "management": "Treat active bacterial infection; immunoglobulin replacement and infection prevention are specialist-directed.",
+    "disposition": "Prompt referral to paediatric immunology; hospital assessment for severe infection."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis or meningitis",
+    "features": "Serious illness with poor perfusion, altered responsiveness, rapidly progressive rash or respiratory compromise.",
+    "discriminator": "Rapid deterioration or a non-blanching rash in an unwell child.",
+    "tests": "Urgent clinical assessment; blood culture and other site-directed tests in hospital.",
+    "expected": "Blood or site culture may identify a pathogen; negative cultures do not exclude sepsis.",
+    "management": "Begin resuscitation and follow local paediatric sepsis guidance, including prompt empiric antimicrobials; do not delay treatment for specimens.",
+    "disposition": "Call 000 for an unstable child and arrange immediate ED transfer."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Severe combined immunodeficiency",
+    "features": "Early severe or opportunistic infections, persistent thrush, chronic diarrhoea and faltering growth.",
+    "discriminator": "An infant with persistent thrush and poor growth or unusual infection requires urgent assessment.",
+    "tests": "FBC with age-adjusted lymphocyte count and urgent T-, B- and NK-cell subsets.",
+    "expected": "Lymphopenia and markedly reduced T cells may be present; normal FBC or newborn screening does not exclude SCID.",
+    "management": "Discuss immediately with paediatric immunology; defer live vaccines pending specialist advice and treat active infection urgently.",
+    "disposition": "Same-day hospital and paediatric immunology assessment; ED immediately if acutely unwell."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cystic fibrosis",
+    "features": "Persistent wet cough or recurrent pneumonia with poor growth and bulky greasy stools.",
+    "discriminator": "Respiratory symptoms together with evidence of malabsorption.",
+    "tests": "Sweat chloride through a CF-accredited service; CFTR testing as directed.",
+    "expected": "Sweat chloride at least 60 mmol/L supports CF in the appropriate context.",
+    "management": "Arrange CF specialist-directed airway clearance, nutritional support and treatment of infection.",
+    "disposition": "Prompt referral to a paediatric CF service; ED if respiratory distress or dehydration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "HIV",
+    "features": "Recurrent severe or opportunistic infections, persistent thrush or poor growth.",
+    "discriminator": "Compatible infection pattern with a relevant perinatal or other exposure.",
+    "tests": "Consent-based HIV testing using an age-appropriate laboratory algorithm.",
+    "expected": "Confirmed reactive HIV test; virological testing is used for appropriate infant assessment.",
+    "management": "Arrange specialist-directed antiretroviral treatment and management of opportunistic infections.",
+    "disposition": "Prompt referral to paediatric infectious diseases; same-day hospital assessment if severely unwell."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Asthma",
+    "features": "Recurrent wheeze or cough with exercise, allergens or viral triggers.",
+    "discriminator": "Variable symptoms and wheeze between apparent infections, with bronchodilator responsiveness.",
+    "tests": "Spirometry with bronchodilator response when age and ability permit.",
+    "expected": "Variable expiratory airflow limitation with a significant bronchodilator response.",
+    "management": "Assess severity and provide an age-appropriate inhaled treatment and written asthma plan according to current Australian guidance.",
+    "disposition": "GP review after treatment initiation; ED for severe respiratory distress or poor response to reliever."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Airway foreign body",
+    "features": "Sudden cough or choking followed by persistent focal wheeze or recurrent focal infection.",
+    "discriminator": "Abrupt onset after a choking event.",
+    "tests": "Chest X-ray and specialist airway assessment; bronchoscopy when indicated.",
+    "expected": "X-ray may show focal air trapping or a visible object; a normal X-ray does not exclude aspiration.",
+    "management": "Avoid blind attempts at removal; arrange specialist assessment and bronchoscopic removal when indicated.",
+    "disposition": "Immediate ED or ambulance for airway compromise; urgent same-day hospital assessment for suspected inhalation even if stable."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "PFAPA syndrome",
+    "features": "Stereotyped fever episodes with aphthous ulcers, pharyngitis or cervical adenitis and complete wellness between episodes.",
+    "discriminator": "Recurring similar fever episodes with symptom-free intervals and normal growth.",
+    "tests": "Clinical diagnosis after assessment for other causes; inflammatory markers during an episode may assist.",
+    "expected": "Raised inflammatory markers during attacks with resolution between episodes.",
+    "management": "Keep a fever diary; provide supportive care and discuss episode treatment with paediatrics.",
+    "disposition": "Refer to paediatrics for recurrent stereotyped episodes; assess urgently if an episode is unusually severe or the child appears seriously unwell."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "15 mg/kg per dose; maximum four doses and 60 mg/kg in 24 hours, not exceeding 4 g/day. Use age-specific advice for infants.",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term for pain or distress",
+    "adverse": "Overdose can cause severe liver injury.",
+    "contraindications": "Hypersensitivity; seek individual advice for significant liver disease or malnutrition.",
+    "monitoring": "Check weight, liquid strength, total daily dose and other paracetamol-containing products.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Amoxicillin",
+    "dose": "Acute otitis media: 15 mg/kg per dose, maximum 500 mg per dose; check local guidance for age and severity.",
+    "route": "Oral",
+    "frequency": "Three times daily",
+    "duration": "Commonly 5 days; varies with age, severity and local guidance.",
+    "adverse": "Diarrhoea, rash and rare anaphylaxis.",
+    "contraindications": "Serious immediate penicillin hypersensitivity; dose adjustment may be needed in significant renal impairment.",
+    "monitoring": "Assess allergy and clinical response; review if worse or not improving within 48–72 hours.",
+    "source": "Royal Children's Hospital Melbourne acute otitis media guideline; Therapeutic Guidelines: Antibiotic"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathing difficulty, blue or grey colour, unresponsiveness, prolonged seizure or rapid deterioration with a non-blanching rash.",
+    "Immediate ED assessment for a seriously unwell child, suspected meningitis, shock or airway obstruction."
+   ],
+   "amber": [
+    "Same-day assessment for a young infant with fever or hypothermia, poor feeding or lethargy; use the local infant fever pathway.",
+    "Same-day hospital and immunology discussion for possible SCID.",
+    "Seek review within 24 hours for worsening breathing, dehydration, persistent vomiting or new focal pain; sooner if severe.",
+    "Review a treated infection within 48–72 hours if not improving, or earlier if worsening."
+   ],
+   "green": [
+    "Keep a dated record of illnesses, treatments and recovery.",
+    "Review requested results and growth within 1–2 weeks; for a reassuring pattern, review in 2–3 months."
+   ]
+  },
+  "pearls": [
+   "Frequency alone does not diagnose immune deficiency: severity, organism, site, growth and recovery matter.",
+   "A normal FBC or newborn screen does not exclude SCID or another immune disorder.",
+   "Recurrent disease at one site warrants assessment for a local structural problem.",
+   "Check the immunisation record; defer live vaccines when significant cellular immunodeficiency is suspected pending urgent specialist advice.",
+   "Use age-specific laboratory ranges and do not delay urgent referral for test results."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Young infant",
+    "ddx": "Severe combined immunodeficiency, Sepsis or meningitis",
+    "clue": "Poor feeding, lethargy, fever or hypothermia requires same-day assessment; persistent thrush or poor growth warrants urgent immunology discussion."
+   },
+   {
+    "variant": "Child with relevant perinatal exposure",
+    "ddx": "HIV",
+    "clue": "Use age-appropriate virological testing in infants and arrange paediatric infectious diseases advice."
+   },
+   {
+    "variant": "Child with swallowing or neurological impairment",
+    "ddx": "Aspiration from swallowing dysfunction",
+    "clue": "Coughing or choking during feeds warrants swallow assessment."
+   },
+   {
+    "variant": "Male infant or child",
+    "ddx": "X-linked agammaglobulinaemia",
+    "clue": "Recurrent bacterial infections after maternal antibody wanes, particularly with a compatible family history, warrant age-adjusted immunoglobulins and B-cell assessment."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Family concern",
+    "q": "Which illnesses worry you most, and what are you concerned might be causing them?",
+    "why": "Establishes priorities and the family's perspective."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did the episodes start, and did they begin after starting childcare, a new medicine or a change in feeding?",
+    "why": "Links onset to exposure, immune suppression or aspiration."
+   },
+   {
+    "area": "Frequency and recovery",
+    "q": "How many distinct episodes occurred in the past year, how long did each last, and was your child completely well between them?",
+    "why": "Distinguishes discrete viral episodes from persistent disease."
+   },
+   {
+    "area": "Sites",
+    "q": "Were the infections in the ears, chest, sinuses, skin, mouth or urine, and do they keep returning to the same site?",
+    "why": "A repeated focal site suggests a local anatomical problem."
+   },
+   {
+    "area": "Confirmation",
+    "q": "Which episodes were diagnosed by a clinician, and were any confirmed by cultures or chest X-rays?",
+    "why": "Separates suspected infection from documented bacterial disease."
+   },
+   {
+    "area": "Severity",
+    "q": "Has your child needed hospital admission, intravenous antibiotics, drainage or intensive care, or had a bloodstream infection or meningitis?",
+    "why": "Identifies invasive or unusually severe infection."
+   },
+   {
+    "area": "Treatment response",
+    "q": "Which antibiotics were used, for how long, and did symptoms improve or recur soon afterwards?",
+    "why": "Clarifies response and possible persistent infection."
+   },
+   {
+    "area": "Current red flags",
+    "q": "Is your child struggling to breathe, unusually sleepy, feeding poorly, passing less urine or developing a non-blanching rash?",
+    "why": "Identifies a need for urgent assessment."
+   },
+   {
+    "area": "Growth and gastrointestinal symptoms",
+    "q": "How are weight gain and growth? Is there persistent diarrhoea or bulky, greasy stool?",
+    "why": "Looks for chronic disease, malabsorption and immune deficiency."
+   },
+   {
+    "area": "Respiratory and feeding clues",
+    "q": "Is there a wet cough between illnesses, wheeze with exercise, or coughing or choking during feeds?",
+    "why": "Distinguishes chronic airway disease, asthma and aspiration."
+   },
+   {
+    "area": "Unusual infection clues",
+    "q": "Has there been persistent oral thrush, deep skin abscesses or an unusual organism?",
+    "why": "Identifies possible immune deficiency."
+   },
+   {
+    "area": "Fever pattern",
+    "q": "Are fevers stereotyped or regular, with mouth ulcers, sore throat or swollen neck glands and complete recovery between episodes?",
+    "why": "Suggests a periodic fever syndrome."
+   },
+   {
+    "area": "Family and immune history",
+    "q": "Is there a family history of immune deficiency, early infant deaths or parental consanguinity? What is known about newborn screening and immunisations?",
+    "why": "Assesses inherited risk and vaccination context."
+   },
+   {
+    "area": "Exposure, medicines and impact",
+    "q": "Are there childcare or sibling exposures, smoke or vaping exposure, relevant travel, corticosteroid or other immune-suppressing medicines? How are play, school and family life affected?",
+    "why": "Identifies exposures, secondary immune suppression and practical support needs."
+   }
+  ]
+ }
 }

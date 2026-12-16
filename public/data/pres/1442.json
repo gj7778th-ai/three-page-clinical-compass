@@ -316,6 +316,22 @@
   {
    "group": "Aboriginal and Torres Strait Islander children",
    "advice": "Consider the impact of family and kinship structures, connection to Country, and culturally safe supports; involve Aboriginal health workers and community services where possible."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter rather than asking the child or another family member to interpret. Explore whether prior trauma, family separation or unfamiliarity with Australian services is affecting access to support."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Limited local child mental health services and concerns about privacy in a small community may delay help-seeking. Offer telehealth or outreach options where available, and check that the child has a private place to talk."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt communication to the child’s developmental and communication needs, using supported communication or a familiar support person when appropriate. Changes in behaviour, sleep or functioning may signal distress even when the child cannot describe it verbally."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use affirming language and avoid assumptions about the child’s identity or family structure. Assess whether stigma, rejection or conflict about identity is contributing to distress, and discuss confidentiality before sharing sensitive information with parents."
   }
  ],
  "patientEducation": [
@@ -675,5 +691,175 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify",
+    "ask": "What help are you seeking for your child today, and what would be most useful?"
+   },
+   {
+    "step": "Establish context",
+    "ask": "What arrangements, proceedings or safety concerns should the GP know about?"
+   },
+   {
+    "step": "Agree on next steps",
+    "ask": "Would you like help arranging a child-focused appointment, support services or a factual letter?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What prompted you to seek help now, and what would you like the GP to do?",
+    "why": "Clarifies the request and its urgency."
+   },
+   {
+    "area": "Timeline",
+    "q": "When did the separation or dispute begin, and what recent changes or events have brought you here?",
+    "why": "Establishes context without assuming a cause."
+   },
+   {
+    "area": "Arrangements",
+    "q": "Where is your child currently living, and how are time and handovers arranged?",
+    "why": "Identifies practical care and transition needs."
+   },
+   {
+    "area": "Legal context",
+    "q": "Are there parenting orders, protection orders or current proceedings, and can you provide copies of any relevant documents?",
+    "why": "Helps clarify restrictions and decision-making arrangements."
+   },
+   {
+    "area": "Child's perspective",
+    "q": "What has your child said they want help with, in their own words, and how would they prefer to be involved?",
+    "why": "Keeps the child's voice central without leading them."
+   },
+   {
+    "area": "Conflict exposure",
+    "q": "What adult disagreements, handover conflicts or legal discussions has your child been exposed to?",
+    "why": "Identifies opportunities to reduce exposure."
+   },
+   {
+    "area": "Pressure on the child",
+    "q": "Is your child being asked to pass messages, report on either household, keep secrets or choose sides?",
+    "why": "Identifies pressure that can place the child in the middle."
+   },
+   {
+    "area": "Safety",
+    "q": "Are there threats, violence, controlling behaviour or concerns about safety at home or during handovers? Is anyone in immediate danger?",
+    "why": "Determines whether urgent protection or a safe communication plan is needed."
+   },
+   {
+    "area": "Disclosures",
+    "q": "Has your child disclosed anything about being harmed or feeling unsafe? What were their exact words, and when did they say them?",
+    "why": "Supports accurate documentation without repeated or leading questioning."
+   },
+   {
+    "area": "Practical impact",
+    "q": "What changes to school, housing, routines, activities or relationships have followed the dispute?",
+    "why": "Identifies disruptions and practical support needs."
+   },
+   {
+    "area": "Existing support",
+    "q": "Which trusted adults, school staff or services are already involved, and what has or hasn't helped?",
+    "why": "Avoids duplication and identifies safe supports."
+   },
+   {
+    "area": "Communication and access",
+    "q": "Who can safely be contacted, what information may be shared, and is an interpreter or communication support needed?",
+    "why": "Protects privacy and supports safe participation."
+   },
+   {
+    "area": "Documentation",
+    "q": "Are you requesting a letter, records or a court report; who is it for, and what is the deadline?",
+    "why": "Defines the purpose and scope before agreeing to provide material."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Child caught in adult conflict",
+    "need": "Child-focused, impartial support without assuming equal responsibility or overlooking harm.",
+    "solution": "Encourage safe routines and keep adult disputes, messages and legal discussions away from the child."
+   },
+   {
+    "issue": "Possible family violence or child abuse",
+    "need": "A safe response that does not increase risk or compromise disclosure.",
+    "solution": "Clarify immediate safety, document the child's exact words and follow local safeguarding pathways; avoid repeated or leading questioning."
+   },
+   {
+    "issue": "Consent and privacy",
+    "need": "Clarify the child's capacity, parental authority and any relevant orders.",
+    "solution": "Explain confidentiality and its limits; check applicable law and orders before sharing information or contacting others."
+   },
+   {
+    "issue": "Request for legal advocacy",
+    "need": "Clear boundaries between care and custody decisions.",
+    "solution": "Offer a factual letter within the GP's knowledge and role; direct legal questions to a lawyer."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Safeguarding",
+    "detail": "Follow applicable state or territory reporting requirements and child protection procedures; obligations and thresholds vary by jurisdiction.",
+    "source": "Australian Institute of Family Studies, Mandatory reporting of child abuse and neglect"
+   },
+   {
+    "duty": "Privacy and information sharing",
+    "detail": "Consider the child's capacity, relevant orders, consent and applicable exceptions before disclosure; explain limits to confidentiality.",
+    "source": "Office of the Australian Information Commissioner, Guide to health privacy"
+   },
+   {
+    "duty": "Respond safely to family violence",
+    "detail": "Prioritise safety, avoid assumptions and arrange confidential support appropriate to the family's circumstances.",
+    "source": "RACGP, Abuse and violence: working with our patients in general practice"
+   }
+  ],
+  "sampleWording": [
+   "My role is to support your child's wellbeing, not to decide the custody dispute.",
+   "I will record what you tell me and, where possible, your child's own words. I cannot promise absolute confidentiality if safety or legal obligations require action.",
+   "Before contacting anyone else, let's discuss whether it is safe and what information can appropriately be shared.",
+   "I can consider a factual letter about my involvement, but I cannot determine which parent should have custody."
+  ],
+  "documents": [
+   "Relevant parenting or protection orders, if available.",
+   "Any written request for a letter or records, including its purpose and deadline.",
+   "Existing support or service contact details, where safe and appropriate to share."
+  ],
+  "actions": [
+   {
+    "action": "Arrange a child-focused appointment and explain privacy and participation in age-appropriate language.",
+    "who": "GP and caregiver",
+    "when": "Promptly, according to the child's needs"
+   },
+   {
+    "action": "Review relevant orders and seek practice, legal or medico-legal advice if authority or disclosure is unclear.",
+    "who": "GP",
+    "when": "Before disputed disclosure or contact"
+   },
+   {
+    "action": "Discuss safe practical supports and, where appropriate, connect with a family violence or child and family support service.",
+    "who": "GP and caregiver",
+    "when": "At this consultation"
+   },
+   {
+    "action": "Contact the relevant child protection service when required or when advice is needed about a concern.",
+    "who": "GP",
+    "when": "Promptly when a concern arises"
+   },
+   {
+    "action": "Call 000 for immediate danger; 1800RESPECT can assist with family violence support when safe to contact.",
+    "who": "Caregiver or GP",
+    "when": "Immediately for danger; otherwise when safe"
+   }
+  ],
+  "switchToClinical": [
+   "Arrange a clinical assessment if there are concerns about the child's emotional wellbeing or ability to function.",
+   "Seek urgent clinical assessment for self-harm, suicidal statements or other acute mental health concerns.",
+   "Activate emergency or child protection pathways for immediate danger, suspected abuse or unsafe care, as appropriate."
+  ]
  }
 }

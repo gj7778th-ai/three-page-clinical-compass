@@ -334,6 +334,22 @@
   {
    "group": "Aboriginal and Torres Strait Islander patients",
    "advice": "Use culturally safe communication, continuity, and shared planning; involve Aboriginal health workers/practitioners where available."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Discuss the clinical reasons for disagreement with the parent or guardian, focusing on the infant’s best interests. Seek paediatric or safeguarding advice if refusal of appropriate care places the infant at significant risk."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider travel, cost and service availability when offering alternatives or a second opinion. Use telehealth or local referral pathways where appropriate, and arrange urgent transfer if clinically necessary."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Presume decision-making capacity and provide accessible information, communication aids and supported decision-making as needed. If capacity is lacking for the specific decision, involve the appropriate substitute decision-maker under applicable state or territory law."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Explore the patient’s goals without assumptions about their identity or care needs. Explain clinical concerns respectfully and, where appropriate, offer referral to a clinician with relevant expertise."
   }
  ],
  "patientEducation": [
@@ -669,5 +685,187 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify",
+    "ask": "What exactly is being requested, and what outcome does the patient hope for?"
+   },
+   {
+    "step": "Understand",
+    "ask": "What information, previous experiences or outside pressures are shaping the request?"
+   },
+   {
+    "step": "Discuss",
+    "ask": "Is this a reasonable preference-sensitive choice, or does the GP have a specific safety, ethical or professional concern?"
+   },
+   {
+    "step": "Plan",
+    "ask": "What acceptable options, follow-up or second opinion can be offered?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Exact request",
+    "q": "What intervention are you asking for, and what do you understand it involves?",
+    "why": "Defines the request and identifies misunderstandings."
+   },
+   {
+    "area": "Timing",
+    "q": "When did you first consider this intervention, and what has changed since then?",
+    "why": "Establishes the course of the request."
+   },
+   {
+    "area": "Trigger",
+    "q": "Was there a particular event, conversation or piece of information that prompted you to ask now?",
+    "why": "Identifies the immediate driver."
+   },
+   {
+    "area": "Goal",
+    "q": "What are you hoping the intervention will achieve, and what matters most about that outcome?",
+    "why": "Separates the underlying goal from the requested solution."
+   },
+   {
+    "area": "Urgency",
+    "q": "Is there a deadline or consequence that makes this feel urgent?",
+    "why": "Identifies time pressures and practical needs."
+   },
+   {
+    "area": "Previous advice",
+    "q": "Who has discussed or recommended this intervention, and what did they tell you?",
+    "why": "Identifies relevant advice and possible professional disagreement."
+   },
+   {
+    "area": "Information sources",
+    "q": "What have you read, watched or heard about it, including online or from people you know?",
+    "why": "Helps address specific information gaps respectfully."
+   },
+   {
+    "area": "Understanding",
+    "q": "What do you understand about the possible benefits, downsides and alternatives?",
+    "why": "Guides a balanced discussion."
+   },
+   {
+    "area": "Previous experience",
+    "q": "Have you had this intervention or considered other approaches before? What was that experience like?",
+    "why": "Explores preferences and prior difficulties."
+   },
+   {
+    "area": "Consequences",
+    "q": "What concerns you most about not having the intervention, or about waiting?",
+    "why": "Identifies fears and the need for a clear interim plan."
+   },
+   {
+    "area": "External pressure",
+    "q": "Is anyone, such as a family member, employer or insurer, influencing what you feel you must request?",
+    "why": "Identifies pressure or possible coercion."
+   },
+   {
+    "area": "Privacy and communication",
+    "q": "Would you prefer to discuss this privately, with an interpreter, or with a support person of your choice?",
+    "why": "Supports a safe and accessible conversation."
+   },
+   {
+    "area": "Decision support",
+    "q": "What information or support would help you weigh the options and make a decision?",
+    "why": "Supports understanding and participation."
+   },
+   {
+    "area": "Impact and next steps",
+    "q": "How is this disagreement affecting you, and what would make a follow-up plan or second opinion workable?",
+    "why": "Identifies trust, access and practical barriers."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "The requested intervention may be inappropriate",
+    "need": "A clear, patient-specific explanation rather than a blanket refusal.",
+    "solution": "Explain the concern and the limits of the evidence; distinguish an unsafe or professionally inappropriate request from a reasonable preference-sensitive option."
+   },
+   {
+    "issue": "Disagreement or loss of trust",
+    "need": "The patient wants their concern and goal heard.",
+    "solution": "Acknowledge the concern, check understanding and discuss acceptable alternatives without promising the requested intervention."
+   },
+   {
+    "issue": "Pressure or communication barriers",
+    "need": "A voluntary, accessible discussion.",
+    "solution": "Offer privacy, an independent interpreter and a chosen support person; respond to safeguarding concerns using local pathways."
+   },
+   {
+    "issue": "Uncertainty or persistent disagreement",
+    "need": "A fair way to revisit the decision.",
+    "solution": "Review relevant information, offer an appropriate second opinion and arrange follow-up."
+   },
+   {
+    "issue": "Possible capacity concern",
+    "need": "Decision-specific support without assuming incapacity because of disagreement.",
+    "solution": "Support communication and decision-making; if capacity remains in doubt, follow applicable local law and seek advice about the appropriate decision-maker."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Practise within professional standards",
+    "detail": "Explain the reasons for declining an intervention the GP judges inappropriate; continue to offer appropriate care.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Support informed participation",
+    "detail": "Discuss reasonable options, benefits, risks and uncertainty in a way the patient can understand.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Respect the patient's rights",
+    "detail": "Treat the patient with respect, support participation and explain how to seek another opinion.",
+    "source": "Australian Commission on Safety and Quality in Health Care, Australian Charter of Healthcare Rights"
+   },
+   {
+    "duty": "Keep an accurate record",
+    "detail": "Record the request, reasoning, information discussed, patient's response and agreed plan.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   }
+  ],
+  "sampleWording": [
+   "I can see why you are asking, and I want to understand what you hope this will achieve.",
+   "I cannot provide that intervention because, in your circumstances, I am concerned that it is not appropriate. Let me explain why and discuss what we can do instead.",
+   "If you would like another opinion, we can discuss how to arrange one and what information to share."
+  ],
+  "documents": [
+   "Relevant prior correspondence or recommendations, obtained with the patient's consent where needed.",
+   "Consultation record of the request, discussion, decision, alternatives and follow-up.",
+   "Referral and relevant records for a second opinion, if agreed."
+  ],
+  "actions": [
+   {
+    "action": "Clarify the request, goals, information sources and any pressure.",
+    "who": "GP and patient",
+    "when": "During the consultation"
+   },
+   {
+    "action": "Explain the professional judgement and discuss acceptable options.",
+    "who": "GP",
+    "when": "During the consultation"
+   },
+   {
+    "action": "Offer a second opinion or seek ethics or medicolegal advice if needed.",
+    "who": "GP",
+    "when": "When uncertainty or disagreement persists"
+   },
+   {
+    "action": "Document the discussion and agree on a review plan.",
+    "who": "GP and patient",
+    "when": "Before the consultation ends"
+   }
+  ],
+  "switchToClinical": [
+   "If the patient appears acutely unwell or describes an immediate threat to safety, move to urgent clinical assessment and emergency escalation as appropriate.",
+   "If there is an immediate risk of self-harm or harm from another person, address safety urgently using local emergency and safeguarding pathways."
+  ]
  }
 }

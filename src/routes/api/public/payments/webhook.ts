@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
-import { type StripeEnv, verifyWebhook } from "@/lib/stripe.server";
+import { type StripeEnv, verifyWebhook, createStripeClient } from "@/lib/stripe.server";
 
 let _supabase: ReturnType<typeof createClient> | null = null;
 function getSupabase() {
@@ -23,6 +23,22 @@ async function upsertSub(sub: any, env: StripeEnv) {
   }, { onConflict: "stripe_subscription_id" });
 }
 
+// Owner rule: the invoice/receipt is emailed as soon as payment is made.
+async function emailInvoice(inv: any, env: StripeEnv) {
+  try {
+    const email: string | undefined = inv.customer_email ?? undefined;
+    if (!email || !inv.id) return;
+    const stripe = createStripeClient(env);
+    const pays = await stripe.invoicePayments.list({ invoice: inv.id, limit: 5 });
+    for (const p of pays.data) {
+      const pi = p.payment?.payment_intent;
+      const piId = typeof pi === "string" ? pi : pi?.id;
+      // Setting receipt_email makes Stripe email the receipt with the invoice link.
+      if (piId) await stripe.paymentIntents.update(piId, { receipt_email: email });
+    }
+  } catch (e) { console.error("Invoice email failed:", e); }
+}
+
 export const Route = createFileRoute("/api/public/payments/webhook")({
   server: {
     handlers: {
@@ -38,6 +54,8 @@ export const Route = createFileRoute("/api/public/payments/webhook")({
               await upsertSub(event.data.object, env); break;
             case "customer.subscription.deleted":
               await (getSupabase().from("subscriptions") as any).update({ status: "canceled", updated_at: new Date().toISOString() }).eq("stripe_subscription_id", event.data.object.id).eq("environment", env); break;
+            case "invoice.paid":
+              await emailInvoice(event.data.object, env); break;
             default: console.log("Unhandled event:", event.type);
           }
           return Response.json({ received: true });

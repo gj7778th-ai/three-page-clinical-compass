@@ -318,6 +318,22 @@
   {
    "group": "People with disability, mental illness or communication barriers",
    "advice": "Avoid diagnostic overshadowing; use accessible communication, a professional interpreter when needed, and involve support people with consent."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Take caregiver concerns seriously and reassess feeding, hydration, behaviour and growth, even if earlier tests were normal. Fever of 38°C or higher in an infant under 3 months, lethargy or poor feeding warrants urgent assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer confidential time alone and explain the limits of confidentiality; assess capacity to consent according to maturity. Explore relevant concerns, including sexual and mental health, without attributing persistent physical symptoms solely to stress."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Agree on a follow-up plan that accounts for travel, test access and connectivity, using telehealth where appropriate. Give clear escalation advice and arrange urgent in-person assessment or transfer when red flags arise."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and ask sensitively about anatomy, medicines and sexual health only when relevant to the symptoms. Avoid attributing symptoms to gender identity, sexual orientation or gender-affirming care without assessment."
   }
  ],
  "patientEducation": [
@@ -618,6 +634,413 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy or possible pregnancy",
+   "ddx": "Ectopic pregnancy, Urinary tract infection",
+   "clue": "Ask about pregnancy possibility with consent; pain or bleeding warrants urgent pregnancy testing and assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman with menstrual symptoms",
+   "ddx": "Endometriosis, Iron deficiency with or without anaemia",
+   "clue": "Ask about cyclical pelvic pain and heavy periods; normal pelvic ultrasound does not exclude endometriosis.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Medication adverse effect or withdrawal, Colorectal cancer",
+   "clue": "Compare function with baseline, review all medicines and investigate new bleeding or iron deficiency.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Injecting drug use",
+   "ddx": "Infective endocarditis",
+   "clue": "Persistent fever or systemic illness warrants urgent assessment, including blood cultures where feasible.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What has changed since the previous assessment?",
+    "answers": [
+     {
+      "answer": "Rapid deterioration, confusion or severe breathlessness",
+      "pointsTo": "Evolving emergency, including sepsis",
+      "why": "An earlier reassuring result does not exclude a rapidly evolving illness."
+     },
+     {
+      "answer": "Stable but persistent symptoms",
+      "pointsTo": "Repeat focused assessment and report review",
+      "why": "The original test may not have addressed the current clinical question."
+     }
+    ]
+   },
+   {
+    "q": "Which tests were done, and when?",
+    "answers": [
+     {
+      "answer": "Early, during a symptom-free interval, or technically limited",
+      "pointsTo": "Possible false-negative or non-diagnostic result",
+      "why": "Timing, intermittent disease and specimen or imaging quality affect interpretation."
+     },
+     {
+      "answer": "Only a verbal summary is available",
+      "pointsTo": "Obtain the complete report",
+      "why": "Important limitations, abnormalities or outstanding results may not have been communicated."
+     }
+    ]
+   },
+   {
+    "q": "Are episodes associated with exertion, palpitations or fainting?",
+    "answers": [
+     {
+      "answer": "Current severe chest discomfort or collapse",
+      "pointsTo": "Acute coronary syndrome or another emergency",
+      "why": "A normal resting ECG or early single troponin does not exclude acute coronary syndrome."
+     },
+     {
+      "answer": "Brief recurrent palpitations between which the person feels well",
+      "pointsTo": "Intermittent arrhythmia",
+      "why": "A resting ECG may not capture an intermittent rhythm disturbance."
+     }
+    ]
+   },
+   {
+    "q": "Could pregnancy be relevant, and is there pelvic pain or bleeding?",
+    "answers": [
+     {
+      "answer": "Yes, with pain, bleeding, dizziness or collapse",
+      "pointsTo": "Ectopic pregnancy",
+      "why": "Early assessment can be non-diagnostic and deterioration can be sudden."
+     }
+    ]
+   },
+   {
+    "q": "Did symptoms begin after a medicine was started, changed or stopped?",
+    "answers": [
+     {
+      "answer": "There is a plausible temporal relationship",
+      "pointsTo": "Medication adverse effect or withdrawal",
+      "why": "Medicines can mimic disease but may also coexist with it."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Original pathology and imaging reports",
+    "why": "Check identity, collection date, clinical question, timing, completeness and technical limitations.",
+    "positive": "A missed abnormality, inadequate specimen, incomplete visualisation or outstanding result.",
+    "changes": "Clarify discrepancies with the laboratory or radiologist and arrange targeted reassessment rather than repeating everything."
+   },
+   {
+    "test": "FBC and ferritin when fatigue, blood loss or iron deficiency is suspected",
+    "why": "Iron deficiency can occur without anaemia and may explain persistent fatigue.",
+    "positive": "Ferritin below 30 micrograms/L supports iron deficiency; haemoglobin may be low or normal.",
+    "changes": "Treat deficiency and investigate its cause; inflammation can mask low iron stores."
+   },
+   {
+    "test": "Serial ECGs and troponins in emergency assessment",
+    "why": "An early ECG or troponin can be normal in acute coronary syndrome.",
+    "positive": "Dynamic ischaemic ECG changes or a rise and/or fall in troponin supports acute myocardial injury in context.",
+    "changes": "Directs emergency cardiac management; normal results require interpretation alongside timing and clinical risk."
+   },
+   {
+    "test": "Pregnancy test, pelvic ultrasound and serial hCG when ectopic pregnancy is suspected",
+    "why": "Early imaging can be inconclusive and a pregnancy of unknown location needs follow-up.",
+    "positive": "Positive pregnancy test with an extrauterine pregnancy on ultrasound supports ectopic pregnancy.",
+    "changes": "Arrange urgent gynaecology or emergency assessment; instability requires immediate transfer."
+   },
+   {
+    "test": "Ambulatory ECG for recurrent intermittent palpitations",
+    "why": "A resting ECG can be normal between episodes.",
+    "positive": "An arrhythmia recorded during the patient's symptoms.",
+    "changes": "Guides treatment and cardiology referral; select monitoring duration to match episode frequency."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Iron deficiency with or without anaemia",
+    "features": "Fatigue, reduced exercise tolerance, restless legs or heavy menstrual bleeding.",
+    "discriminator": "Iron deficiency can cause symptoms before haemoglobin falls.",
+    "tests": "FBC and ferritin.",
+    "expected": "Ferritin below 30 micrograms/L supports iron deficiency; haemoglobin may be normal or low.",
+    "management": "Treat the cause and consider ferrous sulfate 200 mg orally once daily if appropriate.",
+    "disposition": "GP review in 2–4 weeks for tolerance and response; investigate the source of deficiency."
+   },
+   {
+    "tier": "common",
+    "condition": "Urinary tract infection",
+    "features": "New dysuria, frequency and urgency; fever or flank pain suggests upper tract infection.",
+    "discriminator": "Local urinary symptoms are more informative than a previous negative test alone.",
+    "tests": "Urine microscopy and culture when indicated, especially with persistent or recurrent symptoms.",
+    "expected": "Pyuria and growth of a urinary pathogen support infection.",
+    "management": "For uncomplicated cystitis in a suitable adult, consider nitrofurantoin 100 mg orally twice daily for 5 days; adjust to culture and patient factors.",
+    "disposition": "Review if not improving within 48 hours; urgent assessment for fever, flank pain, systemic illness or pregnancy."
+   },
+   {
+    "tier": "common",
+    "condition": "Migraine",
+    "features": "Recurrent disabling headache with nausea or sensitivity to light and sound.",
+    "discriminator": "Episodes with characteristic associated symptoms and intervening recovery favour migraine.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A characteristic recurrent headache pattern and neurological examination appropriate to the presentation.",
+    "management": "Treat an attack early; consider paracetamol 1 g orally, within the daily maximum, if appropriate.",
+    "disposition": "GP review within 1–2 weeks if persistent or treatment is ineffective; sudden severe headache or new neurological deficit requires emergency assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Endometriosis",
+    "features": "Cyclical pelvic pain, painful periods, deep pain with sex or cyclical bowel pain.",
+    "discriminator": "Normal pelvic ultrasound does not exclude endometriosis.",
+    "tests": "Pelvic ultrasound to assess for endometrioma or other pelvic pathology.",
+    "expected": "An endometrioma or deep disease may be seen; a normal scan does not exclude disease.",
+    "management": "Offer analgesia and discuss hormonal suppression if appropriate to pregnancy plans and contraindications.",
+    "disposition": "GP review within 2–4 weeks; refer to gynaecology if symptoms persist, impair function or fertility is affected."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Intermittent arrhythmia",
+    "features": "Sudden episodic palpitations, dizziness or near-syncope with recovery between episodes.",
+    "discriminator": "A resting ECG can be normal between events.",
+    "tests": "ECG and symptom-matched ambulatory ECG monitoring.",
+    "expected": "An abnormal rhythm recorded during symptoms.",
+    "management": "Review potential triggers and medicines; manage the documented rhythm according to type.",
+    "disposition": "Arrange prompt GP review and cardiology referral according to findings; current syncope, chest pain or haemodynamic instability requires ED assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Infective endocarditis",
+    "features": "Persistent fever, sweats or malaise, sometimes with a new murmur or embolic signs.",
+    "discriminator": "Prosthetic valves, prior endocarditis or injecting drug use increase suspicion.",
+    "tests": "Multiple blood cultures before antibiotics where feasible and echocardiography.",
+    "expected": "Blood cultures growing a causative organism and/or a valvular vegetation.",
+    "management": "Arrange urgent hospital assessment for organism-directed intravenous antibiotics and specialist review.",
+    "disposition": "Same-day ED or hospital referral; call 000 if unstable."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute coronary syndrome",
+    "features": "Prolonged or recurrent chest pressure, exertional discomfort, sweating or breathlessness.",
+    "discriminator": "A normal resting ECG or single early troponin does not exclude acute coronary syndrome.",
+    "tests": "Emergency serial ECGs and troponins.",
+    "expected": "Dynamic ischaemic ECG changes and/or a significant troponin rise or fall; unstable angina may have normal troponins.",
+    "management": "Call 000 for current concerning symptoms; arrange emergency cardiac assessment and treatment.",
+    "disposition": "Immediate ED transfer by ambulance."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Ectopic pregnancy",
+    "features": "Pelvic pain or vaginal bleeding in a person who may be pregnant, sometimes with shoulder-tip pain or syncope.",
+    "discriminator": "Early ultrasound may not establish pregnancy location; instability can develop abruptly.",
+    "tests": "Pregnancy test, transvaginal ultrasound and serial quantitative hCG as directed.",
+    "expected": "Positive pregnancy test with an extrauterine pregnancy on ultrasound; early findings may be inconclusive.",
+    "management": "Arrange urgent gynaecological assessment; resuscitation and definitive treatment depend on stability and findings.",
+    "disposition": "Immediate ED assessment; call 000 for collapse, severe pain or suspected shock."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Cauda equina syndrome",
+    "features": "Back pain with new urinary retention, saddle sensory disturbance or progressive bilateral leg symptoms.",
+    "discriminator": "New bladder dysfunction or saddle numbness with back pain warrants urgent reassessment.",
+    "tests": "Urgent MRI of the lumbar spine.",
+    "expected": "Compression of the cauda equina.",
+    "management": "Arrange emergency spinal assessment and decompression when indicated.",
+    "disposition": "Immediate ED transfer; do not wait for routine outpatient imaging."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis",
+    "features": "Suspected infection with rapidly worsening illness, confusion, hypotension or reduced urine output.",
+    "discriminator": "Deterioration and organ dysfunction outweigh reassurance from earlier normal results.",
+    "tests": "Emergency observations, blood cultures and lactate, with source-directed tests.",
+    "expected": "Elevated lactate or a pathogen in cultures may support the diagnosis; neither is required for clinical suspicion.",
+    "management": "Arrange immediate hospital resuscitation and prompt antimicrobial treatment.",
+    "disposition": "Call 000 for suspected sepsis with systemic deterioration or instability."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Colorectal cancer",
+    "features": "Persistent altered bowel habit, rectal bleeding, unexplained iron deficiency or weight loss.",
+    "discriminator": "A past normal colonoscopy or screening result does not exclude a new symptomatic cancer.",
+    "tests": "Diagnostic colonoscopy with biopsy of a suspicious lesion.",
+    "expected": "A colorectal lesion with biopsy confirming malignancy.",
+    "management": "Arrange diagnostic assessment and specialist treatment based on staging.",
+    "disposition": "Urgent gastroenterology or colorectal referral for concerning persistent symptoms; ED for severe bleeding or obstruction."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medication adverse effect or withdrawal",
+    "features": "Symptoms beginning after a medicine, supplement or substance is started, changed or stopped.",
+    "discriminator": "A plausible timing and known effect suggest a contribution, but do not exclude another illness.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A plausible medicine–symptom relationship on review of the complete medicine list.",
+    "management": "Agree on a supervised dose change or withdrawal when safe; do not abruptly stop medicines that require tapering.",
+    "disposition": "GP review within 1–2 weeks or sooner for severe effects; emergency assessment for serious toxicity or withdrawal."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "paracetamol",
+    "dose": "500 mg–1 g; maximum 4 g in 24 hours for an adult, with a lower maximum when clinically indicated",
+    "route": "oral",
+    "frequency": "every 4–6 hours as needed",
+    "duration": "short term; reassess ongoing need",
+    "adverse": "Overdose can cause severe liver injury.",
+    "contraindications": "Hypersensitivity; individualise in liver disease, malnutrition, low body weight or prolonged heavy alcohol use.",
+    "monitoring": "Check total intake from all products and benefit; regular use can increase INR with warfarin.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines: Analgesic"
+   },
+   {
+    "drug": "ferrous sulfate",
+    "dose": "200 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Review response and continue according to iron repletion and cause.",
+    "adverse": "Nausea, abdominal discomfort, constipation and dark stools.",
+    "contraindications": "Iron overload or hypersensitivity; keep out of reach of children.",
+    "monitoring": "Check tolerance, haemoglobin when initially low, and ferritin response; investigate the cause of deficiency.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "nitrofurantoin",
+    "dose": "100 mg",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "5 days for uncomplicated cystitis in a suitable adult",
+    "adverse": "Nausea; rare pulmonary or hepatic reactions.",
+    "contraindications": "Not suitable for suspected pyelonephritis; check renal function, pregnancy status and product guidance.",
+    "monitoring": "Review clinical response and urine culture when obtained.",
+    "source": "Therapeutic Guidelines: Antibiotic; Australian Medicines Handbook"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the symptom begin, and has it changed since the previous test or assessment?",
+    "why": "Identifies progression and disease that may not have been apparent earlier."
+   },
+   {
+    "area": "Character",
+    "q": "Where is the main symptom, what does it feel like, and is it constant or episodic?",
+    "why": "Localises the problem and distinguishes persistent from intermittent processes."
+   },
+   {
+    "area": "Timing and triggers",
+    "q": "How long do episodes last, and are they linked to exertion, meals, sleep, position or the menstrual cycle?",
+    "why": "Links symptoms to cardiac, gastrointestinal, sleep or pelvic causes."
+   },
+   {
+    "area": "Original clinical question",
+    "q": "What did you understand the previous tests were looking for, and what were you told they excluded?",
+    "why": "Reveals mismatches between the patient's concerns and the tests performed."
+   },
+   {
+    "area": "Test quality and timing",
+    "q": "Which tests were done, when were samples collected relative to symptoms, and were any reports incomplete or results still pending?",
+    "why": "Identifies early sampling, intermittent disease and technical limitations."
+   },
+   {
+    "area": "Cardiorespiratory red flags",
+    "q": "Have you had chest pressure, exertional breathlessness, palpitations, fainting, coughing blood or a swollen painful leg?",
+    "why": "Identifies possible cardiac disease or pulmonary embolism."
+   },
+   {
+    "area": "Neurological and spinal red flags",
+    "q": "Any sudden weakness, facial droop, speech change, severe sudden headache, saddle numbness or new bladder or bowel dysfunction?",
+    "why": "Identifies possible stroke, intracranial emergency or cauda equina syndrome."
+   },
+   {
+    "area": "Infection and systemic change",
+    "q": "Have you had fever, sweats, confusion, reduced urine, unexplained weight loss or a rapidly worsening sense of illness?",
+    "why": "Identifies evolving infection, sepsis or systemic disease."
+   },
+   {
+    "area": "Bleeding and gastrointestinal symptoms",
+    "q": "Any visible bleeding, black stools, altered bowel habit, persistent abdominal symptoms or heavy periods?",
+    "why": "Identifies potential blood loss and symptoms requiring diagnostic investigation."
+   },
+   {
+    "area": "Reproductive health",
+    "q": "With your permission, could pregnancy be possible, and have you had pelvic pain, bleeding or a change in periods?",
+    "why": "Identifies ectopic pregnancy and other pelvic causes."
+   },
+   {
+    "area": "Injury",
+    "q": "Was there an injury, and is there a specific area of persistent bone tenderness despite earlier imaging?",
+    "why": "Identifies a possible occult fracture."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "What prescribed, over-the-counter and complementary medicines, alcohol or other substances do you use, and what changed before symptoms began?",
+    "why": "Identifies adverse effects, interactions and withdrawal."
+   },
+   {
+    "area": "Other exposures and risks",
+    "q": "Are there relevant travel, occupation, animal contacts, infection exposures, immune suppression or family history?",
+    "why": "Targets less common causes and changes pre-test probability."
+   },
+   {
+    "area": "Impact and prior treatment",
+    "q": "How are symptoms affecting sleep, work, mobility and daily life, and what treatments have you tried?",
+    "why": "Measures functional change and guides a proportionate management plan."
+   },
+   {
+    "area": "Concerns and safety",
+    "q": "What worries you most, and is anything making it hard to attend review or stay safe while we investigate?",
+    "why": "Addresses patient priorities and barriers to follow-up."
+   }
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy or possible pregnancy",
+    "ddx": "Ectopic pregnancy, Urinary tract infection",
+    "clue": "Ask about pregnancy possibility with consent; pain or bleeding warrants urgent pregnancy testing and assessment."
+   },
+   {
+    "variant": "Adult woman with menstrual symptoms",
+    "ddx": "Endometriosis, Iron deficiency with or without anaemia",
+    "clue": "Ask about cyclical pelvic pain and heavy periods; normal pelvic ultrasound does not exclude endometriosis."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Medication adverse effect or withdrawal, Colorectal cancer",
+    "clue": "Compare function with baseline, review all medicines and investigate new bleeding or iron deficiency."
+   },
+   {
+    "variant": "Injecting drug use",
+    "ddx": "Infective endocarditis",
+    "clue": "Persistent fever or systemic illness warrants urgent assessment, including blood cultures where feasible."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe chest pain, severe breathlessness, collapse, sudden stroke symptoms, new confusion, uncontrolled bleeding or suspected shock.",
+    "Seek immediate ED assessment for rapidly worsening illness, severe abdominal or pelvic pain, suspected ectopic pregnancy, or new bladder or bowel dysfunction with back pain.",
+    "Seek immediate emergency help for imminent risk of suicide or serious harm when safety cannot be maintained."
+   ],
+   "amber": [
+    "Contact the practice or urgent care within 24 hours for new fever, worsening pain, new bleeding, reduced urine output or a meaningful decline in function; attend ED sooner if severe.",
+    "Contact the practice if a promised result or referral has not arrived by its agreed date."
+   ],
+   "green": [
+    "If stable, agree on a review within 1–2 weeks or earlier according to clinical risk.",
+    "Keep a symptom and function diary, and follow the written plan for investigations and result notification."
+   ]
+  },
+  "pearls": [
+   "A normal result changes probability; it does not establish absence of disease.",
+   "Read the complete report and check timing, specimen or imaging quality, limitations and outstanding results.",
+   "Reassess the patient rather than repeating a test automatically; choose further tests for a defined clinical question.",
+   "Document the working diagnosis, uncertainty, result owner, review date and escalation plan.",
+   "Do not attribute persistent physical symptoms solely to psychological factors or a medicine without assessment."
+  ]
+ }
 }

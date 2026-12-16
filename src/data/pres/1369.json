@@ -253,6 +253,38 @@
   {
    "group": "Patients relying on concession access",
    "advice": "Prescribing decisions should not be influenced by company incentives where a PBS-listed, evidence-based alternative is more suitable or affordable."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess evidence, age-specific dosing and safety independently of the company's offer. Discuss uncertainties and alternatives with parents or carers."
+  },
+  {
+   "group": "Children",
+   "advice": "Check paediatric evidence, formulation and dosing rather than relying on promotional claims. Involve the child and parent or carer in decisions as appropriate."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Discuss treatment options confidentially and assess the adolescent's capacity to consent where relevant. A company benefit must not influence the choice of treatment."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Independently assess the benefits and risks of treatment for the pregnant or breastfeeding patient and infant; promotional claims are not a substitute for reliable safety evidence."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Consider polypharmacy, interactions, renal function and treatment burden when choosing a medicine, rather than favouring a product linked to a benefit."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe, shared decision-making and consider medicine affordability and access. Do not let a company incentive displace a more appropriate option."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter when needed to explain treatment choices, costs and uncertainties. Ensure informed decisions are not shaped by company incentives."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and decision-making support appropriate to the person's needs. Assess treatment suitability independently of the offered benefit."
   }
  ],
  "patientEducation": [
@@ -599,5 +631,177 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify",
+    "ask": "What was offered, what was requested in return, and what decision is needed now?"
+   },
+   {
+    "step": "Establish exposure",
+    "ask": "Has anything been accepted, signed, disclosed or acted upon?"
+   },
+   {
+    "step": "Identify support",
+    "ask": "Would you like help declining, documenting or escalating the offer?"
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Benefit linked to prescribing",
+    "need": "Protect independent professional judgement.",
+    "solution": "Decline the arrangement; disclosure alone does not remove the conflict."
+   },
+   {
+    "issue": "Indirect or practice benefit",
+    "need": "Identify actual, potential and perceived conflicts.",
+    "solution": "Declare relevant interests and withdraw from affected decisions where appropriate."
+   },
+   {
+    "issue": "Pressure or suspected dishonesty",
+    "need": "Protect records and obtain independent advice.",
+    "solution": "Preserve correspondence, do not falsify records, and promptly involve the governance lead and medical defence organisation."
+   },
+   {
+    "issue": "Possible patient impact",
+    "need": "Ensure affected decisions receive independent attention.",
+    "solution": "Arrange a prompt, confidential review through the practice’s clinical governance process."
+   },
+   {
+    "issue": "Emergency escalation",
+    "need": "Match escalation to the risk.",
+    "solution": "Use governance, legal or regulatory channels for suspected misconduct; call 000 only for an immediate emergency."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Manage conflicts",
+    "detail": "Recognise and manage financial and other interests that could affect, or appear to affect, professional judgement.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Put patients first",
+    "detail": "Keep professional decisions independent of commercial benefit and act in patients’ interests.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Protect confidentiality",
+    "detail": "Share identifiable patient information only as appropriate and authorised when seeking advice or escalating concerns.",
+    "source": "Medical Board of Australia, Good medical practice: a code of conduct for doctors in Australia"
+   },
+   {
+    "duty": "Consider reporting obligations",
+    "detail": "Seek advice on whether a regulatory or other report is required; do not assume every conflict triggers mandatory notification.",
+    "source": "Ahpra, Guidelines for mandatory notifications"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What exactly is the company offering, and what is it asking you or the practice to do?",
+    "why": "Defines the proposed exchange."
+   },
+   {
+    "area": "Terms",
+    "q": "Is the benefit conditional on initiating, continuing, switching or increasing prescribing, formally or informally?",
+    "why": "Identifies a prescribing-linked inducement."
+   },
+   {
+    "area": "Timing",
+    "q": "When was the offer made, when does it expire, and has a decision or signature already been given?",
+    "why": "Establishes urgency and commitment."
+   },
+   {
+    "area": "Value",
+    "q": "What is the nature and approximate value of the benefit, including any future payments or expenses?",
+    "why": "Clarifies the interest to record and assess."
+   },
+   {
+    "area": "Beneficiaries",
+    "q": "Would you, your family, the practice or another person receive a direct or indirect benefit?",
+    "why": "Identifies interests beyond personal payment."
+   },
+   {
+    "area": "Prior contact",
+    "q": "Have you or the practice previously received gifts, hospitality, sponsorship or paid roles from this company?",
+    "why": "Identifies cumulative or ongoing relationships."
+   },
+   {
+    "area": "Written evidence",
+    "q": "Are there emails, contracts, invitations or messages describing the offer and any expectations?",
+    "why": "Preserves the terms for independent review."
+   },
+   {
+    "area": "Decision-making role",
+    "q": "Do you influence practice purchasing, product selection or colleagues’ decisions?",
+    "why": "Identifies conflicts affecting the wider practice."
+   },
+   {
+    "area": "Acceptance and use",
+    "q": "Has any benefit been accepted or used, or has any action been taken in response to the offer?",
+    "why": "Determines what needs disclosure and follow-up."
+   },
+   {
+    "area": "Disclosure and policy",
+    "q": "Who already knows about the offer, and what do the practice and employer policies require?",
+    "why": "Identifies existing safeguards and reporting routes."
+   },
+   {
+    "area": "Potential impact",
+    "q": "Could the relationship have influenced past decisions affecting patients or the practice?",
+    "why": "Identifies the need for independent review."
+   },
+   {
+    "area": "Pressure and integrity",
+    "q": "Has anyone pressured you to conceal the arrangement, alter records or act against your judgement?",
+    "why": "Identifies an urgent governance or legal concern."
+   },
+   {
+    "area": "Advice and needs",
+    "q": "Have you sought independent or medical defence advice, and what support would help you respond?",
+    "why": "Tailors the response and identifies remaining advice needs."
+   }
+  ],
+  "sampleWording": [
+   "Thank you for the offer. I cannot accept a benefit linked to my prescribing decisions.",
+   "I am declaring an offer from the company and will not participate in the affected decision while it is reviewed."
+  ],
+  "documents": [
+   "Offer correspondence and proposed agreement",
+   "Practice and employer conflicts-of-interest policies",
+   "Conflict-of-interest register",
+   "Confidential record of the response and advice sought"
+  ],
+  "actions": [
+   {
+    "action": "Pause, decline the prescribing-linked benefit and preserve the offer.",
+    "who": "GP",
+    "when": "Now"
+   },
+   {
+    "action": "Declare the offer and withdraw from affected decisions pending review.",
+    "who": "GP and practice governance lead",
+    "when": "Promptly"
+   },
+   {
+    "action": "Seek independent advice about legal, disclosure and possible reporting obligations.",
+    "who": "GP and medical defence organisation",
+    "when": "Promptly, particularly if a benefit was accepted or dishonesty is suspected"
+   },
+   {
+    "action": "Arrange an independent review if patient or practice decisions may have been influenced.",
+    "who": "Practice governance lead",
+    "when": "Promptly"
+   }
+  ],
+  "switchToClinical": [
+   "If a patient may have been affected, arrange a separate clinical review appropriate to the urgency; do not make changes solely because of the offer."
+  ]
  }
 }

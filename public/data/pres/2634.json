@@ -317,6 +317,18 @@
   {
    "group": "People affected by family violence",
    "advice": "Ask privately and with permission whether contact is safe; avoid identifying messages or shared channels without agreement."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Check the infant’s identifiers carefully, particularly for multiple births, and verify the accompanying adult’s identity and authority to consent. Do not delay necessary care because a Medicare number is not yet available."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Confirm identifiers directly with the patient where possible, using communication aids as needed. If a representative is involved, verify their identity and authority without assuming the patient lacks capacity."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "For telehealth or outreach care, agree a practical way to verify identity without requiring an unnecessary in-person visit. Use secure channels for sharing identity documents and confirm a safe contact method."
   }
  ],
  "patientEducation": [
@@ -566,6 +578,329 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
+  "*",
+  "specialPopulations"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Purpose",
+    "q": "Is this your first appointment with this practice, and what would you like help with today?",
+    "why": "Establishes the request and whether a new record may be needed."
+   },
+   {
+    "area": "Urgency",
+    "q": "Is anyone in immediate danger or needing urgent medical help?",
+    "why": "Urgent assistance must not wait for routine verification."
+   },
+   {
+    "area": "Location",
+    "q": "Where are you physically located during this consultation?",
+    "why": "Supports an appropriate emergency response."
+   },
+   {
+    "area": "Identity",
+    "q": "Please tell me the name you use, your date of birth and another identifier the practice can use to match your record.",
+    "why": "Uses patient-stated identifiers rather than revealing record details."
+   },
+   {
+    "area": "Names",
+    "q": "Could your details be recorded under another name, spelling or previous name?",
+    "why": "Helps resolve mismatches respectfully."
+   },
+   {
+    "area": "Prior records",
+    "q": "Have you attended this practice before or used different contact details?",
+    "why": "Identifies possible duplicate records."
+   },
+   {
+    "area": "Contact",
+    "q": "What number can we safely call back, and is it safe to leave a message?",
+    "why": "Avoids disclosure through an unsafe channel."
+   },
+   {
+    "area": "Privacy",
+    "q": "Can you speak privately, or would another time or method be safer?",
+    "why": "Supports confidential communication and identifies possible coercion."
+   },
+   {
+    "area": "Representative",
+    "q": "Are you the patient or speaking for someone else? Can the patient participate or give permission?",
+    "why": "Separates caller identity from consent and authority."
+   },
+   {
+    "area": "Decision support",
+    "q": "Do you need an interpreter, communication aid or support person to understand and decide about this consultation?",
+    "why": "Enables accessible communication and supported decision-making."
+   },
+   {
+    "area": "Verification options",
+    "q": "If we need to clarify your identity, what documents or other safe ways of confirming your details are available?",
+    "why": "Offers proportionate alternatives when photo ID or video is unavailable."
+   },
+   {
+    "area": "Telehealth and fees",
+    "q": "Have you had a face-to-face service at this practice, and is there anything relevant to a possible telehealth exception you would like us to check?",
+    "why": "Prompts a separate check of the current MBS item."
+   },
+   {
+    "area": "Prescription destination",
+    "q": "If you are requesting a prescription, where would it be safe to send it?",
+    "why": "Identifies a destination that needs verification before a token is sent."
+   },
+   {
+    "area": "Connection plan",
+    "q": "What should we do if the connection fails, and would you like to verify my identity by calling the practice's publicly listed number?",
+    "why": "Establishes a safe reconnection plan and mutual trust."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Do your details differ from those on another record?",
+    "answers": [
+     {
+      "answer": "I use a different or recently changed name.",
+      "pointsTo": "Legitimate name variation",
+      "why": "A name difference alone does not establish impersonation."
+     },
+     {
+      "answer": "There may be two records for me.",
+      "pointsTo": "Possible duplicate record",
+      "why": "The correct record needs reconciliation before disclosure."
+     }
+    ]
+   },
+   {
+    "q": "Are you speaking for the patient?",
+    "answers": [
+     {
+      "answer": "Yes, and the patient can participate.",
+      "pointsTo": "Representative involvement",
+      "why": "Seek the patient's consent and establish the caller's role."
+     },
+     {
+      "answer": "Yes, but the patient cannot participate.",
+      "pointsTo": "Authority and capacity check",
+      "why": "Verify authority for the particular decision and apply relevant law."
+     }
+    ]
+   },
+   {
+    "q": "Is it safe to speak and receive a call back?",
+    "answers": [
+     {
+      "answer": "No, someone monitors my phone.",
+      "pointsTo": "Unsafe communication or possible coercion",
+      "why": "Agree a private, safe alternative without leaving an identifying message."
+     }
+    ]
+   },
+   {
+    "q": "Has an eligible face-to-face service occurred at this practice?",
+    "answers": [
+     {
+      "answer": "No or unsure.",
+      "pointsTo": "MBS eligibility review",
+      "why": "Check the exact item and exceptions separately from identity."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Patient-stated identifier and record comparison",
+    "why": "Supports selection of the correct record without prompting the caller with confidential details.",
+    "positive": "Identifiers match a reliable record or source; this supports, but does not guarantee, identity.",
+    "changes": "Proceed proportionately if sufficiently confident; investigate material discrepancies."
+   },
+   {
+    "test": "Additional identity evidence when needed",
+    "why": "Clarifies unresolved identity using an accessible, proportionate method.",
+    "positive": "Available evidence is consistent with the patient's stated details.",
+    "changes": "Use an agreed alternative if photo ID or video is unavailable; escalate persistent uncertainty."
+   },
+   {
+    "test": "Representative authority and consent check",
+    "why": "Determines what the representative may receive or decide.",
+    "positive": "Patient consent or relevant authority for the specific decision is established.",
+    "changes": "Limit disclosure to the authorised scope; seek advice if authority remains unclear."
+   },
+   {
+    "test": "Current MBS item and eligibility check",
+    "why": "Identity verification does not establish telehealth rebate eligibility.",
+    "positive": "The applicable item requirements or an applicable exception are documented.",
+    "changes": "Discuss fees before proceeding if eligibility is not established."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "New patient without an existing practice record",
+    "features": "First contact with the practice; no confirmed local record.",
+    "discriminator": "No matching practice record after a proportionate search.",
+    "tests": "Patient-stated identifiers and practice record search.",
+    "expected": "Identifiers recorded; no confirmed existing record.",
+    "management": "Create a record using the practice's identity and consent process; agree safe contact details.",
+    "disposition": "Proceed when sufficiently verified; follow up outstanding checks within one business day."
+   },
+   {
+    "tier": "common",
+    "condition": "Duplicate or erroneous record",
+    "features": "Similar records or conflicting demographic details.",
+    "discriminator": "A discrepancy persists when patient-stated identifiers are compared with the records.",
+    "tests": "Compare identifiers and available reliable sources using the practice reconciliation process.",
+    "expected": "An error or potential duplicate is identified.",
+    "management": "Avoid accessing or merging uncertain records; correct confirmed errors with an audit trail.",
+    "disposition": "Escalate to the practice manager; arrange reconciliation and follow-up within one business day."
+   },
+   {
+    "tier": "common",
+    "condition": "Changed or unsafe contact details",
+    "features": "The recorded phone number or address has changed or is shared.",
+    "discriminator": "The patient identifies a different safe contact method.",
+    "tests": "Confirm the proposed contact channel using the practice's safe verification process.",
+    "expected": "A verified destination and agreed message preferences.",
+    "management": "Update confirmed details and avoid sending confidential information to an unverified destination.",
+    "disposition": "Use the agreed channel; resolve outstanding verification within one business day."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Unverified representative authority",
+    "features": "A parent, carer or other person requests information or decisions for the patient.",
+    "discriminator": "Relationship alone does not establish authority for the requested disclosure or decision.",
+    "tests": "Ask the patient about consent where possible; assess decision-specific capacity and verify any formal authority.",
+    "expected": "Consent or authority for the specific action is established, or remains uncertain.",
+    "management": "Support patient participation; limit disclosure to the authorised scope and apply local law.",
+    "disposition": "Escalate unresolved authority to the practice manager or relevant legal or guardianship service; follow up within one business day."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Barrier to standard identity verification",
+    "features": "No photo ID, fixed address, video access or suitable communication support.",
+    "discriminator": "The patient cannot use the proposed method but may have another means of verification.",
+    "tests": "Ask about available evidence and accessible verification options.",
+    "expected": "An alternative proportionate method is identified.",
+    "management": "Arrange an accessible alternative, interpreter or communication support; do not require photo ID or a fixed address as the only pathway.",
+    "disposition": "Arrange the alternative promptly and follow up outstanding checks within one business day."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Uncertain MBS telehealth eligibility",
+    "features": "No documented qualifying face-to-face service or an exception may apply.",
+    "discriminator": "Eligibility depends on the selected item and its current requirements, not identity verification alone.",
+    "tests": "Check the current MBS descriptor, practice attendance and applicable exception.",
+    "expected": "Item requirements or an applicable exception are confirmed, or eligibility remains unconfirmed.",
+    "management": "Explain any proposed fee before proceeding; do not assume all new patients are ineligible.",
+    "disposition": "Resolve the billing check before claiming; offer an appropriate care pathway."
+   },
+   {
+    "tier": "rare",
+    "condition": "Impersonation or compromised account",
+    "features": "Material inconsistencies or suspicious redirection of records or prescriptions persist despite reasonable clarification.",
+    "discriminator": "Identity or request authenticity cannot be independently established; inconsistency alone is not proof of fraud.",
+    "tests": "Use a safe independent verification method and review relevant account activity under practice policy.",
+    "expected": "Persistent mismatch or evidence of unauthorised access may be identified.",
+    "management": "Do not disclose non-urgent information or redirect prescriptions; secure affected accounts and follow incident procedures.",
+    "disposition": "Escalate promptly to the practice manager or privacy officer; arrange a safe verification pathway."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Immediate danger or serious illness",
+    "features": "The patient reports imminent harm or a potentially life-threatening problem.",
+    "discriminator": "Immediate assistance is needed regardless of routine identity-check status.",
+    "tests": "Establish current location and assess the reported urgency.",
+    "expected": "A location and urgent care need are identified.",
+    "management": "Arrange emergency assistance without delaying for documentary verification.",
+    "disposition": "Call 000 or arrange local emergency assistance; if overseas, use the local emergency number."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Coercion or family violence",
+    "features": "A companion controls communication or the patient reports that contact is unsafe.",
+    "discriminator": "The patient cannot speak freely or identifies monitoring or threats.",
+    "tests": "When safe, ask privately about immediate danger and safe contact.",
+    "expected": "The patient identifies an unsafe situation or communication channel.",
+    "management": "Agree a safe contact plan; avoid identifying messages and follow safeguarding obligations.",
+    "disposition": "Call 000 for immediate danger; otherwise arrange prompt, safe follow-up and relevant support."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Wrong-person disclosure or prescribing risk",
+    "features": "An unresolved record mismatch exists before confidential disclosure or prescription issuance.",
+    "discriminator": "The intended recipient or record cannot be reliably matched.",
+    "tests": "Recheck patient-stated identifiers, record and proposed prescription destination.",
+    "expected": "A mismatch or unverified destination remains.",
+    "management": "Pause non-urgent disclosure or prescribing; if disclosure may already have occurred, activate the practice privacy incident process.",
+    "disposition": "Notify the privacy officer immediately for suspected disclosure; arrange safe resolution within one business day."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Legitimate name variation mistaken for fraud",
+    "features": "Preferred, affirmed, cultural or previous name differs from another record.",
+    "discriminator": "The patient explains the variation and other identifiers support the match.",
+    "tests": "Clarify naming and compare appropriate identifiers with a reliable source.",
+    "expected": "The discrepancy is consistent with a legitimate variation.",
+    "management": "Use the patient's affirmed name and record identifiers discreetly as needed for matching and billing.",
+    "disposition": "Proceed when sufficiently verified; correct confirmed errors through the practice process."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medicare number mistaken for identity or telehealth eligibility",
+    "features": "A caller provides a matching Medicare number and assumes all checks are complete.",
+    "discriminator": "A Medicare number alone establishes neither identity nor eligibility for a particular telehealth item.",
+    "tests": "Perform a separate proportionate identity check and review the current MBS item.",
+    "expected": "Identity and item eligibility are assessed independently.",
+    "management": "Use only necessary Medicare details for approved purposes; explain any fee before proceeding.",
+    "disposition": "Proceed after the relevant checks; follow up unresolved eligibility before claiming."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "For immediate danger or life-threatening illness, call 000 or arrange local emergency assistance without delaying for routine identity checks.",
+    "If information may have been disclosed to the wrong person, notify the practice privacy officer immediately."
+   ],
+   "amber": [
+    "If identity, authority or the prescription destination remains uncertain, limit non-urgent disclosure and prescribing; arrange an accessible alternative and follow up within one business day.",
+    "If the connection fails and serious risk is suspected, activate the agreed emergency plan."
+   ],
+   "green": [
+    "Use the agreed safe contact method and document verification, consent and follow-up.",
+    "If uncertain about a caller's identity, call the practice using its independently obtained public number."
+   ]
+  },
+  "pearls": [
+   "Identity, representative authority and MBS eligibility are separate checks.",
+   "Ask patients to state identifiers; do not read confidential record details to an unverified caller.",
+   "Photo ID and a fixed address are not universal prerequisites for telehealth.",
+   "Check current RACGP telehealth guidance, the exact MBS item and Services Australia advice; apply relevant state or territory law and practice privacy policy."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Parent, carer, guardian, substitute decision-maker or other authorised representative., A carer mistaken for an authorised substitute decision-maker., A child or adult at risk whose capacity, safety or safeguarding needs require assessment.",
+   "clue": "Assess the child’s decision-making capacity for the decision and verify any representative’s authority; consider privacy and safeguarding.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Patient lacks decision-making capacity for the particular decision or needs supported decision-making., A carer mistaken for an authorised substitute decision-maker.",
+   "clue": "Do not infer incapacity from age; assess capacity for the particular decision and verify any representative’s authority.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Aboriginal and Torres Strait Islander people",
+   "ddx": "A legitimate name change, cultural naming convention or transcription error mistaken for fraud., Lack of photo identification, fixed address, Medicare enrolment, interpreter access or video technology.",
+   "clue": "Ask respectfully how the patient identifies themselves and reconcile name variations without assuming fraud.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Lack of photo identification, fixed address, Medicare enrolment, interpreter access or video technology., A legitimate name change, cultural naming convention or transcription error mistaken for fraud.",
+   "clue": "Offer an interpreter where needed and reconcile naming or transcription differences without assuming fraud.",
+   "kind": "age-sex"
+  }
  ]
 }

@@ -354,6 +354,34 @@
   {
    "group": "Pregnancy",
    "advice": "Avoid stimulants if possible; bulk-forming laxatives (psyllium) or Macrogol preferred. Opioids generally avoided."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess constipation and opioid dosing with a paediatric clinician; do not use adult laxative doses. Abdominal distension, bilious vomiting or poor feeding requires urgent assessment."
+  },
+  {
+   "group": "Children",
+   "advice": "Use age- and weight-appropriate laxatives, such as macrogol with a stimulant if needed, and assess for faecal impaction. Abdominal distension or bilious vomiting warrants urgent assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer confidential discussion about bowel habits, opioid use and treatment preferences, and assess the young person’s capacity to consent. Consider how school, privacy and adherence affect the bowel regimen."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe, non-judgemental discussion and involve an Aboriginal and Torres Strait Islander health worker if the patient wishes. Check that the bowel regimen is practical and that medicines are accessible."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use an accredited interpreter where needed to explain opioid-related constipation and the laxative plan. Check understanding and ask about medicine preferences or access barriers without relying on family members to interpret."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Check local availability and arrange an adequate supply of laxatives, with a clear follow-up plan. Explain when to seek urgent care, particularly for severe abdominal pain, distension or vomiting."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Consider immobility, neurogenic bowel and communication difficulties when assessing constipation and impaction. Adapt the bowel plan to the person’s needs and involve carers with consent."
   }
  ],
  "patientEducation": [
@@ -594,6 +622,411 @@
    "variant": "In an older or frail adult",
    "ddx": "Common: Functional constipation; low fibre intake; medication effect; polypharmacy; frailty-related causes · Less common: IBS; hypothyroidism; pelvic floor dysfunction; atypical infection; multimorbidity",
    "clue": "Must not miss: Bowel obstruction; colorectal cancer; spinal cord pathology; occult sepsis; malignancy; atypical acute vascular event"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Faecal impaction with overflow, Other drug-induced constipation, Colorectal malignancy",
+   "clue": "Check for overflow leakage, polypharmacy and a new persistent bowel change; examine for impaction when appropriate.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Functional constipation, Faecal impaction with overflow, Opioid-induced constipation",
+   "clue": "Ask about stool withholding and soiling; use age-appropriate assessment and laxative dosing rather than adult doses.",
+   "kind": "age-sex"
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Did constipation begin or worsen after starting or increasing the opioid?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Opioid-induced constipation",
+      "why": "A temporal relationship supports the diagnosis."
+     },
+     {
+      "answer": "No, it preceded opioid use",
+      "pointsTo": "Functional constipation",
+      "why": "A pre-existing bowel disorder may coexist with opioid effects."
+     }
+    ]
+   },
+   {
+    "q": "Are you vomiting, increasingly distended or unable to pass wind?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Partial or large bowel obstruction",
+      "why": "Obstruction needs urgent assessment; continued passage of stool does not exclude a partial obstruction."
+     }
+    ]
+   },
+   {
+    "q": "Is watery stool leaking around hard stool?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Faecal impaction with overflow",
+      "why": "Liquid may pass around impacted stool."
+     }
+    ]
+   },
+   {
+    "q": "Have you had rectal bleeding, unexplained weight loss or a persistent new change in bowel habit?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Colorectal malignancy",
+      "why": "These features warrant investigation rather than attribution to opioids."
+     }
+    ]
+   },
+   {
+    "q": "Is recurrent abdominal pain related to defecation or a change in stool frequency or form?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Irritable bowel syndrome with constipation",
+      "why": "Recurrent pain linked to bowel movements is a defining clue."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Bowel diary, Bristol Stool Form Scale and Bowel Function Index",
+    "why": "Document baseline symptoms and response to treatment.",
+    "positive": "New hard stools, straining or incomplete evacuation after an opioid change; elevated BFI supports symptom burden.",
+    "changes": "Guide laxative titration and reassessment; these tools do not exclude another cause."
+   },
+   {
+    "test": "Digital rectal examination, with consent when indicated",
+    "why": "Assess suspected impaction or a palpable rectal lesion.",
+    "positive": "Hard stool in the rectal vault supports impaction; a suspicious mass needs urgent investigation.",
+    "changes": "Directs disimpaction or urgent colorectal referral. An empty rectum does not exclude proximal impaction."
+   },
+   {
+    "test": "Full blood count",
+    "why": "Assess for anaemia when malignancy or bleeding is suspected.",
+    "positive": "Anaemia, particularly with iron deficiency, raises concern for gastrointestinal blood loss.",
+    "changes": "Investigate the cause; do not assume iron therapy alone explains the bowel change."
+   },
+   {
+    "test": "TSH and free T4",
+    "why": "Investigate constipation with features of hypothyroidism.",
+    "positive": "Elevated TSH with low free T4 supports primary overt hypothyroidism.",
+    "changes": "Treat thyroid disease and reassess bowel function."
+   },
+   {
+    "test": "Serum calcium, albumin, electrolytes and renal function",
+    "why": "Investigate suspected hypercalcaemia, dehydration or metabolic disturbance.",
+    "positive": "Elevated albumin-adjusted calcium supports hypercalcaemia; creatinine may be elevated with dehydration.",
+    "changes": "Significant symptomatic hypercalcaemia requires urgent assessment and treatment."
+   },
+   {
+    "test": "CT abdomen and pelvis",
+    "why": "Assess suspected mechanical obstruction in hospital.",
+    "positive": "Dilated bowel proximal to a transition point supports mechanical obstruction.",
+    "changes": "Urgent surgical management; avoid PAMORAs and oral laxatives while obstruction is suspected."
+   },
+   {
+    "test": "Colonoscopy with biopsy",
+    "why": "Investigate a concerning bowel change, bleeding, iron-deficiency anaemia or suspected colorectal lesion.",
+    "positive": "A lesion with biopsy showing malignancy confirms colorectal cancer.",
+    "changes": "Prompt colorectal cancer staging and specialist treatment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Opioid-induced constipation",
+    "features": "New or worse hard stools, straining and incomplete evacuation after opioid initiation or dose increase.",
+    "discriminator": "Symptoms change in temporal relation to opioid exposure and may persist without tolerance.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Bowel diary may show reduced frequency and Bristol type 1–2 stools.",
+    "management": "Start a regular stimulant and/or osmotic laxative unless obstruction is suspected; for example macrogol 1–2 sachets orally daily, titrated to effect. Review opioid need and avoid abrupt cessation.",
+    "disposition": "GP review within 1 week; consider specialist advice and a PAMORA if refractory."
+   },
+   {
+    "tier": "common",
+    "condition": "Functional constipation",
+    "features": "Chronic hard or infrequent stools, straining and incomplete evacuation, often predating opioid treatment.",
+    "discriminator": "Constipation exists independently of opioid exposure, without predominant recurrent abdominal pain.",
+    "tests": "Clinical diagnosis – no routine investigations required in the absence of concerning features.",
+    "expected": "History shows persistent constipation independent of opioid changes.",
+    "management": "Establish a toilet routine and adjust diet and activity; macrogol 1–2 sachets orally daily can be titrated to response.",
+    "disposition": "GP review within 1–2 weeks; refer if persistent despite treatment."
+   },
+   {
+    "tier": "common",
+    "condition": "Dietary, fluid or immobility-related constipation",
+    "features": "Hard stools developing with poor intake, dehydration or reduced mobility.",
+    "discriminator": "Bowel change follows reduced intake or activity, with an identifiable practical barrier.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "History identifies low fluid or fibre intake, or substantial reduction in mobility.",
+    "management": "Address the limiting factor; increase fibre gradually only with adequate fluids and without suspected obstruction.",
+    "disposition": "GP review within 1–2 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Irritable bowel syndrome with constipation",
+    "features": "Recurrent abdominal pain associated with defecation or a change in stool frequency or form.",
+    "discriminator": "Pain is a recurrent defining feature rather than constipation alone.",
+    "tests": "Clinical diagnosis – no routine investigations required when typical and without alarm features.",
+    "expected": "History meets clinical IBS criteria; examine and investigate selectively if indicated.",
+    "management": "Discuss symptom triggers and consider dietitian-guided dietary treatment; macrogol 1–2 sachets orally daily may help constipation.",
+    "disposition": "GP review within 2–4 weeks; investigate alarm features."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Other drug-induced constipation",
+    "features": "Bowel change after starting or increasing iron, verapamil or amitriptyline.",
+    "discriminator": "The timing implicates a non-opioid medicine, which may compound opioid effects.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Medication history identifies a plausible temporal relationship.",
+    "management": "Review the indication and consider dose adjustment or an alternative; do not stop essential treatment without a plan.",
+    "disposition": "GP medication review within 1–2 weeks."
+   },
+   {
+    "tier": "rare",
+    "condition": "Autonomic dysreflexia",
+    "features": "In a person with spinal cord injury, sudden severe headache, flushing or sweating and hypertension may be triggered by bowel distension.",
+    "discriminator": "Acute autonomic symptoms associated with a spinal cord injury, particularly at or above T6.",
+    "tests": "Immediate blood pressure measurement.",
+    "expected": "Blood pressure markedly above the person's usual baseline.",
+    "management": "Sit upright, loosen tight clothing and call 000; address a suspected trigger only if safe and within the person's established emergency plan.",
+    "disposition": "Emergency assessment and spinal specialist input."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Faecal impaction with overflow",
+    "features": "Persistent constipation with watery leakage, rectal fullness or a palpable faecal mass.",
+    "discriminator": "Overflow leakage is not necessarily infectious diarrhoea.",
+    "tests": "Digital rectal examination when appropriate and consented.",
+    "expected": "Hard stool in the rectal vault; an empty vault does not exclude proximal impaction.",
+    "management": "Treat impaction with an appropriate oral or rectal regimen after excluding obstruction; arrange trained disimpaction if needed.",
+    "disposition": "Same-day assessment if significant symptoms; ED if severe pain, vomiting or suspected obstruction."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Partial or large bowel obstruction",
+    "features": "Progressive distension, colicky pain, vomiting and reduced passage of stool or flatus.",
+    "discriminator": "A partial obstruction can still allow some stool or flatus to pass.",
+    "tests": "Urgent hospital assessment and CT abdomen and pelvis.",
+    "expected": "Dilated bowel proximal to an obstruction or transition point.",
+    "management": "Avoid oral laxatives and PAMORAs; arrange emergency assessment, fluids and surgical management.",
+    "disposition": "ED immediately; call 000 for severe pain, peritonism, collapse or inability to travel safely."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Colorectal malignancy",
+    "features": "Persistent new bowel habit change, rectal bleeding, unexplained weight loss or iron-deficiency anaemia.",
+    "discriminator": "Alarm features or a new persistent change should not be attributed automatically to opioids.",
+    "tests": "Colonoscopy with biopsy.",
+    "expected": "Suspicious lesion with malignancy on histology.",
+    "management": "Arrange diagnostic investigation and colorectal cancer referral; do not rely on screening stool testing to assess symptoms.",
+    "disposition": "Urgent colorectal or gastroenterology referral; ED if obstruction or major bleeding."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Hypercalcaemia",
+    "features": "Constipation with thirst, polyuria, dehydration, confusion or a history of malignancy.",
+    "discriminator": "Elevated calcium can cause constipation independently of opioid treatment.",
+    "tests": "Serum calcium, albumin and renal function.",
+    "expected": "Elevated albumin-adjusted calcium.",
+    "management": "Stop contributing medicines where appropriate and investigate the cause; symptomatic or severe hypercalcaemia requires urgent hospital treatment.",
+    "disposition": "Same-day assessment; ED for confusion, dehydration or marked elevation."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypothyroidism",
+    "features": "Constipation with cold intolerance, dry skin, fatigue or slowed reflex relaxation.",
+    "discriminator": "Systemic hypothyroid features accompany the bowel change.",
+    "tests": "TSH and free T4.",
+    "expected": "Elevated TSH and low free T4 in overt primary hypothyroidism.",
+    "management": "Treat confirmed hypothyroidism with individualised levothyroxine dosing and monitor thyroid function.",
+    "disposition": "GP review of results and treatment; urgent assessment if severely unwell."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Diabetic autonomic neuropathy",
+    "features": "Long-standing diabetes with constipation, sometimes alternating with diarrhoea or accompanied by other autonomic symptoms.",
+    "discriminator": "Other autonomic neuropathy features and long-standing diabetes support the diagnosis; gastroparesis alone does not establish the cause of constipation.",
+    "tests": "Clinical assessment; HbA1c and targeted tests for competing causes.",
+    "expected": "Compatible autonomic symptoms in a person with diabetes; HbA1c may show suboptimal glycaemic control.",
+    "management": "Optimise diabetes care and treat constipation; macrogol 1–2 sachets orally daily can be titrated.",
+    "disposition": "GP review within 1–2 weeks; refer for persistent or complex symptoms."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "senna and docusate",
+    "dose": "Senna 7.5 mg with docusate 50 mg: 2 tablets",
+    "route": "oral",
+    "frequency": "at night",
+    "duration": "Regularly while needed; review response",
+    "adverse": "Abdominal cramping and diarrhoea",
+    "contraindications": "Known or suspected bowel obstruction or undiagnosed acute abdominal pain",
+    "monitoring": "Bowel frequency, stool consistency and abdominal symptoms",
+    "source": "Australian Medicines Handbook: laxatives"
+   },
+   {
+    "drug": "macrogol",
+    "dose": "1–2 sachets",
+    "route": "oral",
+    "frequency": "daily, titrated to response",
+    "duration": "While needed; review response",
+    "adverse": "Bloating, nausea and diarrhoea",
+    "contraindications": "Known or suspected bowel obstruction, ileus or perforation",
+    "monitoring": "Stool consistency and hydration; electrolytes when clinically indicated",
+    "source": "Australian Medicines Handbook: laxatives"
+   },
+   {
+    "drug": "bisacodyl",
+    "dose": "5–10 mg",
+    "route": "oral",
+    "frequency": "at night",
+    "duration": "Short-term rescue or as clinically directed",
+    "adverse": "Abdominal cramps and diarrhoea",
+    "contraindications": "Known or suspected bowel obstruction or acute surgical abdomen",
+    "monitoring": "Bowel response and abdominal symptoms",
+    "source": "Australian Medicines Handbook: laxatives"
+   },
+   {
+    "drug": "naloxegol",
+    "dose": "25 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Review effectiveness and ongoing opioid need",
+    "adverse": "Abdominal pain, diarrhoea and possible opioid withdrawal",
+    "contraindications": "Known or suspected gastrointestinal obstruction, or concurrent strong CYP3A4 inhibitors",
+    "monitoring": "Bowel response, abdominal pain and withdrawal symptoms; check renal function and interactions before prescribing",
+    "source": "Australian product information; Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe or worsening abdominal pain with a rigid abdomen, collapse, major rectal bleeding or suspected opioid overdose with reduced breathing or consciousness.",
+    "Attend ED immediately for persistent vomiting, progressive abdominal distension or inability to pass wind, or sudden severe headache and high blood pressure with spinal cord injury.",
+    "Do not take further laxatives or a PAMORA for suspected bowel obstruction pending urgent assessment."
+   ],
+   "amber": [
+    "Arrange prompt GP assessment for rectal bleeding, unexplained weight loss, a persistent new bowel change or suspected overflow leakage.",
+    "Seek review sooner if constipation persists despite treatment, oral intake falls or abdominal discomfort increases."
+   ],
+   "green": [
+    "Keep a bowel diary and take the agreed laxative regimen; adjust at the planned review.",
+    "Review opioid benefit and dose with the prescriber; do not stop abruptly.",
+    "Maintain fluids and activity as tolerated, subject to individual restrictions."
+   ]
+  },
+  "pearls": [
+   "Prevent constipation from the first opioid dose with an individualised bowel plan; tolerance to opioid bowel effects often does not develop.",
+   "Increasing bulk fibre can worsen symptoms when fluid intake is inadequate or gut transit is impaired.",
+   "Exclude suspected obstruction before using a PAMORA; check product information for interactions, renal dosing and perforation risk.",
+   "Watery leakage can indicate impaction rather than resolution of constipation.",
+   "Unexplained anaemia requires investigation; iron treatment may also contribute to constipation."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Faecal impaction with overflow, Other drug-induced constipation, Colorectal malignancy",
+    "clue": "Check for overflow leakage, polypharmacy and a new persistent bowel change; examine for impaction when appropriate."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Functional constipation, Faecal impaction with overflow, Opioid-induced constipation",
+    "clue": "Ask about stool withholding and soiling; use age-appropriate assessment and laxative dosing rather than adult doses."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did your bowel habit change, and was that before or after starting or increasing the opioid?",
+    "why": "Establishes the time relationship and any pre-existing constipation."
+   },
+   {
+    "area": "Frequency",
+    "q": "How often did you open your bowels before, and how often now? When was your last bowel motion?",
+    "why": "Establishes the change from baseline."
+   },
+   {
+    "area": "Stool character",
+    "q": "What do your stools look like on the Bristol chart? Are they hard, lumpy or unusually narrow?",
+    "why": "Characterises stool form and concerning change."
+   },
+   {
+    "area": "Evacuation",
+    "q": "Do you strain, feel blocked or feel that stool remains after you have finished?",
+    "why": "Identifies difficult or incomplete evacuation."
+   },
+   {
+    "area": "Pain",
+    "q": "Where is the abdominal pain, is it constant or colicky, and does it change after opening your bowels?",
+    "why": "Helps distinguish recurrent bowel-related pain from possible obstruction."
+   },
+   {
+    "area": "Obstruction symptoms",
+    "q": "Are you vomiting, becoming more bloated, or unable to pass wind or stool?",
+    "why": "Identifies symptoms requiring urgent assessment."
+   },
+   {
+    "area": "Overflow",
+    "q": "Have you had watery leakage or soiling despite feeling constipated?",
+    "why": "Suggests faecal impaction with overflow."
+   },
+   {
+    "area": "Bleeding and cancer features",
+    "q": "Have you noticed blood in or on the stool, unexplained weight loss, or a persistent new bowel change?",
+    "why": "Identifies features requiring investigation."
+   },
+   {
+    "area": "Opioid exposure",
+    "q": "Which opioids do you take, at what prescribed and actual doses, including extra doses, and have these changed?",
+    "why": "Assesses exposure and opportunities for a safer pain plan."
+   },
+   {
+    "area": "Other medicines",
+    "q": "Do you take iron, verapamil, amitriptyline or other medicines that may slow your bowels?",
+    "why": "Identifies additional medication contributors."
+   },
+   {
+    "area": "Treatment tried",
+    "q": "Which laxatives have you tried, at what dose and for how long, and what happened?",
+    "why": "Distinguishes inadequate use from refractory symptoms."
+   },
+   {
+    "area": "Intake and activity",
+    "q": "How much are you drinking and eating, and has pain or illness reduced your mobility?",
+    "why": "Identifies modifiable contributors and barriers."
+   },
+   {
+    "area": "Associated illness",
+    "q": "Have you had cold intolerance, dry skin, excessive thirst or urination, or long-standing diabetes with other nerve symptoms?",
+    "why": "Looks for endocrine or autonomic contributors."
+   },
+   {
+    "area": "Impact and preferences",
+    "q": "How is constipation affecting pain treatment, daily activities and quality of life, and what treatment is practical for you?",
+    "why": "Guides a manageable plan and follow-up."
+   },
+   {
+    "area": "Neurological risk",
+    "q": "Do you have a spinal cord injury, and have bowel symptoms coincided with sudden headache, flushing or sweating?",
+    "why": "Identifies possible autonomic dysreflexia."
+   },
+   {
+    "area": "Mood and self-care",
+    "q": "Has low mood or difficulty caring for yourself affected eating, drinking, activity or taking medicines?",
+    "why": "Identifies contributors that may need their own care plan."
+   }
+  ]
+ }
 }

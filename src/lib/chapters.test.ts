@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { catalogueItems, chapterFor, guideFor, presentationChapters } from "./chapters";
+import { MERGED_INTO, catalogueItems, chapterFor, guideFor, presentationChapters } from "./chapters";
 
 describe("presentation placement regressions", () => {
   const placements: [number, string][] = [
@@ -16,8 +16,11 @@ describe("presentation placement regressions", () => {
     [644, "Aviation Medicine"], [661, "Aviation Medicine"], [683, "Diving Medicine"],
     [1122, "Oncology & Palliative Care"], [1238, "Older Persons & Disability"],
     [773, "Bites & Stings"], [677, "Diving Medicine"], [963, "STIs & Sexual Health"],
-    [968, "STIs & Sexual Health"], [1263, "Gynaecology & Obstetrics"],
+    [968, "STIs & Sexual Health"], [1263, "Men's Health"], [11, "Cardiovascular System"], [12, "Cardiovascular System"], [13, "Cardiovascular System"], [1867, "Trauma & Initial Management"], [2007, "Oncology & Palliative Care"], [2776, "Paediatrics & Adolescents"], [2824, "Sleep Medicine"], [2827, "Sleep Medicine"],
     [2828, "Digestive System"], [2864, "Digestive System"],
+    [2014, "Physical Examination"], [2126, "Musculoskeletal System & Spine"],
+    [1957, "History Taking"], [1980, "Choosing & Interpreting Pathology"],
+    [2053, "Blood & Bone Marrow (incl. Myeloproliferative & Lymphomas)"],
   ];
   it.each(placements)("keeps catalogue #%i in %s", (n, expected) => {
     const item = catalogueItems.find((i) => i.n === n);
@@ -27,7 +30,7 @@ describe("presentation placement regressions", () => {
   });
   it.each(["I want to reduce the number of tablets.", "Operational duties.", "An established relationship."])(
     "does not classify substring collisions: %s", (t) => {
-      expect(chapterFor({ n: 99999, t, s: "" })).toBe("General & Undifferentiated");
+      expect(chapterFor({ n: 99999, t, s: "" })).toBe("Miscellaneous");
     },
   );
   it("recognises a genuine testosterone topic rather than treating it as a substring collision", () => {
@@ -37,7 +40,7 @@ describe("presentation placement regressions", () => {
     const items = presentationChapters.flatMap((c) => c.items);
     expect(items.find((i) => i.n === 2828)?.seq).toBe(132);
     expect(items.find((i) => i.n === 2864)?.seq).toBe(135);
-    expect(items).toHaveLength(catalogueItems.length);
+    expect(items).toHaveLength(catalogueItems.filter((i) => !MERGED_INTO[i.n]).length);
     expect(new Set(items.map((i) => i.n)).size).toBe(items.length);
     expect(new Set(items.map((i) => i.seq)).size).toBe(items.length);
   });

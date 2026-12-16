@@ -346,6 +346,26 @@
   {
    "group": "Adolescent-to-Parent Violence (APV)",
    "advice": "Parents often experience intense shame, guilt, and fear of criminalising their adolescent child. Engage specialised adolescent mental health, youth justice diversion, and parent-support DFV programs without minimising parental physical safety."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess for injury, neglect and exposure to violence, including harm from being held during an assault; arrange urgent assessment for concerning injuries. Follow state or territory child protection reporting requirements and develop a safety plan with the non-abusive caregiver."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Ask privately about violence and reproductive coercion, including interference with contraception or antenatal care. Arrange urgent assessment after abdominal trauma or strangulation, even if there are no visible injuries."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Discuss safety and confidentiality when local services, transport or housing are limited and relatives may know service providers. Offer remote support where safe, checking whether the person’s phone or internet use is monitored."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask privately about abuse by family members who provide care, including withholding medication, communication aids or access to support workers. Use the person’s preferred communication method and, with their consent, arrange independent disability and family violence support."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask privately about threats to disclose a person’s identity, forced isolation or pressure to change their identity within the household. Use the person’s affirmed name and pronouns, and offer LGBTIQ+-inclusive support without contacting family without consent."
   }
  ],
  "patientEducation": [
@@ -718,5 +738,177 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Private conversation",
+    "ask": "Is it safe to talk here, and would you like an independent accredited interpreter or support person?"
+   },
+   {
+    "step": "Identify priorities",
+    "ask": "What would be most helpful for you today?"
+   },
+   {
+    "step": "Immediate safety",
+    "ask": "Are you or anyone else in immediate danger, including when you leave the clinic?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What prompted you to seek help today, and what would you like us to do first?",
+    "why": "Establishes the person's priorities."
+   },
+   {
+    "area": "Household",
+    "q": "Who lives in the household, and who is involved in the behaviour that concerns you?",
+    "why": "Identifies relationships and possible multiple perpetrators."
+   },
+   {
+    "area": "Course",
+    "q": "When did this begin, and has the behaviour changed or escalated recently?",
+    "why": "Identifies changes affecting safety planning."
+   },
+   {
+    "area": "Control",
+    "q": "Does anyone restrict where you go, whom you see, or whether you can leave or attend appointments alone?",
+    "why": "Identifies coercive control and barriers to help."
+   },
+   {
+    "area": "Threats",
+    "q": "Has anyone threatened to kill or seriously harm you, themselves, children, or another relative, or do they have access to weapons?",
+    "why": "Identifies urgent safety concerns."
+   },
+   {
+    "area": "Dependants",
+    "q": "Are children, older people or people who depend on others for care exposed to the behaviour or being threatened?",
+    "why": "Identifies others who may need protection."
+   },
+   {
+    "area": "Care dependence",
+    "q": "Does anyone control your access to food, transport, personal care, communication aids or support workers?",
+    "why": "Identifies dependence that may make leaving or seeking help difficult."
+   },
+   {
+    "area": "Money and documents",
+    "q": "Who controls your money, benefits, identification, passport or important documents?",
+    "why": "Identifies practical barriers to safety and independence."
+   },
+   {
+    "area": "Migration and family pressure",
+    "q": "Has anyone used your visa, immigration status, marriage, dowry or community reputation to pressure or threaten you?",
+    "why": "Identifies possible legal and migration support needs."
+   },
+   {
+    "area": "Digital privacy",
+    "q": "Could anyone check your phone, messages, location, online accounts or appointment reminders?",
+    "why": "Helps prevent contact or safety planning from increasing risk."
+   },
+   {
+    "area": "Previous help",
+    "q": "Have you sought help before, and did anything make the situation safer or less safe?",
+    "why": "Builds on experience and avoids repeating harmful approaches."
+   },
+   {
+    "area": "Safe options",
+    "q": "Is there somewhere you could go or someone you trust if you needed to leave, and what might make that difficult?",
+    "why": "Supports a practical, individualised safety plan."
+   },
+   {
+    "area": "Communication and referrals",
+    "q": "How can we contact you safely, and would you like help connecting with a family violence, legal, housing or cultural support service?",
+    "why": "Allows safe follow-up and referrals by consent."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Immediate danger or escalating threats",
+    "need": "A safe response that does not require the person to confront the perpetrator.",
+    "solution": "If danger is immediate, call 000; offer a private place and discuss safe departure."
+   },
+   {
+    "issue": "Multiple relatives may participate in control",
+    "need": "A plan that accounts for shared spaces, monitoring and dependence.",
+    "solution": "Map the household with the person and offer specialist family violence support."
+   },
+   {
+    "issue": "Phone, records or communications may be monitored",
+    "need": "Contact and information that do not increase risk.",
+    "solution": "Agree on safe contact methods; discuss record and account privacy without promising complete concealment. Avoid changing device settings or deleting history without considering whether this could alert someone."
+   },
+   {
+    "issue": "Migration, money or housing may be controlled",
+    "need": "Independent advice tailored to the person's circumstances.",
+    "solution": "With consent, connect to specialist migration legal advice, financial support and housing services."
+   },
+   {
+    "issue": "Existing sheet contains absolute claims and unverified assertions",
+    "need": "Reliable, non-coercive guidance.",
+    "solution": "Review the sheet before use, particularly confidentiality guarantees, automatic risk bands, unsupported statistics and instructions that remove the person's choice."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Privacy and informed sharing",
+    "detail": "Explain confidentiality and its limits; seek consent before sharing information unless a legal requirement or applicable exception permits disclosure.",
+    "source": "Australian Privacy Principles; RACGP White Book"
+   },
+   {
+    "duty": "Child protection",
+    "detail": "Check the applicable state or territory reporting law and local procedures when a child may be at risk; explain any required report where safe to do so.",
+    "source": "Relevant state or territory child protection law"
+   },
+   {
+    "duty": "Respect adult autonomy",
+    "detail": "Support the person's choices and do not assume that all elder abuse must be reported; check obligations specific to the setting and jurisdiction.",
+    "source": "RACGP White Book"
+   },
+   {
+    "duty": "Accurate, secure records",
+    "detail": "Document the person's account and agreed actions objectively; discuss access and sharing limitations without guaranteeing absolute secrecy.",
+    "source": "RACGP White Book; Australian Privacy Principles"
+   }
+  ],
+  "sampleWording": [
+   "I’m sorry this is happening. You are not to blame.",
+   "You can decide what you want to tell me. We can work out the next step together.",
+   "There are some limits to confidentiality, which I can explain before we discuss sharing information."
+  ],
+  "documents": [
+   "Offer a safety plan or service details only in a format and place the person considers safe.",
+   "With consent, help identify which personal documents could be kept or copied safely; do not insist on collecting them if that increases danger."
+  ],
+  "actions": [
+   {
+    "action": "Call 000 or assist the person to do so if there is immediate danger.",
+    "who": "Person or GP",
+    "when": "Immediately"
+   },
+   {
+    "action": "Offer a warm referral to 1800RESPECT on 1800 737 732 or a local specialist family violence service.",
+    "who": "GP, with the person's consent",
+    "when": "Today, if safe and wanted"
+   },
+   {
+    "action": "Arrange independent legal, migration, housing, disability, elder abuse or culturally specific support as relevant.",
+    "who": "GP or practice social worker, with consent",
+    "when": "According to urgency and the person's preference"
+   },
+   {
+    "action": "Agree on a safe way to contact the person and review the safety plan.",
+    "who": "GP and person",
+    "when": "Before leaving and at an agreed follow-up"
+   }
+  ],
+  "switchToClinical": [
+   "Recent neck pressure or strangulation: arrange urgent clinical assessment even if there are no visible injuries.",
+   "Injury, sexual assault, poisoning, severe distress or concern about self-harm: arrange appropriate urgent clinical assessment; call 000 for immediate danger."
+  ]
  }
 }

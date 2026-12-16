@@ -23,3 +23,14 @@ describe("CCE/OSCE task count", () => {
     for (let i = 0; i < 9; i++) expect(text).toContain(`q${i}`);
   });
 });
+
+import { workingTasks as wt } from "@/lib/stationWorkingPad";
+describe("no repeated padded tasks", () => {
+  it("history task is not added twice", () => {
+    for (const id of ["CCE-001", "CCE-003", "X-1", "X-2"]) {
+      const ts = wt({ id, exams: ["CCE"], candidateTasks: ["Take a focused history exploring symptoms, red flags, and patient concerns (ICE).", "Explain your management plan."], checklist: [], stages: [], patientPrompts: [] } as any);
+      expect(ts.filter((t) => /histor/i.test(t.label + t.task)).length).toBe(1);
+      expect([4, 5]).toContain(ts.length);
+    }
+  });
+});

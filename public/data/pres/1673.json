@@ -339,6 +339,22 @@
   {
    "group": "Non-English Speaking Culturally & Linguistically Diverse (CALD)",
    "advice": "Distress and changed behaviours often reflect language regression, alienation, or disorientation. Avoid sedation; ensure accredited interpreters, bilingual care workers, and familiar cultural music/food before considering restraint."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Assess for delirium, pain, infection, constipation and medication adverse effects, and urgently assess marked drowsiness, slow breathing or reduced consciousness. Review the indication, dose and administration record for sedating medicines, and check that any restraint has the required consent, documentation and review."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Use telehealth or outreach geriatric, dementia and pharmacy services to support medication review and non-drug strategies where local services are limited. Do not delay emergency transfer for reduced consciousness or breathing difficulty."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use the person's preferred communication method and supported decision-making; do not assume disability means lack of capacity. Investigate unmet needs, pain, sensory distress and environmental triggers before considering restraint or sedation."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Consider whether discrimination, fear of disclosure or exclusion of a partner or chosen family is contributing to distress. Ask about preferred names, pronouns and who the person wants involved in decisions, while respecting privacy."
   }
  ],
  "patientEducation": [
@@ -720,5 +736,391 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Antipsychotic or sedative toxicity / accumulation, Hypoactive delirium, Subdural haematoma",
+   "clue": "Check baseline and acute change, actual medicine administration, observations and glucose; ask about even minor falls.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "When did the change in alertness begin in relation to medicines or a fall?",
+    "answers": [
+     {
+      "answer": "Soon after a sedative was started, increased or given as needed",
+      "pointsTo": "Antipsychotic or sedative toxicity / accumulation",
+      "why": "The timing suggests an adverse medicine effect."
+     },
+     {
+      "answer": "After a fall or possible head strike",
+      "pointsTo": "Subdural haematoma",
+      "why": "Bleeding can follow minor or unwitnessed trauma."
+     },
+     {
+      "answer": "Over hours or days with fluctuating attention",
+      "pointsTo": "Hypoactive delirium",
+      "why": "An acute fluctuating change is not typical of dementia progression alone."
+     }
+    ]
+   },
+   {
+    "q": "What happens immediately before the distress or restlessness?",
+    "answers": [
+     {
+      "answer": "Grimacing or resistance during movement or personal care",
+      "pointsTo": "Unmanaged physical pain",
+      "why": "A movement-linked pattern can localise a painful trigger."
+     },
+     {
+      "answer": "Pacing and inability to sit still after an antipsychotic change",
+      "pointsTo": "Akathisia",
+      "why": "Antipsychotic-induced restlessness can be mistaken for worsening agitation."
+     }
+    ]
+   },
+   {
+    "q": "What is restricting the resident's movement, and why?",
+    "answers": [
+     {
+      "answer": "A medicine is given mainly to control wandering or for staff convenience",
+      "pointsTo": "Inappropriate chemical restraint",
+      "why": "The intended purpose and context determine whether it is a restrictive practice."
+     },
+     {
+      "answer": "A locked exit, removed mobility aid or confining seating prevents movement",
+      "pointsTo": "Environmental restraint",
+      "why": "Restrictions require assessment, documentation and applicable consent."
+     }
+    ]
+   },
+   {
+    "q": "Are there fever, rigidity, jerking or unusual episodes of unresponsiveness?",
+    "answers": [
+     {
+      "answer": "Fever and generalised rigidity after a dopamine-blocking medicine",
+      "pointsTo": "Neuroleptic malignant syndrome",
+      "why": "This is a medical emergency."
+     },
+     {
+      "answer": "Clonus, tremor and hyperreflexia after a serotonergic medicine change",
+      "pointsTo": "Serotonin toxicity",
+      "why": "Urgent emergency assessment is needed, particularly with fever or altered consciousness."
+     },
+     {
+      "answer": "Recurrent staring or subtle rhythmic twitching with impaired awareness",
+      "pointsTo": "Non-convulsive status epilepticus",
+      "why": "Urgent hospital assessment and EEG are needed."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Observations, glucose, RASS and 4AT",
+    "why": "Assess immediate physiology, sedation and acute cognitive change.",
+    "positive": "Low respiratory rate or reduced consciousness indicates emergency risk; 4AT of 4 or more suggests possible delirium.",
+    "changes": "Escalate abnormal observations immediately; a positive 4AT prompts clinical assessment rather than establishing the cause."
+   },
+   {
+    "test": "Medication reconciliation and administration record",
+    "why": "Identify recent changes, actual PRN doses and the stated purpose.",
+    "positive": "Sedating medicine repeatedly administered for behaviour without a clear therapeutic indication.",
+    "changes": "Review safety and restrictive-practice compliance; plan an individualised taper where appropriate."
+   },
+   {
+    "test": "Bladder scan and focused bowel assessment",
+    "why": "Look for retention or impaction when symptoms or examination suggest them.",
+    "positive": "A distended bladder with substantial residual urine, or hard stool on rectal examination.",
+    "changes": "Relieve the identified problem and address its cause; interpret residual volume in clinical context."
+   },
+   {
+    "test": "FBC, electrolytes, renal function and other directed tests",
+    "why": "Investigate acute change and factors affecting medicine clearance.",
+    "positive": "Leucocytosis, electrolyte disturbance or acute kidney injury.",
+    "changes": "Treat the identified abnormality and adjust medicines; normal results do not exclude delirium."
+   },
+   {
+    "test": "Urine culture when urinary symptoms or systemic infection suggest UTI",
+    "why": "Support diagnosis of a symptomatic urinary infection.",
+    "positive": "A significant urinary pathogen in a resident with compatible symptoms or signs.",
+    "changes": "Guide antimicrobial choice; bacteriuria alone does not establish UTI as the cause of behavioural change."
+   },
+   {
+    "test": "ECG",
+    "why": "Assess rhythm and QT interval when antipsychotic exposure or other risk factors warrant it.",
+    "positive": "QTc prolongation or a clinically significant arrhythmia.",
+    "changes": "Review QT-prolonging medicines and electrolytes; seek urgent advice for marked prolongation or arrhythmia."
+   },
+   {
+    "test": "Creatine kinase and renal function",
+    "why": "Investigate suspected neuroleptic malignant syndrome or prolonged immobilisation.",
+    "positive": "Elevated creatine kinase and possibly kidney injury.",
+    "changes": "Suspected neuroleptic malignant syndrome needs emergency transfer; do not wait for results."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Inappropriate chemical restraint",
+    "features": "Medicine used chiefly to suppress wandering, calling out or behaviour for staff convenience.",
+    "discriminator": "The purpose and circumstances of administration, not the drug name alone, determine whether it is chemical restraint.",
+    "tests": "Clinical and medication-record assessment.",
+    "expected": "Administration records show behavioural control as the purpose without a documented therapeutic indication or appropriate safeguards.",
+    "management": "Protect the resident; review indication and actual doses, introduce an individualised behaviour support plan and arrange a supervised taper if appropriate.",
+    "disposition": "GP review promptly; escalate immediate danger, and raise suspected non-compliance with facility management and the Aged Care Quality and Safety Commission."
+   },
+   {
+    "tier": "common",
+    "condition": "Antipsychotic or sedative toxicity / accumulation",
+    "features": "New somnolence, ataxia, falls or reduced oral intake after a dose change or repeated PRN administration.",
+    "discriminator": "Temporal relationship to exposure, particularly with impaired clearance or concurrent sedatives.",
+    "tests": "Observations, glucose, medication chart and renal function.",
+    "expected": "Reduced alertness with relevant recent exposure; renal impairment may contribute.",
+    "management": "Withhold the next potentially causative sedative dose if acutely unsafe and assess airway and breathing; plan subsequent changes around withdrawal risk.",
+    "disposition": "Call 000 for reduced consciousness, respiratory compromise or inability to protect the airway; otherwise urgent same-day medical review."
+   },
+   {
+    "tier": "common",
+    "condition": "Unmanaged physical pain",
+    "features": "Grimacing, guarding or resistance specifically during movement, transfers or oral care.",
+    "discriminator": "A reproducible movement-linked or localised pain behaviour suggests a physical source.",
+    "tests": "Focused examination and observational pain assessment; imaging or dental examination as indicated.",
+    "expected": "Local tenderness, painful movement, dental pathology or an elevated observational pain score.",
+    "management": "Treat the identified source; consider paracetamol 500 mg orally every 6 hours in a frail adult, with dose individualised.",
+    "disposition": "GP review within 48–72 hours; urgent assessment for suspected fracture or severe uncontrolled pain."
+   },
+   {
+    "tier": "common",
+    "condition": "Severe constipation or faecal impaction",
+    "features": "Reduced stool output, abdominal discomfort, straining or overflow soiling.",
+    "discriminator": "Hard rectal stool with overflow soiling supports impaction.",
+    "tests": "Abdominal examination and, when appropriate, digital rectal examination.",
+    "expected": "Palpable hard stool in the rectum or faecal loading on examination.",
+    "management": "Treat impaction using an appropriate rectal or oral regimen after assessing for obstruction; review constipating medicines.",
+    "disposition": "Same-day GP review for suspected impaction; ED for severe pain, vomiting, distension or suspected obstruction."
+   },
+   {
+    "tier": "common",
+    "condition": "Urinary retention",
+    "features": "Suprapubic discomfort, inability to void or frequent small-volume or overflow urination.",
+    "discriminator": "A distended bladder with a substantial residual after attempting to void supports retention.",
+    "tests": "Bladder examination and bladder ultrasound.",
+    "expected": "Distended bladder or substantial post-void residual interpreted in clinical context.",
+    "management": "Arrange prompt bladder drainage when acute retention is confirmed and assess causes including constipating and anticholinergic medicines.",
+    "disposition": "Same-day clinical review; ED if drainage cannot be arranged promptly or there are signs of sepsis or kidney injury."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Environmental restraint",
+    "features": "A locked exit, removed mobility aid or confining arrangement prevents the resident moving freely.",
+    "discriminator": "The restriction's purpose and effect on the individual resident must be assessed; a device or locked door is not automatically restraint in every circumstance.",
+    "tests": "Clinical diagnosis – no routine investigations required; inspect the environment and care records.",
+    "expected": "Documented or observed restriction of the person's movement.",
+    "management": "Address immediate hazards, assess less restrictive alternatives with the resident and OT/physiotherapist, and review consent and behaviour support requirements.",
+    "disposition": "Prompt facility and GP review; escalate unsafe or potentially unauthorised practice to facility management and the Commission."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Depression in dementia",
+    "features": "Persistent low mood, loss of pleasure, withdrawal or reduced appetite beyond the resident's usual baseline.",
+    "discriminator": "A sustained depressive syndrome, rather than only acute fluctuating attention, supports depression.",
+    "tests": "Clinical assessment; a dementia-appropriate depression scale may support assessment.",
+    "expected": "Persistent depressive symptoms and functional impact corroborated by the resident or people who know them.",
+    "management": "Offer person-centred psychosocial support and treat contributing problems; consider antidepressant treatment after individual assessment.",
+    "disposition": "GP review within 1–2 weeks; urgent mental health assessment for suicidal intent or inability to maintain safety."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Lewy body dementia or Parkinson's disease dementia with neuroleptic hypersensitivity",
+    "features": "Fluctuating cognition, recurrent visual hallucinations, parkinsonism or marked rigidity after an antipsychotic.",
+    "discriminator": "Pronounced motor or alertness deterioration after a small antipsychotic dose suggests sensitivity.",
+    "tests": "Clinical diagnosis – no routine investigations required; review neurological findings and medicine timing.",
+    "expected": "Characteristic cognitive and motor features, sometimes with a clear adverse response to dopamine blockade.",
+    "management": "Avoid further dopamine-blocking antipsychotic exposure where possible; seek specialist advice and use person-centred strategies.",
+    "disposition": "Urgent geriatric or neurology review; ED for severe rigidity, fever, dysphagia or reduced consciousness."
+   },
+   {
+    "tier": "rare",
+    "condition": "Non-convulsive status epilepticus",
+    "features": "Persistent altered awareness, staring or subtle repetitive facial or limb movements.",
+    "discriminator": "Unexplained persistent impaired awareness with subtle stereotyped movements raises suspicion.",
+    "tests": "Urgent hospital EEG and directed metabolic assessment.",
+    "expected": "EEG shows ongoing ictal activity.",
+    "management": "Arrange emergency transfer for seizure assessment and treatment; protect airway and check glucose.",
+    "disposition": "ED immediately by ambulance."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Neuroleptic malignant syndrome",
+    "features": "Fever, generalised rigidity, altered mental state and autonomic instability after dopamine-blocking exposure.",
+    "discriminator": "Rigidity and hyperthermia following a recent antipsychotic change are concerning.",
+    "tests": "Clinical assessment, creatine kinase, renal function and electrolytes.",
+    "expected": "Elevated creatine kinase is common but not required for suspicion.",
+    "management": "Stop the suspected dopamine-blocking medicine, provide supportive care and arrange emergency transfer without waiting for blood results.",
+    "disposition": "Call 000; ED and inpatient specialist care."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Subdural haematoma",
+    "features": "New headache, focal weakness or progressive drowsiness after a fall, sometimes minor or unwitnessed.",
+    "discriminator": "Head trauma with a new neurological or consciousness change warrants urgent imaging.",
+    "tests": "Non-contrast CT brain.",
+    "expected": "Extra-axial blood collection on CT.",
+    "management": "Arrange emergency assessment; communicate anticoagulant use and timing of injury.",
+    "disposition": "ED immediately; neurosurgical consultation as indicated."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypoactive delirium",
+    "features": "Acute withdrawal, sleepiness and reduced engagement with impaired or fluctuating attention.",
+    "discriminator": "Hours-to-days onset and fluctuating attention distinguish it from slowly progressive dementia.",
+    "tests": "4AT and focused examination and investigations for precipitants.",
+    "expected": "4AT of 4 or more suggests delirium; clinical assessment may identify a precipitant.",
+    "management": "Treat the precipitant, optimise hydration and sensory aids, and provide calm orientation; do not sedate solely for hypoactivity.",
+    "disposition": "Same-day medical review; ED for severe illness, reduced consciousness or inability to maintain safety."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "500 mg",
+    "route": "Oral",
+    "frequency": "Every 6 hours",
+    "duration": "Initially 48–72 hours, then review",
+    "adverse": "Liver injury with excessive total dosing; rash.",
+    "contraindications": "Hypersensitivity; seek specialist advice in severe hepatic impairment.",
+    "monitoring": "Pain and function; total paracetamol from all products. Individualise the maximum dose for weight, frailty and liver risk.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Risperidone",
+    "dose": "0.25 mg",
+    "route": "Oral",
+    "frequency": "Once daily initially",
+    "duration": "Shortest feasible period, with frequent early review and a documented withdrawal plan",
+    "adverse": "Sedation, postural hypotension, falls, extrapyramidal effects, stroke and increased mortality in dementia.",
+    "contraindications": "Avoid where possible in Lewy body dementia or Parkinson's disease dementia; assess cardiac and stroke risks.",
+    "monitoring": "Target symptoms, alertness, postural blood pressure, falls and extrapyramidal signs; ECG when indicated. Check current PBS criteria separately.",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for unresponsiveness, slow or difficult breathing, inability to protect the airway, restraint-related entrapment, or fever with severe rigidity.",
+    "Arrange emergency assessment after a head injury with new drowsiness or focal neurological signs, or for suspected seizure, sepsis or bowel obstruction."
+   ],
+   "amber": [
+    "Arrange same-day assessment for new fluctuating confusion, a fall, new rigidity, suspected retention or impaction, or a substantial increase in sedation.",
+    "Escalate unsafe or potentially unauthorised restraint to the facility and the Aged Care Quality and Safety Commission; involve the resident and their chosen support people."
+   ],
+   "green": [
+    "Agree on a documented behaviour support and medicine-review plan, including who to contact if distress or withdrawal emerges.",
+    "Review after a psychotropic change within 48–72 hours and at least weekly during an active taper."
+   ]
+  },
+  "pearls": [
+   "Assess the resident's own decision-making capacity and support their participation; identify the applicable substitute decision-maker only when needed. Ordinary medical and restrictive-practice decision-making authority may differ.",
+   "Apply current Aged Care Act 2024 requirements and relevant state or territory law, including applicable emergency exceptions; do not rely solely on the superseded Aged Care Act 1997.",
+   "A 4AT score of 4 or more suggests possible delirium; it is not by itself a definitive diagnosis.",
+   "Do not abruptly discontinue a long-term benzodiazepine without an individualised withdrawal plan, although acute respiratory compromise requires immediate emergency management.",
+   "Akathisia can follow antipsychotic initiation or dose increase: reduce or stop the causative drug with prescriber guidance rather than automatically escalating it; arrange prompt review.",
+   "New cough, fever, hypoxia or choking after sedation suggests aspiration pneumonia and warrants urgent assessment.",
+   "Check hearing aids, glasses and communication needs: sensory loss can masquerade as agitation.",
+   "Clonus and hyperreflexia after serotonergic medicine exposure suggest serotonin toxicity; stop the suspected agent and arrange urgent emergency assessment.",
+   "Dementia Support Australia can help develop non-drug strategies: 1800 699 799. OPAN offers independent advocacy: 1800 700 600."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Antipsychotic or sedative toxicity / accumulation, Hypoactive delirium, Subdural haematoma",
+    "clue": "Check baseline and acute change, actual medicine administration, observations and glucose; ask about even minor falls."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and baseline",
+    "q": "When did the sleepiness, confusion or distress start, and how does it differ from the resident's usual alertness and function?",
+    "why": "Distinguishes an acute change from a chronic pattern."
+   },
+   {
+    "area": "Course",
+    "q": "Does the change fluctuate through the day or follow particular medicine doses?",
+    "why": "Helps identify delirium or a medicine-related effect."
+   },
+   {
+    "area": "Specific behaviour",
+    "q": "What exactly did the resident do, how often, and was anyone at immediate risk of harm?",
+    "why": "Clarifies the indication and urgency without relying on labels such as aggressive."
+   },
+   {
+    "area": "Triggers",
+    "q": "Does distress occur during transfers, bathing, toileting, meals, noise or particular staff interactions?",
+    "why": "Identifies pain, fear and modifiable environmental triggers."
+   },
+   {
+    "area": "Medicines",
+    "q": "Which regular and PRN medicines were started, increased or administered recently, including the actual time and dose?",
+    "why": "Identifies sedative exposure and its temporal relationship to symptoms."
+   },
+   {
+    "area": "Dependence and withdrawal",
+    "q": "How long have benzodiazepines, opioids or other sedatives been used, and have doses recently been missed or stopped?",
+    "why": "Identifies dependence and withdrawal risk."
+   },
+   {
+    "area": "Consciousness and swallowing",
+    "q": "Can the resident be awakened, eat and drink safely, and have there been choking or breathing changes?",
+    "why": "Identifies urgent airway, aspiration and hydration risks."
+   },
+   {
+    "area": "Falls and injury",
+    "q": "Has there been a recent fall, possible head strike, headache, new weakness or unexplained bruising?",
+    "why": "Identifies injury and possible intracranial bleeding."
+   },
+   {
+    "area": "Physical needs",
+    "q": "Is there pain on movement, dental discomfort, constipation, reduced urine output or difficulty passing urine?",
+    "why": "Identifies treatable sources of distress."
+   },
+   {
+    "area": "Infection and illness",
+    "q": "Are there fever, cough, breathlessness, urinary symptoms, vomiting or reduced fluid intake?",
+    "why": "Directs assessment for infection, dehydration and acute illness."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Has there been new rigidity, tremor, jerking, staring, fever or a sudden change in movement?",
+    "why": "Raises concern for medicine toxicity or seizure."
+   },
+   {
+    "area": "Restraint details",
+    "q": "What medicine, rail, belt, seating or locked area is used, when is it used, and can the resident move away independently?",
+    "why": "Determines the practice's purpose, effect and immediate risks."
+   },
+   {
+    "area": "Consent and support plan",
+    "q": "What does the resident understand and prefer, who has relevant decision-making authority if needed, and what consent and behaviour support plan are documented?",
+    "why": "Supports participation and review of applicable legal safeguards."
+   },
+   {
+    "area": "Alternatives and impact",
+    "q": "What non-drug approaches have been tried, what has helped, and how has the practice affected mobility, sleep, eating and quality of life?",
+    "why": "Guides a personalised less restrictive plan and follow-up."
+   },
+   {
+    "area": "Communication and environment",
+    "q": "Are hearing aids and glasses working, is the preferred language being used, and have staffing or surroundings recently changed?",
+    "why": "Identifies sensory, communication and environmental contributors."
+   }
+  ]
  }
 }

@@ -345,6 +345,26 @@
   {
    "group": "Aboriginal and Torres Strait Islander patients",
    "advice": "Offer culturally safe care and Aboriginal health worker involvement if desired; address transport and communication barriers without delaying emergency assessment."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Chest pain cannot be reliably reported; assess for breathing difficulty, cyanosis, poor feeding, sweating or lethargy. Advise the caregiver to call 000 for cyanosis, severe breathing difficulty or reduced responsiveness."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Exertional chest pain, syncope or significant breathlessness warrants urgent assessment. Offer a confidential discussion when appropriate and assess the adolescent’s capacity to consent, while involving a caregiver when needed for safety."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Confirm the patient’s exact location and phone number at the start of the call. For suspected time-critical illness, call 000 and coordinate with local emergency services; do not let distance or retrieval delays defer the call."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use the patient’s preferred communication method and, with consent, involve a support person who knows their usual presentation. Consider changes from baseline or non-verbal signs of distress; do not attribute symptoms to disability without assessment."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient’s affirmed name and pronouns and ask confidentially about relevant medicines, including oestrogen where applicable, when assessing thromboembolism risk. Do not make assumptions about anatomy, treatment or support people."
   }
  ],
  "patientEducation": [
@@ -625,6 +645,394 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
+  "*",
+  "specialPopulations"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Location and safety",
+    "q": "Where are you exactly, what number can we call back, and is someone with you?",
+    "why": "Enables ambulance dispatch and reconnection."
+   },
+   {
+    "area": "Current status",
+    "q": "Are you having pain now? Can you speak comfortably, and do you feel faint or severely breathless?",
+    "why": "Identifies an immediate emergency."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did it start, was it sudden or gradual, and is it persistent, recurrent or resolved?",
+    "why": "Helps determine urgency; resolution does not exclude acute coronary syndrome."
+   },
+   {
+    "area": "Site and radiation",
+    "q": "Where is the discomfort, and does it travel to your arm, jaw, back or upper abdomen?",
+    "why": "Radiation can support a cardiac or aortic cause."
+   },
+   {
+    "area": "Character and severity",
+    "q": "Is it pressure, heaviness, burning, sharp or tearing? How severe is it and what has it stopped you doing?",
+    "why": "Character and impact guide assessment, though mild pain can be serious."
+   },
+   {
+    "area": "Triggers and relief",
+    "q": "Does exertion, breathing, movement, lying flat or eating affect it? Has rest or prescribed glyceryl trinitrate helped?",
+    "why": "Patterns suggest possible causes but do not rule out emergencies."
+   },
+   {
+    "area": "Associated symptoms",
+    "q": "Have you had sweating, nausea, palpitations, breathlessness, fainting or unusual weakness?",
+    "why": "Identifies cardiac symptoms and instability."
+   },
+   {
+    "area": "Vascular and neurological symptoms",
+    "q": "Was the pain maximal at onset, or have you had back pain, collapse, weakness, speech or vision changes?",
+    "why": "Raises concern for acute aortic disease or neurological emergency."
+   },
+   {
+    "area": "Respiratory and clot symptoms",
+    "q": "Any cough, fever, coughing blood, sudden breathlessness or one swollen painful leg?",
+    "why": "Helps identify infection, pulmonary embolism or pneumothorax."
+   },
+   {
+    "area": "Gastrointestinal symptoms",
+    "q": "Any reflux, abdominal pain, repeated vomiting, vomiting blood or black stools?",
+    "why": "Helps assess gastrointestinal causes, perforation and bleeding."
+   },
+   {
+    "area": "Skin and trauma",
+    "q": "Any recent injury, unusual exertion, or a painful one-sided rash or blisters?",
+    "why": "May suggest chest-wall injury or herpes zoster."
+   },
+   {
+    "area": "Relevant history",
+    "q": "Have you had heart disease, blood clots, an aneurysm, recent surgery, immobilisation or cancer?",
+    "why": "Identifies coronary, thromboembolic and aortic risk."
+   },
+   {
+    "area": "Pregnancy and hormones",
+    "q": "Could you be pregnant or recently postpartum, or do you use oestrogen-containing medicines?",
+    "why": "Informs assessment of thromboembolic and pregnancy-associated vascular causes."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "Do you take anticoagulants, aspirin or prescribed glyceryl trinitrate? Any aspirin allergy, active bleeding, recent erectile dysfunction medicines or stimulant use?",
+    "why": "Identifies treatment precautions and relevant exposures without delaying transfer."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Is there current pressure or heaviness, sweating, nausea or radiation?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Acute coronary syndrome",
+      "why": "Call 000; absence of these features does not exclude it."
+     }
+    ]
+   },
+   {
+    "q": "Did severe pain start abruptly, with back pain or neurological symptoms?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Acute aortic dissection",
+      "why": "Call 000 and alert paramedics to the possibility."
+     }
+    ]
+   },
+   {
+    "q": "Is there sudden pleuritic pain with breathlessness, haemoptysis or a swollen leg?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Pulmonary embolism or pneumothorax",
+      "why": "Significant current symptoms require ambulance assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is pleuritic pain worse lying flat and better leaning forward?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Pericarditis",
+      "why": "Requires urgent in-person assessment; position alone is not diagnostic."
+     }
+    ]
+   },
+   {
+    "q": "Was there severe chest pain after forceful vomiting?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Oesophageal rupture",
+      "why": "Potential perforation requires immediate emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is there one-sided burning pain followed by grouped blisters?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Herpes zoster",
+      "why": "A dermatomal vesicular eruption supports the diagnosis after assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is discomfort associated with meals or upper abdominal pain?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Reflux, oesophageal disease or biliary disease",
+      "why": "These patterns need assessment and do not exclude cardiac pain."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "12-lead ECG",
+    "why": "Assess suspected cardiac ischaemia or pericarditis in person.",
+    "positive": "New ischaemic ST-segment or T-wave changes; widespread ST elevation and PR depression may occur in pericarditis.",
+    "changes": "Triggers urgent emergency interpretation and management; a normal initial ECG does not exclude acute coronary syndrome."
+   },
+   {
+    "test": "Serial high-sensitivity troponin",
+    "why": "Assess myocardial injury using the local assay-specific emergency pathway.",
+    "positive": "A value above the assay-specific 99th percentile or a significant serial change.",
+    "changes": "Supports myocardial injury assessment but is not specific for infarction; an early normal result does not exclude it."
+   },
+   {
+    "test": "Chest X-ray",
+    "why": "Assess selected respiratory and mediastinal causes after in-person evaluation.",
+    "positive": "Pleural air without peripheral lung markings in pneumothorax, or focal consolidation in pneumonia.",
+    "changes": "Directs respiratory treatment; a normal film does not exclude acute coronary syndrome or pulmonary embolism."
+   },
+   {
+    "test": "D-dimer",
+    "why": "Used only within an appropriate pulmonary embolism pretest-probability pathway.",
+    "positive": "Above the locally applicable threshold.",
+    "changes": "May prompt imaging when indicated; do not delay emergency transfer for outpatient testing."
+   },
+   {
+    "test": "CT pulmonary angiography",
+    "why": "Emergency-directed imaging for suspected pulmonary embolism when indicated.",
+    "positive": "Pulmonary arterial filling defect.",
+    "changes": "Confirms pulmonary embolism and guides hospital treatment."
+   },
+   {
+    "test": "CT aortography",
+    "why": "Emergency-directed imaging for suspected acute aortic dissection.",
+    "positive": "Aortic intimal flap with true and false lumens.",
+    "changes": "Guides urgent vascular or cardiothoracic management."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute coronary syndrome",
+    "features": "Central pressure or heaviness, sometimes with sweating, nausea or radiation.",
+    "discriminator": "Current or recurrent concerning symptoms require 000; relief or a normal appearance does not exclude it.",
+    "tests": "Emergency ECG and serial high-sensitivity troponin.",
+    "expected": "Dynamic ischaemic ECG changes and/or a troponin rise or fall; initial results may be normal.",
+    "management": "Rest; for suspected acute coronary syndrome give aspirin 300 mg chewed once if appropriate and not contraindicated.",
+    "disposition": "Call 000 for current concerning symptoms; remain connected and hand over to paramedics."
+   },
+   {
+    "tier": "common",
+    "condition": "Stable angina",
+    "features": "Reproducible pressure with exertion or emotional stress, relieved by rest.",
+    "discriminator": "A stable exertional pattern suggests angina; new, worsening or rest pain is concerning for acute coronary syndrome.",
+    "tests": "In-person ECG; clinician-directed coronary testing after acute causes are assessed.",
+    "expected": "ECG may show ischaemic changes or be normal; coronary testing may demonstrate inducible ischaemia or obstructive disease.",
+    "management": "Avoid provoking exertion; use previously prescribed glyceryl trinitrate as directed if appropriate.",
+    "disposition": "Same-day in-person assessment for new symptoms; 000 for current concerning or recurrent pain."
+   },
+   {
+    "tier": "common",
+    "condition": "Costochondritis",
+    "features": "Localised anterior chest-wall pain aggravated by movement or deep breathing.",
+    "discriminator": "Reproducible costochondral tenderness on in-person examination supports the diagnosis but does not independently exclude cardiac disease.",
+    "tests": "Clinical diagnosis – no routine investigations required after appropriate assessment.",
+    "expected": "Localised tenderness at the affected costochondral junction.",
+    "management": "After assessment, consider paracetamol 500 mg–1 g orally every 4–6 hours as needed, maximum 4 g in 24 hours for an adult.",
+    "disposition": "Arrange prompt in-person review; call 000 for new concerning or worsening symptoms."
+   },
+   {
+    "tier": "common",
+    "condition": "Gastro-oesophageal reflux disease",
+    "features": "Retrosternal burning or regurgitation, often after meals or when lying down.",
+    "discriminator": "A recurrent meal-related pattern suggests reflux but does not exclude myocardial infarction.",
+    "tests": "Clinical diagnosis – no routine investigations required for typical uncomplicated symptoms after appropriate assessment.",
+    "expected": "Typical reflux symptoms without alarm features.",
+    "management": "After assessment, avoid individual triggers and consider acid-suppression treatment if indicated.",
+    "disposition": "Arrange prompt in-person review; same-day assessment for new unexplained chest discomfort."
+   },
+   {
+    "tier": "common",
+    "condition": "Pneumonia",
+    "features": "Fever, cough and pleuritic pain, sometimes with breathlessness.",
+    "discriminator": "Focal consolidation supports pneumonia; severity cannot be reliably assessed by video alone.",
+    "tests": "In-person observations and chest X-ray when indicated.",
+    "expected": "Focal pulmonary consolidation on chest X-ray.",
+    "management": "Arrange assessment for severity and appropriate antibiotics when bacterial pneumonia is diagnosed.",
+    "disposition": "Same-day in-person assessment; call 000 for severe breathlessness, collapse or confusion."
+   },
+   {
+    "tier": "common",
+    "condition": "Panic attack",
+    "features": "Abrupt intense fear with palpitations, rapid breathing, tingling or chest discomfort.",
+    "discriminator": "Consider only after appropriate assessment for physical causes; panic symptoms do not exclude cardiopulmonary disease.",
+    "tests": "Clinical diagnosis – no routine investigations required once physical causes have been appropriately assessed.",
+    "expected": "A compatible episodic history without an identified physical explanation.",
+    "management": "Provide reassurance and discuss psychological treatment after medical assessment.",
+    "disposition": "Arrange in-person assessment for new chest pain; follow up anxiety with the GP after urgent causes are addressed."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Acute pericarditis",
+    "features": "Sharp pleuritic chest pain, often worse supine and improved leaning forward.",
+    "discriminator": "A positional pleuritic pattern suggests pericarditis but cannot establish it remotely.",
+    "tests": "In-person ECG, troponin and clinician-directed echocardiography.",
+    "expected": "ECG may show widespread ST elevation and PR depression; echocardiography may show an effusion.",
+    "management": "Avoid exertion and arrange urgent assessment before directed anti-inflammatory treatment.",
+    "disposition": "Urgent same-day in-person or ED assessment; call 000 for instability or severe current symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pulmonary embolism",
+    "features": "Sudden breathlessness, pleuritic pain, haemoptysis or syncope; leg swelling may be present.",
+    "discriminator": "Recent immobilisation, pregnancy or prior venous thromboembolism increases suspicion; absence does not exclude it.",
+    "tests": "Emergency clinical probability assessment, D-dimer when appropriate and CT pulmonary angiography when indicated.",
+    "expected": "Pulmonary arterial filling defect on CT pulmonary angiography.",
+    "management": "Do not start empiric anticoagulation remotely; emergency clinicians determine treatment.",
+    "disposition": "Call 000 for significant current symptoms, collapse or severe breathlessness; otherwise urgent ED assessment if suspected."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute aortic dissection",
+    "features": "Abrupt severe chest or back pain, sometimes with syncope or neurological deficit.",
+    "discriminator": "Pain maximal at onset and known aortic disease particularly raise concern.",
+    "tests": "Emergency CT aortography when clinically appropriate.",
+    "expected": "Aortic intimal flap with true and false lumens.",
+    "management": "Alert paramedics to suspected dissection; avoid presumptive antithrombotic treatment.",
+    "disposition": "Call 000 immediately for emergency vascular or cardiothoracic assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pneumothorax",
+    "features": "Sudden unilateral pleuritic pain and breathlessness; severe deterioration can indicate tension pneumothorax.",
+    "discriminator": "Sudden respiratory symptoms are concerning; tension pneumothorax is an emergency clinical diagnosis.",
+    "tests": "Emergency examination and chest X-ray or ultrasound when appropriate.",
+    "expected": "Pleural air with absent peripheral lung markings on chest X-ray, or absent lung sliding on ultrasound.",
+    "management": "Emergency clinicians provide oxygen and pleural decompression when indicated; do not delay treatment of suspected tension for imaging.",
+    "disposition": "Call 000 for significant current symptoms or suspected tension pneumothorax."
+   },
+   {
+    "tier": "rare",
+    "condition": "Oesophageal rupture",
+    "features": "Severe chest pain after forceful vomiting, sometimes with breathlessness or neck swelling.",
+    "discriminator": "The combination of severe pain and preceding vomiting raises concern for perforation.",
+    "tests": "Emergency clinician-directed CT of the chest, with contrast assessment when appropriate.",
+    "expected": "Extraluminal air or contrast leakage indicating perforation.",
+    "management": "Keep nil by mouth and arrange emergency surgical assessment; do not delay transfer for outpatient tests.",
+    "disposition": "Call 000 immediately."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Myocardial infarction presenting as indigestion",
+    "features": "Epigastric discomfort, nausea, unexplained breathlessness or fatigue may occur without classic chest pressure.",
+    "discriminator": "An indigestion-like description does not exclude infarction, including in older people or people with diabetes.",
+    "tests": "Emergency ECG and serial high-sensitivity troponin.",
+    "expected": "Ischaemic ECG changes and/or a significant troponin rise or fall; early results may be nondiagnostic.",
+    "management": "For suspected acute coronary syndrome, advise aspirin 300 mg chewed once if appropriate and not contraindicated.",
+    "disposition": "Call 000 for current concerning symptoms; recent resolved concerning symptoms require same-day emergency assessment according to clinical concern."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Aspirin",
+    "dose": "300 mg chewed once",
+    "route": "Oral",
+    "frequency": "Once",
+    "duration": "Single first-aid dose",
+    "adverse": "Bleeding, hypersensitivity or bronchospasm.",
+    "contraindications": "Severe aspirin allergy or active major bleeding; seek immediate emergency advice if dissection or substantial bleeding risk is suspected.",
+    "monitoring": "Record dose and time; report bleeding or allergic symptoms to paramedics.",
+    "source": "Australian Commission on Safety and Quality in Health Care: Acute Coronary Syndromes Clinical Care Standard; Australian Medicines Handbook."
+   },
+   {
+    "drug": "Paracetamol",
+    "dose": "Adult: 500 mg–1 g; maximum 4 g in 24 hours",
+    "route": "Oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term after emergency disposition has been determined",
+    "adverse": "Overdose can cause liver injury.",
+    "contraindications": "Hypersensitivity; individualise dosing for significant liver disease, malnutrition or low body weight.",
+    "monitoring": "Check total intake, including combination products; consider INR monitoring with regular use in patients taking warfarin.",
+    "source": "Australian Medicines Handbook."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for current or recurrent concerning chest pain, severe breathlessness, collapse, fainting or new neurological symptoms; do not drive.",
+    "If unresponsive and not breathing normally, follow 000 instructions for CPR and an AED.",
+    "If a call drops and serious illness is suspected, call back immediately; if unable to reconnect, call 000 with the last verified location."
+   ],
+   "amber": [
+    "Recent resolved but new, unexplained or potentially cardiac pain needs same-day in-person or ED assessment; use an ambulance if symptoms recur or travel is unsafe.",
+    "If same-day assessment cannot be arranged, attend an ED."
+   ],
+   "green": [
+    "For clearly non-acute symptoms without emergency features, book a specific prompt in-person review and confirm attendance.",
+    "After ED discharge, review the plan and outstanding results within 1–2 working days or sooner as directed."
+   ]
+  },
+  "pearls": [
+   "Verify the patient's location and callback number before detailed history; stay connected until emergency handover.",
+   "Do not delay 000 for a complete history, home observations, ECG, risk score or response to treatment.",
+   "A normal video appearance, home oxygen reading, initial ECG or early troponin does not independently exclude serious disease.",
+   "Consider myocarditis, tamponade, arrhythmia, spontaneous coronary artery dissection, vasospasm and stress cardiomyopathy when the history or emergency assessment suggests them.",
+   "Pain before a unilateral rash may be zoster; upper abdominal pain may reflect biliary disease, pancreatitis or peptic ulcer disease, but these patterns do not exclude cardiac illness.",
+   "Prescribed glyceryl trinitrate requires caution with hypotension and recent phosphodiesterase-5 inhibitor use; tell paramedics about both.",
+   "Use an interpreter or support person when feasible without delaying emergency care, and confirm the plan using teach-back."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Adolescent",
+   "ddx": "Musculoskeletal chest-wall pain, costochondritis and muscle strain, Pericarditis or myocarditis, including myopericarditis, Pneumothorax, including spontaneous pneumothorax",
+   "clue": "Exertional pain or syncope, palpitations, or sudden breathlessness warrants urgent in-person assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman",
+   "ddx": "Stable angina or chronic coronary syndrome, including microvascular angina, Acute coronary syndrome: unstable angina, non-ST-elevation myocardial infarction (NSTEMI) and ST-elevation myocardial infarction (STEMI)",
+   "clue": "Consider cardiac causes with exertional symptoms or unexplained breathlessness, nausea or fatigue; acute concerning symptoms require emergency assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Spontaneous coronary artery dissection, particularly in pregnancy or postpartum, Pulmonary embolism and pulmonary infarction",
+   "clue": "New acute chest pain or unexplained breathlessness needs urgent assessment; call 000 for severe or ongoing symptoms.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Post-menopause",
+   "ddx": "Stress cardiomyopathy, also called takotsubo cardiomyopathy, Acute coronary syndrome: unstable angina, non-ST-elevation myocardial infarction (NSTEMI) and ST-elevation myocardial infarction (STEMI)",
+   "clue": "Acute pain after emotional or physical stress still requires emergency assessment for acute coronary syndrome.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Acute coronary syndrome: unstable angina, non-ST-elevation myocardial infarction (NSTEMI) and ST-elevation myocardial infarction (STEMI), Aortic dissection or acute aortic syndrome",
+   "clue": "Myocardial infarction may present with breathlessness, fatigue or epigastric discomfort; urgent assessment and ECG are needed when suspected.",
+   "kind": "age-sex"
+  }
  ]
 }

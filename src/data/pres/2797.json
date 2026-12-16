@@ -1,7 +1,7 @@
 {
  "id": "2797",
  "number": 2797,
- "title": "Facial swelling with rash",
+ "title": "Doctor, my face is swollen and I have a rash",
  "shortTitle": "Facial swelling with rash",
  "subtitle": "Facial swelling with rash",
  "objectives": [
@@ -416,6 +416,30 @@
   {
    "group": "Immunocompromised patients",
    "advice": "Infection can progress rapidly or present atypically; consider early hospital assessment and specialist-directed IV treatment."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess feeding, breathing and hydration, as well as the extent and progression of swelling. Fever of 38°C or higher in an infant under 3 months, an unwell appearance or periorbital swelling warrants urgent hospital assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer time to speak privately and assess the young person’s capacity to consent. Ask about new skin products, medicines and possible exposures without assuming the cause is acne."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe, non-judgemental care and, where available and desired, involve an Aboriginal or Torres Strait Islander health worker. Consider skin infection or scabies when clinically suggested, and discuss practical access to treatment and follow-up."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter rather than relying on children or family members for clinical communication. Ask about recent travel, exposures and medicines, including those obtained overseas, where relevant."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange urgent transfer or retrieval for suspected anaphylaxis, orbital infection or rapidly progressive swelling; do not delay immediate treatment while awaiting transport. Agree on a feasible review plan, including access to medicines and telehealth where appropriate."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use the person’s preferred communication method and allow time to assess pain, breathing and changes from their usual appearance. Involve a support person if the patient wishes, while seeking the patient’s consent and assessing decision-making capacity for the decision at hand."
   }
  ],
  "patientEducation": [
@@ -742,6 +766,453 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Orbital cellulitis",
+   "clue": "Periorbital swelling can be difficult to assess; an unwell infant or fever of 38°C or higher under 3 months warrants urgent hospital assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Orbital cellulitis",
+   "clue": "Assess vision and eye movements where possible; use a low threshold for paediatric hospital review.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Herpes zoster ophthalmicus, ACE inhibitor-associated angioedema",
+   "clue": "Ask about V1 pain or vesicles and review medicines; adjust valaciclovir for renal impairment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Anaphylaxis",
+   "clue": "Give intramuscular adrenaline promptly and call 000; place in the left lateral position where possible.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Did swelling develop rapidly with breathing difficulty, faintness or collapse?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Anaphylaxis",
+      "why": "Rapid skin or swelling symptoms with respiratory or circulatory compromise require immediate treatment."
+     }
+    ]
+   },
+   {
+    "q": "Is the area around the eye painful, with impaired vision or painful eye movements?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Orbital cellulitis",
+      "why": "Postseptal infection can threaten sight and spread intracranially."
+     }
+    ]
+   },
+   {
+    "q": "Did burning pain precede one-sided blisters on the forehead or nose?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Herpes zoster ophthalmicus",
+      "why": "A unilateral V1 eruption can involve the eye even without nasal lesions."
+     }
+    ]
+   },
+   {
+    "q": "Is the rash intensely itchy after a new facial or hair product?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Allergic contact dermatitis",
+      "why": "Delayed, exposure-pattern eczema with eyelid oedema is characteristic."
+     }
+    ]
+   },
+   {
+    "q": "Are there recurrent episodes of swelling without itchy wheals?",
+    "answers": [
+     {
+      "answer": "Yes, with an ACE inhibitor",
+      "pointsTo": "ACE inhibitor-associated angioedema",
+      "why": "It can occur after years of treatment."
+     },
+     {
+      "answer": "Yes, with abdominal attacks or affected relatives",
+      "pointsTo": "Hereditary angioedema",
+      "why": "Recurrent non-urticarial swelling and abdominal attacks suggest C1 inhibitor dysfunction."
+     }
+    ]
+   },
+   {
+    "q": "Is bilateral facial swelling accompanied by frothy urine or swollen legs?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Nephrotic syndrome",
+      "why": "Protein loss can cause dependent and periorbital oedema."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Clinical assessment of airway, breathing and circulation",
+    "why": "Suspected anaphylaxis is a clinical diagnosis; investigations must not delay treatment.",
+    "positive": "Rapid respiratory or cardiovascular compromise with compatible exposure or skin features.",
+    "changes": "Give intramuscular adrenaline and call 000."
+   },
+   {
+    "test": "Acute and baseline serum tryptase",
+    "why": "Supports later assessment of suspected anaphylaxis, after emergency treatment.",
+    "positive": "Acute tryptase increased above the patient's baseline; a normal result does not exclude anaphylaxis.",
+    "changes": "Helps specialist assessment; does not determine whether to give adrenaline."
+   },
+   {
+    "test": "Visual acuity, pupils, eye movements and proptosis assessment",
+    "why": "Identify possible orbital or sight-threatening disease.",
+    "positive": "Reduced acuity, painful or restricted eye movements, abnormal pupils or proptosis.",
+    "changes": "Immediate ED assessment; hospital team may arrange imaging."
+   },
+   {
+    "test": "Contrast CT orbit and sinuses",
+    "why": "Hospital investigation when orbital cellulitis or an abscess is suspected.",
+    "positive": "Postseptal inflammation or orbital abscess.",
+    "changes": "Guides hospital antibiotics and possible surgical drainage."
+   },
+   {
+    "test": "C4 and C1 inhibitor level and function",
+    "why": "Investigate recurrent angioedema without wheals.",
+    "positive": "Abnormal C1 inhibitor level or function, often with low C4; normal C4 does not reliably exclude hereditary angioedema.",
+    "changes": "Supports immunology referral and an individualised attack plan."
+   },
+   {
+    "test": "Urinalysis, urine albumin:creatinine ratio and renal function",
+    "why": "Assess persistent bilateral oedema for renal protein loss.",
+    "positive": "Proteinuria with substantial albumin loss, potentially with impaired renal function.",
+    "changes": "Prompts assessment for nephrotic syndrome and nephrology referral."
+   },
+   {
+    "test": "Patch testing",
+    "why": "Identify a delayed contact allergen in persistent or recurrent suspected allergic contact dermatitis.",
+    "positive": "A delayed reaction to a relevant tested allergen.",
+    "changes": "Guides specific allergen avoidance."
+   },
+   {
+    "test": "Vesicle PCR",
+    "why": "Confirm varicella-zoster virus when the diagnosis is uncertain.",
+    "positive": "Varicella-zoster virus detected from a lesion.",
+    "changes": "Supports the diagnosis; do not delay antivirals or eye assessment while awaiting results."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Erysipelas / facial cellulitis",
+    "features": "Unilateral tender, hot erythema and swelling; fever or a skin break may be present.",
+    "discriminator": "Erysipelas often has a raised, sharply demarcated edge.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Warm, tender spreading erythema on examination.",
+    "management": "For mild infection suitable for outpatient treatment, adult flucloxacillin 500 mg orally every 6 hours for 7 days; check allergy and local guidance.",
+    "disposition": "Review within 24–48 hours; ED sooner for rapid spread, toxicity or orbital signs."
+   },
+   {
+    "tier": "common",
+    "condition": "Allergic contact dermatitis",
+    "features": "Itchy eczematous facial or eyelid rash, sometimes vesicular or weeping, after product exposure.",
+    "discriminator": "Distribution corresponds to direct or transferred contact, such as hair dye or cosmetics.",
+    "tests": "Clinical diagnosis – no routine investigations required; patch testing for persistent or recurrent disease.",
+    "expected": "Exposure-pattern eczema; patch testing may show a delayed reaction to a relevant allergen.",
+    "management": "Stop the suspected product; use bland emollient and hydrocortisone 1% cream thinly once or twice daily for up to 7 days, avoiding direct eye contact.",
+    "disposition": "GP review in 2–3 days if not improving; dermatology referral for recurrent disease or patch testing."
+   },
+   {
+    "tier": "common",
+    "condition": "Urticaria with histamine-mediated angioedema",
+    "features": "Itchy, raised wheals with deeper eyelid or lip swelling.",
+    "discriminator": "Individual wheals typically resolve within 24 hours, though new wheals may appear.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Transient blanching wheals, sometimes with deeper swelling.",
+    "management": "For adults, cetirizine 10 mg orally daily; avoid an identified trigger. Antihistamines do not treat anaphylaxis.",
+    "disposition": "GP review in 2–3 days if not improving; call 000 for breathing, throat or circulatory symptoms."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Odontogenic infection or dental abscess",
+    "features": "Facial swelling with focal tooth pain, gingival swelling or dental tenderness.",
+    "discriminator": "A localised dental source or draining gum lesion points to an odontogenic infection.",
+    "tests": "Dental examination; dental imaging if arranged by the treating clinician.",
+    "expected": "Affected tooth or periodontal focus, potentially with a periapical collection on imaging.",
+    "management": "Arrange definitive dental treatment, including drainage when indicated; antibiotics and route depend on spread, severity and allergy.",
+    "disposition": "Urgent dental assessment; ED for systemic illness, rapidly spreading swelling, floor-of-mouth swelling or airway concern."
+   },
+   {
+    "tier": "rare",
+    "condition": "Hereditary angioedema",
+    "features": "Recurrent non-itchy facial swelling without wheals, sometimes with episodic abdominal pain.",
+    "discriminator": "Family history and recurrent attacks suggest inherited C1 inhibitor deficiency or dysfunction.",
+    "tests": "C4 and C1 inhibitor level and function.",
+    "expected": "Abnormal C1 inhibitor level or function, often with low C4; normal C4 does not reliably exclude the condition.",
+    "management": "Follow an existing specialist attack plan where available; arrange urgent airway assessment and specialist-directed attack treatment.",
+    "disposition": "ED immediately for tongue, throat or progressive facial swelling; refer to clinical immunology for recurrent suspected disease."
+   },
+   {
+    "tier": "rare",
+    "condition": "Stevens–Johnson syndrome / toxic epidermal necrolysis",
+    "features": "Painful dusky or blistering rash, mucosal erosions and systemic illness, often after a new medicine.",
+    "discriminator": "Skin pain, mucosal involvement and epidermal detachment are warning signs.",
+    "tests": "Clinical assessment; hospital skin biopsy when indicated.",
+    "expected": "Mucosal erosions and epidermal detachment; biopsy may show full-thickness epidermal necrosis.",
+    "management": "Stop the suspected causative medicine; provide supportive care and do not delay transfer.",
+    "disposition": "Immediate ED transfer for hospital and dermatology assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Anaphylaxis",
+    "features": "Rapid onset after a possible trigger, with respiratory or cardiovascular compromise; rash or swelling may be present.",
+    "discriminator": "Breathing difficulty, persistent dizziness or collapse indicates a systemic emergency; skin signs can be absent.",
+    "tests": "Clinical diagnosis – no routine investigations required before treatment; consider acute and baseline tryptase afterwards.",
+    "expected": "Compatible acute clinical findings; tryptase may rise above baseline but can be normal.",
+    "management": "Call 000; give adult adrenaline 0.5 mg intramuscularly into the outer mid-thigh, repeat after 5 minutes if not improving. Lay flat or allow breathing comfort with legs outstretched; do not allow sudden standing or walking.",
+    "disposition": "Ambulance to ED for observation; prompt GP follow-up after discharge and allergy referral."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Orbital cellulitis",
+    "features": "Periorbital swelling with eye pain, fever or systemic illness.",
+    "discriminator": "Painful or restricted eye movements, proptosis or reduced visual acuity suggest postseptal disease.",
+    "tests": "Urgent eye examination; hospital contrast CT orbit and sinuses when indicated.",
+    "expected": "Orbital signs on examination; CT may show postseptal inflammation or abscess.",
+    "management": "Arrange immediate transfer for hospital intravenous antibiotics and ophthalmology assessment; do not delay transfer for imaging.",
+    "disposition": "Immediate ED assessment by ambulance if unwell or transfer cannot be safely arranged."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Herpes zoster ophthalmicus",
+    "features": "Unilateral painful vesicles on the forehead or upper eyelid in the V1 distribution.",
+    "discriminator": "Nasal-tip or side vesicles raise concern for ocular involvement; their absence does not exclude it.",
+    "tests": "Usually clinical; vesicle PCR if uncertain.",
+    "expected": "Unilateral V1 vesicles; PCR may detect varicella-zoster virus.",
+    "management": "Start adult valaciclovir 1000 mg orally every 8 hours for 7 days, with renal dose adjustment when needed; do not delay treatment for testing.",
+    "disposition": "Same-day ophthalmology assessment; hospital assessment for severe disease or immunocompromise."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "ACE inhibitor-associated angioedema",
+    "features": "Non-itchy facial, lip or tongue swelling, usually without wheals.",
+    "discriminator": "Can begin after years of uneventful ACE inhibitor treatment.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Angioedema in a patient taking an ACE inhibitor, without a more likely explanation.",
+    "management": "Stop the implicated ACE inhibitor permanently and document the reaction; progressive or tongue/throat swelling requires urgent airway management.",
+    "disposition": "Call 000 for tongue or throat swelling or breathing difficulty; arrange prompt GP review and discuss alternative antihypertensive treatment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Superior vena cava obstruction",
+    "features": "Persistent bilateral facial swelling and plethora, sometimes with breathlessness.",
+    "discriminator": "Distended non-pulsatile neck veins or upper-body venous distension suggests impaired venous drainage.",
+    "tests": "Hospital-directed chest imaging, including CT when appropriate.",
+    "expected": "Superior vena cava narrowing or obstruction, potentially with a mediastinal mass or thrombosis.",
+    "management": "Arrange urgent assessment of the obstruction and its cause; avoid delaying transfer for outpatient imaging if airway or neurological symptoms are present.",
+    "disposition": "Same-day hospital assessment; call 000 for airway compromise, severe breathlessness or cerebral symptoms."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Nephrotic syndrome",
+    "features": "Persistent bilateral periorbital oedema, often worse on waking, with possible leg swelling or frothy urine.",
+    "discriminator": "Proteinuria and generalised oedema suggest renal protein loss rather than a local facial process.",
+    "tests": "Urinalysis, urine albumin:creatinine ratio, serum albumin and renal function.",
+    "expected": "Marked proteinuria and low serum albumin, with or without impaired renal function.",
+    "management": "Assess fluid status and renal function; arrange cause-directed treatment with nephrology input.",
+    "disposition": "Prompt GP assessment and nephrology referral; ED for severe breathlessness, marked fluid overload or acute deterioration."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Adrenaline",
+    "dose": "Adult: 0.5 mg of 1 mg/mL solution",
+    "route": "Intramuscular, outer mid-thigh",
+    "frequency": "Immediately; repeat after 5 minutes if not improving",
+    "duration": "Emergency treatment",
+    "adverse": "Transient tremor, pallor, palpitations and anxiety.",
+    "contraindications": "No absolute contraindication in anaphylaxis.",
+    "monitoring": "Airway, breathing, blood pressure, pulse and response; call 000.",
+    "source": "ASCIA Guidelines for acute management of anaphylaxis"
+   },
+   {
+    "drug": "Flucloxacillin",
+    "dose": "Adult: 500 mg",
+    "route": "Oral",
+    "frequency": "Every 6 hours",
+    "duration": "7 days, guided by response and local advice",
+    "adverse": "Gastrointestinal upset, rash and rare cholestatic hepatitis.",
+    "contraindications": "Immediate penicillin hypersensitivity or previous flucloxacillin-associated liver injury.",
+    "monitoring": "Clinical response within 24–48 hours; check INR when relevant.",
+    "source": "Therapeutic Guidelines: Antibiotic; Australian Medicines Handbook"
+   },
+   {
+    "drug": "Valaciclovir",
+    "dose": "Adult: 1000 mg",
+    "route": "Oral",
+    "frequency": "Every 8 hours",
+    "duration": "7 days",
+    "adverse": "Nausea or headache; neurotoxicity can occur with accumulation in renal impairment.",
+    "contraindications": "Hypersensitivity; adjust dose in renal impairment.",
+    "monitoring": "Vision, clinical response, hydration and renal function when indicated.",
+    "source": "Therapeutic Guidelines: Dermatology; Australian Medicines Handbook"
+   },
+   {
+    "drug": "Hydrocortisone",
+    "dose": "1% cream, thin layer",
+    "route": "Topical",
+    "frequency": "Once or twice daily",
+    "duration": "Up to 7 days on the face",
+    "adverse": "Irritation and skin thinning with prolonged use; prolonged periocular use can cause ocular complications.",
+    "contraindications": "Avoid direct eye contact and use as sole treatment for untreated infection.",
+    "monitoring": "Response and duration of use, especially near the eyes.",
+    "source": "Therapeutic Guidelines: Dermatology; Australian Medicines Handbook"
+   },
+   {
+    "drug": "Cetirizine",
+    "dose": "Adult: 10 mg",
+    "route": "Oral",
+    "frequency": "Daily",
+    "duration": "According to symptoms and review",
+    "adverse": "Drowsiness, dry mouth and headache.",
+    "contraindications": "Hypersensitivity; reduce dose in renal impairment.",
+    "monitoring": "Itch, sedation and renal function when relevant.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for breathing difficulty, tongue or throat swelling, voice change, faintness or collapse; use prescribed adrenaline for suspected anaphylaxis.",
+    "Attend ED immediately for reduced vision, painful or restricted eye movements, a bulging eye, severe headache or confusion.",
+    "Seek emergency assessment for rapidly spreading swelling, severe skin pain, blistering with mouth involvement or systemic toxicity."
+   ],
+   "amber": [
+    "Return within 24 hours if swelling or redness increases, fever develops, oral intake falls or treatment cannot be taken.",
+    "If not clearly improving within 48 hours, return for reassessment.",
+    "Attend same-day ophthalmology assessment for suspected V1 shingles, even without a nasal-tip lesion."
+   ],
+   "green": [
+    "Avoid the suspected product and bring its packaging to review.",
+    "Use prescribed treatment as directed and keep the agreed review appointment."
+   ]
+  },
+  "pearls": [
+   "Treat suspected anaphylaxis immediately; antihistamines and tryptase testing must not delay adrenaline.",
+   "ACE inhibitor angioedema can occur after years of treatment and may not respond to antihistamines.",
+   "Absence of Hutchinson sign does not exclude ocular involvement in herpes zoster ophthalmicus.",
+   "Bilateral itchy eyelid eczema can be mistaken for cellulitis."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Orbital cellulitis",
+    "clue": "Periorbital swelling can be difficult to assess; an unwell infant or fever of 38°C or higher under 3 months warrants urgent hospital assessment."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Orbital cellulitis",
+    "clue": "Assess vision and eye movements where possible; use a low threshold for paediatric hospital review."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Herpes zoster ophthalmicus, ACE inhibitor-associated angioedema",
+    "clue": "Ask about V1 pain or vesicles and review medicines; adjust valaciclovir for renal impairment."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Anaphylaxis",
+    "clue": "Give intramuscular adrenaline promptly and call 000; place in the left lateral position where possible."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the swelling and rash start, and did they develop over minutes, hours or days?",
+    "why": "Rapid onset may indicate an immediate reaction; slower progression can suggest inflammation or infection."
+   },
+   {
+    "area": "Distribution",
+    "q": "Where did it start, is it on one or both sides, and has it spread to the lips, mouth, neck or around the eye?",
+    "why": "Distribution helps identify exposure patterns, dermatomal disease and airway risk."
+   },
+   {
+    "area": "Morphology",
+    "q": "Is it itchy, painful, burning or tender, and have you noticed wheals, blisters, crusting or weeping?",
+    "why": "Symptom quality and lesion type help distinguish causes."
+   },
+   {
+    "area": "Time course of lesions",
+    "q": "Do individual raised itchy spots disappear within 24 hours, or do the same patches persist?",
+    "why": "Transient individual wheals support urticaria."
+   },
+   {
+    "area": "Airway",
+    "q": "Any tongue or throat swelling, trouble swallowing, drooling, hoarseness, wheeze or difficulty breathing?",
+    "why": "Identifies potentially life-threatening airway involvement."
+   },
+   {
+    "area": "Circulation and systemic reaction",
+    "q": "Have you felt faint, collapsed or vomited, particularly soon after a food, medicine or sting?",
+    "why": "Identifies possible systemic anaphylaxis."
+   },
+   {
+    "area": "Eye symptoms",
+    "q": "Has your vision changed, is light painful, or does it hurt or become difficult to move the eye?",
+    "why": "Identifies possible orbital or ocular disease requiring urgent assessment."
+   },
+   {
+    "area": "Infection",
+    "q": "Have you had fever, rigors, rapidly spreading redness, a skin break, sinus symptoms or severe pain?",
+    "why": "Assesses infection severity and possible source."
+   },
+   {
+    "area": "Dental source",
+    "q": "Do you have toothache, gum swelling, a bad taste or difficulty opening your mouth?",
+    "why": "Looks for an odontogenic focus and possible deep spread."
+   },
+   {
+    "area": "Product exposure",
+    "q": "Have you recently used a new cosmetic, hair dye, sunscreen, cleanser or topical medicine, including products transferred from your hands?",
+    "why": "Identifies possible contact allergens or irritants."
+   },
+   {
+    "area": "Medicines",
+    "q": "What prescribed and non-prescribed medicines have you taken, including ACE inhibitors, anti-inflammatories and recent antibiotics?",
+    "why": "Identifies medicine-associated angioedema or drug reactions."
+   },
+   {
+    "area": "Previous attacks and family history",
+    "q": "Have you had swelling without hives before, abdominal attacks or relatives with similar episodes?",
+    "why": "Recurrent non-urticarial swelling may indicate hereditary angioedema."
+   },
+   {
+    "area": "Systemic oedema",
+    "q": "Is swelling worse on waking, and have you noticed frothy urine, leg swelling, breathlessness or prominent neck veins?",
+    "why": "Looks for renal protein loss or venous obstruction."
+   },
+   {
+    "area": "Severe drug reaction",
+    "q": "Have you developed painful skin, mouth or eye sores, blisters or peeling since starting a medicine?",
+    "why": "Identifies features of a severe cutaneous drug reaction."
+   },
+   {
+    "area": "Impact and access",
+    "q": "Can you open your eye, eat and drink, obtain treatment and attend a review?",
+    "why": "Assesses functional impact and whether the care plan is feasible."
+   }
+  ]
+ }
 }

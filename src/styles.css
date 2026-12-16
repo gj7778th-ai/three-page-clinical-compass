@@ -5,6 +5,9 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --color-atlas-banner: var(--atlas-banner);
+  --color-atlas-banner-foreground: var(--atlas-banner-foreground);
+  --color-atlas-scan: var(--atlas-scan);
   --font-sans: "Barlow", system-ui, sans-serif;
   --font-display: "Barlow Condensed", "Barlow", sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
@@ -37,47 +40,66 @@
   --color-sec-orange: var(--sec-orange);
   --color-sec-purple: var(--sec-purple);
   --color-sec-teal: var(--sec-teal);
+  --color-sec-mint: var(--sec-mint);
+  --color-sec-mint-text: var(--sec-mint-text);
+  --color-sec-light-green: var(--sec-light-green);
   --color-highlight: var(--highlight);
 }
 
 :root {
+  --atlas-banner: oklch(0.36 0.07 165);
+  --atlas-banner-foreground: oklch(0.99 0 0);
+  --atlas-scan: oklch(0.18 0.01 250);
+  --atlas-imaging: oklch(0.55 0.2 262);
+  --atlas-pathology: oklch(0.58 0.22 27);
+  --plate-02: oklch(0.6 0.15 40); --plate-04: oklch(0.5 0.2 300); --plate-05: oklch(0.55 0.13 220);
+  --plate-06: oklch(0.5 0.15 330); --plate-08: oklch(0.52 0.14 150); --plate-09: oklch(0.5 0.12 280);
+  --plate-10: oklch(0.55 0.14 135); --plate-11: oklch(0.55 0.2 15); --plate-12: oklch(0.6 0.14 350); --plate-13: oklch(0.5 0.05 60);
   --radius: 0.5rem;
-  --background: oklch(0.965 0.01 250);
+  --background: oklch(0.975 0.006 250);
   --foreground: oklch(0.2 0.03 260);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.2 0.03 260);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.2 0.03 260);
-  --primary: oklch(0.42 0.17 258);
+  --primary: oklch(0.32 0.11 258);
   --primary-foreground: oklch(0.99 0 0);
   --secondary: oklch(0.93 0.03 250);
   --secondary-foreground: oklch(0.25 0.06 260);
   --muted: oklch(0.95 0.01 250);
   --muted-foreground: oklch(0.45 0.03 260);
-  --accent: oklch(0.92 0.06 95);
-  --accent-foreground: oklch(0.25 0.05 80);
+  --accent: oklch(0.93 0.05 160);
+  --accent-foreground: oklch(0.28 0.08 160);
   --destructive: oklch(0.55 0.22 27);
   --destructive-foreground: oklch(0.99 0 0);
   --border: oklch(0.85 0.02 255);
   --input: oklch(0.85 0.02 255);
   --ring: oklch(0.42 0.17 258);
 
-  --navy: oklch(0.3 0.12 262);
+  --navy: oklch(0.28 0.10 255);
   --sec-blue: oklch(0.45 0.17 258);
-  --sec-red: oklch(0.52 0.21 27);
-  --sec-green: oklch(0.5 0.15 145);
-  --sec-orange: oklch(0.65 0.17 55);
+  --sec-red: oklch(0.47 0.19 25);
+  --sec-green: oklch(0.45 0.12 150);
+  --sec-orange: oklch(0.62 0.17 48);
   --sec-purple: oklch(0.45 0.17 300);
   --sec-teal: oklch(0.52 0.11 200);
   --studio-green: oklch(0.38 0.09 155);
-  --studio-rust: oklch(0.5 0.14 40);
+  --studio-rust: oklch(0.48 0.13 38);
+  --sec-mint: oklch(0.88 0.08 160);
+  --sec-mint-text: oklch(0.30 0.09 160);
+  --sec-light-green: oklch(0.62 0.15 145);
   --hl-figure: oklch(0.5 0.14 190);
   --hl-keyword: oklch(0.5 0.2 330);
   --hl-test: oklch(0.5 0.16 265);
-  --highlight: oklch(0.9 0.17 100);
+  --highlight: oklch(0.92 0.07 160);
 }
 
 @layer base {
+  :is(h1, h2, h3, h4, h5) { font-weight: 700; }
+  :is(h1, h2, h3, h4, h5):not([class*="text-"]):not(:is([class*="bg-navy"], [class*="bg-sec-"], [class*="bg-primary"], [class*="text-primary-foreground"], [class*="text-white"], .sec-h, header) *) { color: var(--navy); }
+  main ol:not([class]) { list-style: decimal; padding-left: 1.5rem; }
+  main ol:not([class]) > li { margin: 0.15rem 0; padding-left: 0.2rem; }
+  main table:not([class]) { display: block; max-width: 100%; overflow-x: auto; }
   * { border-color: var(--color-border); }
   body {
     background-color: var(--color-background);
@@ -100,8 +122,8 @@
     flex-direction: column;
     gap: 1.5mm;
     overflow: visible;
-    font-size: 9.6pt;
-    line-height: 1.18;
+    font-size: 8.8pt;
+    line-height: 1.22;
     box-shadow: 0 6px 24px oklch(0.2 0.05 260 / 0.18);
     margin: 0 auto;
   }
@@ -111,14 +133,19 @@
     color: var(--primary-foreground);
     border-radius: 3mm; padding: 1.5mm 3mm;
   }
+  .sheet-folio {
+    display: flex; align-items: baseline; gap: 1.5mm; min-width: 0;
+    border-bottom: 1px solid var(--border); padding: 0 1mm 0.6mm;
+    font-size: 7.5pt; color: var(--muted-foreground);
+  }
   .sheet-title {
-    font-family: var(--font-display); font-weight: 800; font-size: 20pt; line-height: 1;
+    font-family: "Newsreader", Georgia, serif; font-weight: 500; font-size: 15pt; line-height: 1;
     color: var(--highlight);
   }
   .sheet-badge {
     margin-left: auto; text-align: center; border: 1px solid oklch(1 0 0 / 0.5);
     border-radius: 2mm; padding: 1mm 2.5mm; font-family: var(--font-display);
-    background: var(--sec-red);
+    background: var(--sec-blue);
   }
   .sheet.sheet-grow { height: auto; min-height: 0; overflow: visible; }
   .sheet.sheet-grow .sec-b { overflow: visible; max-height: none; }
@@ -141,8 +168,8 @@
   .sec-h {
     background: linear-gradient(180deg, color-mix(in oklch, var(--c) 85%, white), var(--c));
     color: var(--primary-foreground);
-    font-family: var(--font-display); font-weight: 700; font-size: 11pt;
-    padding: 0.4mm 2mm; display: flex; align-items: center; gap: 1.5mm;
+    font-family: "Newsreader", Georgia, serif; font-weight: 700; font-size: 9.5pt; letter-spacing: 0.01em;
+    padding: 1.2mm 2.5mm; display: flex; align-items: center; gap: 1.5mm;
   }
   .sec-b { padding: 0.8mm 1.5mm; flex: 1; min-height: 0; }
   .sec.blue { --c: var(--sec-blue); }
@@ -155,19 +182,22 @@
   .ticks li::before { content: "✔"; color: var(--sec-green); font-weight: 800; }
   .crosses li { display: flex; gap: 1.2mm; margin-bottom: 0.5mm; }
   .crosses li::before { content: "✚"; color: var(--sec-red); font-weight: 800; }
-  .grid-t { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .grid-t { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.8em; line-height: 1.18; }
   .grid-t td, .grid-t th { overflow-wrap: anywhere; word-break: break-word; min-width: 0; }
   .grid-t th {
     background: color-mix(in oklch, var(--c) 18%, white); color: var(--navy);
     font-family: var(--font-display); font-weight: 700; font-size: 8pt; text-align: left;
-    padding: 0.5mm 1mm; border: 1px solid var(--border);
+    padding: 0.3mm 0.6mm; border: 1px solid var(--border);
   }
+  .tight { font-size: 0.85em; line-height: 1.2; }
   .grid-t th { color: color-mix(in oklch, var(--c) 75%, black); }
   :where(.sec-b) b, :where(.sec-b) strong { color: color-mix(in oklch, var(--c) 80%, black); font-weight: 700; }
+  :where(.sec-b) :is(h3, h4, h5, dt, th) { color: color-mix(in oklch, var(--c) 78%, black); }
+  .grid-t td:first-child { color: color-mix(in oklch, var(--c) 78%, black); font-weight: 600; }
   .hl-num { color: var(--hl-figure); font-weight: 700; }
   .hl-warn { color: var(--sec-red); font-weight: 700; }
   .hl-key { color: var(--hl-keyword); font-weight: 700; }
-  .hl-test { color: var(--hl-test); font-weight: 700; background: color-mix(in oklch, var(--hl-test) 10%, transparent); border-radius: 3px; padding: 0 2px; }
+  .hl-test { color: var(--hl-test); font-weight: 700; }
   .chat-guide strong, .ref-doc strong { color: var(--hl-keyword); }
   .tabbed { --t: var(--tab-c); }
   .tab-1 { --tab-c: oklch(0.55 0.2 25); } .tab-2 { --tab-c: oklch(0.55 0.15 230); } .tab-3 { --tab-c: oklch(0.52 0.18 300); }
@@ -183,13 +213,14 @@
   .ddx-dots.dot-green li::marker { color: var(--sec-green); }
   .ddx-dots.dot-orange li::marker { color: var(--sec-orange); }
   .ddx-dots.dot-red li::marker { color: var(--sec-red); }
+  .ddx-dots.dot-purple li::marker { color: var(--sec-purple); }
   .ddx-dots.dot-grey li::marker { color: var(--muted-foreground); }
-  .grid-t td { padding: 0.3mm 0.8mm; border: 1px solid var(--border); vertical-align: top; }
+  .grid-t td { padding: 0.2mm 0.5mm; border: 1px solid var(--border); vertical-align: top; }
   .grid-t tr:nth-child(even) td { background: var(--muted); }
   .grid-t td.lbl { font-weight: 700; color: var(--navy); }
   .letter {
     display: inline-flex; min-width: 4.6mm; padding: 0 0.8mm; height: 4.6mm; border-radius: 999px;
-    align-items: center; justify-content: center; font-weight: 800;
+    align-items: center; justify-content: center; font-weight: 600;
     background: var(--sec-orange); color: var(--primary-foreground); flex-shrink: 0;
   }
   .ecg-grid {
@@ -238,11 +269,35 @@
 .exam-module ul, .exam-module ol { margin-left: 1.25rem; list-style: revert; }
 .exam-module h3, .exam-module h4 { font-weight: 700; margin-top: 0.75rem; }
 .exam-module pre { overflow-x: auto; font-size: 0.75rem; }
+.chat-guide { min-width: 0; overflow-wrap: anywhere; }
+.chat-guide h1 { font-size: 1.5rem; font-weight: 700; margin: 1rem 0 0.5rem; }
+.chat-guide h2 { font-size: 1.25rem; font-weight: 700; margin: 1.5rem 0 0.5rem; }
+.chat-guide p { margin: 0.5rem 0; }
+.chat-guide figure { min-width: 0; max-width: 100%; margin: 1rem 0; }
+.chat-guide img { display: block; max-width: 100%; max-height: 560px; width: auto; height: auto; object-fit: contain; margin-inline: auto; }
+.chat-guide svg { display: block; max-width: 100%; height: auto; margin-inline: auto; }
+.chat-guide figcaption { position: static; margin-top: 0.5rem; color: var(--muted-foreground); }
+.chat-guide .guide-image-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+.chat-guide .guide-image-grid figure { margin: 0; }
+.chat-guide .guide-image-grid img { width: auto; max-width: 100%; max-height: none; object-fit: contain; }
+.chat-guide .guide-image-grid { grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); }
+.chat-guide figure:not(.eating-plate) { position: relative; float: none; clear: both; overflow: hidden; padding: 0.5rem; border: 1px solid var(--border); border-radius: 0.5rem; background: var(--card); }
+.chat-guide table { display: block; max-width: 100%; overflow-x: auto; }
+.chat-guide .ms-fig { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.chat-guide .ms-cards { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
+.chat-guide .ms-card { min-width: 0; }
+.chat-guide .rr-case { border-top: 1px solid var(--border); margin-top: 1.5rem; padding-top: 1rem; }
+@media (max-width: 600px) {
+  .chat-guide .guide-image-grid, .chat-guide .ms-fig { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* Printing, selecting and saving sheet content is disabled (content protection). */
+body { user-select: none; }
+input, textarea, [contenteditable="true"] { user-select: text; }
 .sheet, .exam-module, .chat-guide { user-select: none; -webkit-touch-callout: none; }
+body.privileged, body.privileged .sheet, body.privileged .exam-module, body.privileged .chat-guide { user-select: text; }
 @media print {
-  body { display: none !important; }
+  body:not(.privileged) { display: none !important; }
 }
 
 .studio-panel { background: linear-gradient(135deg, var(--studio-green), color-mix(in oklch, var(--studio-green) 75%, black)); color: var(--primary-foreground); border-left: 8px solid var(--studio-rust); }
@@ -255,3 +310,221 @@
 
 .part1-panel { background: oklch(0.36 0.08 160); color: oklch(0.98 0 0); }
 .part1-chip { background: oklch(0.52 0.13 45); color: oklch(0.99 0 0); }
+
+/* Compact differentials-by-variant table on page 1 */
+.grid-t.ddx-compact { font-size: 0.9em; line-height: 1.2; }
+.grid-t.ddx-compact td { padding: 0.15mm 0.6mm; }
+
+/* Clinical plate layouts retain the whole image; captions never float over it. */
+.summary-opening { background: color-mix(in oklch, var(--sec-purple) 12%, var(--card)); color: var(--sec-purple); border-left: 4px solid var(--sec-purple); }
+.atlas-content { min-width: 0; overflow-wrap: anywhere; }
+.atlas-content .atlas-pair, .atlas-content .ra-grid, .atlas-content .ra-strip {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem;
+  overflow: visible; margin: 1rem 0; align-items: start;
+}
+.atlas-content figure, .atlas-content .ra-strip .ra-tile { min-width: 0; margin: 0; }
+.atlas-content img, .atlas-thumbnail {
+  display: block; width: auto; height: auto; max-width: 100%; max-height: 420px; margin-inline: auto; object-fit: contain;
+  background: transparent; border-radius: 6px; cursor: zoom-in;
+}
+.atlas-content .atlas-caption { grid-column: 1 / -1; font-size: 0.875rem; }
+.atlas-content figcaption { position: static; margin-top: 0.5rem; font-size: 0.875rem; }
+.atlas-content table { display: block; max-width: 100%; overflow-x: auto; }
+.atlas-content h1 { font-size: 1.25rem; font-weight: 700; margin: 1rem 0 0.5rem; }
+.atlas-content h2 { font-size: 1.125rem; font-weight: 700; margin: 1rem 0 0.5rem; }
+.atlas-content p { margin: 0.4rem 0; }
+.atlas-content iframe { max-width: 100%; }
+@media (max-width: 480px) {
+  .atlas-content .atlas-pair, .atlas-content .ra-grid, .atlas-content .ra-strip { gap: 0.5rem; grid-template-columns: minmax(0, 1fr); }
+  .atlas-content img, .atlas-thumbnail { max-height: 320px; }
+}
+.atlas-content img[hidden] { display: none !important; }
+
+/* One-page summary (presentations): Calibri, coloured topic cards */
+.quick-look { font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size: 15px; line-height: 1.4; }
+.quick-look .ql-title { font-family: Calibri, Carlito, Arial, sans-serif; color: var(--sec-purple); font-weight: 700; font-size: 1.3rem; }
+.quick-look .ql-sec { --c: var(--sec-blue); border: 1px solid color-mix(in oklch, var(--c) 30%, var(--border)); border-radius: 0.6rem; overflow: hidden; background: var(--card); break-inside: avoid; }
+.quick-look .ql-sec > h3 { background: color-mix(in oklch, var(--c) 14%, var(--card)); color: var(--c); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.02em; padding: 0.3rem 0.75rem; border-bottom: 2px solid var(--c); }
+.quick-look .ql-sec > .ql-body { padding: 0.4rem 0.75rem 0.5rem; }
+.quick-look .ql-sec ul { list-style: none; padding: 0; margin: 0; }
+.quick-look .ql-sec li { position: relative; padding-left: 0.95rem; margin: 0.12rem 0; }
+.quick-look .ql-sec li::before { content: ""; position: absolute; left: 0.15rem; top: 0.55em; width: 0.4rem; height: 0.4rem; border-radius: 999px; background: var(--c); }
+.quick-look .ql-sec.blue { --c: var(--sec-blue); }
+.quick-look .ql-sec.teal { --c: var(--sec-teal); }
+.quick-look .ql-sec.purple { --c: var(--sec-purple); }
+.quick-look .ql-sec.red { --c: var(--sec-red); }
+.quick-look .ql-sec.green { --c: var(--sec-green); }
+.quick-look .ql-sec.orange { --c: var(--sec-orange); }
+.quick-look .ql-kw { color: var(--sec-green); font-weight: 700; }
+.quick-look .ql-ddx th { color: var(--card); font-weight: 700; padding: 0.25rem 0.5rem; text-align: left; }
+.quick-look .ql-ddx th.c1 { background: var(--sec-blue); }
+.quick-look .ql-ddx th.c2 { background: var(--sec-orange); }
+.quick-look .ql-ddx th.c3 { background: var(--sec-red); }
+.quick-look .ql-ddx td { padding: 0.2rem 0.5rem; vertical-align: top; border-bottom: 1px solid var(--border); }
+.quick-look .ql-ddx td:nth-child(1) { color: var(--sec-blue); font-weight: 600; }
+.quick-look .ql-ddx td:nth-child(2) { color: var(--sec-orange); font-weight: 600; }
+.quick-look .ql-ddx td:nth-child(3) { color: var(--sec-red); font-weight: 600; }
+
+/* Pathway decision charts: centred arrow between each step. */
+.pathway-cascade ol.flow { list-style: none; padding-left: 0; counter-reset: flow; }
+.pathway-cascade ol.flow > li { counter-increment: flow; border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.5rem 0.75rem; background: var(--card); }
+.pathway-cascade ol.flow > li::before { content: counter(flow); display: block; width: fit-content; margin: 0 auto 0.25rem; padding: 0 0.6rem; border-radius: 999px; font-weight: 700; font-size: 0.8rem; background: var(--tab-c, var(--primary)); color: #fff; }
+.pathway-cascade ol.flow > li + li { margin-top: 2rem; position: relative; }
+.pathway-cascade ol.flow > li + li::after { content: "⬇"; position: absolute; top: -1.85rem; left: 50%; transform: translateX(-50%); font-size: 1.4rem; line-height: 1.6rem; color: var(--tab-c, var(--primary)); }
+
+/* owner 4 Dec 2026: tables read across, never one word per line; headings and sub-headings coloured and bold */
+.chat-guide table td, .chat-guide table th { overflow-wrap: normal; word-break: normal; min-width: 7rem; vertical-align: top; }
+.chat-guide table th:first-child, .chat-guide table td:first-child { min-width: 9rem; }
+.chat-guide h2 { color: var(--navy); }
+.chat-guide h3, .chat-guide h4 { color: var(--hl-keyword); font-weight: 700; margin: 1rem 0 0.35rem; }
+.chat-guide dt { color: var(--hl-keyword); font-weight: 700; }
+
+/* Stepladder: every numbered step plate is joined to the one above by a down arrow. */
+.sec.step { position: relative; margin-top: 6mm; }
+.sec.step::before { content: "⬇"; position: absolute; top: -6mm; left: 50%; transform: translateX(-50%); font-size: 5mm; font-weight: 700; line-height: 1; color: var(--c); }
+
+/* Compact emergency assessment: readable body, emphasis only on letter labels and danger. */
+.abcde-panel .sec-h { font-size: 8pt; font-weight: 600; padding-top: 0.6mm; padding-bottom: 0.6mm; }
+.abcde-panel .sec-b { font-size: 7.5pt; line-height: 1.15; padding: 1mm 1.5mm; }
+.abcde-panel .letter { min-width: 3mm; height: 3mm; font-size: 7pt; border-radius: 1mm; background: var(--muted); color: var(--foreground); }
+.abcde-panel .sec-b b, .abcde-panel .hl-num, .abcde-panel .hl-key, .abcde-panel .hl-test { font-weight: 500; }
+.diagnostic-accuracy { font-weight: 400; line-height: 1.4; }
+
+/* Examination step tags (src/lib/examStepTags.ts) */
+.step-tag { display: inline-block; margin-right: 0.25rem; padding: 0 0.35rem; border-radius: 0.2rem; font-size: 0.7em; font-weight: 600; letter-spacing: 0.04em; color: #fff; vertical-align: 0.1em; }
+.step-prep { background: #475569; } .step-look { background: #1d4ed8; } .step-feel { background: #0f766e; }
+.step-move { background: #b45309; } .step-listen { background: #047857; } .step-test { background: #6d28d9; }
+.step-complete { background: #334155; } .step-alert { background: #b91c1c; }
+
+/* Atlas, imaging and pathology guide pages: banded headings and framed figures. */
+.chat-guide h2 { padding: 0.4rem 0.75rem; border-left: 5px solid var(--atlas-banner); background: color-mix(in oklab, var(--atlas-banner) 8%, transparent); border-radius: 0.375rem; }
+.chat-guide figure { padding: 0.75rem; border: 1px solid var(--border); border-radius: 0.75rem; background: var(--card); box-shadow: 0 2px 8px -4px color-mix(in oklab, var(--foreground) 25%, transparent); }
+.chat-guide figure img { border-radius: 0.375rem; }
+.chat-guide figcaption { font-size: 0.875rem; font-weight: 600; text-align: center; }
+
+/* One GP ATLAS banner on top of every picture. */
+.gp-banner { display: flex; align-items: center; gap: 0.5rem; min-width: 0; width: 100%; padding: 0.35rem 0.6rem; background: var(--atlas-banner); color: var(--atlas-banner-foreground); border-radius: 0.5rem 0.5rem 0 0; font-size: 0.75rem; line-height: 1.2; }
+.gp-banner-title { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.gp-banner-tag { flex: none; font-size: 0.65rem; opacity: 0.85; }
+.gp-banner-badge { flex: none; padding: 0.05rem 0.4rem; border-radius: 0.25rem; background: var(--atlas-banner-foreground); color: var(--atlas-banner); font-size: 0.6rem; font-weight: 800; letter-spacing: 0.12em; }
+.gp-banner + img, .gp-banner + button img { border-top-left-radius: 0; border-top-right-radius: 0; }
+
+/* Owner: full-width history tables; question text regular, keywords coloured only. */
+.history-flow { column-count: 1; }
+.grid-t.history-table { font-size: 0.94em; line-height: 1.35; }
+.history-table td, .history-table th { padding: 0.6mm 0.9mm; overflow-wrap: break-word; word-break: normal; }
+.history-table tr { break-inside: avoid; }
+.history-question, .grid-t td.history-question, .history-question :is(b,strong,span) { font-weight: 400; }
+.grid-t td.history-question { color: var(--foreground); }
+.history-question :is(b,strong) { color: inherit; }
+.hl-symptom { color: var(--sec-teal); font-weight: 600; }
+.hl-condition { color: var(--sec-purple); font-weight: 600; }
+.hl-action { color: var(--sec-green); font-weight: 600; }
+.history-question .hl-symptom, .history-question .hl-condition, .history-question .hl-action { font-weight: 400; }
+@media print { .history-table tr { break-inside: avoid; } }
+
+/* GP Atlas presentation density and wayfinding. No fixed blank screen pages. */
+.presentation-sheet-wrap { gap: 10px; padding-block: 8px; }
+.presentation-sheet-wrap .sheet { gap: 1mm; padding: 2.5mm; border-radius: 8px; }
+.presentation-sheet-wrap .sec { border-width: 1px; border-left-width: 3px; border-radius: 1.8mm; }
+.presentation-sheet-wrap .sec-h { color: var(--primary-foreground); padding: 0.7mm 1.4mm; background: linear-gradient(105deg, color-mix(in oklch,var(--c) 92%,black), var(--c)); }
+.presentation-sheet-wrap .sec.orange .sec-h { background: linear-gradient(105deg,#93400b,#a94c0c); }
+.sheet-heading-toggle { display: flex; align-items: center; gap: 1.3mm; width: 100%; text-align: left; color: inherit; cursor: pointer; font: inherit; }
+.sheet-heading-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.presentation-sheet-wrap .sec-b { padding: 0.7mm 1.1mm; }
+.presentation-sheet-wrap .sec.step { margin-top: 1.6mm; }
+.presentation-sheet-wrap .sec.step::before { display: none; }
+.presentation-sheet-wrap .sheet-exam-flow > .sec { margin-bottom: 1mm; }
+.presentation-sheet-wrap .sheet-triage { align-items: start; }
+.presentation-sheet-wrap .history-flow > div { margin-bottom: 1mm; }
+.presentation-sheet-wrap .history-flow > div > b { display: block; border-left: 2px solid var(--c); padding-left: 1mm; margin-bottom: 0.4mm; }
+.presentation-sheet-wrap [data-sheet-section] { scroll-margin-top: 10rem; }
+.presentation-sheet-wrap .sheet-folio { padding-block: 0.3mm; }
+.presentation-navigator { position: sticky; top: 44px; z-index: 9; max-width: 1122px; margin: 4px auto; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; padding: 5px 8px; background: var(--card); border: 1px solid var(--border); border-radius: 7px; box-shadow: 0 2px 8px #0001; }
+.presentation-shortcuts { display: flex; gap: 4px; flex-wrap: wrap; }
+.presentation-shortcuts button { --nav-tone: var(--sec-blue); display: inline-flex; gap: 4px; align-items: center; padding: 4px 7px; font-size: 12px; font-weight: 600; border-radius: 5px; color: var(--nav-tone); background: color-mix(in oklch,var(--nav-tone) 9%,var(--card)); border: 1px solid color-mix(in oklch,var(--nav-tone) 30%,var(--border)); }
+.presentation-shortcuts button[data-tone=red] { --nav-tone: var(--sec-red); }
+.presentation-shortcuts button[data-tone=green] { --nav-tone: var(--sec-green); }
+.presentation-shortcuts button[data-tone=teal] { --nav-tone: var(--sec-teal); }
+.presentation-shortcuts button[data-tone=purple] { --nav-tone: var(--sec-purple); }
+.presentation-shortcuts button:hover, .presentation-shortcuts button[aria-current] { background: var(--nav-tone); color: white; }
+.presentation-jump { display: flex; align-items: center; gap: 6px; flex: 1 1 180px; font-size: 12px; font-weight: 600; min-width: 0; }
+.presentation-jump select { width: 100%; min-width: 0; padding: 4px; border: 1px solid var(--border); border-radius: 5px; background: var(--card); color: var(--foreground); }
+@media(max-width: 640px) { .presentation-navigator { position: static; } .presentation-sheet-wrap [data-sheet-section] { scroll-margin-top: 4rem; } }
+@media print {
+ .presentation-navigator { display: none !important; }
+ .presentation-sheet-wrap .sheet { min-height: 0; border-radius: 0; }
+ .presentation-sheet-wrap .sec.step { margin-top: 1mm; }
+}
+
+/* Explicit stable-patient branch: retain a single bold long arrow without
+   reinstating oversized gaps at every other step. Fill existing triage height. */
+.presentation-sheet-wrap .sheet-triage { align-items: stretch; }
+.stable-triage-branch { display: flex; flex-direction: column; min-width: 0; }
+.stable-history-arrow { display: flex; flex: 1 0 auto; min-height: 19mm; flex-direction: column; align-items: center; justify-content: flex-end; color: var(--navy); padding: 1mm 0 0; font: inherit; cursor: pointer; }
+.stable-arrow-shaft { flex: 1 0 12mm; width: 2.6mm; background: currentColor; border-radius: 0.8mm 0.8mm 0 0; }
+.stable-arrow-head { width: 0; height: 0; border-left: 4.5mm solid transparent; border-right: 4.5mm solid transparent; border-top: 5mm solid currentColor; }
+.stable-arrow-label { margin-top: 0.6mm; font-weight: 800; font-size: 0.9em; }
+.stable-history-arrow:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media print { .stable-history-arrow { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+
+/* Orthopaedic emergency guide: one two-column table per fracture so nine lines stay readable on a phone */
+.chat-guide article[data-fracture-row] { margin-top: 1.25rem; padding-top: 0.75rem; border-top: 1px solid var(--border); scroll-margin-top: 5rem; }
+.chat-guide table.fx-row th { text-align: left; width: 11rem; font-weight: 700; }
+@media (max-width: 600px) {
+  .chat-guide table.fx-row, .chat-guide table.fx-row tbody, .chat-guide table.fx-row tr, .chat-guide table.fx-row th, .chat-guide table.fx-row td { display: block; width: auto; min-width: 0; }
+  .chat-guide table.fx-row th { border-bottom: 0; padding-bottom: 0; }
+}
+
+/* GP Atlas clinical image frame — display only */
+/* Use a branded double-line frame OUTSIDE the source pixels. No crop, filter,
+   overlays or baked-in watermark: original diagnostic detail and credits stay intact.
+   Scope to clinical content and existing picture banners, not logos/icons. */
+#main-content figure img:not([role="presentation"]):not([alt=""]),
+#main-content .chat-guide img:not([role="presentation"]):not([alt=""]),
+#main-content .atlas-content img:not([role="presentation"]):not([alt=""]),
+#main-content .atlas-thumbnail,
+#main-content .gp-banner + img,
+#main-content .gp-banner + button img,
+#main-content .gp-banner + a img,
+[role="dialog"] .gp-banner + img {
+  border: 2px solid var(--atlas-banner);
+  padding: 3px;
+  box-sizing: border-box;
+  background-color: #fff;
+  border-radius: 6px;
+  object-fit: contain;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--atlas-banner) 30%, transparent);
+}
+#main-content .gp-banner + img,
+#main-content .gp-banner + button img,
+#main-content .gp-banner + a img,
+[role="dialog"] .gp-banner + img {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+@media print {
+  #main-content figure img,
+  #main-content .chat-guide img,
+  #main-content .atlas-content img,
+  #main-content .atlas-thumbnail,
+  #main-content .gp-banner + img,
+  #main-content .gp-banner + button img,
+  #main-content .gp-banner + a img {
+    box-shadow: none;
+    border-color: #064e3b;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+/* Casting manual plates: small labelled panels that wrap, so each stays readable on a phone */
+.chat-guide .cast-plate { margin: 1.5rem 0; padding: 0.75rem; border: 1px solid var(--border); border-radius: 0.5rem; background: var(--card); scroll-margin-top: 5rem; }
+.chat-guide .cast-plate h4 { margin-top: 0; }
+.chat-guide .cast-status { font-size: 0.875rem; border-left: 4px solid var(--primary); padding: 0.25rem 0.6rem; background: var(--muted); }
+.chat-guide .cast-status[data-photo-status="none"] { border-left-color: var(--destructive); }
+.chat-guide .cast-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 0.75rem; margin: 0.75rem 0; }
+.chat-guide .cast-photo { min-width: 0; margin: 0; border: 1px solid var(--border); border-radius: 0.5rem; overflow: hidden; background: var(--background); }
+.chat-guide .cast-photo img { display: block; width: 100%; height: auto; max-height: 420px; object-fit: contain; background: #111; }
+.chat-guide .cast-photo figcaption { padding: 0.4rem 0.5rem; font-size: 0.875rem; }
+.chat-guide .cast-credit { display: block; margin-top: 0.25rem; font-size: 0.75rem; color: var(--muted-foreground); overflow-wrap: anywhere; }

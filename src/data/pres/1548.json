@@ -431,6 +431,26 @@
   {
    "group": "Aboriginal and Torres Strait Islander peoples",
    "advice": "Ensure culturally safe communication, community liaison, and timely access to vaccination and treatment. Consider remote access constraints and local outbreak response pathways."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess exposed infants promptly, particularly if they are too young to be fully vaccinated. Fever of 38°C or higher in an infant under 3 months requires urgent assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Use developmentally appropriate communication and assess capacity to consent to vaccination or treatment. Explain confidentiality and any public health reporting or contact-tracing requirements."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter and translated outbreak advice rather than relying on family members. Check vaccination records where available and explain how to access testing, treatment and catch-up vaccination."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible outbreak information and make reasonable adjustments for testing, treatment and isolation. Plan infection-control measures with the person and their support workers so essential care can continue."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and protect privacy during contact tracing, including when asking about partners or close contacts. Do not assume exposure risk based on sexual orientation or gender identity."
   }
  ],
  "patientEducation": [
@@ -605,5 +625,480 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infants",
+   "ddx": "Pertussis",
+   "clue": "Apnoea may occur without a typical whoop; arrange urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Children",
+   "ddx": "Norovirus gastroenteritis, Pediculosis",
+   "clue": "Childcare transmission and head-to-head contact are relevant; assess hydration and look for live lice.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adults in residential care",
+   "ddx": "Influenza respiratory cluster, COVID-19 respiratory cluster, Scabies, including crusted scabies",
+   "clue": "Delirium or functional decline may be prominent; inspect for crusting even if itch is minimal.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy",
+   "ddx": "Measles",
+   "clue": "Urgently check immunity after exposure and seek public health advice; live measles vaccine is contraindicated during pregnancy.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Occupation or activity involving shared food or water systems",
+   "ddx": "Foodborne bacterial gastroenteritis, Toxic chemical exposure or inhalational irritant event",
+   "clue": "Map meals, shifts and work areas; involve environmental health or workplace safety early.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Did illness start within hours after a shared meal?",
+    "answers": [
+     {
+      "answer": "Abrupt vomiting in several diners",
+      "pointsTo": "Foodborne bacterial gastroenteritis",
+      "why": "A short, shared incubation suggests a foodborne toxin or common source."
+     },
+     {
+      "answer": "Blurred vision, difficulty swallowing or descending weakness",
+      "pointsTo": "Botulism",
+      "why": "Cranial nerve symptoms after a shared food exposure require emergency action."
+     }
+    ]
+   },
+   {
+    "q": "Is illness spreading between people over several days?",
+    "answers": [
+     {
+      "answer": "Vomiting and watery diarrhoea",
+      "pointsTo": "Norovirus gastroenteritis",
+      "why": "Secondary cases and contaminated surfaces support person-to-person transmission."
+     },
+     {
+      "answer": "Cough, fever and sore throat",
+      "pointsTo": "Influenza or COVID-19",
+      "why": "Respiratory symptoms in linked cases warrant targeted testing and source control."
+     }
+    ]
+   },
+   {
+    "q": "What does the rash or itch look like?",
+    "answers": [
+     {
+      "answer": "Night-time itch and finger-web burrows",
+      "pointsTo": "Scabies",
+      "why": "Burrows and affected close contacts are characteristic."
+     },
+     {
+      "answer": "Fever, cough, coryza and conjunctivitis before rash",
+      "pointsTo": "Measles",
+      "why": "A compatible prodrome requires immediate isolation and public health contact."
+     },
+     {
+      "answer": "Itchy vesicles appearing in crops",
+      "pointsTo": "Varicella",
+      "why": "Lesions at different stages and exposure history support chickenpox."
+     }
+    ]
+   },
+   {
+    "q": "Are cases linked to a building or water system rather than direct contact?",
+    "answers": [
+     {
+      "answer": "Pneumonia after shared aerosolised water exposure",
+      "pointsTo": "Legionella infection",
+      "why": "A cooling tower or other aerosol-generating water system may be the source."
+     },
+     {
+      "answer": "Eye or airway irritation improves away from the site",
+      "pointsTo": "Toxic chemical exposure",
+      "why": "A location-linked pattern suggests an environmental exposure."
+     }
+    ]
+   },
+   {
+    "q": "Is cough prolonged or is diarrhoea persistent after shared water exposure?",
+    "answers": [
+     {
+      "answer": "Weeks of cough, weight loss or night sweats",
+      "pointsTo": "Tuberculosis",
+      "why": "Prolonged close contact and constitutional symptoms warrant urgent assessment."
+     },
+     {
+      "answer": "Prolonged diarrhoea after pool or untreated water exposure",
+      "pointsTo": "Cryptosporidiosis or giardiasis",
+      "why": "These protozoal infections can spread through contaminated water."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Facility line list and epidemic curve",
+    "why": "Record onset, symptoms, location, exposures, test results and outcomes securely.",
+    "positive": "Cases cluster by time, place or shared exposure.",
+    "changes": "Directs control measures, case finding and public health investigation."
+   },
+   {
+    "test": "Respiratory PCR, selected by syndrome",
+    "why": "Identify influenza, SARS-CoV-2 or pertussis in representative symptomatic cases.",
+    "positive": "Pathogen nucleic acid detected.",
+    "changes": "Guides treatment, precautions and contact management; negative results do not exclude every pathogen."
+   },
+   {
+    "test": "Stool PCR or culture, coordinated with the public health unit",
+    "why": "Investigate representative cases of gastroenteritis or suspected foodborne illness.",
+    "positive": "Norovirus, bacterial enteric pathogen or protozoan detected; culture may provide susceptibility results.",
+    "changes": "Guides source investigation, exclusion and pathogen-specific treatment where indicated."
+   },
+   {
+    "test": "Skin examination and, if needed, scraping",
+    "why": "Identify burrows, mites or lice in a suspected infestation.",
+    "positive": "Scabies mite, egg or faecal material on microscopy, or live lice on hair or clothing.",
+    "changes": "Supports targeted treatment and contact management; a negative scraping does not exclude scabies."
+   },
+   {
+    "test": "Measles PCR from throat or nasopharyngeal swab and urine",
+    "why": "Confirm a compatible febrile rash illness in consultation with public health.",
+    "positive": "Measles RNA detected.",
+    "changes": "Supports contact tracing and exposure management; do not delay notification or airborne precautions."
+   },
+   {
+    "test": "Blood cultures and meningococcal PCR",
+    "why": "Investigate suspected invasive meningococcal disease.",
+    "positive": "Neisseria meningitidis detected in blood or cerebrospinal fluid.",
+    "changes": "Confirms the diagnosis and informs public health contact management; do not delay antibiotics or transfer."
+   },
+   {
+    "test": "Legionella urinary antigen and respiratory specimen PCR",
+    "why": "Investigate pneumonia linked to a shared water system.",
+    "positive": "Legionella antigen or DNA detected.",
+    "changes": "Prompts targeted treatment and public health environmental investigation; urinary antigen does not detect all species or serogroups."
+   },
+   {
+    "test": "Sputum tuberculosis PCR and mycobacterial culture",
+    "why": "Investigate prolonged cough with tuberculosis exposure or constitutional symptoms.",
+    "positive": "Mycobacterium tuberculosis complex detected.",
+    "changes": "Urgent tuberculosis service involvement, airborne precautions and contact investigation."
+   },
+   {
+    "test": "Lesion swab for varicella-zoster virus PCR",
+    "why": "Confirm an uncertain vesicular rash in a facility.",
+    "positive": "Varicella-zoster virus DNA detected.",
+    "changes": "Directs isolation, contact assessment and post-exposure management."
+   },
+   {
+    "test": "Blood cultures or other normally sterile-site culture in suspected invasive group A streptococcal disease",
+    "why": "Investigate severe systemic illness or a compatible facility cluster.",
+    "positive": "Streptococcus pyogenes isolated from a sterile site.",
+    "changes": "Urgent hospital treatment and public health-led assessment of contacts."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Norovirus gastroenteritis",
+    "features": "Abrupt vomiting and watery diarrhoea, often followed by cases among close contacts.",
+    "discriminator": "Rapid spread through shared bathrooms or after a vomiting event.",
+    "tests": "Stool norovirus PCR in representative cases, coordinated with public health.",
+    "expected": "Norovirus RNA detected.",
+    "management": "Oral rehydration; soap-and-water hand hygiene and appropriate environmental disinfection. Antibiotics are not indicated.",
+    "disposition": "Notify the public health unit early; GP review within 24 hours if intake is poor, or ED for severe dehydration."
+   },
+   {
+    "tier": "common",
+    "condition": "Influenza respiratory cluster",
+    "features": "Abrupt fever, myalgia and cough affecting linked residents or staff.",
+    "discriminator": "Prominent systemic symptoms with an influenza-positive respiratory specimen.",
+    "tests": "Respiratory influenza PCR.",
+    "expected": "Influenza A or B RNA detected.",
+    "management": "For adults with suspected or confirmed influenza where indicated, oseltamivir 75 mg orally twice daily for 5 days; adjust for renal function. Use respiratory precautions.",
+    "disposition": "Contact the public health unit promptly for facility outbreak advice; review vulnerable patients within 24 hours and send severe breathlessness or hypoxia to ED."
+   },
+   {
+    "tier": "common",
+    "condition": "COVID-19 respiratory cluster",
+    "features": "Linked cases of sore throat, cough, fever or new respiratory symptoms.",
+    "discriminator": "SARS-CoV-2 detected in symptomatic linked cases.",
+    "tests": "SARS-CoV-2 PCR or antigen test according to local guidance.",
+    "expected": "SARS-CoV-2 RNA or antigen detected.",
+    "management": "Use respiratory precautions and ventilation. For eligible high-risk adults, consider nirmatrelvir/ritonavir 300/100 mg orally twice daily for 5 days after checking interactions and renal function.",
+    "disposition": "Contact the public health unit or facility infection prevention team promptly; review high-risk patients within 24 hours and send hypoxic or severely breathless patients to ED."
+   },
+   {
+    "tier": "common",
+    "condition": "Scabies, including crusted scabies",
+    "features": "Itch worse at night, burrows in finger webs or wrists and affected close contacts; crusted scabies may have extensive scale with little itch.",
+    "discriminator": "Burrows or mites, especially with a cluster of close contacts.",
+    "tests": "Clinical diagnosis; skin scraping for microscopy if confirmation is needed.",
+    "expected": "Mite, eggs or faecal material may be seen; negative microscopy does not exclude scabies.",
+    "management": "For classic scabies, permethrin 5% cream to the whole body as directed, wash off after 8–14 hours and repeat after 7 days; treat close contacts simultaneously. Crusted scabies requires specialist-directed combined treatment.",
+    "disposition": "GP review in 2–4 weeks; urgent infection prevention and public health advice for crusted scabies or a facility outbreak."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pediculosis",
+    "features": "Scalp or body itch with live lice in hair or clothing.",
+    "discriminator": "Live lice found by wet combing or inspection of clothing seams.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Live lice visible.",
+    "management": "Treat affected people with wet combing or a locally recommended topical preparation; check close contacts and treat those infested.",
+    "disposition": "GP review if live lice persist after correctly completed treatment; follow local school return guidance."
+   },
+   {
+    "tier": "common",
+    "condition": "Foodborne bacterial gastroenteritis",
+    "features": "Diarrhoea, abdominal cramps or vomiting among people sharing food or water; fever or blood may occur.",
+    "discriminator": "A common meal or water exposure, particularly with fever or bloody diarrhoea.",
+    "tests": "Stool bacterial PCR and culture where indicated, including susceptibility testing when appropriate.",
+    "expected": "An enteric bacterial pathogen or toxin-associated organism detected.",
+    "management": "Give oral rehydration; antibiotics depend on the organism and clinical indication. Avoid empiric antibiotics in suspected Shiga toxin-producing E. coli pending expert advice.",
+    "disposition": "Notify the public health unit promptly; arrange environmental health investigation. Review within 24 hours for bloody diarrhoea or poor intake; ED for sepsis or severe dehydration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Impetigo",
+    "features": "Superficial sores with honey-coloured crusts spreading through close contact.",
+    "discriminator": "Localised crusted lesions rather than a generalised febrile rash.",
+    "tests": "Clinical diagnosis – no routine investigations required; swab exudate if extensive, recurrent or outbreak-related.",
+    "expected": "Staphylococcus aureus or Streptococcus pyogenes may grow from a lesion swab.",
+    "management": "Clean and cover lesions; use topical or oral antibiotics according to extent and local guidance.",
+    "disposition": "GP review if spreading or not improving within 48 hours; follow local school or facility exclusion advice."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pertussis",
+    "features": "Prolonged paroxysmal cough, post-tussive vomiting or inspiratory whoop; infants may have apnoea.",
+    "discriminator": "Coughing paroxysms in a linked or under-immunised group.",
+    "tests": "Nasopharyngeal pertussis PCR, particularly early in illness.",
+    "expected": "Bordetella pertussis DNA detected.",
+    "management": "For a suitable adult, azithromycin 500 mg orally on day 1, then 250 mg daily on days 2–5; assess exposed high-risk contacts with public health.",
+    "disposition": "Notify public health promptly; urgent paediatric assessment for exposed or symptomatic young infants, and ED for apnoea or respiratory distress."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Measles",
+    "features": "Fever, cough, coryza and conjunctivitis followed by a spreading maculopapular rash.",
+    "discriminator": "Compatible prodrome and rash after exposure or in a person without documented immunity.",
+    "tests": "Measles PCR from throat or nasopharyngeal swab and urine; serology as advised.",
+    "expected": "Measles RNA detected.",
+    "management": "Immediately isolate using airborne precautions; arrange public health-directed contact tracing, vaccination or immunoglobulin where indicated.",
+    "disposition": "Telephone the public health unit immediately without waiting for results; arrange urgent assessment using a pathway that avoids exposing others."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Meningococcal disease",
+    "features": "Rapidly progressive fever, severe headache, meningism, altered consciousness or a non-blanching rash.",
+    "discriminator": "A rapidly evolving petechial or purpuric rash with systemic illness; rash may initially be absent.",
+    "tests": "Blood cultures and meningococcal PCR; cerebrospinal fluid testing if appropriate in hospital.",
+    "expected": "Neisseria meningitidis detected in blood or cerebrospinal fluid.",
+    "management": "Call 000; give empiric antibiotics promptly if feasible without delaying transfer. Public health directs contact chemoprophylaxis.",
+    "disposition": "Immediate ED transfer and immediate public health notification."
+   },
+   {
+    "tier": "rare",
+    "condition": "Foodborne botulism",
+    "features": "Cranial nerve palsies, dysphagia and descending weakness after a shared food exposure.",
+    "discriminator": "Multiple people with blurred or double vision and progressive symmetrical weakness.",
+    "tests": "Public health-coordinated botulinum toxin testing of serum, stool and implicated food.",
+    "expected": "Botulinum toxin detected or Clostridium botulinum identified.",
+    "management": "Urgent respiratory support and specialist-directed botulinum antitoxin; do not wait for test confirmation.",
+    "disposition": "Call 000 and notify public health immediately; hospital and intensive care assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Toxic chemical exposure or inhalational irritant event",
+    "features": "Eye or airway irritation, headache or nausea in people sharing a workplace or facility area.",
+    "discriminator": "Symptoms begin with a site-specific exposure and improve away from it.",
+    "tests": "Clinical diagnosis – no routine investigations required; exposure-specific environmental testing is directed by emergency and environmental health services.",
+    "expected": "A hazardous agent or exposure may be identified in the affected environment.",
+    "management": "Move people to fresh air without endangering rescuers; remove contaminated clothing and decontaminate as directed.",
+    "disposition": "Call 000 for significant exposure or respiratory symptoms; contact the Poisons Information Centre on 13 11 26 and involve workplace safety or environmental health."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Oseltamivir",
+    "dose": "75 mg for adults; adjust for renal impairment",
+    "route": "Oral",
+    "frequency": "Twice daily",
+    "duration": "5 days for influenza treatment",
+    "adverse": "Nausea, vomiting, headache",
+    "contraindications": "Hypersensitivity; renal impairment requires dose adjustment",
+    "monitoring": "Renal function when indicated, hydration and clinical response",
+    "source": "Therapeutic Guidelines; Australian influenza outbreak guidance"
+   },
+   {
+    "drug": "Nirmatrelvir/ritonavir",
+    "dose": "300 mg/100 mg for eligible adults; renal adjustment may be required",
+    "route": "Oral",
+    "frequency": "Twice daily",
+    "duration": "5 days",
+    "adverse": "Dysgeusia, diarrhoea",
+    "contraindications": "Important interacting medicines and significant renal or hepatic impairment require assessment against current product information",
+    "monitoring": "Complete medication interaction review, renal function and clinical response",
+    "source": "Australian product information; Therapeutic Guidelines"
+   },
+   {
+    "drug": "Permethrin",
+    "dose": "5% cream applied to the whole body as directed; wash off after 8–14 hours",
+    "route": "Topical",
+    "frequency": "One application, repeated after 7 days",
+    "duration": "Two applications for classic scabies",
+    "adverse": "Local irritation or transient increased itch",
+    "contraindications": "Hypersensitivity; check age-specific application instructions",
+    "monitoring": "Correct application and simultaneous treatment of close contacts; reassess in 2–4 weeks",
+    "source": "Therapeutic Guidelines; Australian product information"
+   },
+   {
+    "drug": "Azithromycin",
+    "dose": "Adults: 500 mg on day 1, then 250 mg daily",
+    "route": "Oral",
+    "frequency": "Once daily",
+    "duration": "5 days for pertussis",
+    "adverse": "Gastrointestinal upset, QT prolongation",
+    "contraindications": "Hypersensitivity; caution with QT prolongation or interacting medicines",
+    "monitoring": "Clinical response and medication interactions",
+    "source": "Therapeutic Guidelines; CDNA pertussis guidance"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathing difficulty, collapse, rapidly progressive weakness, apnoea or suspected meningococcal disease.",
+    "Send to ED for severe dehydration, shock, altered consciousness or rapidly worsening illness.",
+    "Immediately telephone public health for suspected measles, meningococcal disease, botulism or another high-consequence cluster."
+   ],
+   "amber": [
+    "Arrange same-day assessment for bloody diarrhoea, poor oral intake, reduced urine output or deterioration in a frail or immunocompromised person.",
+    "Contact public health promptly if new cases continue despite controls or the source is unclear.",
+    "Arrange urgent assessment of a symptomatic or exposed young infant in a pertussis cluster."
+   ],
+   "green": [
+    "Keep a secure line list and report new cases to the facility outbreak lead.",
+    "Follow pathogen-specific isolation, cleaning and return-to-work or school advice.",
+    "Review affected people if symptoms persist, treatment fails or new concerns arise."
+   ]
+  },
+  "pearls": [
+   "Contact the local public health unit early; notification requirements and outbreak thresholds vary by jurisdiction and setting.",
+   "Begin appropriate precautions before laboratory confirmation, while preserving access to essential care.",
+   "Do not attend a waiting room with suspected measles without calling ahead and arranging airborne precautions.",
+   "A single case of a high-consequence infection can require an outbreak-level response.",
+   "Coordinate specimen collection and food or water investigation with public health; do not discard potentially implicated food before seeking advice.",
+   "Crusted scabies, invasive group A streptococcal disease, varicella, tuberculosis, Legionella and protozoal waterborne illness remain important alternatives in the appropriate setting."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infants",
+    "ddx": "Pertussis",
+    "clue": "Apnoea may occur without a typical whoop; arrange urgent assessment."
+   },
+   {
+    "variant": "Children",
+    "ddx": "Norovirus gastroenteritis, Pediculosis",
+    "clue": "Childcare transmission and head-to-head contact are relevant; assess hydration and look for live lice."
+   },
+   {
+    "variant": "Older adults in residential care",
+    "ddx": "Influenza respiratory cluster, COVID-19 respiratory cluster, Scabies, including crusted scabies",
+    "clue": "Delirium or functional decline may be prominent; inspect for crusting even if itch is minimal."
+   },
+   {
+    "variant": "Pregnancy",
+    "ddx": "Measles",
+    "clue": "Urgently check immunity after exposure and seek public health advice; live measles vaccine is contraindicated during pregnancy."
+   },
+   {
+    "variant": "Occupation or activity involving shared food or water systems",
+    "ddx": "Foodborne bacterial gastroenteritis, Toxic chemical exposure or inhalational irritant event",
+    "clue": "Map meals, shifts and work areas; involve environmental health or workplace safety early."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did each person first become unwell, and are new cases still appearing?",
+    "why": "Builds an epidemic curve and identifies ongoing transmission."
+   },
+   {
+    "area": "Person and place",
+    "q": "How many residents, students, staff and visitors are affected, and which rooms, classes or shifts do they share?",
+    "why": "Defines the population and spatial clustering."
+   },
+   {
+    "area": "Gastrointestinal symptoms",
+    "q": "Is there vomiting, watery or bloody diarrhoea, abdominal pain or fever, and how long does illness last?",
+    "why": "Distinguishes gastrointestinal syndromes and identifies severe illness."
+   },
+   {
+    "area": "Respiratory symptoms",
+    "q": "Are people reporting fever, sore throat, cough, breathlessness, coughing paroxysms or post-tussive vomiting?",
+    "why": "Directs respiratory testing and identifies pertussis or severe disease."
+   },
+   {
+    "area": "Rash and skin",
+    "q": "Is there fever before the rash, non-blanching spots, vesicles, honey-coloured crusts, night-time itch or visible lice?",
+    "why": "Separates urgent rash illnesses from infestations and impetigo."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Has anyone developed severe headache, neck stiffness, confusion, double vision, difficulty swallowing or weakness?",
+    "why": "Identifies possible meningitis, sepsis or botulism."
+   },
+   {
+    "area": "Hydration and breathing",
+    "q": "Can affected people drink and pass urine normally, and has anyone become breathless or needed oxygen?",
+    "why": "Identifies people needing urgent clinical assessment."
+   },
+   {
+    "area": "Shared food and water",
+    "q": "What meals, drinks, untreated water or swimming facilities were shared, and were unaffected people also exposed?",
+    "why": "Helps identify a common source and comparison group."
+   },
+   {
+    "area": "Environmental exposure",
+    "q": "Were symptoms linked to a particular room, cleaning product, ventilation change or water aerosol, and do they improve away from the site?",
+    "why": "Identifies possible chemical or environmental exposure."
+   },
+   {
+    "area": "Transmission opportunities",
+    "q": "Were bathrooms, bedrooms, equipment or close-contact activities shared, and did cases follow contact with an earlier case?",
+    "why": "Identifies routes of person-to-person spread."
+   },
+   {
+    "area": "Vulnerability and immunity",
+    "q": "Are any affected or exposed people infants, pregnant, frail or immunocompromised, and what vaccination records are available?",
+    "why": "Prioritises assessment and post-exposure protection."
+   },
+   {
+    "area": "Recent introductions",
+    "q": "Were there recent admissions, transfers, visitors, staff changes, travel or known contact with an infectious person?",
+    "why": "May identify an introduction or relevant exposure."
+   },
+   {
+    "area": "Current response",
+    "q": "What tests, isolation, PPE, cleaning and exclusions are already in place, and has the public health unit been contacted?",
+    "why": "Avoids duplication and identifies urgent gaps in control."
+   },
+   {
+    "area": "Impact and capacity",
+    "q": "Have there been hospital transfers, deaths, staffing shortages or difficulty maintaining essential care?",
+    "why": "Determines severity and the need for urgent operational support."
+   }
+  ]
  }
 }

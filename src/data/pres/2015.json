@@ -364,6 +364,38 @@
   {
    "group": "Immunocompromised Hosts",
    "advice": "Low threshold for opportunistic protozoa (Cryptosporidium, Microsporidia, CMV). Immediate stool PCR and hospital referral if febrile."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assess urgently for dehydration, reduced urine output, lethargy and poor feeding; fever of 38°C or higher in an infant under 3 months requires urgent hospital assessment. Continue breastfeeding and give oral rehydration solution in small, frequent amounts while arranging care."
+  },
+  {
+   "group": "Children",
+   "advice": "Assess hydration and weight loss, and use oral rehydration solution in small, frequent amounts; avoid antidiarrhoeal medicines. Blood in the stool, bilious vomiting, severe abdominal pain or lethargy warrants urgent assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer confidential time without a parent or carer and assess capacity to consent, while explaining limits to confidentiality. Ask privately about recent travel, medicines, substance use and relevant sexual exposures when assessing possible causes."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Provide culturally safe care, offering involvement of an Aboriginal health worker or Aboriginal Community Controlled Health Service where available. Ask about access to safe water, oral rehydration and follow-up, and consider local infectious disease and outbreak advice."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter rather than family members for clinical discussions, and ask about travel, residence and food or water exposures without assuming the cause. Persistent diarrhoea may warrant testing for parasites such as Giardia, guided by exposure history."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Assess access to safe fluids, pathology, transport and timely review, and plan stool collection and follow-up accordingly. Arrange early escalation or retrieval for severe dehydration, shock or inability to maintain oral fluids."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and supported decision-making, seeking the person's consent and involving carers as they wish. Review laxatives and other medicines, and consider faecal impaction with overflow diarrhoea, particularly when the history is difficult to obtain."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Take an inclusive, non-judgemental sexual exposure history when relevant, without assuming practices from identity. Consider sexually transmitted enteric infections, including Shigella, and arrange appropriate testing and prevention advice."
   }
  ],
  "patientEducation": [
@@ -637,5 +669,505 @@
    "ask": "Are you taking slimming teas, magnesium supplements, senna, or excess sugar-free confectionery?",
    "why": "Osmotic and stimulant compounds (sorbitol, mannitol, anthraquinones) frequently cause surreptitious diarrhoea."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Microscopic colitis, Colorectal adenocarcinoma or villous adenoma, Acute mesenteric ischaemia",
+   "clue": "New persistent bowel change, bleeding or sudden severe pain warrants prompt assessment; assess hydration and kidney function early.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller",
+   "ddx": "Giardiasis or cryptosporidiosis, Acute infectious gastroenteritis",
+   "clue": "Ask about travel, untreated water and symptom duration; request parasite testing if persistent and not included in the local stool panel.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Men who have sex with men",
+   "ddx": "Acute infectious gastroenteritis",
+   "clue": "Ask sensitively about oral–anal and other relevant sexual exposures; consider Shigella testing and susceptibility-guided treatment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Acute infectious gastroenteritis, Giardiasis or cryptosporidiosis",
+   "clue": "Assess hydration promptly and check pregnancy-specific medicine safety before prescribing antiparasitic or symptomatic treatment.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "How long has the diarrhoea lasted?",
+    "answers": [
+     {
+      "answer": "Less than 14 days",
+      "pointsTo": "Acute infectious gastroenteritis",
+      "why": "An acute onset favours infection or a medication effect."
+     },
+     {
+      "answer": "More than 4 weeks",
+      "pointsTo": "Chronic diarrhoea investigation",
+      "why": "Consider inflammatory, malabsorptive, medication-related and functional causes."
+     }
+    ]
+   },
+   {
+    "q": "Is there visible blood or severe abdominal pain?",
+    "answers": [
+     {
+      "answer": "Blood with fever or tenesmus",
+      "pointsTo": "Bacterial enteritis or inflammatory bowel disease",
+      "why": "These features suggest inflammatory diarrhoea."
+     },
+     {
+      "answer": "Sudden severe pain, especially out of proportion to examination",
+      "pointsTo": "Acute mesenteric ischaemia",
+      "why": "Requires emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Have you recently taken antibiotics or been in hospital?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Clostridioides difficile colitis",
+      "why": "Recent antimicrobial or healthcare exposure increases risk."
+     }
+    ]
+   },
+   {
+    "q": "Do symptoms wake you from sleep, or are they accompanied by weight loss?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Organic bowel disease",
+      "why": "Inflammation, malignancy and malabsorption need consideration rather than assuming IBS."
+     }
+    ]
+   },
+   {
+    "q": "Did hard stools or constipation precede liquid leakage?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Faecal impaction with overflow",
+      "why": "Liquid stool can pass around impacted stool; examine the rectum when appropriate."
+     }
+    ]
+   },
+   {
+    "q": "Is there large-volume watery diarrhoea with flushing or wheeze?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Neuroendocrine tumour",
+      "why": "Persistent secretory diarrhoea with flushing suggests a neuroendocrine cause, although these tumours are rare."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Stool pathogen PCR or culture",
+    "why": "For bloody, severe or persistent diarrhoea, selected exposures, or public health indications; panel content varies by laboratory.",
+    "positive": "A relevant enteric pathogen is detected.",
+    "changes": "Guide organism-specific treatment and notification; detection does not always establish causation."
+   },
+   {
+    "test": "Stool C. difficile testing with toxin assessment according to laboratory algorithm",
+    "why": "For unexplained clinically significant diarrhoea, particularly after antibiotics or healthcare exposure.",
+    "positive": "Compatible diarrhoea with detection of toxigenic C. difficile and toxin supports active infection.",
+    "changes": "Treat active infection; PCR alone may reflect colonisation."
+   },
+   {
+    "test": "Stool Giardia and Cryptosporidium PCR or microscopy",
+    "why": "Persistent diarrhoea with travel, untreated water or other relevant exposure.",
+    "positive": "Giardia or Cryptosporidium detected.",
+    "changes": "Direct organism-specific management; request parasite testing if not included in the local panel."
+   },
+   {
+    "test": "FBE, electrolytes, urea and creatinine",
+    "why": "Assess anaemia, dehydration, electrolyte loss and kidney injury.",
+    "positive": "Anaemia, hypokalaemia or elevated creatinine.",
+    "changes": "Replace losses, reassess medicines and escalate care according to severity."
+   },
+   {
+    "test": "Coeliac serology: tissue transglutaminase IgA and total IgA",
+    "why": "Investigate unexplained chronic diarrhoea while the patient is eating gluten.",
+    "positive": "Elevated tissue transglutaminase IgA with sufficient total IgA.",
+    "changes": "Refer for diagnostic confirmation before starting a gluten-free diet; use IgG-based testing if IgA deficient."
+   },
+   {
+    "test": "Faecal calprotectin",
+    "why": "Help distinguish intestinal inflammation from a functional disorder in selected patients.",
+    "positive": "Elevated above the laboratory reference range.",
+    "changes": "Consider infection, medicines and IBD; interpret with the clinical picture. A result alone does not mandate urgent colonoscopy."
+   },
+   {
+    "test": "Colonoscopy with biopsies",
+    "why": "Investigate suspected colorectal malignancy, IBD or microscopic colitis.",
+    "positive": "A lesion, inflammatory changes, or diagnostic microscopic abnormalities on biopsy.",
+    "changes": "Direct cancer or gastroenterology management; take biopsies even if the mucosa appears normal when microscopic colitis is suspected."
+   },
+   {
+    "test": "CT mesenteric angiography",
+    "why": "Emergency investigation when acute mesenteric ischaemia is suspected.",
+    "positive": "Mesenteric arterial or venous occlusion or bowel findings of ischaemia.",
+    "changes": "Urgent surgical and vascular management; do not delay ED transfer to arrange outpatient imaging."
+   },
+   {
+    "test": "Digital rectal examination",
+    "why": "Assess suspected faecal impaction with overflow after consent.",
+    "positive": "Hard stool in the rectum.",
+    "changes": "Treat impaction rather than suppressing the apparent diarrhoea."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Acute infectious gastroenteritis",
+    "features": "Abrupt watery diarrhoea, vomiting or cramps; fever, blood and tenesmus suggest invasive bacterial enteritis.",
+    "discriminator": "Sick contacts or an outbreak suggest viral infection; poultry, travel or dysentery raise concern for bacterial infection.",
+    "tests": "Clinical diagnosis – no routine investigations required for mild, self-limited illness. Stool PCR or culture for bloody, severe or persistent illness.",
+    "expected": "When tested, a relevant virus or bacterium may be detected.",
+    "management": "Give oral rehydration solution. Selected severe bacterial infections may need antibiotics guided by organism and susceptibility; avoid empiric antibiotics when Shiga toxin-producing E. coli is suspected.",
+    "disposition": "GP review within 48–72 hours if not improving; ED for shock, peritonism or inability to maintain hydration."
+   },
+   {
+    "tier": "common",
+    "condition": "Irritable bowel syndrome – diarrhoea subtype",
+    "features": "Recurrent abdominal pain associated with defecation or a change in stool frequency or form.",
+    "discriminator": "Pain-linked bowel changes without bleeding, weight loss or nocturnal diarrhoea support a functional disorder.",
+    "tests": "Clinical diagnosis supported by targeted FBE, coeliac serology and faecal calprotectin when appropriate.",
+    "expected": "No anaemia, coeliac serology negative and calprotectin within the laboratory reference range.",
+    "management": "Explain the diagnosis; consider dietitian-guided low-FODMAP trial and loperamide 4 mg orally initially, then 2 mg after each loose stool when appropriate.",
+    "disposition": "GP review in 2–4 weeks; investigate or refer if alarm features develop."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Medication-induced diarrhoea",
+    "features": "Loose stools begin or worsen after starting or increasing metformin, magnesium, antibiotics or another implicated medicine.",
+    "discriminator": "A temporal relationship and improvement after a safe supervised withdrawal or dose reduction.",
+    "tests": "Clinical diagnosis – no routine investigations required if the relationship is clear and there are no alarm features.",
+    "expected": "Symptoms improve after the suspected medicine is adjusted.",
+    "management": "Review prescription, over-the-counter and complementary medicines; reduce, replace or stop the suspected agent when clinically safe.",
+    "disposition": "GP review within 1–2 weeks; reassess sooner if dehydration or worsening."
+   },
+   {
+    "tier": "common",
+    "condition": "Food intolerance",
+    "features": "Bloating, gas and loose stool after lactose or excess fructose or sorbitol.",
+    "discriminator": "Reproducible symptoms after the particular food and improvement with a short targeted exclusion and re-challenge.",
+    "tests": "Clinical diagnosis – no routine investigations required when the history is typical and there are no alarm features.",
+    "expected": "Symptoms recur on reintroduction of the implicated food.",
+    "management": "Limit the identified trigger without unnecessary broad dietary restriction; involve a dietitian if needed.",
+    "disposition": "GP review in 2–4 weeks; investigate if symptoms persist or alarm features appear."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Giardiasis or cryptosporidiosis",
+    "features": "Persistent watery diarrhoea after untreated water, travel or relevant contact; giardiasis may cause greasy, foul-smelling stool and bloating.",
+    "discriminator": "Prolonged symptoms after a water exposure raise suspicion of protozoal infection.",
+    "tests": "Stool parasite PCR or microscopy for Giardia and Cryptosporidium.",
+    "expected": "Giardia or Cryptosporidium detected.",
+    "management": "Rehydrate. For confirmed giardiasis, tinidazole 2 g orally as a single dose is an adult option; cryptosporidiosis generally requires supportive care and assessment of immune status.",
+    "disposition": "GP review within 1 week; seek infectious diseases advice for severe, persistent or immunocompromised cases."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Clostridioides difficile colitis",
+    "features": "New frequent watery stools, abdominal pain and sometimes fever after antibiotics or healthcare exposure.",
+    "discriminator": "Recent antibiotic exposure with compatible diarrhoea; severe pain, distension or systemic toxicity suggests complicated disease.",
+    "tests": "Stool testing for toxigenic C. difficile and toxin according to the local algorithm; FBE and creatinine to assess severity.",
+    "expected": "Toxin detected with compatible symptoms; leukocytosis or elevated creatinine may indicate severe disease.",
+    "management": "Stop the precipitating antibiotic if safe; vancomycin 125 mg orally every 6 hours for 10 days for an initial episode. Avoid loperamide.",
+    "disposition": "Same-day assessment if suspected; ED for systemic toxicity, ileus, marked distension or severe dehydration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Coeliac disease",
+    "features": "Chronic diarrhoea, bloating, fatigue and iron or folate deficiency.",
+    "discriminator": "Unexplained iron deficiency or a family history makes coeliac disease more likely; symptoms alone are not diagnostic.",
+    "tests": "Tissue transglutaminase IgA and total IgA while eating gluten; specialist-directed duodenal biopsy.",
+    "expected": "Positive coeliac serology and compatible duodenal villous atrophy.",
+    "management": "Continue gluten until diagnostic testing is complete; after confirmation, start a strict gluten-free diet with dietitian support.",
+    "disposition": "Refer to gastroenterology for confirmation; GP review when results return."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Inflammatory bowel disease",
+    "features": "Persistent diarrhoea with blood or mucus, urgency, nocturnal symptoms, weight loss or perianal fistulae.",
+    "discriminator": "Bloody urgency suggests ulcerative colitis; perianal fistulae and ileal symptoms suggest Crohn disease.",
+    "tests": "FBE, CRP, faecal calprotectin, stool pathogen testing and colonoscopy with biopsies.",
+    "expected": "Raised calprotectin and characteristic intestinal inflammation on endoscopy and histology.",
+    "management": "Assess hydration and exclude infection; arrange specialist-directed anti-inflammatory treatment. Avoid loperamide in severe colitis.",
+    "disposition": "Urgent gastroenterology referral for bloody or systemic symptoms; ED for severe pain, toxicity or dehydration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Bile acid diarrhoea",
+    "features": "Chronic watery urgency, particularly after ileal disease or resection or cholecystectomy.",
+    "discriminator": "Watery diarrhoea following ileal resection is a strong clue.",
+    "tests": "Specialist-directed testing for bile acid malabsorption where available, or a carefully monitored therapeutic trial.",
+    "expected": "Evidence of bile acid malabsorption or improvement with a bile acid binder.",
+    "management": "Consider cholestyramine 4 g orally once daily, titrating to response; separate other oral medicines because absorption can be reduced.",
+    "disposition": "GP review in 2–4 weeks; gastroenterology referral if persistent or diagnosis uncertain."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Colorectal adenocarcinoma or villous adenoma",
+    "features": "Persistent change in bowel habit, rectal bleeding, iron-deficiency anaemia or weight loss; a large villous lesion can cause watery diarrhoea.",
+    "discriminator": "New persistent bowel change with bleeding or iron deficiency warrants diagnostic investigation.",
+    "tests": "FBE and diagnostic colonoscopy with biopsy.",
+    "expected": "Anaemia may be present; colonoscopy identifies a lesion with characteristic histology.",
+    "management": "Arrange diagnostic assessment; treatment depends on histology and stage.",
+    "disposition": "Urgent gastroenterology or colorectal referral; ED for obstruction, major bleeding or instability."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Microscopic colitis",
+    "features": "Chronic non-bloody watery diarrhoea, often with urgency or nocturnal episodes.",
+    "discriminator": "Commonly presents in older adults; the colon can appear normal at colonoscopy.",
+    "tests": "Colonoscopy with colonic biopsies.",
+    "expected": "Lymphocytic or collagenous colitis on histology despite potentially normal mucosa.",
+    "management": "Review potentially associated medicines; specialist-directed budesonide can be used for active disease.",
+    "disposition": "Gastroenterology referral; GP review while awaiting investigation."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hyperthyroidism",
+    "features": "Frequent loose stools with weight loss, heat intolerance, tremor and palpitations.",
+    "discriminator": "Tachycardia and tremor alongside diarrhoea suggest thyroid hormone excess.",
+    "tests": "TSH and free T4, with free T3 when indicated.",
+    "expected": "Suppressed TSH with elevated free T4 or free T3 in overt hyperthyroidism.",
+    "management": "Assess cardiac status and arrange cause-specific treatment; consider a beta blocker for troublesome adrenergic symptoms if appropriate.",
+    "disposition": "Prompt GP review and endocrinology referral; ED for suspected thyroid storm or unstable arrhythmia."
+   },
+   {
+    "tier": "rare",
+    "condition": "Exocrine pancreatic insufficiency",
+    "features": "Bulky, greasy, difficult-to-flush stools and weight loss, particularly with chronic pancreatitis.",
+    "discriminator": "Steatorrhoea in a patient with pancreatic disease suggests impaired fat digestion.",
+    "tests": "Faecal elastase on a formed or semi-formed sample and nutritional assessment.",
+    "expected": "Low faecal elastase; watery stool can produce a falsely low result.",
+    "management": "Pancreatic enzyme replacement with meals and dietitian support; assess nutritional deficiencies.",
+    "disposition": "Gastroenterology referral and GP review of nutrition and weight."
+   },
+   {
+    "tier": "rare",
+    "condition": "Neuroendocrine tumour",
+    "features": "Persistent secretory watery diarrhoea; carcinoid syndrome may also cause episodic flushing and wheeze.",
+    "discriminator": "Large-volume diarrhoea persisting during fasting, or diarrhoea with flushing, prompts consideration of this rare cause.",
+    "tests": "Specialist-directed biochemical testing and imaging; urinary 5-hydroxyindoleacetic acid when carcinoid syndrome is suspected.",
+    "expected": "Elevated 5-hydroxyindoleacetic acid in an appropriate carcinoid syndrome presentation.",
+    "management": "Correct fluid and electrolyte losses; arrange tumour-specific specialist treatment.",
+    "disposition": "Refer to gastroenterology or endocrinology; ED if severe dehydration or electrolyte disturbance."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute mesenteric ischaemia",
+    "features": "Sudden severe abdominal pain, sometimes followed by diarrhoea or blood, in a patient with vascular disease or atrial fibrillation.",
+    "discriminator": "Pain out of proportion to early abdominal findings is a key clue; later peritonism indicates advanced disease.",
+    "tests": "Emergency CT mesenteric angiography and blood tests including lactate.",
+    "expected": "Mesenteric vessel occlusion or bowel ischaemic changes on imaging; lactate may be elevated but can initially be normal.",
+    "management": "Immediate resuscitation and urgent surgical and vascular assessment; do not delay transfer for outpatient tests.",
+    "disposition": "Call 000 for emergency transfer to ED."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "oral rehydration salts",
+    "dose": "200–400 mL of prepared solution after each loose stool, adjusted to losses and tolerance",
+    "route": "oral",
+    "frequency": "After each loose stool",
+    "duration": "While diarrhoea and fluid losses continue",
+    "adverse": "Nausea or vomiting if taken too rapidly; incorrect dilution can cause electrolyte disturbance.",
+    "contraindications": "Shock or inability to tolerate oral fluids requires urgent hospital care rather than oral treatment alone.",
+    "monitoring": "Urine output, thirst, dizziness and clinical hydration; electrolytes when indicated.",
+    "source": "Therapeutic Guidelines: Gastrointestinal"
+   },
+   {
+    "drug": "loperamide",
+    "dose": "4 mg initially, then 2 mg after each loose stool; maximum 12 mg daily for over-the-counter use",
+    "route": "oral",
+    "frequency": "As needed",
+    "duration": "Short term; review if not improving within 48 hours",
+    "adverse": "Constipation, cramps; excessive doses can cause serious arrhythmias.",
+    "contraindications": "Bloody diarrhoea, fever with suspected invasive infection, C. difficile colitis, severe colitis or ileus.",
+    "monitoring": "Stool frequency, abdominal distension and constipation.",
+    "source": "Australian Medicines Handbook: loperamide"
+   },
+   {
+    "drug": "vancomycin",
+    "dose": "125 mg",
+    "route": "oral",
+    "frequency": "Every 6 hours",
+    "duration": "10 days",
+    "adverse": "Nausea and abdominal discomfort.",
+    "contraindications": "Vancomycin hypersensitivity.",
+    "monitoring": "Stool frequency, clinical severity, FBE and renal function when indicated.",
+    "source": "Therapeutic Guidelines: Gastrointestinal"
+   },
+   {
+    "drug": "tinidazole",
+    "dose": "2 g",
+    "route": "oral",
+    "frequency": "Single dose",
+    "duration": "One dose for giardiasis",
+    "adverse": "Nausea, metallic taste and dizziness.",
+    "contraindications": "Nitroimidazole hypersensitivity; seek specific advice in pregnancy.",
+    "monitoring": "Clinical resolution and tolerance; reassess persistent symptoms.",
+    "source": "Australian Medicines Handbook: tinidazole"
+   },
+   {
+    "drug": "cholestyramine",
+    "dose": "4 g initially",
+    "route": "oral",
+    "frequency": "Once daily, titrated to response",
+    "duration": "Review response and ongoing need",
+    "adverse": "Constipation, bloating and reduced absorption of other medicines.",
+    "contraindications": "Complete biliary obstruction or intestinal obstruction.",
+    "monitoring": "Stool response, constipation and timing of other medicines; nutritional status with prolonged use.",
+    "source": "Therapeutic Guidelines: Gastrointestinal"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, shock, confusion, severe constant abdominal pain or a rigid abdomen.",
+    "Attend ED urgently for heavy rectal bleeding or black tarry stool, inability to retain fluids, very little or no urine, or marked abdominal distension.",
+    "Seek emergency assessment for sudden severe pain, particularly with atrial fibrillation or vascular disease."
+   ],
+   "amber": [
+    "Arrange same-day assessment for bloody diarrhoea, fever with worsening symptoms, significant dizziness, or diarrhoea after recent antibiotics.",
+    "Seek prompt assessment for persistent nocturnal diarrhoea, unexplained weight loss or symptoms in an immunocompromised patient.",
+    "Review within 48–72 hours if acute diarrhoea is not improving, or earlier if fluid intake or urine output falls."
+   ],
+   "green": [
+    "Sip correctly prepared oral rehydration solution, continue tolerated food and monitor urine output.",
+    "Wash hands with soap and water; follow local public health advice on exclusion from work, food handling or care settings.",
+    "Arrange planned review of test results and persistent symptoms."
+   ]
+  },
+  "pearls": [
+   "Most uncomplicated acute diarrhoea does not need routine stool testing or antibiotics.",
+   "A positive C. difficile PCR alone can indicate colonisation; interpret toxin testing and symptoms together.",
+   "Calprotectin is not specific for IBD, and a single numerical threshold does not by itself determine referral urgency.",
+   "Normal rectal examination or absence of alarm features does not exclude colorectal cancer.",
+   "Continue eating gluten until coeliac testing is complete.",
+   "Consider faecal impaction when watery leakage follows constipation; examine the rectum when appropriate.",
+   "Check local laboratory panel content and jurisdictional notification requirements for enteric pathogens."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Microscopic colitis, Colorectal adenocarcinoma or villous adenoma, Acute mesenteric ischaemia",
+    "clue": "New persistent bowel change, bleeding or sudden severe pain warrants prompt assessment; assess hydration and kidney function early."
+   },
+   {
+    "variant": "Returned traveller",
+    "ddx": "Giardiasis or cryptosporidiosis, Acute infectious gastroenteritis",
+    "clue": "Ask about travel, untreated water and symptom duration; request parasite testing if persistent and not included in the local stool panel."
+   },
+   {
+    "variant": "Men who have sex with men",
+    "ddx": "Acute infectious gastroenteritis",
+    "clue": "Ask sensitively about oral–anal and other relevant sexual exposures; consider Shigella testing and susceptibility-guided treatment."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Acute infectious gastroenteritis, Giardiasis or cryptosporidiosis",
+    "clue": "Assess hydration promptly and check pregnancy-specific medicine safety before prescribing antiparasitic or symptomatic treatment."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the diarrhoea start, was onset sudden, and has it been continuous or intermittent?",
+    "why": "Distinguishes acute infection from persistent or chronic causes."
+   },
+   {
+    "area": "Frequency and volume",
+    "q": "How many loose stools occur in 24 hours, and are they small frequent motions or large-volume output?",
+    "why": "Estimates losses and helps characterise the pattern."
+   },
+   {
+    "area": "Stool appearance",
+    "q": "Is the stool watery, bloody, black and tarry, mucous-filled, or greasy and difficult to flush?",
+    "why": "Identifies bleeding, inflammation or fat malabsorption."
+   },
+   {
+    "area": "Night and fasting",
+    "q": "Does diarrhoea wake you at night, and does it continue when you have not eaten?",
+    "why": "Nocturnal or fasting symptoms suggest an organic or secretory process."
+   },
+   {
+    "area": "Pain and urgency",
+    "q": "Where is the pain, how severe and sudden is it, and do you have urgency or a feeling of incomplete emptying?",
+    "why": "Severe sudden pain, tenesmus and pain linked to defecation point to different causes."
+   },
+   {
+    "area": "Hydration",
+    "q": "Can you keep fluids down? How often are you urinating, and do you feel dizzy on standing?",
+    "why": "Identifies fluid depletion and need for urgent care."
+   },
+   {
+    "area": "Systemic and inflammatory features",
+    "q": "Have you had fever, weight loss, mouth ulcers, joint pain, eye redness or a new rash?",
+    "why": "Looks for infection, IBD and systemic disease."
+   },
+   {
+    "area": "Food and water",
+    "q": "Have you eaten undercooked poultry or seafood, unpasteurised foods, or drunk untreated water?",
+    "why": "Identifies bacterial and protozoal exposures."
+   },
+   {
+    "area": "Contacts and travel",
+    "q": "Have household contacts been unwell, has there been an outbreak, or have you travelled recently?",
+    "why": "Supports an infectious source and guides stool testing."
+   },
+   {
+    "area": "Medicines",
+    "q": "Have you started or changed antibiotics, metformin, magnesium, laxatives, acid suppressants or supplements, including in the past three months?",
+    "why": "Identifies medicine-induced diarrhoea and C. difficile risk."
+   },
+   {
+    "area": "Dietary triggers",
+    "q": "Do dairy foods, fruit, sugar-free sweets, alcohol or particular meals reliably trigger symptoms?",
+    "why": "Identifies specific osmotic or dietary triggers."
+   },
+   {
+    "area": "Past disease and surgery",
+    "q": "Have you had bowel inflammation, coeliac disease, pancreatitis, gallbladder removal or bowel surgery?",
+    "why": "Identifies malabsorption, bile acid diarrhoea and recurrent inflammatory disease."
+   },
+   {
+    "area": "Constipation and leakage",
+    "q": "Did hard stools, straining or constipation come before watery leakage or soiling?",
+    "why": "Raises suspicion of faecal impaction with overflow."
+   },
+   {
+    "area": "Sexual and occupational exposure",
+    "q": "Where relevant, have you had oral–anal sexual contact, or do you handle food or work in healthcare or childcare?",
+    "why": "Guides enteric infection testing and public health advice."
+   },
+   {
+    "area": "Impact and vulnerability",
+    "q": "Is diarrhoea affecting sleep, work or eating, and do you have immune suppression or difficulty accessing fluids or follow-up?",
+    "why": "Assesses impact, risk of complications and a safe care plan."
+   },
+   {
+    "area": "Thyroid and endocrine clues",
+    "q": "Have you noticed palpitations, heat intolerance, tremor or episodes of flushing and wheeze?",
+    "why": "Looks for thyroid disease or a rare neuroendocrine cause."
+   }
+  ]
+ }
 }

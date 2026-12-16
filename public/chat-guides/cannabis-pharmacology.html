@@ -1,0 +1,687 @@
+<style>
+.cz{--n:#1e2a44;--g:#1f6b4a;--r:#a24a24;--m:#e7f4ee;--s:#f4f6fa;line-height:1.6;color:#1f2533}
+.cz h2,.cz h3{scroll-margin-top:80px}
+.cz-hero{background:linear-gradient(135deg,#1e2a44,#1f6b4a);color:#fff;border-radius:14px;padding:28px 24px;margin:0 0 20px}
+.cz-kicker{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.cz-title{font-size:1.9rem;font-weight:800;line-height:1.2;margin:.3rem 0}
+.cz-sub{font-size:1.1rem;opacity:.95}.cz-meta{font-size:.85rem;opacity:.75;margin-top:.5rem}
+.cz-toc{background:var(--s);border:1px solid #dfe4ee;border-radius:12px;padding:14px 18px;margin:0 0 24px}
+.cz-toc-h{font-weight:700;color:var(--n);margin-bottom:6px}
+.cz-toc ol{columns:2;column-gap:28px;margin:0;padding-left:1.3rem;font-size:.92rem}
+.cz-toc a{color:var(--g);text-decoration:none}.cz-toc a:hover{text-decoration:underline}
+.cz-sec{margin:0 0 30px}
+.cz-sec>h2{display:flex;align-items:center;gap:10px;font-size:1.35rem;color:var(--n);border-bottom:3px solid var(--g);padding-bottom:6px;margin:28px 0 14px}
+.cz-num{background:var(--g);color:#fff;border-radius:999px;min-width:2rem;height:2rem;display:inline-flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.cz h3{color:var(--r);font-size:1.12rem;margin:18px 0 8px}
+.cz-card{border:1px solid #dfe4ee;border-left:6px solid var(--g);border-radius:12px;padding:6px 18px 12px;margin:18px 0;background:#fff;overflow:hidden}
+.cz-card h3{display:flex;flex-direction:column;color:var(--n);font-size:1.25rem}
+.cz-ind{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--g);font-weight:700}
+.cz-lab{color:var(--g)}
+.cz-key{background:var(--m);border-radius:8px;padding:2px 12px;margin:8px 0}
+.cz-key p{margin:6px 0}.cz-key strong{color:var(--g)}
+.cz-tw{overflow-x:auto;margin:12px 0}
+.cz table{border-collapse:collapse;width:100%;font-size:.92rem}
+.cz th{background:var(--n);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+.cz td{border-bottom:1px solid #e3e7ef;padding:7px 10px;vertical-align:top}
+.cz tr:nth-child(even) td{background:var(--s)}
+.ev{display:inline-block;border-radius:999px;padding:1px 9px;font-size:.78rem;font-weight:700;margin-right:6px}
+.ev-hi{background:#1f6b4a;color:#fff}.ev-mid{background:#cfe9db;color:#14523a}.ev-low{background:#f6e0d4;color:#8a3b1c}.ev-no{background:#e6e8ee;color:#4a5263}
+.cz-box{border-radius:10px;padding:12px 16px;margin:14px 0}
+.cz-warn{background:#fbece6;border-left:5px solid var(--r)}.cz-warn h3{margin-top:0}
+.cz-safe{background:var(--m);border-left:5px solid var(--g)}
+.cz-formula{background:var(--n);color:#fff;text-align:center;font-size:1.15rem;font-weight:700;border-radius:10px;padding:12px;margin:12px 0}
+.cz-cascade{list-style:none;counter-reset:c;padding:0;margin:12px 0}
+.cz-cascade li{counter-increment:c;position:relative;background:#fff;border:1px solid #dfe4ee;border-left:5px solid var(--g);border-radius:10px;padding:10px 14px 10px 50px;margin:0 0 26px}
+.cz-cascade li::before{content:counter(c);position:absolute;left:12px;top:9px;background:var(--g);color:#fff;border-radius:999px;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem}
+.cz-cascade li:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-25px;color:var(--g);font-size:1.2rem;font-weight:700}
+.cz-check{list-style:none;padding:0;columns:2;column-gap:24px}
+.cz-check li{break-inside:avoid;padding:5px 0;border-bottom:1px dashed #dfe4ee}
+.cz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.cz-fig{margin:0;text-align:center}.cz-fig img{width:100%;height:150px;object-fit:contain;background:#fff;border:1px solid #e3e7ef;border-radius:10px}
+.cz-fig figcaption{font-size:.8rem;color:#4a5263;margin-top:4px}
+.cz-mol{float:right;width:170px;margin:0 0 10px 16px}.cz-mol img{height:110px}
+.cz-side{float:right;width:190px;margin:0 0 10px 16px}
+@media (max-width:640px){.cz-toc ol,.cz-check{columns:1}.cz-grid{grid-template-columns:repeat(2,1fr)}.cz-mol,.cz-side{float:none;width:auto;margin:10px auto;max-width:240px}.cz-title{font-size:1.5rem}}
+@media print{.cz-hero{background:#1e2a44}.cz-card{break-inside:avoid}}
+</style>
+<style>
+.cz-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.cz-flow span:not(.cz-arr){background:#e7f4ee;border:1px solid #1f6b4a;border-radius:10px;padding:8px 12px;font-size:.9rem;color:#14523a;font-weight:600}
+.cz-arr{color:#a24a24;font-weight:800;font-size:1.2rem}
+.cz-sub3{color:#a24a24 !important}
+.cz-one{max-width:420px;margin:12px auto}.cz-one img{height:auto !important;max-height:340px}
+.cz-part{background:#1e2a44;color:#fff;font-weight:800;font-size:1.25rem;border-radius:12px;padding:14px 18px;margin:36px 0 8px}
+.cz h4{color:#1f6b4a;margin:12px 0 4px}
+</style>
+<div class="cz"><header class="cz-hero"><div class="cz-kicker">Cannabis Medicine</div><div class="cz-title">Medicinal cannabis and cannabinoid pharmacology</div><div class="cz-sub">A comprehensive clinical guide for general practitioners</div></header><nav class="cz-toc"><div class="cz-toc-h">Contents</div><ol><li><a href="#s1">The endocannabinoid system (ECS)</a></li><li><a href="#s2">Cannabinoid receptors</a></li><li><a href="#s3">How cannabis works at the synapse</a></li><li><a href="#s4">THC versus CBD receptor interactions</a></li><li><a href="#s5">Comparison of individual cannabinoids</a></li><li><a href="#s6">Common indications and selection of cannabinoids</a></li><li><a href="#s7">THC versus CBD: benefits and disadvantages</a></li><li><a href="#s8">Forms of medicinal cannabis</a></li><li><a href="#s9">Australian medicinal cannabis products and companies</a></li><li><a href="#s10">TGA medicinal cannabis categories</a></li><li><a href="#s11">Terpenes and their proposed effects</a></li><li><a href="#s12">Contraindications and precautions</a></li><li><a href="#s13">Adverse effects of cannabis, system by system</a></li><li><a href="#s14">Cannabinoid hyperemesis syndrome (CHS)</a></li><li><a href="#s15">Important drug–drug interactions</a></li><li><a href="#s16">Cannabis dependence and withdrawal</a></li><li><a href="#s17">Cannabis overdose and mortality</a></li><li><a href="#s18">Management of acute cannabis intoxication in general practice</a></li><li><a href="#s19">Clinical prescribing framework for Australian GPs</a></li><li><a href="#s20">Australian regulatory and driving considerations</a></li><li><a href="#s21">GP consultation checklist</a></li><li><a href="#s22">Recommended clinical references</a></li></ol><div class="cz-toc-h" style="margin-top:10px">Part B · Stereoselective and allosteric receptor interactions</div><ol><li><a href="#r1">Stereoselective interactions (stereospecific binding)</a></li><li><a href="#r2">Orthosteric versus allosteric binding</a></li><li><a href="#r3">Types of receptor activation and modulation</a></li><li><a href="#r4">Positive allosteric modulation (PAM)</a></li><li><a href="#r5">Negative allosteric modulation (NAM)</a></li><li><a href="#r6">Reverse modulation — inverse agonism</a></li><li><a href="#r7">Interactive receptor pharmacology model</a></li><li><a href="#r8">Receptor affinity, potency and efficacy</a></li><li><a href="#r9">G-protein coupling and biased signalling</a></li><li><a href="#r10">Summary of CBD interactions with different receptors</a></li><li><a href="#r11">Simple analogy for remembering receptor interactions</a></li><li><a href="#r12">Key clinical implications for medicinal cannabis</a></li></ol></nav><section aria-label="December 2026 clinical evidence update" style="border:1px solid #a4b9c2;border-left:4px solid #b56841;border-radius:8px;padding:1rem;margin:1rem 0"><h2>Clinical evidence and safety update — December 2026</h2><p>The <a href="https://www.safetyandquality.gov.au/resources/medicinal-cannabis-safety-and-quality-report">Australian Commission on Safety and Quality in Health Care 2026 report</a>, based on evidence available to September 2025, did not identify high-quality evidence of clinical benefit across several frequently requested indications, including chronic non-cancer pain, insomnia and PTSD. Selected purified CBD treatment for childhood epilepsy has favourable evidence; product-specific approved indications remain separate from the strength of comparative evidence. Use established therapies first; research regimens and consensus proposals are not validated general dosing protocols.</p><p>The <a href="https://www.tga.gov.au/resources/prescription-medicines-under-evaluation/epidyolex-jazz-pharmaceuticals-anz-pty-ltd">TGA listing for an Epidyolex indication extension in tuberous sclerosis complex</a> describes a proposed indication under evaluation, not proof of approval. Verify current product information. Check <a href="https://www.tga.gov.au/resources/health-professional-information-and-resources/access-unapproved-therapeutic-good-health-practitioners">TGA access requirements</a> for unapproved products and <a href="https://transport.vic.gov.au/road-and-active-transport/road-rules-and-safety/alcohol-drugs-and-driving/medicinal-cannabis-and-driving">Victorian driving law</a>; the magistrate's discretion about licence cancellation since 1 March 2025 does not remove the offence or create a blanket exemption.</p><p>Do not infer a suitable product or dose from age, weight, a plant name, a cannabinoid ratio or a symptom alone. Document clinical evidence, benefit–harm assessment, informed consent, measurable function, adverse effects and review/cessation criteria. <a href="/guide/cannabis-medicine">Core clinical safety overview</a>.</p></section><section class="cz-sec">
+<p>Medicinal cannabis encompasses pharmaceutical preparations containing naturally occurring, purified or synthetic cannabinoids. These substances interact with the body's endocannabinoid system, influencing pain perception, appetite, memory, mood, sleep, muscle tone, gastrointestinal function and immune signalling.</p>
+<p>The two principal medicinal cannabinoids are:</p>
+<ul>
+<li><strong>THC – Delta-9-tetrahydrocannabinol:</strong> intoxicating, analgesic, antiemetic and appetite-stimulating properties.</li>
+<li><strong>CBD – Cannabidiol:</strong> non-intoxicating, anticonvulsant and potentially anxiolytic and anti-inflammatory properties.</li>
+</ul>
+<p>Other cannabinoids, including CBG, CBN, CBC and THCV, are being investigated, but their clinical applications remain largely unproven.</p>
+<p>Medicinal cannabis is generally not a first-line treatment. Its potential benefits must be weighed against cognitive impairment, psychiatric complications, cardiovascular risks, dependence and drug interactions.</p>
+<div class="cz-grid"><figure class="cz-fig"><img src="/__l5e/assets-v1/1e37c7b2-bcdc-4187-9921-4fa8375389f4/cannabis-pharmacology-p002-001.jpg" alt="" loading="lazy"/></figure><figure class="cz-fig"><img src="/__l5e/assets-v1/e199392d-8311-4876-aaa5-a154780d6427/cannabis-pharmacology-p002-002.jpg" alt="" loading="lazy"/></figure><figure class="cz-fig"><img src="/__l5e/assets-v1/4823e729-ffd0-4c28-8e7e-ba0ff043a015/cannabis-pharmacology-p002-003.jpg" alt="" loading="lazy"/></figure></div>
+</section><section class="cz-sec" id="s1"><h2><span class="cz-num">1</span>The endocannabinoid system (ECS)</h2>
+<ul>
+<li>Brain (CB1)</li>
+<li>Lungs (CB1)</li>
+<li>Vascular System (CB1)</li>
+<li>Liver (CB1 &amp; CB2)</li>
+<li>Colon (CB2)</li>
+<li>Immune System (CB2)</li>
+<li>Spleen (CB2)</li>
+<li>Muscles (CB1)</li>
+<li>Pancreas (CB1 &amp; CB2)</li>
+<li>Reproductive Organs (CB1)</li>
+<li>Bones (CB2)</li>
+</ul>
+<ol>
+<li>Neurotransmitter release activates the postsynaptic cell.</li>
+<li>Postsynaptic activation activates DLGa and PLD to synthesize 2-AG and anandamide from their precursors DAG and NAPE, respectively.</li>
+<li>2-AG and anandamide diffuse through the cell membrane and across the synaptic cleft to activate CB1 receptors.</li>
+<li>CB1 activation inhibits presynaptic neurotransmitter release, Ca<sup>2+</sup> influx and cAMP production and promotes K<sup>+</sup> efflux.</li>
+</ol>
+<p>The ECS consists of three principal components.</p>
+<div class="cz-tw"><table>
+<thead>
+<tr><th>Component</th><th>Examples</th><th>Function</th></tr>
+</thead>
+<tbody>
+<tr><td>Endocannabinoids</td><td>Anandamide (AEA), 2-AG</td><td>Naturally produced signalling molecules</td></tr>
+<tr><td>Cannabinoid receptors</td><td>CB1, CB2</td><td>Receive cannabinoid signals</td></tr>
+<tr><td>Synthetic enzymes</td><td>NAPE-PLD, DAGL</td><td>Produce endocannabinoids</td></tr>
+<tr><td>Degrading enzymes</td><td>FAAH, MAGL</td><td>Terminate cannabinoid signalling</td></tr>
+</tbody>
+</table></div>
+
+<h3>Physiological functions</h3>
+<ul>
+<li>Regulation of pain transmission.</li>
+<li>Modulation of inflammatory and immune responses.</li>
+<li>Regulation of appetite and metabolism.</li>
+<li>Modulation of memory and emotional responses.</li>
+<li>Regulation of sleep and stress responses.</li>
+<li>Control of gastrointestinal motility.</li>
+<li>Modulation of motor activity and muscle tone.</li>
+<li>Regulation of neurotransmitter release.</li>
+</ul>
+<div class="cz-grid"><figure class="cz-fig"><img src="/__l5e/assets-v1/9cfa38b4-5fbc-4e98-889e-37fc06245cdf/cannabis-pharmacology-p003-004.jpg" alt="" loading="lazy"/></figure><figure class="cz-fig"><img src="/__l5e/assets-v1/c4138c9d-34fa-4b0c-a4dd-880564b25286/cannabis-pharmacology-p003-005.jpg" alt="" loading="lazy"/></figure></div>
+</section><section class="cz-sec" id="s2"><h2><span class="cz-num">2</span>Cannabinoid receptors</h2>
+<p>CB1 and CB2 are seven-transmembrane G-protein-coupled receptors, predominantly coupled to inhibitory Gi/o proteins.</p>
+<h3>CB1 receptors</h3>
+<p>Predominantly neuronal and central nervous system receptors.</p>
+<h3>CB2 receptors</h3>
+<p>Predominantly associated with immune cells and inflammatory signalling.</p>
+<h4>Macrophages</h4>
+<p>Endocannabinoid activity augments immune suppressive function of macrophages (42-43).</p>
+<h4>Neutrophils</h4>
+<p>Endocannabinoid activity reduces neutrophil mobilization to sites of inflammation (34-36)</p>
+<h4>Dendritic cells</h4>
+<ul>
+<li>CB2 activity reduces DC migration (44).</li>
+<li>2-AG act as chemoattractant for DCs (45).</li>
+</ul>
+<div class="cz-tw"><table><thead><tr><th>Site</th><th>Predominant receptor</th><th>Physiological relevance</th></tr></thead><tbody><tr><td>Cerebral cortex</td><td>CB1</td><td>Cognition and perception</td></tr><tr><td>Hippocampus</td><td>CB1</td><td>Memory and learning</td></tr><tr><td>Amygdala</td><td>CB1</td><td>Fear, anxiety and emotional responses</td></tr><tr><td>Hypothalamus</td><td>CB1</td><td>Appetite and endocrine regulation</td></tr><tr><td>Basal ganglia</td><td>CB1</td><td>Movement</td></tr><tr><td>Cerebellum</td><td>CB1</td><td>Coordination and balance</td></tr><tr><td>Spinal cord</td><td>CB1, CB2</td><td>Pain modulation</td></tr><tr><td>Peripheral nerves</td><td>CB1, CB2</td><td>Nociception</td></tr><tr><td>Gastrointestinal tract</td><td>CB1, CB2</td><td>Motility and secretion</td></tr><tr><td>Spleen</td><td>CB2</td><td>Immune regulation</td></tr><tr><td>Macrophages</td><td>CB2</td><td>Inflammatory signalling</td></tr><tr><td>Microglia</td><td>CB2, CB1</td><td>Neuroimmune modulation</td></tr><tr><td>Adipose tissue</td><td>CB1</td><td>Energy metabolism</td></tr><tr><td>Liver</td><td>CB1, CB2</td><td>Metabolic and inflammatory regulation</td></tr>
+</tbody></table></div>
+
+</section><section class="cz-sec" id="s3"><h2><span class="cz-num">3</span>How cannabis works at the synapse</h2>
+<div class="cz-flow"><span>Presynaptic neuron</span><span class="cz-arr">→</span><span>Gi/o</span><span class="cz-arr">→</span><span>CB1</span><span class="cz-arr">→</span><span>Postsynaptic neuron</span><span class="cz-arr">→</span><span>AEA + 2-AG · Produced on demand</span></div>
+
+<p>Endocannabinoids regulate presynaptic activity</p>
+<p>Physiological retrograde endocannabinoid signalling — simplified schematic.</p>
+<p>The sequence is as follows:</p>
+<p><strong>1.</strong> Postsynaptic neuronal activity stimulates production of anandamide and 2-AG.</p>
+<p><strong>2.</strong> These molecules travel backwards across the synaptic cleft.</p>
+<p><strong>3.</strong> They activate presynaptic CB1 receptors.</p>
+<p><strong>4.</strong> Gi/o protein activation inhibits adenylyl cyclase.</p>
+
+<p><strong>5.</strong> Intracellular cyclic AMP decreases.</p>
+<p><strong>6.</strong> Voltage-gated calcium channel activity decreases and potassium conductance may increase.</p>
+<p><strong>7.</strong> Presynaptic neurotransmitter release is reduced.</p>
+<p><strong>8.</strong> FAAH and MAGL terminate endocannabinoid signalling.</p>
+<p>The neurotransmitters affected include glutamate, GABA, dopamine indirectly, noradrenaline, serotonin and acetylcholine.</p>
+<p>THC mimics aspects of this physiological signalling, but its action is not restricted to the body's normal local, on-demand regulation.</p>
+</section><section class="cz-sec" id="s4"><h2><span class="cz-num">4</span>THC versus CBD receptor interactions</h2>
+<ul>
+<li><strong>THC</strong>: Orthosteric site; THC; CB1 receptor; Gi/o; <strong>Partial agonism</strong></li>
+<li><strong>CBD</strong>: Allosteric modulation; CBD; CB1 receptor; Gi/o; <strong>Negative modulation</strong></li>
+</ul>
+<p>Conceptual illustration, not molecular binding geometry</p>
+<h3>THC – receptor agonism</h3>
+<p>THC acts principally as a partial agonist at CB1 and CB2 receptors. Its central CB1 activity is responsible for much of its intoxicating action, analgesic effects and impairment of short-term memory and coordination.</p>
+
+<h3 class="cz-sub3">CBD – allosteric modulation</h3>
+<p>CBD has relatively low direct affinity for conventional CB1 and CB2 binding sites. It influences several other molecular targets.</p>
+<p>CBD can act as a <strong>negative allosteric modulator of CB1</strong> in experimental models, changing receptor responsiveness without occupying the conventional THC binding site. This does not mean CBD reliably prevents THC intoxication or psychosis in patients.</p>
+<div class="cz-tw"><table><thead><tr><th>CBD molecular target</th><th>Proposed interaction</th><th>Potential effect</th></tr></thead><tbody><tr><td>CB1</td><td>Negative allosteric modulation</td><td>Modulation of cannabinoid signalling</td></tr><tr><td>CB2</td><td>Complex modulation</td><td>Immune and inflammatory signalling</td></tr><tr><td>5-HT1A</td><td>Facilitates serotonergic signalling</td><td>Potential anxiolytic effect</td></tr><tr><td>TRPV1</td><td>Activation followed by possible desensitisation</td><td>Pain modulation</td></tr><tr><td>TRPA1</td><td>Channel modulation</td><td>Sensory and inflammatory signalling</td></tr><tr><td>GPR55</td><td>Antagonistic activity</td><td>Possible anticonvulsant effects</td></tr><tr><td>Adenosine system</td><td>Reduced adenosine uptake</td><td>Anti-inflammatory signalling</td></tr><tr><td>Glycine receptors</td><td>Positive allosteric modulation</td><td>Inhibitory neurotransmission</td></tr><tr><td>PPAR-γ</td><td>Activation</td><td>Metabolic and inflammatory regulation</td></tr><tr><td>Anandamide metabolism</td><td>Possible indirect modulation</td><td>Altered endocannabinoid tone</td></tr></tbody></table></div>
+
+<p>Many of these interactions are based on laboratory or preclinical findings. They do not establish clinical efficacy for the corresponding diseases.</p>
+</section><section class="cz-sec" id="s5"><h2><span class="cz-num">5</span>Comparison of individual cannabinoids</h2>
+<div class="cz-tw"><table><thead><tr><th>Cannabinoid</th><th>Principal pharmacological action</th><th>Potential clinical applications</th><th>Evidence</th></tr></thead><tbody><tr><td>THC</td><td>CB1 and CB2 partial agonist</td><td>Pain, nausea, spasticity, appetite stimulation</td><td>Variable, condition-dependent</td></tr><tr><td>CBD</td><td>Multiple receptor and ion-channel interactions</td><td>Certain treatment-resistant epilepsies</td><td>Strongest for specific epilepsies</td></tr><tr><td>CBG</td><td>Adrenergic, cannabinoid and TRP receptor modulation</td><td>Inflammation, pain, anxiety</td><td>Preliminary</td></tr><tr><td>CBN</td><td>Relatively weak CB1 activity</td><td>Sleep disturbance</td><td>Insufficient</td></tr><tr><td>CBC</td><td>TRP channel modulation</td><td>Inflammation and pain</td><td>Mainly preclinical</td></tr><tr><td>THCV</td><td>Dose-dependent cannabinoid receptor modulation</td><td>Metabolic disorders, appetite regulation</td><td>Experimental</td></tr><tr><td>CBDA</td><td>Serotonergic and other molecular interactions</td><td>Nausea and inflammation</td><td>Experimental</td></tr><tr><td>THCA</td><td>Limited conventional CB1 activity before decarboxylation</td><td>Inflammation</td><td>Experimental</td></tr><tr><td>Delta-8 THC</td><td>CB1 and CB2 agonism</td><td>Potential antiemetic effects</td><td>Limited; safety concerns</td></tr><tr><td>Nabilone</td><td>Synthetic cannabinoid receptor agonist</td><td>Chemotherapy-induced nausea</td><td>Established in some countries</td></tr><tr><td>Dronabinol</td><td>Pharmaceutical delta-9 THC</td><td>Chemotherapy-induced nausea, AIDS-related anorexia</td><td>Established in some countries</td></tr><tr><td>Nabiximols</td><td>Combined THC and CBD</td><td>MS-related spasticity</td><td>Registered Australian indication</td></tr></tbody></table></div>
+
+<p>CBN should not automatically be considered an effective sleeping medication, nor CBG an established anti-inflammatory treatment. Marketing claims frequently exceed available clinical evidence.</p>
+</section><section class="cz-sec" id="s6"><h2><span class="cz-num">6</span>Common indications and selection of cannabinoids</h2>
+<p>Evidence classification: established for a defined indication, limited clinical evidence, or insufficient evidence.</p>
+<div class="cz-tw"><table><thead><tr><th>Clinical condition</th><th>Cannabinoid studied</th><th>Evidence and clinical role</th></tr></thead><tbody><tr><td>Lennox–Gastaut syndrome</td><td>Purified CBD</td><td>Established adjunctive treatment</td></tr><tr><td>Dravet syndrome</td><td>Purified CBD</td><td>Established adjunctive treatment</td></tr><tr><td>Tuberous sclerosis-associated epilepsy</td><td>Purified CBD</td><td>Evidence of benefit; check Australian registration status</td></tr><tr><td>MS-related spasticity</td><td>THC:CBD nabiximols</td><td>Registered indication in selected patients</td></tr><tr><td>Chemotherapy-induced nausea and vomiting</td><td>THC, nabilone, dronabinol</td><td>Possible adjunct for refractory symptoms</td></tr><tr><td>Peripheral neuropathic pain</td><td>THC or THC:CBD</td><td>Small average benefit in some studies</td></tr><tr><td>Diabetic neuropathy</td><td>THC-containing preparations</td><td>Limited evidence</td></tr><tr><td>Postherpetic neuralgia</td><td>THC:CBD</td><td>Limited evidence</td></tr><tr><td>Spinal cord injury pain</td><td>THC-containing preparations</td><td>Limited evidence</td></tr><tr><td>Cancer-related pain</td><td>THC:CBD</td><td>No consistent clinically important benefit</td></tr><tr><td>Palliative care</td><td>THC or THC:CBD</td><td>Individual symptom-directed use; weak overall evidence</td></tr><tr><td>AIDS-related anorexia</td><td>Dronabinol</td><td>Recognised indication internationally</td></tr><tr><td>Cancer cachexia</td><td>THC</td><td>Insufficient evidence of meaningful benefit</td></tr><tr><td>Fibromyalgia</td><td>THC, THC:CBD</td><td>Limited and uncertain</td></tr><tr><td>Osteoarthritis</td><td>CBD or THC:CBD</td><td>Insufficient evidence</td></tr><tr><td>Rheumatoid arthritis</td><td>CBD or THC:CBD</td><td>Insufficient; not disease-modifying</td></tr><tr><td>Chronic lower back pain</td><td>THC:CBD</td><td>Insufficient condition-specific evidence</td></tr><tr><td>Migraine</td><td>THC:CBD</td><td>Insufficient</td></tr><tr><td>Endometriosis-related pain</td><td>THC:CBD</td><td>Insufficient</td></tr><tr><td>Insomnia</td><td>THC, CBD, CBN</td><td>Limited short-term evidence; long-term benefit uncertain</td></tr><tr><td>Generalised anxiety</td><td>CBD</td><td>Preliminary evidence</td></tr><tr><td>Social anxiety</td><td>CBD</td><td>Small experimental clinical studies</td></tr><tr><td>PTSD</td><td>CBD, THC, nabilone</td><td>Insufficient for routine prescribing</td></tr><tr><td>Depression</td><td>CBD</td><td>Not established</td></tr><tr><td>ADHD</td><td>THC:CBD</td><td>Not recommended routinely</td></tr><tr><td>Autism spectrum disorder</td><td>CBD-rich products</td><td>Investigational</td></tr><tr><td>Tourette syndrome</td><td>THC</td><td>Limited evidence</td></tr><tr><td>Parkinson's disease</td><td>CBD, THC:CBD</td><td>Insufficient</td></tr><tr><td>Alzheimer's disease-related agitation</td><td>THC-based preparations</td><td>Limited, significant safety concerns</td></tr><tr><td>Irritable bowel syndrome</td><td>CBD, THC</td><td>Insufficient</td></tr><tr><td>Crohn's disease</td><td>THC:CBD</td><td>Possible symptom relief; no proven disease control</td></tr><tr><td>Ulcerative colitis</td><td>CBD, THC</td><td>No established disease-modifying benefit</td></tr><tr><td>Glaucoma</td><td>THC</td><td>Not recommended; transient effect and systemic risks</td></tr><tr><td>Psoriasis and eczema</td><td>Topical CBD</td><td>Experimental</td></tr><tr><td>Cancer treatment itself</td><td>CBD, THC</td><td>Not established as anticancer therapy</td></tr><tr><td>Opioid dependence</td><td>CBD</td><td>Investigational; not a substitute for established treatment</td></tr></tbody></table></div>
+
+<p>The Australian Commission on Safety and Quality in Health Care's 2026 evidence review found favourable results for paediatric epilepsy but no high-quality evidence establishing clinical benefit across several other frequently prescribed indications, including chronic non-cancer pain, insomnia and PTSD.</p>
+</section><section class="cz-sec" id="s7"><h2><span class="cz-num">7</span>THC versus CBD: benefits and disadvantages</h2>
+<div class="cz-tw"><table><thead><tr><th>Property</th><th>THC</th><th>CBD</th></tr></thead><tbody><tr><td>Intoxication</td><td>Yes</td><td>Generally no</td></tr><tr><td>Euphoria</td><td>Common, dose-dependent</td><td>Generally absent</td></tr><tr><td>Analgesia</td><td>Modest evidence in selected conditions</td><td>Insufficient evidence alone</td></tr><tr><td>Anticonvulsant effects</td><td>Not established</td><td>Established for specific epilepsy syndromes</td></tr><tr><td>Appetite stimulation</td><td>Yes</td><td>May reduce appetite</td></tr><tr><td>Antiemetic effect</td><td>Established in certain settings</td><td>Uncertain</td></tr><tr><td>Anxiety</td><td>Can relieve or exacerbate</td><td>Potential benefit, not established routinely</td></tr><tr><td>Psychosis risk</td><td>Increased</td><td>Does not have the same established risk</td></tr><tr><td>Memory impairment</td><td>Common</td><td>Less pronounced</td></tr><tr><td>Sedation</td><td>Common</td><td>Possible</td></tr><tr><td>Dependence</td><td>Significant risk</td><td>Low demonstrated abuse potential</td></tr><tr><td>Tachycardia</td><td>Common</td><td>Less characteristic</td></tr><tr><td>Hepatic enzyme elevation</td><td>Possible</td><td>Recognised, especially at pharmaceutical doses</td></tr><tr><td>Drug interactions</td><td>Yes</td><td>Yes, potentially substantial</td></tr><tr><td>Driving impairment</td><td>Significant</td><td>Less likely, but sedation can occur</td></tr><tr><td>Withdrawal syndrome</td><td>Recognised</td><td>Not clearly established with purified CBD</td></tr></tbody></table></div><div class="cz-grid"><figure class="cz-fig"><img src="/__l5e/assets-v1/fd561407-0ee2-4989-a8cc-b953dc6815fa/cannabis-pharmacology-p010-006.jpg" alt="" loading="lazy"/></figure><figure class="cz-fig"><img src="/__l5e/assets-v1/a4879903-c1ad-4215-9a72-c7794e895397/cannabis-pharmacology-p010-007.jpg" alt="" loading="lazy"/></figure><figure class="cz-fig"><img src="/__l5e/assets-v1/fbe1809c-e6ec-4ee9-be05-cf00157d121a/cannabis-pharmacology-p010-008.jpg" alt="" loading="lazy"/></figure><figure class="cz-fig"><img src="/__l5e/assets-v1/4725d67b-4e08-4f0e-96f3-f4631c575ad6/cannabis-pharmacology-p010-009.jpg" alt="" loading="lazy"/></figure><figure class="cz-fig"><img src="/__l5e/assets-v1/9acc1ba2-d890-4241-9ac0-b0367af93fa5/cannabis-pharmacology-p010-010.jpg" alt="" loading="lazy"/></figure></div>
+
+
+</section><section class="cz-sec" id="s8"><h2><span class="cz-num">8</span>Forms of medicinal cannabis</h2>
+<h3>Oral oils and liquids</h3>
+<p>Permit measured administration and gradual titration. Absorption varies with food and formulation. Delayed onset increases the risk of repeated dosing.</p>
+<h3>Capsules and soft gels</h3>
+<p>Fixed doses, convenient administration and no inhalational exposure. Less flexible for fine titration.</p>
+<h3>Oromucosal sprays</h3>
+<p>Standardised administration through the oral mucosa, although some medication may be swallowed. Can cause oral discomfort.</p>
+<h3>Dried flower</h3>
+<p>Rapid onset when medically vaporised, but greater potential for variable dosing, intoxication and problematic use. Smoking is not recommended.</p>
+<h3>Topical creams and gels</h3>
+<p>Intended for local symptoms. Systemic absorption varies, and evidence for most dermatological and musculoskeletal indications is insufficient.</p>
+<div class="cz-one"><figure class="cz-fig"><img src="/__l5e/assets-v1/923ab2a5-52bf-4875-b937-b903ef91c968/cannabis-pharmacology-p011-011.jpg" alt="" loading="lazy"/></figure></div>
+<h3 class="cz-sub3">Pastilles and edible preparations</h3>
+<p>Convenient oral formulations, but delayed effects and accidental ingestion by children are important disadvantages.</p>
+<h3 class="cz-sub3">Route of administration and pharmacokinetics</h3>
+<div class="cz-tw"><table><thead><tr><th>Route</th><th>Approximate onset</th><th>Approximate duration</th></tr></thead><tbody><tr><td>Inhaled</td><td>1–10 minutes</td><td>2–4 hours</td></tr><tr><td>Oromucosal</td><td>15–60 minutes, sometimes longer</td><td>4–8 hours</td></tr><tr><td>Oral oil</td><td>30 minutes–2 hours or longer</td><td>6–12 hours</td></tr><tr><td>Capsules</td><td>30 minutes–2 hours or longer</td><td>6–12 hours</td></tr><tr><td>Edibles</td><td>30 minutes–2 hours or longer</td><td>6–12 hours or longer</td></tr><tr><td>Topical</td><td>Variable</td><td>Variable</td></tr></tbody></table></div>
+
+<p>These are approximate clinical effects, not reliable intervals for determining fitness to drive.</p>
+<h3 class="cz-sub3">Oral THC metabolism</h3>
+<p>Orally administered THC undergoes hepatic first-pass metabolism, producing <strong>11-hydroxy-THC</strong>, an active intoxicating metabolite. This contributes to the delayed, sometimes prolonged effects of oral THC.</p>
+<p>THC is lipophilic and distributes into fatty tissues. Detectability can persist well beyond subjective intoxication.</p>
+</section><section class="cz-sec" id="s9"><h2><span class="cz-num">9</span>Australian medicinal cannabis products and companies</h2>
+<h3>TGA-registered medicines</h3>
+<div class="cz-tw"><table><thead><tr><th>Product</th><th>Active ingredients</th><th>Indication</th><th>Sponsor/company</th></tr></thead><tbody><tr><td>purified cannabidiol oral solution</td><td>CBD 100 mg/mL oral liquid</td><td>Adjunctive treatment of Lennox–Gastaut and Dravet syndrome in patients aged two years and older</td><td>Jazz Pharmaceuticals</td></tr><tr><td>nabiximols oromucosal spray</td><td>THC 2.7 mg + CBD 2.5 mg per spray</td><td>Selected patients with moderate-to-severe MS spasticity</td><td>Jazz Pharmaceuticals group</td></tr></tbody></table></div>
+
+
+<p>Purified CBD has been studied for tuberous sclerosis-associated seizures. TGA lists an indication extension under evaluation in 2026; confirm approval status from current product information before prescribing.</p>
+<h3 class="cz-sub3">Examples of other commercial products and suppliers</h3>
+<p>These are examples of products documented in Australian TGA resources, not endorsements or approved indication claims.</p>
+<div class="cz-tw"><table><thead><tr><th>Company or brand</th><th>Documented formulation example</th></tr></thead><tbody><tr><td>Cannatrek Medical</td><td>CBD 100 mg/mL oral liquid; THC oral oils</td></tr><tr><td>Little Green Pharma (LGP)</td><td>Classic 20:5 THC:CBD oil; CBD-containing dried herb</td></tr><tr><td>Spectrum Therapeutics</td><td>Red No. 1 THC-dominant oil</td></tr><tr><td>Ananda Health</td><td>CBD-containing topical cream</td></tr></tbody></table></div>
+
+<p>Most commercially available medicinal cannabis preparations are unapproved therapeutic goods in Australia. Individual products have not undergone the same regulatory assessment as ARTG-registered medicines.</p>
+<p>Current professional directories:</p>
+<ul>
+<li>TGA medicinal cannabis product list</li>
+<li>Office of Drug Control manufacturers and suppliers</li>
+</ul>
+<p>Product availability, formulations and strengths can change.</p>
+</section><section class="cz-sec" id="s10"><h2><span class="cz-num">10</span>TGA medicinal cannabis categories</h2>
+<p>These categories describe cannabinoid composition, not therapeutic efficacy.</p>
+<div class="cz-tw"><table><tr><td>Category 1 – CBD</td><td>CBD ≥98%</td></tr><tr><td>Category 2 – CBD dominant</td><td>CBD ≥60% and &#x3C;98%</td></tr><tr><td>Category 3 – Balanced</td><td>CBD ≥40% and &#x3C;60%</td></tr><tr><td>Category 4 – THC dominant</td><td>CBD ≥2% and &#x3C;40%</td></tr></table></div>
+
+
+<h3 class="cz-sub3">Category 5 – THC</h3>
+<p>CBD &lt;2%</p>
+<p>CBD Other cannabinoids, predominantly THC</p>
+<p>Illustrative composition within each category, not exact product concentrations.</p>
+<h3>Types of cannabis extracts</h3>
+<div class="cz-tw"><table><thead><tr><th>Extract</th><th>Composition</th><th>Advantages and limitations</th></tr></thead><tbody><tr><td>Isolate</td><td>Single purified cannabinoid</td><td>Precise composition; narrower pharmacological profile</td></tr><tr><td>Broad spectrum</td><td>Multiple cannabinoids, usually processed to remove most THC</td><td>Less THC exposure, but trace THC may remain</td></tr><tr><td>Full spectrum</td><td>Multiple cannabinoids and plant compounds</td><td>Complex composition; interactions and variable effects</td></tr><tr><td>Balanced extract</td><td>Similar THC and CBD content</td><td>Combination exposure; THC-related risks remain</td></tr><tr><td>Synthetic cannabinoid</td><td>Manufactured active molecule</td><td>Standardised pharmacology for approved pharmaceutical agents</td></tr></tbody></table></div>
+
+<p>The proposed <strong>entourage effect</strong> describes possible interactions between cannabinoids, terpenes and other plant constituents. Its clinical superiority over purified formulations has not been convincingly established.</p>
+</section><section class="cz-sec" id="s11"><h2><span class="cz-num">11</span>Terpenes and their proposed effects</h2>
+<div class="cz-tw"><table><thead><tr><th>Terpene</th><th>Proposed properties</th></tr></thead><tbody><tr><td>Myrcene</td><td>Sedative and muscle-relaxant effects</td></tr><tr><td>Limonene</td><td>Mood and stress modulation</td></tr><tr><td>Linalool</td><td>Potential calming effects</td></tr><tr><td>Beta-caryophyllene</td><td>CB2 agonism in experimental studies</td></tr><tr><td>Pinene</td><td>Potential anti-inflammatory effects</td></tr><tr><td>Humulene</td><td>Potential anti-inflammatory effects</td></tr><tr><td>Terpinolene</td><td>Possible sedative properties</td></tr></tbody></table></div>
+
+
+<p>Bisabolol Potential local anti-inflammatory effects</p>
+<p>These proposed effects largely arise from laboratory research. Terpene profiles are not a validated basis for selecting treatment for insomnia, anxiety or chronic pain.</p>
+<p>Similarly, commercial labels such as <em>indica</em>, <em>sativa</em> and <em>hybrid</em> do not reliably predict clinical effects.</p>
+</section><section class="cz-sec" id="s12"><h2><span class="cz-num">12</span>Contraindications and precautions</h2>
+<p>Contraindications vary between individual products. The following are practical clinical risk categories rather than universal formal contraindications.</p>
+<h3>Generally avoid or do not initiate</h3>
+<ul>
+<li>Pregnancy and breastfeeding.</li>
+<li>Known hypersensitivity to the active ingredient or excipients.</li>
+<li>Active psychosis or schizophrenia, particularly for THC.</li>
+<li>Acute mania.</li>
+<li>Severe unstable cardiovascular disease.</li>
+<li>Active cannabis use disorder where THC prescribing would worsen dependence.</li>
+<li>Patients unable to comply with driving or occupational safety restrictions.</li>
+<li>Acute suicidal or severe unstable psychiatric states requiring urgent treatment.</li>
+</ul>
+<h3>Require significant caution</h3>
+<ul>
+<li>Patients younger than 25 years, especially with THC.</li>
+<li>Family history of psychotic disorders.</li>
+<li>Previous substance dependence.</li>
+<li>Stable ischaemic heart disease or arrhythmias.</li>
+<li>Significant hepatic impairment.</li>
+<li>Frailty, dementia and recurrent falls.</li>
+<li>Orthostatic hypotension.</li>
+<li>Concurrent sedatives or opioid treatment.</li>
+<li>Severe respiratory disease, particularly with inhaled products.</li>
+<li>Safety-critical occupations.</li>
+</ul>
+<p>Purified CBD prescribed under specialist supervision for childhood epilepsy is a distinct clinical situation and should not be confused with prescribing THC-containing products to young patients.</p>
+
+</section><section class="cz-sec" id="s13"><h2><span class="cz-num">13</span>Adverse effects of cannabis, system by system</h2>
+<div class="cz-tw"><table><thead><tr><th>System</th><th>Common adverse effects</th><th>Serious or important complications</th></tr></thead><tbody><tr><td>CNS</td><td>Dizziness, drowsiness, slowed reactions</td><td>Severe confusion, reduced consciousness</td></tr><tr><td>Cognition</td><td>Poor concentration, short-term memory impairment</td><td>Delirium</td></tr><tr><td>Psychiatry</td><td>Anxiety, panic, dysphoria, paranoia</td><td>Psychosis, mania</td></tr><tr><td>Cardiovascular</td><td>Tachycardia, postural hypotension</td><td>Syncope, arrhythmia, possible ischaemic events</td></tr><tr><td>Respiratory</td><td>Cough, airway irritation with inhalation</td><td>Pulmonary injury from contaminated vaping products</td></tr><tr><td>Gastrointestinal</td><td>Dry mouth, nausea, constipation or diarrhoea</td><td>Cannabinoid hyperemesis syndrome</td></tr><tr><td>Hepatic</td><td>Elevated transaminases</td><td>Drug-induced liver injury, particularly with CBD interactions</td></tr><tr><td>Ophthalmological</td><td>Conjunctival redness, visual disturbance</td><td>Impaired visual performance</td></tr><tr><td>Neuromuscular</td><td>Impaired coordination, unsteadiness</td><td>Falls and fractures</td></tr><tr><td>Metabolic</td><td>Altered appetite and weight</td><td>Dehydration from recurrent vomiting</td></tr><tr><td>Reproductive</td><td>Possible alterations in reproductive function</td><td>Pregnancy-related risks</td></tr><tr><td>Addiction</td><td>Tolerance, craving</td><td>Cannabis use disorder</td></tr><tr><td>Occupational</td><td>Reduced attention and reaction speed</td><td>Workplace injury</td></tr><tr><td>Driving</td><td>Impaired judgement</td><td>Motor vehicle accidents</td></tr></tbody></table></div>
+
+<h3>CBD-specific adverse effects</h3>
+<p>CBD is not free from adverse effects. Important ones include:</p>
+<ul>
+<li>Diarrhoea.</li>
+<li>Reduced appetite and weight loss.</li>
+<li>Fatigue and somnolence.</li>
+<li>Nausea.</li>
+<li>Elevated ALT and AST.</li>
+<li>Increased sedation with clobazam.</li>
+</ul>
+<div class="cz-one"><figure class="cz-fig"><img src="/__l5e/assets-v1/623fe17c-f6f7-4a6d-be7c-7e808900c0b8/cannabis-pharmacology-p016-012.jpg" alt="" loading="lazy"/></figure></div>
+<ul>
+<li>Increased hepatic risk with valproate.</li>
+<li>Clinically significant drug interactions.</li>
+</ul>
+</section><section class="cz-sec" id="s14"><h2><span class="cz-num">14</span>Cannabinoid hyperemesis syndrome (CHS)</h2>
+<div class="cz-flow"><span>Prodromal · Normal eating habits · Consistent cannabis use</span><span class="cz-arr">→</span><span>Hyperemetic · Nausea and vomiting · Compulsive hot baths/showers · Abdominal pain · Extreme anxiety</span><span class="cz-arr">→</span><span>Recovery · Restoration of eating habits · Wellness</span></div>
+
+<p>CHS is a recognised complication of recurrent cannabis exposure.</p>
+<div class="cz-tw"><table>
+<thead>
+<tr><th>Feature</th><th>Typical finding</th></tr>
+</thead>
+<tbody>
+<tr><td>History</td><td>Prolonged, frequent cannabis use</td></tr>
+<tr><td>Presentation</td><td>Recurrent episodes of severe nausea and vomiting</td></tr>
+<tr><td>Abdominal pain</td><td>Common</td></tr>
+<tr><td>Hot showers</td><td>May temporarily relieve symptoms</td></tr>
+<tr><td>Investigations</td><td>Often nonspecific; dehydration or electrolyte disturbance may occur</td></tr>
+<tr><td>Complications</td><td>Hypokalaemia, acute kidney injury, dehydration</td></tr>
+<tr><td>Definitive management</td><td>Cannabis cessation</td></tr>
+</tbody>
+</table></div>
+
+<p>Acute management involves hydration, electrolyte correction, exclusion of alternative diagnoses and appropriate antiemetic treatment. Selected emergency settings may use haloperidol or topical capsaicin under appropriate protocols.</p>
+</section><section class="cz-sec" id="s15"><h2><span class="cz-num">15</span>Important drug–drug interactions</h2>
+<p>CBD and THC undergo hepatic metabolism, involving enzymes including CYP3A4, CYP2C9 and CYP2C19. CBD can inhibit several drug-metabolising enzymes.</p>
+
+<div class="cz-tw"><table><thead><tr><th>Concurrent medication</th><th>Potential interaction</th><th>Management consideration</th></tr></thead><tbody><tr><td>Clobazam</td><td>Increased active metabolite concentration with CBD</td><td>Monitor sedation and consider dose adjustment</td></tr><tr><td>Sodium valproate</td><td>Increased hepatic enzyme abnormalities with CBD</td><td>Monitor liver function</td></tr><tr><td>Warfarin</td><td>Potential increase in INR</td><td>Additional INR monitoring</td></tr><tr><td>Tacrolimus</td><td>Potential increase in drug concentration</td><td>Therapeutic drug monitoring</td></tr><tr><td>Benzodiazepines</td><td>Additive sedation</td><td>Review necessity and dosage</td></tr><tr><td>Opioids</td><td>Additive CNS impairment</td><td>Monitor sedation and respiratory risk</td></tr><tr><td>Gabapentin/pregabalin</td><td>Increased dizziness and sedation</td><td>Review falls risk</td></tr><tr><td>Zolpidem/zopiclone</td><td>Additive psychomotor impairment</td><td>Avoid or carefully review combination</td></tr><tr><td>Sedating antidepressants</td><td>Increased sedation</td><td>Monitor functional impairment</td></tr><tr><td>Antipsychotics</td><td>Additive sedation and hypotension</td><td>Review psychiatric and cardiovascular risks</td></tr><tr><td>Antihypertensives</td><td>Potential additive hypotension</td><td>Monitor BP</td></tr><tr><td>Rifampicin</td><td>Reduced cannabinoid exposure</td><td>Review clinical response</td></tr><tr><td>Carbamazepine</td><td>Enzyme induction may reduce exposure</td><td>Review interactions and response</td></tr><tr><td>Azole antifungals</td><td>May increase cannabinoid exposure</td><td>Monitor toxicity</td></tr><tr><td>Clarithromycin</td><td>Potential increase in cannabinoid exposure</td><td>Review combination</td></tr><tr><td>St John's wort</td><td>Reduced cannabinoid concentrations</td><td>Avoid unmanaged combination</td></tr><tr><td>Alcohol</td><td>Increased intoxication and impairment</td><td>Advise avoidance</td></tr></tbody></table></div>
+
+<p>Product-specific interaction information and medication reconciliation are essential before prescribing.</p>
+</section><section class="cz-sec" id="s16"><h2><span class="cz-num">16</span>Cannabis dependence and withdrawal</h2>
+<p>Regular THC exposure can produce tolerance, physical dependence and cannabis use disorder.</p>
+
+<h3 class="cz-sub3">Clinical features of dependence</h3>
+<ul>
+<li>Unsuccessful attempts to reduce consumption.</li>
+<li>Escalating dose requirements.</li>
+<li>Craving.</li>
+<li>Continued use despite adverse consequences.</li>
+<li>Obtaining cannabis from multiple prescribers.</li>
+<li>Reduced occupational or social functioning.</li>
+<li>Use primarily to avoid withdrawal symptoms.</li>
+</ul>
+<p><strong>Typical cannabis withdrawal timeline</strong></p>
+<div class="cz-tw"><table>
+  <thead>
+    <tr>
+        <th>Day</th>
+        <th>Symptom intensity</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+        <td>Day 0</td>
+        <td>[illegible]</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>[illegible]</td>
+    </tr>
+    <tr>
+        <td>7</td>
+        <td>[illegible]</td>
+    </tr>
+    <tr>
+        <td>14</td>
+        <td>[illegible]</td>
+    </tr>
+    <tr>
+        <td>21</td>
+        <td>[illegible]</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>Peak: days 2–6</p>
+<p>Illustrative course; symptoms may persist longer in heavy users.</p>
+<p>Withdrawal symptoms include irritability, anxiety, insomnia, disturbing dreams, reduced appetite, restlessness, sweating, headache and abdominal discomfort.</p>
+<p>Management includes supportive care, psychological interventions, sleep management and addiction medicine referral where appropriate.</p>
+</section><section class="cz-sec" id="s17"><h2><span class="cz-num">17</span>Cannabis overdose and mortality</h2>
+<h3>Fatal direct overdose is very rare</h3>
+<p>Unlike opioid overdose, isolated plant-derived cannabis intoxication does not typically cause profound respiratory depression in adults. Nevertheless, severe poisoning and cannabis-associated deaths can occur.</p>
+
+<p>There is no established human lethal dose or reliable universal overdose mortality percentage for THC. Animal LD50 figures cannot be directly extrapolated to humans. logo:</p>
+<h3 class="cz-sub3">How cannabis may contribute to death</h3>
+<div class="cz-tw"><table><thead><tr><th>Mechanism</th><th>Clinical significance</th></tr></thead><tbody><tr><td>Direct THC toxicity</td><td>Fatality from isolated exposure is unlikely</td></tr><tr><td>Motor vehicle accidents</td><td>Impaired reaction time and judgement</td></tr><tr><td>Cardiovascular events</td><td>Potential arrhythmia, myocardial ischaemia or stroke in susceptible individuals</td></tr><tr><td>Combined drug toxicity</td><td>Alcohol, opioids and sedatives may substantially increase danger</td></tr><tr><td>Severe psychiatric complications</td><td>Psychosis, behavioural disturbance or self-harm</td></tr><tr><td>Aspiration</td><td>Following vomiting and reduced consciousness</td></tr><tr><td>Paediatric poisoning</td><td>Severe CNS depression and respiratory compromise may occur</td></tr><tr><td>Severe hyperemesis</td><td>Electrolyte disturbance, renal impairment and dehydration</td></tr><tr><td>Synthetic cannabinoid toxicity</td><td>Greater potential for seizures, organ failure and death</td></tr><tr><td>Contaminated products</td><td>Toxic exposure or pulmonary injury</td></tr></tbody></table></div>
+
+<h3 class="cz-sub3">Comparison with other substances</h3>
+<div class="cz-tw"><table><thead><tr><th>Substance</th><th>Direct fatal overdose potential</th></tr></thead><tbody><tr><td>Plant-derived cannabis</td><td>Very low but not necessarily zero</td></tr><tr><td>Purified CBD</td><td>Low demonstrated acute lethality; important interaction risks</td></tr><tr><td>Synthetic recreational cannabinoids</td><td>Substantially more dangerous and unpredictable</td></tr><tr><td>Opioids</td><td>High, primarily through respiratory depression</td></tr><tr><td>Alcohol</td><td>Potentially fatal at toxic concentrations</td></tr><tr><td>Benzodiazepines</td><td>Increased lethality when combined with other depressants</td></tr><tr><td>Cocaine</td><td>Significant cardiovascular and neurological toxicity</td></tr><tr><td>Methamphetamine</td><td>Significant cardiovascular, neurological and hyperthermic toxicity</td></tr></tbody></table></div>
+
+
+<p>Synthetic recreational cannabinoids, such as Spice and K2, should not be confused with regulated pharmaceutical cannabinoid medicines.</p>
+</section><section class="cz-sec" id="s18"><h2><span class="cz-num">18</span>Management of acute cannabis intoxication in general practice</h2>
+<div class="cz-flow"><span>Initial clinical assessment</span><span class="cz-arr">→</span><span>Suspected cannabinoid toxicity — Assess ABCDE, vital signs, GCS and blood glucose</span><span class="cz-arr">→</span><span>Clinically stable</span><span class="cz-arr">→</span><span>Clinically unstable</span><span class="cz-arr">→</span><span>Supportive care, observation, reassurance and poison-centre advice.</span><span class="cz-arr">→</span><span>Urgent ambulance transfer, resuscitation and emergency management.</span></div>
+
+<h3>Clinically stable</h3>
+<ul>
+<li>Mild anxiety</li>
+<li>Dizziness</li>
+<li>Mild tachycardia</li>
+<li>Alert and orientated</li>
+</ul>
+<h3>Clinically unstable</h3>
+<ul>
+<li>Reduced consciousness</li>
+<li>Chest pain</li>
+<li>Seizures</li>
+<li>Severe agitation</li>
+<li>Respiratory compromise</li>
+</ul>
+<h3><strong>Urgent ambulance transfer</strong>, resuscitation and emergency management.</h3>
+<h3>History</h3>
+<p>Establish the product, estimated quantity, concentration, route, time of exposure, prescribed medications, alcohol consumption, co-ingestants and whether ingestion was accidental or deliberate.</p>
+<h3>Investigations when clinically indicated</h3>
+<div class="cz-tw"><table><thead><tr><th>Investigation</th><th>Purpose</th></tr></thead><tbody><tr><td>Blood glucose</td><td>Exclude hypoglycaemia</td></tr><tr><td>ECG</td><td>Arrhythmia or myocardial ischaemia</td></tr><tr><td>UEC</td><td>Electrolyte disturbance and dehydration</td></tr><tr><td>LFT</td><td>Suspected hepatotoxicity</td></tr><tr><td>Troponin</td><td>Suspected acute coronary syndrome</td></tr><tr><td>CK</td><td>Severe agitation, seizures or rhabdomyolysis</td></tr><tr><td>Blood gas</td><td>Respiratory or metabolic compromise</td></tr><tr><td>Toxicology testing</td><td>Selected cases with uncertain or mixed ingestion</td></tr></tbody></table></div>
+
+<h3 class="cz-sub3">Treatment</h3>
+<p>There is no specific antidote for cannabis intoxication. Management is predominantly supportive.</p>
+<ul>
+<li>Maintain airway, breathing and circulation.</li>
+<li>Provide a low-stimulation environment.</li>
+<li>Monitor consciousness and vital signs.</li>
+<li>Correct dehydration and electrolyte disturbances.</li>
+<li>Manage severe agitation or seizures according to emergency protocols.</li>
+<li>Investigate chest pain and neurological symptoms independently.</li>
+<li>Consider naloxone if concurrent opioid toxicity is suspected.</li>
+<li>Refer children with suspected ingestion for urgent assessment.</li>
+</ul>
+<p><strong>Australian Poisons Information Centre: 13 11 26. Emergency ambulance: 000.</strong> 🌺</p>
+</section><section class="cz-sec" id="s19"><h2><span class="cz-num">19</span>Clinical prescribing framework for Australian GPs</h2>
+<h3>Step 1 – Establish the indication</h3>
+<p>Confirm the diagnosis, duration, severity, functional impairment and treatment goals.</p>
+<h3>Step 2 – Review previous treatment</h3>
+<p>Document standard pharmacological and non-pharmacological therapies, their duration, response, adverse effects and reasons for discontinuation.</p>
+<h3>Step 3 – Assess suitability</h3>
+<p>Screen for psychiatric illness, substance dependence, cardiovascular disease, hepatic impairment, pregnancy, frailty, driving requirements and occupational hazards.</p>
+<h3>Step 4 – Select a formulation</h3>
+<p>Prefer a registered medicine when clinically appropriate. If considering an unapproved product, establish a defensible rationale for cannabinoid composition, route and concentration.</p>
+
+<h3 class="cz-sub3">Step 5 – Establish baseline measurements</h3>
+<div class="cz-tw"><table><thead><tr><th>Indication</th><th>Suggested outcome measure</th></tr></thead><tbody><tr><td>Chronic pain</td><td>PEG scale, pain score and functional assessment</td></tr><tr><td>Insomnia</td><td>Insomnia Severity Index and sleep diary</td></tr><tr><td>Anxiety</td><td>GAD-7</td></tr><tr><td>Depression</td><td>PHQ-9</td></tr><tr><td>Spasticity</td><td>Numerical spasticity rating and functional assessment</td></tr><tr><td>Epilepsy</td><td>Seizure diary</td></tr><tr><td>Substance dependence</td><td>ASSIST or CUDIT-R</td></tr><tr><td>Frailty</td><td>Falls history and functional assessment</td></tr><tr><td>Cardiovascular risk</td><td>BP, pulse and ECG when indicated</td></tr><tr><td>Hepatic risk</td><td>ALT, AST and bilirubin</td></tr></tbody></table></div>
+
+<h3 class="cz-sub3">Step 6 – Prescribe cautiously</h3>
+<p>Use the lowest effective exposure and gradual titration where appropriate. Dosing is product-specific, and there is no universally validated dosing schedule for unapproved cannabis preparations.</p>
+<p>Avoid rapid dose escalation, high-potency THC exposure and simultaneous introduction of multiple cannabis products.</p>
+<h3 class="cz-sub3">Step 7 – Monitor effectiveness and toxicity</h3>
+<p>Review early after initiation or dose changes. Continue only if clinically meaningful improvement outweighs adverse effects.</p>
+<h3 class="cz-sub3">Step 8 – Discontinue when appropriate</h3>
+<p>Reasons include treatment failure, significant adverse effects, functional deterioration, psychosis, dependence, unsafe driving, uncontrolled escalation or inability to meet monitoring requirements.</p>
+</section><section class="cz-sec" id="s20"><h2><span class="cz-num">20</span>Australian regulatory and driving considerations</h2>
+<p>Most unapproved medicinal cannabis products require access through:</p>
+
+<ul>
+<li>Special Access Scheme (SAS).</li>
+<li>Authorised Prescriber (AP) pathway.</li>
+<li>Approved clinical trials where appropriate.</li>
+</ul>
+<p>Prescribers must also comply with relevant state and territory controlled-drug requirements.</p>
+<p><strong>Victoria:</strong> Driving with detectable THC remains an offence, even with a valid medicinal cannabis prescription. Since 1 March 2025, magistrates have discretion regarding licence cancellation for eligible prescribed medicinal cannabis users who were not impaired. This is not a general exemption from THC driving laws.</p>
+</section><section class="cz-sec" id="s21"><h2><span class="cz-num">21</span>GP consultation checklist</h2>
+<h3>Medicinal cannabis prescribing assessment</h3>
+<p>0/14</p>
+<ul class="cz-check">
+<li>☐ Confirmed clinical diagnosis and indication</li>
+<li>☐ Reviewed strength of clinical evidence</li>
+<li>☐ Reviewed standard treatment options</li>
+<li>☐ Screened for psychosis, mania and substance dependence</li>
+<li>☐ Assessed cardiovascular and hepatic risk</li>
+<li>☐ Excluded pregnancy and breastfeeding where relevant</li>
+<li>☐ Completed medication interaction assessment</li>
+<li>☐ Discussed driving and occupational restrictions</li>
+<li>☐ Established measurable treatment goals</li>
+<li>☐ Selected appropriate product and route</li>
+<li>☐ Documented informed consent and regulatory requirements</li>
+<li>☐ Explained adverse effects, overdose and safe storage</li>
+<li>☐ Arranged clinical monitoring and follow-up</li>
+<li>☐ Established stopping and discontinuation criteria</li>
+</ul>
+
+</section><section class="cz-sec" id="s22"><h2><span class="cz-num">22</span>Recommended clinical references</h2>
+<div class="cz-tw"><table><thead><tr><th>Resource</th><th>Clinical application</th></tr></thead><tbody><tr><td>TGA medicinal cannabis hub</td><td>Regulation, access and products</td></tr><tr><td>TGA clinical guidance</td><td>Clinical evidence and prescribing</td></tr><tr><td>Australian Prescriber – Prescribing medicinal cannabis</td><td>Practical pharmacology</td></tr><tr><td>Health Canada cannabinoid monograph</td><td>Detailed receptor pharmacology</td></tr><tr><td>RANZCP medicinal cannabis guidance</td><td>Psychiatric indications and risks</td></tr><tr><td>AHRQ 2025 systematic review</td><td>Chronic pain evidence</td></tr><tr><td>Lambert Initiative, University of Sydney</td><td>Australian formulations</td></tr><tr><td>RCH poisoning guidelines</td><td>Acute toxicity</td></tr></tbody></table></div>
+
+<p><strong>Key clinical principle:</strong> A plausible receptor mechanism is not proof of therapeutic efficacy. Cannabinoid prescribing should be diagnosis-specific, evidence-based, monitored and directed towards measurable improvements in symptoms and function rather than simply increasing the patient's cannabis exposure.</p>
+<p>This chapter is structured for inclusion in your GP Atlas and Cannabis Medicine Compendium, with Australian prescribing requirements as the primary framework. Commercial products are illustrative rather than an exhaustive market directory, and experimental cannabinoid actions have been distinguished from established clinical indications.</p>
+<p>Explain srereidtatic and allidteric interactions and negative positive reverse modulations etc.</p>
+</section><div class="cz-part">Part B · Stereoselective and allosteric receptor interactions</div><section class="cz-sec">
+<p>In cannabinoid pharmacology, several different mechanisms determine how THC, CBD, endocannabinoids and other molecules interact with receptors.</p>
+<p>The important terms are <strong>stereoselectivity, orthosteric binding, allosteric modulation, positive and negative modulation, agonism, antagonism and inverse agonism</strong>. These describe different aspects of receptor binding and signalling.</p>
+
+</section><section class="cz-sec" id="r1"><h2><span class="cz-num">1</span>Stereoselective interactions (stereospecific binding)</h2>
+<p>Receptors are three-dimensional protein structures. A drug's molecular shape, spatial orientation and chemical configuration determine how effectively it fits into a receptor's binding pocket.</p>
+<ul>
+<li><strong>Correct orientation</strong></li>
+<li>Receptor pocket</li>
+<li>Effective binding</li>
+<li><strong>Different orientation</strong></li>
+<li>Receptor pocket</li>
+<li>Poorer binding</li>
+</ul>
+<p>Simplified illustration of molecular shape recognition by a receptor.</p>
+<p>Two molecules may have the same chemical formula and connectivity but different three-dimensional arrangements. These are called stereoisomers.</p>
+<ul>
+<li><strong>Enantiomers:</strong> non-superimposable mirror-image molecules, like the left and right hands.</li>
+<li><strong>Diastereomers:</strong> stereoisomers that are not mirror images.</li>
+<li><strong>Stereoselectivity:</strong> preferential receptor interaction with one stereoisomer.</li>
+<li><strong>Stereospecificity:</strong> a stricter form of stereochemical recognition or response.</li>
+</ul>
+<p>Naturally occurring delta-9-THC has a particular stereochemical configuration that interacts with cannabinoid receptors. Other stereoisomers may have different receptor affinities and biological activities.</p>
+<p>Stereoselectivity describes <strong>which molecular configuration binds preferentially</strong>, whereas allosterism describes <strong>where and how a molecule modifies receptor function</strong>.</p>
+</section><section class="cz-sec" id="r2"><h2><span class="cz-num">2</span>Orthosteric versus allosteric binding</h2>
+
+<p><strong>Orthosteric</strong> <strong>Allosteric</strong> Primary binding site THC Direct receptor activation Primary binding site THC CBD Secondary regulatory site Conceptual representation of CB1 receptor binding</p>
+<div class="cz-tw"><table>
+<thead>
+<tr><th><strong>Feature</strong></th><th><strong>Orthosteric interaction</strong></th><th><strong>Allosteric interaction</strong></th></tr>
+</thead>
+<tbody>
+<tr><td>Binding site</td><td>Primary endogenous ligand site</td><td>Distinct regulatory site</td></tr>
+<tr><td>Mechanism</td><td>Direct activation or blockade</td><td>Changes receptor conformation or responsiveness</td></tr>
+<tr><td>Competition</td><td>May compete with endogenous ligands</td><td>Can bind simultaneously with an orthosteric ligand</td></tr>
+<tr><td>Cannabinoid example</td><td>THC, anandamide, 2-AG</td><td>CBD at CB1 in experimental models</td></tr>
+<tr><td>Effect</td><td>Activation, antagonism or inverse agonism</td><td>Enhancement, suppression or other modulation</td></tr>
+</tbody>
+</table></div>
+
+<p>An allosteric molecule can change the receptor's affinity for another ligand, its signalling efficacy, or both.</p>
+</section><section class="cz-sec" id="r3"><h2><span class="cz-num">3</span>Types of receptor activation and modulation</h2>
+<p>Receptors are not simply on–off switches. Some exhibit spontaneous activity even in the absence of an agonist. This is known as <strong>constitutive receptor activity</strong>.</p>
+
+<p><strong>Different levels of receptor activity</strong></p>
+<div class="cz-tw"><table>
+  <thead>
+    <tr>
+        <th>Illustrative intrinsic efficacy</th>
+        <th>Receptor activity</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+        <td>Full agonist</td>
+        <td>1.00</td>
+    </tr>
+    <tr>
+        <td>Partial agonist</td>
+        <td>0.67</td>
+    </tr>
+    <tr>
+        <td>Neutral antagonist</td>
+        <td>0.36</td>
+    </tr>
+    <tr>
+        <td>Partial inverse agonist</td>
+        <td>0.21</td>
+    </tr>
+    <tr>
+        <td>Full inverse agonist</td>
+        <td>0.05</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p><strong>Chart annotations:</strong> Basal activity (dashed reference line).</p>
+<p>Illustrative intrinsic efficacy</p>
+<div class="cz-tw"><table>
+<thead>
+<tr><th>Interaction</th><th>Effect on receptor</th><th>Cannabinoid example</th></tr>
+</thead>
+<tbody>
+<tr><td>Full agonist</td><td>Produces maximal receptor response in a given system</td><td>CP55,940</td></tr>
+<tr><td>Partial agonist</td><td>Produces a submaximal response</td><td>THC</td></tr>
+<tr><td>Neutral antagonist</td><td>Blocks agonist without reducing basal activity</td><td>AM4113</td></tr>
+<tr><td>Inverse agonist</td><td>Reduces constitutive receptor activity</td><td>Rimonabant</td></tr>
+<tr><td>Positive allosteric modulator (PAM)</td><td>Enhances agonist-mediated response</td><td>ZCZ011</td></tr>
+<tr><td>Negative allosteric modulator (NAM)</td><td>Reduces agonist-mediated response</td><td>CBD at CB1</td></tr>
+<tr><td>Silent allosteric modulator (SAM)</td><td>Occupies an allosteric site without materially altering the reference agonist response</td><td>Experimental ligands</td></tr>
+<tr><td>Allosteric agonist</td><td>Activates receptor through an allosteric site</td><td>Experimental compounds</td></tr>
+<tr><td>Ago-PAM</td><td>Directly activates and positively modulates the receptor</td><td>CBD-DMH at CB1 in experimental models</td></tr>
+</tbody>
+</table></div>
+
+
+</section><section class="cz-sec" id="r4"><h2><span class="cz-num">4</span>Positive allosteric modulation (PAM)</h2>
+<p>A positive allosteric modulator binds to a regulatory site and enhances the action of the primary agonist.</p>
+<p>A PAM may:</p>
+<ul>
+<li>Increase the agonist's binding affinity.</li>
+<li>Increase the agonist's potency.</li>
+<li>Increase receptor signalling efficacy.</li>
+<li>Stabilise an active receptor conformation.</li>
+</ul>
+<p><strong>Cannabinoid examples:</strong> ZCZ011, GAT211 and certain experimental derivatives.</p>
+<p>A familiar non-cannabinoid example is diazepam, which positively modulates GABA-A receptors and enhances the response to GABA.</p>
+<p>Pure PAMs generally require an agonist to produce their enhancing effect. Ago-PAMs can additionally activate the receptor themselves.</p>
+</section><section class="cz-sec" id="r5"><h2><span class="cz-num">5</span>Negative allosteric modulation (NAM)</h2>
+<p>A negative allosteric modulator reduces the receptor's response to an agonist by binding to a distinct regulatory site.</p>
+
+<p>Conceptual model of CBD-mediated negative allosteric modulation at CB1.</p>
+<p>A NAM may reduce agonist affinity, signalling efficacy or both.</p>
+<p>CBD has demonstrated negative allosteric modulation of CB1 receptors in laboratory studies, reducing certain responses to THC and 2-</p>
+<p>However, CBD is not a universal CB1 blocker, and it cannot be relied upon clinically to reverse THC intoxication.</p>
+</section><section class="cz-sec" id="r6"><h2><span class="cz-num">6</span>Reverse modulation — inverse agonism</h2>
+<p>The correct pharmacological term for reverse agonist activity is <strong>inverse agonism</strong>.</p>
+<p>An inverse agonist preferentially stabilises an inactive receptor conformation, reducing spontaneous receptor activity below its baseline level.</p>
+
+<p><strong>Agonist</strong></p>
+<p><strong>Unbound receptor</strong></p>
+<p><strong>Inverse agonist</strong></p>
+<p><strong>Increased activity</strong></p>
+<p><strong>Basal activity</strong></p>
+<p><strong>Reduced activity</strong></p>
+<h3 class="cz-sub3">Rimonabant</h3>
+<p>Rimonabant is a CB1 receptor inverse agonist.</p>
+<p>Its effects include suppression of CB1-mediated signalling, reduced appetite and potential weight loss. It was previously marketed for obesity in some countries but withdrawn because of serious psychiatric adverse effects, including depression and suicidality.</p>
+<p>This illustrates why suppressing normal endocannabinoid activity can also cause harmful effects.</p>
+<h3 class="cz-sub3">Antagonist versus inverse agonist</h3>
+<div class="cz-tw"><table><thead><tr><th>Property</th><th>Neutral antagonist</th><th>Inverse agonist</th></tr></thead><tbody><tr><td>Blocks agonist</td><td>Yes</td><td>Yes</td></tr><tr><td>Reduces spontaneous activity</td><td>No</td><td>Yes</td></tr><tr><td>Intrinsic efficacy</td><td>Zero</td><td>Negative</td></tr><tr><td>Effect on constitutive signalling</td><td>Neutral</td><td>Suppressive</td></tr><tr><td>Example</td><td>AM4113</td><td>Rimonabant</td></tr></tbody></table></div>
+
+<p><strong>Negative allosteric modulation and inverse agonism are not synonymous.</strong> A NAM primarily modifies another ligand's effect, whereas an inverse agonist reduces constitutive receptor activity.</p>
+
+</section><section class="cz-sec" id="r7"><h2><span class="cz-num">7</span>Interactive receptor pharmacology model</h2>
+<p>Select a receptor interaction and adjust the agonist concentration to understand the differences.</p>
+<ul>
+<li><strong>Receptor interaction</strong>:</li>
+<li>☐ Full agonist</li>
+<li>☐ Partial agonist — THC-like</li>
+<li>☐ Positive allosteric modulator</li>
+<li>☐ Negative allosteric modulator — CBD-like</li>
+<li>☐ Competitive antagonist present</li>
+<li>
+<p>☐ Inverse agonist — rimonabant-like</p>
+</li>
+<li>
+<p><strong>Agonist concentration</strong>: <strong>50 arbitrary units</strong></p>
+</li>
+</ul>
+<p>Illustrative receptor activity</p>
+<ul>
+<li><strong>Illustrative receptor activity</strong>: <strong>39.0%</strong></li>
+</ul>
+<div class="cz-tw"><table>
+  <thead>
+    <tr>
+        <th>Ligand concentration (arbitrary units)</th>
+        <th>Reference agonist (Receptor activity %)</th>
+        <th>Negative allosteric modulation (Receptor activity %)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+        <td>0</td>
+        <td>20</td>
+        <td>20</td>
+    </tr>
+    <tr>
+        <td>50</td>
+        <td>72</td>
+        <td>39.0</td>
+    </tr>
+    <tr>
+        <td>100</td>
+        <td>85</td>
+        <td>46</td>
+    </tr>
+  </tbody>
+</table></div>
+
+
+<p>Reduced potency and maximum efficacy illustrate one possible pattern of negative allosteric modulation.</p>
+<p>Educational simulation using hypothetical parameters, not measured clinical THC or CBD concentrations or dosing recommendations.</p>
+</section><section class="cz-sec" id="r8"><h2><span class="cz-num">8</span>Receptor affinity, potency and efficacy</h2>
+<p>These three concepts should not be confused.</p>
+<div class="cz-tw"><table><thead><tr><th>Term</th><th>Definition</th><th>Measurement</th></tr></thead><tbody><tr><td>Affinity</td><td>How strongly a ligand binds to a receptor</td><td>Kd or Ki</td></tr><tr><td>Potency</td><td>Concentration required to produce a specified response</td><td>EC50</td></tr><tr><td>Efficacy</td><td>Ability to produce a functional receptor response</td><td>Emax or intrinsic efficacy</td></tr><tr><td>Selectivity</td><td>Preference for one receptor over others</td><td>Relative affinity or functional activity</td></tr><tr><td>Stereoselectivity</td><td>Preference for one three-dimensional molecular configuration</td><td>Relative stereoisomer activity</td></tr><tr><td>Intrinsic activity</td><td>Ability to activate or suppress receptor signalling</td><td>Functional assays</td></tr></tbody></table></div>
+
+<p>A drug may bind very strongly to a receptor but produce no activation whatsoever, as occurs with certain antagonists.</p>
+<p>An interesting cannabinoid example is <strong>ORG27569</strong>, which can increase an agonist's binding affinity while simultaneously decreasing its G-protein signalling efficacy. It therefore demonstrates that positive binding modulation does not necessarily produce positive functional modulation.</p>
+</section><section class="cz-sec" id="r9"><h2><span class="cz-num">9</span>G-protein coupling and biased signalling</h2>
+
+<div class="cz-flow"><span>THC</span><span class="cz-arr">→</span><span>CBD</span><span class="cz-arr">→</span><span>CB1</span><span class="cz-arr">→</span><span>Gi/o pathway</span><span class="cz-arr">→</span><span>β-arrestin pathway</span><span class="cz-arr">→</span><span>↓ Adenylyl cyclase · ↓ cAMP · Ion channel modulation · ↓ Transmitter release</span><span class="cz-arr">→</span><span>Receptor desensitisation · Internalisation · Other signalling pathways</span></div>
+
+<p>Simplified CB1 intracellular signalling pathways.</p>
+<p>CB1 and CB2 receptors are primarily Gi/o-coupled receptors, but receptor activation can initiate several intracellular signalling pathways.</p>
+<p><strong>Biased agonism</strong>, also called functional selectivity, occurs when a ligand preferentially activates one signalling pathway over another.</p>
+<p>For example, a ligand might strongly activate G-protein signalling but produce comparatively little β-arrestin recruitment. Another ligand may produce a different signalling profile.</p>
+<p>Allosteric modulators may also enhance one pathway while suppressing another. This is an important area of cannabinoid drug development.</p>
+</section><section class="cz-sec" id="r10"><h2><span class="cz-num">10</span>Summary of CBD interactions with different receptors</h2>
+<p>CBD does not behave identically at every receptor.</p>
+<div class="cz-tw"><table>
+<thead>
+<tr><th><strong>Receptor or target</strong></th><th><strong>CBD interaction</strong></th></tr>
+</thead>
+<tbody>
+<tr><td>CB1</td><td>Negative allosteric modulation in experimental systems</td></tr><tr><td>CB2</td><td>Complex, assay-dependent activity</td></tr><tr><td>5-HT1A</td><td>Facilitation of serotonergic signalling</td></tr><tr><td>GABA-A</td><td>Positive allosteric modulation in experimental models</td></tr><tr><td>Glycine receptor</td><td>Positive allosteric modulation of certain receptor subtypes</td></tr><tr><td>GPR55</td><td>Antagonistic activity</td></tr><tr><td>TRPV1</td><td>Agonism followed by possible desensitisation</td></tr><tr><td>TRPA1</td><td>Agonist activity</td></tr><tr><td>TRPM8</td><td>Inhibitory activity</td></tr><tr><td>PPAR-γ</td><td>Activation of nuclear receptor signalling</td></tr><tr><td>Adenosine signalling</td><td>Indirect enhancement through inhibition of adenosine uptake</td></tr></tbody></table></div>
+
+<p>These molecular interactions are largely mechanistic or preclinical findings and do not necessarily occur to the same extent at usual therapeutic concentrations.</p>
+</section><section class="cz-sec" id="r11"><h2><span class="cz-num">11</span>Simple analogy for remembering receptor interactions</h2>
+<p>Imagine a radio with an on–off switch and a volume control.</p>
+<div class="cz-tw"><table><thead><tr><th>Pharmacological action</th><th>Radio analogy</th></tr></thead><tbody><tr><td>Orthosteric agonist</td><td>Switches the radio on</td></tr><tr><td>Full agonist</td><td>Can produce maximum sound</td></tr><tr><td>Partial agonist</td><td>Produces limited maximum sound</td></tr><tr><td>Positive allosteric modulator</td><td>Turns the volume up</td></tr><tr><td>Negative allosteric modulator</td><td>Turns the volume down</td></tr><tr><td>Neutral antagonist</td><td>Prevents someone from switching the radio on</td></tr><tr><td>Inverse agonist</td><td>Suppresses even the background sound</td></tr><tr><td>Silent allosteric modulator</td><td>Occupies the volume control without changing its setting</td></tr><tr><td>Stereoselectivity</td><td>Only a correctly shaped key fits the switch</td></tr><tr><td>Biased agonism</td><td>Activates selected speakers rather than all speakers</td></tr><tr><td>Desensitisation</td><td>The radio becomes less responsive during prolonged stimulation</td></tr><tr><td>Downregulation</td><td>The number of available radios decreases</td></tr></tbody></table></div>
+
+</section><section class="cz-sec" id="r12"><h2><span class="cz-num">12</span>Key clinical implications for medicinal cannabis</h2>
+<p><strong>1. THC</strong> is principally an orthosteric partial agonist at CB1 and CB2 receptors.</p>
+<p><strong>2. CBD</strong> has demonstrated negative allosteric modulation at CB1 but interacts with numerous other molecular targets.</p>
+<p><strong>3.</strong> CBD may alter some THC-mediated effects but does not reliably eliminate intoxication, psychiatric risks or driving impairment.</p>
+<p><strong>4.</strong> A balanced THC:CBD formulation cannot automatically be assumed to be safer or more effective for every indication.</p>
+<p><strong>5.</strong> Positive and negative modulation can differ depending on the receptor, ligand, concentration and intracellular signalling pathway.</p>
+<p><strong>6.</strong> Inverse agonists suppress basal receptor activity, which is fundamentally different from neutral antagonism.</p>
+<p><strong>7.</strong> Receptor pharmacology alone cannot establish which cannabis product will be clinically effective.</p>
+<h3>Scientific references</h3>
+<ul>
+<li>Laprairie et al. — Cannabidiol is a negative allosteric modulator of the cannabinoid CB1 receptor</li>
+<li>Allosteric and orthosteric pharmacology of cannabidiol at CB1 and CB2 receptors</li>
+<li>Therapeutic potential and safety considerations for synthetic cannabinoids</li>
+<li>Allosteric modulation of cannabinoid receptors and G-protein signalling</li>
+</ul>
+<p>The diagrams are simplified teaching schematics rather than crystallographically accurate molecular structures.</p></section></div>

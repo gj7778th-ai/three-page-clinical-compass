@@ -354,6 +354,26 @@
   {
    "group": "Aboriginal and Torres Strait Islander people",
    "advice": "Offer culturally safe care, Aboriginal health worker involvement and an interpreter where desired; consider local infection risks and access to retrieval."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Sepsis may present with poor feeding, lethargy, apnoea or low temperature rather than fever. A temperature of 38°C or higher in an infant under 3 months, or any concerning deterioration, warrants urgent emergency assessment."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess for rapidly evolving infection, including meningococcal disease, even if a rash is absent. Offer confidential discussion about relevant sexual history and involve the adolescent in decisions according to their capacity."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Escalate suspected sepsis early, accounting for transport and retrieval delays. Arrange urgent transfer and give time-critical treatment according to local protocols without delaying retrieval."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask the person and, with permission, their supporters about baseline function, communication and signs of deterioration. Avoid attributing new symptoms to disability and provide accessible communication and examination support."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use respectful, inclusive language and ask about relevant anatomy, procedures and exposures without assumptions when assessing possible infection sources. Protect confidentiality and involve the person in decisions about examination."
   }
  ],
  "patientEducation": [
@@ -684,6 +704,426 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Meningococcal disease",
+   "clue": "Poor feeding, lethargy, apnoea or low temperature may indicate serious infection; fever of 38°C or higher under 3 months warrants urgent emergency assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Meningococcal disease",
+   "clue": "Rapid deterioration or a non-blanching rash requires emergency transfer; rash may initially be absent.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Pyelonephritis",
+   "clue": "Flank pain or urinary symptoms with systemic illness warrants urgent assessment and obstetric involvement.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Community-acquired pneumonia, Pyelonephritis",
+   "clue": "New confusion, falls or functional decline may be prominent even without fever; compare with baseline.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller",
+   "ddx": "Malaria",
+   "clue": "Ask about malaria-endemic travel and arrange urgent malaria testing for a compatible febrile illness.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Injecting drug use",
+   "ddx": "Infective endocarditis, Cellulitis",
+   "clue": "Ask privately about injection sites and persistent fever; examine skin and consider blood cultures and echocardiography in hospital.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Meningococcal disease, Necrotising soft-tissue infection",
+   "clue": "Arrange retrieval early; give indicated time-critical treatment under local protocol without delaying transport.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What has changed since you were last assessed?",
+    "answers": [
+     {
+      "answer": "New confusion, reduced urine or rapidly worsening breathing",
+      "pointsTo": "Possible sepsis with acute organ dysfunction",
+      "why": "A change from baseline requires immediate reassessment and emergency transfer."
+     },
+     {
+      "answer": "Symptoms persist but there is no deterioration",
+      "pointsTo": "Unresolved infection or another diagnosis",
+      "why": "Repeat observations and review the diagnosis and response to treatment."
+     }
+    ]
+   },
+   {
+    "q": "Is there a possible source of infection?",
+    "answers": [
+     {
+      "answer": "Cough, pleuritic pain or breathlessness",
+      "pointsTo": "Community-acquired pneumonia",
+      "why": "New respiratory symptoms may identify a pulmonary source."
+     },
+     {
+      "answer": "Flank pain, urinary symptoms or a urinary catheter",
+      "pointsTo": "Pyelonephritis",
+      "why": "Systemic illness with flank symptoms suggests an upper urinary source; obstruction needs urgent drainage."
+     },
+     {
+      "answer": "Rapidly worsening limb pain or swelling",
+      "pointsTo": "Necrotising soft-tissue infection",
+      "why": "Pain out of proportion or rapid progression requires urgent surgical assessment."
+     }
+    ]
+   },
+   {
+    "q": "What would you like explained about the previous care?",
+    "answers": [
+     {
+      "answer": "Why the diagnosis was not recognised earlier",
+      "pointsTo": "Open disclosure and review of the care timeline",
+      "why": "Listen to concerns, review the records and arrange a follow-up explanation without assuming the outcome alone proves error."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Serial vital signs, mental state, perfusion and capillary glucose",
+    "why": "Detect deterioration, organ dysfunction and hypoglycaemia.",
+    "positive": "New altered mentation, tachypnoea, hypotension, poor perfusion or glucose below 4.0 mmol/L.",
+    "changes": "Escalate immediately; treat hypoglycaemia according to local protocol. Normal observations do not exclude early sepsis."
+   },
+   {
+    "test": "Blood cultures and source-directed cultures",
+    "why": "Identify the pathogen and guide antimicrobial treatment.",
+    "positive": "A pathogen grows in blood or a relevant source sample.",
+    "changes": "Hospital team adjusts treatment to the organism and susceptibility; negative cultures do not exclude sepsis. Collect before antibiotics only if this causes no meaningful delay."
+   },
+   {
+    "test": "Venous or arterial lactate",
+    "why": "Hospital assessment of metabolic stress and response to resuscitation.",
+    "positive": "Lactate above 2 mmol/L.",
+    "changes": "Prompts reassessment and monitoring; a normal result does not exclude sepsis. Do not delay transfer to obtain it."
+   },
+   {
+    "test": "Full blood count, creatinine, electrolytes, liver tests and coagulation",
+    "why": "Assess infection-associated abnormalities and acute organ dysfunction.",
+    "positive": "New creatinine rise, platelet fall or coagulation abnormality compared with baseline.",
+    "changes": "Supports hospital escalation and guides treatment and monitoring; normal results do not exclude sepsis."
+   },
+   {
+    "test": "Source-directed imaging",
+    "why": "Identify an infection focus or a source requiring drainage.",
+    "positive": "New chest infiltrate, obstructed collecting system or an abscess, depending on the suspected source.",
+    "changes": "Guides antimicrobial choice and urgent source control. Do not delay emergency transfer for imaging."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Community-acquired pneumonia",
+    "features": "New cough, fever or breathlessness with focal chest signs.",
+    "discriminator": "Pleuritic pain and focal crackles favour a pulmonary source.",
+    "tests": "Chest X-ray; blood and respiratory cultures if indicated.",
+    "expected": "New infiltrate; a respiratory or blood culture may identify a pathogen.",
+    "management": "Give oxygen if hypoxaemic and arrange source-appropriate empiric antibiotics under local guidance.",
+    "disposition": "ED by ambulance if deteriorating or organ dysfunction is suspected; otherwise review according to severity and treatment response."
+   },
+   {
+    "tier": "common",
+    "condition": "Pyelonephritis",
+    "features": "Fever or rigors with flank pain, sometimes preceded by dysuria.",
+    "discriminator": "Flank tenderness with systemic illness suggests upper urinary infection; colicky pain or anuria raises concern for obstruction.",
+    "tests": "Urine culture; renal ultrasound or CT in hospital if obstruction is suspected.",
+    "expected": "Urine grows a urinary pathogen; imaging may show hydronephrosis or a stone.",
+    "management": "Start locally recommended antibiotics; an infected obstructed kidney requires urgent drainage as well as antibiotics.",
+    "disposition": "Call 000 for sepsis or shock; urgent ED and urology assessment for suspected obstruction."
+   },
+   {
+    "tier": "common",
+    "condition": "Cellulitis",
+    "features": "Localised spreading erythema, warmth, tenderness and swelling, often at a skin break.",
+    "discriminator": "A discrete inflamed skin area provides a visible source; examine for a drainable collection.",
+    "tests": "Clinical diagnosis – no routine investigations required; culture purulent material if present.",
+    "expected": "Purulent material may grow a causative bacterium.",
+    "management": "Use antibiotics according to local guidance; drain an abscess when indicated.",
+    "disposition": "ED by ambulance for systemic deterioration; otherwise review within 24–48 hours if worsening or not responding."
+   },
+   {
+    "tier": "common",
+    "condition": "Acute cholecystitis",
+    "features": "Persistent right upper abdominal pain, often with fever and vomiting.",
+    "discriminator": "Right upper quadrant tenderness, particularly inspiratory arrest on palpation, suggests gallbladder inflammation.",
+    "tests": "Liver tests and abdominal ultrasound.",
+    "expected": "Ultrasound may show gallstones, gallbladder wall thickening or pericholecystic fluid.",
+    "management": "Provide resuscitation and hospital-directed antibiotics; arrange surgical assessment for source control.",
+    "disposition": "Urgent ED assessment; call 000 for shock or rapid deterioration."
+   },
+   {
+    "tier": "common",
+    "condition": "Influenza",
+    "features": "Abrupt fever, myalgia, cough and marked fatigue.",
+    "discriminator": "A rapid onset during influenza circulation or after a known exposure supports influenza.",
+    "tests": "Respiratory PCR when the result will guide treatment or infection control.",
+    "expected": "Influenza viral RNA detected.",
+    "management": "Support hydration and breathing; hospital-directed antiviral treatment may be indicated for severe illness. Assess for bacterial coinfection.",
+    "disposition": "ED by ambulance for severe breathlessness, confusion or deterioration; otherwise reassess if worsening or not improving as expected."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Catheter-associated bloodstream infection",
+    "features": "Rigors or systemic deterioration in a person with an intravascular catheter; the insertion site may look normal.",
+    "discriminator": "Symptoms temporally associated with catheter use or an inflamed catheter site raise suspicion.",
+    "tests": "Blood cultures from a peripheral vein and catheter in hospital, when feasible before antibiotics.",
+    "expected": "The same pathogen grows from catheter and peripheral blood cultures.",
+    "management": "Arrange urgent empiric IV antibiotics and hospital assessment of whether the catheter needs removal.",
+    "disposition": "Immediate ED transfer for suspected sepsis; hospital infectious diseases advice for confirmed infection."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Infective endocarditis",
+    "features": "Persistent fever or bacteraemia, sometimes with a new regurgitant murmur or embolic signs.",
+    "discriminator": "Prosthetic valve, injecting drug use or persistent positive blood cultures increases suspicion.",
+    "tests": "Multiple blood cultures before antibiotics if feasible without delay; echocardiography.",
+    "expected": "Repeated cultures grow a compatible organism; echocardiography may show a vegetation.",
+    "management": "Arrange hospital-directed IV antibiotics and assessment for valve surgery where indicated.",
+    "disposition": "Urgent ED assessment; immediate ambulance transfer if unstable. Hospital infectious diseases and cardiology review."
+   },
+   {
+    "tier": "rare",
+    "condition": "Malaria",
+    "features": "Fever or rigors after travel to a malaria-endemic area, with possible headache, vomiting or confusion.",
+    "discriminator": "A compatible travel history makes malaria an urgent consideration even if prophylaxis was taken.",
+    "tests": "Urgent malaria blood film and rapid antigen test in hospital; repeat films if initially negative and suspicion remains.",
+    "expected": "Malaria parasites on blood film or a positive malaria antigen test.",
+    "management": "Arrange urgent species- and severity-directed antimalarial treatment with specialist advice.",
+    "disposition": "Immediate ED assessment; call 000 for altered consciousness, shock or other severe illness."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Necrotising soft-tissue infection",
+    "features": "Rapidly progressive pain and swelling with systemic toxicity; early skin changes may be subtle.",
+    "discriminator": "Pain out of proportion to visible findings or rapidly spreading changes.",
+    "tests": "Urgent surgical assessment; operative exploration confirms the diagnosis. Imaging may assist if it does not delay surgery.",
+    "expected": "Operative findings of necrotic fascia or tissue.",
+    "management": "Arrange immediate surgical source control, resuscitation and broad-spectrum IV antibiotics under hospital guidance.",
+    "disposition": "Call 000 and alert the receiving ED to the need for urgent surgical assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Meningococcal disease",
+    "features": "Rapidly progressive fever or systemic illness, headache, confusion or a non-blanching rash.",
+    "discriminator": "A non-blanching purpuric rash is concerning, but may initially be absent.",
+    "tests": "Blood cultures and meningococcal PCR in hospital; lumbar puncture only when safe.",
+    "expected": "Neisseria meningitidis detected by culture or PCR.",
+    "management": "Call 000; if immediately available and locally indicated, give ceftriaxone 2 g IV or IM once in an adult, without delaying transfer.",
+    "disposition": "Immediate ED transfer; notify public health according to local requirements for contact management."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Febrile neutropenia",
+    "features": "Fever or acute deterioration during or after cancer treatment, sometimes with few localising signs.",
+    "discriminator": "Recent cytotoxic chemotherapy or known neutropenia makes even subtle infection time-critical.",
+    "tests": "Urgent hospital full blood count and blood cultures.",
+    "expected": "Neutropenia on full blood count; blood cultures may identify a pathogen.",
+    "management": "Arrange immediate hospital empiric antipseudomonal IV antibiotics under the local oncology pathway; do not wait for GP blood results.",
+    "disposition": "Immediate ED assessment; call 000 if unstable or rapidly deteriorating."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Diabetic ketoacidosis",
+    "features": "Vomiting, abdominal pain, dehydration and deep rapid breathing, sometimes with altered mental state.",
+    "discriminator": "Diabetes, insulin omission or a sodium-glucose cotransporter-2 inhibitor raises suspicion; infection can coexist.",
+    "tests": "Bedside glucose and blood ketones; hospital blood gas and electrolytes.",
+    "expected": "Raised ketones and metabolic acidosis; glucose is usually elevated but may be near normal.",
+    "management": "Arrange emergency fluids, insulin and electrolyte management under a hospital diabetic ketoacidosis protocol.",
+    "disposition": "Immediate ED transfer; call 000 if confused, severely unwell or unable to travel safely."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "ceftriaxone",
+    "dose": "Adult: 2 g once",
+    "route": "IV or IM",
+    "frequency": "Once before transfer if immediately available and indicated by local meningococcal guidance",
+    "duration": "One pre-transfer dose",
+    "adverse": "Rash, diarrhoea and anaphylaxis",
+    "contraindications": "Previous serious immediate cephalosporin allergy; neonatal restrictions require specialist guidance.",
+    "monitoring": "Observe for allergy; document dose and time. Do not delay transfer.",
+    "source": "Australian local meningococcal guidance; Therapeutic Guidelines"
+   },
+   {
+    "drug": "sodium chloride 0.9%",
+    "dose": "Adult: 250–500 mL bolus, then reassess",
+    "route": "IV",
+    "frequency": "Repeat according to response and emergency advice",
+    "duration": "During initial resuscitation",
+    "adverse": "Fluid overload and, with large volumes, hyperchloraemic acidosis",
+    "contraindications": "Use smaller reassessed boluses when fluid overload risk is high; shock still requires urgent treatment.",
+    "monitoring": "Reassess breathing, oxygen saturation, blood pressure and perfusion after each bolus; record total volume.",
+    "source": "Australian local sepsis and resuscitation protocols"
+   },
+   {
+    "drug": "oxygen",
+    "dose": "Titrate to oxygen saturation; generally 92–96% in adults, or 88–92% if at risk of hypercapnic respiratory failure",
+    "route": "Inhaled",
+    "frequency": "Continuous when indicated",
+    "duration": "Until reassessed by the receiving team",
+    "adverse": "Hyperoxia and possible carbon dioxide retention in susceptible patients",
+    "contraindications": "No absolute contraindication in life-threatening hypoxaemia",
+    "monitoring": "Repeat oxygen saturation and respiratory assessment.",
+    "source": "Australian local emergency oxygen guidance"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for suspected infection with new confusion, collapse, severe breathlessness, blue or mottled skin, poor perfusion or rapid deterioration.",
+    "Call 000 for a non-blanching rash, severe disproportionate soft-tissue pain, or a child who is difficult to rouse.",
+    "Do not delay ambulance transfer for tests or antibiotics."
+   ],
+   "amber": [
+    "Arrange urgent same-day reassessment for worsening pain or fever, reduced urine, repeated vomiting, inability to drink or new weakness.",
+    "After discharge, seek same-day assessment for recurrent fever or worsening symptoms."
+   ],
+   "green": [
+    "For stable illness managed outside hospital, review within 24 hours if not improving as expected or if the patient or carer remains concerned; return sooner for deterioration.",
+    "After hospital discharge, offer GP review within one week where feasible and further review in 2–4 weeks if recovery needs monitoring."
+   ]
+  },
+  "pearls": [
+   "Ask: “Could this be sepsis?” Infection with new organ dysfunction or rapid deterioration warrants emergency escalation.",
+   "Normal temperature, blood pressure or lactate, and a low qSOFA score, do not exclude sepsis.",
+   "Listen to the patient and carers about change from baseline; repeat observations rather than relying on the previous assessment.",
+   "Obtain cultures before antibiotics only when feasible without meaningful delay; pre-transfer treatment must not delay transport.",
+   "After stabilisation, review the timeline, practise open disclosure and arrange recovery follow-up."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Meningococcal disease",
+    "clue": "Poor feeding, lethargy, apnoea or low temperature may indicate serious infection; fever of 38°C or higher under 3 months warrants urgent emergency assessment."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Meningococcal disease",
+    "clue": "Rapid deterioration or a non-blanching rash requires emergency transfer; rash may initially be absent."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Pyelonephritis",
+    "clue": "Flank pain or urinary symptoms with systemic illness warrants urgent assessment and obstetric involvement."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Community-acquired pneumonia, Pyelonephritis",
+    "clue": "New confusion, falls or functional decline may be prominent even without fever; compare with baseline."
+   },
+   {
+    "variant": "Returned traveller",
+    "ddx": "Malaria",
+    "clue": "Ask about malaria-endemic travel and arrange urgent malaria testing for a compatible febrile illness."
+   },
+   {
+    "variant": "Injecting drug use",
+    "ddx": "Infective endocarditis, Cellulitis",
+    "clue": "Ask privately about injection sites and persistent fever; examine skin and consider blood cultures and echocardiography in hospital."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Meningococcal disease, Necrotising soft-tissue infection",
+    "clue": "Arrange retrieval early; give indicated time-critical treatment under local protocol without delaying transport."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the illness begin, and when did you or your family first notice a change for the worse?",
+    "why": "Establishes the speed and timeline of deterioration."
+   },
+   {
+    "area": "Previous assessment",
+    "q": "What were you told at the earlier review, what treatment was started, and what has changed since?",
+    "why": "Identifies diagnostic change and treatment failure without relying on the previous assessment."
+   },
+   {
+    "area": "Patient and carer concern",
+    "q": "Does this illness feel different from previous illnesses, and what worries you or your family most?",
+    "why": "A perceived major change can signal serious deterioration."
+   },
+   {
+    "area": "Systemic symptoms",
+    "q": "Have you had fever, shaking chills, sweats or felt unusually cold?",
+    "why": "Characterises possible systemic infection; absence of fever does not exclude it."
+   },
+   {
+    "area": "Respiratory source",
+    "q": "Have you developed cough, sputum, pain on breathing or increasing breathlessness?",
+    "why": "Identifies pneumonia and respiratory deterioration."
+   },
+   {
+    "area": "Urinary source",
+    "q": "Any burning or frequency when passing urine, flank pain, catheter problems or reduction in urine output?",
+    "why": "Suggests urinary infection, obstruction or organ dysfunction."
+   },
+   {
+    "area": "Abdominal and pelvic source",
+    "q": "Where is the abdominal or pelvic pain, is it constant, and are there vomiting, jaundice or abnormal discharge?",
+    "why": "Helps localise an abdominal or pelvic source requiring urgent treatment."
+   },
+   {
+    "area": "Skin and soft tissue",
+    "q": "Are there wounds, spreading redness, swelling or pain much worse than the skin looks?",
+    "why": "Identifies cellulitis, abscess or possible necrotising infection."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Any new confusion, severe headache, neck stiffness, light sensitivity, seizure or difficulty staying awake?",
+    "why": "Detects acute neurological dysfunction and possible meningitis."
+   },
+   {
+    "area": "Perfusion and function",
+    "q": "Have you collapsed, become dizzy on standing, or become unable to walk, drink or manage usual activities?",
+    "why": "Assesses shock, dehydration and functional deterioration."
+   },
+   {
+    "area": "Host risks",
+    "q": "Have you recently had chemotherapy, taken immune-suppressing medicines, or had your spleen removed?",
+    "why": "Identifies patients at risk of rapidly progressive infection with few local signs."
+   },
+   {
+    "area": "Procedures and devices",
+    "q": "Have you recently been in hospital, had surgery or dental treatment, or had a catheter or implanted device?",
+    "why": "Identifies procedure- and device-related sources."
+   },
+   {
+    "area": "Exposures",
+    "q": "Have you travelled recently, had an animal bite, or had relevant freshwater, soil or occupational exposure?",
+    "why": "Can identify malaria or other exposure-associated infections."
+   },
+   {
+    "area": "Reproductive history",
+    "q": "Could you be pregnant, or have you recently given birth or had a miscarriage?",
+    "why": "Identifies pregnancy-related infection and the need for obstetric escalation."
+   },
+   {
+    "area": "Medicines and allergies",
+    "q": "Which antibiotics or other medicines have you taken, when was the last dose, and what happened with any antibiotic allergy?",
+    "why": "Guides emergency treatment and handover."
+   }
+  ]
+ }
 }

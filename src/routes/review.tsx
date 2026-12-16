@@ -46,7 +46,7 @@ function Review() {
 
   return (
     <main className="mx-auto max-w-6xl p-4 space-y-4">
-      <Link to="/" className="inline-flex items-center gap-1 text-sm text-muted-foreground"><ArrowLeft className="h-4 w-4" /> Home</Link>
+      <Link to="/atlas" className="inline-flex items-center gap-1 text-sm text-muted-foreground"><ArrowLeft className="h-4 w-4" /> Home</Link>
       <h1 className="text-2xl font-semibold">Review queue</h1>
       <p className="text-sm text-muted-foreground">Recovered drafts are unreviewed. Only items you approve, and that pass the sheet checks, are loaded into the atlas.</p>
       {queue.isPending && <p>Loading drafts…</p>}

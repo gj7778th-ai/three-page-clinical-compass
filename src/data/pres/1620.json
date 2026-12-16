@@ -408,6 +408,26 @@
   {
    "group": "Aboriginal and Torres Strait Islander veterans",
    "advice": "Offer culturally safe care, choice of support person and connection with an Aboriginal Community Controlled Health Organisation if desired."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Assess the young person’s capacity to consent and offer confidential discussion as appropriate. Reconcile medicines across paediatric, military and civilian services, checking age-, weight- and indication-specific doses."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter and ask about medicines obtained overseas, including their ingredients where known. With consent, reconcile these with Australian prescriptions and use translated or visual instructions where helpful."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider telehealth and local pharmacist involvement when reconciling prescriptions from different clinicians. Check access to dispensing, monitoring and follow-up before changing the regimen."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and assess decision-making capacity without assumptions; involve a support person with the patient’s consent. Check whether packaging, formulations and administration devices are practical for the patient."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask respectfully about all medicines, including gender-affirming hormones or HIV prevention or treatment medicines, and check for interactions without making assumptions. Discuss confidentiality and use the patient’s preferred name and pronouns."
   }
  ],
  "patientEducation": [
@@ -703,6 +723,367 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Anticholinergic adverse effects mistaken for primary urinary, bowel or cognitive disease",
+   "clue": "Ask about new constipation, urinary difficulty and attention changes after an anticholinergic medicine; assess falls and cognition.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Unintentional duplicate prescribing or duplicate active ingredients",
+   "clue": "Ask about overseas-obtained medicines and identify their active ingredients; offer a qualified interpreter.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural or remote",
+   "ddx": "Nonadherence or unintentional missed doses due to regimen complexity, cost or access",
+   "clue": "Ask about dispensing, transport and monitoring access before changing the regimen.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Do any packets contain the same active ingredient or have conflicting instructions?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Unintentional duplicate prescribing or duplicate active ingredients",
+      "why": "Different brands or prescribers may conceal overlapping treatment."
+     }
+    ]
+   },
+   {
+    "q": "Did a symptom begin after a medicine was started or changed?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Adverse drug reaction or drug–drug interaction",
+      "why": "A plausible temporal relationship warrants review of the medicine and other causes."
+     }
+    ]
+   },
+   {
+    "q": "Have regular medicines recently been missed, reduced or stopped?",
+    "answers": [
+     {
+      "answer": "Yes, followed by sweating, diarrhoea or restlessness",
+      "pointsTo": "Withdrawal or rebound symptoms after abrupt interruption",
+      "why": "The timing and symptom pattern may fit opioid withdrawal."
+     }
+    ]
+   },
+   {
+    "q": "Is the person unusually difficult to wake or breathing abnormally?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Opioid or sedative overdose with respiratory depression",
+      "why": "This is an emergency; call 000."
+     }
+    ]
+   },
+   {
+    "q": "Have you had a head injury, black stools or vomiting blood while taking an anticoagulant?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Major bleeding or intracranial haemorrhage on anticoagulants",
+      "why": "Major bleeding requires emergency assessment."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Priorities",
+    "q": "What prompted the review now, and which medicine or outcome worries you most?",
+    "why": "Establishes the veteran's goals and timing."
+   },
+   {
+    "area": "Immediate safety",
+    "q": "Have you had unusual sleepiness, slow breathing, collapse, seizures, severe bleeding or thoughts of ending your life?",
+    "why": "Identifies emergencies requiring immediate action."
+   },
+   {
+    "area": "Inventory",
+    "q": "Can we look at all packets, injections, inhalers, as-needed medicines, supplements and military-issued supplies?",
+    "why": "Finds products absent from electronic lists."
+   },
+   {
+    "area": "Actual use",
+    "q": "For each medicine, what dose and formulation do you actually take, when, and what do you understand it is for?",
+    "why": "Identifies discrepancies and unclear indications."
+   },
+   {
+    "area": "Prescribers and transitions",
+    "q": "Who prescribed each medicine, and have you recently left ADF care, been deployed or left hospital?",
+    "why": "Locates records and transition-related discrepancies."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did any symptom start, and did it change after a medicine was started, stopped or adjusted?",
+    "why": "Assesses a possible medicine-related timeline."
+   },
+   {
+    "area": "Character and impact",
+    "q": "What does the problem feel like, how often does it occur, and how does it affect sleep, driving, work or daily activities?",
+    "why": "Measures symptom pattern and functional harm."
+   },
+   {
+    "area": "Triggers and exposures",
+    "q": "Does it follow a dose, missed dose, alcohol, cannabis, another substance or a supplement?",
+    "why": "Identifies interactions and possible withdrawal."
+   },
+   {
+    "area": "Sedation and breathing",
+    "q": "Have you had falls, daytime drowsiness, loud snoring or witnessed pauses in breathing?",
+    "why": "Identifies sedative harm and possible sleep apnoea."
+   },
+   {
+    "area": "Bleeding and other effects",
+    "q": "Any bruising, black stools, blood in urine, constipation, difficulty passing urine, dizziness or confusion?",
+    "why": "Targets important medicine-related harms."
+   },
+   {
+    "area": "Missed doses and withdrawal",
+    "q": "Which medicines have been hard to obtain or take, when was the last dose, and what happened when you missed one?",
+    "why": "Identifies access barriers and withdrawal risk."
+   },
+   {
+    "area": "Benefit and goals",
+    "q": "Which medicines help, which cause problems, and have you previously tried reducing any?",
+    "why": "Supports a shared, individualised review."
+   },
+   {
+    "area": "Allergies and monitoring",
+    "q": "What allergies or serious reactions have you had, and who arranges blood tests or medicine-level monitoring?",
+    "why": "Prevents re-exposure and identifies monitoring gaps."
+   },
+   {
+    "area": "Consent and practical support",
+    "q": "May we contact your clinicians and pharmacies, and would an interpreter, trusted person or packaging support help?",
+    "why": "Enables safe reconciliation and accessible decision-making."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Original containers and medication reconciliation",
+    "why": "Compare actual use with pharmacy, ADF and civilian records.",
+    "positive": "The same active ingredient appears twice or the actual dose conflicts with the intended regimen.",
+    "changes": "Clarify the regimen with the veteran and prescribers; update the shared list."
+   },
+   {
+    "test": "Creatinine, eGFR and electrolytes",
+    "why": "Assess kidney function when relevant to medicines, illness or monitoring.",
+    "positive": "A new creatinine rise, reduced eGFR or abnormal potassium compared with baseline.",
+    "changes": "Review nephrotoxic and renally cleared medicines and assess urgency."
+   },
+   {
+    "test": "Full blood count",
+    "why": "Investigate suspected bleeding or other clinically indicated problems.",
+    "positive": "New anaemia compared with baseline.",
+    "changes": "Assess for bleeding and other causes; escalate according to severity."
+   },
+   {
+    "test": "INR",
+    "why": "Assess anticoagulation in a person taking warfarin, particularly after a relevant medicine change.",
+    "positive": "INR outside the person's target range.",
+    "changes": "Contact the anticoagulation clinician and act according to the INR and bleeding status."
+   },
+   {
+    "test": "ECG",
+    "why": "Assess syncope, palpitations or clinically important QT-prolonging medicine exposure.",
+    "positive": "QTc above 500 ms or a relevant arrhythmia.",
+    "changes": "Arrange urgent review in context and assess medicines and electrolytes."
+   },
+   {
+    "test": "Postural blood pressure",
+    "why": "Investigate dizziness or falls when appropriate.",
+    "positive": "Systolic fall of at least 20 mmHg or diastolic fall of at least 10 mmHg within 3 minutes of standing.",
+    "changes": "Review contributing medicines, hydration and other causes."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Unintentional duplicate prescribing or duplicate active ingredients",
+    "features": "Two packets or prescriptions contain the same active ingredient, sometimes under different brand names.",
+    "discriminator": "Both are being taken because each was thought to be a different medicine.",
+    "tests": "Compare original containers, actual use and dispensing records with prescriber instructions.",
+    "expected": "Overlapping active ingredient and dosing instructions.",
+    "management": "Confirm the intended regimen with the veteran and prescribers before removing the duplicate; issue one dated list.",
+    "disposition": "Same-day review if toxicity or an imminent dosing error is possible; otherwise review within 1–2 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Dose, formulation or administration discrepancy",
+    "features": "The dose, timing or release formulation taken differs from the intended prescription.",
+    "discriminator": "A modified-release preparation or changed dose is being used according to an outdated instruction.",
+    "tests": "Compare the labelled container and actual administration with the current prescriber's plan.",
+    "expected": "A specific dose, formulation or timing mismatch.",
+    "management": "Clarify the intended regimen with the prescriber and pharmacy; provide written instructions.",
+    "disposition": "Same-day review for a potentially harmful discrepancy; otherwise review within 1–2 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Adverse drug reaction or drug–drug interaction",
+    "features": "A new symptom follows introduction, dose escalation or combination of medicines.",
+    "discriminator": "The timing and known effects of the implicated medicine fit the symptom.",
+    "tests": "Clinical diagnosis – no routine investigations required; use targeted tests when indicated by the suspected reaction.",
+    "expected": "A plausible temporal and pharmacological relationship.",
+    "management": "Assess severity and alternatives; agree on a monitored change to the implicated medicine with its prescriber.",
+    "disposition": "Same-day review for significant harm; otherwise review within 1–2 weeks after the change."
+   },
+   {
+    "tier": "common",
+    "condition": "Prescribing cascade",
+    "features": "A medicine was added to treat a symptom that began after another medicine.",
+    "discriminator": "The treated symptom is a recognised effect of the earlier medicine and followed its introduction.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A plausible sequence linking the first medicine, symptom and subsequent prescription.",
+    "management": "Review the original medicine and the indication for the added medicine; change one at a time where feasible.",
+    "disposition": "GP review within 1–2 weeks after a change; involve the relevant prescriber."
+   },
+   {
+    "tier": "common",
+    "condition": "Nonadherence or unintentional missed doses due to regimen complexity, cost or access",
+    "features": "Doses are missed because of multiple schedules, supply gaps, cost or difficulty using packaging.",
+    "discriminator": "The veteran describes a practical barrier linked to missed doses.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Actual use differs from the agreed regimen because of an identified barrier.",
+    "management": "Address the barrier, simplify the schedule if appropriate and consider pharmacy support or a dose administration aid.",
+    "disposition": "Same-day review if interruption risks serious harm; otherwise GP review within 1–2 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Persistent or undertreated underlying pain, insomnia, anxiety or depression",
+    "features": "The original symptoms remain troublesome despite the reported regimen.",
+    "discriminator": "Symptoms persist without a clear relationship to a recent medicine change and impair the person's goals.",
+    "tests": "Clinical diagnosis – no routine investigations required; assess the specific symptom and investigate red flags as indicated.",
+    "expected": "Ongoing condition-specific symptoms and functional impairment.",
+    "management": "Reassess the diagnosis, treatment benefit and patient goals; offer condition-specific non-drug care and review current treatment.",
+    "disposition": "GP review within 1–2 weeks; escalate urgently for immediate suicide risk or other acute danger."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Withdrawal or rebound symptoms after abrupt interruption",
+    "features": "Symptoms develop after a regular dependence-forming medicine is missed or stopped.",
+    "discriminator": "After opioid interruption, sweating, diarrhoea, restlessness and increased pain may occur together.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A compatible symptom pattern following interruption of the implicated medicine.",
+    "management": "Assess the last dose and severity; contact the prescriber and agree on a supervised plan rather than an abrupt taper.",
+    "disposition": "Same-day clinician review; ED for severe withdrawal, seizures or delirium."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Inappropriate omission of an indicated preventive or disease-modifying medicine",
+    "features": "A previously indicated treatment is absent from the current regimen after a transition or supply interruption.",
+    "discriminator": "Records confirm an ongoing indication but no documented decision to stop.",
+    "tests": "Compare the current regimen with specialist letters and the indication-specific treatment plan.",
+    "expected": "An indicated medicine is missing without a documented clinical reason.",
+    "management": "Confirm the indication, contraindications and intended plan with the treating clinician before restarting.",
+    "disposition": "Same-day review if interruption poses imminent harm; otherwise review within 1–2 weeks."
+   },
+   {
+    "tier": "rare",
+    "condition": "Serotonin syndrome",
+    "features": "Agitation, sweating, tremor, hyperreflexia or clonus after serotonergic medicine exposure.",
+    "discriminator": "Clonus and hyperreflexia following a serotonergic addition or dose increase.",
+    "tests": "Clinical diagnosis – no routine investigations required to recognise suspected toxicity.",
+    "expected": "Compatible neuromuscular findings and serotonergic exposure.",
+    "management": "Stop implicated serotonergic medicines and arrange urgent supportive care; do not delay transfer for tests.",
+    "disposition": "ED urgently; call 000 for severe symptoms, hyperthermia, altered consciousness or deterioration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Opioid or sedative overdose with respiratory depression",
+    "features": "Reduced consciousness and slow or abnormal breathing after possible opioid or sedative exposure.",
+    "discriminator": "Respiratory depression with suspected opioid exposure.",
+    "tests": "Clinical diagnosis – no routine investigations required before emergency treatment.",
+    "expected": "Markedly reduced alertness or abnormal breathing.",
+    "management": "Call 000; give intranasal naloxone 1.8 mg if opioid overdose is suspected, repeat every 2–3 minutes with a new device if needed, and follow dispatcher instructions.",
+    "disposition": "Ambulance to ED even if the person initially responds to naloxone."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Major bleeding or intracranial haemorrhage on anticoagulants",
+    "features": "Vomiting blood, black stools, collapse, severe headache or neurological symptoms in a person taking an anticoagulant.",
+    "discriminator": "Head injury or new neurological symptoms during anticoagulant use raises concern for intracranial bleeding.",
+    "tests": "Emergency assessment and CT brain when intracranial haemorrhage is suspected.",
+    "expected": "CT may show intracranial blood; a normal early clinical examination does not exclude bleeding.",
+    "management": "Call 000 for major bleeding or concerning neurological symptoms; inform the emergency team of the anticoagulant and last dose if known.",
+    "disposition": "Immediate ED assessment by ambulance when unstable or neurological symptoms are present."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Anticholinergic adverse effects mistaken for primary urinary, bowel or cognitive disease",
+    "features": "Dry mouth, constipation, urinary retention or impaired attention after anticholinergic exposure.",
+    "discriminator": "Several characteristic effects begin or worsen after an anticholinergic medicine or dose increase.",
+    "tests": "Clinical diagnosis – no routine investigations required; assess urinary retention and other causes when indicated.",
+    "expected": "A compatible symptom pattern and temporal relationship to anticholinergic exposure.",
+    "management": "Review the implicated medicine and anticholinergic burden with the prescriber; make a monitored change if appropriate.",
+    "disposition": "Same-day assessment for inability to pass urine or acute confusion; otherwise GP review within 1–2 weeks."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Naloxone",
+    "dose": "1.8 mg per spray; repeat with a new device every 2–3 minutes if not responding or breathing worsens",
+    "route": "Intranasal",
+    "frequency": "As needed for suspected opioid overdose",
+    "duration": "Until emergency services take over",
+    "adverse": "May precipitate opioid withdrawal, agitation or vomiting; sedation may recur.",
+    "contraindications": "Do not withhold in suspected life-threatening opioid overdose.",
+    "monitoring": "Call 000 and continuously observe breathing and consciousness; emergency assessment is required even after response.",
+    "source": "Australian Government Take Home Naloxone program; relevant Australian product information."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for unresponsiveness, abnormal breathing, collapse, seizure, major bleeding or immediate danger of self-harm.",
+    "For suspected opioid overdose, give available naloxone and follow dispatcher instructions."
+   ],
+   "amber": [
+    "Seek same-day review for marked drowsiness, confusion, repeated falls, significant withdrawal or a potentially serious dosing error.",
+    "For a suspected incorrect dose without immediate life-threatening features, call the Poisons Information Centre on 13 11 26.",
+    "Seek prompt assessment for black stools, a head injury while taking an anticoagulant or inability to pass urine."
+   ],
+   "green": [
+    "Bring all medicine containers and lists to the review.",
+    "Do not abruptly stop long-term opioids, benzodiazepines or other regular medicines without a clinician's plan.",
+    "Review the reconciled list and agreed changes within 1–2 weeks if stable."
+   ]
+  },
+  "pearls": [
+   "Actual use and original containers are starting points; no single electronic record is necessarily complete.",
+   "With consent, agree on one coordinating prescriber and share the dated list with relevant clinicians and the pharmacy.",
+   "A GP-referred Home Medicines Review can support reconciliation; check current eligibility without delaying urgent care.",
+   "Change one medicine at a time where feasible, with a monitoring and contingency plan.",
+   "Check current Australian Medicines Handbook or Therapeutic Guidelines advice for medicine-specific dosing and tapering."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Anticholinergic adverse effects mistaken for primary urinary, bowel or cognitive disease",
+    "clue": "Ask about new constipation, urinary difficulty and attention changes after an anticholinergic medicine; assess falls and cognition."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Unintentional duplicate prescribing or duplicate active ingredients",
+    "clue": "Ask about overseas-obtained medicines and identify their active ingredients; offer a qualified interpreter."
+   },
+   {
+    "variant": "Rural or remote",
+    "ddx": "Nonadherence or unintentional missed doses due to regimen complexity, cost or access",
+    "clue": "Ask about dispensing, transport and monitoring access before changing the regimen."
+   }
+  ]
+ }
 }

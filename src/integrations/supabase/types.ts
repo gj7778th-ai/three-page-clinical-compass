@@ -14,6 +14,43 @@ export type Database = {
   }
   public: {
     Tables: {
+      access_codes: {
+        Row: {
+          cancelled_at: string | null
+          code_hash: string
+          created_at: string
+          created_by: string
+          id: string
+          months: number
+          note: string
+          redeemed_at: string | null
+          redeemed_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          cancelled_at?: string | null
+          code_hash: string
+          created_at?: string
+          created_by?: string
+          id?: string
+          months?: number
+          note?: string
+          redeemed_at?: string | null
+          redeemed_by?: string | null
+        }
+        Update: {
+          cancelled_at?: string | null
+          code_hash?: string
+          created_at?: string
+          created_by?: string
+          id?: string
+          months?: number
+          note?: string
+          redeemed_at?: string | null
+          redeemed_by?: string | null
+        }
+        Relationships: []
+      }
       content_overrides: {
         Row: {
           body: string | null
@@ -122,6 +159,113 @@ export type Database = {
         }
         Relationships: []
       }
+      free_access: {
+        Row: {
+          code_id: string | null
+          ends_at: string
+          id: string
+          starts_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          code_id?: string | null
+          ends_at: string
+          id?: string
+          starts_at?: string
+          user_id: string
+        }
+        Update: {
+          code_id?: string | null
+          ends_at?: string
+          id?: string
+          starts_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "free_access_code_id_fkey"
+            columns: ["code_id"]
+            isOneToOne: false
+            referencedRelation: "access_codes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      guide_pictures: {
+        Row: {
+          attribution: string
+          caption: string
+          guide_slug: string
+          heading: string
+          object_path: string
+          slot_id: string
+          updated_at: string
+          uploaded_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          attribution: string
+          caption: string
+          guide_slug: string
+          heading: string
+          object_path: string
+          slot_id: string
+          updated_at?: string
+          uploaded_by?: string
+        }
+        Update: {
+          attribution?: string
+          caption?: string
+          guide_slug?: string
+          heading?: string
+          object_path?: string
+          slot_id?: string
+          updated_at?: string
+          uploaded_by?: string
+        }
+        Relationships: []
+      }
+      hub_projects: {
+        Row: {
+          coming_soon: boolean
+          created_at: string
+          description: string
+          hidden: boolean
+          id: string
+          image_url: string
+          sort_order: number
+          title: string
+          updated_at: string
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          coming_soon?: boolean
+          created_at?: string
+          description?: string
+          hidden?: boolean
+          id?: string
+          image_url?: string
+          sort_order?: number
+          title: string
+          updated_at?: string
+          url?: string
+        }
+        Update: {
+          coming_soon?: boolean
+          created_at?: string
+          description?: string
+          hidden?: boolean
+          id?: string
+          image_url?: string
+          sort_order?: number
+          title?: string
+          updated_at?: string
+          url?: string
+        }
+        Relationships: []
+      }
       picture_edit_requests: {
         Row: {
           aspects: string[]
@@ -159,6 +303,65 @@ export type Database = {
         }
         Relationships: []
       }
+      picture_overrides: {
+        Row: {
+          action: string
+          caption: string | null
+          id: string
+          object_path: string | null
+          page_path: string
+          picture_key: string
+          updated_at: string
+          updated_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          caption?: string | null
+          id?: string
+          object_path?: string | null
+          page_path: string
+          picture_key: string
+          updated_at?: string
+          updated_by?: string
+        }
+        Update: {
+          action?: string
+          caption?: string | null
+          id?: string
+          object_path?: string | null
+          page_path?: string
+          picture_key?: string
+          updated_at?: string
+          updated_by?: string
+        }
+        Relationships: []
+      }
+      policy_consents: {
+        Row: {
+          accepted_at: string
+          id: string
+          policy: string
+          user_id: string
+          version: string
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string
+          id?: string
+          policy?: string
+          user_id: string
+          version: string
+        }
+        Update: {
+          accepted_at?: string
+          id?: string
+          policy?: string
+          user_id?: string
+          version?: string
+        }
+        Relationships: []
+      }
       presentation_review_log: {
         Row: {
           author_id: string | null
@@ -192,6 +395,28 @@ export type Database = {
           id?: string
           presentation_number?: string
           reviewed_on?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      site_status: {
+        Row: {
+          id: string
+          message: string
+          offline: boolean
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          message?: string
+          offline?: boolean
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          message?: string
+          offline?: boolean
           updated_at?: string
         }
         Relationships: []
@@ -270,6 +495,11 @@ export type Database = {
     }
     Functions: {
       add_editor: { Args: { _email: string }; Returns: undefined }
+      cancel_access_code: { Args: { _id: string }; Returns: undefined }
+      create_access_code: {
+        Args: { _months: number; _note: string }
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -285,6 +515,7 @@ export type Database = {
           user_id: string
         }[]
       }
+      redeem_access_code: { Args: { _code: string }; Returns: string }
       remove_editor: { Args: { _uid: string }; Returns: undefined }
     }
     Enums: {

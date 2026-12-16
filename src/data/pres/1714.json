@@ -328,6 +328,22 @@
   {
    "group": "Patients with communication or access barriers",
    "advice": "Offer a professional interpreter, accessible written information, appropriate contact methods and practical assistance with appointments."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Check age-specific reference ranges and urgently review time-critical results, including abnormal newborn screening results. Contact the parent or carer promptly and arrange paediatric assessment when indicated."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Confirm a reliable way to contact the patient and arrange follow-up testing or assessment locally where possible. If urgent review is needed, coordinate retrieval or transfer with the receiving service."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and reasonable adjustments for follow-up, and assess decision-specific capacity without assumptions. Involve a support person or substitute decision-maker with consent or lawful authority."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Interpret results using relevant anatomy, medicines and hormone use rather than assumptions based on gender. Confirm the patient's name, pronouns and safe contact method to protect privacy when communicating results."
   }
  ],
  "patientEducation": [
@@ -599,6 +615,320 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What was the exact result, and how is the patient now?",
+    "answers": [
+     {
+      "answer": "Critical result or severe current symptoms",
+      "pointsTo": "Immediate clinician assessment and possible ED transfer",
+      "why": "The patient may be at immediate risk."
+     },
+     {
+      "answer": "Positive bowel or cervical screening result, or suspicious imaging",
+      "pointsTo": "Result-specific diagnostic pathway",
+      "why": "A screening result or suspicious finding needs further assessment, even without symptoms."
+     }
+    ]
+   },
+   {
+    "q": "Was the result already acted on elsewhere?",
+    "answers": [
+     {
+      "answer": "A subsequent clinician or service has a documented plan",
+      "pointsTo": "Confirm the plan and responsibility",
+      "why": "An apparently outstanding result may already have been addressed."
+     },
+     {
+      "answer": "No action can be verified",
+      "pointsTo": "Assign a clinician and track the next step",
+      "why": "A sent referral or filed report alone does not close the loop."
+     }
+    ]
+   },
+   {
+    "q": "Does the report suggest haemolysis, an amended result or another specimen problem?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Discuss with the laboratory and confirm when appropriate",
+      "why": "Artefact is possible, but a critical result still requires immediate clinical assessment."
+     }
+    ]
+   },
+   {
+    "q": "Is the result a time-sensitive infection or pregnancy-related abnormality?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Same-day result-specific clinical review and relevant service contact",
+      "why": "Treatment, public health action or maternity assessment may be time-sensitive."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Original signed report and audit trail",
+    "why": "Verify identity, result, timing, flags, communications and any previous action.",
+    "positive": "A confirmed abnormal result with no documented completed action.",
+    "changes": "Assign a clinician and urgency based on the actual report and current condition."
+   },
+   {
+    "test": "Prior and subsequent results and external care records",
+    "why": "Determine whether the abnormality persisted or was already addressed.",
+    "positive": "A subsequent result, specialist plan or completed treatment directly addresses the finding.",
+    "changes": "Confirm current ownership and communicate the verified plan."
+   },
+   {
+    "test": "Repeat result-specific investigation",
+    "why": "Assess current severity or confirm persistence, identity or specimen quality when needed.",
+    "positive": "The abnormality persists on a correctly collected specimen.",
+    "changes": "Direct result-specific treatment or referral; do not delay emergency care while waiting."
+   },
+   {
+    "test": "ECG and urgent repeat electrolytes for concerning potassium",
+    "why": "Assess cardiac effects and current potassium, without relying on ECG to exclude danger.",
+    "positive": "Elevated potassium; ECG may show peaked T waves, QRS widening or bradyarrhythmia.",
+    "changes": "Arrange emergency assessment for severe hyperkalaemia; a normal ECG does not exclude it."
+   },
+   {
+    "test": "Diagnostic colonoscopy assessment after positive iFOBT",
+    "why": "Investigate the source of occult bleeding.",
+    "positive": "A polyp, malignancy or other bleeding source is identified.",
+    "changes": "Arrange lesion-specific management; repeating iFOBT is not a substitute."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Abnormal result not reviewed",
+    "features": "Report arrived during inbox backlog, leave without cover or incorrect filing.",
+    "discriminator": "No clinician review is recorded.",
+    "tests": "Inspect the report and inbox audit trail.",
+    "expected": "Received abnormal report without a documented review or delegated owner.",
+    "management": "Assign a clinician immediately, assess result-specific urgency and correct inbox cover.",
+    "disposition": "Review and contact the patient today for urgent findings; agree a specific review date for lower-risk findings."
+   },
+   {
+    "tier": "common",
+    "condition": "Reviewed result not communicated",
+    "features": "A clinician reviewed the abnormal report but the patient has not received the result or plan.",
+    "discriminator": "Review is recorded without confirmed patient communication.",
+    "tests": "Review notes and contact records; ask the patient what they received.",
+    "expected": "Documented review but no verified disclosure or completed recall.",
+    "management": "Explain the result, apologise for the delay, agree the next action and use teach-back.",
+    "disposition": "Contact today if urgent; track the agreed action until completed."
+   },
+   {
+    "tier": "common",
+    "condition": "Uncompleted recall due to contact or access barriers",
+    "features": "Contact attempts, attendance or booking failed, or practical support was unavailable.",
+    "discriminator": "The patient may not have received or been able to act on the recall.",
+    "tests": "Review contact attempts and ask about safe contact methods, language, cost and transport.",
+    "expected": "An unsuccessful or inaccessible communication or appointment pathway.",
+    "management": "Use confidential, risk-proportionate contact attempts and arrange interpreter or practical support as appropriate.",
+    "disposition": "Escalate high-risk recalls immediately; name an owner and continue tracking."
+   },
+   {
+    "tier": "common",
+    "condition": "Referral or repeat test not completed",
+    "features": "The next investigation or referral was requested but receipt, booking or completion is unconfirmed.",
+    "discriminator": "A request exists without evidence that the action occurred.",
+    "tests": "Check the receiving service, booking and subsequent report.",
+    "expected": "Referral not received or accepted, appointment not completed, or repeat specimen not collected.",
+    "management": "Reissue or expedite the request, address barriers and record the responsible clinician and deadline.",
+    "disposition": "Follow up today for urgent actions; otherwise set a result-specific completion date."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Report misrouting or electronic interface failure",
+    "features": "The report was sent to an obsolete provider, incorrect inbox or failed electronic interface.",
+    "discriminator": "The receiving record differs from the intended ordering clinician or practice.",
+    "tests": "Compare laboratory dispatch details with the practice inbox and patient identifiers.",
+    "expected": "A missing, misdirected or rejected report.",
+    "management": "Obtain the verified report, assign a clinician and notify the relevant provider or system lead.",
+    "disposition": "Act on clinical urgency immediately and track correction of the routing failure."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Handover failure between services",
+    "features": "An abnormal result arose around discharge or specialist care without a clear follow-up owner.",
+    "discriminator": "Services have different or absent documented expectations about responsibility.",
+    "tests": "Obtain the discharge summary, report and receiving service's plan.",
+    "expected": "No confirmed clinician or service accepted responsibility for the outstanding action.",
+    "management": "Arrange direct clinician-to-clinician handover and document acceptance, action and deadline.",
+    "disposition": "Same-day handover for urgent findings; track through completion or justified transfer."
+   },
+   {
+    "tier": "rare",
+    "condition": "Specimen identification or analytical error",
+    "features": "Identifiers conflict, the laboratory issues an amendment, or the result is discordant with the clinical context.",
+    "discriminator": "Laboratory verification identifies a specimen or analytical problem.",
+    "tests": "Check identifiers and amended reports; discuss with the laboratory and recollect if advised.",
+    "expected": "Confirmed mismatch, analytical issue or corrected report.",
+    "management": "Protect both patient safety and the record; follow the laboratory's correction and incident process.",
+    "disposition": "Urgent clinical review according to the original result; do not defer emergency care pending verification."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Severe hyperkalaemia",
+    "features": "Markedly elevated potassium may cause weakness, bradyarrhythmia or collapse.",
+    "discriminator": "Potassium at or above 6.5 mmol/L is a severe abnormality requiring immediate assessment.",
+    "tests": "Review potassium and haemolysis comment; obtain ECG and urgent repeat electrolytes when appropriate.",
+    "expected": "Elevated potassium; ECG may show peaked T waves or QRS widening, but can be normal.",
+    "management": "Arrange emergency assessment and direct handover; emergency treatment follows the applicable protocol.",
+    "disposition": "Immediate ED assessment; call 000 if acutely unwell or ambulance transfer is indicated."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Positive bowel screening test",
+    "features": "A positive iFOBT indicates occult blood and needs diagnostic assessment, even without symptoms.",
+    "discriminator": "A prior positive iFOBT is not resolved by repeating the screening test.",
+    "tests": "Review the original iFOBT and arrange colonoscopy assessment.",
+    "expected": "Positive iFOBT; colonoscopy may identify a polyp, malignancy or another bleeding source.",
+    "management": "Explain the result and expedite colonoscopy referral; track acceptance and completion.",
+    "disposition": "Contact and arrange referral today; expedite further if bleeding or other concerning symptoms are present."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Suspicious incidental imaging finding",
+    "features": "Imaging describes a suspicious lesion or recommends further imaging or specialist assessment.",
+    "discriminator": "The report contains a specific concerning finding or follow-up recommendation without an owner.",
+    "tests": "Review the original images or report and compare relevant prior imaging.",
+    "expected": "A suspicious lesion or explicit recommendation for further assessment.",
+    "management": "Arrange the report-specific investigation or specialty referral and track the outcome.",
+    "disposition": "Clinical review and patient contact today for possible malignancy; expedite referral according to the finding."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Haemolysed specimen with apparently elevated potassium",
+    "features": "The laboratory reports haemolysis alongside an elevated potassium result.",
+    "discriminator": "Haemolysis can falsely raise potassium but does not exclude true hyperkalaemia.",
+    "tests": "Check the laboratory comment and repeat potassium using an appropriate specimen when clinically safe.",
+    "expected": "A haemolysis flag; repeat potassium may be normal if the elevation was artefactual.",
+    "management": "Assess the patient and severity immediately; do not delay emergency care solely to repeat the sample.",
+    "disposition": "Immediate ED assessment for a severe result or an unwell patient; otherwise arrange prompt repeat and named review."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Result already actioned by another service",
+    "features": "The local record appears incomplete, but the patient reports repeat testing, treatment or specialist review.",
+    "discriminator": "A subsequent report or clinician confirms that the original finding was addressed.",
+    "tests": "Obtain the subsequent result and written or direct confirmation of the management plan.",
+    "expected": "Verified completed action or accepted ongoing plan addressing the original result.",
+    "management": "Reconcile records, confirm current ownership and explain the plan to the patient.",
+    "disposition": "Follow the confirmed clinical plan; close the tracking item only after completed action or justified handover."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe chest pain or breathlessness, stroke symptoms, major bleeding or marked confusion.",
+    "A potentially life-threatening result with an unwell patient requires immediate emergency assessment; an unanswered message is not an emergency plan."
+   ],
+   "amber": [
+    "Seek same-day assessment for new or worsening symptoms relevant to the result.",
+    "Contact the practice within 24 hours if an agreed urgent contact, test booking or referral confirmation has not occurred.",
+    "If a high-risk patient cannot be contacted, escalate immediately under the practice recall policy; consider a welfare check for a serious imminent threat, disclosing only what is lawful and necessary."
+   ],
+   "green": [
+    "For a lower-risk result, agree a specific review date, generally within 1–2 weeks, adjusted to the finding.",
+    "The practice remains responsible for tracking communication and completion; patients should also contact it by the agreed date if they have not heard."
+   ]
+  },
+  "pearls": [
+   "Retrieve the original report and assess current harm before investigating the system failure.",
+   "A filed result, sent letter or referral alone does not close the loop.",
+   "Follow the result-specific National Cervical Screening Program pathway for abnormal HPV or cytology results.",
+   "Acknowledge the delay, apologise, explain known facts and uncertainty, and provide updates through open disclosure.",
+   "Document the incident and consider jurisdiction-specific reporting duties; not every delay is externally notifiable.",
+   "If unauthorised record alteration is suspected, preserve the audit trail and escalate through governance channels without speculation.",
+   "Use Australian Open Disclosure Framework and RACGP practice standards to guide disclosure and systems repair."
+  ],
+  "ageSexVariants": [],
+  "historyQuestions": [
+   {
+    "area": "Current safety",
+    "q": "How are you feeling now, and do you have chest pain, severe breathlessness, collapse, major bleeding, weakness or confusion?",
+    "why": "Identifies immediate harm requiring emergency assessment."
+   },
+   {
+    "area": "Result and indication",
+    "q": "What test was done, when and where, and what was it intended to investigate?",
+    "why": "Locates the original report and clinical context."
+   },
+   {
+    "area": "Onset and course",
+    "q": "Have any symptoms started or changed since the test, and are they intermittent, persistent or worsening?",
+    "why": "Detects progression during the delay."
+   },
+   {
+    "area": "Character and severity",
+    "q": "What does the symptom feel like, where is it, does it spread, and how severe is it?",
+    "why": "Characterises any current symptom and guides targeted assessment."
+   },
+   {
+    "area": "Triggers and relief",
+    "q": "What brings the symptom on or relieves it, and have you tried any treatment?",
+    "why": "Helps interpret the symptom in relation to the result."
+   },
+   {
+    "area": "Associated features",
+    "q": "Have you had fever, weight loss, bleeding, breathlessness or other changes relevant to the result?",
+    "why": "Identifies complications or a time-sensitive diagnosis."
+   },
+   {
+    "area": "Impact",
+    "q": "Has anything changed in your ability to work, move around, eat or manage daily activities?",
+    "why": "Assesses functional deterioration."
+   },
+   {
+    "area": "Expected follow-up",
+    "q": "What were you told would happen after the test, who was to contact you, and by when?",
+    "why": "Identifies the planned communication and ownership."
+   },
+   {
+    "area": "Subsequent care",
+    "q": "Have you had repeat tests, treatment, hospital care or specialist review since then?",
+    "why": "The result may already have been addressed elsewhere."
+   },
+   {
+    "area": "Recall and access",
+    "q": "Did you receive any calls, letters or appointments, and was anything difficult to understand, afford or attend?",
+    "why": "Identifies communication and access barriers without blame."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "What medicines, supplements or relevant exposures have changed since the test?",
+    "why": "Some abnormalities reflect medicines or result-specific exposures."
+   },
+   {
+    "area": "Pregnancy and sexual health",
+    "q": "If relevant to this result, is pregnancy possible, or is there a sexual health exposure we should discuss privately?",
+    "why": "May change urgency, interpretation and treatment."
+   },
+   {
+    "area": "Understanding and concerns",
+    "q": "What have you been told about the result and delay, and what worries you most?",
+    "why": "Supports open disclosure and addresses distress."
+   },
+   {
+    "area": "Communication and support",
+    "q": "What is a safe way to contact you, and would an interpreter or support person help?",
+    "why": "Supports confidential, accessible follow-up."
+   },
+   {
+    "area": "Plan confirmation",
+    "q": "What is your understanding of the next step, when it should happen and whom to contact if it does not?",
+    "why": "Uses teach-back to check the agreed safety plan."
+   }
+  ]
+ }
 }

@@ -422,6 +422,34 @@
   {
    "group": "Temporary Visa Holders",
    "advice": "Perpetrators frequently weaponise immigration status, threatening deportation or visa cancellation. Reassure the patient that Medicare-ineligible patients can still access public hospital crisis care, and refer to immigration-specific legal assistance (e.g., Red Cross, specialised community legal centres)."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Document injuries objectively, including size, location and the caregiver’s explanation verbatim; bruising in a non-mobile infant warrants urgent assessment. Follow local child protection reporting requirements and discuss safe documentation and escalation with the paediatric team."
+  },
+  {
+   "group": "Children",
+   "advice": "Record the child’s own words without leading questions, alongside observations and who provided each account. Explain that confidentiality may be limited by child protection obligations, which vary by state and territory."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer a private consultation and explain confidentiality and its limits before documenting disclosures. Consider whether parents or others can access the record or patient portal, and follow applicable child protection reporting requirements."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use an independent professional interpreter rather than a family member or suspected perpetrator, and document the interpreter’s involvement. Ask about safe contact methods and explain who may access the record without promising absolute confidentiality."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Ask whether shared devices, local staff connections or telehealth arrangements could expose the disclosure, and agree on a safe way to contact the patient. Document access and referral plans carefully, including options outside the local community if preferred."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Offer accessible communication and time alone with the patient, without assuming that a carer should speak for them. Record the person’s account in their own words, assess decision-making capacity for the relevant decision when needed, and consider whether the carer can access the record."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask privately which name and pronouns are safe to use in the record and in communications, as documentation may inadvertently disclose identity to others. Document threats of outing or identity-based abuse in the patient’s words and offer an affirming support service."
   }
  ],
  "patientEducation": [
@@ -790,5 +818,187 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Speak privately",
+    "ask": "Is it safe to talk here, and would you like an independent interpreter or support person?"
+   },
+   {
+    "step": "Agree on the record",
+    "ask": "What would you like recorded, and what concerns do you have about who might see it?"
+   },
+   {
+    "step": "Agree on safe follow-up",
+    "ask": "How, if at all, can we contact you safely?"
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Purpose",
+    "q": "What would you like documented, and what do you hope the record will help with?",
+    "why": "Aligns documentation with the person's priorities."
+   },
+   {
+    "area": "Timing",
+    "q": "When did the events occur, and is this a single event or an ongoing pattern?",
+    "why": "Establishes chronology without assuming certainty."
+   },
+   {
+    "area": "Account",
+    "q": "What would you like me to record in your own words, including any threats or controlling behaviour?",
+    "why": "Preserves the person's account accurately."
+   },
+   {
+    "area": "Attribution",
+    "q": "Who was involved, and who provided each part of the information?",
+    "why": "Distinguishes first-hand disclosure from other accounts."
+   },
+   {
+    "area": "Immediate safety",
+    "q": "Is anyone threatening you now, or likely to discover this conversation today?",
+    "why": "Identifies immediate danger and disclosure risk."
+   },
+   {
+    "area": "Escalation",
+    "q": "Have threats, monitoring or controlling behaviours changed recently, particularly around separation or weapons?",
+    "why": "Informs a collaborative safety response."
+   },
+   {
+    "area": "Dependants",
+    "q": "Are children or other dependent people affected or at risk, and what are your concerns for their safety?",
+    "why": "Identifies support needs and possible reporting obligations."
+   },
+   {
+    "area": "Record access",
+    "q": "Who might access your practice record, portal, My Health Record or correspondence?",
+    "why": "Identifies potential routes of unwanted disclosure."
+   },
+   {
+    "area": "Devices and accounts",
+    "q": "Does anyone monitor your phone, shared accounts, location or call history?",
+    "why": "Guides safer communication without assuming a device is private."
+   },
+   {
+    "area": "Contact preferences",
+    "q": "Which contact methods are safe, including calls, messages, mail and voicemail, or would you rather contact us?",
+    "why": "Reduces unintended alerts."
+   },
+   {
+    "area": "Privacy and identity",
+    "q": "Are there names, pronouns, contact details or other information that could put you at risk if shared?",
+    "why": "Helps prevent unintended disclosure."
+   },
+   {
+    "area": "Support and consent",
+    "q": "Would you like support from a family violence, elder abuse, sexual assault, legal or culturally specific service, and may we share information for that referral?",
+    "why": "Supports informed choice about assistance and information sharing."
+   },
+   {
+    "area": "Legal context",
+    "q": "Are there protection orders, proceedings or requests for records that you want us to know about?",
+    "why": "Identifies the need for careful handling and legal advice."
+   },
+   {
+    "area": "Accessibility and impact",
+    "q": "What barriers, including language, disability, dependence on another person or privacy concerns, affect your ability to use support?",
+    "why": "Tailors documentation and follow-up to the person's circumstances."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "The existing sheet promises absolute confidentiality and guaranteed suppression.",
+    "need": "Correct assurances that cannot be guaranteed.",
+    "solution": "Explain legal limits and confirm actual practice, portal and My Health Record settings; do not promise a subpoena-proof or inaccessible record."
+   },
+   {
+    "issue": "The sheet recommends clearing histories and changing settings.",
+    "need": "Avoid actions that could alert a monitoring person.",
+    "solution": "Discuss digital safety individually; do not advise deleting history or changing shared settings as a routine step."
+   },
+   {
+    "issue": "Records may be needed later but may also create immediate risk.",
+    "need": "Balance accurate documentation with safety.",
+    "solution": "Agree on what will be recorded, explain necessary records and access limits, and record disclosures objectively with attribution."
+   },
+   {
+    "issue": "Reporting and disclosure rules vary.",
+    "need": "Avoid assuming all adult abuse is reportable or that consent always overrides a legal duty.",
+    "solution": "Check current jurisdiction-specific law and seek advice; explain any required disclosure and its limits."
+   },
+   {
+    "issue": "The sheet contains unverified numerical claims and clinical instructions.",
+    "need": "Prevent reliance on unsupported content.",
+    "solution": "Remove unverified accuracy figures and arrange independent review of clinical sections before use."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Keep accurate records",
+    "detail": "Date and attribute accounts; use exact quotations where useful, distinguish observations from reported information, and correct errors transparently.",
+    "source": "RACGP, Abuse and violence: Working with our patients in general practice"
+   },
+   {
+    "duty": "Protect health information",
+    "detail": "Limit access and disclosure, use secure practice systems, and explain that confidentiality has legal exceptions.",
+    "source": "Office of the Australian Information Commissioner, Guide to health privacy"
+   },
+   {
+    "duty": "Check reporting obligations",
+    "detail": "Identify the relevant state or territory, person and circumstances; check current child protection and other applicable laws before deciding whether a report is required.",
+    "source": "Relevant state or territory legislation and child protection authority"
+   },
+   {
+    "duty": "Respond appropriately to legal requests",
+    "detail": "Do not promise records are immune from legal process; seek professional or legal advice about subpoenas and other requests before disclosure.",
+    "source": "RACGP, Abuse and violence: Working with our patients in general practice"
+   }
+  ],
+  "sampleWording": [
+   "I will record what is needed for your care accurately. We can discuss your concerns about access, but I cannot promise absolute confidentiality.",
+   "You said, ‘[exact words]’. I will identify this as your account and record any uncertainty about dates or details.",
+   "If a report is legally required, I will explain what I need to share and, where safe and lawful, discuss it with you."
+  ],
+  "documents": [
+   "Dated consultation record with attributed disclosures and agreed contact preferences",
+   "Relevant referral or information-sharing consent, where applicable",
+   "Record of any mandatory report, information shared and rationale"
+  ],
+  "actions": [
+   {
+    "action": "Establish privacy and agree on immediate safety and communication preferences.",
+    "who": "GP and person",
+    "when": "Before detailed documentation"
+   },
+   {
+    "action": "Confirm portal, messaging and My Health Record workflows with authorised practice staff; document agreed settings without guaranteeing invisibility.",
+    "who": "GP or authorised practice staff",
+    "when": "During or promptly after the consultation"
+   },
+   {
+    "action": "Check jurisdiction-specific reporting duties and seek advice if uncertain; record the decision and any disclosure.",
+    "who": "GP",
+    "when": "Promptly, according to applicable obligations"
+   },
+   {
+    "action": "Offer a supported referral to 1800RESPECT, a local specialist service or legal support using an agreed safe method.",
+    "who": "GP and person",
+    "when": "When acceptable and safe"
+   },
+   {
+    "action": "If there is immediate danger, move to safety where possible and call 000.",
+    "who": "Person or practice staff",
+    "when": "Immediately"
+   }
+  ],
+  "switchToClinical": [
+   "If the person needs urgent care or reports recent physical or sexual violence, arrange an appropriate clinical assessment without delaying an emergency response."
+  ]
  }
 }

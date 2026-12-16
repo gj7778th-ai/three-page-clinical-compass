@@ -435,6 +435,22 @@
   {
    "group": "Known kidney disease",
    "advice": "Compare with baseline BP, creatinine and urine protein; discuss deterioration promptly with the treating renal team."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter rather than a child or family member for clinical discussions. Ask about recent travel and freshwater exposure overseas, as these may suggest infections such as schistosomiasis."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange timely local assessment of BP, urine and kidney function, using telehealth and the nearest available pathology service where needed. Escalate urgently for reduced urine output, severe headache, breathlessness or significant swelling, and plan transfer if required."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt communication and urine collection to the child’s needs, and involve carers as appropriate while seeking the child’s assent or consent according to their capacity. Check for changes from the child’s usual urine output, behaviour and fluid intake."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the young person’s affirmed name and pronouns and ask confidential, relevant questions without assuming anatomy or sexual practices. Where relevant, consider menstrual contamination while still investigating possible blood in the urine."
   }
  ],
  "patientEducation": [
@@ -686,6 +702,463 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Urinary tract infection, renal vein thrombosis",
+   "clue": "Poor feeding, fewer wet nappies or a palpable mass requires urgent paediatric assessment; use age-appropriate urine collection and BP measurement.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Menstrual or genital bleeding contaminating the specimen, IgA nephropathy",
+   "clue": "Ask confidentially about menstrual timing and recurrent haematuria during infections; repeat an appropriately collected specimen if contamination is possible.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Aboriginal and Torres Strait Islander children",
+   "ddx": "Post-streptococcal glomerulonephritis",
+   "clue": "Ask respectfully about recent skin sores and local streptococcal disease burden; arrange culturally safe, practical follow-up without assuming exposure.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Endurance or intense sport",
+   "ddx": "Rhabdomyolysis, transient haematuria after exercise",
+   "clue": "Muscle pain or weakness with haem-positive urine and few red cells warrants urgent creatine kinase, electrolytes and kidney function testing.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Was there a sore throat or skin infection in the preceding few weeks?",
+    "answers": [
+     {
+      "answer": "Sore throat 1–3 weeks ago or impetigo 3–6 weeks ago",
+      "pointsTo": "Post-streptococcal glomerulonephritis",
+      "why": "The delay is characteristic of an infection-related immune response."
+     }
+    ]
+   },
+   {
+    "q": "Has this happened during or immediately after a respiratory infection?",
+    "answers": [
+     {
+      "answer": "Recurrent episodes within 1–2 days of infection",
+      "pointsTo": "IgA nephropathy",
+      "why": "Synpharyngitic haematuria is a characteristic clue."
+     }
+    ]
+   },
+   {
+    "q": "Is there a purple rash, joint swelling or abdominal pain?",
+    "answers": [
+     {
+      "answer": "Palpable purpura on the legs or buttocks, with joint or abdominal symptoms",
+      "pointsTo": "IgA vasculitis",
+      "why": "This pattern suggests systemic small-vessel vasculitis."
+     }
+    ]
+   },
+   {
+    "q": "Was there recent bloody diarrhoea?",
+    "answers": [
+     {
+      "answer": "Yes, followed by pallor or reduced urine",
+      "pointsTo": "Haemolytic uraemic syndrome",
+      "why": "Haemolysis, thrombocytopenia and acute kidney injury may follow Shiga toxin infection."
+     }
+    ]
+   },
+   {
+    "q": "Is there burning, frequency, fever or loin pain?",
+    "answers": [
+     {
+      "answer": "Dysuria and frequency",
+      "pointsTo": "Urinary tract infection",
+      "why": "Lower urinary symptoms support cystitis."
+     },
+     {
+      "answer": "Severe unilateral colicky pain radiating to the groin",
+      "pointsTo": "Urinary calculus",
+      "why": "The pain pattern suggests a ureteric stone."
+     }
+    ]
+   },
+   {
+    "q": "Was there intense exercise, muscle injury or muscle pain?",
+    "answers": [
+     {
+      "answer": "Muscle pain or weakness after exertion or injury",
+      "pointsTo": "Rhabdomyolysis",
+      "why": "Myoglobin can darken urine and cause acute kidney injury."
+     }
+    ]
+   },
+   {
+    "q": "Does anyone in the family have haematuria, kidney failure or early hearing loss?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Alport syndrome",
+      "why": "Familial kidney disease with hearing loss suggests inherited nephritis."
+     }
+    ]
+   },
+   {
+    "q": "Have there been foods, medicines or genital bleeding that could explain the colour?",
+    "answers": [
+     {
+      "answer": "Beetroot ingestion with no haem on dipstick",
+      "pointsTo": "Beetroot pigmenturia",
+      "why": "Food pigment can discolour urine without bleeding."
+     },
+     {
+      "answer": "Concurrent menstrual bleeding",
+      "pointsTo": "Menstrual contamination",
+      "why": "A repeat appropriately collected sample can help distinguish contamination from haematuria."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Urine dipstick and microscopy",
+    "why": "Confirm haematuria and assess its likely origin.",
+    "positive": "Red cell casts or dysmorphic red cells support glomerular bleeding; haem-positive dipstick with few red cells suggests pigment.",
+    "changes": "Glomerular findings prompt same-day paediatric discussion; pigment findings prompt investigation for muscle injury or haemolysis."
+   },
+   {
+    "test": "Spot urine protein:creatinine ratio",
+    "why": "Quantify proteinuria accompanying haematuria.",
+    "positive": "Elevated ratio for age, particularly nephrotic-range proteinuria.",
+    "changes": "Significant proteinuria strengthens the case for urgent renal assessment and serial monitoring."
+   },
+   {
+    "test": "Urine microscopy and culture",
+    "why": "Assess suspected urinary infection before antibiotics when feasible.",
+    "positive": "Pyuria and significant bacterial growth.",
+    "changes": "Guide antibiotic selection and review of response."
+   },
+   {
+    "test": "Electrolytes, urea and creatinine",
+    "why": "Detect acute kidney injury and dangerous electrolyte disturbance.",
+    "positive": "Creatinine rising from baseline or potassium above the age-specific range.",
+    "changes": "Arrange urgent hospital assessment; obtain an ECG for suspected or confirmed hyperkalaemia without relying on a normal ECG to exclude danger."
+   },
+   {
+    "test": "C3 and, when indicated, C4",
+    "why": "Help classify suspected glomerulonephritis.",
+    "positive": "Low C3 supports PSGN or another complement-associated process; normal C3 is usual in IgA nephropathy.",
+    "changes": "Track C3 recovery after suspected PSGN; persistent low C3 beyond 8 weeks warrants nephrology review."
+   },
+   {
+    "test": "Antistreptolysin O and anti-DNase B",
+    "why": "Look for evidence of recent streptococcal infection.",
+    "positive": "Raised titres support recent infection; anti-DNase B can be useful after skin infection.",
+    "changes": "Support the diagnosis alongside clinical and renal findings; do not delay transfer or diagnose PSGN from serology alone."
+   },
+   {
+    "test": "Full blood count, blood film and haemolysis tests",
+    "why": "Assess suspected haemolytic uraemic syndrome or haemolysis.",
+    "positive": "Anaemia, thrombocytopenia and red cell fragments support haemolytic uraemic syndrome.",
+    "changes": "Prompt immediate hospital and paediatric nephrology assessment."
+   },
+   {
+    "test": "Creatine kinase",
+    "why": "Investigate haem-positive urine with few red cells and suspected muscle injury.",
+    "positive": "Markedly elevated creatine kinase supports rhabdomyolysis.",
+    "changes": "Prompt urgent hospital assessment of kidney function, potassium and fluid management."
+   },
+   {
+    "test": "Renal and bladder ultrasound",
+    "why": "Investigate suspected obstruction, stone, mass or atypical bleeding.",
+    "positive": "Hydronephrosis, a visible calculus or renal mass.",
+    "changes": "Guide urgent urological or oncological referral; a normal scan does not exclude glomerulonephritis."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Post-streptococcal glomerulonephritis",
+    "features": "Smoky urine, periorbital oedema, hypertension and sometimes oliguria.",
+    "discriminator": "Usually follows pharyngitis by 1–3 weeks or impetigo by 3–6 weeks.",
+    "tests": "Urine microscopy and protein:creatinine ratio; creatinine, electrolytes, C3, antistreptolysin O and anti-DNase B.",
+    "expected": "Red cell casts or dysmorphic cells, proteinuria, low C3 and evidence of recent streptococcal infection.",
+    "management": "Paediatric-directed salt and fluid management; for fluid overload, furosemide 1 mg/kg orally or IV per dose, maximum initial dose 40 mg, under paediatric direction. Eradicate streptococcal infection when indicated.",
+    "disposition": "Same-day paediatric discussion and usually hospital assessment; GP follow-up after discharge as directed, including C3 recovery at 6–8 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "IgA nephropathy",
+    "features": "Recurrent visible glomerular haematuria, sometimes with proteinuria.",
+    "discriminator": "Episodes occur during or within 1–2 days of a respiratory infection.",
+    "tests": "Urine microscopy and protein:creatinine ratio; creatinine and C3.",
+    "expected": "Glomerular red cells or casts, possible proteinuria and usually normal C3.",
+    "management": "Assess BP and kidney function; avoid NSAIDs during suspected kidney injury. Renal protective treatment is specialist-directed.",
+    "disposition": "Discuss visible glomerular haematuria with paediatrics the same day; refer to paediatric nephrology, urgently if kidney function, BP or proteinuria is concerning."
+   },
+   {
+    "tier": "common",
+    "condition": "IgA vasculitis",
+    "features": "Palpable purpura on legs or buttocks, joint symptoms and colicky abdominal pain.",
+    "discriminator": "Typical purpura with renal findings points to systemic IgA vasculitis.",
+    "tests": "Urine microscopy and protein:creatinine ratio; creatinine and electrolytes.",
+    "expected": "Haematuria with or without proteinuria; creatinine may be elevated if renal involvement is significant.",
+    "management": "For pain, paracetamol 15 mg/kg orally every 4–6 hours as needed, maximum 4 doses or 60 mg/kg in 24 hours, whichever is lower, and no more than the adult maximum. Avoid NSAIDs if kidney function is impaired or volume status is uncertain.",
+    "disposition": "Same-day paediatric assessment for visible haematuria; serial BP and urine surveillance under the paediatric plan, including after the rash resolves."
+   },
+   {
+    "tier": "common",
+    "condition": "Urinary tract infection",
+    "features": "Dysuria and frequency in cystitis; fever and loin tenderness suggest upper tract infection.",
+    "discriminator": "Urinary symptoms and bacteriuria favour infection over glomerular disease.",
+    "tests": "Urine microscopy and culture before antibiotics if this does not delay urgent treatment.",
+    "expected": "Pyuria and significant growth of a urinary pathogen.",
+    "management": "For uncomplicated cystitis, cefalexin 20 mg/kg orally twice daily, maximum 750 mg per dose, for 5 days; check local guidance, allergy and kidney function. Febrile or unwell children need paediatric-directed treatment.",
+    "disposition": "ED or same-day paediatric assessment if febrile, unwell or very young; otherwise review culture and clinical response within 24–48 hours."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Alport syndrome",
+    "features": "Persistent or recurrent haematuria, sometimes with proteinuria or hearing impairment.",
+    "discriminator": "Family history of kidney failure or early hearing loss.",
+    "tests": "Urine microscopy and protein:creatinine ratio; kidney function and specialist-directed genetic testing.",
+    "expected": "Glomerular haematuria; a pathogenic variant in a relevant collagen gene may confirm the diagnosis.",
+    "management": "Avoid nephrotoxins and arrange renal assessment; kidney-protective medicines are specialist-directed.",
+    "disposition": "Discuss current visible glomerular haematuria with paediatrics the same day; refer to paediatric nephrology and arrange hearing assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Urinary calculus",
+    "features": "Unilateral colicky loin-to-groin pain, haematuria and sometimes vomiting.",
+    "discriminator": "Severe episodic pain is more characteristic than the painless smoky urine of nephritis.",
+    "tests": "Urine microscopy and culture; renal and bladder ultrasound.",
+    "expected": "Red cells in urine; a calculus or upstream hydronephrosis may be visible.",
+    "management": "Give paracetamol 15 mg/kg orally every 4–6 hours as needed, maximum 4 doses or 60 mg/kg in 24 hours, whichever is lower, and no more than the adult maximum. Avoid NSAIDs if kidney injury is suspected.",
+    "disposition": "ED the same day for fever, uncontrolled pain, vomiting, oliguria or suspected obstruction; otherwise arrange prompt paediatric urology review."
+   },
+   {
+    "tier": "rare",
+    "condition": "C3 glomerulopathy",
+    "features": "Glomerular haematuria and proteinuria, sometimes with hypertension or impaired kidney function.",
+    "discriminator": "Low C3 persisting beyond the expected recovery period after presumed PSGN raises concern.",
+    "tests": "C3, urine protein:creatinine ratio, creatinine and nephrology-directed kidney biopsy.",
+    "expected": "Persistent low C3, proteinuria and C3-dominant deposits on biopsy.",
+    "management": "Control fluid overload and hypertension with paediatric nephrology; disease-specific treatment is specialist-directed.",
+    "disposition": "Same-day hospital assessment if acutely nephritic or kidney function is impaired; nephrology review for persistent low C3 beyond 8 weeks."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Haemolytic uraemic syndrome",
+    "features": "Pallor, reduced urine and possible oedema after a diarrhoeal illness.",
+    "discriminator": "Bloody diarrhoea followed by anaemia, thrombocytopenia and acute kidney injury.",
+    "tests": "Full blood count, blood film, haemolysis tests, electrolytes and creatinine; stool testing for Shiga toxin when indicated.",
+    "expected": "Anaemia with red cell fragments, thrombocytopenia and elevated creatinine; Shiga toxin may be detected.",
+    "management": "Urgent hospital supportive care with careful fluid and electrolyte management; kidney replacement therapy if required.",
+    "disposition": "Immediate ED transfer and urgent paediatric nephrology consultation."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "ANCA-associated vasculitis",
+    "features": "Glomerular haematuria with rapidly worsening kidney function, sometimes with systemic or respiratory symptoms.",
+    "discriminator": "Rapid creatinine rise, significant proteinuria or pulmonary haemorrhage suggests rapidly progressive disease.",
+    "tests": "Urine microscopy and protein:creatinine ratio, creatinine, ANCA and specialist-directed kidney biopsy.",
+    "expected": "Glomerular red cells or casts, rising creatinine and often positive ANCA; biopsy may show necrotising crescentic glomerulonephritis.",
+    "management": "Urgent specialist-directed treatment; do not delay transfer while awaiting serology.",
+    "disposition": "Immediate ED assessment and urgent paediatric nephrology consultation; call 000 for severe respiratory compromise."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Wilms tumour",
+    "features": "Haematuria with an abdominal mass or abdominal swelling; hypertension can occur.",
+    "discriminator": "A renal mass on imaging distinguishes it from glomerular causes.",
+    "tests": "Renal and abdominal ultrasound.",
+    "expected": "Solid renal mass.",
+    "management": "Avoid repeated abdominal palpation and arrange specialist-led imaging and treatment.",
+    "disposition": "Urgent same-day paediatric assessment and referral to paediatric oncology or urology if a mass is suspected."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Rhabdomyolysis",
+    "features": "Dark urine with muscle pain or weakness after intense exertion, illness or injury.",
+    "discriminator": "Dipstick haem is positive despite few or no red cells on microscopy.",
+    "tests": "Urine microscopy, creatine kinase, electrolytes and creatinine.",
+    "expected": "Markedly elevated creatine kinase, with possible hyperkalaemia and acute kidney injury.",
+    "management": "Hospital-directed fluid and electrolyte management, tailored to kidney function and fluid status; avoid nephrotoxins.",
+    "disposition": "Immediate ED assessment; call 000 for severe weakness, collapse or suspected arrhythmia."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Beetroot pigmenturia",
+    "features": "Red or brown urine after beetroot ingestion, without urinary symptoms.",
+    "discriminator": "Discolouration without haem on dipstick or red cells on microscopy supports food pigment.",
+    "tests": "Fresh urine dipstick and microscopy.",
+    "expected": "No haem on dipstick and no excess red cells.",
+    "management": "Reassure only after assessment and confirmation; repeat a properly collected specimen if uncertainty remains.",
+    "disposition": "GP review when results are available, within 24 hours; reassess if discolouration persists or new symptoms develop."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "furosemide",
+    "dose": "1 mg/kg per dose, maximum initial dose 40 mg",
+    "route": "oral or IV",
+    "frequency": "Initial dose; repeat or escalate only with paediatric guidance",
+    "duration": "Individualised by treating team",
+    "adverse": "Dehydration, hyponatraemia, hypokalaemia; ototoxicity with rapid or high-dose IV use.",
+    "contraindications": "Severe dehydration; anuria unresponsive to a test dose; hypersensitivity.",
+    "monitoring": "BP, fluid balance, weight, urine output, electrolytes and creatinine.",
+    "source": "Australian Medicines Handbook Children's Dosing Companion; Royal Children's Hospital Melbourne PSGN guideline. Check current guidance."
+   },
+   {
+    "drug": "cefalexin",
+    "dose": "20 mg/kg per dose, maximum 750 mg per dose, for uncomplicated cystitis",
+    "route": "oral",
+    "frequency": "Twice daily",
+    "duration": "5 days",
+    "adverse": "Diarrhoea, nausea, rash and rare serious hypersensitivity.",
+    "contraindications": "Severe cephalosporin hypersensitivity; seek advice for immediate or severe penicillin allergy.",
+    "monitoring": "Clinical response and urine culture; review dosing if kidney function is impaired.",
+    "source": "Royal Children's Hospital Melbourne urinary tract infection guideline; check current local guidance."
+   },
+   {
+    "drug": "paracetamol",
+    "dose": "15 mg/kg per dose; maximum 60 mg/kg or 4 doses in 24 hours, whichever is lower, and no more than the adult maximum",
+    "route": "oral",
+    "frequency": "Every 4–6 hours as needed",
+    "duration": "Short term as needed",
+    "adverse": "Overdose can cause liver injury.",
+    "contraindications": "Hypersensitivity; use caution with liver disease or malnutrition.",
+    "monitoring": "Total dose from all products and symptom response.",
+    "source": "Australian Medicines Handbook Children's Dosing Companion; check current guidance."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for seizure, collapse, reduced consciousness, severe confusion or severe breathing difficulty.",
+    "Go immediately to ED for little or no urine, new breathlessness, rapidly increasing swelling, severe headache, visual change or persistent vomiting.",
+    "Seek immediate ED care for severe muscle weakness, suspected obstruction with fever, or rapidly worsening illness."
+   ],
+   "amber": [
+    "Seek same-day assessment for fever, worsening loin or abdominal pain, increasing blood or clots, or inability to maintain the advised fluid intake.",
+    "If results or the agreed review have not been communicated within 24 hours, contact the practice or treating paediatric service."
+   ],
+   "green": [
+    "Follow the individual plan for BP, urine, kidney function and any fluid or salt restriction.",
+    "Avoid ibuprofen and other NSAIDs until kidney function and suitability have been reviewed.",
+    "Keep the documented follow-up appointment, even if the urine colour improves."
+   ]
+  },
+  "pearls": [
+   "Measure BP with the correct cuff and assess urine output and fluid overload in every child with visible haematuria.",
+   "Coca-Cola colour suggests but does not prove glomerular bleeding; confirm with dipstick and microscopy.",
+   "Do not wait for complement or streptococcal serology before urgent paediatric assessment.",
+   "A normal ECG does not exclude dangerous hyperkalaemia.",
+   "Persistent low C3 beyond 8 weeks after presumed PSGN warrants paediatric nephrology review."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Urinary tract infection, renal vein thrombosis",
+    "clue": "Poor feeding, fewer wet nappies or a palpable mass requires urgent paediatric assessment; use age-appropriate urine collection and BP measurement."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Menstrual or genital bleeding contaminating the specimen, IgA nephropathy",
+    "clue": "Ask confidentially about menstrual timing and recurrent haematuria during infections; repeat an appropriately collected specimen if contamination is possible."
+   },
+   {
+    "variant": "Aboriginal and Torres Strait Islander children",
+    "ddx": "Post-streptococcal glomerulonephritis",
+    "clue": "Ask respectfully about recent skin sores and local streptococcal disease burden; arrange culturally safe, practical follow-up without assuming exposure."
+   },
+   {
+    "variant": "Endurance or intense sport",
+    "ddx": "Rhabdomyolysis, transient haematuria after exercise",
+    "clue": "Muscle pain or weakness with haem-positive urine and few red cells warrants urgent creatine kinase, electrolytes and kidney function testing."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the urine first change colour, and has it been constant or intermittent?",
+    "why": "Establishes acuity and whether bleeding is ongoing."
+   },
+   {
+    "area": "Urine character",
+    "q": "Is the urine smoky brown, red or pink throughout the stream, and have you seen clots?",
+    "why": "Colour and clots help localise bleeding but are not diagnostic."
+   },
+   {
+    "area": "Urine output",
+    "q": "When did your child last pass urine, and how much have they passed compared with usual?",
+    "why": "Identifies oliguria and possible acute kidney injury."
+   },
+   {
+    "area": "Fluid overload",
+    "q": "Is there puffiness around the eyes, swelling elsewhere, rapid weight gain or breathlessness?",
+    "why": "Detects sodium and fluid retention."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Has your child had a severe headache, blurred vision, vomiting, confusion or a seizure?",
+    "why": "Identifies possible hypertensive emergency."
+   },
+   {
+    "area": "Recent infection",
+    "q": "Was there a sore throat or skin sores, and exactly when did they occur?",
+    "why": "Timing helps distinguish PSGN from other causes."
+   },
+   {
+    "area": "Previous episodes",
+    "q": "Has the urine looked like this before, especially during or immediately after a respiratory infection?",
+    "why": "Recurrent synpharyngitic haematuria suggests IgA nephropathy."
+   },
+   {
+    "area": "Systemic features",
+    "q": "Have you noticed raised purple spots on the legs or buttocks, joint swelling or colicky abdominal pain?",
+    "why": "Identifies features of IgA vasculitis."
+   },
+   {
+    "area": "Bowel symptoms",
+    "q": "Has there been recent diarrhoea, especially bloody diarrhoea, followed by pallor or less urine?",
+    "why": "Raises concern for haemolytic uraemic syndrome."
+   },
+   {
+    "area": "Urinary symptoms",
+    "q": "Is there burning, urgency, frequency, fever or pain in the loin?",
+    "why": "Assesses for urinary infection."
+   },
+   {
+    "area": "Pain and obstruction",
+    "q": "Is there severe intermittent pain moving from the loin towards the groin, vomiting or difficulty passing urine?",
+    "why": "Suggests a stone or urinary obstruction."
+   },
+   {
+    "area": "Muscle injury and activity",
+    "q": "Has there been strenuous exercise, a crush injury, muscle pain or weakness?",
+    "why": "Identifies possible rhabdomyolysis."
+   },
+   {
+    "area": "Exposures and contamination",
+    "q": "Has your child eaten beetroot, started a medicine or supplement, or had menstrual or genital bleeding?",
+    "why": "Identifies pigmenturia, medicine effects or specimen contamination."
+   },
+   {
+    "area": "Family and kidney history",
+    "q": "Has your child or a relative had haematuria, kidney disease, early hearing loss or eye problems?",
+    "why": "Supports inherited kidney disease and helps establish baseline risk."
+   },
+   {
+    "area": "Impact and access",
+    "q": "Is your child drinking, behaving and attending school as usual, and can you reach urgent assessment safely if needed?",
+    "why": "Assesses illness impact and practical barriers to care."
+   }
+  ]
+ }
 }

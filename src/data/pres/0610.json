@@ -316,6 +316,34 @@
   {
    "group": "Elderly",
    "advice": "Higher risk of dehydration and falls post-hypoglycemia. Simplify regimen if possible."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Arrange a pre-travel plan with the paediatric diabetes team, including feeding, glucose monitoring and treatment of hypoglycaemia during delays. Caregivers should carry supplies and a written emergency plan in cabin baggage."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Discuss confidentially how the young person will manage glucose checks, meals and insulin across time zones. Agree on a backup plan with a trusted accompanying adult where appropriate."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Review glucose targets and any insulin adjustments with the diabetes and maternity teams before travel. Those breastfeeding should carry snacks and plan for feeding or expressing during the journey."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe, shared travel planning and involve an Aboriginal and Torres Strait Islander health worker or practitioner if the patient wishes. Discuss access to diabetes supplies and follow-up at the destination."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter when needed to discuss time-zone dose changes and hypoglycaemia management. Provide a clear medication letter and check how the patient will obtain supplies at their destination."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange prescriptions, spare supplies and specialist advice early, allowing for limited local access and delivery delays. Make a plan for storing insulin safely throughout travel."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about assistance needed for glucose monitoring, medication administration and access to food during the flight. Include support people in the plan with the patient's consent and arrange accessible travel information or airline assistance as needed."
   }
  ],
  "patientEducation": [
@@ -522,5 +550,371 @@
    "why": "Smoking significantly increases DVT and cardiovascular risk during long-haul travel."
   }
  ],
- "presentation": "Doctor, i have diabetes and am planning a long-haul flight."
+ "presentation": "Doctor, i have diabetes and am planning a long-haul flight.",
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Itinerary",
+    "q": "When do you leave and return, which time zones will you cross, and how long are the flights and stopovers?",
+    "why": "Determines the time available to prepare and the medication-timing plan."
+   },
+   {
+    "area": "Diabetes and treatment",
+    "q": "What type of diabetes do you have, and what medicines, insulin doses and delivery devices do you use?",
+    "why": "Adjustment depends on the regimen and insulin formulation."
+   },
+   {
+    "area": "Glucose pattern",
+    "q": "What are your recent glucose readings and HbA1c, and have you noticed a change in your usual pattern?",
+    "why": "Identifies instability requiring attention before departure."
+   },
+   {
+    "area": "Hypoglycaemia",
+    "q": "Have you had recent lows, needed help to treat one, or lost awareness of warning symptoms?",
+    "why": "Predicts risk during disrupted meals and sleep."
+   },
+   {
+    "area": "Hyperglycaemia and ketones",
+    "q": "Have you had high readings, thirst, vomiting, ketones or a recent hospital admission for diabetes?",
+    "why": "Identifies possible illness or inadequate insulin delivery."
+   },
+   {
+    "area": "Meals and activity",
+    "q": "When will meals be available, and do you expect missed meals, alcohol, fasting or major changes in activity?",
+    "why": "These can change glucose and hypoglycaemia risk."
+   },
+   {
+    "area": "Devices and backup",
+    "q": "Do you use a pump or CGM, and do you have spare consumables, a glucose meter and a backup insulin plan?",
+    "why": "Device failure can interrupt monitoring or insulin delivery."
+   },
+   {
+    "area": "Supplies",
+    "q": "How much insulin, medicine, testing equipment and hypo treatment will you carry, including for delays?",
+    "why": "Ensures adequate accessible supplies."
+   },
+   {
+    "area": "Insulin storage",
+    "q": "How will you keep insulin within its manufacturer-recommended temperature range during travel?",
+    "why": "Freezing or overheating may damage insulin."
+   },
+   {
+    "area": "Sick-day preparation",
+    "q": "Do you have a written sick-day plan, ketone testing supplies and a way to access care at your destination?",
+    "why": "Illness can cause dehydration and ketoacidosis."
+   },
+   {
+    "area": "Thrombosis",
+    "q": "Have you had a DVT or pulmonary embolism, recent surgery, cancer, pregnancy, or new unilateral leg swelling?",
+    "why": "Identifies thrombosis risk or a possible current clot."
+   },
+   {
+    "area": "Feet and circulation",
+    "q": "Have you had numbness, ulcers, blisters, rest pain or pain in your calves when walking?",
+    "why": "Neuropathy and arterial disease affect foot protection and compression advice."
+   },
+   {
+    "area": "Associated symptoms",
+    "q": "Have you had chest pain, breathlessness, fainting, a suddenly cold painful foot, or confusion?",
+    "why": "Identifies conditions needing urgent assessment."
+   },
+   {
+    "area": "Practical support",
+    "q": "Do you need help administering treatment, a travel letter, prescriptions, interpreter support or assistance from the airline?",
+    "why": "Makes the plan usable during transit and at security."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Have you recently had a low glucose reading or needed someone else's help?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Hypoglycaemia",
+      "why": "A recent severe episode or impaired awareness increases in-flight risk."
+     }
+    ]
+   },
+   {
+    "q": "Are you vomiting or feeling unwell, particularly with abdominal pain or rapid breathing?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Diabetic ketoacidosis",
+      "why": "Check ketones and arrange urgent assessment; glucose may be normal with an SGLT2 inhibitor."
+     }
+    ]
+   },
+   {
+    "q": "Has one leg become swollen or painful, or have you developed breathlessness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Deep vein thrombosis or pulmonary embolism",
+      "why": "Requires urgent assessment; sudden breathlessness or chest pain warrants emergency care."
+     }
+    ]
+   },
+   {
+    "q": "What insulin and devices do you use, and what are the exact departure and arrival times?",
+    "answers": [
+     {
+      "answer": "Insulin-treated and crossing several time zones",
+      "pointsTo": "Individualised travel insulin plan",
+      "why": "The schedule depends on the product, dosing interval, itinerary and glucose pattern."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Capillary glucose",
+    "why": "Assess suspected hypoglycaemia or hyperglycaemia and confirm CGM readings when symptoms do not match.",
+    "positive": "Glucose below 4 mmol/L supports hypoglycaemia; elevated glucose supports hyperglycaemia.",
+    "changes": "Treat a low promptly; assess persistent high readings for illness, ketones and delivery failure."
+   },
+   {
+    "test": "Blood ketones and venous blood gas",
+    "why": "Assess an unwell person with diabetes for ketoacidosis, including with an SGLT2 inhibitor.",
+    "positive": "Elevated blood ketones with metabolic acidosis supports DKA.",
+    "changes": "Suspected DKA requires emergency hospital assessment and treatment."
+   },
+   {
+    "test": "HbA1c",
+    "why": "Review recent overall glycaemic control if due or clinically useful.",
+    "positive": "A result above the person's agreed target suggests suboptimal average control.",
+    "changes": "Use with glucose patterns to individualise pre-travel management; it is not a stand-alone fitness-to-fly test."
+   },
+   {
+    "test": "Creatinine, eGFR and electrolytes",
+    "why": "Assess renal function when due or if dehydration or medicine safety is a concern.",
+    "positive": "Reduced eGFR or electrolyte disturbance indicates renal impairment or illness.",
+    "changes": "Review medicine safety and urgency of assessment."
+   },
+   {
+    "test": "Urine albumin-to-creatinine ratio",
+    "why": "Screen for diabetic kidney disease when due.",
+    "positive": "Persistently elevated albumin-to-creatinine ratio suggests albuminuria.",
+    "changes": "Review kidney and cardiovascular risk management."
+   },
+   {
+    "test": "Leg venous duplex ultrasound",
+    "why": "Investigate suspected DVT according to clinical probability and local pathway.",
+    "positive": "A non-compressible vein or visible thrombus supports DVT.",
+    "changes": "Confirmed DVT requires anticoagulation assessment and a treatment plan."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Hypoglycaemia",
+    "features": "Sweating, tremor, hunger or confusion, particularly after insulin, a sulfonylurea or a missed meal.",
+    "discriminator": "Capillary glucose below 4 mmol/L with compatible symptoms.",
+    "tests": "Capillary glucose.",
+    "expected": "Below 4 mmol/L.",
+    "management": "If conscious and able to swallow, give 15 g rapid-acting carbohydrate and recheck in 15 minutes; repeat if still below 4 mmol/L. Once recovered, provide longer-acting carbohydrate if the next meal is not imminent. If unable to swallow, give no oral intake; an adult may receive glucagon 1 mg intramuscularly or subcutaneously if available.",
+    "disposition": "Call 000 for unconsciousness or inability to swallow. Arrange prompt GP or diabetes-team review after a severe or recurrent episode."
+   },
+   {
+    "tier": "common",
+    "condition": "Hyperglycaemia",
+    "features": "Thirst, polyuria and elevated glucose during disrupted routines.",
+    "discriminator": "Persistent glucose above the person's usual range without the acidosis required for DKA.",
+    "tests": "Capillary glucose; blood ketones if unwell or as directed in the sick-day plan.",
+    "expected": "Elevated glucose; ketones may be absent.",
+    "management": "Drink water and follow the individual sick-day and correction-insulin plan; check for missed treatment or delivery problems.",
+    "disposition": "Contact the diabetes team or GP the same day for persistent unexplained hyperglycaemia; emergency assessment if vomiting, significant ketones or clinical deterioration."
+   },
+   {
+    "tier": "common",
+    "condition": "Traveller's diarrhoea",
+    "features": "New loose stools after travel exposure, sometimes with cramps.",
+    "discriminator": "Predominant gastrointestinal symptoms with diarrhoea and a relevant food or water exposure.",
+    "tests": "Clinical diagnosis – no routine investigations required; stool testing if severe, bloody or persistent.",
+    "expected": "If tested, stool PCR or culture may identify an enteric pathogen.",
+    "management": "Use oral rehydration solution, monitor glucose and ketones more frequently, and follow the individual sick-day plan; do not stop basal insulin in type 1 diabetes.",
+    "disposition": "Same-day review if unable to maintain fluids; ED for severe dehydration, significant ketones or deterioration."
+   },
+   {
+    "tier": "common",
+    "condition": "Foot blister",
+    "features": "Localised fluid-filled skin lesion at a footwear pressure or rubbing site.",
+    "discriminator": "A focal friction lesion matching the shoe contact area.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Localised blister on examination.",
+    "management": "Protect with a sterile non-adherent dressing, reduce pressure and avoid further rubbing; do not deliberately burst an intact blister.",
+    "disposition": "Prompt GP or podiatry review, especially with neuropathy or poor circulation; same-day assessment for spreading redness, pus or a deep wound."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Insulin pump infusion failure",
+    "features": "Unexpected rising glucose, sometimes after an occlusion alarm, dislodged cannula or empty reservoir.",
+    "discriminator": "Hyperglycaemia associated with interrupted pump insulin delivery.",
+    "tests": "Capillary glucose, blood ketones and inspection of the pump and infusion set.",
+    "expected": "Elevated glucose with an identified delivery fault; ketones may be elevated.",
+    "management": "Replace the infusion set and follow the written pump-failure plan, including prescribed injected backup insulin when indicated.",
+    "disposition": "Contact the diabetes team promptly; ED for significant ketones, vomiting or deterioration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Insulin damaged by temperature exposure",
+    "features": "Unexplained high glucose after insulin has frozen or overheated.",
+    "discriminator": "Documented exposure outside the product's storage recommendations.",
+    "tests": "Review storage history and packaging instructions; check glucose and ketones if indicated.",
+    "expected": "Temperature exposure inconsistent with recommended storage and elevated glucose.",
+    "management": "Replace suspect insulin with correctly stored supplies and follow the individual hyperglycaemia plan.",
+    "disposition": "Contact the diabetes team promptly if glucose remains high; ED for significant ketones, vomiting or deterioration."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Deep vein thrombosis",
+    "features": "New unilateral leg swelling, pain or tenderness after prolonged immobility.",
+    "discriminator": "Unilateral swelling with clinical probability assessed using a validated pathway.",
+    "tests": "Clinical probability assessment, D-dimer when appropriate and venous duplex ultrasound.",
+    "expected": "D-dimer may be elevated; ultrasound may show a non-compressible vein or thrombus.",
+    "management": "Arrange urgent diagnostic assessment and initiate anticoagulation when indicated after assessing bleeding risk.",
+    "disposition": "Same-day assessment; ED if timely testing is unavailable. Call 000 for sudden breathlessness, chest pain or collapse."
+   },
+   {
+    "tier": "rare",
+    "condition": "Hyperosmolar hyperglycaemic state",
+    "features": "Marked thirst, profound dehydration and progressive confusion, usually with very high glucose.",
+    "discriminator": "Marked hyperosmolality with severe hyperglycaemia and little or no significant ketosis.",
+    "tests": "Glucose, electrolytes, renal function, osmolality, blood ketones and venous blood gas.",
+    "expected": "Marked hyperglycaemia and hyperosmolality, often with renal impairment and without significant acidosis.",
+    "management": "Urgent hospital-managed intravenous fluids, electrolyte monitoring and insulin according to the hospital protocol.",
+    "disposition": "Call 000 for suspected HHS, particularly with confusion or severe dehydration."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Diabetic ketoacidosis",
+    "features": "Vomiting, abdominal pain, dehydration and deep rapid breathing, sometimes after missed insulin or illness.",
+    "discriminator": "Ketonaemia and metabolic acidosis; glucose may not be markedly elevated with an SGLT2 inhibitor.",
+    "tests": "Blood glucose, blood ketones, venous blood gas and electrolytes.",
+    "expected": "Elevated ketones with metabolic acidosis.",
+    "management": "Urgent hospital treatment with intravenous fluids, insulin and electrolyte management; withhold an SGLT2 inhibitor if taken.",
+    "disposition": "Call 000 if severely unwell, confused or breathing rapidly; otherwise arrange immediate ED assessment."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute limb ischaemia",
+    "features": "Sudden limb pain, pallor, coldness, sensory change or weakness.",
+    "discriminator": "Abrupt change in limb perfusion, especially with neurological deficit.",
+    "tests": "Urgent vascular examination and Doppler assessment; CT angiography as directed by the vascular team.",
+    "expected": "Reduced arterial Doppler signal or an arterial occlusion on imaging.",
+    "management": "Keep the limb dependent and protected; urgent vascular-team assessment and anticoagulation when appropriate.",
+    "disposition": "Immediate ED transfer; call 000 for a suddenly cold, painful or weak limb."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Myocardial infarction",
+    "features": "Chest pressure, breathlessness, sweating or unexplained nausea; pain may be absent in diabetes.",
+    "discriminator": "Acute ischaemic symptoms with ECG or serial troponin evidence of myocardial injury.",
+    "tests": "ECG and serial cardiac troponins.",
+    "expected": "New ischaemic ECG changes and/or a rise or fall in troponin.",
+    "management": "Activate emergency care; give aspirin 300 mg orally to chew if appropriate and not contraindicated, following emergency-service advice.",
+    "disposition": "Call 000 immediately for suspected acute coronary syndrome."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Jet lag",
+    "features": "Sleep disruption and daytime fatigue after crossing time zones.",
+    "discriminator": "Symptoms follow a time-zone shift and relate to disrupted sleep; check glucose rather than assuming fatigue is jet lag.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Sleep-wake disturbance temporally related to travel.",
+    "management": "Gradually adapt sleep and light exposure to destination time and maintain a regular sleep opportunity.",
+    "disposition": "GP review if symptoms persist or impair function after adjustment to the destination."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Glucose",
+    "dose": "15 g rapid-acting carbohydrate",
+    "route": "Oral",
+    "frequency": "Recheck glucose after 15 minutes; repeat if below 4 mmol/L",
+    "duration": "Until glucose is at least 4 mmol/L and the person is recovering",
+    "adverse": "Transient hyperglycaemia",
+    "contraindications": "Do not give orally if unable to swallow safely.",
+    "monitoring": "Capillary glucose and conscious state",
+    "source": "Diabetes Australia: hypoglycaemia advice"
+   },
+   {
+    "drug": "Glucagon",
+    "dose": "1 mg for an adult",
+    "route": "Intramuscular or subcutaneous",
+    "frequency": "Once for severe hypoglycaemia when unable to swallow",
+    "duration": "Emergency use",
+    "adverse": "Nausea and vomiting",
+    "contraindications": "Phaeochromocytoma",
+    "monitoring": "Conscious state and glucose; call 000 and place in the recovery position.",
+    "source": "Australian product information"
+   },
+   {
+    "drug": "Aspirin",
+    "dose": "300 mg",
+    "route": "Oral, chewed",
+    "frequency": "Once for suspected acute coronary syndrome if appropriate",
+    "duration": "Emergency use",
+    "adverse": "Bleeding, gastrointestinal irritation",
+    "contraindications": "Aspirin allergy or active major bleeding",
+    "monitoring": "Emergency assessment and bleeding",
+    "source": "Australian Resuscitation Council guidelines"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for unconsciousness, inability to swallow, severe confusion, collapse, chest pain, sudden breathlessness or a suddenly cold, painful or weak limb.",
+    "Seek immediate ED assessment for suspected DKA or HHS, including vomiting with ketones, deep rapid breathing or marked dehydration. DKA can occur without very high glucose on an SGLT2 inhibitor.",
+    "If hypoglycaemia occurs in flight, alert cabin crew; give no food or drink by mouth to someone unable to swallow."
+   ],
+   "amber": [
+    "Seek same-day assessment for new unilateral leg swelling, persistent unexplained hyperglycaemia, vomiting or inability to maintain fluids.",
+    "Arrange prompt review for recurrent lows, pump failure, a foot blister with neuropathy or poor circulation, or any spreading foot redness."
+   ],
+   "green": [
+    "Review the written insulin schedule, sick-day and hypo plans with the GP or diabetes team before departure.",
+    "Check glucose more often during transit, carry supplies and fast-acting carbohydrate in cabin baggage, and arrange routine review after return."
+   ]
+  },
+  "pearls": [
+   "Do not use a fixed extra basal dose at 12 hours or a universal percentage reduction for time-zone travel. Have the diabetes team prepare a written plan using the exact itinerary, insulin formulation and usual doses.",
+   "Westward travel may lengthen and eastward travel may shorten the dosing day; actual dose changes depend on the itinerary and regimen.",
+   "Keep basal insulin going in type 1 diabetes during illness, with adjustments guided by the sick-day plan. Withhold SGLT2 inhibitors during acute illness or dehydration; a blanket hold before every long flight is not required.",
+   "Insulin is not routinely denatured by security X-rays. Follow the specific pump and CGM manufacturer's screening instructions and request alternative screening if recommended.",
+   "Carry insulin and supplies in cabin baggage, protected from freezing and excess heat. Obtain a clinician's letter and check airline and destination requirements.",
+   "Move legs regularly and walk when safe. Consider properly fitted graduated compression stockings for selected travellers; assess significant peripheral arterial disease first. Aspirin is not routinely recommended solely for travel-related VTE prevention.",
+   "Palpable pedal pulses do not by themselves exclude acute limb ischaemia. Persistent concerning symptoms need urgent vascular assessment."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Hypoglycemia, Diabetic Ketoacidosis (DKA)",
+   "clue": "Children using insulin need an individualised plan for glucose and ketone monitoring, meals and time-zone changes.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Deep Vein Thrombosis (DVT), Diabetic Ketoacidosis (DKA)",
+   "clue": "Pregnancy and the postpartum period increase DVT risk. DKA can occur at lower glucose levels in pregnancy; check ketones promptly if unwell.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Hyperglycaemic Hyperosmolar State (HHS), Hypoglycemia",
+   "clue": "Dehydration, illness or confusion warrants prompt blood glucose assessment; severe hyperglycaemia or altered consciousness needs urgent care.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Returned traveller",
+   "ddx": "Traveler's diarrhea, Diabetic Ketoacidosis (DKA)",
+   "clue": "Diarrhoea after travel can cause dehydration and disrupt diabetes management; follow a sick-day plan and check ketones when indicated.",
+   "kind": "age-sex"
+  }
+ ]
 }

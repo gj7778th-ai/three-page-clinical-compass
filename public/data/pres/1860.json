@@ -440,6 +440,22 @@
   {
    "group": "Recent incarceration, hospitalisation or abstinence",
    "advice": "Reduced opioid tolerance markedly increases overdose risk. Offer naloxone and rapid linkage to opioid treatment before or immediately after transition."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a confidential accredited interpreter rather than relying on family or friends. Ask sensitively about substance use, trauma and concerns about confidentiality or immigration consequences."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Discuss transport, privacy and access to local alcohol and drug services; offer telehealth where available. Plan for withdrawal or overdose emergencies, including naloxone access when opioids may be involved."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and supported decision-making, and assess capacity for each decision rather than assuming incapacity. With consent, involve trusted supporters and review prescribed medicines, interactions and dependence."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and ask about substance use without assumptions, including use in sexual settings when relevant. Discuss confidentiality and offer an affirming alcohol and drug service if available."
   }
  ],
  "patientEducation": [
@@ -746,6 +762,388 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy or postpartum",
+   "ddx": "Opioid use disorder, Alcohol use disorder",
+   "clue": "Offer pregnancy testing when relevant and early antenatal and addiction shared care; avoid abrupt opioid or sedative withdrawal.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Injecting drug use",
+   "ddx": "Infective endocarditis",
+   "clue": "Fever or systemic deterioration warrants urgent hospital assessment and blood cultures.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Benzodiazepine dependence, Hypoglycaemia",
+   "clue": "Review prescribed sedatives, falls and cognition; check glucose when consciousness is altered.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What have you taken, how much, by what route, and when was the last dose?",
+    "answers": [
+     {
+      "answer": "Opioids together with alcohol or benzodiazepines; now difficult to wake",
+      "pointsTo": "Opioid or mixed-sedative overdose",
+      "why": "The combination can suppress breathing."
+     },
+     {
+      "answer": "Regular heavy alcohol use recently reduced or stopped",
+      "pointsTo": "Severe alcohol withdrawal",
+      "why": "Withdrawal can progress to seizures or delirium."
+     }
+    ]
+   },
+   {
+    "q": "Have unusual beliefs or voices occurred when you were not intoxicated or withdrawing?",
+    "answers": [
+     {
+      "answer": "Only during or soon after substance use",
+      "pointsTo": "Substance-induced psychotic disorder",
+      "why": "A close temporal relationship supports, but does not prove, a substance-related cause."
+     },
+     {
+      "answer": "They preceded use or persist during abstinence",
+      "pointsTo": "Primary psychotic disorder",
+      "why": "An independent disorder may coexist and needs assessment."
+     }
+    ]
+   },
+   {
+    "q": "Do you inject, and have you had fever or a painful injection site?",
+    "answers": [
+     {
+      "answer": "Injecting with fever or a new murmur",
+      "pointsTo": "Infective endocarditis",
+      "why": "Bloodstream infection can seed heart valves."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Capillary glucose",
+    "why": "Altered consciousness can be mistaken for intoxication.",
+    "positive": "Glucose below 4 mmol/L.",
+    "changes": "Treat hypoglycaemia promptly and arrange emergency care if consciousness is impaired."
+   },
+   {
+    "test": "Blood cultures and echocardiography",
+    "why": "Fever in a person who injects drugs can indicate endocarditis.",
+    "positive": "Blood cultures with a compatible organism or an echocardiographic vegetation.",
+    "changes": "Urgent hospital assessment and targeted antimicrobial treatment; do not delay transfer for testing."
+   },
+   {
+    "test": "Hepatitis C antibody with HCV RNA if antibody positive",
+    "why": "Offer with consent after injecting or other exposure.",
+    "positive": "Detectable HCV RNA indicates current infection.",
+    "changes": "Arrange hepatitis C assessment and treatment."
+   },
+   {
+    "test": "ECG",
+    "why": "Assess chest pain, palpitations, syncope or methadone-related cardiac risk.",
+    "positive": "Ischaemic changes, arrhythmia or prolonged QTc.",
+    "changes": "Chest pain or arrhythmia requires emergency assessment; QTc over 500 ms warrants urgent medication and specialist review."
+   },
+   {
+    "test": "Urine drug screen",
+    "why": "Use selectively with informed consent when the result will affect care.",
+    "positive": "Detected drug or metabolite, subject to assay limitations.",
+    "changes": "May prompt clarification or confirmatory testing; does not establish impairment, dependence, dose or timing."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Alcohol use disorder",
+    "features": "Craving, impaired control and continued drinking despite harm.",
+    "discriminator": "Morning drinking or withdrawal when alcohol is delayed suggests dependence.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A clinical pattern of impaired control or continued use despite harm.",
+    "management": "Agree on goals and psychosocial support; consider acamprosate 666 mg orally three times daily after assessment when appropriate. Assess withdrawal risk before reducing intake.",
+    "disposition": "GP review within 1 week; addiction service for complex dependence."
+   },
+   {
+    "tier": "common",
+    "condition": "Cannabis use disorder",
+    "features": "Craving, impaired control or continued use despite cannabis-related harm.",
+    "discriminator": "Irritability, insomnia and reduced appetite after stopping regular use support cannabis withdrawal.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A cannabis-related pattern of impaired control or withdrawal.",
+    "management": "Offer motivational interviewing and cognitive behavioural therapy; no medicine is routinely recommended as a specific cure.",
+    "disposition": "GP review within 1 week; refer to an alcohol and drug service if requested or dependence is complex."
+   },
+   {
+    "tier": "common",
+    "condition": "Stimulant intoxication or withdrawal",
+    "features": "Intoxication can cause agitation, sweating and tachycardia; withdrawal often causes fatigue and increased sleep.",
+    "discriminator": "Symptoms follow recent stimulant use or cessation.",
+    "tests": "Clinical assessment; ECG if chest pain, palpitations or syncope.",
+    "expected": "Tachycardia or other stimulant-related signs; ECG may show an arrhythmia or ischaemic changes.",
+    "management": "Provide a low-stimulation environment and assess complications; offer psychosocial treatment when stable.",
+    "disposition": "ED for chest pain, severe agitation, hyperthermia or neurological signs; otherwise GP review within 1 week."
+   },
+   {
+    "tier": "common",
+    "condition": "Opioid use disorder",
+    "features": "Craving, impaired control and opioid withdrawal between doses.",
+    "discriminator": "Withdrawal can include yawning, rhinorrhoea, dilated pupils, diarrhoea and muscle aches.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A clinical pattern of opioid dependence or characteristic withdrawal.",
+    "management": "Offer opioid agonist treatment. Buprenorphine is commonly started at 2–4 mg sublingually when objective withdrawal is present, under the relevant protocol; assess sedation and fentanyl exposure first.",
+    "disposition": "Arrange early addiction-service or authorised-prescriber review; review frequently during induction."
+   },
+   {
+    "tier": "common",
+    "condition": "Benzodiazepine dependence",
+    "features": "Regular use with difficulty reducing and withdrawal symptoms between doses.",
+    "discriminator": "Anxiety, insomnia or tremor after a dose reduction; abrupt cessation can cause seizures.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A dependence and withdrawal pattern linked to benzodiazepine use.",
+    "management": "Avoid abrupt cessation; plan an individualised gradual taper with addiction specialist advice for complex use.",
+    "disposition": "GP review within 1 week or sooner during dose changes; ED for seizure, confusion or severe withdrawal."
+   },
+   {
+    "tier": "common",
+    "condition": "Nicotine dependence",
+    "features": "Craving and difficulty stopping smoking or vaping.",
+    "discriminator": "Early use after waking and withdrawal cravings suggest stronger dependence.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "A history of nicotine craving, withdrawal or impaired control.",
+    "management": "Offer behavioural support and nicotine replacement; a 21 mg per 24-hour patch daily is a common starting option for heavier smoking, tailored to dependence.",
+    "disposition": "GP review within 1 week of a quit attempt or treatment change."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Substance-induced psychotic disorder",
+    "features": "Hallucinations or delusions developing during or soon after substance use or withdrawal.",
+    "discriminator": "A close temporal relationship to use supports the diagnosis; persistence beyond expected effects requires reassessment.",
+    "tests": "Mental state examination and targeted medical assessment.",
+    "expected": "Hallucinations or delusions temporally associated with substance exposure.",
+    "management": "Assess suicide and violence risk, provide a low-stimulation setting and arrange urgent mental health assessment.",
+    "disposition": "ED or crisis team immediately for severe psychosis or inability to remain safe; otherwise urgent mental health review."
+   },
+   {
+    "tier": "rare",
+    "condition": "Wernicke encephalopathy",
+    "features": "Confusion, gait ataxia or abnormal eye movements in a person at risk of thiamine deficiency.",
+    "discriminator": "The full classic triad may be absent; malnutrition or harmful alcohol use increases suspicion.",
+    "tests": "Clinical diagnosis; do not delay treatment for testing.",
+    "expected": "One or more compatible neurological signs in a person at risk of thiamine deficiency.",
+    "management": "Arrange urgent parenteral thiamine according to hospital protocol; do not delay emergency glucose for hypoglycaemia.",
+    "disposition": "Immediate ED transfer."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Opioid or mixed-sedative overdose",
+    "features": "Reduced responsiveness with slow or abnormal breathing.",
+    "discriminator": "Recent opioid exposure, especially combined with alcohol or other sedatives; small pupils may be present.",
+    "tests": "Immediate clinical assessment of responsiveness and breathing; do not wait for toxicology.",
+    "expected": "Depressed consciousness and breathing; response to naloxone may support opioid involvement.",
+    "management": "Call 000; give naloxone 1.8 mg intranasally or 400 micrograms intramuscularly, repeating every 2–3 minutes if needed. Follow dispatcher instructions and do not leave the person alone.",
+    "disposition": "Ambulance to ED even if the person wakes; sedation can recur."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Severe alcohol withdrawal",
+    "features": "Severe tremor, autonomic instability, hallucinations, confusion or seizures after reducing alcohol.",
+    "discriminator": "Previous withdrawal seizure or delirium increases risk of severe recurrence.",
+    "tests": "Clinical withdrawal assessment and observations; targeted electrolytes and glucose.",
+    "expected": "Withdrawal signs after reduction in heavy regular drinking; electrolyte abnormalities may be present.",
+    "management": "Arrange monitored withdrawal treatment with protocol-guided benzodiazepines and thiamine; avoid unsupervised cessation.",
+    "disposition": "Immediate ED assessment for seizure, confusion, hallucinations or rapidly worsening symptoms."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Infective endocarditis",
+    "features": "Fever, systemic illness and sometimes a new murmur in a person who injects drugs.",
+    "discriminator": "Fever with injecting exposure or embolic signs raises suspicion; absence of a murmur does not exclude it.",
+    "tests": "Blood cultures and echocardiography through hospital assessment.",
+    "expected": "A compatible organism in blood cultures or a valve vegetation.",
+    "management": "Arrange urgent hospital assessment and antimicrobial treatment directed by hospital specialists.",
+    "disposition": "Immediate ED transfer; do not delay transfer for investigations."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Hypoglycaemia",
+    "features": "Sweating, confusion, unusual behaviour or reduced consciousness.",
+    "discriminator": "Low bedside glucose identifies a treatable cause that can resemble intoxication.",
+    "tests": "Capillary glucose.",
+    "expected": "Glucose below 4 mmol/L.",
+    "management": "Treat promptly with glucose using an appropriate route for consciousness and swallowing safety.",
+    "disposition": "Call 000 for reduced consciousness or inability to swallow safely; arrange urgent assessment of the cause."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Naloxone",
+    "dose": "1.8 mg intranasally or 400 micrograms intramuscularly; repeat every 2–3 minutes if response is inadequate.",
+    "route": "Intranasal or intramuscular",
+    "frequency": "As needed during suspected overdose",
+    "duration": "Until breathing improves and emergency help takes over",
+    "adverse": "May precipitate opioid withdrawal and agitation.",
+    "contraindications": "Do not withhold for suspected life-threatening opioid overdose.",
+    "monitoring": "Continuously observe breathing and responsiveness; sedation can recur.",
+    "source": "Australian Government Take Home Naloxone program; local emergency guidance"
+   },
+   {
+    "drug": "Buprenorphine",
+    "dose": "Commonly 2–4 mg initially when objective withdrawal is present; individualise and titrate under the relevant protocol.",
+    "route": "Sublingual",
+    "frequency": "According to induction protocol",
+    "duration": "Individualised opioid agonist treatment",
+    "adverse": "Sedation, constipation and precipitated withdrawal.",
+    "contraindications": "Significant respiratory depression or marked sedation.",
+    "monitoring": "Early frequent review of withdrawal, sedation, concurrent substances and treatment goals.",
+    "source": "National Guidelines for Medication-Assisted Treatment of Opioid Dependence"
+   },
+   {
+    "drug": "Acamprosate",
+    "dose": "666 mg",
+    "route": "Oral",
+    "frequency": "Three times daily",
+    "duration": "Individualised alongside psychosocial support",
+    "adverse": "Diarrhoea, nausea and abdominal discomfort.",
+    "contraindications": "Severe renal impairment; check product-specific renal thresholds.",
+    "monitoring": "Renal function, adherence, mood and alcohol use; dosing may differ with lower weight or renal impairment.",
+    "source": "Australian Medicines Handbook; Guidelines for the Treatment of Alcohol Problems"
+   },
+   {
+    "drug": "Nicotine",
+    "dose": "21 mg per 24-hour patch is a common starting option for heavier smoking; tailor to dependence.",
+    "route": "Transdermal",
+    "frequency": "Daily",
+    "duration": "Individualised",
+    "adverse": "Skin irritation and vivid dreams.",
+    "contraindications": "Hypersensitivity; use clinical judgement after a recent serious cardiovascular event.",
+    "monitoring": "Cravings, smoking or vaping, and adverse effects. Stopping smoking can increase concentrations of clozapine and olanzapine.",
+    "source": "RACGP smoking cessation guidance; Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for unresponsiveness, abnormal breathing, seizure, collapse, severe chest pain or immediate suicide risk. Give naloxone if opioid overdose is possible.",
+    "Attend ED immediately for confusion, hallucinations, rapidly worsening withdrawal, severe agitation, hyperthermia or serious infection."
+   ],
+   "amber": [
+    "Contact the GP or alcohol and drug service within 24 hours for increasing withdrawal symptoms, a new injection-site infection or inability to take treatment.",
+    "After reduced opioid tolerance or recurrent use, seek prompt advice and ensure naloxone is available."
+   ],
+   "green": [
+    "For a stable person, agree on a specific follow-up within 1 week and return sooner if the plan is not working.",
+    "Avoid using alone or mixing sedatives; use sterile injecting equipment and keep naloxone accessible."
+   ]
+  },
+  "pearls": [
+   "A drug screen does not diagnose dependence or establish impairment.",
+   "Naloxone reverses opioid effects, not non-opioid sedation; always call 000.",
+   "Alcohol, benzodiazepine and gamma-hydroxybutyrate withdrawal can be dangerous; assess the setting with an addiction service.",
+   "Persistent psychosis, focal neurological signs, fever or head injury should not be attributed automatically to substance use.",
+   "Consider toxic alcohols, serotonin toxicity and drug contamination when the exposure and clinical features suggest them.",
+   "Ask directly about suicide, violence and dependant safety; explain confidentiality limits."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy or postpartum",
+    "ddx": "Opioid use disorder, Alcohol use disorder",
+    "clue": "Offer pregnancy testing when relevant and early antenatal and addiction shared care; avoid abrupt opioid or sedative withdrawal."
+   },
+   {
+    "variant": "Injecting drug use",
+    "ddx": "Infective endocarditis",
+    "clue": "Fever or systemic deterioration warrants urgent hospital assessment and blood cultures."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Benzodiazepine dependence, Hypoglycaemia",
+    "clue": "Review prescribed sedatives, falls and cognition; check glucose when consciousness is altered."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Presenting concern",
+    "q": "What concerns you most today, and what would you like help with?",
+    "why": "Establishes the patient's priorities and goals."
+   },
+   {
+    "area": "Substance inventory",
+    "q": "What alcohol, drugs, prescribed medicines, non-prescribed medicines or vapes have you used, and how much of each?",
+    "why": "Identifies substances and potential interactions."
+   },
+   {
+    "area": "Timing and course",
+    "q": "When did you last use each substance, and how do you feel after a dose or when it wears off?",
+    "why": "Helps distinguish intoxication from withdrawal."
+   },
+   {
+    "area": "Route and supply",
+    "q": "How do you take each substance, where does it come from, and has the strength or appearance changed?",
+    "why": "Identifies injecting risks and uncertain supply."
+   },
+   {
+    "area": "Combinations",
+    "q": "Which substances do you take together or close together, including alcohol, opioids and sleeping tablets?",
+    "why": "Identifies combinations that increase respiratory depression."
+   },
+   {
+    "area": "Overdose",
+    "q": "Have you ever been hard to wake, stopped breathing or needed naloxone? Do you use alone and have naloxone available?",
+    "why": "Identifies overdose risk and prevention needs."
+   },
+   {
+    "area": "Dependence",
+    "q": "Do you crave any substance, need more for the same effect, use in the morning or find it hard to cut down?",
+    "why": "Assesses dependence and control."
+   },
+   {
+    "area": "Withdrawal",
+    "q": "What happens when you reduce or stop alcohol, benzodiazepines, opioids or other drugs? Have you had seizures, hallucinations or delirium?",
+    "why": "Identifies potentially life-threatening withdrawal."
+   },
+   {
+    "area": "Acute physical symptoms",
+    "q": "Have you had chest pain, palpitations, overheating, severe headache, collapse, weakness, fever or vomiting?",
+    "why": "Screens for urgent cardiovascular, neurological and infectious complications."
+   },
+   {
+    "area": "Injecting and infection",
+    "q": "Have you injected or shared any equipment, and do you have redness, swelling, pain or fever?",
+    "why": "Assesses blood-borne virus exposure and injection-related infection."
+   },
+   {
+    "area": "Mental health",
+    "q": "Have you experienced low mood, anxiety, voices or unusual beliefs, and did these occur before use or during periods without substances?",
+    "why": "Assesses coexisting and substance-related mental illness."
+   },
+   {
+    "area": "Immediate safety",
+    "q": "Have you thought about ending your life or hurting someone, made a plan or obtained the means?",
+    "why": "Identifies immediate mental health risk."
+   },
+   {
+    "area": "Reproductive and sexual health",
+    "q": "Could you be pregnant, and would you like to discuss contraception, sexual health or testing?",
+    "why": "Guides pregnancy-sensitive treatment and exposure-based testing."
+   },
+   {
+    "area": "Impact and support",
+    "q": "How is use affecting sleep, work, housing, relationships, driving or caring for others? Who can support you?",
+    "why": "Identifies functional impact, safeguarding and practical supports."
+   },
+   {
+    "area": "Treatment history and goals",
+    "q": "What have you tried before, what helped or caused problems, and what change feels achievable now?",
+    "why": "Supports a collaborative treatment and follow-up plan."
+   }
+  ]
+ }
 }

@@ -339,6 +339,26 @@
   {
    "group": "Children and adolescents",
    "advice": "Illness may evolve quickly; a lower threshold for re-assessment and escalation is appropriate when symptoms persist or worsen."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "When reflecting on a missed diagnosis, consider subtle signs, reliance on caregiver observations and whether deterioration was adequately safety-netted. Fever of 38°C or higher in an infant under 3 months warrants urgent assessment."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Consider whether symptoms were attributed to pregnancy or the postpartum period without assessing serious alternatives, such as ectopic pregnancy or pre-eclampsia. Review whether necessary investigations or escalation were delayed because of concerns about fetal or breastfeeding exposure."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Consider whether distance, limited access to investigations or specialists, or transfer delays contributed to the error. Review whether follow-up, result checking and escalation plans were realistic for the patient’s location."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Consider whether symptoms were incorrectly attributed to a known disability or whether communication and access barriers affected assessment. Use appropriate communication supports and involve carers with the patient’s consent."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Consider whether assumptions about gender, anatomy, sexual practices or relationships narrowed the diagnostic assessment. Take a respectful, confidential history based on relevant anatomy and individual circumstances."
   }
  ],
  "patientEducation": [
@@ -528,5 +548,355 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Failure to recognise clinical deterioration, Delayed diagnosis after an initially non-specific presentation",
+   "clue": "Subtle illness can evolve quickly; fever of 38°C or higher in an infant under 3 months warrants urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Failure to recognise a time-critical diagnosis, Diagnostic overshadowing due to a known chronic condition",
+   "clue": "Do not automatically attribute new symptoms to pregnancy; assess urgently for relevant complications.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Atypical disease presentation in older adults or people with diabetes or immunosuppression",
+   "clue": "Compare cognition and function with baseline; acute change warrants prompt assessment.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is the patient safe now?",
+    "answers": [
+     {
+      "answer": "Unstable or rapidly deteriorating",
+      "pointsTo": "Immediate emergency assessment",
+      "why": "Current care takes priority over retrospective reflection."
+     },
+     {
+      "answer": "Stable but the diagnosis or treatment remains uncertain",
+      "pointsTo": "Prompt clinical reassessment",
+      "why": "The diagnostic process may still be incomplete."
+     }
+    ]
+   },
+   {
+    "q": "What information was available at each decision point?",
+    "answers": [
+     {
+      "answer": "An abnormal result was available but not acted on",
+      "pointsTo": "Missed abnormal test result",
+      "why": "The timeline can identify where result ownership or action failed."
+     },
+     {
+      "answer": "The later diagnosis was not yet reasonably apparent",
+      "pointsTo": "Delayed diagnosis after an initially non-specific presentation",
+      "why": "An adverse outcome alone does not establish an error."
+     }
+    ]
+   },
+   {
+    "q": "Did the patient return with persistent or worsening symptoms?",
+    "answers": [
+     {
+      "answer": "Yes, without a revised assessment",
+      "pointsTo": "Poor follow-up of recurrent presentations",
+      "why": "Re-presentation may change the probability of serious disease."
+     }
+    ]
+   },
+   {
+    "q": "Did a single explanation persist despite contradictory information?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Anchoring on a benign diagnosis",
+      "why": "Premature closure may have narrowed the differential."
+     }
+    ]
+   },
+   {
+    "q": "What has been explained to the patient and what support is needed?",
+    "answers": [
+     {
+      "answer": "Harm occurred or is suspected and disclosure is incomplete",
+      "pointsTo": "Open disclosure and immediate response",
+      "why": "Acknowledge harm, apologise, explain known facts and arrange follow-up."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Purpose",
+    "q": "What would you like to achieve from reflecting on this event, and what is your role in the case?",
+    "why": "Defines the request and the clinician's involvement."
+   },
+   {
+    "area": "Current safety",
+    "q": "How is the patient now, and is there an unresolved symptom, abnormal result or treatment decision requiring action today?",
+    "why": "Identifies ongoing risk before reflection."
+   },
+   {
+    "area": "Timeline",
+    "q": "When did symptoms begin, when were consultations and tests performed, and when was the eventual diagnosis established?",
+    "why": "Locates the duration and stages of any delay."
+   },
+   {
+    "area": "Initial assessment",
+    "q": "What history, examination findings and results were available at the first decision point?",
+    "why": "Reconstructs the decision without relying on hindsight."
+   },
+   {
+    "area": "Reasoning",
+    "q": "What diagnoses did you consider then, what supported the leading diagnosis, and what did not fit?",
+    "why": "Identifies the original reasoning and contradictory clues."
+   },
+   {
+    "area": "Evolution",
+    "q": "Did symptoms persist, worsen, recur or fail to respond to treatment, and how was each re-presentation assessed?",
+    "why": "Identifies missed opportunities to revise the diagnosis."
+   },
+   {
+    "area": "Escalation",
+    "q": "Were time-critical diagnoses or deterioration considered, and what would have triggered urgent investigation or referral?",
+    "why": "Tests whether escalation thresholds matched the information then available."
+   },
+   {
+    "area": "Results",
+    "q": "Which tests were ordered, when were results available, who was responsible for reviewing them, and what action followed?",
+    "why": "Identifies result tracking and ownership gaps."
+   },
+   {
+    "area": "Communication",
+    "q": "What did the patient understand about the provisional diagnosis, uncertainty, return precautions and review date?",
+    "why": "Checks whether the safety-net plan was usable."
+   },
+   {
+    "area": "Access and handover",
+    "q": "Were interpreter needs, disability, cost, distance, appointments, referrals or handovers barriers to assessment or follow-up?",
+    "why": "Identifies practical and communication contributors."
+   },
+   {
+    "area": "Outcome",
+    "q": "What harm or additional treatment occurred, and what is known versus uncertain about the effect of the delay?",
+    "why": "Avoids assuming causation from outcome alone."
+   },
+   {
+    "area": "Disclosure",
+    "q": "What has been explained to the patient, has an apology been offered, and who will coordinate further disclosure and care?",
+    "why": "Identifies outstanding disclosure and follow-up needs."
+   },
+   {
+    "area": "Clinician wellbeing",
+    "q": "How has the event affected your sleep, mood, confidence and ability to work safely; are you having thoughts of self-harm?",
+    "why": "Identifies support needs and immediate safety concerns."
+   },
+   {
+    "area": "Learning",
+    "q": "Which specific change could prevent recurrence, who can implement it, and when will its effect be reviewed?",
+    "why": "Turns reflection into an accountable improvement."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Dated timeline and contemporaneous record review",
+    "why": "Reconstruct what was knowable at each decision point.",
+    "positive": "A missed cue, delayed action or undocumented follow-up is identified.",
+    "changes": "Defines a specific opportunity for learning or system improvement."
+   },
+   {
+    "test": "Result, referral and recall audit",
+    "why": "Trace responsibility from ordering to patient notification and action.",
+    "positive": "An abnormal result or referral was not reviewed, communicated or acted on.",
+    "changes": "Assign ownership, contact the patient and repair the tracking process."
+   },
+   {
+    "test": "Patient outcome and current-care review",
+    "why": "Establish present needs and avoid assuming the delay caused every subsequent outcome.",
+    "positive": "An untreated condition, complication or unmet support need is found.",
+    "changes": "Arrange urgency-matched treatment, referral and follow-up."
+   },
+   {
+    "test": "Structured incident or peer review",
+    "why": "Examine reasoning, communication and system contributors without hindsight bias.",
+    "positive": "A reproducible weakness or potentially preventable missed opportunity is identified.",
+    "changes": "Escalate through local governance and assign a measurable corrective action."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Delayed diagnosis after an initially non-specific presentation",
+    "features": "Early symptoms were insufficiently specific and the diagnosis became clearer over time.",
+    "discriminator": "The later diagnosis may not have been reasonably apparent at the first contact.",
+    "tests": "Dated clinical record and symptom timeline review.",
+    "expected": "Initially non-specific findings followed by evolving diagnostic clues.",
+    "management": "Assess whether uncertainty, safety-netting and planned reassessment were appropriate at the time.",
+    "disposition": "Arrange current clinical review according to risk; complete peer reflection within 2–4 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Missed abnormal test result",
+    "features": "A clinically significant result was available but not reviewed or acted on.",
+    "discriminator": "Result timestamps and inbox records reveal an action gap.",
+    "tests": "Trace the report from ordering through review, patient contact and action.",
+    "expected": "An abnormal report without timely documented action.",
+    "management": "Review the result now, contact the patient and assign responsibility for all outstanding actions.",
+    "disposition": "Assess urgency from the result; same-day review if potentially serious, and audit the tracking process within 2–4 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Anchoring on a benign diagnosis",
+    "features": "A reassuring initial explanation remained dominant despite discordant findings.",
+    "discriminator": "Contradictory information was available before the eventual diagnosis.",
+    "tests": "Review the original differential, examination, results and response to treatment.",
+    "expected": "A persistent provisional diagnosis despite recorded evidence against it.",
+    "management": "Reassess the differential using the information available at each contact; use peer review for difficult cases.",
+    "disposition": "Review the patient promptly if uncertainty remains; discuss the case with a peer within 2–4 weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Failure to recognise clinical deterioration",
+    "features": "Worsening observations, function or symptoms were not recognised or escalated.",
+    "discriminator": "A documented adverse trend preceded the escalation.",
+    "tests": "Review serial observations, contacts and escalation records.",
+    "expected": "A deteriorating trend without a matching response.",
+    "management": "Assess the patient now and escalate according to current severity; review the original escalation pathway.",
+    "disposition": "Call 000 for current instability; otherwise arrange same-day urgent assessment when deterioration is suspected."
+   },
+   {
+    "tier": "common",
+    "condition": "Communication mismatch between clinician and patient",
+    "features": "The patient's concerns, uncertainty or return instructions were understood differently by patient and clinician.",
+    "discriminator": "Patient and clinician accounts differ about key symptoms or the agreed plan.",
+    "tests": "Review documentation and, with consent, clarify the patient's account.",
+    "expected": "A specific misunderstanding about symptoms, risk or follow-up.",
+    "management": "Clarify concerns, use teach-back and provide a written, accessible plan.",
+    "disposition": "Recontact promptly; arrange clinical review according to current symptoms."
+   },
+   {
+    "tier": "common",
+    "condition": "Poor follow-up of recurrent presentations",
+    "features": "Persistent or recurrent symptoms led to multiple contacts without a revised plan.",
+    "discriminator": "Re-presentation or treatment failure did not trigger diagnostic reconsideration.",
+    "tests": "Review the sequence of consultations, treatment response and follow-up instructions.",
+    "expected": "Repeated contacts without reassessment or a clear review interval.",
+    "management": "Reassess the patient, reconsider the differential and set explicit review and escalation triggers.",
+    "disposition": "Review promptly based on severity; seek a second opinion if uncertainty persists."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Language or cultural barrier leading to incomplete history",
+    "features": "Important symptoms or the chronology were not understood across a language or cultural barrier.",
+    "discriminator": "A supported history reveals a relevant detail missing from the original account.",
+    "tests": "Repeat the history using a qualified interpreter and culturally appropriate support.",
+    "expected": "A previously missed symptom, concern or follow-up barrier is clarified.",
+    "management": "Use an interpreter, check understanding and agree on an accessible care plan.",
+    "disposition": "Arrange a supported review promptly, with urgency determined by current symptoms."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "System failure in handover or result tracking",
+    "features": "Information or responsibility was lost between clinicians, services or shifts.",
+    "discriminator": "No person or service had a clear, completed handover for the outstanding action.",
+    "tests": "Trace handover, referral and result-tracking records across services.",
+    "expected": "An unassigned, delayed or unacknowledged task.",
+    "management": "Allocate a named owner, complete the outstanding action and repair the handover process.",
+    "disposition": "Escalate unresolved clinical tasks immediately; report through local governance and audit within 2–4 weeks."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Diagnostic overshadowing due to a known chronic condition",
+    "features": "A new symptom was attributed to an existing condition without sufficient assessment.",
+    "discriminator": "The symptom differed from the patient's usual pattern or had features unexplained by the chronic condition.",
+    "tests": "Compare the new presentation with baseline and reassess for the eventual diagnosis.",
+    "expected": "A new or discordant feature not explained by the established condition.",
+    "management": "Take a fresh history and examination and investigate according to the current presentation.",
+    "disposition": "Review promptly according to severity; seek specialty input when indicated."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Atypical disease presentation in older adults or people with diabetes or immunosuppression",
+    "features": "Serious disease presented without its expected cardinal symptoms.",
+    "discriminator": "Subtle change in function, confusion or an atypical symptom preceded the diagnosis.",
+    "tests": "Review baseline function and perform investigations directed by the suspected disease.",
+    "expected": "An objective abnormality consistent with the eventual disease despite atypical symptoms.",
+    "management": "Reassess against baseline and use a lower threshold for escalation when clinically warranted.",
+    "disposition": "Same-day assessment for acute functional decline or suspected serious illness; ED if unstable."
+   },
+   {
+    "tier": "rare",
+    "condition": "Catastrophic diagnostic error with major harm or a possible sentinel event",
+    "features": "Death or serious harm followed a diagnostic event requiring governance review.",
+    "discriminator": "The outcome is severe; whether it meets a sentinel-event definition requires formal assessment.",
+    "tests": "Review the outcome, timeline and local incident-reporting criteria.",
+    "expected": "Documented serious harm and a sequence requiring formal review.",
+    "management": "Address ongoing patient and family needs, initiate open disclosure and notify the practice or service safety lead; seek medical defence advice.",
+    "disposition": "Escalate to the safety lead immediately; follow applicable reporting and review procedures."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Failure to recognise a time-critical diagnosis",
+    "features": "A current presentation suggests sepsis, stroke, ectopic pregnancy, testicular torsion or acute coronary syndrome.",
+    "discriminator": "Time-sensitive red flags remain active or have newly appeared.",
+    "tests": "Immediate assessment and condition-directed emergency testing; do not delay transfer for retrospective review.",
+    "expected": "Findings vary by diagnosis and may be absent early.",
+    "management": "Initiate emergency care and arrange urgent transfer according to the suspected diagnosis and stability.",
+    "disposition": "Call 000 for instability or suspected stroke; arrange immediate ED assessment for other suspected time-critical disease."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for current life-threatening deterioration, suspected stroke or immediate risk of serious self-harm.",
+    "Arrange immediate ED assessment for suspected time-critical disease, even if the patient is currently stable."
+   ],
+   "amber": [
+    "Arrange same-day assessment for worsening symptoms, acute functional decline, a potentially serious unacted-on result or unresolved deterioration.",
+    "Escalate promptly to a senior clinician and the practice safety lead when ongoing harm or a significant system gap is suspected.",
+    "Arrange urgent mental health assessment if the clinician or patient is distressed and safety is uncertain."
+   ],
+   "green": [
+    "For a stable patient, agree on a specific review date, responsible clinician and return precautions.",
+    "Arrange a follow-up disclosure discussion and check outstanding results and referrals.",
+    "Assign an owner and review date for each practice improvement."
+   ]
+  },
+  "pearls": [
+   "Judge the decision using information available at the time, not only the eventual diagnosis.",
+   "A delay or poor outcome does not by itself prove preventable error.",
+   "Open disclosure includes acknowledgement, an apology, known facts, ongoing communication and a plan; seek advice when needed.",
+   "Use local incident and documentation procedures; seek medical defence advice about legal concerns.",
+   "No medicine is routinely indicated for diagnostic-error reflection; treat any separate clinical condition on its own merits."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Failure to recognise clinical deterioration, Delayed diagnosis after an initially non-specific presentation",
+    "clue": "Subtle illness can evolve quickly; fever of 38°C or higher in an infant under 3 months warrants urgent assessment."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Failure to recognise a time-critical diagnosis, Diagnostic overshadowing due to a known chronic condition",
+    "clue": "Do not automatically attribute new symptoms to pregnancy; assess urgently for relevant complications."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Atypical disease presentation in older adults or people with diabetes or immunosuppression",
+    "clue": "Compare cognition and function with baseline; acute change warrants prompt assessment."
+   }
+  ]
  }
 }

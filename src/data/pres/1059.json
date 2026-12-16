@@ -344,6 +344,34 @@
   {
    "group": "Aboriginal & Torres Strait Islander",
    "advice": "Use culturally safe assessment tools; involve Aboriginal Health Workers."
+  },
+  {
+   "group": "Children",
+   "advice": "Assess growth, pubertal development and family mealtime context, and consider medical causes of vomiting. Involve caregivers appropriately and arrange paediatric assessment if eating behaviours are impairing growth or health."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer confidential time and explain its limits, assessing capacity to consent and involving family where appropriate. Assess growth, self-harm risk and purging complications, including electrolytes and ECG when indicated."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Consider medical causes of vomiting and changes in eating, including gastrointestinal disease and medicine adverse effects. Assess dehydration, electrolyte disturbance and the impact of comorbidities."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter rather than relying on family, particularly for sensitive questions. Explore food insecurity, trauma and culturally specific understandings of eating and body image without assumptions."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Offer telehealth access to eating-disorder clinicians and coordinate local monitoring of physical health. Arrange urgent local assessment for concerning purging complications, such as fainting, chest pain or severe dehydration."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and supported decision-making, and provide private time without carers where possible. Consider sensory or swallowing difficulties, medicine effects and dependence on others for food when assessing eating and vomiting."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and ask about body image, stigma and gender-related distress without assumptions. Offer affirming support and discuss whether weighing or body measurements may cause distress."
   }
  ],
  "patientEducation": [
@@ -541,5 +569,449 @@
    "ask": "\"What form of contraception are you using?\"",
    "reason": "Vomiting and laxatives render oral pills unreliable; suggest IUD/Implant."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Anorexia Nervosa B/P Type, Gastro-oesophageal Reflux Disease",
+   "clue": "Assess growth trajectory and pubertal development; involve caregivers appropriately and consider paediatric assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Anorexia Nervosa B/P Type, Bulimia Nervosa",
+   "clue": "Assess growth, self-harm and purging complications; offer confidential time and involve family where appropriate.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Bulimia Nervosa, Binge Eating Disorder",
+   "clue": "Assess nutritional intake and purging; coordinate with maternity care and review medicines.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Achalasia, Gastroparesis, Gastro-oesophageal Reflux Disease",
+   "clue": "Ask about progressive dysphagia, involuntary regurgitation and medicine effects; assess hydration.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Activity: sport emphasising leanness",
+   "ddx": "Anorexia Nervosa B/P Type, Bulimia Nervosa",
+   "clue": "Ask about restrictive intake, compensatory exercise, injuries and menstrual changes where relevant.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "During an episode, do you eat an unusually large amount and feel unable to stop?",
+    "answers": [
+     {
+      "answer": "Yes, followed by recurrent vomiting or other compensatory behaviour",
+      "pointsTo": "Bulimia Nervosa",
+      "why": "Loss-of-control bingeing and recurrent compensation are characteristic."
+     },
+     {
+      "answer": "Yes, without recurrent compensatory behaviour",
+      "pointsTo": "Binge Eating Disorder",
+      "why": "Recurrent bingeing without regular compensation supports this diagnosis."
+     }
+    ]
+   },
+   {
+    "q": "Have you been restricting intake or losing weight, and how do you feel about weight gain?",
+    "answers": [
+     {
+      "answer": "Marked restriction, significantly low weight and fear of weight gain, with bingeing or purging",
+      "pointsTo": "Anorexia Nervosa B/P Type",
+      "why": "Assess weight in the context of age, growth and trajectory, not BMI alone."
+     }
+    ]
+   },
+   {
+    "q": "Is the food coming back involuntarily, or do you deliberately induce vomiting?",
+    "answers": [
+     {
+      "answer": "Involuntary sour regurgitation or heartburn after meals",
+      "pointsTo": "Gastro-oesophageal Reflux Disease",
+      "why": "Reflux-type symptoms suggest an alternative or coexisting cause."
+     }
+    ]
+   },
+   {
+    "q": "Have you had sudden severe chest pain after vomiting?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Boerhaave Syndrome",
+      "why": "Oesophageal rupture requires emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "If you use insulin, have you reduced or omitted it to influence your weight?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Diabetes mellitus",
+      "why": "Insulin omission can precipitate diabetic ketoacidosis."
+     }
+    ]
+   },
+   {
+    "q": "Have you noticed cold intolerance, constipation, dry skin or increasing tiredness?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Hypothyroidism",
+      "why": "Check TSH and free T4 when clinically indicated; hypothyroidism can coexist with an eating disorder."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the eating or vomiting first start, and how often has it happened in the past three months?",
+    "why": "Establish duration, frequency and change."
+   },
+   {
+    "area": "Binge episodes",
+    "q": "What do you typically eat during an episode, over what time, and does it feel difficult to stop?",
+    "why": "Clarify episode size and loss of control without judgement."
+   },
+   {
+    "area": "Compensation",
+    "q": "After eating, do you induce vomiting, fast, exercise excessively, or use laxatives, diuretics or other medicines?",
+    "why": "Identify compensatory behaviours and their medical risks."
+   },
+   {
+    "area": "Purging details",
+    "q": "How often are you vomiting or using laxatives, what amounts are involved, and when did you last do so?",
+    "why": "Guide urgency and electrolyte monitoring."
+   },
+   {
+    "area": "Restriction and weight",
+    "q": "Have you restricted food or lost weight, and how quickly? Are you worried about gaining weight?",
+    "why": "Identify restrictive illness and risk from rapid weight loss."
+   },
+   {
+    "area": "Triggers",
+    "q": "What tends to happen before and after an episode, including dieting, stress, emotions or particular situations?",
+    "why": "Identify patterns to address in treatment."
+   },
+   {
+    "area": "Physical instability",
+    "q": "Have you fainted, felt dizzy on standing, had palpitations, chest pain, weakness or confusion?",
+    "why": "Detect possible dehydration, arrhythmia or metabolic disturbance."
+   },
+   {
+    "area": "Gastrointestinal red flags",
+    "q": "Have you had sudden severe chest or abdominal pain, blood in vomit, black stools or trouble swallowing?",
+    "why": "Identify bleeding, rupture or obstructive disease."
+   },
+   {
+    "area": "Vomiting character",
+    "q": "Does food come back without you trying, especially after meals, at night or with heartburn? Is there early fullness?",
+    "why": "Distinguish induced vomiting from possible reflux or gastric disease."
+   },
+   {
+    "area": "Neurological symptoms",
+    "q": "Have you developed a new progressive headache, morning vomiting, visual changes or weakness?",
+    "why": "Identify possible intracranial pathology."
+   },
+   {
+    "area": "Mood and safety",
+    "q": "How has your mood been? Have you harmed yourself or thought about ending your life, and do you have a plan or means?",
+    "why": "Assess depression and immediate suicide risk."
+   },
+   {
+    "area": "Diabetes and medicines",
+    "q": "Do you have diabetes, and have you changed or omitted insulin or other medicines to affect weight? Do you use alcohol or other drugs?",
+    "why": "Identify ketoacidosis risk and relevant exposures."
+   },
+   {
+    "area": "Menstrual and reproductive health",
+    "q": "If relevant, have your periods changed, could you be pregnant, and has vomiting affected oral contraception?",
+    "why": "Assess nutritional effects, pregnancy and contraceptive reliability."
+   },
+   {
+    "area": "Impact and support",
+    "q": "How are eating, body concerns and vomiting affecting work, study, relationships and daily life? Who can support you?",
+    "why": "Assess impairment and plan collaborative care."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Urea, creatinine, electrolytes, bicarbonate, magnesium and phosphate",
+    "why": "Assess purging, dehydration and nutritional risk.",
+    "positive": "Low potassium or magnesium; raised bicarbonate with vomiting; low phosphate with malnutrition or refeeding.",
+    "changes": "Severe abnormalities or ECG changes require ED assessment; monitoring frequency depends on severity and ongoing behaviours."
+   },
+   {
+    "test": "ECG",
+    "why": "Assess cardiac effects of malnutrition and purging.",
+    "positive": "Bradycardia, U waves, arrhythmia or prolonged QTc.",
+    "changes": "Significant abnormalities prompt urgent hospital assessment; a normal ECG does not exclude electrolyte abnormalities."
+   },
+   {
+    "test": "Full blood count, liver function and blood glucose",
+    "why": "Assess consequences of nutritional compromise and other causes of symptoms.",
+    "positive": "Cytopenias, raised transaminases or hypoglycaemia.",
+    "changes": "Hypoglycaemia or significant abnormalities require urgent assessment and treatment."
+   },
+   {
+    "test": "Capillary glucose and blood ketones when diabetes or ketoacidosis is suspected",
+    "why": "Detect acute metabolic risk, particularly with insulin omission.",
+    "positive": "Elevated glucose and ketones, or elevated ketones with compatible illness.",
+    "changes": "Suspected ketoacidosis requires immediate ED transfer; do not wait for HbA1c."
+   },
+   {
+    "test": "TSH and free T4 when thyroid disease is suspected",
+    "why": "Assess symptoms suggesting thyroid dysfunction.",
+    "positive": "Low TSH with raised free T4 in primary hyperthyroidism; high TSH with low free T4 in overt primary hypothyroidism.",
+    "changes": "Confirm and manage the thyroid disorder alongside any eating disorder."
+   },
+   {
+    "test": "Pregnancy test when relevant and with consent",
+    "why": "Pregnancy changes the assessment and treatment of vomiting and nutritional risk.",
+    "positive": "Positive urine or serum hCG.",
+    "changes": "Coordinate pregnancy care and review medicine and nutritional plans."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Bulimia Nervosa",
+    "features": "Recurrent loss-of-control bingeing followed by compensatory behaviours; weight may be normal or high.",
+    "discriminator": "Bingeing and inappropriate compensation occur at least weekly for three months, with self-evaluation influenced by weight or shape.",
+    "tests": "Clinical diagnosis; electrolytes, magnesium, phosphate and ECG to assess complications.",
+    "expected": "Potassium may be low, bicarbonate raised or ECG abnormal; results can be normal.",
+    "management": "Offer eating-disorder-focused psychological therapy and dietetic care; consider fluoxetine 20 mg orally daily, titrating towards 60 mg daily when appropriate.",
+    "disposition": "GP review at least weekly initially if medically concerning; refer to eating-disorder clinicians. ED if unstable."
+   },
+   {
+    "tier": "common",
+    "condition": "Binge Eating Disorder",
+    "features": "Recurrent distressing episodes of unusually large intake with loss of control.",
+    "discriminator": "No recurrent inappropriate compensatory behaviours; episodes occur at least weekly for three months.",
+    "tests": "Clinical diagnosis; assess metabolic complications when clinically indicated.",
+    "expected": "Associated glucose or lipid abnormalities may be present, but are not diagnostic.",
+    "management": "Offer eating-disorder-focused psychological therapy and regular eating support; avoid restrictive dieting.",
+    "disposition": "Refer to a psychologist and dietitian experienced in eating disorders; GP review within weeks."
+   },
+   {
+    "tier": "common",
+    "condition": "Anorexia Nervosa B/P Type",
+    "features": "Restrictive intake with significantly low weight and recurrent bingeing or purging.",
+    "discriminator": "Fear of weight gain or persistent behaviour preventing weight gain, with disturbed body-weight or shape experience.",
+    "tests": "Clinical diagnosis; electrolytes, magnesium, phosphate, glucose and ECG to assess complications.",
+    "expected": "Bradycardia, hypoglycaemia or electrolyte abnormalities may occur; normal results do not exclude instability.",
+    "management": "Arrange supported nutritional rehabilitation and eating-disorder-specific therapy; assess refeeding risk.",
+    "disposition": "Urgent specialist eating-disorder assessment; ED for physiological instability or high refeeding risk."
+   },
+   {
+    "tier": "common",
+    "condition": "Major Depressive Disorder",
+    "features": "Persistent low mood or loss of interest with associated sleep, energy, concentration or appetite changes.",
+    "discriminator": "Depressive symptoms persist for at least two weeks and cause impairment.",
+    "tests": "Clinical diagnosis; no routine investigations required for diagnosis.",
+    "expected": "Clinical assessment identifies a depressive syndrome and its severity.",
+    "management": "Offer psychological treatment and consider antidepressant treatment according to severity and preference.",
+    "disposition": "GP review within one to two weeks; immediate emergency assessment for imminent suicide risk."
+   },
+   {
+    "tier": "common",
+    "condition": "Generalised Anxiety Disorder",
+    "features": "Excessive, difficult-to-control worry across several areas with tension, poor sleep or nausea.",
+    "discriminator": "Worry is persistent for at least six months and causes impairment.",
+    "tests": "Clinical diagnosis; no routine investigations required for diagnosis.",
+    "expected": "Clinical assessment identifies persistent, generalised worry and associated symptoms.",
+    "management": "Offer cognitive behavioural therapy and address functional impairment.",
+    "disposition": "GP review within two to four weeks; refer for psychological care."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Gastro-oesophageal Reflux Disease",
+    "features": "Heartburn or sour regurgitation, often after meals or when lying down.",
+    "discriminator": "Involuntary acid regurgitation rather than self-induced vomiting.",
+    "tests": "Clinical diagnosis in typical uncomplicated cases; gastroscopy if alarm features are present.",
+    "expected": "Gastroscopy may show reflux oesophagitis; a normal examination does not exclude reflux.",
+    "management": "Consider omeprazole 20 mg orally once daily for four weeks and review response.",
+    "disposition": "GP review in four weeks; urgent gastroenterology assessment for progressive dysphagia or bleeding."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Inflammatory Bowel Disease",
+    "features": "Persistent diarrhoea, abdominal pain, weight loss or blood in stool.",
+    "discriminator": "Nocturnal diarrhoea, rectal bleeding or perianal disease suggests intestinal inflammation.",
+    "tests": "Faecal calprotectin and gastroenterology-directed ileocolonoscopy with biopsies.",
+    "expected": "Raised faecal calprotectin and mucosal inflammation on endoscopy and histology.",
+    "management": "Arrange gastroenterology-directed treatment and nutritional support.",
+    "disposition": "Refer to gastroenterology; ED for severe pain, major bleeding, dehydration or systemic illness."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Polycystic Ovary Syndrome",
+    "features": "Irregular menstrual cycles and signs of androgen excess such as hirsutism or acne.",
+    "discriminator": "Ovulatory dysfunction and hyperandrogenism after exclusion of other causes.",
+    "tests": "Androgen profile and tests to exclude alternative causes; pelvic ultrasound when appropriate.",
+    "expected": "Elevated androgens or polycystic ovarian morphology may support diagnosis.",
+    "management": "Provide individualised menstrual, metabolic and fertility care without reinforcing restrictive eating.",
+    "disposition": "GP review of results within weeks; refer to endocrinology or gynaecology if diagnosis or management is complex."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hyperthyroidism",
+    "features": "Weight loss despite appetite, heat intolerance, tremor and palpitations.",
+    "discriminator": "Persistent tachycardia and hyperthyroid symptoms unrelated to compensatory behaviours.",
+    "tests": "TSH and free T4; free T3 when indicated.",
+    "expected": "Suppressed TSH with elevated thyroid hormones in primary hyperthyroidism.",
+    "management": "Arrange cause-specific treatment and symptom control with specialist advice.",
+    "disposition": "Prompt GP review of results and endocrinology referral; ED for severe tachycardia, fever or confusion."
+   },
+   {
+    "tier": "rare",
+    "condition": "Brain tumour",
+    "features": "Progressive headache, vomiting and possible focal neurological or visual changes.",
+    "discriminator": "New progressive neurological symptoms or signs, particularly with morning vomiting.",
+    "tests": "Neurological examination and urgent brain imaging when suspected.",
+    "expected": "Imaging may demonstrate an intracranial mass or raised intracranial pressure.",
+    "management": "Arrange urgent neurology or neurosurgical assessment; management depends on imaging and tumour type.",
+    "disposition": "ED for severe headache, altered consciousness or new focal deficit; otherwise urgent specialist assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Addison's Disease",
+    "features": "Fatigue, weight loss, nausea, postural dizziness and sometimes hyperpigmentation or salt craving.",
+    "discriminator": "Postural hypotension with hyperpigmentation and unexplained hyponatraemia.",
+    "tests": "Electrolytes, morning cortisol and confirmatory testing with endocrine advice.",
+    "expected": "Low cortisol with raised ACTH; hyponatraemia and hyperkalaemia may occur.",
+    "management": "Arrange glucocorticoid and mineralocorticoid replacement with endocrinology guidance.",
+    "disposition": "Urgent endocrine assessment; ED immediately for suspected adrenal crisis."
+   },
+   {
+    "tier": "rare",
+    "condition": "Gastroparesis",
+    "features": "Early satiety, prolonged post-meal fullness, nausea and vomiting.",
+    "discriminator": "Delayed gastric emptying without mechanical obstruction; diabetes or medicines may contribute.",
+    "tests": "Exclude obstruction and arrange a gastric emptying study when indicated.",
+    "expected": "Delayed gastric emptying on a validated study.",
+    "management": "Dietitian-guided meal modification and treatment of contributing causes; consider specialist-directed prokinetic treatment.",
+    "disposition": "Refer to gastroenterology; ED for inability to maintain hydration or severe metabolic disturbance."
+   },
+   {
+    "tier": "rare",
+    "condition": "Achalasia",
+    "features": "Progressive dysphagia for solids and liquids with regurgitation of undigested food.",
+    "discriminator": "Food sticks in the chest and may regurgitate without nausea.",
+    "tests": "Gastroscopy to exclude obstruction and oesophageal manometry.",
+    "expected": "Manometry shows impaired lower oesophageal sphincter relaxation and absent normal peristalsis.",
+    "management": "Gastroenterology-directed treatment to relieve oesophageal outflow obstruction.",
+    "disposition": "Prompt gastroenterology referral; ED if unable to swallow fluids or significantly dehydrated."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Boerhaave Syndrome",
+    "features": "Sudden severe chest or upper abdominal pain after forceful vomiting, sometimes with breathlessness.",
+    "discriminator": "Severe pain immediately following vomiting raises concern for oesophageal rupture.",
+    "tests": "Urgent hospital imaging, typically CT chest with contrast as directed by the treating team.",
+    "expected": "Extraluminal air or contrast leak may demonstrate perforation.",
+    "management": "Keep nil by mouth and arrange emergency resuscitation, antibiotics and surgical assessment in hospital.",
+    "disposition": "Call 000 for immediate ED transfer."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Diabetes mellitus",
+    "features": "Thirst, polyuria and weight loss despite appetite; nausea or vomiting may indicate ketoacidosis.",
+    "discriminator": "Hyperglycaemia or ketones, particularly with intentional insulin omission.",
+    "tests": "Capillary glucose and blood ketones when acutely unwell; laboratory glucose and HbA1c for diagnostic assessment.",
+    "expected": "Elevated glucose; elevated blood ketones in ketoacidosis.",
+    "management": "Treat diabetes with an individualised plan; address insulin omission with diabetes and eating-disorder teams.",
+    "disposition": "ED immediately for suspected ketoacidosis; otherwise prompt GP and diabetes-team review."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "fluoxetine",
+    "dose": "20 mg initially, titrated when appropriate towards 60 mg daily",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Individualised; review response and tolerability",
+    "adverse": "Nausea, insomnia, agitation and sexual dysfunction",
+    "contraindications": "Concurrent monoamine oxidase inhibitor use; hypersensitivity",
+    "monitoring": "Mood and suicidality, eating symptoms, electrolytes and ECG when indicated",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   },
+   {
+    "drug": "omeprazole",
+    "dose": "20 mg",
+    "route": "oral",
+    "frequency": "once daily",
+    "duration": "Four weeks initially, then review",
+    "adverse": "Headache, abdominal pain and diarrhoea",
+    "contraindications": "Hypersensitivity",
+    "monitoring": "Symptom response and alarm features",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 or arrange immediate ED assessment for fainting with instability, chest pain, serious palpitations, confusion, severe weakness, haematemesis, black stools or sudden severe pain after vomiting.",
+    "Immediate ED assessment for marked bradycardia, severe hypotension, significant ECG abnormality, potassium below 3.0 mmol/L, severe hypophosphataemia or hypoglycaemia.",
+    "Immediate emergency mental health assessment for suicidal intent, a plan or inability to remain safe.",
+    "Vomiting or abdominal pain with diabetes and elevated ketones requires immediate ED assessment."
+   ],
+   "amber": [
+    "Arrange prompt medical review for increasing purging, dizziness on standing, rapid weight loss, poor intake or worsening mood.",
+    "Repeat electrolytes according to clinical risk; active purging may require at least weekly testing or more frequent assessment.",
+    "If pregnant, unable to maintain intake or concerned about insulin omission, seek prompt clinician review."
+   ],
+   "green": [
+    "Arrange regular GP, psychological and dietetic follow-up; agree on a review date and how to seek help sooner.",
+    "Rinse the mouth with water after vomiting and delay toothbrushing; arrange dental care.",
+    "Butterfly Foundation: 1800 33 4673; Lifeline: 13 11 14."
+   ]
+  },
+  "pearls": [
+   "A normal BMI, ECG or electrolyte result does not exclude a serious eating disorder or future instability.",
+   "Assess weight trajectory, growth and physiological stability, not a single BMI threshold.",
+   "Use non-judgemental language and ask directly about all compensatory behaviours, including insulin omission.",
+   "Consider refeeding risk when nutritional intake increases after significant restriction.",
+   "Check current Services Australia eligibility and item requirements before preparing an Eating Disorder Plan."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Anorexia Nervosa B/P Type, Gastro-oesophageal Reflux Disease",
+    "clue": "Assess growth trajectory and pubertal development; involve caregivers appropriately and consider paediatric assessment."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Anorexia Nervosa B/P Type, Bulimia Nervosa",
+    "clue": "Assess growth, self-harm and purging complications; offer confidential time and involve family where appropriate."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Bulimia Nervosa, Binge Eating Disorder",
+    "clue": "Assess nutritional intake and purging; coordinate with maternity care and review medicines."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Achalasia, Gastroparesis, Gastro-oesophageal Reflux Disease",
+    "clue": "Ask about progressive dysphagia, involuntary regurgitation and medicine effects; assess hydration."
+   },
+   {
+    "variant": "Activity: sport emphasising leanness",
+    "ddx": "Anorexia Nervosa B/P Type, Bulimia Nervosa",
+    "clue": "Ask about restrictive intake, compensatory exercise, injuries and menstrual changes where relevant."
+   }
+  ]
+ }
 }

@@ -555,6 +555,34 @@
   {
    "group": "Elder care",
    "advice": "Prioritise medication simplification, hearing/vision aids, falls risk, carer involvement, and advance care planning."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Coordinate handover between maternity, GP, child health and Aboriginal health services, including feeding, growth and immunisation follow-up. Confirm the parent or guardian’s consent for information sharing, subject to child protection obligations."
+  },
+  {
+   "group": "Children",
+   "advice": "With the family, agree which service will coordinate developmental checks, immunisations and follow-up, and who will communicate with school or other providers if needed. Consider the child’s views and capacity, and follow child protection requirements where relevant."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Discuss confidentiality and assess the young person’s capacity to consent before sharing information between services or involving family. Agree privately on a follow-up plan that the young person can access."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Agree on a single coordination contact for transitions between hospital, GP, Aboriginal health and aged-care services. Check the person’s preferences and consent before involving family, carers or an aged-care provider."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter in the person’s preferred language and arrange one for joint care planning and handovers. Explain each service’s role and obtain informed consent before sharing information."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about accessible communication, physical access and supported decision-making needs when arranging care across services. With consent, include the person’s chosen supporters and relevant disability or NDIS providers in the coordination plan."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask about the person’s name, pronouns and who they want involved, without assuming family relationships or cultural preferences. Check what identity or health information they consent to sharing between services to avoid unintentional disclosure."
   }
  ],
  "patientEducation": [
@@ -923,5 +951,367 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Pregnancy and postnatal care coordination",
+   "clue": "Confirm the maternity team's contact, pending results and who will provide antenatal and postnatal review.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Dialysis-dependent kidney disease, Apparent non-attendance due to access barriers",
+   "clue": "Check dialysis transport and a locally feasible missed-session and retrieval plan.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Hospital discharge after acute illness requiring follow-up",
+   "clue": "Reconcile changed medicines and check functional and communication needs after discharge.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Who would you like to coordinate your care, and who may we contact?",
+    "answers": [
+     {
+      "answer": "I would prefer the Aboriginal health service to lead.",
+      "pointsTo": "Patient-led shared care",
+      "why": "The preferred service can be invited to agree on a named coordinator."
+     },
+     {
+      "answer": "I am not sure who is responsible.",
+      "pointsTo": "Hospital discharge after acute illness requiring follow-up",
+      "why": "Unclear ownership can leave medicines and results unreviewed."
+     }
+    ]
+   },
+   {
+    "q": "Do the medicines you are taking match your latest discharge or specialist list?",
+    "answers": [
+     {
+      "answer": "My insulin is missing or the instructions conflict.",
+      "pointsTo": "Omitted insulin",
+      "why": "An unresolved omission can cause serious hyperglycaemia."
+     },
+     {
+      "answer": "I cannot get to the pharmacy or afford the medicines.",
+      "pointsTo": "Apparent non-attendance due to access barriers",
+      "why": "A practical access problem needs a practical solution."
+     }
+    ]
+   },
+   {
+    "q": "Has anything become worse since your last service contact?",
+    "answers": [
+     {
+      "answer": "I have an infection and feel very unwell or confused.",
+      "pointsTo": "Sepsis",
+      "why": "Deterioration requires emergency assessment."
+     },
+     {
+      "answer": "My wound is opening or has increasing discharge.",
+      "pointsTo": "Post-operative wound complication",
+      "why": "The wound and surgical plan need prompt review."
+     }
+    ]
+   },
+   {
+    "q": "Is it safe to go home, and would you like to speak privately?",
+    "answers": [
+     {
+      "answer": "Someone is hurting or controlling me.",
+      "pointsTo": "Safeguarding concern",
+      "why": "Privacy, immediate safety and a patient-led response are priorities."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Medicines reconciliation",
+    "why": "Compare actual use and available supplies with the discharge list and pharmacy records.",
+    "positive": "An omission, duplication or conflicting dose is identified.",
+    "changes": "Contact the prescriber urgently for high-risk discrepancies; provide a corrected shared list."
+   },
+   {
+    "test": "Pending-results and referral audit",
+    "why": "Identify results and appointments with no confirmed reviewer.",
+    "positive": "An abnormal or outstanding result has no named clinician responsible for action.",
+    "changes": "Assign a reviewer and deadline; chase urgent abnormalities the same day."
+   },
+   {
+    "test": "Wound examination",
+    "why": "Assess a wound after surgery or transfer.",
+    "positive": "Spreading erythema, purulent discharge or wound separation.",
+    "changes": "Arrange urgent surgical assessment; escalate immediately if systemically unwell."
+   },
+   {
+    "test": "Capillary blood glucose",
+    "why": "Assess a person whose insulin was omitted or whose diabetes symptoms have worsened.",
+    "positive": "Glucose is outside the person's agreed range; marked elevation or low glucose requires action.",
+    "changes": "Follow the individual diabetes action plan and arrange urgent assessment for significant abnormalities or illness."
+   },
+   {
+    "test": "Sepsis assessment",
+    "why": "Assess suspected infection with systemic deterioration.",
+    "positive": "Abnormal observations or new confusion with suspected infection raise concern for sepsis.",
+    "changes": "Arrange emergency transfer immediately; do not delay for investigations."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Hospital discharge after acute illness requiring follow-up",
+    "features": "Recent admission with tests, appointments or treatment changes still outstanding.",
+    "discriminator": "No clinician has accepted responsibility for a specific discharge task.",
+    "tests": "Discharge summary and pending-results audit.",
+    "expected": "An outstanding result or appointment without a named owner.",
+    "management": "Contact the discharging team; agree and document a named owner and deadline for each task.",
+    "disposition": "GP review within 48–72 hours for a complex transition; earlier if clinically indicated."
+   },
+   {
+    "tier": "common",
+    "condition": "Diabetes shared care",
+    "features": "Glucose monitoring, medicines and foot or kidney checks require coordination across services.",
+    "discriminator": "Conflicting glucose-management instructions or no access to monitoring supplies.",
+    "tests": "Review glucose record and HbA1c if due.",
+    "expected": "Glucose readings or HbA1c above the person's agreed target.",
+    "management": "Reconcile the individual diabetes plan and arrange supplies and a named prescriber.",
+    "disposition": "GP or diabetes team review within 48–72 hours if the regimen is unclear; urgent review for significant glucose abnormalities or illness."
+   },
+   {
+    "tier": "common",
+    "condition": "Pregnancy and postnatal care coordination",
+    "features": "Maternity, GP and Aboriginal health services may each hold part of the care plan.",
+    "discriminator": "No agreed provider for antenatal results, birth planning or postnatal review.",
+    "tests": "Review maternity record and outstanding antenatal results.",
+    "expected": "A pending result or planned review has no confirmed recipient.",
+    "management": "With consent, contact the maternity team and agree who will act on results and provide scheduled care. Consider folic acid 0.5 mg orally daily preconception and through the first 12 weeks if standard-risk; higher doses may be indicated.",
+    "disposition": "Book maternity or GP review according to gestation and clinical need; urgent maternity assessment for concerning symptoms."
+   },
+   {
+    "tier": "common",
+    "condition": "Post-operative wound complication",
+    "features": "Increasing wound pain, discharge, spreading redness or separation after surgery.",
+    "discriminator": "New wound separation or purulent drainage at the operative site.",
+    "tests": "Wound examination; swab purulent discharge if infection is suspected.",
+    "expected": "Dehiscence or pus; culture may identify a causative organism.",
+    "management": "Protect and dress the wound; contact the surgical team and use their infection plan if applicable.",
+    "disposition": "Same-day surgical or ED assessment for dehiscence, spreading infection or systemic illness."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Cancer care and post-treatment surveillance",
+    "features": "Treatment or surveillance spans oncology and community services.",
+    "discriminator": "A scheduled surveillance test or oncology appointment has not been booked or its result allocated.",
+    "tests": "Review the oncology treatment and surveillance plan.",
+    "expected": "A missed or outstanding cancer-specific surveillance task.",
+    "management": "Contact oncology to clarify the surveillance schedule, results owner and symptom escalation plan.",
+    "disposition": "Arrange oncology follow-up by the treatment team's recommended date; expedited contact for new concerning symptoms."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Dialysis-dependent kidney disease",
+    "features": "Regular dialysis depends on reliable transport, access care and specialist communication.",
+    "discriminator": "A missed dialysis session or concern about the dialysis access.",
+    "tests": "Confirm dialysis attendance and review access with the renal team.",
+    "expected": "A missed session or a red, painful or malfunctioning access.",
+    "management": "Contact the dialysis unit promptly and arrange transport and an individual missed-session plan.",
+    "disposition": "Same-day renal unit advice after a missed session; ED for severe breathlessness, chest pain or severe illness."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Palliative care and end-of-life planning",
+    "features": "Progressive life-limiting illness with symptom and care-location decisions.",
+    "discriminator": "The person's preferred place of care or after-hours symptom plan is not documented.",
+    "tests": "Clinical assessment of symptoms and review of the existing palliative plan.",
+    "expected": "Uncontrolled symptoms or an absent escalation and contact plan.",
+    "management": "Agree goals, cultural and family involvement, and an individual symptom plan with the patient and palliative team.",
+    "disposition": "Contact palliative care promptly for uncontrolled symptoms; arrange GP follow-up within the agreed plan."
+   },
+   {
+    "tier": "rare",
+    "condition": "Complex trauma presentations needing integrated support",
+    "features": "Distress related to repeated trauma may affect safety and engagement with services.",
+    "discriminator": "The person links current distress or avoidance to traumatic experiences and wants support.",
+    "tests": "Clinical assessment with consent; no routine investigation required to establish a need for support.",
+    "expected": "Patient describes trauma-related distress, functional impact or safety concerns.",
+    "management": "Offer a choice of culturally safe, trauma-informed support without requiring repeated disclosure.",
+    "disposition": "Arrange GP and preferred mental health or social and emotional wellbeing follow-up; immediate crisis assessment for imminent self-harm risk."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis",
+    "features": "Suspected infection with rapid deterioration, fever or hypothermia, confusion or abnormal vital signs.",
+    "discriminator": "New confusion or shock in a person with suspected infection.",
+    "tests": "Vital signs and urgent clinical assessment.",
+    "expected": "Abnormal observations or altered mental state with suspected infection.",
+    "management": "Call 000 for emergency transfer and provide immediate supportive care within local capability; do not delay transfer for tests.",
+    "disposition": "Emergency department immediately."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Safeguarding concern",
+    "features": "Disclosure or signs of violence, coercion, abuse or neglect.",
+    "discriminator": "The person identifies an immediate threat or says they are not safe to return home.",
+    "tests": "Private, supportive safety assessment; no routine investigation establishes safety.",
+    "expected": "A disclosed threat, injury or unmet protection need.",
+    "management": "Speak privately, ask what support is wanted, arrange a safe response and follow applicable mandatory reporting requirements.",
+    "disposition": "Call 000 for immediate danger; otherwise arrange same-day safeguarding or specialist support with the person's involvement."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Omitted insulin",
+    "features": "Prescribed insulin unavailable, omitted or changed without a clear replacement plan.",
+    "discriminator": "Actual insulin supply or administration does not match the verified regimen.",
+    "tests": "Medicines reconciliation and capillary blood glucose; ketones when clinically indicated.",
+    "expected": "Insulin omission; glucose may be elevated and ketones may be present.",
+    "management": "Contact the prescribing diabetes team immediately to verify the individual insulin type and dose and restore supply; do not guess the regimen.",
+    "disposition": "Same-day clinical assessment; ED immediately for suspected ketoacidosis, vomiting, drowsiness or marked illness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Apparent non-attendance due to access barriers",
+    "features": "Appointments are missed despite a stated wish to receive care.",
+    "discriminator": "Transport, cost, communication access or an unsafe previous experience makes the plan unworkable.",
+    "tests": "Ask the person about barriers and check whether referrals and appointments were actually received.",
+    "expected": "A specific barrier or failed handover is identified.",
+    "management": "With permission, arrange transport, outreach, interpreter or a preferred Aboriginal health service contact; rebook collaboratively.",
+    "disposition": "Agree a contact and review date, usually within 1–2 weeks, and continue recall until linked."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Folic acid",
+    "dose": "0.5 mg",
+    "route": "Oral",
+    "frequency": "Daily",
+    "duration": "At least one month before conception through the first 12 weeks of pregnancy",
+    "adverse": "Usually well tolerated.",
+    "contraindications": "Hypersensitivity; higher-dose folic acid may be indicated for specific risk factors.",
+    "monitoring": "Review pregnancy plans, individual risk factors and supplement use.",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for severe breathlessness, chest pain, stroke symptoms, severe bleeding, collapse or suspected sepsis.",
+    "Call 000 for immediate danger, suicidal intent or inability to keep the person safe.",
+    "Attend ED urgently for suspected diabetic ketoacidosis or severe deterioration."
+   ],
+   "amber": [
+    "Seek same-day advice for a missed dialysis session, high-risk medicine omission, wound deterioration or an urgent result without a reviewer.",
+    "Contact the maternity team urgently for concerning pregnancy or postnatal symptoms."
+   ],
+   "green": [
+    "Use the agreed contact if appointments, transport, medicines or results are not available as planned.",
+    "Keep the shared plan and medicines list accessible, and ask for review if the plan is not working."
+   ]
+  },
+  "pearls": [
+   "Ask the person which service should lead and whom they want involved; do not assume family or Aboriginal health service involvement.",
+   "Obtain and document consent for specific information sharing, subject to applicable legal and safety obligations.",
+   "Use direct handover and a named owner, action and deadline for every pending result, prescription and referral.",
+   "Check current Medicare eligibility and item requirements rather than relying on old item numbers.",
+   "Missed appointments can reflect system or access barriers, not lack of motivation."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Pregnancy and postnatal care coordination",
+    "clue": "Confirm the maternity team's contact, pending results and who will provide antenatal and postnatal review."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Dialysis-dependent kidney disease, Apparent non-attendance due to access barriers",
+    "clue": "Check dialysis transport and a locally feasible missed-session and retrieval plan."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Hospital discharge after acute illness requiring follow-up",
+    "clue": "Reconcile changed medicines and check functional and communication needs after discharge."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request",
+    "q": "What would you most like help coordinating today?",
+    "why": "Sets the person's priorities."
+   },
+   {
+    "area": "Current team",
+    "q": "Which services are involved, and which person or service would you prefer to lead?",
+    "why": "Identifies the preferred coordinator."
+   },
+   {
+    "area": "Consent",
+    "q": "Which services or people may we contact, and what information are you comfortable sharing?",
+    "why": "Supports informed, specific information sharing."
+   },
+   {
+    "area": "Cultural safety",
+    "q": "Would you like an Aboriginal health worker, practitioner or community-controlled service involved, and have previous care experiences affected what feels safe?",
+    "why": "Supports a culturally safe plan without assumptions."
+   },
+   {
+    "area": "Communication",
+    "q": "What language, interpreter, accessible format or support person would help you make decisions?",
+    "why": "Makes communication accessible."
+   },
+   {
+    "area": "Transition",
+    "q": "What happened at the last hospital or specialist visit, and what were you told needed to happen next?",
+    "why": "Identifies handover gaps."
+   },
+   {
+    "area": "Medicines",
+    "q": "What medicines are you actually taking, including any over-the-counter or traditional medicines you wish to tell us about, and were any changed or stopped?",
+    "why": "Identifies discrepancies and possible interactions."
+   },
+   {
+    "area": "Supply",
+    "q": "Do you have the scripts, medicines, glucose supplies, dressings or equipment needed until the next review?",
+    "why": "Finds immediate practical risks."
+   },
+   {
+    "area": "Results",
+    "q": "Are any tests or referrals outstanding, and who said they would contact you with the result?",
+    "why": "Prevents results and referrals being lost."
+   },
+   {
+    "area": "Appointments",
+    "q": "What appointments are booked, and are transport, cost, phone access and timing manageable?",
+    "why": "Tests whether the plan can be carried out."
+   },
+   {
+    "area": "Clinical change",
+    "q": "Since the transfer, have you become more unwell, breathless, confused or unable to eat, drink or take medicines?",
+    "why": "Detects deterioration requiring escalation."
+   },
+   {
+    "area": "Safety",
+    "q": "Is it safe for you to return home, and is there anything you would prefer to discuss privately?",
+    "why": "Opens a safe discussion about violence or other immediate risks."
+   },
+   {
+    "area": "Impact",
+    "q": "How is the current plan affecting your daily life, family responsibilities or ability to do what matters to you?",
+    "why": "Helps tailor the plan to the person's circumstances."
+   },
+   {
+    "area": "Follow-up",
+    "q": "How and when would you prefer us to contact you, and what should happen if we cannot reach you?",
+    "why": "Creates a workable recall and escalation plan."
+   }
+  ]
  }
 }

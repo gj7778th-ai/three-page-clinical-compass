@@ -356,6 +356,30 @@
   {
    "group": "Elderly LGBTQIA+ Individuals",
    "advice": "May face abuse or coercion from estranged family members who have assumed substitute decision-making; engage specialized LGBTQIA+ advocacy services."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Bruising in a non-mobile infant or an unexplained injury warrants urgent paediatric assessment and consideration of inflicted injury. Follow state or territory child protection reporting requirements."
+  },
+  {
+   "group": "Children",
+   "advice": "Assess injuries against the child's developmental abilities and, where appropriate, speak with the child separately from the carer. Follow applicable child protection reporting requirements and arrange a safe assessment pathway."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Offer a confidential discussion without the carer present and explain the limits of confidentiality, including child protection reporting obligations. Assess the young person's capacity to consent and involve them in safety planning."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Ask privately about violence or coercion, and arrange urgent maternity assessment after abdominal trauma or if there is bleeding, pain or reduced fetal movements. If there is concern about the carer's behaviour around an infant, assess the infant's safety without assuming breastfeeding must stop."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Ask privately about isolation and barriers to leaving or attending appointments. Consider confidential telehealth and local outreach or safeguarding services, while checking whether the carer can monitor calls or transport."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use accessible communication and reasonable adjustments to hear the person's account privately; do not assume the carer is authorised to make decisions for them. Assess transfers, equipment and support needs as possible contributors to falls while also considering neglect or abuse."
   }
  ],
  "patientEducation": [
@@ -736,5 +760,390 @@
   "model": "google/gemini-3.8-flash",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Senile purpura, Pathological fractures secondary to severe osteoporosis or metastatic bone disease, Spontaneous intracranial haemorrhage or chronic subdural haematoma",
+   "clue": "Fragile skin, low-trauma fracture and delayed neurological change may follow minor or unremembered trauma.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Aboriginal and Torres Strait Islander older person",
+   "ddx": "Physical abuse, Active caregiver neglect",
+   "clue": "Offer a culturally safe private conversation and Aboriginal health worker support if the person wishes; do not assume family or kinship relationships indicate abuse.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Physical abuse, Active caregiver neglect",
+   "clue": "Offer an accredited interpreter independent of the carer so the person's account and safety preferences can be heard privately.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural or remote",
+   "ddx": "Physical abuse, Active caregiver neglect, True accidental mechanical falls",
+   "clue": "Check confidential access to transport, communications and emergency help before agreeing a safety or follow-up plan.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Can you tell me, in your own words, what happened before and after your last fall or injury?",
+    "answers": [
+     {
+      "answer": "I caught my foot on a rug and fell.",
+      "pointsTo": "True accidental mechanical falls",
+      "why": "A specific environmental trigger supports a mechanical fall."
+     },
+     {
+      "answer": "Someone pushed or grabbed me.",
+      "pointsTo": "Physical abuse",
+      "why": "A direct disclosure warrants immediate safety assessment."
+     }
+    ]
+   },
+   {
+    "q": "Do you become dizzy on standing, or sleepy after medicines?",
+    "answers": [
+     {
+      "answer": "I feel faint as soon as I stand.",
+      "pointsTo": "Medication-induced falls",
+      "why": "Postural symptoms may indicate medication-related hypotension."
+     },
+     {
+      "answer": "I become very sleepy after drops my carer gives me.",
+      "pointsTo": "Chemical restraint",
+      "why": "Unexplained sedation after carer-administered medicine requires urgent reconciliation."
+     }
+    ]
+   },
+   {
+    "q": "Have you had persistent bone pain, a new rash or unusual symptoms affecting the kidneys?",
+    "answers": [
+     {
+      "answer": "Persistent back or rib pain with fractures after little force.",
+      "pointsTo": "Multiple myeloma",
+      "why": "Myeloma can cause painful pathological fractures."
+     },
+     {
+      "answer": "A new raised purple rash, especially on the legs, with blood in the urine.",
+      "pointsTo": "Vasculitis",
+      "why": "Palpable purpura with renal involvement suggests systemic inflammation."
+     }
+    ]
+   },
+   {
+    "q": "Do symptoms or test results change depending on who is providing your care?",
+    "answers": [
+     {
+      "answer": "The carer repeatedly reports severe symptoms not observed independently.",
+      "pointsTo": "Factitious disorder imposed on another",
+      "why": "Discrepancies warrant careful independent assessment, not an assumption of fabrication."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Lying and standing blood pressure",
+    "why": "Assess dizziness or falls on standing.",
+    "positive": "A sustained fall of at least 20 mmHg systolic or 10 mmHg diastolic within 3 minutes of standing.",
+    "changes": "Review contributing medicines and hydration; assess other causes of orthostatic hypotension."
+   },
+   {
+    "test": "FBC and coagulation profile",
+    "why": "Assess anaemia, thrombocytopenia and selected coagulation abnormalities in unexplained bruising.",
+    "positive": "Low platelets, anaemia or an abnormal PT/INR or APTT.",
+    "changes": "Investigate or urgently treat significant bleeding abnormalities; normal results do not exclude abuse or all bleeding disorders."
+   },
+   {
+    "test": "Electrolytes, urea and creatinine; creatine kinase after a long lie",
+    "why": "Assess dehydration, kidney injury and muscle damage.",
+    "positive": "Raised creatinine or potassium, abnormal sodium, or substantially elevated creatine kinase.",
+    "changes": "Urgent hospital assessment for significant electrolyte disturbance, kidney injury or suspected rhabdomyolysis."
+   },
+   {
+    "test": "Non-contrast CT brain",
+    "why": "Assess suspected intracranial bleeding after head injury or with new neurological symptoms.",
+    "positive": "An extra-axial collection consistent with subdural haemorrhage.",
+    "changes": "Urgent emergency and neurosurgical assessment."
+   },
+   {
+    "test": "X-ray of a painful or tender bone or hip",
+    "why": "Identify a fracture after injury or low-impact trauma.",
+    "positive": "A fracture line or displacement.",
+    "changes": "Urgent fracture management; persistent inability to bear weight despite a normal X-ray warrants ED assessment and further imaging."
+   },
+   {
+    "test": "Medicine reconciliation and targeted drug levels",
+    "why": "Investigate sedation, medication errors or suspected surreptitious administration.",
+    "positive": "An unexpected sedating medicine, dose discrepancy or elevated level of a medicine for which a level is clinically useful.",
+    "changes": "Stop unsafe administration, assess toxicity and withdrawal risk, and arrange urgent care if impaired; a routine urine drug screen cannot exclude chemical restraint."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "True accidental mechanical falls",
+    "features": "Trip or slip with a plausible obstacle and impact injury at the contacted site.",
+    "discriminator": "The patient describes a consistent sequence and environmental trigger.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "A reproducible environmental or mobility-related trigger; examine for injury.",
+    "management": "Address the specific hazard, footwear and mobility aid; arrange strength and balance assessment.",
+    "disposition": "GP review within 1–2 weeks; urgent assessment for significant injury or inability to walk."
+   },
+   {
+    "tier": "common",
+    "condition": "Medication-induced falls",
+    "features": "Falls or dizziness after standing, a dose increase or a new sedating medicine.",
+    "discriminator": "Symptoms coincide with the timing of an implicated medicine or postural blood pressure drop.",
+    "tests": "Lying and standing blood pressure and medicine reconciliation.",
+    "expected": "Postural blood pressure drop or a medicine and dose plausibly linked to sedation or hypotension.",
+    "management": "Review the indication and cautiously reduce or stop the implicated medicine where appropriate; avoid abrupt cessation of long-term benzodiazepines.",
+    "disposition": "GP review within 1 week or sooner if recurrent; ED for collapse, serious injury or persistent impaired consciousness."
+   },
+   {
+    "tier": "common",
+    "condition": "Gait and balance impairment",
+    "features": "Slow, unsteady walking, difficulty rising from a chair or loss of foot sensation.",
+    "discriminator": "Abnormal gait or weakness persists outside discrete episodes of dizziness.",
+    "tests": "Observed gait, sit-to-stand and neurological examination.",
+    "expected": "Reduced strength, impaired balance or sensory loss matching the gait problem.",
+    "management": "Physiotherapy for strength and balance, appropriately fitted walking aid and treatment of the identified contributor.",
+    "disposition": "GP review within 2 weeks; refer to a falls clinic or geriatrician for complex or recurrent falls."
+   },
+   {
+    "tier": "common",
+    "condition": "Active caregiver neglect",
+    "features": "Patient reports withholding of food, fluids, medicines or assistance; care needs remain unmet.",
+    "discriminator": "The patient's account and assessment identify specific unmet needs and barriers to care.",
+    "tests": "Clinical assessment of nutrition, hydration and skin; electrolytes and renal function when indicated.",
+    "expected": "Documented unmet care needs, with possible electrolyte abnormalities or acute kidney injury.",
+    "management": "Speak privately, address immediate care needs, and develop a safe plan with the patient and an independent advocate.",
+    "disposition": "ED today for severe dehydration, serious wounds or an unsafe return home; otherwise review within 48–72 hours."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Chemical restraint",
+    "features": "Unexpected sedation, impaired mobility or reduced alertness after carer-administered medicines.",
+    "discriminator": "Sedation coincides with an unprescribed, undisclosed or excessive sedating medicine.",
+    "tests": "Medicine reconciliation; targeted drug levels when clinically appropriate.",
+    "expected": "A discrepancy in administration or an elevated relevant drug level; tests may be negative.",
+    "management": "Prevent further unsafe administration, assess airway and other causes of sedation, and manage withdrawal risk if a regular sedative is involved.",
+    "disposition": "ED immediately for reduced consciousness or respiratory compromise; same-day safeguarding and prescribing review otherwise."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pathological fractures secondary to severe osteoporosis or metastatic bone disease",
+    "features": "Fracture after minimal trauma; focal bone pain may precede fracture.",
+    "discriminator": "Low-force fracture or persistent focal bone pain is disproportionate to the reported impact.",
+    "tests": "X-ray of the affected site; further imaging and bone investigations guided by findings.",
+    "expected": "Fracture, possibly with a suspicious bone lesion.",
+    "management": "Immobilise and provide analgesia; investigate the cause and treat bone disease after acute fracture care.",
+    "disposition": "ED today for suspected hip fracture or inability to bear weight; urgent specialist referral for a suspicious bone lesion."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Parkinsonian syndromes or Lewy body dementia",
+    "features": "Bradykinesia, rigidity, shuffling or freezing; Lewy body dementia may include fluctuating cognition and formed visual hallucinations.",
+    "discriminator": "Progressive parkinsonism with gait freezing or characteristic cognitive fluctuations.",
+    "tests": "Neurological and cognitive examination.",
+    "expected": "Bradykinesia with rigidity or rest tremor; cognitive fluctuations may be evident.",
+    "management": "Refer for diagnosis and tailored gait management; avoid unnecessary antipsychotics because of potential severe sensitivity in Lewy body dementia.",
+    "disposition": "GP review within 2 weeks and geriatrician or neurologist referral; urgent assessment for rapid deterioration."
+   },
+   {
+    "tier": "rare",
+    "condition": "Elder sexual abuse",
+    "features": "Disclosure of non-consensual contact, genital pain, bleeding or unexplained genital injury.",
+    "discriminator": "A private disclosure or injury concerning for non-consensual contact; absence of injury does not exclude assault.",
+    "tests": "Clinical diagnosis and assessment; offer a consent-based specialist forensic examination and infection testing where indicated.",
+    "expected": "Disclosure or examination findings may support concern; forensic findings may be absent.",
+    "management": "Provide a private, trauma-informed response; do not undertake an intimate or forensic examination without appropriate consent and expertise.",
+    "disposition": "Same-day sexual assault service or ED for recent assault, bleeding or injury; arrange a safe return destination."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Physical abuse",
+    "features": "Disclosure of being struck, pushed or forcibly restrained; patterned or unexplained injuries may be present.",
+    "discriminator": "The patient's account, injury pattern and circumstances are inconsistent with the explanation provided; no bruise pattern alone proves abuse.",
+    "tests": "Clinical assessment, with consent-based body map and photographs; targeted imaging for suspected injury.",
+    "expected": "Documented injuries or a disclosure consistent with inflicted harm; imaging may identify fractures.",
+    "management": "Interview privately, document the patient's exact words, treat injuries and agree a safety plan; seek safeguarding advice with consent where possible.",
+    "disposition": "Call 000 for immediate danger or major injury; otherwise arrange same-day safety assessment and review within 48–72 hours if safety is uncertain."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Spontaneous intracranial haemorrhage or chronic subdural haematoma",
+    "features": "New or progressive headache, confusion, drowsiness, focal weakness or worsening gait, sometimes after minor or unremembered trauma.",
+    "discriminator": "New neurological change, particularly after head injury or in a person taking an anticoagulant.",
+    "tests": "Urgent non-contrast CT brain.",
+    "expected": "Intracranial blood or an extra-axial subdural collection.",
+    "management": "Emergency assessment and stabilisation; arrange neurosurgical advice and anticoagulant reversal when indicated by the treating team.",
+    "disposition": "ED immediately; call 000 for reduced consciousness, focal deficit or rapid deterioration."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Senile purpura",
+    "features": "Flat purple patches on sun-damaged extensor forearms and dorsal hands after minor contact.",
+    "discriminator": "Typical distribution and fragile skin without a concerning history; it can coexist with abuse.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Characteristic superficial purpura on sun-damaged skin.",
+    "management": "Protect fragile skin, moisturise and review medicines that increase bruising.",
+    "disposition": "Routine GP review; assess separately for safety concerns or atypical injuries."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Coagulopathy or anticoagulant-induced spontaneous soft-tissue haematomas",
+    "features": "Extensive bruising or haematoma after trivial trauma, sometimes with mucosal bleeding.",
+    "discriminator": "Anticoagulant exposure, low platelets or a relevant bleeding history.",
+    "tests": "FBC and coagulation profile; INR for warfarin, with other testing directed by medicine and clinical setting.",
+    "expected": "Low platelets or an abnormal coagulation result may be present; routine PT/INR and APTT do not reliably exclude clinically important direct oral anticoagulant effect.",
+    "management": "Assess bleeding severity and review anticoagulant dosing and interactions; do not stop prescribed anticoagulation without weighing thrombosis risk unless urgent bleeding management requires it.",
+    "disposition": "ED immediately for head injury with concerning symptoms, major bleeding or an expanding haematoma; prompt GP review for stable minor bruising."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "paracetamol",
+    "dose": "500 mg; maximum 2 g daily for this conservative frail-adult regimen",
+    "route": "oral",
+    "frequency": "every 6 hours as needed",
+    "duration": "short term until pain is reviewed",
+    "adverse": "Liver injury with overdose",
+    "contraindications": "Hypersensitivity; seek specialist advice in severe hepatic impairment",
+    "monitoring": "Total daily intake from all products, pain relief and liver risk",
+    "source": "Australian Medicines Handbook: paracetamol"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for immediate violence, strangulation symptoms, breathing difficulty, collapse, new focal weakness, severe drowsiness or major bleeding.",
+    "Go to ED for suspected hip fracture, inability to walk after a fall, significant head injury, severe dehydration or an unsafe discharge destination."
+   ],
+   "amber": [
+    "Arrange same-day assessment for new unexplained injuries, suspected sexual assault, unexpected sedation or escalating concerns about care.",
+    "If returning home with uncertain safety, agree a discreet contact method and review within 48–72 hours."
+   ],
+   "green": [
+    "If safe, offer 1800 ELDERHelp on 1800 353 374 and independent aged-care advocacy through OPAN on 1800 700 600.",
+    "Review falls prevention, mobility and medicine changes within 1–2 weeks."
+   ]
+  },
+  "pearls": [
+   "Speak with the patient alone, using an accredited interpreter rather than the carer when needed. Ask permission before contacting others unless an applicable exception permits disclosure.",
+   "Assess capacity for the specific decision; a cognitive screening score alone does not establish capacity. Involve the person as much as possible and check state or territory law and applicable reporting duties.",
+   "Record measured injury locations, appearance and verbatim accounts; photograph only with consent and secure storage. Bruise colour cannot reliably date an injury.",
+   "A positive screening response raises concern but does not confirm abuse. Pressure injuries, dehydration and a normal coagulation profile do not independently establish neglect or assault.",
+   "After a prolonged floor stay, consider rhabdomyolysis and check creatine kinase, potassium and kidney function; significant abnormalities require urgent hospital care.",
+   "Consider multiple myeloma with persistent bone pain and low-trauma fractures, vasculitis with palpable purpura or renal signs, and factitious disorder imposed on another when independently verified findings repeatedly conflict with a carer's account.",
+   "Consider normal pressure hydrocephalus when a progressive magnetic gait accompanies urinary symptoms and cognitive decline; refer for neurological assessment and appropriate brain imaging."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Senile purpura, Pathological fractures secondary to severe osteoporosis or metastatic bone disease, Spontaneous intracranial haemorrhage or chronic subdural haematoma",
+    "clue": "Fragile skin, low-trauma fracture and delayed neurological change may follow minor or unremembered trauma."
+   },
+   {
+    "variant": "Aboriginal and Torres Strait Islander older person",
+    "ddx": "Physical abuse, Active caregiver neglect",
+    "clue": "Offer a culturally safe private conversation and Aboriginal health worker support if the person wishes; do not assume family or kinship relationships indicate abuse."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Physical abuse, Active caregiver neglect",
+    "clue": "Offer an accredited interpreter independent of the carer so the person's account and safety preferences can be heard privately."
+   },
+   {
+    "variant": "Rural or remote",
+    "ddx": "Physical abuse, Active caregiver neglect, True accidental mechanical falls",
+    "clue": "Check confidential access to transport, communications and emergency help before agreeing a safety or follow-up plan."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Private safety",
+    "q": "Can we speak alone, and is it safe for us to contact you about this visit?",
+    "why": "Supports confidential disclosure and safe follow-up."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did the injuries or falls begin, and are they becoming more frequent or severe?",
+    "why": "Identifies escalation and progressive illness."
+   },
+   {
+    "area": "Fall sequence",
+    "q": "Talk me through the most recent fall: what were you doing, what did you land on, and what happened afterwards?",
+    "why": "Distinguishes a specific mechanical trigger from unexplained collapse or injury."
+   },
+   {
+    "area": "Prodrome",
+    "q": "Before falling, did you trip, feel dizzy on standing, black out, experience palpitations or notice weakness?",
+    "why": "Separates mechanical, postural, cardiac and neurological contributors."
+   },
+   {
+    "area": "Injury details",
+    "q": "Where are you sore or bruised, and do you know how each injury happened?",
+    "why": "Guides examination and targeted imaging."
+   },
+   {
+    "area": "Head injury and neurological symptoms",
+    "q": "Did you hit your head, or have you had headache, vomiting, confusion, drowsiness, new weakness or trouble speaking?",
+    "why": "Identifies possible intracranial injury."
+   },
+   {
+    "area": "Long lie",
+    "q": "How long were you on the floor, could you call for help, and what happened when you asked?",
+    "why": "Identifies prolonged immobility, muscle injury and barriers to assistance."
+   },
+   {
+    "area": "Physical and sexual safety",
+    "q": "Has anyone grabbed, pushed, hit, restrained or touched you in a way you did not want?",
+    "why": "Offers an opportunity to disclose assault without assuming it occurred."
+   },
+   {
+    "area": "Medicines and substances",
+    "q": "Who gives you your medicines or drinks, and have there been new tablets, drops, alcohol or doses that make you sleepy or dizzy?",
+    "why": "Identifies medication-related falls and possible unsafe administration."
+   },
+   {
+    "area": "Bleeding risk",
+    "q": "Do you take a blood thinner, or have you noticed nosebleeds, bleeding gums or unusually large bruises?",
+    "why": "Assesses bleeding risk and urgency after trauma."
+   },
+   {
+    "area": "Basic needs",
+    "q": "Can you get enough food, water, prescribed medicines, help with toileting and medical care when you need them?",
+    "why": "Identifies specific unmet needs and neglect."
+   },
+   {
+    "area": "Mobility and function",
+    "q": "Can you get out of bed, walk and use your usual aids; have shaking, stiffness or memory changes developed?",
+    "why": "Identifies functional decline and neurological contributors."
+   },
+   {
+    "area": "Control and coercion",
+    "q": "Has anyone threatened you, kept you from visitors, controlled your money or pressured you to sign documents?",
+    "why": "Identifies coercive control and financial abuse."
+   },
+   {
+    "area": "Home and supports",
+    "q": "Are rugs, lighting, footwear, stairs or access to your walking aid contributing, and who can help independently?",
+    "why": "Identifies modifiable fall hazards and safe supports."
+   },
+   {
+    "area": "Preferences and immediate plan",
+    "q": "Do you feel safe returning home today, what would you like to happen, and who could you call in an emergency?",
+    "why": "Guides a person-led safety and follow-up plan."
+   }
+  ]
  }
 }

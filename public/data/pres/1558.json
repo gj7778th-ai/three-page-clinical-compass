@@ -285,6 +285,22 @@
   {
    "group": "Family violence, unstable housing or digital exclusion",
    "advice": "Privately ask whether calls, letters or electronic messages are safe and accessible; agree on alternatives and document restrictions."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Assign responsibility for checking and acting on newborn screening and other results, including after discharge or transfer of care. Escalate time-critical abnormalities promptly and ensure the parent or authorised caregiver can be contacted."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Agree on reliable contact methods and a follow-up plan that accounts for delayed transport, limited connectivity and access to local services. Document who will act on urgent results if the usual clinician is unavailable."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Agree on an accessible way to communicate results and arrange follow-up, including communication aids or a support person if wanted. Confirm consent before sharing results with a carer or support worker."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the patient's affirmed name and pronouns and agree on confidential contact arrangements. Interpret sex-specific reference ranges in the context of relevant anatomy and hormone use, seeking specialist advice when needed."
   }
  ],
  "patientEducation": [
@@ -554,6 +570,318 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Critical laboratory or pregnancy-related result awaiting action",
+   "clue": "Confirm ownership across GP and maternity services and assess time-sensitive results immediately in clinical context.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Is there a critical result or a patient at immediate risk?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Critical laboratory or pregnancy-related result awaiting action",
+      "why": "A clinician must assess and act immediately."
+     },
+     {
+      "answer": "No",
+      "pointsTo": "Result reconciliation and prioritisation",
+      "why": "Assign ownership and a deadline according to clinical risk."
+     }
+    ]
+   },
+   {
+    "q": "Was the requested test collected and its complete report received?",
+    "answers": [
+     {
+      "answer": "No or uncertain",
+      "pointsTo": "Uncollected test or missing report",
+      "why": "Establish whether the gap is collection, transmission or filing."
+     },
+     {
+      "answer": "Yes",
+      "pointsTo": "Clinical review and action tracking",
+      "why": "Receipt alone does not establish clinical review or closure."
+     }
+    ]
+   },
+   {
+    "q": "Has the patient received and understood the plan, and has the next action occurred?",
+    "answers": [
+     {
+      "answer": "No or unknown",
+      "pointsTo": "Apparent closure without completed action",
+      "why": "A signed report or sent message is not proof of closure."
+     },
+     {
+      "answer": "Yes",
+      "pointsTo": "Documented closure",
+      "why": "Record communication, decisions and completion or the agreed disposition."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Expected-result reconciliation",
+    "why": "Identify tests and reports that have not completed the expected pathway.",
+    "positive": "A requested test lacks a collection record or complete report by its expected date.",
+    "changes": "Contact the patient or provider as appropriate; assign an owner and risk-based deadline."
+   },
+   {
+    "test": "Result inbox and recall audit",
+    "why": "Detect failures of review, assignment or follow-up.",
+    "positive": "An unreviewed report, ownerless task or overdue recall is found.",
+    "changes": "Allocate a clinician and escalate according to clinical risk."
+   },
+   {
+    "test": "Closed-task sample audit",
+    "why": "Check whether apparent closure represents actual communication and action.",
+    "positive": "A signed report or sent message has no evidence of patient communication or completion.",
+    "changes": "Reopen the task and track the outstanding action."
+   },
+   {
+    "test": "Provider and interface reconciliation",
+    "why": "Detect missing, misfiled or corrected reports and wider transmission failures.",
+    "positive": "The provider's report or correction is absent from the correct patient record.",
+    "changes": "Obtain the complete report, arrange fresh clinical review and investigate the interface."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Report received but not reviewed or assigned",
+    "features": "A report is present in an inbox without a documented clinical review or named owner.",
+    "discriminator": "The report has arrived; the gap is allocation or review.",
+    "tests": "Inspect the report, inbox and absence-cover roster.",
+    "expected": "Report awaiting review or assigned to an unavailable clinician.",
+    "management": "Allocate immediately to the ordering clinician or named cover; no medicine is indicated for the workflow failure.",
+    "disposition": "Clinician prioritises now; track any resulting action to closure."
+   },
+   {
+    "tier": "common",
+    "condition": "Recall not created or completed",
+    "features": "A clinician has identified a follow-up need, but no effective recall or completed contact is documented.",
+    "discriminator": "Review occurred, but the communication or appointment pathway remains open.",
+    "tests": "Compare the clinical plan with recall tasks, contact details and appointment records.",
+    "expected": "Missing recall, outdated contact details, missed message or unbooked appointment.",
+    "management": "Create an owned, dated recall; use agreed safe contact methods and escalate failed contact by risk.",
+    "disposition": "Meet the clinician's deadline, often within 1–2 weeks for significant non-urgent results; keep open until disposition is documented."
+   },
+   {
+    "tier": "common",
+    "condition": "Uncollected test or missing report",
+    "features": "An expected report has not arrived or the patient was unaware collection was needed.",
+    "discriminator": "Collection status and provider records distinguish an uncollected test from a transmission failure.",
+    "tests": "Reconcile the request with patient, collection service and provider records.",
+    "expected": "No collection, cancelled specimen or absent report despite collection.",
+    "management": "Clarify the barrier, arrange collection or obtain the report, and assign a new deadline.",
+    "disposition": "Escalate according to the reason for testing and clinical risk; keep the expected-result task open."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "External handover or referral follow-up failure",
+    "features": "A report is sent to another clinician, or a referral is sent without confirmed receipt, review or outcome.",
+    "discriminator": "Care crosses an organisational boundary without an agreed owner.",
+    "tests": "Check provider receipt, referral status, appointment attendance and correspondence.",
+    "expected": "No confirmed receiving clinician, appointment or specialist outcome.",
+    "management": "Agree explicitly who informs the patient and tracks the specialist action; resend or clarify as needed.",
+    "disposition": "Contact the receiving service with urgency set by clinical risk; track through specialist outcome."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Overlooked incidental finding or histology margin",
+    "features": "The complete imaging or histology report contains a follow-up recommendation not reflected in the plan.",
+    "discriminator": "The relevant finding may be separate from the original reason for the test.",
+    "tests": "Review the complete report and recommendations against the documented plan.",
+    "expected": "An incidental finding or margin requiring action has no recorded disposition.",
+    "management": "Allocate clinician review and arrange condition-specific assessment or referral; no medicine is indicated for the tracking failure.",
+    "disposition": "Set a finding-specific deadline and track the agreed investigation or specialist outcome."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Declined follow-up or unsafe contact method",
+    "features": "The patient declines the proposed action or cannot safely or accessibly receive the message.",
+    "discriminator": "The barrier is an informed decision or communication constraint, not simply a failed transmission.",
+    "tests": "Review contact preferences and discuss the proposed action privately.",
+    "expected": "A documented refusal, unsafe shared contact channel or accessibility barrier.",
+    "management": "Explain risks and alternatives, support informed decision-making and agree on a safe contact plan; document any decline.",
+    "disposition": "Arrange an individualised review or re-offer plan; escalate unresolved high-risk situations to the responsible clinician."
+   },
+   {
+    "tier": "rare",
+    "condition": "Wrong-patient result or duplicate record",
+    "features": "Patient or specimen identifiers do not match, or records appear duplicated.",
+    "discriminator": "The result cannot safely be attributed to the intended patient.",
+    "tests": "Compare identifiers, specimen details and laboratory records; inspect duplicate charts.",
+    "expected": "A mismatched identifier or result filed against the wrong record.",
+    "management": "Do not act on an unverified attribution; urgently contact the laboratory, protect both patients and follow the incident process.",
+    "disposition": "Clinician reviews the verified result promptly; escalate potential harm and track correction."
+   },
+   {
+    "tier": "rare",
+    "condition": "Report transmission or correction failure",
+    "features": "A report is missing, incomplete, misfiled or materially corrected after initial review.",
+    "discriminator": "The provider's complete or latest report differs from what the clinician reviewed.",
+    "tests": "Compare provider reports and corrections with the patient record and interface logs.",
+    "expected": "Missing attachment, wrong-chart filing, unactioned correction or multiple unmatched reports.",
+    "management": "Obtain the current complete report for fresh clinical review; investigate and contain any wider interface failure.",
+    "disposition": "Escalate immediately if critical results or multiple patients may be affected; track affected reports and remediation."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Critical laboratory or pregnancy-related result awaiting action",
+    "features": "A critical alert or time-sensitive pregnancy result has no documented immediate clinical response.",
+    "discriminator": "Potential immediate harm requires direct clinician assessment rather than routine recall; hCG alone does not diagnose ectopic pregnancy.",
+    "tests": "Review the complete result, clinical context, contact attempts and emergency handover.",
+    "expected": "A critical or time-sensitive result without documented assessment or safe disposition.",
+    "management": "Clinician acts immediately, calls the patient and arranges emergency assessment when indicated. If unreachable, escalate promptly, including a welfare check when justified; disclose only necessary information.",
+    "disposition": "Call 000 for immediate life-threatening symptoms; arrange ED assessment and direct handover when indicated."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Suspected or confirmed malignancy without diagnostic handover",
+    "features": "A concerning biopsy or imaging result lacks documented patient discussion or diagnostic follow-up.",
+    "discriminator": "The report requires a diagnostic or treatment pathway, not merely a routine reminder.",
+    "tests": "Review the complete report, patient communication, referral receipt and specialist outcome.",
+    "expected": "Suspicious or malignant finding with no confirmed handover or diagnostic plan.",
+    "management": "Responsible clinician contacts the patient, explains the finding and arranges the appropriate referral.",
+    "disposition": "Refer urgently according to the finding and clinical context; track receipt and specialist assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Apparent closure without completed action",
+    "features": "A report is signed or archived, or an automated reminder is marked sent, while follow-up remains unconfirmed.",
+    "discriminator": "A system status records an intermediate step, not patient understanding or completed care.",
+    "tests": "Audit the report, communication record, appointment and subsequent action.",
+    "expected": "No evidence of patient communication, agreed disposition or completion of the required action.",
+    "management": "Reopen the task, assign an owner and deadline, and confirm the outstanding action.",
+    "disposition": "Escalate by clinical risk and keep the task open until completion or an explicit disposition is documented."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "False reassurance from an initial normal result",
+    "features": "A normal initial test is treated as closing the episode despite persistent symptoms or a later report.",
+    "discriminator": "The original result does not resolve the clinical question or supersede subsequent information.",
+    "tests": "Review the original indication, current symptoms and all subsequent reports.",
+    "expected": "Persistent clinical concern or a later finding requiring further assessment.",
+    "management": "Arrange clinician reassessment and a diagnosis-specific plan rather than relying on the initial result alone.",
+    "disposition": "Review urgency depends on symptoms and findings; direct to ED for immediate danger."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "A clinician acts immediately on a critical or potentially life-threatening result; do not wait for three contact attempts.",
+    "If the patient reports collapse, severe chest pain, severe breathlessness or severe bleeding, advise calling 000.",
+    "If a patient with a life-threatening result cannot be reached, escalate urgently and consider a welfare check with minimum necessary disclosure.",
+    "Escalate a suspected system-wide transmission failure immediately and identify affected patients."
+   ],
+   "amber": [
+    "Assign a named owner and clinician-set deadline to every significant outstanding action; escalate failed contact before the deadline if risk warrants.",
+    "For significant non-urgent results, three documented attempts using distinct modalities may be a local minimum, but do not establish closure.",
+    "Seek assessment within 24 hours for new or worsening symptoms that are not immediately life-threatening."
+   ],
+   "green": [
+    "Tell patients when results are expected and how they will be communicated; no news should not be assumed to mean a normal result.",
+    "Ask patients to contact the practice within 24 hours of the agreed expected result date if they have not heard, or sooner if advised.",
+    "Record completion, informed decline or deferral with an agreed plan."
+   ]
+  },
+  "pearls": [
+   "A closed loop includes clinical review, a documented plan, communication and completion or explicit disposition of the next action.",
+   "A signed report, sent message or referral alone does not prove closure.",
+   "Use RACGP Standards for general practices, Criterion GP2.2, to guide the local follow-up system; check current requirements.",
+   "Audit receipt-to-review time, review-to-communication time and documented closure, with defined denominators and exclusions.",
+   "Re-audit after an agreed improvement cycle, such as 4–8 weeks."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Critical laboratory or pregnancy-related result awaiting action",
+    "clue": "Confirm ownership across GP and maternity services and assess time-sensitive results immediately in clinical context."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Request and scope",
+    "q": "Which parts of result follow-up need improvement: ordering, receipt, clinical review, contact, referral or closure?",
+    "why": "Defines the system boundary and priorities."
+   },
+   {
+    "area": "Current incidents",
+    "q": "What recent missed, delayed or corrected results prompted the request, and is any patient still at risk?",
+    "why": "Identifies immediate exceptions and recurring failure points."
+   },
+   {
+    "area": "Ordering",
+    "q": "How are patients told why a test is needed, when the result is expected and how it will be communicated?",
+    "why": "Checks the starting point for shared expectations."
+   },
+   {
+    "area": "Expected reports",
+    "q": "How do you distinguish an uncollected test from a collected test whose report has not arrived?",
+    "why": "Determines the right reconciliation action."
+   },
+   {
+    "area": "Receipt and identity",
+    "q": "How are pathology, imaging, histology and external reports matched to the correct patient and checked for completeness or correction?",
+    "why": "Identifies filing, interface and version-control risks."
+   },
+   {
+    "area": "Clinical ownership",
+    "q": "Who reviews each report, and who covers the ordering clinician's inbox during absence?",
+    "why": "Tests accountability and continuity."
+   },
+   {
+    "area": "Urgent escalation",
+    "q": "What happens when a critical result arrives after hours or the patient cannot be reached?",
+    "why": "Checks immediate action and welfare escalation."
+   },
+   {
+    "area": "Prioritisation",
+    "q": "How does the clinician record the interpretation, urgency, responsible person and action deadline?",
+    "why": "Checks whether follow-up is individualised and owned."
+   },
+   {
+    "area": "Communication",
+    "q": "How are current contact details, safe channels, interpreter needs and confidentiality preferences confirmed?",
+    "why": "Improves access while protecting privacy."
+   },
+   {
+    "area": "Failed contact",
+    "q": "How are unsuccessful attempts documented and escalated, and who decides when further persistence is needed?",
+    "why": "Prevents failed messages from being treated as closure."
+   },
+   {
+    "area": "Patient understanding",
+    "q": "How do you confirm that the patient received the result, understood the plan and could act on it?",
+    "why": "Distinguishes sending from effective communication."
+   },
+   {
+    "area": "Referrals and transfers",
+    "q": "How are referral receipt, appointment attendance and specialist outcomes tracked across organisations?",
+    "why": "Identifies handover gaps."
+   },
+   {
+    "area": "Exceptions",
+    "q": "How are declined care, missed appointments, duplicate records and unresolved or corrected reports managed?",
+    "why": "Tests whether exceptions remain visible and owned."
+   },
+   {
+    "area": "Audit and improvement",
+    "q": "What overdue-task and closure measures do you review, who acts on them and when will the system be re-audited?",
+    "why": "Establishes measurable governance and follow-through."
+   }
+  ]
+ }
 }

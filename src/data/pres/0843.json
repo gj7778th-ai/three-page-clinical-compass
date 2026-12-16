@@ -380,6 +380,34 @@
    "group": "Asian Ancestry",
    "label": "Pharmacogenetic Screening",
    "advice": "Screen for HLA-B*1502 before starting Carbamazepine to prevent SJS."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Ask confidentially about recently started medicines, including antibiotics and acne treatments, and involve the young person in consent according to their capacity. Painful widespread peeling or mouth, eye or genital involvement requires urgent hospital assessment."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Review recent medicines and seek obstetric or medicines advice before prescribing or changing treatment, including when breastfeeding. Widespread painful peeling or mucosal involvement warrants urgent hospital assessment."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Review recent medicine changes and consider drug reactions, including Stevens–Johnson syndrome. Frailty, multiple medicines and dehydration can increase complications, so assess hydration and arrange urgent care for extensive peeling or mucosal involvement."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer a culturally safe assessment and, with permission, involve an Aboriginal health worker or liaison officer. Discuss practical barriers to treatment and follow-up, particularly if hospital transfer is needed."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange urgent transfer if Stevens–Johnson syndrome or toxic epidermal necrolysis is suspected; do not delay transfer for telehealth review. Assess hydration and arrange monitoring and fluids during transfer as clinically indicated."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Use the person’s preferred communication method and allow extra time to assess pain and examine affected skin. Support the person to make decisions and obtain consent directly where possible; do not assume a support person can consent on their behalf."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use the person’s preferred name and pronouns, and ask permission before examining sensitive areas. Take a confidential, non-judgemental history if genital or perianal skin is affected, without assumptions about sexual practices."
   }
  ],
  "patientEducation": [
@@ -605,5 +633,412 @@
    "ask": "\"Have you had new partners recently, or any genital sores?\"",
    "reason": "Syphilis or HSV can trigger erythema multiforme/SJS-like presentations."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Staphylococcal scalded skin syndrome",
+   "clue": "Tender superficial peeling with spared mucosa warrants urgent hospital assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Pemphigoid gestationis, Toxic shock syndrome",
+   "clue": "An itchy eruption beginning around the umbilicus suggests pemphigoid gestationis; postpartum fever or shock needs emergency assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child or adolescent",
+   "ddx": "Mycoplasma-induced rash and mucositis",
+   "clue": "Ask about a preceding cough when mucositis is prominent and the skin eruption is sparse.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Stevens–Johnson syndrome / toxic epidermal necrolysis, DRESS syndrome",
+   "clue": "Review recent medicine starts and assess hydration and renal function promptly.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Are the skin changes painful and rapidly spreading, or are the eyes, mouth or genitals affected?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Stevens–Johnson syndrome / toxic epidermal necrolysis",
+      "why": "Arrange immediate ED transfer; assess airway, circulation and detached body surface area."
+     }
+    ]
+   },
+   {
+    "q": "Is there fever, faintness or rapidly worsening pain?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Toxic shock syndrome; necrotising fasciitis",
+      "why": "Shock or severe pain out of proportion requires emergency transfer."
+     }
+    ]
+   },
+   {
+    "q": "Is this an infant with superficial tender peeling and a recent staphylococcal focus?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Staphylococcal scalded skin syndrome",
+      "why": "Mucosa is usually spared; urgent hospital treatment is needed."
+     }
+    ]
+   },
+   {
+    "q": "Were prolonged oral erosions present before skin blisters?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Pemphigus vulgaris",
+      "why": "Arrange urgent dermatology assessment and biopsy."
+     }
+    ]
+   },
+   {
+    "q": "Was there a recent respiratory illness followed by prominent mouth or eye sores?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Mycoplasma-induced rash and mucositis",
+      "why": "Mucositis may be prominent despite sparse skin lesions."
+     }
+    ]
+   },
+   {
+    "q": "Has the patient had a recent allogeneic stem-cell transplant?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Acute graft-versus-host disease",
+      "why": "Rash with diarrhoea or jaundice warrants immediate contact with the transplant team."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the pain, redness, blisters and peeling each begin, and how quickly are they spreading?",
+    "why": "Rapid progression suggests an emergency."
+   },
+   {
+    "area": "Distribution",
+    "q": "Where did it start, and is it confined to exposed skin, contact sites, folds or one limb?",
+    "why": "Distribution helps identify exposure or a focal infection."
+   },
+   {
+    "area": "Character",
+    "q": "Is the skin painful, burning or mainly itchy; did pain precede visible changes?",
+    "why": "Early pain and tenderness raise concern for severe reactions or infection."
+   },
+   {
+    "area": "Blisters",
+    "q": "Were there fragile blisters, tense blisters, target-like spots or dark patches before peeling?",
+    "why": "Morphology helps distinguish blistering disorders."
+   },
+   {
+    "area": "Mucosa",
+    "q": "Are there sore or red eyes, mouth ulcers, pain on swallowing, genital sores or painful urination?",
+    "why": "Mucosal involvement changes urgency and specialist needs."
+   },
+   {
+    "area": "Medicines",
+    "q": "What prescription, over-the-counter, herbal or intermittent medicines were started or changed in the past eight weeks, including antibiotics, anticonvulsants and allopurinol?",
+    "why": "Timing can identify a culprit drug."
+   },
+   {
+    "area": "Systemic symptoms",
+    "q": "Have you had fever, chills, dizziness, confusion, reduced urine or difficulty breathing?",
+    "why": "These suggest sepsis, dehydration or airway compromise."
+   },
+   {
+    "area": "Infectious prodrome",
+    "q": "Was there a recent cough, chest illness, cold sore, skin infection or infected wound?",
+    "why": "Respiratory and staphylococcal infections can precede specific peeling syndromes."
+   },
+   {
+    "area": "Exposures",
+    "q": "Was there intense sun exposure, or contact with lime, celery, plants, chemicals, cosmetics or a new dressing?",
+    "why": "Phototoxic and contact reactions follow characteristic exposure patterns."
+   },
+   {
+    "area": "Toxic shock focus",
+    "q": "Is there a tampon or menstrual device, recent surgery, childbirth, packing or a wound that could be infected?",
+    "why": "These can identify a source of toxin-producing infection."
+   },
+   {
+    "area": "Past skin disease",
+    "q": "Have you had psoriasis, eczema, recurrent blisters or a similar reaction to a medicine?",
+    "why": "A flare or previous culprit exposure changes the differential."
+   },
+   {
+    "area": "Immune and transplant history",
+    "q": "Have you had a stem-cell transplant, HIV, cancer treatment or medicines that suppress immunity?",
+    "why": "Transplant reactions and severe infection or drug reactions become more likely."
+   },
+   {
+    "area": "Pregnancy",
+    "q": "Are you pregnant or recently postpartum, and did an itchy rash begin around the navel?",
+    "why": "This pattern suggests pemphigoid gestationis."
+   },
+   {
+    "area": "Impact and hydration",
+    "q": "Can you drink, pass urine normally, sleep and manage the pain; how much skin has peeled?",
+    "why": "Poor intake and extensive skin loss require hospital support."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "FBC, electrolytes, urea, creatinine and liver function",
+    "why": "Assess complications and organ involvement in severe peeling or suspected drug reaction.",
+    "positive": "Eosinophilia or elevated liver enzymes may support DRESS; raised creatinine or electrolyte abnormalities indicate organ injury or fluid loss.",
+    "changes": "Escalate abnormal results and arrange hospital monitoring; normal early results do not exclude a severe reaction."
+   },
+   {
+    "test": "Urgent skin biopsy for histology and perilesional direct immunofluorescence",
+    "why": "Distinguish epidermal necrosis from autoimmune blistering disease when clinically appropriate.",
+    "positive": "Full-thickness epidermal necrosis supports SJS/TEN; intercellular epidermal IgG and C3 support pemphigus vulgaris.",
+    "changes": "Guides specialist treatment; do not delay emergency transfer for biopsy."
+   },
+   {
+    "test": "Culture of suspected infection focus; blood cultures if septic",
+    "why": "Identify a staphylococcal or other bacterial source and guide antibiotics.",
+    "positive": "Growth of Staphylococcus aureus from a primary focus supports staphylococcal disease.",
+    "changes": "Adjust antibiotics to the result; negative blood cultures do not exclude toxic shock or SSSS."
+   },
+   {
+    "test": "Respiratory Mycoplasma pneumoniae PCR when clinically indicated",
+    "why": "Investigate respiratory illness with prominent mucositis.",
+    "positive": "Detection of Mycoplasma pneumoniae supports a recent respiratory infection.",
+    "changes": "Helps direct infection management; interpretation depends on the clinical picture."
+   },
+   {
+    "test": "Chest X-ray if respiratory symptoms or abnormal respiratory examination",
+    "why": "Assess for pneumonia or other pulmonary complications.",
+    "positive": "Pulmonary infiltrates support lower respiratory tract involvement.",
+    "changes": "Guides hospital respiratory assessment and treatment."
+   },
+   {
+    "test": "Detached body surface area assessment",
+    "why": "Estimate severity and fluid-loss risk in suspected SJS/TEN.",
+    "positive": "Less than 10% detachment is SJS; more than 30% is TEN; 10–30% is overlap.",
+    "changes": "Communicate the estimate to the receiving team; any suspected SJS/TEN needs immediate hospital assessment."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Severe sunburn",
+    "features": "Tender erythema and possible blisters after intense ultraviolet exposure.",
+    "discriminator": "Confined to sun-exposed skin with sharp clothing boundaries.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "Typical exposure history and distribution.",
+    "management": "Cool compresses, oral fluids if tolerated and non-adherent dressings; paracetamol 1 g orally every 6 hours as needed in adults, maximum 4 g daily.",
+    "disposition": "ED for extensive blistering, dehydration or uncontrolled pain; otherwise GP review within 48 hours if blistered."
+   },
+   {
+    "tier": "common",
+    "condition": "Bullous impetigo",
+    "features": "Localised flaccid blisters that rupture into shallow erosions with a thin rim of scale.",
+    "discriminator": "Localised lesions without systemic toxicity.",
+    "tests": "Lesion swab for bacterial culture if extensive, recurrent or not responding.",
+    "expected": "Staphylococcus aureus may be cultured.",
+    "management": "Gently clean lesions; for limited disease apply mupirocin 2% thinly to lesions two to three times daily for 5 days.",
+    "disposition": "GP review in 48 hours if worsening or not improving; urgent assessment if fever or rapidly spreading redness."
+   },
+   {
+    "tier": "common",
+    "condition": "Contact dermatitis",
+    "features": "Itchy or burning erythema, vesicles and peeling at a contact site.",
+    "discriminator": "Shape and distribution correspond to an irritant, adhesive or allergen.",
+    "tests": "Clinical diagnosis – no routine investigations required",
+    "expected": "A plausible exposure matches the distribution.",
+    "management": "Remove the trigger and use a bland emollient; hydrocortisone 1% thinly once or twice daily for up to 7 days on inflamed intact skin.",
+    "disposition": "GP review within 1 week if not improving; urgent assessment for extensive blistering or diagnostic uncertainty."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pemphigus vulgaris",
+    "features": "Painful persistent oral erosions followed by fragile skin blisters and erosions.",
+    "discriminator": "Oral disease often precedes skin involvement by weeks or months.",
+    "tests": "Skin biopsy for histology and perilesional direct immunofluorescence.",
+    "expected": "Suprabasal acantholysis and intercellular IgG/C3 deposition.",
+    "management": "Protect erosions with non-adherent dressings; systemic immunosuppression is initiated by the specialist.",
+    "disposition": "Urgent dermatology referral; ED if extensive, systemically unwell or unable to drink."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "DRESS syndrome",
+    "features": "Widespread eruption, fever, facial oedema and lymphadenopathy after a new medicine, often with organ involvement.",
+    "discriminator": "Typically delayed by several weeks after starting the culprit medicine.",
+    "tests": "FBC, liver function, creatinine and urinalysis.",
+    "expected": "Eosinophilia and raised liver enzymes or creatinine may be present.",
+    "management": "Stop the suspected culprit and arrange hospital-directed organ monitoring and treatment.",
+    "disposition": "Same-day ED assessment for suspected DRESS; emergency transfer if unstable."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Exfoliative dermatitis / erythroderma",
+    "features": "Generalised erythema and scale, often with a history of psoriasis or eczema.",
+    "discriminator": "Erythema involves most of the body, typically at least 90%.",
+    "tests": "FBC, electrolytes, creatinine and albumin; biopsy if the cause is unclear.",
+    "expected": "Dehydration, electrolyte disturbance or low albumin may accompany extensive disease.",
+    "management": "Keep warm, use bland emollients and correct fluid loss under hospital supervision; treat the underlying cause.",
+    "disposition": "Same-day hospital assessment if extensive, unstable or systemically unwell; urgent dermatology referral."
+   },
+   {
+    "tier": "rare",
+    "condition": "Pemphigoid gestationis",
+    "features": "Intensely itchy urticarial plaques progressing to tense blisters during pregnancy or postpartum.",
+    "discriminator": "Often begins around the umbilicus before spreading.",
+    "tests": "Perilesional skin biopsy for direct immunofluorescence.",
+    "expected": "Linear C3 deposition along the basement membrane.",
+    "management": "Arrange dermatology and obstetric treatment; topical or systemic corticosteroids may be required according to severity.",
+    "disposition": "Urgent dermatology and obstetric review; ED if extensive or systemically unwell."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Stevens–Johnson syndrome / toxic epidermal necrolysis",
+    "features": "Painful dusky or atypical targetoid eruption, epidermal detachment and often oral, ocular or genital erosions after a new medicine.",
+    "discriminator": "Rapidly progressive skin pain and mucositis with a compatible drug timeline.",
+    "tests": "Urgent skin biopsy for histology; FBC, electrolytes, renal and liver function.",
+    "expected": "Full-thickness epidermal necrosis on biopsy; blood tests may show renal or electrolyte abnormalities.",
+    "management": "Stop suspected culprit drugs, protect skin with non-adherent dressings, keep warm and provide fluids and analgesia during transfer as clinically indicated.",
+    "disposition": "Immediate ED transfer, usually by ambulance; hospital dermatology, ophthalmology and burns or ICU assessment as indicated."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Staphylococcal scalded skin syndrome",
+    "features": "Fever, tender widespread superficial peeling, often around the mouth and flexures, particularly in infants.",
+    "discriminator": "Mucosal surfaces are usually spared; a staphylococcal focus may be present.",
+    "tests": "Culture a suspected primary focus; blood cultures if septic.",
+    "expected": "Staphylococcus aureus may grow from the focus; superficial peeled areas may be culture-negative.",
+    "management": "Hospital IV antistaphylococcal antibiotics, fluids and gentle skin care; antibiotic choice and dose depend on age, severity and local guidance.",
+    "disposition": "Immediate hospital assessment, especially for infants; ambulance if unstable or rapidly progressing."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Toxic shock syndrome",
+    "features": "Fever, diffuse sunburn-like erythroderma, hypotension and multisystem illness; desquamation may occur later.",
+    "discriminator": "Shock with a possible tampon, wound, postoperative or postpartum source.",
+    "tests": "Blood cultures, source cultures, FBC, renal and liver function, and lactate.",
+    "expected": "Organ dysfunction and elevated lactate may be present; cultures may identify a bacterial source.",
+    "management": "Remove an accessible suspected source where appropriate, initiate resuscitation and arrange immediate hospital IV antibiotics and source control.",
+    "disposition": "Call 000 for emergency transfer and resuscitation."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Necrotising fasciitis",
+    "features": "Rapidly progressive focal pain and swelling, sometimes with dusky skin or bullae.",
+    "discriminator": "Pain out of proportion to early skin findings or rapid progression.",
+    "tests": "Urgent surgical assessment; blood tests and imaging only if they do not delay surgery.",
+    "expected": "Surgical exploration may show necrotic fascia; no blood test reliably excludes the diagnosis.",
+    "management": "Immediate resuscitation and hospital IV antibiotics with urgent surgical debridement.",
+    "disposition": "Call 000 and alert the receiving ED and surgical team."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Mycoplasma-induced rash and mucositis",
+    "features": "Prominent oral, ocular or genital mucositis after a respiratory illness, with sparse or absent skin lesions.",
+    "discriminator": "Mucositis is disproportionate to the skin eruption in a patient with recent cough.",
+    "tests": "Respiratory Mycoplasma pneumoniae PCR; chest X-ray if respiratory assessment indicates.",
+    "expected": "PCR may detect Mycoplasma pneumoniae; infiltrates may be present on chest X-ray.",
+    "management": "Provide hydration and analgesia; hospital clinicians determine need for antibiotics and mucosal care.",
+    "disposition": "Same-day hospital assessment for significant mucositis; urgent ophthalmology assessment for eye involvement."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Paracetamol",
+    "dose": "1 g; maximum 4 g in 24 hours for an adult",
+    "route": "Oral",
+    "frequency": "Every 6 hours as needed",
+    "duration": "Short term",
+    "adverse": "Liver injury in overdose",
+    "contraindications": "Hypersensitivity; use caution with liver disease, low body weight or malnutrition",
+    "monitoring": "Total daily dose from all products and pain control",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "Mupirocin",
+    "dose": "2% ointment, thin layer",
+    "route": "Topical",
+    "frequency": "Two to three times daily",
+    "duration": "5 days",
+    "adverse": "Local irritation or sensitisation",
+    "contraindications": "Hypersensitivity",
+    "monitoring": "Improvement and spread of infection",
+    "source": "Therapeutic Guidelines: impetigo"
+   },
+   {
+    "drug": "Hydrocortisone",
+    "dose": "1% cream, thin layer",
+    "route": "Topical",
+    "frequency": "Once or twice daily",
+    "duration": "Up to 7 days",
+    "adverse": "Local irritation; skin thinning with prolonged use",
+    "contraindications": "Hypersensitivity; avoid treating untreated skin infection without appropriate advice",
+    "monitoring": "Response and signs of infection",
+    "source": "Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for rapidly spreading painful peeling, collapse, breathing difficulty, confusion or suspected shock.",
+    "Suspected SJS/TEN, extensive skin loss, or mucosal involvement with systemic illness requires immediate ED assessment.",
+    "Severe focal pain out of proportion to the visible rash requires emergency assessment."
+   ],
+   "amber": [
+    "Arrange same-day assessment for new eye pain or redness, mouth or genital erosions, fever, or inability to drink adequately.",
+    "Reassess promptly if a localised blistering rash spreads, becomes more painful or fails to improve."
+   ],
+   "green": [
+    "For a clearly localised mild reaction, avoid the trigger, protect the skin and follow the agreed review plan.",
+    "Seek help sooner if new symptoms develop rather than waiting for the planned review."
+   ]
+  },
+  "pearls": [
+   "A positive Nikolsky sign is not specific to SJS/TEN, and a negative sign does not exclude it; do not delay transfer to perform it.",
+   "Estimate detached skin rather than total redness for SJS/TEN classification. Even suspected SJS involving less than 10% requires immediate hospital assessment.",
+   "Stop suspected culprit medicines promptly, but do not automatically stop every medicine without assessing clinical risk.",
+   "SSSS usually requires hospital IV treatment; negative blood cultures do not exclude toxic shock syndrome.",
+   "Record the confirmed culprit medicine and reaction, arrange an alert, and report serious suspected medicine reactions to the TGA.",
+   "Do not delay emergency transfer for biopsy, SCORTEN calculation or specialist telehealth advice."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Staphylococcal scalded skin syndrome",
+    "clue": "Tender superficial peeling with spared mucosa warrants urgent hospital assessment."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Pemphigoid gestationis, Toxic shock syndrome",
+    "clue": "An itchy eruption beginning around the umbilicus suggests pemphigoid gestationis; postpartum fever or shock needs emergency assessment."
+   },
+   {
+    "variant": "Child or adolescent",
+    "ddx": "Mycoplasma-induced rash and mucositis",
+    "clue": "Ask about a preceding cough when mucositis is prominent and the skin eruption is sparse."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Stevens–Johnson syndrome / toxic epidermal necrolysis, DRESS syndrome",
+    "clue": "Review recent medicine starts and assess hydration and renal function promptly."
+   }
+  ]
+ }
 }

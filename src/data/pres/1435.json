@@ -359,6 +359,26 @@
   {
    "group": "Disability or neurodivergence",
    "advice": "Adapt communication, allow extra time, use supports to maximise understanding, and assess capacity for the specific decision rather than assuming incapacity."
+  },
+  {
+   "group": "Children",
+   "advice": "Assess the child's capacity for the particular decision rather than relying on age alone. Explain confidentiality and its limits, including when information may need to be shared to protect them from serious harm."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "A pregnant adolescent may seek confidential pregnancy-related care if they have capacity for the decision. Discuss safe contact details and potential privacy issues with referrals, records and billing."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter rather than relying on a parent or family member, and explain the interpreter's confidentiality obligations. Check the young person's preferred language and safe way to contact them."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Discuss privacy risks where staff, pharmacies or other services may know the family. Offer discreet follow-up or telehealth where practical, with a private space for the consultation."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Do not disclose a young person's sexual orientation or relationships to family without their consent unless disclosure is required or necessary for safety. Ask how they would like sensitive information recorded and how the practice can contact them safely."
   }
  ],
  "patientEducation": [
@@ -770,5 +790,189 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "B",
+  "context": [
+   {
+    "step": "Clarify",
+    "ask": "Ask the parent what they are seeking and explain that their concern can be heard without disclosing the adolescent's private information."
+   },
+   {
+    "step": "Speak privately",
+    "ask": "Offer the adolescent time alone, explain confidentiality and its limits, and ask what they want kept private and why."
+   },
+   {
+    "step": "Consider consent",
+    "ask": "Assess the adolescent's understanding and ability to make the particular decision; do not assume capacity or incapacity from age alone."
+   },
+   {
+    "step": "Agree a plan",
+    "ask": "Explore safe support, what the adolescent agrees can be shared, and practical privacy arrangements."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Parent's request",
+    "q": "What are you hoping I can help you understand or do today?",
+    "why": "Clarifies the request without assuming access to confidential details."
+   },
+   {
+    "area": "Timing",
+    "q": "When did you become aware that your child wanted private care, and what has changed since then?",
+    "why": "Establishes the course and urgency of the concern."
+   },
+   {
+    "area": "Parent's concerns",
+    "q": "What specifically worries you about not being included, and what do you already know directly?",
+    "why": "Separates the parent's concerns from information the clinician must protect."
+   },
+   {
+    "area": "Young person's request",
+    "q": "In private: what would you like help with, and what would you prefer not to share with your parent?",
+    "why": "Identifies the young person's goals and privacy boundaries."
+   },
+   {
+    "area": "Reason for privacy",
+    "q": "What concerns you about your parent finding out, and what do you think might happen?",
+    "why": "Identifies potential consequences of disclosure."
+   },
+   {
+    "area": "Decision-making",
+    "q": "In your own words, what is the decision you are making, what are your options, and what might happen with each?",
+    "why": "Helps assess understanding for the specific decision."
+   },
+   {
+    "area": "Support for understanding",
+    "q": "Would more time, a different explanation, an interpreter or someone you trust help you make the decision?",
+    "why": "Supports informed participation without assuming incapacity."
+   },
+   {
+    "area": "Pressure and safety",
+    "q": "Is anyone pressuring you about seeking care or sharing information, or might you be unsafe if someone finds out?",
+    "why": "Identifies coercion and potential harm from disclosure."
+   },
+   {
+    "area": "Trusted support",
+    "q": "Is there anyone you would like involved, or anyone you do not want contacted?",
+    "why": "Builds a support plan that respects the young person's preferences."
+   },
+   {
+    "area": "Family communication",
+    "q": "Is there anything you would be comfortable sharing with your parent, and would you like help explaining it?",
+    "why": "Allows negotiated disclosure without pressure."
+   },
+   {
+    "area": "Communication privacy",
+    "q": "Which phone, email or postal address is safe to use, and what can we say in a message?",
+    "why": "Reduces accidental disclosure through routine contact."
+   },
+   {
+    "area": "Records and access",
+    "q": "Does anyone else access your health records, online accounts or shared devices that we should consider when planning privacy?",
+    "why": "Identifies practical routes by which information may be seen."
+   },
+   {
+    "area": "Practical needs",
+    "q": "Do you need help with transport, costs, appointments or a private place to speak?",
+    "why": "Identifies barriers to confidential access and follow-up."
+   },
+   {
+    "area": "Next steps",
+    "q": "What would you like to happen next, and how should we contact you if plans need to change?",
+    "why": "Creates an agreed and safe follow-up plan."
+   }
+  ],
+  "issues": [
+   {
+    "issue": "Parent wants details",
+    "need": "Respect the adolescent's privacy while acknowledging the parent's concern.",
+    "solution": "Listen to information the parent offers; explain that receiving it does not imply confidential information can be shared back."
+   },
+   {
+    "issue": "Consent and capacity are uncertain",
+    "need": "Consider maturity and understanding for the particular decision.",
+    "solution": "Use accessible explanations, assess and document decision-specific capacity, and seek senior or legal advice if uncertain."
+   },
+   {
+    "issue": "Privacy has limits",
+    "need": "Avoid promising absolute secrecy or automatic parental notification.",
+    "solution": "Explain relevant legal duties and safety exceptions; check the applicable state or territory law and practice policy."
+   },
+   {
+    "issue": "Unintended disclosure",
+    "need": "Protect privacy in routine administration.",
+    "solution": "Agree safe contact methods and discuss possible visibility through billing, records, online accounts and correspondence; do not promise complete control over access."
+   },
+   {
+    "issue": "Parent and adolescent disagree",
+    "need": "Maintain trust and support where safe.",
+    "solution": "Offer a general discussion with the parent and negotiate any sharing with the adolescent, without pressuring them."
+   }
+  ],
+  "duties": [
+   {
+    "duty": "Protect confidential information",
+    "detail": "Do not disclose identifiable information to a parent solely because they ask; consider consent, applicable privacy law and lawful exceptions.",
+    "source": "Privacy Act 1988 (Cth), Australian Privacy Principles; applicable state or territory privacy law"
+   },
+   {
+    "duty": "Assess valid consent",
+    "detail": "Consider the young person's capacity for the particular decision and document the reasoning; obtain advice when law or capacity is uncertain.",
+    "source": "RACGP: Safeguarding children and young people; applicable state or territory law"
+   },
+   {
+    "duty": "Respond to safeguarding concerns",
+    "detail": "Check local mandatory reporting requirements and seek timely advice; reporting thresholds and obligations vary by jurisdiction.",
+    "source": "RACGP: Safeguarding children and young people; relevant state or territory child protection legislation"
+   },
+   {
+    "duty": "Limit necessary disclosure",
+    "detail": "If disclosure is required or otherwise legally justified, share what is necessary, explain the action to the young person where safe and appropriate, and document the basis.",
+    "source": "Privacy Act 1988 (Cth), Australian Privacy Principles; applicable state or territory law"
+   },
+   {
+    "duty": "Handle record-access requests properly",
+    "detail": "Consider a parent's access request under applicable law and the young person's circumstances; do not assume that parental status automatically permits or excludes access.",
+    "source": "Office of the Australian Information Commissioner: health information privacy guidance"
+   }
+  ],
+  "sampleWording": [
+   "I can listen to your concerns, but I may not be able to share your child's private information without their agreement.",
+   "It is routine to offer young people some time alone. I will explain privacy and its limits to them.",
+   "I won't promise absolute secrecy: sometimes the law requires information to be shared, or serious safety concerns may justify sharing it.",
+   "Would you like us to discuss together what, if anything, you feel comfortable sharing with your parent?"
+  ],
+  "documents": [
+   "Decision-specific capacity and consent discussion",
+   "Confidentiality limits explained and any agreed disclosures",
+   "Relevant safety concerns, advice sought and legal basis for any disclosure",
+   "Safe contact and follow-up arrangements"
+  ],
+  "actions": [
+   {
+    "action": "Offer private time and agree what may be shared with the parent.",
+    "who": "GP and adolescent",
+    "when": "During the consultation"
+   },
+   {
+    "action": "Check safe contact details and potential record or billing visibility.",
+    "who": "GP and practice staff with the adolescent",
+    "when": "Before arranging follow-up or sending communications"
+   },
+   {
+    "action": "Seek senior, privacy or child protection advice if consent, disclosure or reporting duties are uncertain.",
+    "who": "GP",
+    "when": "Promptly, and before disclosure where practicable"
+   }
+  ],
+  "switchToClinical": [
+   "If an immediate danger is identified, arrange emergency assistance; call 000 when appropriate.",
+   "If a health or safety concern is disclosed, move to an appropriate private clinical or safeguarding assessment and explain any limits to confidentiality."
+  ]
  }
 }

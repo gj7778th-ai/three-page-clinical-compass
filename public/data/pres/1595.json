@@ -477,6 +477,22 @@
   {
    "group": "Disability and chronic illness",
    "advice": "Costs may include continence, mobility, wound care, communication devices and transport. Review NDIS, My Aged Care, community nursing and equipment support options where applicable."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Ask about access to safe housing, feeding supplies and formula if needed; assess feeding, hydration and growth. Diluting formula is unsafe, and a poorly feeding or lethargic infant needs urgent assessment."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a professional interpreter, including through the Translating and Interpreting Service, rather than relying on family members. Check Medicare eligibility and connect patients with local refugee health or community support services without assuming their visa status."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Ask about transport costs, travel time, connectivity and the availability of local services. Consider telehealth where clinically appropriate and discuss patient travel assistance or visiting services."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask sensitively about housing safety, family rejection or discrimination, especially for young people. Use the person’s affirmed name and pronouns, protect confidentiality and offer LGBTIQ+-inclusive housing and support services."
   }
  ],
  "homeRemedies": [
@@ -664,5 +680,445 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Infant",
+   "ddx": "Food insecurity, Housing insecurity or homelessness",
+   "clue": "Ask about feeding, formula preparation and safe water; poor feeding or lethargy requires urgent assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Child",
+   "ddx": "Food insecurity, Malnutrition or micronutrient deficiency",
+   "clue": "Assess growth, food access and child safety; arrange support without assuming neglect.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Food insecurity, Malnutrition or micronutrient deficiency, Domestic and family violence",
+   "clue": "Check antenatal access, nutrition and private safety; urgent obstetric assessment for bleeding or reduced fetal movements.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Malnutrition or micronutrient deficiency, Neglect or abuse of an older person or dependent adult, Severe social isolation with self-neglect",
+   "clue": "Assess weight change, function, access to food and medicines, and speak privately about safety.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Migrant or refugee",
+   "ddx": "Refugee or asylum-related access barriers, Human trafficking or exploitation",
+   "clue": "Offer a professional interpreter and ask privately about eligibility, document control and freedom to leave.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural/remote",
+   "ddx": "Financial hardship affecting care, Chronic disease destabilisation due to access barriers",
+   "clue": "Ask about travel costs, medicine supply and connectivity; explore local outreach and patient travel assistance.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What is the most urgent barrier to getting healthcare today?",
+    "answers": [
+     {
+      "answer": "Food has run out or meals are being skipped",
+      "pointsTo": "Food insecurity",
+      "why": "Immediate food access and nutrition may need same-day support."
+     },
+     {
+      "answer": "No safe place to stay tonight",
+      "pointsTo": "Housing insecurity or homelessness",
+      "why": "Accommodation and immediate safety need prioritisation."
+     },
+     {
+      "answer": "Cannot afford medicines, appointments or transport",
+      "pointsTo": "Financial hardship affecting care",
+      "why": "The treatment plan may need an affordable alternative."
+     }
+    ]
+   },
+   {
+    "q": "Has anyone prevented you from accessing money, transport or healthcare, or made you feel unsafe?",
+    "answers": [
+     {
+      "answer": "Yes, a partner or family member",
+      "pointsTo": "Domestic and family violence",
+      "why": "Coercive control requires a private danger assessment and safe contact plan."
+     },
+     {
+      "answer": "A carer is withholding essential care",
+      "pointsTo": "Neglect or abuse of an older person or dependent adult",
+      "why": "Assess immediate safety, dependence and safeguarding obligations."
+     }
+    ]
+   },
+   {
+    "q": "Have access problems affected a health condition or its treatment?",
+    "answers": [
+     {
+      "answer": "Missed insulin, meals or glucose checks",
+      "pointsTo": "Chronic disease destabilisation due to access barriers",
+      "why": "Irregular food and medicine access can cause hypoglycaemia or hyperglycaemia."
+     },
+     {
+      "answer": "A wound is worsening because dressings or washing facilities are unavailable",
+      "pointsTo": "Poor wound healing or infection from inadequate living conditions",
+      "why": "Examination is needed to identify infection and arrange accessible wound care."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Priorities",
+    "q": "What would you most like help with today, and when did this begin affecting your healthcare?",
+    "why": "Establishes the patient's priorities and the course of the access problem."
+   },
+   {
+    "area": "Accommodation",
+    "q": "Where are you sleeping tonight, and is that place safe and available over the next few days?",
+    "why": "Identifies immediate homelessness or unsafe accommodation."
+   },
+   {
+    "area": "Living conditions",
+    "q": "Do you have reliable water, electricity, heating or cooling, a fridge and somewhere to keep medicines?",
+    "why": "Identifies environmental exposure and unsafe medicine or food storage."
+   },
+   {
+    "area": "Food",
+    "q": "In the past 12 months, have you worried food would run out or found that it did not last before you had money for more?",
+    "why": "Screens for food insecurity without assuming its cause."
+   },
+   {
+    "area": "Immediate nutrition",
+    "q": "What have you been able to eat and drink recently, and has anyone in the household skipped meals or diluted infant formula?",
+    "why": "Identifies immediate food needs, dehydration and risks to infants."
+   },
+   {
+    "area": "Medicines",
+    "q": "Which medicines have you missed, run out of or been unable to store, and when was the last dose?",
+    "why": "Identifies treatment interruption and storage failure requiring an individual plan."
+   },
+   {
+    "area": "Health effects",
+    "q": "Have you had faintness, confusion, weight loss, worsening breathlessness, high or low glucose, or a wound that is getting worse?",
+    "why": "Finds potentially urgent consequences of disrupted care or poor living conditions."
+   },
+   {
+    "area": "Costs",
+    "q": "Which costs are hardest: consultations, prescriptions, tests, dental care, equipment, transport or phone data?",
+    "why": "Allows specific alternatives and cost support to be explored."
+   },
+   {
+    "area": "Access and communication",
+    "q": "What has made appointments difficult, such as transport, work, caring duties, disability, language, lack of a phone or internet, or previous experiences of care?",
+    "why": "Identifies practical and digital barriers and communication needs."
+   },
+   {
+    "area": "Safety",
+    "q": "When we can speak privately: is anyone hurting, threatening or controlling you, your money, documents, transport or healthcare?",
+    "why": "Identifies violence or coercive control without putting the patient on the spot in front of others."
+   },
+   {
+    "area": "Mental health",
+    "q": "How has this affected your sleep, mood and ability to cope? Have you had thoughts of harming yourself or felt unable to stay safe?",
+    "why": "Assesses distress and immediate suicide risk."
+   },
+   {
+    "area": "Dependants and support",
+    "q": "Are children, older people or others who depend on you affected, and who or what services can safely help?",
+    "why": "Identifies dependent-person needs and existing supports."
+   },
+   {
+    "area": "Exploitation",
+    "q": "Is anyone controlling your work, pay, documents or movements, or making it unsafe to leave?",
+    "why": "Identifies possible trafficking or exploitation."
+   },
+   {
+    "area": "Follow-up",
+    "q": "What contact method and time are safe, and would you like an interpreter or someone you trust involved?",
+    "why": "Makes follow-up accessible while protecting privacy."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Two-item Hunger Vital Sign",
+    "why": "Assess food insecurity when food access is uncertain.",
+    "positive": "Either statement is often or sometimes true.",
+    "changes": "Explore severity and arrange food support; a positive screen does not itself diagnose malnutrition."
+   },
+   {
+    "test": "Capillary glucose",
+    "why": "Check an unwell person or someone with diabetes and missed meals or treatment.",
+    "positive": "Low glucose supports hypoglycaemia; markedly elevated glucose raises concern for hyperglycaemic crisis.",
+    "changes": "Treat hypoglycaemia immediately; assess ketones and arrange urgent escalation when indicated."
+   },
+   {
+    "test": "FBC and ferritin",
+    "why": "Assess suspected anaemia or iron deficiency when symptoms, examination or dietary history justify testing.",
+    "positive": "Low haemoglobin with low ferritin supports iron deficiency anaemia.",
+    "changes": "Treat deficiency and investigate its cause, including blood loss when appropriate."
+   },
+   {
+    "test": "Electrolytes, creatinine and eGFR",
+    "why": "Assess suspected dehydration, kidney injury or electrolyte disturbance.",
+    "positive": "Raised creatinine or electrolyte abnormalities support renal impairment or physiological disturbance.",
+    "changes": "Severity guides fluid management, medicine review and need for hospital assessment."
+   },
+   {
+    "test": "Pregnancy test",
+    "why": "Offer when pregnancy is possible and the result would change care.",
+    "positive": "Positive urine or serum hCG supports pregnancy.",
+    "changes": "Arrange antenatal care and review nutrition, medicine safety and accommodation needs."
+   },
+   {
+    "test": "Wound assessment and culture when clinically indicated",
+    "why": "Assess a worsening wound for infection; swab when the result will guide treatment.",
+    "positive": "Spreading erythema and warmth suggest cellulitis; a culture may identify a causative organism.",
+    "changes": "Guides wound care, antimicrobial choice and urgency of escalation."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Food insecurity",
+    "features": "Food runs out, meals are skipped or dietary choices are constrained by money.",
+    "discriminator": "The barrier is insufficient reliable access to food, not necessarily a diagnosed nutritional deficiency.",
+    "tests": "Two-item Hunger Vital Sign.",
+    "expected": "Either item often or sometimes true.",
+    "management": "With consent, connect to food relief and a social worker; tailor food options to cooking facilities and dietary needs. No medicine routinely required.",
+    "disposition": "Arrange food support today if no food is available; GP review within days if intake is compromised."
+   },
+   {
+    "tier": "common",
+    "condition": "Housing insecurity or homelessness",
+    "features": "Rough sleeping, couch-surfing, temporary accommodation or imminent eviction.",
+    "discriminator": "Ask where the person can safely sleep tonight and whether accommodation can continue.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "The person's account identifies absent, unsafe or unstable accommodation.",
+    "management": "With consent, contact housing or homelessness outreach and help plan access to water, medicines and safe storage. No medicine treats housing insecurity.",
+    "disposition": "Same-day housing referral if no safe place tonight; GP review within days using an agreed contact method."
+   },
+   {
+    "tier": "common",
+    "condition": "Financial hardship affecting care",
+    "features": "Prescriptions, consultations, transport or tests are delayed because of cost.",
+    "discriminator": "Ask which specific charge or digital access barrier prevents the next step in care.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "The patient identifies a specific unaffordable or inaccessible service.",
+    "management": "Check bulk-billing, concession and PBS Safety Net options; discuss costs before referral and offer financial counselling. No medicine treats financial hardship.",
+    "disposition": "GP review within 1–2 weeks, sooner if essential treatment is unavailable."
+   },
+   {
+    "tier": "common",
+    "condition": "Mental health distress",
+    "features": "Low mood, anxiety, poor sleep or impaired coping in the context of insecurity.",
+    "discriminator": "Assess duration, functional impairment and suicidal thoughts rather than assuming distress is a depressive disorder.",
+    "tests": "Clinical assessment; PHQ-9 or GAD-7 may help characterise symptoms.",
+    "expected": "Persistent symptoms and functional impairment may support a depressive or anxiety disorder; a score alone is not diagnostic.",
+    "management": "Address immediate practical needs, offer psychological support and consider condition-specific treatment after assessment; medicines are not routinely required for situational distress.",
+    "disposition": "GP review within 1 week if significant distress; same-day mental health assessment for acute risk and 000 for imminent danger."
+   },
+   {
+    "tier": "common",
+    "condition": "Chronic disease destabilisation due to access barriers",
+    "features": "Missed treatment or monitoring with worsening known disease, such as diabetes or asthma.",
+    "discriminator": "Link the specific change in disease control to missed doses, irregular meals, inaccessible devices or failed medicine storage.",
+    "tests": "Disease-specific assessment; capillary glucose and ketones when indicated in diabetes.",
+    "expected": "Abnormal glucose or ketones may identify acute diabetic deterioration.",
+    "management": "Restore access to essential treatment and supplies; review insulin individually when meals are irregular and do not stop insulin in type 1 diabetes without urgent clinical advice.",
+    "disposition": "Same-day review for significant deterioration; ED for severe hypoglycaemia, suspected ketoacidosis or severe breathing difficulty."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Malnutrition or micronutrient deficiency",
+    "features": "Unintentional weight loss, muscle wasting, low intake, pallor or glossitis.",
+    "discriminator": "Reduced intake plus objective weight or muscle loss suggests malnutrition; pallor and low ferritin support iron deficiency.",
+    "tests": "Weight and nutrition assessment; FBC, ferritin, B12 and folate when indicated.",
+    "expected": "Weight loss or muscle loss; low ferritin with or without low haemoglobin may identify iron deficiency.",
+    "management": "Arrange food support and dietitian assessment; for confirmed iron deficiency consider ferrous fumarate 200 mg orally daily and investigate the cause. Assess refeeding risk before rapid nutritional rehabilitation.",
+    "disposition": "GP review within 1 week if stable; same-day hospital assessment for severe malnutrition, confusion or high refeeding risk."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Poor wound healing or infection from inadequate living conditions",
+    "features": "A persistent wound with inadequate access to clean water, dressings or footwear; infection may cause spreading redness, warmth or pus.",
+    "discriminator": "Examine wound depth, surrounding skin, perfusion and infection rather than attributing delayed healing to hygiene alone.",
+    "tests": "Wound examination; culture when clinically indicated.",
+    "expected": "Spreading erythema or purulence suggests infection; culture may identify a pathogen.",
+    "management": "Clean and dress the wound, arrange accessible dressing supplies and community nursing, and prescribe an appropriate antimicrobial if infection is diagnosed.",
+    "disposition": "Review within 24–48 hours for infected wounds; ED for rapidly spreading infection, systemic illness or severe pain."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Heat illness or cold exposure",
+    "features": "Prolonged heat or cold exposure with exhaustion, dizziness, altered temperature or confusion.",
+    "discriminator": "Environmental exposure with impaired thermoregulation distinguishes this from uncomplicated discomfort.",
+    "tests": "Core temperature when available, vital signs and glucose; electrolytes and renal function if significantly unwell.",
+    "expected": "Abnormal temperature or physiological instability; renal or electrolyte abnormalities may accompany significant illness.",
+    "management": "Move to a safe temperature-controlled setting; cool or rewarm appropriately and offer oral fluids only if alert and able to swallow. No routine medicine required.",
+    "disposition": "Call 000 for confusion, collapse or suspected heat stroke or severe hypothermia; review mild cases the same day."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Alcohol or other substance-related harm",
+    "features": "Intoxication, withdrawal, overdose or difficulty accessing usual treatment in the setting of insecurity.",
+    "discriminator": "Ask about substance, quantity, last use, prior withdrawal complications and concurrent sedatives.",
+    "tests": "Clinical assessment and vital signs; capillary glucose if altered consciousness.",
+    "expected": "A substance-specific intoxication or withdrawal syndrome; glucose may reveal a treatable contributing abnormality.",
+    "management": "Offer non-judgemental harm reduction and alcohol and other drug support; manage withdrawal according to severity and local protocol.",
+    "disposition": "Call 000 for reduced consciousness, respiratory depression or seizure; same-day assessment for significant withdrawal risk."
+   },
+   {
+    "tier": "rare",
+    "condition": "Severe social isolation with self-neglect",
+    "features": "Markedly reduced ability to obtain food, maintain shelter or attend to essential health needs while living in isolation.",
+    "discriminator": "Explore the person's wishes, capacity and functional ability; do not infer incapacity from an untidy home or poverty.",
+    "tests": "Clinical assessment of function, cognition and capacity for the relevant decision.",
+    "expected": "Assessment may identify impaired function or decision-making capacity affecting essential self-care.",
+    "management": "With consent, involve social work and community supports; address reversible health problems. No medicine routinely treats self-neglect.",
+    "disposition": "Same-day assessment if unable to meet immediate needs; otherwise GP review within days and arrange community follow-up."
+   },
+   {
+    "tier": "rare",
+    "condition": "Human trafficking or exploitation",
+    "features": "A person may have restricted movement, withheld pay or documents, threats, or another person insisting on speaking for them.",
+    "discriminator": "Private, non-judgemental questions about freedom to leave and control of work, money and documents.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "The person's account may disclose coercion or exploitation.",
+    "management": "Offer a professional interpreter and confidential specialist support; do not confront the suspected exploiter. No medicine routinely treats exploitation.",
+    "disposition": "Same-day safety assessment and specialist referral with consent; call 000 for immediate danger."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Domestic and family violence",
+    "features": "Threats, injury, strangulation, sexual assault or control of money, medicines and movement.",
+    "discriminator": "Ask privately about immediate danger and strangulation, even if there are no visible neck injuries.",
+    "tests": "Clinical assessment of injuries and immediate safety; pregnancy and STI testing when relevant and consented.",
+    "expected": "Disclosure or injury findings may support violence; a normal examination does not exclude strangulation.",
+    "management": "Document the person's words, agree on a safe contact method and offer specialist family violence support; treat injuries and offer time-sensitive sexual assault care when relevant.",
+    "disposition": "ED urgently after suspected strangulation or significant injury; call 000 for immediate danger. Arrange follow-up within 24–72 hours if safe."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Neglect or abuse of an older person or dependent adult",
+    "features": "Unexplained injuries, essential care or medicines withheld, or money controlled by a carer.",
+    "discriminator": "Speak with the person privately and establish what care they want, their dependence and any immediate danger.",
+    "tests": "Clinical assessment of injuries, function and decision-specific capacity.",
+    "expected": "The person's account or examination may identify harm or unmet essential needs.",
+    "management": "Address immediate medical needs, plan safely with the person and seek safeguarding advice; follow applicable state or territory reporting requirements.",
+    "disposition": "Same-day safeguarding assessment if unsafe; ED or 000 for serious injury or imminent danger."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Environmental exposure: mould-related hypersensitivity or asthma exacerbation",
+    "features": "Wheeze, cough or breathlessness associated with a damp or mould-affected dwelling.",
+    "discriminator": "Symptoms may worsen in the affected building and improve away from it; exposure alone does not establish hypersensitivity pneumonitis.",
+    "tests": "Clinical respiratory assessment; spirometry with bronchodilator testing when stable and appropriate.",
+    "expected": "Variable airflow obstruction supports asthma; further specialist assessment is needed if hypersensitivity pneumonitis is suspected.",
+    "management": "Treat an asthma exacerbation according to severity and arrange housing remediation or safer accommodation; investigate persistent or atypical respiratory symptoms.",
+    "disposition": "Same-day assessment for worsening breathlessness; ED for severe breathlessness or hypoxia; respiratory referral if hypersensitivity pneumonitis is suspected."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Refugee or asylum-related access barriers",
+    "features": "Delayed care may reflect uncertain eligibility, unfamiliar services, language barriers or interrupted records.",
+    "discriminator": "Ask about the actual barrier and Medicare eligibility without assuming visa status or health risks.",
+    "tests": "No routine test establishes an access barrier; offer clinically indicated assessment and screening.",
+    "expected": "The person's account identifies the barrier; relevant screening may identify unmet health needs.",
+    "management": "Offer a professional interpreter and connect with refugee health or community services; clarify affordable care options. No medicine treats an access barrier.",
+    "disposition": "Arrange refugee health or appropriate community service review; GP follow-up within 1–2 weeks or sooner for urgent health needs."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "ferrous fumarate",
+    "dose": "200 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Individualise according to haemoglobin and iron-store recovery.",
+    "adverse": "Nausea, constipation and dark stools.",
+    "contraindications": "Iron overload; assess before use in haemoglobinopathies.",
+    "monitoring": "FBC, ferritin, tolerance and investigation of the cause of deficiency.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "folic acid",
+    "dose": "0.5 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "From at least one month before conception until the end of the first trimester for usual-risk pregnancy planning.",
+    "adverse": "Generally well tolerated.",
+    "contraindications": "Assess possible vitamin B12 deficiency when clinically indicated; folic acid alone can mask its haematological features.",
+    "monitoring": "Review pregnancy plans, diet and need for a higher-risk regimen.",
+    "source": "RACGP Guidelines for preventive activities in general practice"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for unconsciousness, seizure, severe confusion, suspected overdose, severe breathing difficulty or imminent danger.",
+    "Call 000 for imminent suicide risk or an immediately unsafe violence situation.",
+    "Attend ED urgently after suspected strangulation, even without visible injury.",
+    "Urgent hospital assessment is needed for suspected ketoacidosis, severe hypoglycaemia, shock or severe dehydration."
+   ],
+   "amber": [
+    "Seek same-day assessment for worsening wound infection, significant withdrawal risk, inability to obtain essential medicines or no safe food or shelter.",
+    "Seek prompt assessment for deteriorating intake, weight loss, worsening chronic disease or an unsafe dependent person.",
+    "Agree on a safe way to contact the practice if circumstances change."
+   ],
+   "green": [
+    "Use the agreed food, housing, pharmacy and transport supports.",
+    "Keep the planned GP review and tell the practice if cost, privacy or transport makes attendance difficult.",
+    "Store and use medicines according to the agreed plan; ask for help before supplies run out."
+   ]
+  },
+  "pearls": [
+   "Ask permission, prioritise the patient's immediate needs and avoid labelling access-driven missed treatment as non-adherence.",
+   "A positive food insecurity screen is not itself a diagnosis of malnutrition.",
+   "Check affordability, storage, transport and safe contact before finalising a treatment plan.",
+   "Suspected Wernicke encephalopathy requires urgent hospital treatment with parenteral thiamine under local protocol; do not rely on routine oral supplementation.",
+   "Use professional interpreters and offer culturally safe services; document and share information only with appropriate consent and legal authority."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Infant",
+    "ddx": "Food insecurity, Housing insecurity or homelessness",
+    "clue": "Ask about feeding, formula preparation and safe water; poor feeding or lethargy requires urgent assessment."
+   },
+   {
+    "variant": "Child",
+    "ddx": "Food insecurity, Malnutrition or micronutrient deficiency",
+    "clue": "Assess growth, food access and child safety; arrange support without assuming neglect."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Food insecurity, Malnutrition or micronutrient deficiency, Domestic and family violence",
+    "clue": "Check antenatal access, nutrition and private safety; urgent obstetric assessment for bleeding or reduced fetal movements."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Malnutrition or micronutrient deficiency, Neglect or abuse of an older person or dependent adult, Severe social isolation with self-neglect",
+    "clue": "Assess weight change, function, access to food and medicines, and speak privately about safety."
+   },
+   {
+    "variant": "Migrant or refugee",
+    "ddx": "Refugee or asylum-related access barriers, Human trafficking or exploitation",
+    "clue": "Offer a professional interpreter and ask privately about eligibility, document control and freedom to leave."
+   },
+   {
+    "variant": "Rural/remote",
+    "ddx": "Financial hardship affecting care, Chronic disease destabilisation due to access barriers",
+    "clue": "Ask about travel costs, medicine supply and connectivity; explore local outreach and patient travel assistance."
+   }
+  ]
  }
 }

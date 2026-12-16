@@ -467,6 +467,22 @@
   {
    "group": "Aboriginal and Torres Strait Islander patients and people facing access barriers",
    "advice": "Offer culturally safe, trauma-informed care, interpreter or Aboriginal health worker support if desired, and practical assistance with transport and follow-up."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Myocardial infarction is rare but can occur, including with congenital coronary abnormalities. Unexplained poor feeding, sweating, breathlessness or lethargy warrants urgent assessment, with paediatric specialist advice."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "If symptoms recur or persist, call 000 and arrange urgent transfer or retrieval; do not delay assessment while awaiting transport. Discuss reperfusion and transfer with the receiving cardiac service using local protocols."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Avoid attributing symptoms to a disability without cardiac assessment. Use accessible communication and involve a chosen support person, while seeking the patient's consent wherever possible."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Provide respectful, confidential care and ask about relevant medicines, including gender-affirming hormones, without assumptions. Do not attribute symptoms to hormones or anxiety without cardiac assessment."
   }
  ],
  "patientEducation": [
@@ -760,6 +776,406 @@
  ],
  "review": "AI-drafted, unreviewed",
  "aiDrafted": [
-  "*"
- ]
+  "*",
+  "specialPopulations"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Adult woman",
+   "ddx": "Acute coronary syndrome, Spontaneous coronary artery dissection",
+   "clue": "Breathlessness, nausea, fatigue or jaw discomfort may accompany ischaemia; consider SCAD without assuming symptoms are anxiety.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Spontaneous coronary artery dissection, Pulmonary embolism",
+   "clue": "Urgent cardiac assessment remains necessary; involve cardiology and obstetrics when relevant.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Acute coronary syndrome",
+   "clue": "Unexplained breathlessness, weakness or fatigue may occur without prominent chest pain; obtain an immediate ECG and arrange emergency assessment if ACS is suspected.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Are the symptoms present now or have they recurred?",
+    "answers": [
+     {
+      "answer": "Current or recurrent concerning symptoms",
+      "pointsTo": "Possible acute coronary syndrome",
+      "why": "Call 000 and arrange an immediate ECG without delaying transfer."
+     },
+     {
+      "answer": "Now well after a confirmed myocardial infarction",
+      "pointsTo": "Post-MI care and review of the earlier consultation",
+      "why": "Reconcile treatment and obtain records with consent."
+     }
+    ]
+   },
+   {
+    "q": "Was the discomfort brought on by exertion and relieved by rest?",
+    "answers": [
+     {
+      "answer": "Yes, consistently",
+      "pointsTo": "Stable angina due to obstructive coronary artery disease",
+      "why": "A reproducible exertional pattern suggests myocardial ischaemia; new or worsening symptoms need urgent assessment."
+     }
+    ]
+   },
+   {
+    "q": "Did severe pain reach maximum intensity suddenly, particularly in the back?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Aortic dissection",
+      "why": "Emergency transfer is required; communicate the concern before antithrombotic treatment."
+     }
+    ]
+   },
+   {
+    "q": "Was there sudden breathlessness, pleuritic pain, haemoptysis or unilateral leg swelling?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Pulmonary embolism",
+      "why": "These features warrant emergency assessment, especially with a provoking risk factor."
+     }
+    ]
+   },
+   {
+    "q": "Did the discomfort occur with exertion or sweating despite feeling like indigestion?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Acute coronary syndrome presenting as epigastric discomfort",
+      "why": "Ischaemia can be mistaken for reflux; response to antacids does not exclude it."
+     }
+    ]
+   },
+   {
+    "q": "What explanation and support would help you now?",
+    "answers": [
+     {
+      "answer": "I want to understand the earlier consultation",
+      "pointsTo": "Open disclosure and factual review",
+      "why": "Acknowledge the concern, seek consent for records and agree on a named contact and update date."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Immediate 12-lead ECG, repeated with symptoms or clinical change",
+    "why": "Identify ischaemia or an arrhythmia without delaying ambulance transfer.",
+    "positive": "New contiguous ST elevation, dynamic ST depression or T-wave inversion may indicate acute ischaemia.",
+    "changes": "Triggers urgent reperfusion-capable care or further emergency assessment. A normal initial ECG does not exclude ACS."
+   },
+   {
+    "test": "Serial high-sensitivity cardiac troponin in ED",
+    "why": "Assess for acute myocardial injury using the local assay-specific pathway and symptom timing.",
+    "positive": "A rise or fall with a value above the assay-specific 99th percentile indicates acute myocardial injury; MI also requires evidence of ischaemia.",
+    "changes": "Guides admission and further investigation. A single early normal result does not exclude evolving MI."
+   },
+   {
+    "test": "FBC, creatinine, electrolytes and glucose",
+    "why": "Identify anaemia, renal impairment or metabolic abnormalities affecting assessment and treatment.",
+    "positive": "Low haemoglobin suggests anaemia; elevated creatinine or potassium affects medicine safety.",
+    "changes": "Guides investigation and treatment selection; these results do not exclude ACS."
+   },
+   {
+    "test": "Echocardiography",
+    "why": "Assess ventricular function and complications when clinically indicated.",
+    "positive": "A new regional wall-motion abnormality can support ischaemic injury.",
+    "changes": "Helps direct cardiology treatment and assess heart failure or mechanical complications."
+   },
+   {
+    "test": "Targeted emergency imaging",
+    "why": "Investigate a suspected alternative emergency after clinical assessment.",
+    "positive": "CT pulmonary angiography may show a pulmonary arterial filling defect; CT aortography may show an intimal flap.",
+    "changes": "Directs condition-specific emergency treatment. Do not delay transfer for imaging."
+   },
+   {
+    "test": "Earlier consultation and hospital records",
+    "why": "Establish the documented timeline, findings and treatment with the patient's consent.",
+    "positive": "ECG, troponin, angiography or discharge records may confirm the diagnosis and its timing.",
+    "changes": "Supports medication reconciliation, follow-up and a factual systems-based review."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Acute coronary syndrome",
+    "features": "Prolonged or recurrent chest pressure, arm or jaw discomfort, breathlessness, sweating or nausea.",
+    "discriminator": "Symptoms at rest or a worsening pattern raise concern for unstable angina or MI.",
+    "tests": "Immediate and serial ECG; ED serial high-sensitivity troponin.",
+    "expected": "Dynamic ischaemic ECG changes and/or a troponin rise or fall above the assay threshold; unstable angina may have no troponin rise.",
+    "management": "Call 000; give aspirin 300 mg chewed once if appropriate and dissection is not suspected. Monitor and hand over to paramedics.",
+    "disposition": "Immediate ambulance transfer to ED; reperfusion and further antithrombotic treatment are hospital-directed."
+   },
+   {
+    "tier": "common",
+    "condition": "Stable angina due to obstructive coronary artery disease",
+    "features": "Predictable chest, jaw or arm discomfort during exertion that resolves with rest.",
+    "discriminator": "A consistent exertional threshold and resolution within minutes favour stable angina.",
+    "tests": "ECG and cardiology-directed functional testing or coronary CT angiography.",
+    "expected": "Stress-induced ischaemic changes or obstructive coronary disease; resting ECG may be normal.",
+    "management": "Arrange cardiovascular risk management and cardiology-guided antianginal treatment.",
+    "disposition": "Prompt GP and cardiology assessment if genuinely stable; new, prolonged, rest or worsening symptoms require 000 and ED assessment."
+   },
+   {
+    "tier": "common",
+    "condition": "Gastro-oesophageal reflux disease",
+    "features": "Retrosternal burning or regurgitation, often after meals or when lying down.",
+    "discriminator": "Acid regurgitation and a reproducible postural or meal relationship support reflux but do not exclude ACS.",
+    "tests": "Clinical diagnosis – no routine investigations required when typical and without alarm features.",
+    "expected": "Typical reflux history; investigations are directed by alarm features or persistent symptoms.",
+    "management": "After cardiac causes are assessed, discuss meal and positional triggers and consider acid suppression.",
+    "disposition": "GP review if persistent; urgent assessment for dysphagia, bleeding or weight loss. Suspected ACS requires ambulance transfer."
+   },
+   {
+    "tier": "common",
+    "condition": "Musculoskeletal chest pain",
+    "features": "Localised chest wall pain associated with movement or focal palpation.",
+    "discriminator": "Pain reproduced at the affected chest wall site supports a musculoskeletal cause but does not exclude ACS.",
+    "tests": "Clinical diagnosis – no routine investigations required once serious causes have been assessed.",
+    "expected": "Focal reproducible tenderness or pain with movement.",
+    "management": "After excluding urgent causes, modify aggravating activity and consider simple analgesia.",
+    "disposition": "GP review if not improving or if symptoms change; concerning recurrent symptoms require 000."
+   },
+   {
+    "tier": "common",
+    "condition": "Respiratory infection or pneumonia",
+    "features": "Fever, cough, sputum, pleuritic pain or focal chest signs.",
+    "discriminator": "Fever with focal crackles and a new cough supports pneumonia.",
+    "tests": "Chest X-ray when pneumonia is suspected.",
+    "expected": "New focal pulmonary infiltrate or consolidation.",
+    "management": "Assess severity and oxygenation; prescribe antibiotics according to local guidance when bacterial pneumonia is likely.",
+    "disposition": "ED for hypoxaemia, significant respiratory distress or instability; otherwise GP review according to severity and response."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pulmonary embolism",
+    "features": "Sudden breathlessness, pleuritic pain, haemoptysis or unilateral leg swelling.",
+    "discriminator": "Recent immobilisation, surgery or pregnancy increases concern when symptoms are compatible.",
+    "tests": "ED clinical probability assessment and pathway-directed D-dimer or CT pulmonary angiography.",
+    "expected": "Pulmonary arterial filling defect on CT pulmonary angiography.",
+    "management": "Call 000 for suspected acute PE; emergency clinicians assess suitability for anticoagulation or reperfusion.",
+    "disposition": "Immediate ED assessment, especially with hypoxaemia, syncope or instability."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Pericarditis",
+    "features": "Sharp chest pain that worsens on inspiration or lying flat and improves sitting forward.",
+    "discriminator": "Positional pleuritic pain and a pericardial friction rub suggest pericarditis.",
+    "tests": "ECG, troponin and echocardiography when indicated.",
+    "expected": "Diffuse ST elevation or PR depression on ECG; an effusion may be seen on echocardiography.",
+    "management": "Arrange urgent assessment to exclude ACS and complications; anti-inflammatory treatment is guided by the diagnosis and contraindications.",
+    "disposition": "Same-day ED assessment for new concerning chest pain; urgent cardiology review for effusion or haemodynamic compromise."
+   },
+   {
+    "tier": "rare",
+    "condition": "Spontaneous coronary artery dissection",
+    "features": "Acute ischaemic chest discomfort, sometimes during pregnancy or postpartum.",
+    "discriminator": "ACS in a younger woman or around pregnancy can be due to SCAD even without traditional risk factors.",
+    "tests": "ECG and serial troponin; coronary angiography in hospital.",
+    "expected": "Ischaemic ECG changes or troponin rise; angiography may show a coronary dissection.",
+    "management": "Treat as suspected ACS and call 000; coronary intervention and antithrombotic decisions are specialist-directed.",
+    "disposition": "Immediate ambulance transfer; urgent cardiology and, when relevant, obstetric involvement."
+   },
+   {
+    "tier": "rare",
+    "condition": "Takotsubo syndrome",
+    "features": "Acute chest pain or breathlessness, sometimes after substantial emotional or physical stress.",
+    "discriminator": "Transient characteristic ventricular dysfunction with no culprit coronary obstruction supports the diagnosis after ACS evaluation.",
+    "tests": "ECG, serial troponin, echocardiography and coronary assessment.",
+    "expected": "Transient regional ventricular dysfunction, often apical ballooning, with myocardial injury on troponin testing.",
+    "management": "Initial emergency ACS assessment; cardiology directs supportive treatment and monitors for complications.",
+    "disposition": "Immediate ED assessment and cardiology admission when suspected."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Aortic dissection",
+    "features": "Abrupt severe chest or back pain, syncope, pulse deficit or neurological symptoms.",
+    "discriminator": "Pain maximal at onset with a new pulse or neurological deficit is particularly concerning.",
+    "tests": "Emergency CT aortography when appropriate.",
+    "expected": "An intimal flap separating aortic lumens.",
+    "management": "Call 000; communicate suspected dissection before antithrombotics. Emergency specialists direct blood pressure control and definitive repair.",
+    "disposition": "Immediate ambulance transfer to ED with urgent vascular or cardiothoracic consultation."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Tension pneumothorax",
+    "features": "Severe breathlessness, unilateral reduced breath sounds and haemodynamic compromise.",
+    "discriminator": "Rapid deterioration with unilateral reduced air entry suggests tension pneumothorax.",
+    "tests": "Clinical diagnosis – no routine investigations required before emergency decompression.",
+    "expected": "Unilateral reduced breath sounds with respiratory or circulatory compromise; imaging must not delay treatment.",
+    "management": "Call 000; urgent decompression by a trained clinician followed by definitive drainage.",
+    "disposition": "Immediate emergency treatment and ambulance transfer."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Acute coronary syndrome presenting as epigastric discomfort",
+    "features": "New epigastric burning or indigestion-like discomfort, with or without nausea, sweating or breathlessness.",
+    "discriminator": "New, exertional, prolonged or recurrent symptoms are concerning even without central chest pain.",
+    "tests": "Immediate and serial ECG; ED serial high-sensitivity troponin.",
+    "expected": "Ischaemic ECG changes or a troponin rise or fall may be present; initial results can be normal.",
+    "management": "Call 000; give aspirin 300 mg chewed once if appropriate and dissection is not suspected. Do not wait for antacids to work.",
+    "disposition": "Immediate ambulance transfer for ED assessment."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "Aspirin",
+    "dose": "300 mg chewed once for suspected ACS if appropriate",
+    "route": "Oral",
+    "frequency": "Once",
+    "duration": "Initial emergency dose",
+    "adverse": "Bleeding, dyspepsia or hypersensitivity.",
+    "contraindications": "Serious hypersensitivity or active major bleeding; communicate suspected aortic dissection before antithrombotic treatment.",
+    "monitoring": "Observe for bleeding and hypersensitivity; hand over dose and time to paramedics.",
+    "source": "Australian clinical guideline for diagnosing and managing acute coronary syndromes 2025; Therapeutic Guidelines: Cardiovascular."
+   },
+   {
+    "drug": "Glyceryl trinitrate",
+    "dose": "400 micrograms",
+    "route": "Sublingual",
+    "frequency": "May repeat at 5-minute intervals if blood pressure permits, according to local protocol",
+    "duration": "While awaiting emergency care",
+    "adverse": "Headache, flushing and hypotension.",
+    "contraindications": "Hypotension, suspected right ventricular infarction, severe aortic stenosis or recent phosphodiesterase-5 inhibitor use.",
+    "monitoring": "Blood pressure, pulse and symptoms before and after each dose.",
+    "source": "Therapeutic Guidelines: Cardiovascular; Australian Medicines Handbook."
+   },
+   {
+    "drug": "Atorvastatin",
+    "dose": "40–80 mg",
+    "route": "Oral",
+    "frequency": "Daily",
+    "duration": "Long-term after ACS if tolerated, according to the treating team's plan",
+    "adverse": "Myalgia, raised liver enzymes and rare rhabdomyolysis.",
+    "contraindications": "Active liver disease or serious hypersensitivity; seek specialist advice in pregnancy or breastfeeding.",
+    "monitoring": "Lipid response, liver enzymes and muscle symptoms; creatine kinase if clinically indicated.",
+    "source": "Australian clinical guideline for diagnosing and managing acute coronary syndromes 2025; Australian Medicines Handbook."
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for current or recurrent concerning chest, arm, jaw, back or epigastric discomfort, unexplained breathlessness, sweating, nausea or collapse; do not drive.",
+    "Call 000 for severe bleeding, fainting, stroke symptoms or severe breathlessness."
+   ],
+   "amber": [
+    "Seek review within 24 hours for new mild breathlessness, increased swelling, medicine intolerance or uncertainty about antiplatelet doses; escalate immediately if severe or suggestive of recurrent ACS.",
+    "Do not independently stop antiplatelets after recent stenting; seek urgent treating-team advice about missed doses or bleeding."
+   ],
+   "green": [
+    "If well after discharge, arrange GP review within one week or sooner as directed, and confirm cardiology and rehabilitation appointments.",
+    "Agree on a named contact and an update date for the review of the earlier consultation."
+   ]
+  },
+  "pearls": [
+   "Treat current symptoms first; a disclosure discussion must not delay emergency care.",
+   "A normal initial ECG or early troponin does not exclude evolving MI or unstable angina.",
+   "Acknowledge the patient's experience, explain known facts and uncertainties, and avoid premature conclusions about the earlier consultation.",
+   "Obtain records with consent and follow local open-disclosure and incident-review procedures."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Adult woman",
+    "ddx": "Acute coronary syndrome, Spontaneous coronary artery dissection",
+    "clue": "Breathlessness, nausea, fatigue or jaw discomfort may accompany ischaemia; consider SCAD without assuming symptoms are anxiety."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Spontaneous coronary artery dissection, Pulmonary embolism",
+    "clue": "Urgent cardiac assessment remains necessary; involve cardiology and obstetrics when relevant."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Acute coronary syndrome",
+    "clue": "Unexplained breathlessness, weakness or fatigue may occur without prominent chest pain; obtain an immediate ECG and arrange emergency assessment if ACS is suspected."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Immediate safety",
+    "q": "Are you having chest, jaw, arm, back or upper abdominal discomfort, breathlessness, sweating or nausea now?",
+    "why": "Current concerning symptoms may require immediate ambulance transfer."
+   },
+   {
+    "area": "Onset and course",
+    "q": "When did the first symptoms start, and did they come on suddenly or build gradually?",
+    "why": "Establishes acuity and the diagnostic timeline."
+   },
+   {
+    "area": "Duration and recurrence",
+    "q": "How long did each episode last, and has it recurred, worsened, occurred at rest or woken you?",
+    "why": "Prolonged, recurrent or rest symptoms raise concern for ACS."
+   },
+   {
+    "area": "Site and radiation",
+    "q": "Where did the sensation start, and did it spread to either arm, shoulder, jaw, neck or back?",
+    "why": "Identifies possible ischaemic symptom distribution."
+   },
+   {
+    "area": "Character and severity",
+    "q": "Was it pressure, tightness, burning, sharp pain or another sensation, and how severe was it?",
+    "why": "Characterises the episode without relying on a classic description."
+   },
+   {
+    "area": "Triggers and relief",
+    "q": "Was it related to exertion, stress, meals, breathing, position or movement, and what happened with rest?",
+    "why": "Helps distinguish ischaemic, pleuritic, reflux and chest wall patterns."
+   },
+   {
+    "area": "Associated symptoms",
+    "q": "Did you have breathlessness, sweating, nausea, vomiting, unusual fatigue or palpitations?",
+    "why": "These can accompany ACS even without prominent chest pain."
+   },
+   {
+    "area": "Emergency red flags",
+    "q": "Was there fainting, severe sudden back pain, new weakness, haemoptysis or severe breathlessness?",
+    "why": "Identifies possible shock, dissection, pulmonary embolism or another emergency."
+   },
+   {
+    "area": "Heart failure symptoms",
+    "q": "Have you needed extra pillows, woken breathless or noticed new leg swelling since the event?",
+    "why": "May indicate post-MI heart failure."
+   },
+   {
+    "area": "Earlier consultation",
+    "q": "What did you report at the earlier visit, what were you told, and were any tests or follow-up arranged?",
+    "why": "Captures the patient's account for a factual review."
+   },
+   {
+    "area": "Diagnosis and treatment timeline",
+    "q": "When and where was the heart attack diagnosed, and what treatment or procedure did you receive?",
+    "why": "Guides records retrieval and post-MI care."
+   },
+   {
+    "area": "Medicines and bleeding",
+    "q": "What medicines are you taking, when were your last antiplatelet doses, and have you missed doses or noticed bleeding?",
+    "why": "Identifies treatment interruption and adverse effects after ACS or stenting."
+   },
+   {
+    "area": "Relevant exposures",
+    "q": "With your permission, have you recently used a phosphodiesterase-5 inhibitor, cocaine or another stimulant, or is pregnancy possible?",
+    "why": "May change nitrate safety or the emergency differential."
+   },
+   {
+    "area": "Risk and function",
+    "q": "Have you had coronary disease, diabetes, kidney disease or a family history of premature heart disease, and how have symptoms affected activity?",
+    "why": "Informs cardiac risk and recovery assessment."
+   },
+   {
+    "area": "Patient perspective and support",
+    "q": "What concerns you most about what happened, what explanation would help, and would you like a support person involved?",
+    "why": "Supports open disclosure and a patient-centred follow-up plan."
+   }
+  ]
+ }
 }

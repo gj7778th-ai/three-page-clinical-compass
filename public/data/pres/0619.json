@@ -289,6 +289,42 @@
   {
    "group": "Post-Surgical",
    "advice": "Major surgery in the last 4 weeks is a contraindication to long-haul travel without specialist clearance."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Travel-associated clots are rare in infants; assess individual risks such as a central venous catheter or previous thrombosis. Routine compression stockings or anticoagulants are not recommended solely for a flight."
+  },
+  {
+   "group": "Children",
+   "advice": "Flight-related clot risk is generally low, but a history of thrombosis, recent surgery, cancer or a central venous catheter warrants individual assessment. Routine medication or compression stockings are not needed for most children."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Ask confidentially about previous clots, pregnancy and oestrogen-containing contraception when assessing risk. Involve the adolescent in decisions and assess their capacity to consent."
+  },
+  {
+   "group": "Older adults",
+   "advice": "Assess mobility, previous clots, recent illness and other risk factors rather than age alone. If compression stockings are appropriate, ensure correct sizing and check for conditions such as significant peripheral arterial disease."
+  },
+  {
+   "group": "Aboriginal and Torres Strait Islander peoples",
+   "advice": "Offer culturally safe, shared planning and involve an Aboriginal health worker if the patient wishes. Discuss the whole journey, including connecting travel and access to prevention supplies, without assuming risk based on ancestry."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Offer a qualified interpreter rather than relying on family to explain clot risk, prevention options and warning signs. Provide translated written information where available."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Include long road transfers and connecting flights when discussing periods of immobility, and plan early access to assessment and any recommended stockings or medicines. Explain how to seek urgent help for new leg swelling or pain, chest pain or breathlessness during travel."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about usual mobility, assistance needs and what movements are safe and practical during the flight. Plan accessible seating and transfers with the patient and airline, and assess whether stockings can be fitted and used safely."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Use inclusive language and ask privately about relevant medicines, including oestrogen, without making assumptions about gender or anatomy. Assess clot risk individually and do not recommend stopping gender-affirming hormones without a discussion of risks, benefits and alternatives."
   }
  ],
  "patientEducation": [
@@ -369,9 +405,14 @@
    {
     "sign": "Unilateral calf swelling >3cm",
     "suggests": "Acute DVT (Post-travel)",
-    "sn": "Sn 35-50%",
-    "sp": "Sp 75-80%",
-    "lr": "LR+ 2.1"
+    "legacyAccuracy": {
+     "sn": "Sn 35-50%",
+     "sp": "Sp 75-80%",
+     "lr": "LR+ 2.1"
+    },
+    "lr": "LR+ 1.8; LR− 0.57",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/16027455/",
+    "context": "Deep vein thrombosis, difference in calf diameter (Goodacre, 2005)"
    },
    {
     "sign": "Tachycardia and clear lungs",
@@ -517,6 +558,345 @@
    "topic": "Intravenous Drug Use",
    "ask": "Have you ever injected drugs? I ask because previous vein damage can increase the risk of developing new clots.",
    "why": "History of IVDU is a significant risk factor for chronic venous insufficiency and recurrent VTE."
+  }
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "template": {
+  "template": "A",
+  "historyQuestions": [
+   {
+    "area": "Journey",
+    "q": "How long is each flight and connecting journey, and when are you travelling?",
+    "why": "Risk relates to the duration of immobility and the time available to plan."
+   },
+   {
+    "area": "Mobility",
+    "q": "Can you walk during the journey and move your ankles while seated? Will you need assistance?",
+    "why": "Identifies prolonged immobility and practical prevention needs."
+   },
+   {
+    "area": "Previous VTE",
+    "q": "Have you had a DVT or pulmonary embolism? When, what caused it, and are you still taking anticoagulation?",
+    "why": "Previous VTE and current treatment affect the prevention plan."
+   },
+   {
+    "area": "Family history",
+    "q": "Have close relatives had blood clots, particularly at a young age or without an obvious trigger?",
+    "why": "A strong family history may influence individual risk assessment."
+   },
+   {
+    "area": "Thrombophilia",
+    "q": "Have you been diagnosed with a clotting disorder, and do you know which one?",
+    "why": "Different thrombophilias carry different risks."
+   },
+   {
+    "area": "Recent events",
+    "q": "Have you recently had surgery, a fracture, injury, hospital admission or a period in bed?",
+    "why": "Recent tissue injury and immobility increase VTE risk."
+   },
+   {
+    "area": "Medical conditions",
+    "q": "Do you have active cancer, heart failure or another significant illness, and what treatment are you receiving?",
+    "why": "Active disease and treatment may increase risk or affect prophylaxis."
+   },
+   {
+    "area": "Hormones and pregnancy",
+    "q": "Are you pregnant or recently postpartum, or do you use oestrogen-containing contraception, menopausal or gender-affirming hormones?",
+    "why": "Pregnancy, postpartum status and oestrogen exposure affect risk and treatment choices."
+   },
+   {
+    "area": "Medicines and bleeding",
+    "q": "What medicines do you take, including anticoagulants, antiplatelets and anti-inflammatory medicines? Have you had significant bleeding or heparin-induced thrombocytopenia?",
+    "why": "Identifies bleeding risks and avoids duplicate anticoagulation."
+   },
+   {
+    "area": "Leg symptoms",
+    "q": "Do you currently have new leg swelling or pain? When did it start, is it on one side, and is there redness or a tender cord?",
+    "why": "Distinguishes a prevention consultation from a possible acute leg condition."
+   },
+   {
+    "area": "Chest symptoms",
+    "q": "Have you had new breathlessness, chest pain that worsens on breathing, coughing blood, fainting or near-fainting?",
+    "why": "These may indicate pulmonary embolism and require urgent assessment."
+   },
+   {
+    "area": "Other clues and triggers",
+    "q": "Was there an injury, recent infection, back pain, knee swelling or a new medicine before any leg symptoms?",
+    "why": "Helps identify alternative causes of pain or swelling."
+   },
+   {
+    "area": "Impact and concerns",
+    "q": "What worries you most about clots, and how is that affecting your plans or ability to fly?",
+    "why": "Supports shared decisions and addresses travel-related anxiety."
+   },
+   {
+    "area": "Prevention feasibility",
+    "q": "Have you used compression stockings or injections before, and do you have circulation problems, skin problems or difficulty using them?",
+    "why": "Assesses safety and practicality of prevention options."
+   }
+  ],
+  "questionLinks": [
+   {
+    "q": "Do you have new unilateral leg swelling or pain?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible DVT",
+      "why": "Requires prompt diagnostic assessment rather than routine travel prophylaxis."
+     },
+     {
+      "answer": "No symptoms",
+      "pointsTo": "Pre-travel risk assessment",
+      "why": "Routine D-dimer or ultrasound is not indicated in an asymptomatic traveller."
+     }
+    ]
+   },
+   {
+    "q": "Do you have new breathlessness, pleuritic chest pain, haemoptysis or fainting?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Possible pulmonary embolism",
+      "why": "Requires emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Have you had a previous VTE, recent major surgery or active cancer?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Individualised travel prevention",
+      "why": "Risk and bleeding trade-offs may warrant specialist advice about prophylaxis."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Pre-travel VTE screening",
+    "why": "Routine D-dimer, ultrasound and thrombophilia testing are not indicated in asymptomatic travellers.",
+    "positive": "Not applicable",
+    "changes": "Assess clinical risk and prevention needs instead."
+   },
+   {
+    "test": "D-dimer",
+    "why": "Use in an appropriate clinical probability pathway for symptomatic suspected VTE.",
+    "positive": "Elevated above the applicable assay threshold; it is not specific for VTE.",
+    "changes": "A positive result generally prompts imaging; a negative result can exclude VTE only in an appropriate low-probability pathway."
+   },
+   {
+    "test": "Lower-limb compression duplex ultrasound",
+    "why": "Assess symptomatic suspected DVT and map clinically significant superficial vein thrombosis.",
+    "positive": "A non-compressible thrombosed vein on ultrasound.",
+    "changes": "Site and extent guide anticoagulation and urgency; repeat imaging may be needed if suspicion persists."
+   },
+   {
+    "test": "CT pulmonary angiography or ventilation–perfusion scan",
+    "why": "Investigate suspected pulmonary embolism when indicated by the clinical pathway.",
+    "positive": "Pulmonary arterial filling defect on CT, or a diagnostic perfusion mismatch on ventilation–perfusion scanning.",
+    "changes": "Confirmation guides anticoagulation and disposition; imaging choice depends on the patient and local pathway."
+   },
+   {
+    "test": "Full blood count and renal function",
+    "why": "Assess bleeding risk and suitability of anticoagulation when treatment is being considered.",
+    "positive": "Thrombocytopenia, anaemia or impaired renal function.",
+    "changes": "May change anticoagulant choice, dose or monitoring."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Superficial thrombophlebitis",
+    "features": "Localised tenderness and redness along a superficial vein.",
+    "discriminator": "A palpable tender cord follows the course of the vein.",
+    "tests": "Duplex ultrasound if extent or proximity to the deep venous system is uncertain.",
+    "expected": "Thrombus within a superficial vein; ultrasound defines its extent and proximity to a deep-vein junction.",
+    "management": "Encourage mobility and use symptom relief; consider anticoagulation according to thrombus extent and local guidance.",
+    "disposition": "Prompt GP assessment; urgent vascular or emergency assessment if extensive, near a deep-vein junction or associated with suspected DVT."
+   },
+   {
+    "tier": "common",
+    "condition": "Calf muscle strain",
+    "features": "Focal calf pain after a stretch, sudden movement or exertion.",
+    "discriminator": "Pain is reproduced by loading or stretching the injured muscle.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Focal muscle tenderness and pain with movement.",
+    "management": "Relative rest followed by gradual activity and rehabilitation.",
+    "disposition": "GP review in 1–2 weeks if not improving; earlier if swelling increases or DVT is suspected."
+   },
+   {
+    "tier": "common",
+    "condition": "Cellulitis",
+    "features": "Spreading, warm, tender erythema, sometimes with fever or a skin break.",
+    "discriminator": "Inflamed skin with a possible portal of entry; fever may be absent.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Localised spreading erythema, warmth and tenderness.",
+    "management": "For uncomplicated non-purulent cellulitis, flucloxacillin 500 mg orally four times daily for 5 days if appropriate; manage the entry site.",
+    "disposition": "GP review within 48 hours; ED for systemic illness, rapidly progressive infection or inability to take oral treatment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Ruptured Baker's cyst",
+    "features": "Acute calf pain and swelling following posterior knee discomfort or swelling.",
+    "discriminator": "A history of knee disease or a posterior knee lump supports the diagnosis.",
+    "tests": "Duplex ultrasound when DVT is a concern.",
+    "expected": "Fluid tracking from the popliteal region into the calf; assess for coexisting DVT.",
+    "management": "Rest, elevation and analgesia; address underlying knee disease.",
+    "disposition": "GP review within 1 week; urgent assessment if worsening pain or swelling."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Lymphoedema",
+    "features": "Persistent limb swelling, sometimes after lymph node surgery, radiotherapy or recurrent infection.",
+    "discriminator": "Swelling may involve the foot and toes, with progressive skin thickening.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Persistent swelling in a characteristic lymphatic distribution.",
+    "management": "Skin care, exercise and appropriately fitted compression after assessment.",
+    "disposition": "GP review within 2–4 weeks and referral to a lymphoedema service."
+   },
+   {
+    "tier": "rare",
+    "condition": "Phlegmasia cerulea dolens",
+    "features": "Rapidly progressive severe limb pain and swelling with blue or purple discolouration.",
+    "discriminator": "Massive venous obstruction threatens the limb; palpable pulses do not exclude it.",
+    "tests": "Urgent venous duplex ultrasound, without delaying emergency transfer.",
+    "expected": "Extensive acute venous thrombosis.",
+    "management": "Emergency anticoagulation and urgent vascular assessment for limb-saving intervention.",
+    "disposition": "Call 000 for immediate ED transfer."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Deep vein thrombosis",
+    "features": "New unilateral leg swelling, pain or tenderness, sometimes with warmth.",
+    "discriminator": "Calf asymmetry or swelling of the whole leg raises suspicion but is not diagnostic.",
+    "tests": "Clinical probability assessment, D-dimer when appropriate and compression duplex ultrasound.",
+    "expected": "Non-compressible deep vein containing thrombus; D-dimer may be elevated.",
+    "management": "Anticoagulate confirmed DVT if appropriate; for eligible adults, apixaban 10 mg orally twice daily for 7 days, then 5 mg twice daily, with duration determined individually.",
+    "disposition": "Same-day assessment and imaging pathway; ED if imaging or timely assessment is unavailable, or if PE or limb-threatening features are present."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Pulmonary embolism",
+    "features": "New breathlessness, pleuritic chest pain, haemoptysis or syncope.",
+    "discriminator": "Sudden unexplained cardiorespiratory symptoms, especially with a VTE risk factor.",
+    "tests": "Clinical probability assessment and CT pulmonary angiography or ventilation–perfusion scan as indicated.",
+    "expected": "Pulmonary arterial filling defect or diagnostic ventilation–perfusion mismatch.",
+    "management": "Emergency assessment and anticoagulation when appropriate; unstable patients require urgent resuscitation and specialist treatment.",
+    "disposition": "Call 000 for emergency transfer, particularly with chest pain, breathlessness, syncope or instability."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Dependent oedema, including obesity-associated oedema",
+    "features": "Bilateral ankle swelling after prolonged sitting, improving with leg elevation or walking.",
+    "discriminator": "Dependent, usually symmetric pitting swelling without focal inflammatory changes; obesity may contribute but is not required.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Dependent bilateral swelling that improves with elevation.",
+    "management": "Encourage movement and leg elevation; address contributing factors.",
+    "disposition": "GP review within 1–2 weeks if persistent; prompt assessment for new unilateral or painful swelling."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Lumbar radiculopathy",
+    "features": "Radiating leg pain, sometimes with back pain, tingling or numbness.",
+    "discriminator": "Pain follows a nerve distribution and may change with spinal posture or movement.",
+    "tests": "Clinical diagnosis – no routine investigations required initially.",
+    "expected": "Reproducible radicular symptoms, sometimes with a corresponding sensory or neurological deficit.",
+    "management": "Maintain tolerable activity and arrange exercise-based rehabilitation.",
+    "disposition": "GP review within 1–2 weeks; ED for new bladder or bowel dysfunction, saddle sensory loss or progressive weakness."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Anxiety related to flying",
+    "features": "Fear of flying with episodic palpitations, rapid breathing or a sense of panic.",
+    "discriminator": "Symptoms occur in relation to the feared situation; anxiety does not exclude PE.",
+    "tests": "Clinical diagnosis – no routine investigations required once an appropriate medical assessment is complete.",
+    "expected": "Symptoms and worry linked to flying or anticipation of travel.",
+    "management": "Discuss concerns, offer psychological strategies and consider structured therapy.",
+    "disposition": "GP review within 2–4 weeks; urgent medical assessment for new concerning chest or respiratory symptoms."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Calcium channel blocker-associated oedema",
+    "features": "Gradual bilateral ankle swelling after starting or increasing a calcium channel blocker.",
+    "discriminator": "Temporal relationship to the medicine, often worse later in the day.",
+    "tests": "Clinical diagnosis – no routine investigations required when the presentation is typical.",
+    "expected": "Bilateral dependent ankle oedema associated with medicine exposure.",
+    "management": "Review the causative medicine and consider an alternative with the prescriber; do not stop it abruptly without a plan.",
+    "disposition": "GP review within 1–2 weeks; earlier for new unilateral pain or swelling."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "apixaban",
+    "dose": "10 mg twice daily for 7 days, then 5 mg twice daily",
+    "route": "oral",
+    "frequency": "twice daily",
+    "duration": "Initial treatment is generally at least 3 months; individualise duration",
+    "adverse": "Bleeding, bruising",
+    "contraindications": "Active clinically significant bleeding; assess renal function, pregnancy and interactions before prescribing",
+    "monitoring": "Bleeding, full blood count and renal function; review adherence and interacting medicines",
+    "source": "Australian Medicines Handbook: apixaban; consult current edition"
+   },
+   {
+    "drug": "flucloxacillin",
+    "dose": "500 mg",
+    "route": "oral",
+    "frequency": "four times daily",
+    "duration": "5 days for uncomplicated non-purulent cellulitis, with clinical review",
+    "adverse": "Nausea, diarrhoea, rash; rare liver injury",
+    "contraindications": "Serious penicillin hypersensitivity or previous flucloxacillin-associated liver injury",
+    "monitoring": "Clinical response and signs of allergy",
+    "source": "Therapeutic Guidelines: cellulitis; consult current edition"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for new breathlessness, pleuritic chest pain, coughing blood, fainting or collapse.",
+    "Call 000 for a rapidly swollen, severely painful, blue or purple limb."
+   ],
+   "amber": [
+    "Seek same-day assessment for new unilateral leg pain or swelling, including during or after travel.",
+    "Seek prompt assessment for spreading redness, fever or worsening leg pain.",
+    "If anticoagulated, seek urgent advice for unusual bleeding or a head injury."
+   ],
+   "green": [
+    "For an asymptomatic traveller, plan regular calf movements and walking when safe.",
+    "If stockings are recommended, ensure correct fitting and check for skin injury or numbness.",
+    "Mention recent travel to a clinician if concerning symptoms develop."
+   ]
+  },
+  "pearls": [
+   "Travel-associated VTE risk rises with longer immobility, but individual risk factors matter; a flight under 4 hours does not make VTE impossible.",
+   "Compression and pharmacological prophylaxis are individual decisions, not automatic treatment for every person in a risk category.",
+   "For exceptionally high-risk travellers, seek specialist advice about whether anticoagulant prophylaxis is appropriate and the regimen. Do not automatically repeat enoxaparin after 24 hours.",
+   "Do not routinely use rivaroxaban or aspirin solely for travel VTE prevention; evidence for direct oral anticoagulants in this setting is limited.",
+   "Do not add travel prophylaxis to existing therapeutic anticoagulation without specialist advice.",
+   "Normal distal pulses do not exclude phlegmasia, and absence of fever does not exclude cellulitis.",
+   "The apixaban regimen above is for eligible adults with confirmed VTE, not routine flight prophylaxis."
+  ]
+ },
+ "variantDdx": [
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Deep Vein Thrombosis (DVT), Pulmonary Embolism (PE)",
+   "clue": "Risk is increased during pregnancy and especially in the first 6 weeks postpartum. Assess individual risk before flying; urgent assessment is needed for suggestive symptoms.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman using oestrogen-containing contraception or hormone therapy",
+   "ddx": "Deep Vein Thrombosis (DVT), Pulmonary Embolism (PE)",
+   "clue": "Oestrogen increases clot risk; review medication and other risk factors before travel.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Deep Vein Thrombosis (DVT), Pulmonary Embolism (PE)",
+   "clue": "Risk increases with age and reduced mobility. Assess overall risk; routine clot testing is not indicated without symptoms.",
+   "kind": "age-sex"
   }
  ]
 }

@@ -1,5 +1,5 @@
 /** Schematic ECG rhythm strips (lead II style) – normal vs abnormal patterns for teaching illustrations. */
-type Beat = { p?: number; pr?: number; q?: number; r?: number; s?: number; st?: number; t?: number; qrsW?: number; delta?: boolean };
+type Beat = { p?: number; pr?: number; q?: number; r?: number; s?: number; st?: number; t?: number; qrsW?: number; delta?: boolean; prd?: number };
 
 export const ECG_PATTERNS: Record<string, { label: string; note: string }> = {
   normal: { label: "Normal sinus rhythm", note: "P before every QRS, PR 120–200 ms, narrow QRS, isoelectric ST, upright T" },
@@ -42,11 +42,12 @@ export const ECG_PATTERNS: Record<string, { label: string; note: string }> = {
 const W = 200, H = 50, BASE = 32;
 
 function beatPath(x: number, b: Beat): string {
-  const { p = 4, pr = 14, q = 2, r = 22, s = 6, st = 0, t = 6, qrsW = 6, delta } = b;
+  const { p = 4, pr = 14, q = 2, r = 22, s = 6, st = 0, t = 6, qrsW = 6, delta, prd = 0 } = b;
   let d = `L${x},${BASE}`;
   if (p) d += ` Q${x + 4},${BASE - p * 2} ${x + 8},${BASE}`;
   else d += ` L${x + 8},${BASE}`;
   const qx = x + pr;
+  if (prd) d += ` L${x + 9},${BASE + prd} L${qx - 1},${BASE + prd}`;
   d += ` L${qx},${BASE}`;
   if (delta) d += ` Q${qx + qrsW * 0.6},${BASE - r * 0.3} ${qx + qrsW * 0.8},${BASE - r}`;
   else d += ` L${qx + 1},${BASE + q} L${qx + qrsW / 2},${BASE - r}`;
@@ -61,7 +62,7 @@ function strip(kind: string): string {
   switch (kind) {
     case "stemi": beats([5, 70, 135], { st: 7, t: 5 }); break;
     case "stdep": beats([5, 70, 135], { st: -4, t: -3 }); break;
-    case "pericarditis": beats([5, 70, 135], { st: 3, t: 4, p: 3 }); break;
+    case "pericarditis": beats([5, 70, 135], { st: 2, t: 5, p: 3, prd: 1.5 }); break;
     case "af": {
       const xs = [3, 38, 60, 104, 128, 170];
       d = `M0,${BASE}`;
@@ -94,7 +95,7 @@ function strip(kind: string): string {
     case "hyperk": beats([5, 70, 135], { p: 1, qrsW: 10, t: 12 }); break;
     case "lvh": beats([5, 70, 135], { r: 30, s: 14, st: -2, t: -4 }); break;
     case "wpw": beats([5, 70, 135], { pr: 9, delta: true, qrsW: 10 }); break;
-    case "pe": beats([3, 40, 77, 114, 151], { s: 8, t: -3 }); break;
+    case "pe": beats([3, 40, 77, 114, 151], { s: 11, t: -4 }); break;
     case "tachy": beats([3, 40, 77, 114, 151], {}); break;
     case "mobitz1": beats([3, 52, 108], (i) => ({ pr: 12 + i * 8 })); d += ` M170,${BASE} Q174,${BASE - 8} 178,${BASE}`; break;
     case "mobitz2": beats([3, 55], {}); d += ` M115,${BASE} Q119,${BASE - 8} 123,${BASE}`; beats([150], {}); break;
@@ -125,7 +126,7 @@ export function EcgStrip({ kind, caption = true }: { kind: string; caption?: boo
   const abnormal = kind !== "normal";
   return (
     <figure className="rounded-[1.5mm] border p-[0.6mm]">
-      <svg viewBox={`0 0 ${W} ${H}`} className="ecg-grid block h-auto w-full" preserveAspectRatio="none">
+      <svg role="img" aria-label={`${info.label} — schematic teaching strip, not a calibrated ECG`} viewBox={`0 0 ${W} ${H}`} className="ecg-grid block h-auto w-full" preserveAspectRatio="none">
         <path d={strip(kind)} fill="none" stroke={abnormal ? "var(--sec-red)" : "var(--sec-green)"} strokeWidth="1.2" strokeLinejoin="round" />
       </svg>
       {caption && <figcaption className="leading-tight"><b className={abnormal ? "text-sec-red" : "text-sec-green"}>{info.label}:</b> {info.note}</figcaption>}

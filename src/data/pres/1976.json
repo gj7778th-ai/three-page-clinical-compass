@@ -371,6 +371,22 @@
   {
    "group": "Aboriginal and Torres Strait Islander Men",
    "advice": "Lower overall reported screening participation but higher rates of advanced disease at presentation and higher prostate cancer mortality. Ensure culturally safe shared decision-making, access to bilingual resources, and support through Aboriginal Community Controlled Health Services (ACCHS)."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use an accredited healthcare interpreter when needed to discuss the potential benefits and harms of PSA testing and support informed consent. Ask about previous testing and address any concerns about prostate examination or cancer in a culturally sensitive way."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Discuss access to blood collection, repeat testing and potential MRI or urology referral before ordering a PSA test. Arrange a clear plan for communicating results and coordinating follow-up, including telehealth or travel support where available."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Provide accessible information and allow extra time or decision-making support to discuss PSA testing, without assuming impaired capacity. Obtain the person’s own informed consent wherever possible and plan accessible examination and follow-up arrangements."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Discuss prostate testing based on anatomy and individual risk rather than gender identity, using the person’s preferred language. Trans women and some non-binary people retain a prostate; feminising hormone therapy can lower PSA, making interpretation more complex."
   }
  ],
  "patientEducation": [
@@ -651,5 +667,464 @@
    "ask": "Are you using any testosterone replacement therapy (TRT), anabolic steroids, or gym supplements?",
    "why": "Exogenous testosterone stimulates prostatic cellular activity and can accelerate the growth of androgen-dependent prostatic lesions."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Adult man aged 50–69 with a prostate",
+   "ddx": "Localised adenocarcinoma of the prostate, Benign Prostatic Hyperplasia (BPH)",
+   "clue": "If asymptomatic, discuss the benefits and harms of PSA testing before deciding whether to test.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult aged 70+",
+   "ddx": "Benign Prostatic Hyperplasia (BPH), Localised adenocarcinoma of the prostate",
+   "clue": "Consider health and life expectancy when discussing screening; investigate symptoms regardless of screening eligibility.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "People with a strong family history or inherited prostate cancer predisposition",
+   "ddx": "Localised adenocarcinoma of the prostate, Metastatic prostate cancer",
+   "clue": "Ask which relatives were affected and their ages at diagnosis; consider earlier risk discussion and family cancer clinic referral.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Trans women and non-binary people with a prostate taking feminising hormones",
+   "ddx": "Localised adenocarcinoma of the prostate",
+   "clue": "Hormones may suppress PSA; interpret results with treatment history and seek specialist advice if concerned.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "People with relevant tuberculosis exposure or immunosuppression",
+   "ddx": "Tuberculous or fungal prostatitis",
+   "clue": "Persistent symptoms or failure of usual treatment warrants targeted testing and specialist advice.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What prompted you to ask for a prostate test?",
+    "answers": [
+     {
+      "answer": "I feel well but want a check.",
+      "pointsTo": "Asymptomatic screening request",
+      "why": "Discuss benefits, harms and preferences before ordering PSA."
+     },
+     {
+      "answer": "I have a weak stream or get up frequently at night.",
+      "pointsTo": "Benign Prostatic Hyperplasia (BPH)",
+      "why": "Symptoms require clinical assessment rather than screening alone."
+     }
+    ]
+   },
+   {
+    "q": "Have you had fever, burning urine or perineal pain?",
+    "answers": [
+     {
+      "answer": "Yes, particularly with fever and pelvic pain.",
+      "pointsTo": "Acute bacterial prostatitis",
+      "why": "Urine culture and prompt treatment are needed; defer screening PSA."
+     }
+    ]
+   },
+   {
+    "q": "Have you had blood in your urine or persistent bone pain?",
+    "answers": [
+     {
+      "answer": "Visible blood in urine.",
+      "pointsTo": "Secondary malignancy invading the prostate",
+      "why": "Possible urothelial cancer needs urgent assessment regardless of PSA."
+     },
+     {
+      "answer": "Persistent back pain with new leg weakness or altered bladder control.",
+      "pointsTo": "Metastatic prostate cancer",
+      "why": "Possible spinal cord compression is an emergency."
+     }
+    ]
+   },
+   {
+    "q": "Have you recently ejaculated, cycled, had a urine infection or undergone a urinary procedure?",
+    "answers": [
+     {
+      "answer": "Yes.",
+      "pointsTo": "Physiological or mechanical PSA elevation",
+      "why": "Recent exposures can confound PSA interpretation; infection and retention also require assessment."
+     }
+    ]
+   },
+   {
+    "q": "Are you taking finasteride, dutasteride or gender-affirming hormones?",
+    "answers": [
+     {
+      "answer": "Yes.",
+      "pointsTo": "PSA interpretation",
+      "why": "These treatments can lower PSA and affect interpretation."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Total PSA",
+    "why": "After informed consent, assess prostate cancer risk; it is not cancer-specific.",
+    "positive": "Elevated or rising PSA; a normal result does not exclude cancer.",
+    "changes": "Interpret in context of age, risk, medicines and transient causes. Confirm a mildly elevated screening result before routine referral; do not delay urgent assessment for red flags or a suspicious examination."
+   },
+   {
+    "test": "Repeat total PSA, with free-to-total PSA if appropriate",
+    "why": "Confirm an unexplained elevation and refine risk assessment.",
+    "positive": "Persistent elevation; a low free-to-total ratio increases suspicion but is not diagnostic.",
+    "changes": "Arrange urology assessment for persistent elevation, taking account of the current Australian pathway and individual risk."
+   },
+   {
+    "test": "Urinalysis and midstream urine microscopy, culture and susceptibility",
+    "why": "Investigate urinary symptoms, haematuria or suspected infection.",
+    "positive": "Pyuria and growth of a urinary pathogen; blood may indicate urinary tract pathology.",
+    "changes": "Treat confirmed infection according to susceptibility; investigate unexplained haematuria independently of PSA."
+   },
+   {
+    "test": "Creatinine, eGFR and electrolytes",
+    "why": "Assess renal function in significant obstruction or retention.",
+    "positive": "Raised creatinine or potassium, or reduced eGFR.",
+    "changes": "Urgent assessment if acute kidney injury or significant hyperkalaemia is suspected."
+   },
+   {
+    "test": "Bladder scan or urinary tract ultrasound with post-void residual",
+    "why": "Assess incomplete emptying and complications when indicated.",
+    "positive": "Substantial residual urine or hydronephrosis.",
+    "changes": "Significant retention or upper tract obstruction warrants prompt decompression and urology assessment."
+   },
+   {
+    "test": "Prostate mpMRI and prostate biopsy",
+    "why": "Specialist-directed assessment of suspected prostate cancer.",
+    "positive": "A suspicious MRI lesion and adenocarcinoma on biopsy.",
+    "changes": "Biopsy establishes diagnosis and grade; MRI alone does not exclude all clinically significant cancer."
+   },
+   {
+    "test": "Urgent whole-spine MRI",
+    "why": "Investigate suspected metastatic spinal cord compression.",
+    "positive": "Epidural tumour compressing the cord or cauda equina.",
+    "changes": "Emergency specialist treatment; do not delay ED transfer while arranging outpatient imaging."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Benign Prostatic Hyperplasia (BPH)",
+    "features": "Gradual hesitancy, weak stream, nocturia and incomplete emptying.",
+    "discriminator": "Smooth enlarged prostate and a slowly progressive voiding pattern.",
+    "tests": "Urinalysis; consider post-void residual and renal function if significant obstruction.",
+    "expected": "Urine usually without infection; residual may be increased.",
+    "management": "Discuss fluid timing and symptom burden; consider tamsulosin 400 micrograms orally daily for bothersome LUTS.",
+    "disposition": "GP review in 4–6 weeks; urology referral for refractory symptoms or complications."
+   },
+   {
+    "tier": "common",
+    "condition": "Physiological or mechanical PSA elevation",
+    "features": "Unexpected PSA elevation after ejaculation, vigorous cycling or urinary instrumentation.",
+    "discriminator": "A clear recent exposure with no other concerning findings.",
+    "tests": "Repeat total PSA under standard conditions.",
+    "expected": "PSA falls towards baseline after the transient effect resolves.",
+    "management": "Avoid ejaculation and vigorous cycling for 48 hours before repeat sampling; allow recovery from instrumentation.",
+    "disposition": "GP review with repeat result, generally within 1–3 months; investigate persistent elevation."
+   },
+   {
+    "tier": "common",
+    "condition": "Acute bacterial prostatitis",
+    "features": "Fever, dysuria and acute perineal pain, sometimes with retention.",
+    "discriminator": "Systemic illness with pelvic pain and a tender prostate; avoid vigorous prostate examination.",
+    "tests": "Midstream urine culture and susceptibility.",
+    "expected": "Pyuria and growth of a urinary pathogen.",
+    "management": "Start an appropriate antibiotic promptly and tailor to culture; consider trimethoprim 300 mg orally daily for 14–28 days when suitable and susceptible. Defer screening PSA until infection has resolved.",
+    "disposition": "Review within 24–48 hours; ED immediately for sepsis, inability to void or inability to tolerate oral treatment."
+   },
+   {
+    "tier": "common",
+    "condition": "Urinary tract infection or urethritis",
+    "features": "New dysuria and frequency; urethral discharge or sexual exposure suggests urethritis.",
+    "discriminator": "Abrupt urinary symptoms or discharge rather than a gradual obstructive pattern.",
+    "tests": "Midstream urine culture; first-catch urine chlamydia and gonorrhoea NAAT if urethritis is suspected.",
+    "expected": "A urinary pathogen on culture or an STI detected by NAAT.",
+    "management": "Treat according to the likely site, local Australian guidance and test results; arrange partner management for a diagnosed STI.",
+    "disposition": "GP review within 48 hours if not improving; ED for sepsis or retention."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Acute urinary retention",
+    "features": "Inability to void with painful suprapubic fullness.",
+    "discriminator": "A distended bladder and inability to pass urine.",
+    "tests": "Bladder scan and renal function.",
+    "expected": "A large bladder volume; creatinine may be elevated if obstruction affects renal function.",
+    "management": "Prompt bladder decompression by an appropriately trained clinician; assess renal function and precipitating factors.",
+    "disposition": "Same-day ED or urgent service; urology follow-up after decompression."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Localised adenocarcinoma of the prostate",
+    "features": "Often asymptomatic; may present with persistently elevated PSA or a hard prostate nodule.",
+    "discriminator": "Persistent PSA elevation or focal induration warrants assessment, but neither confirms cancer.",
+    "tests": "Repeat PSA when appropriate; specialist-directed prostate mpMRI and biopsy.",
+    "expected": "Suspicious MRI lesion and adenocarcinoma on biopsy.",
+    "management": "Discuss risk-stratified active surveillance or definitive treatment with urology after diagnosis.",
+    "disposition": "Refer to urology for persistent PSA elevation or suspicious examination; expedite referral for marked concern."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Metastatic prostate cancer",
+    "features": "Persistent deep bone pain, weight loss or neurological symptoms.",
+    "discriminator": "New back pain with leg weakness, saddle sensory change or bladder dysfunction suggests cord compression.",
+    "tests": "PSA and specialist staging imaging; urgent whole-spine MRI if cord compression is suspected.",
+    "expected": "Prostate cancer with metastatic lesions; MRI may show epidural compression.",
+    "management": "Emergency hospital management for suspected cord compression; systemic cancer treatment is specialist-directed.",
+    "disposition": "Call 000 for acute neurological deficits or suspected cord compression; otherwise urgent urology or oncology referral."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Secondary malignancy invading the prostate",
+    "features": "Painless visible haematuria may suggest urothelial cancer; altered bowel habit or rectal bleeding may suggest colorectal cancer.",
+    "discriminator": "Urinary or bowel bleeding should not be attributed to the prostate without investigation.",
+    "tests": "Urology-directed cystoscopy and urinary tract imaging for haematuria; bowel investigation when indicated.",
+    "expected": "A urinary tract or colorectal lesion with malignancy confirmed on biopsy.",
+    "management": "Investigate the suspected primary and arrange specialist cancer care.",
+    "disposition": "Urgent specialist referral for unexplained visible haematuria or suspected cancer; ED for clot retention or heavy bleeding."
+   },
+   {
+    "tier": "rare",
+    "condition": "Small cell or neuroendocrine carcinoma of the prostate",
+    "features": "Rapidly progressive pelvic or metastatic symptoms, sometimes with relatively low PSA.",
+    "discriminator": "Disease burden disproportionate to the PSA level.",
+    "tests": "Specialist imaging and tissue biopsy with immunohistochemistry.",
+    "expected": "Neuroendocrine or small cell carcinoma on pathology.",
+    "management": "Specialist-directed oncology treatment based on histology and stage.",
+    "disposition": "Urgent urology and medical oncology referral."
+   },
+   {
+    "tier": "rare",
+    "condition": "Tuberculous or fungal prostatitis",
+    "features": "Persistent urinary or pelvic symptoms with relevant tuberculosis exposure or immunosuppression.",
+    "discriminator": "Persistent symptoms despite usual treatment, with an exposure or immune-risk clue.",
+    "tests": "Specialist-directed mycobacterial or fungal urine and tissue studies.",
+    "expected": "Mycobacterium tuberculosis or a fungal pathogen identified in an appropriate specimen.",
+    "management": "Pathogen-directed treatment with infectious diseases and urology advice.",
+    "disposition": "Prompt specialist referral; ED if septic or unable to void."
+   },
+   {
+    "tier": "rare",
+    "condition": "Prostatic abscess",
+    "features": "Persistent fever and pelvic pain despite treatment for bacterial prostatitis.",
+    "discriminator": "Failure to improve on appropriate antibiotics, particularly with diabetes or immunosuppression.",
+    "tests": "Prostate imaging and urine or blood cultures.",
+    "expected": "A prostatic fluid collection and potentially a cultured pathogen.",
+    "management": "Hospital antibiotics tailored to cultures and urology assessment for drainage.",
+    "disposition": "Same-day ED assessment."
+   },
+   {
+    "tier": "rare",
+    "condition": "Prostatic infarction",
+    "features": "Occasional acute pelvic symptoms or PSA rise following ischaemic injury or a prostatic procedure.",
+    "discriminator": "Recent prostatic intervention or ischaemic context; findings are not specific.",
+    "tests": "Specialist assessment and imaging or tissue examination when clinically indicated.",
+    "expected": "Ischaemic necrosis on tissue examination if sampled.",
+    "management": "Supportive care and urology-directed assessment; exclude complications.",
+    "disposition": "Urology review; urgent assessment if fever, retention or severe pain."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Chronic pelvic pain syndrome",
+    "features": "Persistent or recurrent perineal, penile or testicular pain, sometimes associated with ejaculation.",
+    "discriminator": "Chronic pelvic pain with negative routine urine cultures and no systemic infection.",
+    "tests": "Urine culture to exclude bacterial infection.",
+    "expected": "No significant bacterial growth.",
+    "management": "Explain the condition; consider pelvic floor physiotherapy and individualised pain management rather than repeated empiric antibiotics.",
+    "disposition": "GP review in 2–4 weeks; urology referral if persistent, atypical or uncertain."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Neurogenic bladder or diabetic cystopathy",
+    "features": "Poor bladder sensation and sometimes painless, substantial retention.",
+    "discriminator": "Long-standing diabetes or neurological disease with incomplete emptying despite little perceived urgency.",
+    "tests": "Post-void residual and renal function.",
+    "expected": "Substantial residual urine; renal impairment may occur.",
+    "management": "Address retention and contributing neurological disease; arrange an individualised bladder-emptying plan.",
+    "disposition": "Prompt urology referral for significant residual or renal impairment; ED for acute retention."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Urethral stricture disease",
+    "features": "Progressive weak or spraying stream after urethral trauma, instrumentation or urethritis.",
+    "discriminator": "Relevant urethral injury history with a relatively normal-sized prostate.",
+    "tests": "Uroflowmetry and specialist cystoscopy or urethrography.",
+    "expected": "Reduced flow and a narrowed urethral segment.",
+    "management": "Urology-directed dilatation, urethrotomy or reconstruction according to anatomy.",
+    "disposition": "Urology referral; ED if unable to void."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "tamsulosin",
+    "dose": "400 micrograms",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Ongoing if effective and tolerated",
+    "adverse": "Dizziness, postural hypotension and altered ejaculation; intraoperative floppy iris syndrome.",
+    "contraindications": "History of orthostatic hypotension or severe hepatic impairment.",
+    "monitoring": "Review symptoms and postural dizziness at 4–6 weeks; notify the cataract surgeon if applicable.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "finasteride",
+    "dose": "5 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Ongoing for appropriate symptomatic prostatic enlargement",
+    "adverse": "Reduced libido, erectile dysfunction and breast tenderness.",
+    "contraindications": "Hypersensitivity; pregnant people should not handle crushed tablets.",
+    "monitoring": "Assess symptoms and PSA; PSA is typically reduced by about half after 6 months, and a confirmed rise from nadir warrants assessment.",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "trimethoprim",
+    "dose": "300 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "14–28 days for acute bacterial prostatitis when appropriate",
+    "adverse": "Rash, nausea and hyperkalaemia.",
+    "contraindications": "Hypersensitivity; assess renal function and interacting medicines.",
+    "monitoring": "Review clinical response and culture susceptibility; monitor creatinine and potassium when indicated.",
+    "source": "Therapeutic Guidelines: Antibiotic"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for new leg weakness, saddle numbness or new bowel or bladder dysfunction with suspected spinal cord compression.",
+    "Go to ED immediately for inability to pass urine, especially with fever or severe pain.",
+    "Call 000 for confusion, collapse or severe illness with fever or rigors.",
+    "Go to ED for heavy visible haematuria, clots or inability to pass urine."
+   ],
+   "amber": [
+    "Arrange urgent assessment for unexplained visible haematuria, persistent deep bone pain, weight loss or a rapidly worsening stream.",
+    "Seek review within 24–48 hours if symptoms of prostatitis or urinary infection are not improving."
+   ],
+   "green": [
+    "Agree who will communicate every PSA result and when repeat testing or referral will occur.",
+    "If screening is declined, support the decision and return earlier if urinary or other concerning symptoms develop."
+   ]
+  },
+  "pearls": [
+   "PSA is prostate-specific, not cancer-specific; a normal PSA does not exclude every prostate cancer.",
+   "Screening is a choice: discuss a possible reduction in prostate cancer death alongside false positives, overdiagnosis, biopsy complications and treatment effects.",
+   "Separate assessment of symptoms from screening. A suspicious examination or red flags should not wait for a routine repeat PSA.",
+   "Finasteride and dutasteride lower PSA; interpret changes from the treatment baseline as well as the measured value.",
+   "The existing sheet contains differing PSA thresholds and intervals. Check the current Australian guideline and local referral pathway before advising a testing schedule; do not extend an interval solely because of a low baseline PSA."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Adult man aged 50–69 with a prostate",
+    "ddx": "Localised adenocarcinoma of the prostate, Benign Prostatic Hyperplasia (BPH)",
+    "clue": "If asymptomatic, discuss the benefits and harms of PSA testing before deciding whether to test."
+   },
+   {
+    "variant": "Older adult aged 70+",
+    "ddx": "Benign Prostatic Hyperplasia (BPH), Localised adenocarcinoma of the prostate",
+    "clue": "Consider health and life expectancy when discussing screening; investigate symptoms regardless of screening eligibility."
+   },
+   {
+    "variant": "People with a strong family history or inherited prostate cancer predisposition",
+    "ddx": "Localised adenocarcinoma of the prostate, Metastatic prostate cancer",
+    "clue": "Ask which relatives were affected and their ages at diagnosis; consider earlier risk discussion and family cancer clinic referral."
+   },
+   {
+    "variant": "Trans women and non-binary people with a prostate taking feminising hormones",
+    "ddx": "Localised adenocarcinoma of the prostate",
+    "clue": "Hormones may suppress PSA; interpret results with treatment history and seek specialist advice if concerned."
+   },
+   {
+    "variant": "People with relevant tuberculosis exposure or immunosuppression",
+    "ddx": "Tuberculous or fungal prostatitis",
+    "clue": "Persistent symptoms or failure of usual treatment warrants targeted testing and specialist advice."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Reason for request",
+    "q": "What prompted you to request a prostate test now, and what are you hoping it will tell you?",
+    "why": "Clarifies concerns and whether this is screening or symptom assessment."
+   },
+   {
+    "area": "Prior testing",
+    "q": "Have you had PSA tests, prostate imaging or a biopsy before, and what were the results and dates?",
+    "why": "A prior result or rising trend changes interpretation."
+   },
+   {
+    "area": "Onset and course",
+    "q": "Have you noticed urinary changes, and did they start suddenly or gradually?",
+    "why": "Distinguishes acute infection or retention from progressive obstruction."
+   },
+   {
+    "area": "Voiding symptoms",
+    "q": "Do you wait to start, strain, have a weak or interrupted stream, dribble or feel incompletely empty?",
+    "why": "Characterises obstruction and possible retention."
+   },
+   {
+    "area": "Storage symptoms",
+    "q": "How often do you pass urine by day and night, and do urgency or leakage occur?",
+    "why": "Assesses storage symptoms and their pattern."
+   },
+   {
+    "area": "Impact",
+    "q": "How much are urinary symptoms affecting sleep, work, travel or daily activities?",
+    "why": "Guides the need for treatment and follow-up."
+   },
+   {
+    "area": "Infection and pain",
+    "q": "Have you had burning urine, fever, rigors, pelvic or perineal pain, or pain with ejaculation?",
+    "why": "Identifies possible infection or prostatitis."
+   },
+   {
+    "area": "Bleeding",
+    "q": "Have you seen blood in your urine or semen, and were there clots?",
+    "why": "Visible haematuria requires assessment independent of PSA."
+   },
+   {
+    "area": "Cancer red flags",
+    "q": "Have you had persistent back, hip or other bone pain, unexplained weight loss or fatigue?",
+    "why": "Identifies possible advanced malignancy."
+   },
+   {
+    "area": "Neurological red flags",
+    "q": "Have you developed leg weakness, numbness around the saddle area, or new difficulty controlling urine or bowel motions?",
+    "why": "Identifies possible spinal cord or cauda equina compression."
+   },
+   {
+    "area": "Family and inherited risk",
+    "q": "Have close relatives had prostate, breast, ovarian or pancreatic cancer, at what ages, and is a familial cancer gene variant known?",
+    "why": "Identifies potentially increased inherited risk and need for genetics advice."
+   },
+   {
+    "area": "PSA confounders",
+    "q": "Have you ejaculated or cycled vigorously in the last 48 hours, or recently had a urine infection, retention, catheter or urinary procedure?",
+    "why": "These can affect the timing or interpretation of PSA."
+   },
+   {
+    "area": "Medicines and hormones",
+    "q": "Do you take finasteride, dutasteride, testosterone, gender-affirming hormones, decongestants or supplements?",
+    "why": "Medicines may alter PSA or worsen urinary symptoms."
+   },
+   {
+    "area": "Sexual and urethral exposures",
+    "q": "Have you had urethral discharge, a possible STI exposure, prior urethritis, pelvic injury or catheterisation?",
+    "why": "Identifies urethritis or stricture as causes of urinary symptoms."
+   },
+   {
+    "area": "Preferences and downstream decisions",
+    "q": "How would you weigh the chance of detecting cancer against false positives, biopsy complications, overdiagnosis and possible effects on erections or continence?",
+    "why": "Supports an informed decision about testing and follow-up."
+   }
+  ]
+ }
 }

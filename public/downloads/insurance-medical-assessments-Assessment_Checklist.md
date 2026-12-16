@@ -1,0 +1,22 @@
+# Insurance assessment checklist
+
+- [ ] Identity and insurance details confirmed
+- [ ] Consent and disclosure authority checked
+- [ ] Policy definitions reviewed
+- [ ] Medical history obtained
+- [ ] Previous records reviewed
+- [ ] Occupational demands established
+- [ ] Relevant examination performed
+- [ ] Investigations reviewed
+- [ ] Functional capacity assessed
+- [ ] Reported and observed findings distinguished
+- [ ] Alternative explanations considered
+- [ ] Treatment and rehabilitation reviewed
+- [ ] Causation addressed where appropriate
+- [ ] Prognosis and uncertainties documented
+- [ ] Specific insurer questions answered
+- [ ] Report checked for accuracy and confidentiality
+- [ ] Fee and billing arrangements confirmed
+- [ ] Report signed and securely transmitted
+- [ ] Copy retained in clinical records
+- [ ] Follow-up arranged where appropriate

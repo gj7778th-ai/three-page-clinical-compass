@@ -353,6 +353,38 @@
   {
    "group": "Aboriginal & Torres Strait Islander",
    "advice": "High premature CAD burden; commence formal cardiovascular risk assessment from age 30 years."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Infants cannot describe chest pain; sweating, breathlessness, pallor or poor feeding may indicate cardiac disease, including congenital heart disease. Urgently assess an unwell infant or one with feeding-related symptoms."
+  },
+  {
+   "group": "Children",
+   "advice": "Chest pain is usually non-cardiac, but pain during exercise, syncope, palpitations or a family history of sudden cardiac death warrants prompt assessment, including an ECG and consideration of paediatric cardiology referral."
+  },
+  {
+   "group": "Adolescents",
+   "advice": "Ask about exertional syncope, stimulant or recreational drug use, and family history of sudden death. Restrict strenuous exercise pending assessment if a cardiac cause is suspected."
+  },
+  {
+   "group": "Pregnancy and breastfeeding",
+   "advice": "Consider pregnancy-associated causes such as pulmonary embolism and spontaneous coronary artery dissection, particularly around delivery and postpartum. Do not delay ECG, troponin testing or urgent assessment because of pregnancy or breastfeeding."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Use a qualified interpreter rather than family members to clarify symptoms, explain urgency and support informed consent. Ask about barriers to follow-up and arrange translated information where available."
+  },
+  {
+   "group": "Rural and remote patients",
+   "advice": "Arrange an ECG and timely transfer when acute coronary syndrome or another emergency is suspected; ongoing pain, syncope or instability requires ambulance transfer. Plan follow-up and cardiac investigations around local access, travel and telehealth availability."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Adapt communication and assessment to the person's needs, including use of communication aids or a support person if wanted. Seek consent directly from the patient wherever possible and allow extra time to identify changes from their usual symptoms or function."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask respectfully about current medicines, including gender-affirming hormones, and assess cardiovascular risk without assumptions based on identity. Discuss pregnancy possibility when relevant to investigations or treatment, using inclusive language and maintaining privacy."
   }
  ],
  "patientEducation": [
@@ -652,5 +684,451 @@
    "ask": "Are you taking regular anti-inflammatory tablets like ibuprofen or diclofenac for aches? They can interfere with blood pressure and heart meds.",
    "why": "NSAIDs cause sodium retention, blunts antihypertensive efficacy, and increases bleeding when combined with aspirin."
   }
- ]
+ ],
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Child",
+   "ddx": "Hypertrophic Cardiomyopathy (HCM), Anomalous Coronary Artery Origin",
+   "clue": "Exertional pain, syncope or family history of sudden death warrants ECG and prompt paediatric cardiac assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adolescent",
+   "ddx": "Hypertrophic Cardiomyopathy (HCM), Anomalous Coronary Artery Origin, Exercise-Induced Bronchospasm (Asthma)",
+   "clue": "Ask about exertional syncope and family sudden death; restrict strenuous exercise pending assessment if a cardiac cause is suspected.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Pregnancy/postpartum",
+   "ddx": "Spontaneous Coronary Artery Dissection (SCAD)",
+   "clue": "Acute chest pain around delivery or postpartum warrants emergency ECG and troponin assessment without delay.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Adult woman",
+   "ddx": "Microvascular Angina (INOCA), Spontaneous Coronary Artery Dissection (SCAD)",
+   "clue": "Persistent ischaemic symptoms despite non-obstructive coronary imaging warrant consideration of INOCA; acute symptoms require ACS assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Stable Angina Pectoris (atherosclerotic CAD), Severe Aortic Stenosis",
+   "clue": "Exertional breathlessness or presyncope may predominate; examine for aortic stenosis and arrange echocardiography when indicated.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "Does discomfort occur at a predictable workload and settle within minutes of rest?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Stable Angina Pectoris (atherosclerotic CAD)",
+      "why": "A reproducible exertional threshold is characteristic of myocardial ischaemia."
+     },
+     {
+      "answer": "It is occurring at rest or at progressively lower workloads",
+      "pointsTo": "Unstable Angina / NSTEMI",
+      "why": "A changing or rest pattern requires emergency assessment."
+     }
+    ]
+   },
+   {
+    "q": "Have you fainted during exercise or noticed a family history of sudden unexplained death?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Hypertrophic Cardiomyopathy (HCM)",
+      "why": "Exertional syncope and a family history suggest a potentially dangerous inherited cardiac disorder."
+     }
+    ]
+   },
+   {
+    "q": "Does tightness come with cough or wheeze, especially just after exercise?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Exercise-Induced Bronchospasm (Asthma)",
+      "why": "Post-exercise respiratory symptoms suggest exercise-induced airway narrowing."
+     }
+    ]
+   },
+   {
+    "q": "Is the discomfort burning, related to meals or lying down, with acid regurgitation?",
+    "answers": [
+     {
+      "answer": "Yes",
+      "pointsTo": "Gastro-oesophageal Reflux Disease (GORD / oesophageal spasm)",
+      "why": "Regurgitation and positional burning support reflux, but do not exclude cardiac disease."
+     }
+    ]
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Onset and course",
+    "q": "When did the pain first start, and is it becoming more frequent, lasting longer or occurring with less activity?",
+    "why": "Identifies new or accelerating symptoms requiring urgent assessment."
+   },
+   {
+    "area": "Trigger",
+    "q": "What activity brings it on, such as walking uphill or in cold air, and how far can you go before it starts?",
+    "why": "Defines the exertional threshold and functional impact."
+   },
+   {
+    "area": "Character and location",
+    "q": "Where is the discomfort, and does it feel like pressure, tightness, burning, stabbing or soreness?",
+    "why": "Helps characterise cardiac, oesophageal and chest-wall patterns."
+   },
+   {
+    "area": "Radiation",
+    "q": "Does it spread to the jaw, neck, back, shoulder or either arm?",
+    "why": "Radiation can support ischaemia or suggest acute aortic disease."
+   },
+   {
+    "area": "Duration and relief",
+    "q": "How long does each episode last, and what happens when you stop, rest or use prescribed glyceryl trinitrate?",
+    "why": "A predictable response to rest supports stable angina; nitrate response alone is not diagnostic."
+   },
+   {
+    "area": "Acute red flags",
+    "q": "Is pain present now, occurring at rest, severe or worsening quickly, or accompanied by sweating, nausea or marked breathlessness?",
+    "why": "Identifies a possible acute coronary syndrome needing ambulance transfer."
+   },
+   {
+    "area": "Syncope and arrhythmia",
+    "q": "Have you fainted or nearly fainted during exercise, or had a racing or irregular heartbeat with the pain?",
+    "why": "Suggests significant structural heart disease or arrhythmia."
+   },
+   {
+    "area": "Heart failure and pulmonary symptoms",
+    "q": "Have you developed worsening exercise breathlessness, difficulty breathing flat, ankle swelling, cough or wheeze?",
+    "why": "Identifies heart failure, pulmonary hypertension or airway disease."
+   },
+   {
+    "area": "Alternative triggers",
+    "q": "Does pain follow meals or lying down, or can you reproduce the same pain with pressing on the chest or moving your neck?",
+    "why": "Helps distinguish reflux, chest-wall pain and cervical referral."
+   },
+   {
+    "area": "Thromboembolism and aortic symptoms",
+    "q": "Was onset sudden and maximal immediately, with back pain, or is there pleuritic pain, coughing blood or a swollen leg?",
+    "why": "Screens for acute aortic disease and pulmonary embolism."
+   },
+   {
+    "area": "Cardiovascular history",
+    "q": "Have you had coronary disease, diabetes, kidney disease, high blood pressure or high cholesterol, or a close relative with premature heart disease or sudden death?",
+    "why": "Changes the likelihood of coronary and inherited cardiac disease."
+   },
+   {
+    "area": "Medicines and exposures",
+    "q": "Do you smoke or use cocaine, methamphetamine, anti-inflammatories or erectile-dysfunction medicines such as sildenafil or tadalafil?",
+    "why": "Identifies coronary risk, vasospasm triggers and dangerous nitrate interactions."
+   },
+   {
+    "area": "Bleeding and anaemia",
+    "q": "Have you noticed unusual fatigue, heavy menstrual bleeding, black stools or other blood loss?",
+    "why": "Suggests anaemia as a contributor to exertional symptoms."
+   },
+   {
+    "area": "Pregnancy and life stage",
+    "q": "Could you be pregnant, or have you recently given birth?",
+    "why": "Changes the likelihood of pregnancy-associated coronary dissection and thromboembolism."
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "12-lead ECG",
+    "why": "Initial assessment of exertional chest pain and possible acute ischaemia.",
+    "positive": "Dynamic ST depression or elevation may indicate acute ischaemia; LVH or pathological Q waves may suggest structural disease or prior infarction.",
+    "changes": "Acute ischaemic changes prompt ambulance transfer; a normal ECG does not exclude coronary disease."
+   },
+   {
+    "test": "Serial high-sensitivity cardiac troponin and ECGs in ED",
+    "why": "Assess suspected acute coronary syndrome using a validated local pathway.",
+    "positive": "A rise or fall in troponin with a value above the assay's 99th percentile indicates acute myocardial injury.",
+    "changes": "Supports urgent inpatient assessment; negative troponins do not by themselves exclude unstable angina."
+   },
+   {
+    "test": "CT coronary angiography",
+    "why": "Evaluate coronary anatomy in suitable patients with stable symptoms and suspected coronary disease.",
+    "positive": "Coronary plaque with significant luminal stenosis supports obstructive CAD.",
+    "changes": "Guides preventive treatment and cardiology review; suitability depends on patient factors and local access."
+   },
+   {
+    "test": "Stress echocardiography",
+    "why": "Assess inducible ischaemia when functional assessment is appropriate.",
+    "positive": "New or worsening regional wall-motion abnormality with stress.",
+    "changes": "Supports cardiology referral and assessment for further coronary investigation."
+   },
+   {
+    "test": "Transthoracic echocardiogram",
+    "why": "Assess a murmur, exertional syncope or suspected structural heart disease.",
+    "positive": "Restricted aortic valve opening with elevated gradients, or unexplained left ventricular hypertrophy.",
+    "changes": "Symptomatic severe aortic stenosis or suspected HCM requires urgent specialist assessment."
+   },
+   {
+    "test": "Full blood examination",
+    "why": "Look for anaemia contributing to exertional symptoms.",
+    "positive": "Low haemoglobin.",
+    "changes": "Investigate the cause and assess urgency according to severity and symptoms."
+   },
+   {
+    "test": "Spirometry with bronchodilator response or exercise challenge",
+    "why": "Objectively assess suspected exercise-induced bronchospasm.",
+    "positive": "Variable expiratory airflow limitation or a significant fall in FEV1 after exercise.",
+    "changes": "Supports asthma treatment and follow-up."
+   },
+   {
+    "test": "Lipids, HbA1c and renal function",
+    "why": "Assess cardiovascular risk, diabetes and suitability for investigations and medicines.",
+    "positive": "Dyslipidaemia, elevated HbA1c or reduced eGFR.",
+    "changes": "Guides risk reduction and investigation planning; does not diagnose the cause of chest pain."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Stable Angina Pectoris (atherosclerotic CAD)",
+    "features": "Central pressure or tightness with a reproducible exertional threshold, sometimes radiating to the jaw or arm.",
+    "discriminator": "Usually settles within minutes of stopping activity.",
+    "tests": "Resting ECG; CT coronary angiography or stress echocardiography when appropriate.",
+    "expected": "ECG may show ischaemic changes or be normal; CT may show obstructive plaque; stress echo may show inducible regional wall-motion abnormality.",
+    "management": "Avoid provoking exertion pending assessment; glyceryl trinitrate 400 micrograms sublingually for episodes if appropriate. For established CAD, consider aspirin 100 mg orally daily and atorvastatin 40 mg orally daily, subject to contraindications.",
+    "disposition": "New suspected angina needs prompt clinical assessment and investigation; review within 1–2 weeks or sooner according to risk. Rest or accelerating pain: call 000."
+   },
+   {
+    "tier": "common",
+    "condition": "Gastro-oesophageal Reflux Disease (GORD / oesophageal spasm)",
+    "features": "Retrosternal burning with acid regurgitation, often after meals or when recumbent.",
+    "discriminator": "Meal and positional association with regurgitation favours reflux.",
+    "tests": "Clinical diagnosis – no routine investigations required for typical uncomplicated reflux.",
+    "expected": "Typical reflux symptoms without alarm features; investigate if alarm features or persistent symptoms.",
+    "management": "Smaller meals and avoid lying down after eating; esomeprazole 20 mg orally daily for 4–8 weeks.",
+    "disposition": "GP review in 4 weeks; urgent assessment for dysphagia, gastrointestinal bleeding or persistent vomiting."
+   },
+   {
+    "tier": "common",
+    "condition": "Musculoskeletal Chest Wall Pain / Costochondritis",
+    "features": "Localised anterior chest pain reproduced at a costochondral junction by palpation or chest movement.",
+    "discriminator": "Pressing the affected area reproduces the patient's familiar pain.",
+    "tests": "Clinical diagnosis – no routine investigations required.",
+    "expected": "Focal reproducible costochondral tenderness.",
+    "management": "Activity modification and heat; paracetamol 1 g orally up to four times daily as needed in a suitable adult.",
+    "disposition": "GP review in 1–2 weeks if not improving; reassess if symptoms change."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Exercise-Induced Bronchospasm (Asthma)",
+    "features": "Exercise-related chest tightness with cough, wheeze or breathlessness, often worse shortly after stopping.",
+    "discriminator": "Respiratory symptoms and cold-air triggers support exercise-induced bronchoconstriction.",
+    "tests": "Spirometry with bronchodilator response; exercise or bronchial challenge if needed.",
+    "expected": "Variable airflow obstruction or a significant post-exercise fall in FEV1.",
+    "management": "Review asthma control and inhaler technique; inhaled salbutamol 100 micrograms per puff, two puffs before exercise when appropriate, alongside an individualised asthma plan.",
+    "disposition": "GP review in 2–4 weeks; ED for severe breathlessness or poor response to reliever."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Severe Aortic Stenosis",
+    "features": "Exertional chest pressure, breathlessness or syncope with an ejection systolic murmur radiating to the carotids and a slow-rising pulse.",
+    "discriminator": "Exertional symptoms with a characteristic murmur suggest symptomatic valve obstruction.",
+    "tests": "Transthoracic echocardiogram.",
+    "expected": "Severely restricted aortic valve opening with haemodynamic evidence of severe stenosis.",
+    "management": "Avoid strenuous exertion and hypotension; arrange specialist assessment for valve intervention.",
+    "disposition": "Urgent cardiology assessment and echocardiography; exertional syncope, ongoing pain or instability requires ED transfer."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hypertrophic Cardiomyopathy (HCM)",
+    "features": "Exertional chest pain, breathlessness or syncope, sometimes with a family history of unexplained sudden death.",
+    "discriminator": "Exertional syncope or sudden death in a close relative is particularly concerning.",
+    "tests": "ECG and transthoracic echocardiogram; cardiac MRI if advised by cardiology.",
+    "expected": "Unexplained left ventricular hypertrophy on imaging; ECG may show LVH or abnormal Q waves.",
+    "management": "Avoid strenuous or competitive exercise pending assessment; specialist-directed symptom and arrhythmia management.",
+    "disposition": "Urgent cardiology referral; call 000 for exertional syncope, sustained palpitations with instability or ongoing pain."
+   },
+   {
+    "tier": "rare",
+    "condition": "Pulmonary Arterial Hypertension",
+    "features": "Progressive exertional breathlessness, fatigue and chest discomfort, sometimes with presyncope.",
+    "discriminator": "Disproportionate progressive dyspnoea with a loud pulmonary component of the second heart sound or right-heart signs.",
+    "tests": "Transthoracic echocardiogram; right-heart catheterisation by a specialist.",
+    "expected": "Echo suggests raised pulmonary pressures and right ventricular strain; catheterisation confirms pulmonary hypertension.",
+    "management": "Avoid strenuous exertion and arrange specialist evaluation; disease-specific therapy follows specialist classification.",
+    "disposition": "Prompt respiratory or pulmonary hypertension specialist referral; ED for syncope, hypoxaemia or right-heart failure."
+   },
+   {
+    "tier": "rare",
+    "condition": "Spontaneous Coronary Artery Dissection (SCAD)",
+    "features": "Acute chest pressure, sometimes following intense physical or emotional stress or occurring postpartum.",
+    "discriminator": "Acute coronary syndrome in a younger person, particularly around pregnancy or postpartum, raises suspicion.",
+    "tests": "Serial ECG and high-sensitivity troponin in ED; coronary angiography as directed by cardiology.",
+    "expected": "Troponin rise or ischaemic ECG changes; angiography may show coronary dissection or intramural haematoma.",
+    "management": "Emergency ACS assessment; coronary imaging and antithrombotic or revascularisation decisions by cardiology.",
+    "disposition": "Call 000 for acute suspected SCAD; hospital cardiology admission."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Unstable Angina / NSTEMI",
+    "features": "New severe, accelerating or prolonged chest pressure, or pain at rest, possibly with sweating, nausea or dyspnoea.",
+    "discriminator": "Pain at rest or at progressively lower workloads suggests an unstable pattern.",
+    "tests": "Immediate ECG and serial ECGs and high-sensitivity troponins in ED.",
+    "expected": "Dynamic ischaemic ECG changes or a troponin rise may occur; unstable angina may have negative troponins.",
+    "management": "Stop activity, assess ABCs and arrange ambulance transfer; give acute treatment according to the local ACS protocol and contraindications.",
+    "disposition": "Call 000; do not drive. A normal initial ECG or troponin does not exclude ACS."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Thoracic Aortic Dissection",
+    "features": "Abrupt severe chest or back pain, potentially with syncope, neurological deficit or pulse asymmetry.",
+    "discriminator": "Pain maximal at onset, especially with a new pulse deficit, is concerning.",
+    "tests": "Emergency CT aortography when clinically appropriate.",
+    "expected": "Intimal flap or true and false aortic lumens.",
+    "management": "Immediate ambulance transfer and emergency specialist management; avoid empiric antithrombotic treatment until the diagnosis is assessed.",
+    "disposition": "Call 000. Equal arm blood pressures or absence of tearing pain do not exclude dissection."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Microvascular Angina (INOCA)",
+    "features": "Exertional or stress-related chest discomfort despite no flow-limiting epicardial coronary stenosis.",
+    "discriminator": "Persistent ischaemic symptoms or objective ischaemia with non-obstructive coronary arteries.",
+    "tests": "Coronary imaging and functional ischaemia testing; specialist coronary function testing when indicated.",
+    "expected": "Non-obstructive coronary arteries with evidence of ischaemia or impaired coronary microvascular function.",
+    "management": "Treat cardiovascular risk factors and consider specialist-guided anti-anginal therapy tailored to the mechanism.",
+    "disposition": "Cardiology referral for persistent symptoms; ED if pain becomes prolonged, occurs at rest or is worsening."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Severe Anaemia",
+    "features": "Exertional chest discomfort with marked fatigue, breathlessness and pallor, sometimes with bleeding.",
+    "discriminator": "Low haemoglobin and a history of blood loss suggest reduced oxygen delivery.",
+    "tests": "Full blood examination; ferritin and further cause-directed testing.",
+    "expected": "Low haemoglobin; low ferritin supports iron deficiency.",
+    "management": "Assess haemodynamic stability and identify and treat the cause of anaemia; urgent hospital treatment if symptomatic or severe.",
+    "disposition": "Same-day assessment for significant exertional chest pain or marked anaemia; ED for ongoing pain, syncope or instability."
+   }
+  ],
+  "medicines": [
+   {
+    "drug": "glyceryl trinitrate",
+    "dose": "400 micrograms",
+    "route": "sublingual",
+    "frequency": "One spray for an anginal episode; may repeat after 5 minutes if needed",
+    "duration": "As needed",
+    "adverse": "Headache, flushing, dizziness and hypotension",
+    "contraindications": "Recent phosphodiesterase-5 inhibitor use, significant hypotension and suspected severe aortic stenosis",
+    "monitoring": "Use while seated; check response and seek emergency help for persistent or worsening pain.",
+    "source": "Australian Medicines Handbook; Heart Foundation angina action advice"
+   },
+   {
+    "drug": "aspirin",
+    "dose": "100 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Long term when indicated for established coronary disease",
+    "adverse": "Gastrointestinal irritation and bleeding",
+    "contraindications": "Active bleeding, aspirin hypersensitivity or aspirin-exacerbated respiratory disease",
+    "monitoring": "Bleeding and tolerability",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines: Cardiovascular"
+   },
+   {
+    "drug": "atorvastatin",
+    "dose": "40 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "Long term when indicated",
+    "adverse": "Myalgia and elevated liver enzymes",
+    "contraindications": "Pregnancy, breastfeeding and active liver disease",
+    "monitoring": "Baseline liver function, lipid response and muscle symptoms",
+    "source": "Australian Medicines Handbook; Therapeutic Guidelines: Cardiovascular"
+   },
+   {
+    "drug": "esomeprazole",
+    "dose": "20 mg",
+    "route": "oral",
+    "frequency": "daily",
+    "duration": "4–8 weeks for uncomplicated reflux",
+    "adverse": "Headache, nausea and diarrhoea",
+    "contraindications": "Hypersensitivity to proton pump inhibitors",
+    "monitoring": "Symptom response and need for ongoing treatment",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "paracetamol",
+    "dose": "1 g; maximum 4 g daily in a suitable adult",
+    "route": "oral",
+    "frequency": "Up to four times daily as needed",
+    "duration": "Short term",
+    "adverse": "Liver injury with overdose",
+    "contraindications": "Hypersensitivity; adjust use in significant liver disease or low body weight",
+    "monitoring": "Total daily intake from all products and pain response",
+    "source": "Australian Medicines Handbook"
+   },
+   {
+    "drug": "salbutamol",
+    "dose": "200 micrograms, two 100-microgram puffs",
+    "route": "inhaled",
+    "frequency": "Before exercise when appropriate",
+    "duration": "As directed in an asthma plan",
+    "adverse": "Tremor and palpitations",
+    "contraindications": "Hypersensitivity",
+    "monitoring": "Inhaler technique, symptom control and reliever use",
+    "source": "Australian Asthma Handbook; Australian Medicines Handbook"
+   }
+  ],
+  "safetyNet": {
+   "red": [
+    "Call 000 for chest pain that is severe, rapidly worsening, occurs at rest, or persists for 10 minutes despite stopping activity and prescribed glyceryl trinitrate.",
+    "Call 000 for exertional fainting, severe breathlessness, collapse or chest pain with marked sweating or haemodynamic instability. Do not drive."
+   ],
+   "amber": [
+    "Arrange prompt assessment for new exertional pain, a falling exercise threshold or recurrent symptoms; accelerating symptoms may require emergency assessment.",
+    "Seek prompt review for persistent symptoms despite treatment or new breathlessness, palpitations or reduced exercise capacity."
+   ],
+   "green": [
+    "Stop and rest when symptoms start; keep a record of triggers, duration and any prescribed glyceryl trinitrate use.",
+    "Avoid strenuous exercise until suspected cardiac pain has been assessed; attend investigation and review appointments."
+   ]
+  },
+  "pearls": [
+   "A normal resting ECG and relief with glyceryl trinitrate do not establish or exclude a cardiac cause.",
+   "Do not use a primary-prevention cardiovascular risk calculator as a diagnostic test for symptomatic coronary disease.",
+   "Aspirin and statin therapy should be individualised: established CAD supports secondary prevention, but suspected chest pain alone does not mandate indefinite aspirin.",
+   "Also retain the sheet's differentials of panic disorder, cervical radiculopathy, coronary vasospasm, anomalous coronary origin, thoracic aneurysm expansion and gallbladder disease when the clinical clues fit.",
+   "Severe symptomatic aortic stenosis and exertional syncope need urgent assessment; a normal ECG cannot rule out HCM."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Child",
+    "ddx": "Hypertrophic Cardiomyopathy (HCM), Anomalous Coronary Artery Origin",
+    "clue": "Exertional pain, syncope or family history of sudden death warrants ECG and prompt paediatric cardiac assessment."
+   },
+   {
+    "variant": "Adolescent",
+    "ddx": "Hypertrophic Cardiomyopathy (HCM), Anomalous Coronary Artery Origin, Exercise-Induced Bronchospasm (Asthma)",
+    "clue": "Ask about exertional syncope and family sudden death; restrict strenuous exercise pending assessment if a cardiac cause is suspected."
+   },
+   {
+    "variant": "Pregnancy/postpartum",
+    "ddx": "Spontaneous Coronary Artery Dissection (SCAD)",
+    "clue": "Acute chest pain around delivery or postpartum warrants emergency ECG and troponin assessment without delay."
+   },
+   {
+    "variant": "Adult woman",
+    "ddx": "Microvascular Angina (INOCA), Spontaneous Coronary Artery Dissection (SCAD)",
+    "clue": "Persistent ischaemic symptoms despite non-obstructive coronary imaging warrant consideration of INOCA; acute symptoms require ACS assessment."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Stable Angina Pectoris (atherosclerotic CAD), Severe Aortic Stenosis",
+    "clue": "Exertional breathlessness or presyncope may predominate; examine for aortic stenosis and arrange echocardiography when indicated."
+   }
+  ]
+ }
 }

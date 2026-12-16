@@ -1,3 +1,6 @@
+import { BackToChapter } from "@/components/BackToChapter";
+import { DiagnosticAccuracy } from "@/components/DiagnosticAccuracy";
+import { PictureBanner } from "@/components/PictureBanner";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { POSTERS } from "@/data/posters";
 import { presentationChapters } from "@/lib/chapters";
@@ -28,7 +31,7 @@ function PosterPage() {
   const { system } = Route.useParams();
   const p = POSTERS[system]!;
   return (
-    <main className="mx-auto max-w-[1500px] px-3 py-4">
+    <main className="mx-auto max-w-[1500px] px-3 py-4"><BackToChapter className="no-print mb-2 inline-block rounded-md bg-navy px-3 py-1.5 text-sm font-bold text-primary-foreground" />
       <Link to="/ref/$slug" params={{ slug: "posters" }} className="text-sm underline">← All system posters</Link>
       <h1 className="my-2 rounded-md bg-primary px-4 py-2 font-display text-2xl font-bold text-primary-foreground">{p.icon} {p.title} – Common History &amp; Examination Findings</h1>
       <div className="grid gap-3 lg:grid-cols-3">
@@ -49,12 +52,12 @@ function PosterPage() {
             </div>
           ))}
         </Box>
-        <Box title="Common Examination Findings & Interpretation" color="red">
+        <Box title="Common Examination Findings & Interpretation" color="teal">
           <table className="grid-t w-full"><thead><tr><th>Finding</th><th>Likely significance</th></tr></thead><tbody>
             {p.findings.map((f) => (
               <tr key={f.f}>
                 <td className="lbl"><div className="flex items-center gap-1">{f.img ? <img src={f.img} alt={f.f} loading="lazy" className="h-9 w-9 rounded object-cover" /> : <span className="text-lg">{f.icon}</span>}{f.f}</div></td>
-                <td>{f.sig}{f.lr && <div className="text-muted-foreground">{f.lr}</div>}</td>
+                <td>{f.sig}{f.lr && <div className="text-muted-foreground"><DiagnosticAccuracy claim={f} /></div>}</td>
               </tr>
             ))}
           </tbody></table>
@@ -65,7 +68,7 @@ function PosterPage() {
           <div className="grid gap-6">
             {p.plates.map((pl) => (
               <a key={pl.src} href={pl.src} target="_blank" rel="noreferrer" className="block rounded border bg-card p-1">
-                <img src={pl.src} alt={pl.caption} loading="lazy" decoding="async" className="h-auto w-full rounded object-contain" />
+                <PictureBanner title={pl.caption ?? ""} /><img src={pl.src} alt={pl.caption} loading="lazy" decoding="async" className="h-auto w-full rounded object-contain" />
                 <span className="mt-1 block text-center text-sm font-semibold">{pl.caption}</span>
               </a>
             ))}
@@ -78,7 +81,7 @@ function PosterPage() {
         <Box title="Key Initial Investigations" color="blue"><ul className="ml-4 list-disc">{p.tests.map((x) => <li key={x}>{x}</li>)}</ul></Box>
         <Box title="⚠ Red Flags – Urgent Assessment / Referral" color="red"><ul className="crosses">{p.redFlags.map((x) => <li key={x}><span>{x}</span></li>)}</ul></Box>
       </div>
-      <p className="mt-2 text-xs text-muted-foreground">Sign pictures are illustrative teaching images. Likelihood ratios from McGee, Evidence-Based Physical Diagnosis, and JAMA Rational Clinical Examination.</p>
+      <p className="mt-2 text-xs text-muted-foreground">Sign pictures are illustrative teaching images. Numerical accuracy is displayed only with a test-specific study reference.</p>
     </main>
   );
 }

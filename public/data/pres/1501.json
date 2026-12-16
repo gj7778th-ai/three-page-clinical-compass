@@ -351,6 +351,22 @@
   {
    "group": "Aboriginal and Torres Strait Islander",
    "advice": "Ask who the patient wants involved, whether they prefer an Aboriginal Health Worker, and what would make the service feel safe; do not assume uniform preferences across peoples or communities."
+  },
+  {
+   "group": "Neonates and infants",
+   "advice": "Ask parents or carers about cultural practices and who they want involved in their infant’s care. Support connection with family and community while following consent and child-safety requirements."
+  },
+  {
+   "group": "Migrants, refugees and people needing interpreters",
+   "advice": "Ask which language the patient prefers for healthcare and offer a qualified interpreter, including an Aboriginal or Torres Strait Islander language interpreter where available. Do not assume family members should interpret or be involved."
+  },
+  {
+   "group": "People with disability",
+   "advice": "Ask about accessible communication, physical access and decision-making support, as well as cultural needs. Involve a support person or family member according to the patient’s wishes and consent."
+  },
+  {
+   "group": "LGBTIQ+ people",
+   "advice": "Ask about the patient’s name, pronouns and who they consider family without assuming their cultural or gender identity. Protect confidentiality, including when involving family or community members."
   }
  ],
  "patientEducation": [
@@ -703,5 +719,399 @@
   "model": "openai/gpt-5.4-mini",
   "pipeline": "atlas-batch",
   "reviewed": false
+ },
+ "aiDrafted": [
+  "specialPopulations",
+  "template"
+ ],
+ "variantDdx": [
+  {
+   "variant": "Pregnancy",
+   "ddx": "Pregnancy care needs",
+   "clue": "Offer early antenatal care and review medicine safety; arrange urgent assessment for concerning symptoms.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Older adult 65+",
+   "ddx": "Dementia, Delirium, Hearing or vision impairment",
+   "clue": "Establish baseline function and timing of change; an acute fluctuating change needs same-day assessment.",
+   "kind": "age-sex"
+  },
+  {
+   "variant": "Rural or remote",
+   "ddx": "Communication or access barrier",
+   "clue": "Ask about distance, transport, local interpreter availability and a workable plan for results and follow-up.",
+   "kind": "age-sex"
+  }
+ ],
+ "template": {
+  "template": "A",
+  "questionLinks": [
+   {
+    "q": "What would respectful care look like for you today?",
+    "answers": [
+     {
+      "answer": "I want more time, a different clinician, or an Aboriginal Health Worker.",
+      "pointsTo": "Patient seeking culturally safe care",
+      "why": "The person identifies what would help them feel safe and heard."
+     }
+    ]
+   },
+   {
+    "q": "What language and communication support would you prefer?",
+    "answers": [
+     {
+      "answer": "I would like a qualified interpreter.",
+      "pointsTo": "Communication or access barrier",
+      "why": "Arrange language support before discussing consent and treatment."
+     },
+     {
+      "answer": "I cannot hear or see what is being explained.",
+      "pointsTo": "Hearing or vision impairment",
+      "why": "Sensory impairment can affect communication independently of language."
+     }
+    ]
+   },
+   {
+    "q": "Has anything happened in healthcare that makes it hard to come back or talk openly?",
+    "answers": [
+     {
+      "answer": "I was treated badly or experienced racism.",
+      "pointsTo": "Previous discrimination, mistrust or shame",
+      "why": "Acknowledging the experience and offering choice may help rebuild trust."
+     }
+    ]
+   },
+   {
+    "q": "What makes appointments or treatment difficult to manage?",
+    "answers": [
+     {
+      "answer": "Transport, cost, caring responsibilities or appointment times.",
+      "pointsTo": "Communication or access barrier",
+      "why": "Practical barriers should not be assumed to be refusal of care."
+     }
+    ]
+   },
+   {
+    "q": "Would you like to talk privately about whether you feel safe at home and in your relationships?",
+    "answers": [
+     {
+      "answer": "Someone is hurting, threatening or controlling me.",
+      "pointsTo": "Family violence or neglect",
+      "why": "A private safety assessment and supported response are needed."
+     }
+    ]
+   },
+   {
+    "q": "When distress feels overwhelming, have you had thoughts of ending your life?",
+    "answers": [
+     {
+      "answer": "Yes, and I have a plan or access to means.",
+      "pointsTo": "Suicide risk",
+      "why": "Immediate safety assessment and urgent escalation are required."
+     }
+    ]
+   }
+  ],
+  "investigationRationale": [
+   {
+    "test": "Patient-led cultural safety and access discussion",
+    "why": "Determine how the consultation can be safe and usable for this person.",
+    "positive": "The person identifies a preference, concern or barrier.",
+    "changes": "Adapt the consultation and, with permission, record preferences and arrange support."
+   },
+   {
+    "test": "Teach-back using a qualified interpreter when needed",
+    "why": "Check whether explanations support informed decision-making.",
+    "positive": "The person cannot explain the proposed plan or its main choices in their own words.",
+    "changes": "Explain differently, address communication needs and recheck understanding before seeking consent."
+   },
+   {
+    "test": "Hearing and vision assessment when indicated",
+    "why": "Investigate reported difficulty hearing or seeing information.",
+    "positive": "Reduced hearing on audiometry or reduced visual acuity on testing.",
+    "changes": "Adapt communication and arrange relevant treatment or referral."
+   },
+   {
+    "test": "Clinical observations and focused examination if acutely unwell",
+    "why": "Identify physiological deterioration rather than attributing distress or disengagement to cultural factors.",
+    "positive": "Abnormal observations or examination findings consistent with acute illness.",
+    "changes": "Escalate according to severity; arrange emergency assessment if sepsis or other serious illness is suspected."
+   },
+   {
+    "test": "Age- and risk-based preventive tests",
+    "why": "Offer agreed preventive and chronic disease care, not a test of cultural safety.",
+    "positive": "An abnormal result relevant to the selected test, such as elevated blood pressure or increased urine albumin-to-creatinine ratio.",
+    "changes": "Discuss the result, arrange confirmation or treatment as indicated, and agree on a contact and follow-up plan."
+   }
+  ],
+  "ddxRows": [
+   {
+    "tier": "common",
+    "condition": "Patient seeking culturally safe care",
+    "features": "Requests respectful care, choice or support; no illness need be present.",
+    "discriminator": "The person describes what cultural safety means for them.",
+    "tests": "Patient-led discussion; no routine investigations required.",
+    "expected": "Individual preferences for communication, privacy, support or clinician are identified.",
+    "management": "Adapt the consultation, seek consent before involving others, and document agreed preferences.",
+    "disposition": "Offer a longer GP follow-up at a mutually agreed time; offer connection with an Aboriginal Community Controlled Health Service."
+   },
+   {
+    "tier": "common",
+    "condition": "Communication or access barrier",
+    "features": "Difficulty understanding discussions or attending because of language, cost, transport, distance or competing responsibilities.",
+    "discriminator": "The person identifies a practical or communication obstacle to the proposed care.",
+    "tests": "Ask about access and use teach-back; no routine investigations required.",
+    "expected": "A specific barrier or gap in understanding is identified.",
+    "management": "Arrange a qualified interpreter, accessible information, transport support or flexible appointments as appropriate; confirm understanding.",
+    "disposition": "Arrange follow-up when the required support is available and confirm a workable contact method."
+   },
+   {
+    "tier": "common",
+    "condition": "Previous discrimination, mistrust or shame",
+    "features": "Reluctance to disclose, attend or undergo examination after a distressing healthcare experience.",
+    "discriminator": "The person links concern or avoidance to a particular experience or fear.",
+    "tests": "Trauma-informed discussion; no routine investigations required.",
+    "expected": "The person identifies an experience or aspect of care they want changed.",
+    "management": "Acknowledge the experience, offer choice and control, and avoid pressing for details the person does not wish to share.",
+    "disposition": "Offer continuity with a preferred clinician and review at a mutually agreed time."
+   },
+   {
+    "tier": "common",
+    "condition": "Chronic disease care needs requiring a coordinated plan",
+    "features": "Known chronic illness, medicines or overdue monitoring needing coordinated review.",
+    "discriminator": "The person identifies an existing condition or treatment that needs follow-up.",
+    "tests": "Condition-specific tests with consent, such as blood pressure and urine albumin-to-creatinine ratio when kidney or cardiovascular assessment is indicated.",
+    "expected": "A relevant abnormality or gap in monitoring may be identified; results depend on the condition.",
+    "management": "Reconcile medicines, agree on priorities and coordinate condition-specific care with chosen services.",
+    "disposition": "Book GP review for results and the care plan; interval depends on the condition and clinical stability."
+   },
+   {
+    "tier": "common",
+    "condition": "Pregnancy care needs",
+    "features": "Pregnancy or a request for antenatal care and support.",
+    "discriminator": "Known or suspected pregnancy changes the care and medicine-safety discussion.",
+    "tests": "Urine or serum pregnancy test if pregnancy is uncertain and testing is agreed.",
+    "expected": "Positive human chorionic gonadotropin result if pregnant.",
+    "management": "Offer culturally safe antenatal care, review medicines and discuss locally available maternity supports.",
+    "disposition": "Arrange early antenatal booking and GP follow-up; urgent maternity or ED assessment for concerning symptoms."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Hearing or vision impairment",
+    "features": "Difficulty hearing speech, following conversation, reading or seeing examination materials.",
+    "discriminator": "Communication improves with accessible formats or hearing assistance.",
+    "tests": "Otoscopy and audiometry for hearing difficulty; visual acuity testing for visual difficulty.",
+    "expected": "Audiometry shows hearing loss or visual acuity is reduced, as applicable.",
+    "management": "Face the person, reduce background noise and provide accessible information; address the identified sensory problem.",
+    "disposition": "Arrange audiology, optometry or relevant specialist referral according to findings; GP review after assessment."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Dementia",
+    "features": "Gradual decline in memory or other cognitive abilities affecting everyday function.",
+    "discriminator": "Progressive functional change over time, supported by the person or a nominated informant.",
+    "tests": "Culturally appropriate cognitive and functional assessment; targeted tests for reversible contributors.",
+    "expected": "Persistent cognitive and functional impairment; contributor tests may identify a treatable abnormality.",
+    "management": "Discuss findings with the person, support decision-making and review medicines and daily safety.",
+    "disposition": "Arrange GP review after assessment and refer to geriatrics or a memory service when indicated."
+   },
+   {
+    "tier": "uncommon",
+    "condition": "Alcohol use disorder",
+    "features": "Loss of control over alcohol use, continued use despite harm, or withdrawal symptoms.",
+    "discriminator": "The person describes a pattern of alcohol use causing impairment or dependence.",
+    "tests": "Clinical assessment of use, harms and withdrawal risk; no single routine test establishes the diagnosis.",
+    "expected": "A pattern consistent with impaired control or dependence is identified.",
+    "management": "Offer non-judgemental brief intervention and a supported treatment plan; assess withdrawal risk before stopping.",
+    "disposition": "Arrange GP or alcohol and other drug service review soon; ED for severe withdrawal, seizures or acute confusion."
+   },
+   {
+    "tier": "rare",
+    "condition": "Severe trauma-related dissociation",
+    "features": "Episodes of detachment, altered awareness or feeling unreal, sometimes associated with trauma reminders.",
+    "discriminator": "The person describes a dissociative episode linked to distress or a reminder.",
+    "tests": "Clinical assessment; no routine investigation confirms dissociation.",
+    "expected": "A history consistent with dissociation after other urgent causes of altered awareness are considered.",
+    "management": "Stop the triggering interaction, ensure immediate safety, offer grounding and let the person control the pace.",
+    "disposition": "Arrange GP review and trauma-informed mental health support; urgent assessment if safety or consciousness is impaired."
+   },
+   {
+    "tier": "rare",
+    "condition": "Medicolegal concern after prior harmful care",
+    "features": "The person raises an unresolved concern about harm, disclosure, records or a complaint.",
+    "discriminator": "The person requests help understanding or responding to a specific prior care event.",
+    "tests": "Review relevant records with permission; no routine clinical investigation is required for the concern itself.",
+    "expected": "The person's account, questions and available records identify the issue requiring response.",
+    "management": "Listen without judgement, explain available complaint and advocacy pathways, and document factually.",
+    "disposition": "Offer follow-up at an agreed time and supported referral to an independent advocate or complaints service if requested."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Acute psychosis or severe mental illness affecting safety",
+    "features": "Delusions, hallucinations, marked disorganisation or severe behavioural change with impaired safety.",
+    "discriminator": "A sustained disturbance of reality testing or behaviour creates immediate concern.",
+    "tests": "Urgent mental state and physical assessment, with targeted tests for medical or substance-related causes.",
+    "expected": "Psychotic symptoms are identified; targeted tests may reveal a contributing cause.",
+    "management": "Use a calm, low-stimulation approach, assess immediate risks and seek urgent specialist advice.",
+    "disposition": "Same-day emergency mental health assessment; call 000 if immediate safety cannot be maintained."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Suicide risk",
+    "features": "Thoughts of suicide, recent self-harm, a plan, access to means or inability to stay safe.",
+    "discriminator": "Direct enquiry identifies suicidal intent, planning or a recent act.",
+    "tests": "Direct clinical assessment of thoughts, plan, means and immediate safety; no laboratory test confirms risk.",
+    "expected": "Disclosure or other evidence of suicidal thoughts, intent, planning or self-harm.",
+    "management": "Stay with the person, reduce access to means where safe and involve chosen supports and crisis services.",
+    "disposition": "Immediate emergency assessment for intent, a recent act or inability to stay safe; call 000 if immediate danger."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Family violence or neglect",
+    "features": "Disclosure of harm, threats, coercive control or unmet essential care needs.",
+    "discriminator": "A private conversation identifies abuse, control or neglect.",
+    "tests": "Private clinical and safeguarding assessment; no routine test establishes violence or neglect.",
+    "expected": "Disclosure or findings raising concern for harm, coercion or neglect.",
+    "management": "Respond without judgement, assess immediate safety, document factually and discuss safe support and contact options; follow applicable safeguarding obligations.",
+    "disposition": "Call 000 for immediate danger; otherwise arrange timely supported referral to a family violence or safeguarding service and GP follow-up."
+   },
+   {
+    "tier": "mustNotMiss",
+    "condition": "Sepsis or serious acute illness",
+    "features": "Acute illness with fever or hypothermia, confusion, hypotension, rapid breathing or other signs of deterioration.",
+    "discriminator": "Abnormal observations and acute systemic illness suggest a time-critical medical problem.",
+    "tests": "Urgent vital signs and focused examination; hospital blood cultures and lactate when sepsis is suspected.",
+    "expected": "Physiological abnormalities; lactate may be elevated and cultures may identify an organism, but normal results do not exclude sepsis.",
+    "management": "Recognise deterioration, arrange urgent transfer and communicate the suspected diagnosis; emergency treatment follows the receiving service's sepsis protocol.",
+    "disposition": "Call 000 for suspected sepsis with deterioration or other immediate danger; urgent ED assessment."
+   },
+   {
+    "tier": "masquerade",
+    "condition": "Delirium",
+    "features": "Acute or fluctuating change in attention and awareness, sometimes presenting as agitation or withdrawal.",
+    "discriminator": "A change from baseline develops over hours to days and fluctuates.",
+    "tests": "Attention and delirium assessment, observations and targeted tests for the cause, including glucose.",
+    "expected": "Acute inattention with a fluctuating course; tests may identify a precipitating abnormality.",
+    "management": "Provide reassurance, address immediate safety and urgently assess and treat the underlying cause.",
+    "disposition": "Same-day emergency assessment; call 000 if severely unwell or safe transport is not possible."
+   }
+  ],
+  "medicines": [],
+  "safetyNet": {
+   "red": [
+    "Call 000 for collapse, severe breathing difficulty, chest pain, stroke symptoms or rapidly worsening acute illness.",
+    "Call 000 for immediate danger from suicide, violence or an inability to maintain safety."
+   ],
+   "amber": [
+    "Seek same-day assessment for new confusion, concerning deterioration, escalating mental distress or withdrawal symptoms.",
+    "Contact the clinic promptly if access problems prevent essential treatment or follow-up."
+   ],
+   "green": [
+    "Arrange an agreed review to check results, the care plan and whether the consultation felt respectful.",
+    "Ask for an interpreter, longer appointment, preferred clinician or chosen support person whenever needed."
+   ]
+  },
+  "pearls": [
+   "Cultural safety is determined by the person's experience; do not assume shared preferences across communities.",
+   "Ask permission before involving family, kin or community members, and agree what information may be shared.",
+   "Use a qualified interpreter when needed; an Aboriginal Health Worker and an interpreter have different roles.",
+   "Silence, missed appointments or limited eye contact are not diagnostic of shame, trauma or non-adherence.",
+   "Offer preventive care and clinically indicated investigations with explanation, consent and a reliable follow-up plan."
+  ],
+  "ageSexVariants": [
+   {
+    "variant": "Pregnancy",
+    "ddx": "Pregnancy care needs",
+    "clue": "Offer early antenatal care and review medicine safety; arrange urgent assessment for concerning symptoms."
+   },
+   {
+    "variant": "Older adult 65+",
+    "ddx": "Dementia, Delirium, Hearing or vision impairment",
+    "clue": "Establish baseline function and timing of change; an acute fluctuating change needs same-day assessment."
+   },
+   {
+    "variant": "Rural or remote",
+    "ddx": "Communication or access barrier",
+    "clue": "Ask about distance, transport, local interpreter availability and a workable plan for results and follow-up."
+   }
+  ],
+  "historyQuestions": [
+   {
+    "area": "Agenda",
+    "q": "What matters most to you today, and what would make this visit useful?",
+    "why": "Sets a person-led agenda."
+   },
+   {
+    "area": "Cultural safety",
+    "q": "What does respectful and culturally safe care look like for you here?",
+    "why": "Identifies the person's own preferences rather than assumptions."
+   },
+   {
+    "area": "Experience",
+    "q": "Have past healthcare experiences, including racism or not being listened to, affected how you feel about care?",
+    "why": "Identifies experiences that may affect trust and engagement."
+   },
+   {
+    "area": "Communication",
+    "q": "Which language would you prefer for health discussions, and would you like a qualified interpreter?",
+    "why": "Supports understanding and informed consent."
+   },
+   {
+    "area": "Sensory access",
+    "q": "Is hearing, seeing or reading information difficult, and what helps?",
+    "why": "Identifies accessible communication needs."
+   },
+   {
+    "area": "Support and consent",
+    "q": "Who would you like with you or involved in decisions, and what may we share with them?",
+    "why": "Respects chosen kinship supports and confidentiality."
+   },
+   {
+    "area": "Clinician preferences",
+    "q": "Would you prefer a particular clinician, clinician gender, Aboriginal Health Worker or longer appointment?",
+    "why": "Allows the service to adjust the consultation."
+   },
+   {
+    "area": "Examination",
+    "q": "Is there anything about questions, examinations or the clinic setting that you would like us to do differently?",
+    "why": "Supports privacy, choice and trauma-informed care."
+   },
+   {
+    "area": "Access",
+    "q": "Do cost, transport, distance, work, caring responsibilities or appointment times make care difficult?",
+    "why": "Identifies practical barriers that can be addressed."
+   },
+   {
+    "area": "Country and community",
+    "q": "Are there family, community, Country or cultural commitments you would like us to consider when planning care?",
+    "why": "Helps make appointments and follow-up workable."
+   },
+   {
+    "area": "Current care",
+    "q": "Are there health concerns, medicines, tests or appointments you would like help coordinating?",
+    "why": "Identifies immediate care and follow-up needs."
+   },
+   {
+    "area": "Healing and medicines",
+    "q": "Are you using any bush medicines, supplements or other treatments you would like us to consider in your plan?",
+    "why": "Supports respectful shared care and medication review."
+   },
+   {
+    "area": "Private safety",
+    "q": "Is it safe to talk privately, and do you feel safe at home and in your relationships?",
+    "why": "Provides an opportunity to disclose violence or coercion safely."
+   },
+   {
+    "area": "Emotional wellbeing",
+    "q": "How have you been coping, and have you had thoughts of harming yourself or ending your life?",
+    "why": "Identifies distress and potential immediate safety needs."
+   },
+   {
+    "area": "Follow-up and feedback",
+    "q": "How should we contact you about results, and is there anything we should change next time?",
+    "why": "Creates a safe contact plan and checks the person's experience."
+   }
+  ]
  }
 }
