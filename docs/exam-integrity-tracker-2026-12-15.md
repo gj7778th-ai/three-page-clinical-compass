@@ -174,5 +174,13 @@ Clinical references are recorded in the case overlays. Reviewed source material 
 - [x] Review PESCI-011 through PESCI-020. Align respiratory and emergency management with case findings, add specific marking points and link guidance.
 - [x] Include the new cases in the structural audit. Questions and identifiers remain aligned with the case indexes.
 - [x] Show clinical references and pending physician review in the CBD/PESCI results. Make station reference links clickable and improve focus when changing tasks.
-- [ ] Confirm the latest inventory, audit, tests and build.
+- [x] Inventory, audit, tests and build passed in [run 118](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49703621988).
 - [ ] Continue clinical review of remaining cases and verify drug doses and interactions individually. All revised recommendations require independent physician review.
+
+## Batch 15 continuation
+
+- [x] Expand postgraduate OSCE-S004, S005, S016, S019 and S025: severe asthma in pregnancy, infant sepsis, childhood dehydration, testicular torsion and exertional heat stroke.
+- [x] Add case findings, staged tasks, specific marking, critical errors and linked clinical guidance. Preserve original IDs and exam tags.
+- [x] Add structural checks for these five expansions.
+- [ ] Confirm inventory, audit, tests and build for this batch.
+- [ ] Obtain independent physician review of recommendations and local protocols. Continue the remaining scenarios and verify the clinical level of the 150 licensing cases.
