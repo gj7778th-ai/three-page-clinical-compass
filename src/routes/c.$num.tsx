@@ -1,3 +1,4 @@
+import { ConditionPhoto } from "@/components/ConditionPhoto";
 import { BackToChapter } from "@/components/BackToChapter";
 import { DiagnosticAccuracy } from "@/components/DiagnosticAccuracy";
 import { splitDdx } from "@/lib/ddxTiers";
@@ -117,6 +118,8 @@ function ConditionPage({ base }: { base: ConditionSheet }) {
           </button>
         ))}
       </div>
+
+      {tab !== "Questions" && <ConditionPhoto key={c.n} n={c.n} title={c.title} />}
 
       {/* ---------- SHORT NOTES ---------- */}
       <div className={tab === "Short Notes" ? "" : "hidden print:block"}>
