@@ -25,6 +25,13 @@ def pic(image_id):
     r = PICS.get(image_id) or {}
     return {"src": r["src"], "caption": r["caption"], "credit": r["credit"]} if r.get("src") else None
 
+# Development-time repairs (scripts/repair-college-items.mjs): overlays keyed by item id; sources stay unchanged and every repaired item is gated again here.
+FIX = {}; EMQ_FIX = {}
+for _f in sorted(glob.glob("drafts/ai-generated/exam/college-fix-*.json")):
+    _d = json.load(open(_f))
+    for _r in _d.get("fix", []): FIX[_r["id"]] = _r
+    for _r in _d.get("emq", []): EMQ_FIX[(_r["id"], _r["i"])] = _r["stem"]
+
 def norm(s): return re.sub(r"[^a-z0-9]+", " ", str(s).lower()).strip()
 def h(s): return int(hashlib.sha1(s.encode()).hexdigest()[:8], 16)
 def level_for(bank, iid):
@@ -43,6 +50,10 @@ def live_keys():
     return keys
 
 def mcq(bank, q, seen, live):
+    fix = FIX.get(q["id"])
+    if fix:
+        q = {**q, "stem": fix["stem"], "lead": fix.get("lead", q.get("lead", "")), **({"options": fix["options"]} if fix.get("options") else {}), **({"explanation": fix["explanation"]} if fix.get("explanation") else {})}
+        if fix.get("options") and q.get("sourceKind") == "atlas_clinical_cue_derived": q["sourceKind"] = "atlas_clinical_cue_rewritten_as_case"
     opts = q.get("options"); a = q.get("answerIndex")
     if not (isinstance(opts, list) and len(opts) == 5 and isinstance(a, int) and 0 <= a < 5): return None, "answer key or option count invalid"
     if len({norm(o) for o in opts}) != 5: return None, "repeated answer choice"
@@ -68,7 +79,7 @@ def mcq(bank, q, seen, live):
             **({"short_stem": True} if len(scenario.split()) < 45 else {}),
             **({"image_id": q["imageId"]} if q.get("imageId") else {}),
             **({"review_image": pic(q["imageId"])} if q.get("imageId") and pic(q["imageId"]) else {}),
-            "staged": {"exam": q.get("exam"), "kind": q.get("sourceKind"), "status": q.get("reviewStatus")}}, None
+            "staged": {"exam": q.get("exam"), "kind": q.get("sourceKind"), "status": q.get("reviewStatus"), **({"repaired": True} if fix else {})}}, None
 
 def emq(bank, s, seen):
     opts = s.get("options"); cases = s.get("items") or []
@@ -82,8 +93,8 @@ def emq(bank, s, seen):
     if k in seen: return None, "duplicate of another set"
     seen.add(k); lv = level_for(bank, s["id"])
     return {"id": s["id"], "sid": s["id"], "theme": str(s["theme"]), "title": str(s["theme"]), "topic": topic_of(s), "lead_in": str(s.get("instructions", "")).strip(),
-            "options": [str(o) for o in opts], "vignettes": [{"stem": str(c["stem"]).strip(), "answer_index": c["answerIndex"], "brief_explanation": str(c.get("explanation", "")).strip(),
-                          **(lambda r: {"img": r["src"], "caption": r["caption"] + " — " + r["credit"]} if r else {})(pic((c.get("image") or {}).get("imageId")))} for c in cases],
+            "options": [str(o) for o in opts], "vignettes": [{"stem": EMQ_FIX.get((s["id"], n)) or str(c["stem"]).strip(), "answer_index": c["answerIndex"], "brief_explanation": str(c.get("explanation", "")).strip(),
+                          **(lambda r: {"img": r["src"], "caption": r["caption"] + " — " + r["credit"]} if r else {})(pic((c.get("image") or {}).get("imageId")))} for n, c in enumerate(cases)],
             "exams": TAGS[bank], "level": lv, "difficulty": lv.lower(), "source": "College practice bank (development draft)", "review": "AI-drafted, unreviewed",
             "staged": {"exam": s.get("exam"), "kind": s.get("sourceKind"), "status": s.get("reviewStatus")}}, None
 
@@ -120,6 +131,7 @@ def main(write):
     for k in sorted(stats): print(*k, stats[k])
     print("held reasons:"); [print(" ", v, k) for k, v in reasons.most_common()]
     print(json.dumps(index)); print("short stems loaded:", sum(1 for it in out["mcq"] if it.get("short_stem")), "| picture questions loaded as text:", sum(1 for it in out["mcq"] if it.get("image_id")))
+    print("repaired by overlay:", sum(1 for it in out["mcq"] if it["staged"].get("repaired")), "MCQ loaded |", len(EMQ_FIX), "EMQ case stems")
     print("pictures attached:", sum(1 for it in out["mcq"] if it.get("review_image")), "MCQ,", sum(1 for it in out["emq"] for v in it["vignettes"] if v.get("img")), "EMQ cases")
     print("WRITTEN" if write else "dry run (use --write)")
 

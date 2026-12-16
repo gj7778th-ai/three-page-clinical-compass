@@ -112,7 +112,7 @@ def apply_lengthened(pools, lengthened):
         for it in pools[fmt].values():
             if fmt == "emq":
                 for i, vignette in enumerate(it.get("vignettes", [])):
-                    stem = lengthened[fmt].get((it.get("tk"), i))
+                    stem = lengthened[fmt].get((it.get("tk"), i)) or lengthened[fmt].get((str(it.get("id")), i))  # sets without a tk are keyed by their own id
                     if stem and 45 <= len(stem.split()) <= 95: vignette["stem"] = stem
             else:
                 stem = lengthened[fmt].get((it.get("repair_key"), 0)) or lengthened[fmt].get((str(it.get("id", it.get("sid"))), 0))

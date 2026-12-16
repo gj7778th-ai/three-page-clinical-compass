@@ -82,5 +82,5 @@ Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only
 
 - [x] FRACGP/ACRRM: show all suitable moderate questions (plan 16 Dec)
 - [x] MRCGP: add an EMQ part and allocate EMQ sets to it (owner 16 Dec)
-- [ ] Standardise/improve the held college MCQs and EMQs so they pass the import checks (owner 16 Dec)
-- [ ] Fix short-stem MCQs and other short questions in the live bank (owner 16 Dec)
+- [x] Standardise/improve the held college MCQs and EMQs so they pass the import checks (owner 16 Dec) — 2,608 MCQs loaded; 131 still held (77 clue drafts, 30 uneven choices, 12 need pictures, 9 KFP/stations, 3 other)
+- [x] Fix short-stem MCQs and other short questions in the live bank (owner 16 Dec) — left: 20 short main MCQs, 61 short main EMQ cases, 44 short college MCQs, ~70 main MCQs with long/uneven choices (three failed attempts each)

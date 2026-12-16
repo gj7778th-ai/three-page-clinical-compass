@@ -309,7 +309,7 @@ if (process.argv.includes('--lengthen')) {
   const wc = (t) => String(t).trim().split(/\s+/).filter(Boolean).length;
   const doneFile = resolve(`drafts/ai-generated/${fmt}-lengthen-done.json`); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
   const todo = [];
-  if (fmt === 'emq') for (const e of sets) e.vignettes.forEach((v, i) => { const id = e.tk + '#' + i; if (wc(v.stem) < 45 && !v.img && !done.has(id)) todo.push({ key: e.tk, i, id, stem: v.stem, answer: e.options[v.answer_index] }); });
+  if (fmt === 'emq') for (const e of sets) e.vignettes.forEach((v, i) => { const tk = e.tk ?? String(e.id); const id = tk + '#' + i; if (wc(v.stem) < 45 && !v.img && !done.has(id)) todo.push({ key: tk, i, id, stem: v.stem, answer: e.options[v.answer_index] }); });
   else for (const e of sets) { const id = String(e.repair_key ?? e.id ?? e.sid); if (wc(e.scenario ?? '') < 45 && !e.img && !done.has(id)) todo.push({ key: id, i: 0, id, stem: e.scenario ?? '', answer: e.answer_text ?? e.options[e.correct_index] }); }
   console.log(JSON.stringify({ lengthen_todo: todo.length }));
   for (let c = 0; c < calls && todo.length; c++) {
