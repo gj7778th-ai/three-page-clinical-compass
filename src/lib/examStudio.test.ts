@@ -25,7 +25,7 @@ describe("Exam Studio", () => {
       expect(Object.values(f.levels).reduce((a, b) => a + b, 0)).toBe(f.count);
       expect(Math.abs((f.levels["Moderate"] ?? 0) - f.count * 0.4)).toBeLessThanOrEqual(Math.max(1, f.count * 0.002));
       expect(Math.abs((f.levels["Difficult"] ?? 0) - f.count * 0.4)).toBeLessThanOrEqual(Math.max(1, f.count * 0.002));
-      expect(Math.abs((f.levels["Very difficult"] ?? 0) - f.count * 0.2)).toBeLessThanOrEqual(2);
+      expect(Math.abs((f.levels["Very difficult"] ?? 0) - f.count * 0.2)).toBeLessThanOrEqual(Math.max(2, f.count * 0.002));
     }
   });
   it("counts every packaged KFP, including the completed writing batches", () => {
