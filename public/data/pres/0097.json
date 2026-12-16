@@ -159,63 +159,120 @@
   }
  ],
  "riskTool": {
-  "name": "Glasgow-Blatchford Score (GBS) for Upper GI Bleeding",
+  "name": "Glasgow–Blatchford • suspected acute upper GI bleeding only",
   "columns": [
-   "Component",
-   "Score 1",
-   "Score 2",
-   "Score 3+"
+   "Parameter",
+   "Finding",
+   "Points"
   ],
   "rows": [
    [
-    "BUN (mmol/L)",
-    "6.5 - 7.9",
-    "8.0 - 9.9",
-    ">= 10.0 (Score 4-6)"
+    "Blood Urea",
+    "6.5 - 7.9 mmol/L",
+    "2"
    ],
    [
-    "Haemoglobin (M)",
-    "120 - 129",
-    "100 - 119",
-    "< 100 (Score 6)"
+    "Blood Urea",
+    "8.0 - 9.9 mmol/L",
+    "3"
    ],
    [
-    "Haemoglobin (F)",
-    "100 - 119",
-    "-",
-    "< 100 (Score 6)"
+    "Blood Urea",
+    "10 to <25 mmol/L",
+    "4"
+   ],
+   [
+    "Blood Urea",
+    ">= 25.0 mmol/L",
+    "6"
+   ],
+   [
+    "Haemoglobin (Men)",
+    "120 - 129 g/L",
+    "1"
+   ],
+   [
+    "Haemoglobin (Men)",
+    "100 - 119 g/L",
+    "3"
+   ],
+   [
+    "Haemoglobin (Men)",
+    "< 100 g/L",
+    "6"
+   ],
+   [
+    "Haemoglobin (Women)",
+    "100 - 119 g/L",
+    "1"
+   ],
+   [
+    "Haemoglobin (Women)",
+    "< 100 g/L",
+    "6"
    ],
    [
     "Systolic BP",
-    "100 - 109",
-    "90 - 99",
-    "< 90 (Score 3)"
+    "100 - 109 mmHg",
+    "1"
    ],
    [
-    "Other",
-    "Pulse >= 100",
-    "Melaena",
-    "Syncope/Liver/Heart (Score 2)"
+    "Systolic BP",
+    "90 - 99 mmHg",
+    "2"
+   ],
+   [
+    "Systolic BP",
+    "< 90 mmHg",
+    "3"
+   ],
+   [
+    "Other Markers",
+    "Pulse >=100 bpm",
+    "1"
+   ],
+   [
+    "Other Markers",
+    "Presentation with melaena",
+    "1"
+   ],
+   [
+    "Other Markers",
+    "Presentation with syncope",
+    "2"
+   ],
+   [
+    "History",
+    "Hepatic disease",
+    "2"
+   ],
+   [
+    "History",
+    "Heart failure",
+    "2"
    ]
   ],
   "actions": [
    {
-    "band": "Score 0-1",
-    "action": "Low risk. May be suitable for outpatient management and urgent gastroscopy."
+    "band": "Add points",
+    "action": "Use one band each for urea, haemoglobin and systolic pressure. Add each other positive finding separately. Unlisted normal values score zero. Never assume missing data are normal."
    },
    {
-    "band": "Score >= 2",
-    "action": "High risk. Requires hospital admission for inpatient endoscopy and management."
+    "band": "0–1",
+    "action": "After acute assessment, selected very low-risk patients may qualify for outpatient endoscopy with reliable follow-up. Never delay emergency care to score."
+   },
+   {
+    "band": "2 or more",
+    "action": "Hospital assessment and management. Instability or continued bleeding requires immediate resuscitation regardless of score."
    }
   ]
  },
  "pathway": [
-  "Assess haemodynamic stability and perform DRE to confirm melaena.",
-  "If unstable or GBS >= 2: Refer to Emergency Department via ambulance if necessary.",
-  "If stable: Stop culprit medications (NSAIDs), start high-dose PPI, and arrange urgent gastroscopy.",
-  "Screen for and treat H. pylori if Peptic Ulcer Disease is suspected/confirmed.",
-  "Follow up Hb levels and ensure iron replacement if anaemic.",
-  "Review indications for anticoagulation/antiplatelets before restarting."
+  "Suspected melaena or haematemesis requires emergency assessment even if observations are initially normal. Call 000 for haematemesis, active bleeding, collapse or instability. Do not drive or delay transfer for tests.",
+  "Assess ABCDE, protect the airway, monitor perfusion and repeat observations. Give oxygen if indicated. Obtain IV access if trained and feasible without delaying transport. Resuscitate shock per local protocol.",
+  "Handover bleeding history, liver disease, comorbidities, medication indications and last doses. The receiving team should arrange blood count, renal and liver tests, coagulation studies and blood bank samples.",
+  "Seek urgent specialist advice about anticoagulant interruption or reversal and recent coronary stents. Generally continue aspirin monotherapy used for secondary cardiovascular prevention in nonvariceal bleeding.",
+  "After stabilisation, coordinate source control, endoscopy and a written plan for restarting medicines, monitoring haemoglobin and following up results."
  ],
  "differentials": {
   "common": [
@@ -263,10 +320,10 @@
   },
   {
    "condition": "Iron Deficiency Anaemia",
-   "medicines": "Ferrous sulphate 325mg (65mg elemental iron) PO daily or second-daily.",
+   "medicines": "For confirmed deficiency after stabilisation, one 325 mg tablet (105 mg elemental iron) orally daily if appropriate. Check the exact formulation and tolerance.",
    "sideEffects": "Constipation, dark stools, nausea.",
    "contraindications": "Haemochromatosis.",
-   "monitoring": "Hb and Ferritin at 3 months."
+   "monitoring": "Check early haemoglobin response, tolerance and later ferritin. Investigate persistent or recurrent blood loss."
   },
   {
    "condition": "Oesophageal Varices (Post-hospital)",
@@ -296,10 +353,10 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Ferrous Sulphate (Ferro-gradumet)",
+   "drug": "Ferrous sulfate • Ferro-Grad 325 mg",
    "class": "Iron supplement",
    "indication": "Iron deficiency anaemia",
-   "dose": "325mg (105mg elemental) daily; daily or alternate days.",
+   "dose": "For confirmed deficiency after stabilisation, one 325 mg tablet (105 mg elemental iron) orally daily if appropriate. Check the exact formulation and tolerance.",
    "sideEffects": "Black stools, constipation, epigastric pain.",
    "contraindications": "Iron overload, repeated blood transfusions.",
    "interactions": "Calcium/antacids reduce absorption. Vit C increases absorption.",
@@ -421,7 +478,7 @@
  ],
  "patientEducation": [
   "True melaena looks like 'tar' or 'road bitumen' and is very difficult to flush away.",
-  "If you are taking iron tablets, your stools will be dark green/black but not sticky or foul-smelling.",
+  "Iron and bismuth can darken stools. Appearance alone cannot exclude bleeding.",
   "Avoid anti-inflammatory drugs like ibuprofen or aspirin if you have a history of stomach ulcers.",
   "Seek immediate medical help if you feel faint, vomit blood, or have severe stomach pain.",
   "Complete the full course of H. pylori treatment even if you feel better."
@@ -435,11 +492,11 @@
  "referral": [
   {
    "specialist": "Emergency Department",
-   "when": "Tachycardia, hypotension, syncope, or suspected active large-volume bleed (GBS >=2)."
+   "when": "Suspected melaena or haematemesis requires emergency assessment even if observations are initially normal. Call 000 for haematemesis, active bleeding, collapse or instability. Do not drive or delay transfer for tests."
   },
   {
    "specialist": "Gastroenterologist",
-   "when": "Urgent gastroscopy for all patients with confirmed melaena (stable patients within 24-48h)."
+   "when": "Coordinate urgent assessment through ED. After resuscitation, arrange timely endoscopy according to likely source and risk. Document follow-up before discharge."
   },
   {
    "specialist": "General Surgeon",
@@ -463,7 +520,13 @@
   "RACGP Red Book: Prevention of GI cancers and PUD, 9th Ed",
   "Australian Family Physician (AFP): Managing upper gastrointestinal haemorrhage, 2014",
   "Australian Medicines Handbook (AMH): Proton Pump Inhibitors and H. pylori therapy, 2024",
-  "GESA (Gastroenterological Society of Australia) Clinical Update: H. pylori, 2021"
+  "GESA (Gastroenterological Society of Australia) Clinical Update: H. pylori, 2021",
+  "Australian Government • National Bowel Cancer Screening Program eligibility https://www.health.gov.au/our-work/national-bowel-cancer-screening-program/doing-a-bowel-screening-test/who-should-do-the-bowel-screening-test-and-who-should-not",
+  "NHS • Glasgow–Blatchford scoring table https://portal.e-lfh.org.uk/AICC_Content/ACU_06_011/d/ELFH_Session/_/tab_674.html",
+  "ESGE • Acute nonvariceal upper GI haemorrhage https://www.esge.com/assets/downloads/pdfs/guidelines/2021_a_1369_5274.pdf",
+  "Healthdirect • Gastrointestinal bleeding https://www.healthdirect.gov.au/symptoms/gastrointestinal-bleeding",
+  "Queensland Health • Primary Clinical Care Manual, upper gastrointestinal bleeding https://www.health.qld.gov.au/__data/assets/pdf_file/0022/1447051/PCCM_full.pdf",
+  "RCH Melbourne • Oral iron formulation table https://www.rch.org.au/immigranthealth/clinical/Iron_deficiency_and_anaemia/"
  ],
  "presentation": "Doctor, my stools are black.",
  "discriminators": [
@@ -579,14 +642,12 @@
  },
  "ecgPatterns": [],
  "homeRemedies": [
-  "Avoid all NSAIDs (ibuprofen, diclofenac, meloxicam) and Aspirin.",
-  "Stop alcohol consumption immediately.",
-  "For dietary mimics: stop iron/bismuth for 48 hours to see if stool colour returns to normal (if safe)."
+  "Do not try home treatment or wait for stools to change colour. Seek emergency care for suspected bleeding.",
+  "Avoid non-prescribed NSAIDs. Tell the emergency team about aspirin and blood thinners. Ask for immediate instructions about the next dose."
  ],
  "homeCare": [
-  "Rest and maintain hydration if stable.",
-  "Monitor stool frequency and appearance.",
-  "Take PPI medication strictly 30-60 minutes before food for maximal effect."
+  "After assessment and discharge, follow the written medication plan and attend arranged blood tests and endoscopy.",
+  "Return to emergency care for further tarry stools, vomiting blood, dizziness or weakness."
  ],
  "procedures": [
   {
@@ -624,7 +685,7 @@
    "Rockall Score (post-endoscopy) to predict mortality risk."
   ],
   "populationHealth": [
-   "National Bowel Cancer Screening Program (NBCSP): 2-yearly iFOBT for ages 50-74.",
+   "National Bowel Cancer Screening Program • Offer eligible asymptomatic people at average risk iFOBT every two years from 45 to 74. At 45–49 request the first kit. Investigate symptoms separately.",
    "MBS Item 715: Annual health check for Aboriginal and Torres Strait Islander people including GI risk assessment.",
    "PBS-listed PPI prophylaxis for high-risk patients on dual antiplatelet therapy or chronic NSAIDs.",
    "Alcohol Use Disorders Identification Test (AUDIT) for patients with suspected variceal or gastritis risk."
@@ -1130,7 +1191,7 @@
   },
   "pearls": [
    "A normal initial haemoglobin or normal observations do not exclude acute bleeding.",
-   "Use a validated Glasgow–Blatchford calculator: the scoring table on the existing sheet contains inaccuracies. A low score may support outpatient care only after appropriate assessment; it does not replace clinical judgement.",
+   "Use the full Glasgow–Blatchford score only for suspected upper GI bleeding after urgent assessment. Never delay transfer to calculate it.",
    "Faecal occult blood testing is not a substitute for assessment of visible suspected melaena.",
    "Iron or bismuth can discolour stool and does not rule out a simultaneous bleed.",
    "Suspected perforated ulcer needs emergency surgical assessment; free air on imaging supports perforation, but its absence does not exclude it.",

@@ -15,28 +15,33 @@
   "abcde": [
    {
     "letter": "A",
-    "detail": "Assess airway patency, phonation, and aspiration risk from massive active emesis."
+    "detail": "Assess airway patency, phonation, and aspiration risk from massive active emesis.",
+    "label": "Airway"
    },
    {
     "letter": "B",
-    "detail": "Assess respiratory rate, effort, work of breathing, and oxygen saturation (target >=94%)."
+    "detail": "Check respiratory effort and oxygen saturation. Titrate oxygen to the appropriate clinical target.",
+    "label": "Breathing"
    },
    {
     "letter": "C",
-    "detail": "Assess pulse, BP (postural drop), cap refill, insert two 14-16G IV cannulae, start crystalloid."
+    "detail": "Assess perfusion and repeat pulse and blood pressure without standing an unstable patient. Obtain IV access and treat shock per emergency protocol.",
+    "label": "Circulation"
    },
    {
     "letter": "D",
-    "detail": "Assess Glasgow Coma Scale, AVPU score, and hepatic encephalopathy signs (asterixis)."
+    "detail": "Assess Glasgow Coma Scale, AVPU score, and hepatic encephalopathy signs (asterixis).",
+    "label": "Disability"
    },
    {
     "letter": "E",
-    "detail": "Inspect for stigmata of chronic liver disease, abdominal tenderness, and signs of coagulopathy."
+    "detail": "Inspect for stigmata of chronic liver disease, abdominal tenderness, and signs of coagulopathy.",
+    "label": "Exposure"
    }
   ],
   "call000": [
    "Haemodynamic instability: SBP <90 mmHg, HR >100 bpm, or postural hypotension",
-   "Active profuse haematemesis or large volume melaena with syncope/presyncope",
+   "Vomiting blood, including coffee-ground material, even if the episode appears to have stopped.",
    "Known or suspected chronic liver disease, cirrhosis, or oesophageal varices",
    "Altered mental status, confusion, or Glasgow Coma Scale <13",
    "Severe epigastric peritonism suggesting perforation of peptic ulcer"
@@ -93,7 +98,7 @@
  "examination": [
   {
    "area": "Vital Signs",
-   "detail": "Supine and standing BP (postural drop >20/10 mmHg), HR, RR, oxygen saturations, temperature."
+   "detail": "Supine BP (avoid standing if bleeding or unstable), HR, RR, oxygen saturations, temperature."
   },
   {
    "area": "Cardiovascular",
@@ -140,105 +145,120 @@
   }
  ],
  "riskTool": {
-  "name": "Glasgow-Blatchford Score (Pre-endoscopy GIB Risk)",
+  "name": "Glasgow–Blatchford • suspected acute upper GI bleeding only",
   "columns": [
    "Parameter",
-   "Value",
+   "Finding",
    "Points"
   ],
   "rows": [
    [
     "Blood Urea",
-    "6.5-7.9 mmol/L",
+    "6.5 - 7.9 mmol/L",
     "2"
    ],
    [
     "Blood Urea",
-    "8.0-9.9 mmol/L",
+    "8.0 - 9.9 mmol/L",
     "3"
    ],
    [
     "Blood Urea",
-    "10.0-25.0 mmol/L",
+    "10 to <25 mmol/L",
     "4"
    ],
    [
     "Blood Urea",
-    ">25.0 mmol/L",
+    ">= 25.0 mmol/L",
     "6"
    ],
    [
     "Haemoglobin (Men)",
-    "120-129 g/L",
+    "120 - 129 g/L",
     "1"
    ],
    [
     "Haemoglobin (Men)",
-    "100-119 g/L",
+    "100 - 119 g/L",
     "3"
    ],
    [
     "Haemoglobin (Men)",
-    "<100 g/L",
+    "< 100 g/L",
     "6"
    ],
    [
     "Haemoglobin (Women)",
-    "100-119 g/L",
+    "100 - 119 g/L",
     "1"
    ],
    [
     "Haemoglobin (Women)",
-    "<100 g/L",
+    "< 100 g/L",
     "6"
    ],
    [
     "Systolic BP",
-    "100-109 mmHg",
+    "100 - 109 mmHg",
     "1"
    ],
    [
     "Systolic BP",
-    "90-99 mmHg",
+    "90 - 99 mmHg",
     "2"
    ],
    [
     "Systolic BP",
-    "<90 mmHg",
+    "< 90 mmHg",
     "3"
    ],
    [
-    "Pulse",
-    ">=100 bpm",
+    "Other Markers",
+    "Pulse >=100 bpm",
     "1"
    ],
    [
-    "Other markers",
-    "Syncope (1), Hepatic disease (2), Heart failure (2)",
-    "1-2 each"
+    "Other Markers",
+    "Presentation with melaena",
+    "1"
+   ],
+   [
+    "Other Markers",
+    "Presentation with syncope",
+    "2"
+   ],
+   [
+    "History",
+    "Hepatic disease",
+    "2"
+   ],
+   [
+    "History",
+    "Heart failure",
+    "2"
    ]
   ],
   "actions": [
    {
-    "band": "Score 0",
-    "action": "Extremely low risk (<1% intervention). Outpatient endoscopy and investigation safe."
+    "band": "Add points",
+    "action": "Use one band each for urea, haemoglobin and systolic pressure. Add each other positive finding separately. Unlisted normal values score zero. Never assume missing data are normal."
    },
    {
-    "band": "Score 1-5",
-    "action": "Moderate risk. Inpatient admission for monitoring, early endoscopy within 24h."
+    "band": "0–1",
+    "action": "After acute assessment, selected very low-risk patients may qualify for outpatient endoscopy with reliable follow-up. Never delay emergency care to score."
    },
    {
-    "band": "Score >=6",
-    "action": "High risk (>50% intervention). Urgent resus, ICU/HDU transfer, urgent endoscopy."
+    "band": "2 or more",
+    "action": "Hospital assessment and management. Instability or continued bleeding requires immediate resuscitation regardless of score."
    }
   ]
  },
  "pathway": [
-  "Immediate ABCDE: Oxygen via Hudson mask, wide-bore IV cannulae (14-16G) x2, crystalloid bolus.",
-  "Order urgent FBE, UEC, LFTs, Coags, cross-match 2-4 units PRBCs.",
-  "If cirrhotic or suspected variceal: IV Terlipressin 2mg and IV Ceftriaxone 1g immediately.",
-  "If non-variceal suspected: IV Esomeprazole 80mg bolus, withhold antiplatelets/anticoagulants.",
-  "Urgent 000 transfer to emergency department with endoscopic service."
+  "Suspected melaena or haematemesis requires emergency assessment even if observations are initially normal. Call 000 for haematemesis, active bleeding, collapse or instability. Do not drive or delay transfer for tests.",
+  "Assess ABCDE, protect the airway, monitor perfusion and repeat observations. Give oxygen if indicated. Obtain IV access if trained and feasible without delaying transport. Resuscitate shock per local protocol.",
+  "Handover bleeding history, liver disease, comorbidities, medication indications and last doses. The receiving team should arrange blood count, renal and liver tests, coagulation studies and blood bank samples.",
+  "Seek urgent specialist advice about anticoagulant interruption or reversal and recent coronary stents. Generally continue aspirin monotherapy used for secondary cardiovascular prevention in nonvariceal bleeding.",
+  "After stabilisation, coordinate source control, endoscopy and a written plan for restarting medicines, monitoring haemoglobin and following up results."
  ],
  "differentials": {
   "common": [
@@ -306,19 +326,19 @@
   },
   {
    "condition": "Coagulopathy Reversal (Warfarin-induced)",
-   "medicines": "Prothrombin Complex Concentrate (Prothrombinex-VF) 25-50 IU/kg IV + Phytomenadione (Vit K) 5-10mg IV slow.",
+   "medicines": "Hospital only, life-threatening warfarin bleeding with INR ≥1.5. Omit warfarin. Give IV vitamin K 5–10 mg plus four-factor PCC (Beriplex) 50 IU/kg IV, weight capped at 100 kg (maximum 5,000 IU). Consider a lower dose at INR 1.5–1.9 with specialist advice.",
    "sideEffects": "Thromboembolism, anaphylaxis, flushing, infusion reactions.",
    "contraindications": "Active thrombosis, DIC (relative).",
-   "monitoring": "Serial INR at 30 mins and 6 hours; target INR <1.5.",
-   "evidence": "Australian Blood Authority Warfarin Reversal Guidelines; Level I evidence."
+   "monitoring": "Recheck INR after 20–30 minutes. Monitor haemostasis and thrombosis with the hospital team.",
+   "evidence": "Australian Red Cross Lifeblood • Warfarin reversal"
   },
   {
    "condition": "DOAC-associated Bleeding",
-   "medicines": "Idarucizumab 5g IV (for Dabigatran) OR Andexanet alfa (if available for Apixaban/Rivaroxaban); Tranexamic acid 1g IV.",
+   "medicines": "For life-threatening bleeding obtain urgent haematology advice. Dabigatran reversal in hospital: idarucizumab 5 g IV. For factor Xa inhibitors follow the current hospital reversal protocol. Avoid routine tranexamic acid for GI bleeding.",
    "sideEffects": "Thrombosis, headache, pyrexia, hypersensitivity.",
-   "contraindications": "High thrombotic risk without life-threatening bleed.",
+   "contraindications": "Confirm the agent, timing, kidney function and severity. Idarucizumab does not reverse factor Xa inhibitors.",
    "monitoring": "Vital signs, anti-Xa level / dTT where indicated, haemostasis.",
-   "evidence": "Therapeutic Guidelines / Anticoagulation Reversal Consensus; Level II clinical trials."
+   "evidence": "BSG guidance on tranexamic acid in gastrointestinal bleeding. Follow local anticoagulant reversal protocols."
   }
  ],
  "chronicPrevention": [
@@ -385,14 +405,14 @@
    "pbs": "PBS General"
   },
   {
-   "drug": "Prothrombinex-VF",
+   "drug": "Four-factor prothrombin complex concentrate (Beriplex)",
    "class": "Human Prothrombin Complex Concentrate (PCC)",
-   "indication": "Emergency reversal of warfarin anticoagulation with major active bleeding",
-   "dose": "25-50 IU/kg IV slow infusion (paired with Vitamin K 5-10mg IV)",
+   "indication": "Life-threatening warfarin-associated bleeding in adults",
+   "dose": "Hospital only, life-threatening warfarin bleeding with INR ≥1.5. Omit warfarin. Give IV vitamin K 5–10 mg plus four-factor PCC (Beriplex) 50 IU/kg IV, weight capped at 100 kg (maximum 5,000 IU). Consider a lower dose at INR 1.5–1.9 with specialist advice.",
    "sideEffects": "Thrombosis, stroke, myocardial infarction, DIC",
    "contraindications": "Disseminated intravascular coagulation, heparin-induced thrombocytopenia",
-   "interactions": "None significant during emergency resuscitation",
-   "monitoring": "INR at baseline, 30 min, and 6 hours; ongoing haemostasis",
+   "interactions": "Account for other haemostatic agents and cumulative thrombotic risk. Check product information.",
+   "monitoring": "Recheck INR after 20–30 minutes. Monitor haemostasis and thrombosis with the hospital team.",
    "pbs": "National Blood Authority funded"
   },
   {
@@ -473,18 +493,18 @@
  ],
  "followUp": [
   "Review within 7 days of hospital discharge to ensure clinical stability and tolerance of PPI therapy.",
-  "Perform Urea Breath Test at 4-6 weeks post-discharge (ensure off PPI for 2 weeks) to confirm H. pylori cure.",
+  "If H. pylori was treated, arrange confirmation of cure at least four weeks after antibiotics and after two weeks off PPIs when clinically safe.",
   "Repeat upper endoscopy at 6-8 weeks for all gastric ulcers to verify histological benignity and full healing.",
   "MBS Item 721/723: Formulate GP Management Plan for chronic liver cirrhosis or high-risk peptic ulcer disease."
  ],
  "referral": [
   {
    "specialist": "Emergency Department",
-   "when": "Any active haematemesis, syncope, haemodynamic instability, or GBS score >=1."
+   "when": "Suspected melaena or haematemesis requires emergency assessment even if observations are initially normal. Call 000 for haematemesis, active bleeding, collapse or instability. Do not drive or delay transfer for tests."
   },
   {
    "specialist": "Gastroenterologist",
-   "when": "Outpatient gastroscopy within 2-4 weeks for stable, low-risk (GBS 0) episodes or follow-up."
+   "when": "Coordinate urgent assessment through ED. After resuscitation, arrange timely endoscopy according to likely source and risk. Document follow-up before discharge."
   },
   {
    "specialist": "Upper GI Surgeon",
@@ -513,7 +533,14 @@
   "Baveno VII Consensus: Personalised care in portal hypertension, 2022",
   "Australian Medicines Handbook (AMH): Gastrointestinal agents, 2024",
   "RACGP Red Book 9th Ed: Prevention of cardiovascular disease and ulcer prophylaxis",
-  "National Blood Authority Australia: Patient Blood Management Guidelines (Module 1: Critical Bleeding)"
+  "National Blood Authority Australia: Patient Blood Management Guidelines (Module 1: Critical Bleeding)",
+  "Australian Government • National Bowel Cancer Screening Program eligibility https://www.health.gov.au/our-work/national-bowel-cancer-screening-program/doing-a-bowel-screening-test/who-should-do-the-bowel-screening-test-and-who-should-not",
+  "NHS • Glasgow–Blatchford scoring table https://portal.e-lfh.org.uk/AICC_Content/ACU_06_011/d/ELFH_Session/_/tab_674.html",
+  "ESGE • Acute nonvariceal upper GI haemorrhage https://www.esge.com/assets/downloads/pdfs/guidelines/2021_a_1369_5274.pdf",
+  "Healthdirect • Gastrointestinal bleeding https://www.healthdirect.gov.au/symptoms/gastrointestinal-bleeding",
+  "Queensland Health • Primary Clinical Care Manual, upper gastrointestinal bleeding https://www.health.qld.gov.au/__data/assets/pdf_file/0022/1447051/PCCM_full.pdf",
+  "Australian Red Cross Lifeblood • Warfarin reversal https://www.lifeblood.com.au/health-professionals/clinical-practice/clinical-indications/warfarin-reversal",
+  "British Society of Gastroenterology • Tranexamic acid in GI bleeding https://www.bsg.org.uk/clinical-resource/tranexamic-acid-in-upper-lower-gi-bleeding"
  ],
  "presentation": "Haematemesis",
  "discriminators": [
@@ -645,14 +672,12 @@
   "stdep"
  ],
  "homeRemedies": [
-  "No home remedies are safe or appropriate for acute haematemesis.",
-  "Nil by mouth (strictly no food, water, or oral medication) until medical assessment.",
-  "Rest flat in a lateral recovery position if feeling faint to prevent aspiration.",
-  "Keep vomit in a bowl or take a clear photo to show emergency medical personnel."
+  "Do not try home treatment or wait for stools to change colour. Seek emergency care for suspected bleeding.",
+  "Avoid non-prescribed NSAIDs. Tell the emergency team about aspirin and blood thinners. Ask for immediate instructions about the next dose."
  ],
  "homeCare": [
   "Strict adherence to prescribed oral PPI after hospital discharge.",
-  "Avoidance of heavy lifting or strenuous activity for 14 days post-bleed.",
+  "Follow the treating team's activity and medication instructions after discharge.",
   "Daily monitoring of stool colour and consistency; record any return of melaena.",
   "Keep an emergency contact and ambulance phone number (000) displayed prominently."
  ],
@@ -689,7 +714,7 @@
   ],
   "screening": [
    "Alcohol use disorder screening using AUDIT-C questionnaire.",
-   "National Bowel Cancer Screening Program (NBCSP) adherence check if aged 50-74 once acute bleed resolved."
+   "National Bowel Cancer Screening Program • Offer eligible asymptomatic people at average risk iFOBT every two years from 45 to 74. At 45–49 request the first kit. Investigate symptoms separately."
   ],
   "gpAids": [
    "Glasgow-Blatchford Score calculator (MDCalc / RACGP desktop).",

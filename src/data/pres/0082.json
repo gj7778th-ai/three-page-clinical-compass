@@ -156,47 +156,111 @@
   }
  ],
  "riskTool": {
-  "name": "Glasgow-Blatchford Bleeding Score (Upper GI Bleed Risk)",
+  "name": "Glasgow–Blatchford • suspected acute upper GI bleeding only",
   "columns": [
-   "Variable",
-   "Score 1",
-   "Score 2",
-   "Score 3+"
+   "Parameter",
+   "Finding",
+   "Points"
   ],
   "rows": [
    [
-    "BUN (mmol/L)",
-    "6.5 - 7.9",
-    "8.0 - 9.9",
-    ">= 10.0 (up to 6)"
+    "Blood Urea",
+    "6.5 - 7.9 mmol/L",
+    "2"
    ],
    [
-    "Haemoglobin (M)",
-    "120 - 129",
-    "100 - 119",
-    "< 100 (score 6)"
+    "Blood Urea",
+    "8.0 - 9.9 mmol/L",
+    "3"
+   ],
+   [
+    "Blood Urea",
+    "10 to <25 mmol/L",
+    "4"
+   ],
+   [
+    "Blood Urea",
+    ">= 25.0 mmol/L",
+    "6"
+   ],
+   [
+    "Haemoglobin (Men)",
+    "120 - 129 g/L",
+    "1"
+   ],
+   [
+    "Haemoglobin (Men)",
+    "100 - 119 g/L",
+    "3"
+   ],
+   [
+    "Haemoglobin (Men)",
+    "< 100 g/L",
+    "6"
+   ],
+   [
+    "Haemoglobin (Women)",
+    "100 - 119 g/L",
+    "1"
+   ],
+   [
+    "Haemoglobin (Women)",
+    "< 100 g/L",
+    "6"
    ],
    [
     "Systolic BP",
-    "100 - 109",
-    "90 - 99",
-    "< 90 (score 3)"
+    "100 - 109 mmHg",
+    "1"
    ],
    [
-    "Other markers",
-    "Pulse >= 100",
-    "Melaena",
-    "Syncope / Liver / HF"
+    "Systolic BP",
+    "90 - 99 mmHg",
+    "2"
+   ],
+   [
+    "Systolic BP",
+    "< 90 mmHg",
+    "3"
+   ],
+   [
+    "Other Markers",
+    "Pulse >=100 bpm",
+    "1"
+   ],
+   [
+    "Other Markers",
+    "Presentation with melaena",
+    "1"
+   ],
+   [
+    "Other Markers",
+    "Presentation with syncope",
+    "2"
+   ],
+   [
+    "History",
+    "Hepatic disease",
+    "2"
+   ],
+   [
+    "History",
+    "Heart failure",
+    "2"
    ]
   ],
   "actions": [
    {
-    "band": "0",
-    "action": "Low risk; consider outpatient management."
+    "band": "Add points",
+    "action": "Use one band each for urea, haemoglobin and systolic pressure. Add each other positive finding separately. Unlisted normal values score zero. Never assume missing data are normal."
    },
    {
-    "band": "> 1",
-    "action": "Hospital admission for urgent endoscopy."
+    "band": "0–1",
+    "action": "After acute assessment, selected very low-risk patients may qualify for outpatient endoscopy with reliable follow-up. Never delay emergency care to score."
+   },
+   {
+    "band": "2 or more",
+    "action": "Hospital assessment and management. Instability or continued bleeding requires immediate resuscitation regardless of score."
    }
   ]
  },
@@ -449,7 +513,10 @@
   "RACGP Red Book: Preventive activities in general practice, 9th Ed",
   "GESA Clinical Update: Dyspepsia and H. pylori, 2020",
   "Australian Medicines Handbook (AMH), 2024",
-  "AJGP: Approach to acute abdominal pain in general practice, 2020"
+  "AJGP: Approach to acute abdominal pain in general practice, 2020",
+  "Australian Government • National Bowel Cancer Screening Program eligibility https://www.health.gov.au/our-work/national-bowel-cancer-screening-program/doing-a-bowel-screening-test/who-should-do-the-bowel-screening-test-and-who-should-not",
+  "NHS • Glasgow–Blatchford scoring table https://portal.e-lfh.org.uk/AICC_Content/ACU_06_011/d/ELFH_Session/_/tab_674.html",
+  "ESGE • Acute nonvariceal upper GI haemorrhage https://www.esge.com/assets/downloads/pdfs/guidelines/2021_a_1369_5274.pdf"
  ],
  "presentation": "Doctor, I have upper abdominal pain.",
  "discriminators": [
@@ -611,7 +678,7 @@
    "Bristol Stool Chart for associated bowel changes."
   ],
   "populationHealth": [
-   "National Bowel Cancer Screening Program (NBCSP) for those aged 50-74 (bi-annual iFOBT).",
+   "National Bowel Cancer Screening Program • Offer eligible asymptomatic people at average risk iFOBT every two years from 45 to 74. At 45–49 request the first kit. Investigate symptoms separately.",
    "Identify Aboriginal and Torres Strait Islander status for eligibility for 715 Health Checks and Closing the Gap (CTG) PBS scripts.",
    "Gastric cancer screening not routine, but consider specialist referral for high-risk ethnic groups (e.g., East Asian, South American) with chronic H. pylori."
   ],
@@ -1177,7 +1244,7 @@
    "Consider diabetic ketoacidosis in a person with diabetes, abdominal pain and vomiting; check glucose and ketones urgently.",
    "Do not use a faecal occult blood test to defer investigation of symptomatic bleeding or alarm features.",
    "A positive H. pylori test alone does not automatically require gastroscopy; base endoscopy decisions on the clinical picture and alarm features.",
-   "The existing Glasgow-Blatchford table is incomplete: use a validated full score in the appropriate upper gastrointestinal bleeding pathway, not as a substitute for emergency assessment.",
+   "Use the full Glasgow–Blatchford score only for suspected upper GI bleeding after urgent assessment. Never delay transfer to calculate it.",
    "In pregnancy or postpartum, upper abdominal pain with headache, visual symptoms or hypertension warrants urgent assessment for pre-eclampsia or HELLP syndrome.",
    "Do not routinely avoid PPIs solely because of first-trimester pregnancy; assess benefits and risks using current Australian pregnancy medicine advice. Ranitidine should not be assumed available."
   ]
