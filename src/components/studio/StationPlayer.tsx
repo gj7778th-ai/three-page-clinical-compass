@@ -100,7 +100,7 @@ export function StationPlayer({ format, item: sourceItem, itemNumber, totalCount
     if (step >= steps.length - 1) return finish();
     updateMany({ __step: String(step + 1) });
   };
-  useEffect(() => { if (started && step > 0) document.getElementById(`task-${item.id}-${step}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }, [step]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (started && step > 0) document.getElementById(`task-${item.id}-${step}`)?.scrollIntoView({ block: "start" }); }, [step]); // eslint-disable-line react-hooks/exhaustive-deps
   const restart = () => { window.__lovableEvents?.track?.("project.station_retried", { format, station_id: item.id }); setTaskDraft({}); try { localStorage.removeItem(`gp_atlas_task_pad_v1_${item.id}`); } catch { /* ignore */ } setSubmitted(false); setChecked([]); setLeft(null); };
 
   useEffect(() => {
@@ -494,7 +494,7 @@ export function StationPlayer({ format, item: sourceItem, itemNumber, totalCount
               {item.references && (
                 <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
                   {item.references.map((reference) => (
-                    <li key={reference}>{reference}</li>
+                    <li key={reference}>{/^https:\/\//i.test(reference) ? <a href={reference} target="_blank" rel="noopener noreferrer" className="break-all underline">{reference}</a> : reference}</li>
                   ))}
                 </ul>
               )}
