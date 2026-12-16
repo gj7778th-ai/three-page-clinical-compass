@@ -15,6 +15,8 @@ export type McBlock = {
 };
 export type Mcq = { q: string; options: string[]; answer: string; explanation: string };
 export type ConditionSheet = {
+  clinicalImages?: { title: string; kind: string; src: string; source: string; author: string; license: string; licenseUrl: string; caption: string }[];
+  clinicalImageLinks?: { title: string; url: string; credit: string }[];
   n: number;
   title: string;
   system: string;
