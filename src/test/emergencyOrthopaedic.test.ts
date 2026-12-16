@@ -153,6 +153,20 @@ describe("orthopaedic guide and links", () => {
     expect(guide).not.toMatch(/<img[^>]*(ncbi|aafp|wikimedia)/i);
   });
 
+  it("puts the Australian primary references first, as links only, with paediatric and adult sources kept apart", () => {
+    const start = guide.indexOf('data-testid="australian-primary-references"');
+    expect(start).toBeGreaterThan(0);
+    expect(start).toBeLessThan(guide.indexOf('id="cm-materials"'));
+    const sec = guide.slice(start, guide.indexOf("</article>", start));
+    for (const url of ["https://www.health.qld.gov.au/__data/assets/pdf_file/0022/1447051/PCCM_full.pdf#page=161", "https://pch.health.wa.gov.au/For-health-professionals/Emergency-Department-Guidelines/Plaster-application", "https://www.rch.org.au/clinicalguide/guideline_index/Fracture_casting_videos/", "https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/Cast_Care/", "https://ajgp.racgp.org.au/issues/november-2025/professional-basic-fracture-management-in-general-practice"]) expect(sec, url).toContain(`href="${url}"`);
+    for (const w of ["10–12 layers", "2–3 layers with 25–50% overlap", "stockinette 2–3 cm beyond the slab", "Children only", "10 layers", "two stirrups of 5 layers", "one-third overlap", "first review usually at 7–14 days", "CC BY-NC-SA 4.0: link only", "Figures checked by the owner", "follow the product instructions for use"]) expect(sec, w).toContain(w);
+    expect(sec).not.toMatch(/<img\b/);
+    expect(guide).not.toMatch(/<img[^>]*(health\.qld|health\.wa|healthywa|rch\.org|racgp)/i);
+    const older = guide.slice(guide.indexOf('id="plaster-layers"'), guide.indexOf("</article>", guide.indexOf('id="plaster-layers"')));
+    expect(older.indexOf("Primary Clinical Care Manual")).toBeLessThan(older.indexOf("AAFP 2009"));
+    expect(older).toContain("(overseas sources)");
+  });
+
   it("states plaster and fibreglass layer ranges by material, construct and age without inventing fracture-specific numbers", () => {
     const t = guide.slice(guide.indexOf('data-testid="layer-table"'), guide.indexOf("</table>", guide.indexOf('data-testid="layer-table"')));
     for (const w of ["6–10 layers", "12–15 layers", "do not exceed about 10", "10–12 layers when plaster is used", "local paediatric protocol, not a universal rule", "Typically 8–10 layers", "Typically 2–4 layers", "Do not carry cast layer numbers across to splints", "Do not stack extra pre-padded strips"]) expect(t, w).toContain(w);
