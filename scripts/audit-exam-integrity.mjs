@@ -31,7 +31,7 @@ for (const bank of ["cbd", "pesci"]) {
   report[bank] = { indexed: ids.size, reviewedChecked: checked };
 }
 const stamps = JSON.parse(readFileSync(join(root, "stamps-original-rewrite.json"), "utf8"));
-for (const id of ["STAMPS-B45-045", "STAMPS-165", "STAMPS-010", "STAMPS-011", "STAMPS-012", "STAMPS-013", "STAMPS-014", "STAMPS-015", "STAMPS-016", "STAMPS-017", "STAMPS-018", "STAMPS-019", "STAMPS-020", "STAMPS-021", "STAMPS-022", "STAMPS-023", "STAMPS-024", "STAMPS-025", "STAMPS-026", "STAMPS-027", "STAMPS-028", "STAMPS-029", "STAMPS-030", "STAMPS-031", "STAMPS-032", "STAMPS-033", "STAMPS-034", "STAMPS-035", "STAMPS-036", "STAMPS-037", "STAMPS-038", "STAMPS-039", "STAMPS-040", "STAMPS-041", "STAMPS-042", "STAMPS-043", "STAMPS-044", "STAMPS-045", "STAMPS-046", "STAMPS-047", "STAMPS-048", "STAMPS-049", "STAMPS-050", "STAMPS-051", "STAMPS-052", "STAMPS-053", "STAMPS-054", "STAMPS-055", "STAMPS-056", "STAMPS-057", "STAMPS-058", "STAMPS-059", "STAMPS-060", "STAMPS-061", "STAMPS-062", "STAMPS-063", "STAMPS-064", "STAMPS-065", "STAMPS-066", "STAMPS-067", "STAMPS-068", "STAMPS-069"]) {
+for (const id of ["STAMPS-B45-045", "STAMPS-165", "STAMPS-010", "STAMPS-011", "STAMPS-012", "STAMPS-013", "STAMPS-014", "STAMPS-015", "STAMPS-016", "STAMPS-017", "STAMPS-018", "STAMPS-019", "STAMPS-020", "STAMPS-021", "STAMPS-022", "STAMPS-023", "STAMPS-024", "STAMPS-025", "STAMPS-026", "STAMPS-027", "STAMPS-028", "STAMPS-029", "STAMPS-030", "STAMPS-031", "STAMPS-032", "STAMPS-033", "STAMPS-034", "STAMPS-035", "STAMPS-036", "STAMPS-037", "STAMPS-038", "STAMPS-039", "STAMPS-040", "STAMPS-041", "STAMPS-042", "STAMPS-043", "STAMPS-044", "STAMPS-045", "STAMPS-046", "STAMPS-047", "STAMPS-048", "STAMPS-049", "STAMPS-050", "STAMPS-051", "STAMPS-052", "STAMPS-053", "STAMPS-054", "STAMPS-055", "STAMPS-056", "STAMPS-057", "STAMPS-058", "STAMPS-059", "STAMPS-060", "STAMPS-061", "STAMPS-062", "STAMPS-063", "STAMPS-064", "STAMPS-065", "STAMPS-066", "STAMPS-067", "STAMPS-068", "STAMPS-069", "STAMPS-070", "STAMPS-071", "STAMPS-072", "STAMPS-073", "STAMPS-074"]) {
   const item = stamps[id];
   if (!item || item.tasks?.length !== 3 || item.marking?.length !== 9) {
     failures.push(`${id}: missing StAMPS tasks or marking`);
@@ -43,7 +43,7 @@ for (const id of ["STAMPS-B45-045", "STAMPS-165", "STAMPS-010", "STAMPS-011", "S
     if (points.length !== 3 || points.some(p => !p.criterion?.trim() || !p.detail?.trim() || p.marks !== 1)) failures.push(`${id}: invalid ${group}`);
   }
 }
-report.stamps = { authoredRubricsChecked: 62 };
+report.stamps = { authoredRubricsChecked: 67 };
 for (const id of ["STAMPS-015", "STAMPS-016", "STAMPS-017", "STAMPS-018", "STAMPS-019", "STAMPS-020", "STAMPS-021", "STAMPS-022", "STAMPS-023", "STAMPS-024", "STAMPS-025", "STAMPS-026", "STAMPS-027", "STAMPS-028", "STAMPS-029"]) {
   const refs = stamps[id]?.references ?? [];
   if (!refs.length || refs.some(ref => !ref.startsWith("https://"))) failures.push(`${id}: missing HTTPS reference`);
