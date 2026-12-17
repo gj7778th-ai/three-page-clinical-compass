@@ -221,3 +221,10 @@ Clinical references are recorded in the case overlays. Reviewed source material 
 - [x] Synchronise generic medicine names in seven presentation sheets and their published assets.
 - [x] Check approximate difficulty distribution while retaining exact count validation.
 - [ ] Continue case by case clinical review and independent physician review.
+
+## Batch 20 continuation
+
+- [x] Expand STAMPS-030 through 039 with specific marking and guidance for ectopic pregnancy, stroke, DKA, severe preeclampsia, anaphylaxis, neonatal distress, torsion, gastrointestinal bleeding, acute agitation and adolescent suicide risk.
+- [x] Extend structural checks through STAMPS-039.
+- [ ] Confirm inventory, audit, tests and build for this batch.
+- [ ] Continue remaining case reviews and independent physician verification.
