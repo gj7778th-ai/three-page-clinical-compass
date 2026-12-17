@@ -233,5 +233,5 @@ Clinical references are recorded in the case overlays. Reviewed source material 
 
 - [x] Expand STAMPS-040 through 044 for acute limb ischaemia, sepsis, open fracture, recurrent hypoglycaemia and suspected meningococcal disease.
 - [x] Extend structural checks through STAMPS-044.
-- [ ] Confirm inventory, audit, tests and build for this batch.
+- [x] Inventory, audit, tests and build passed in [run 49976564815](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49976564815).
 - [ ] Continue clinical review and obtain independent physician verification.
