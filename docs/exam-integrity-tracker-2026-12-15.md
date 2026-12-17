@@ -256,3 +256,10 @@ Clinical references are recorded in the case overlays. Reviewed source material 
 - [x] Add case-specific marking, linked guidance and structural checks.
 - [ ] Confirm inventory, audit, tests and build for this batch.
 - [ ] Continue clinical review and obtain independent physician verification.
+
+## Batch 25 continuation
+
+- [x] Expand STAMPS-060 through 064 for chronic ear discharge, obstructed labour, gastrointestinal bleeding, anaphylaxis and eclampsia.
+- [x] Add specific marking, linked guidance and structural checks.
+- [ ] Confirm inventory, audit, tests and build for this batch.
+- [ ] Continue clinical review and obtain independent physician verification.
