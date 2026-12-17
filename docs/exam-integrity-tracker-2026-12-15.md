@@ -249,3 +249,10 @@ Clinical references are recorded in the case overlays. Reviewed source material 
 - [x] Add specific marking, references and structural checks through STAMPS-054.
 - [x] Inventory, audit, tests and build passed in [run 49980965637](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49980965637).
 - [ ] Continue case review and obtain independent physician verification.
+
+## Batch 24 continuation
+
+- [x] Expand STAMPS-055 through 059 for ruptured ectopic pregnancy, neonatal hypoglycaemia, stroke, DKA and stimulant toxicity.
+- [x] Add case-specific marking, linked guidance and structural checks.
+- [ ] Confirm inventory, audit, tests and build for this batch.
+- [ ] Continue clinical review and obtain independent physician verification.
