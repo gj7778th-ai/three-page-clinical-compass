@@ -261,12 +261,19 @@ Clinical references are recorded in the case overlays. Reviewed source material 
 
 - [x] Expand STAMPS-060 through 064 for chronic ear discharge, obstructed labour, gastrointestinal bleeding, anaphylaxis and eclampsia.
 - [x] Add specific marking, linked guidance and structural checks.
-- [ ] Confirm inventory, audit, tests and build for this batch.
+- [x] Inventory, audit, tests and build passed in [run 50048820292](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/50048820292).
 - [ ] Continue clinical review and obtain independent physician verification.
 
 ## Batch 26 continuation
 
 - [x] Expand STAMPS-065 through 069 for septic arthritis, suicide risk, limb ischaemia, hypernatraemia and carbon monoxide exposure.
 - [x] Add case specific marking, guidance and structural checks.
+- [ ] Confirm inventory, audit, tests and build for this batch.
+- [ ] Continue clinical review and obtain independent physician verification.
+
+## Batch 27 continuation
+
+- [x] Expand STAMPS-070 through 074 for intussusception, open fracture, latent TB assessment, hypoglycaemia and acute angle closure.
+- [x] Add case specific marking and linked guidance.
 - [ ] Confirm inventory, audit, tests and build for this batch.
 - [ ] Continue clinical review and obtain independent physician verification.
