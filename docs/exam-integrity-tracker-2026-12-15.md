@@ -226,5 +226,12 @@ Clinical references are recorded in the case overlays. Reviewed source material 
 
 - [x] Expand STAMPS-030 through 039 with specific marking and guidance for ectopic pregnancy, stroke, DKA, severe preeclampsia, anaphylaxis, neonatal distress, torsion, gastrointestinal bleeding, acute agitation and adolescent suicide risk.
 - [x] Extend structural checks through STAMPS-039.
-- [ ] Confirm inventory, audit, tests and build for this batch.
+- [x] Inventory, audit, tests and build passed in [run 49976090415](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49976090415).
 - [ ] Continue remaining case reviews and independent physician verification.
+
+## Batch 21 continuation
+
+- [x] Expand STAMPS-040 through 044 for acute limb ischaemia, sepsis, open fracture, recurrent hypoglycaemia and suspected meningococcal disease.
+- [x] Extend structural checks through STAMPS-044.
+- [ ] Confirm inventory, audit, tests and build for this batch.
+- [ ] Continue clinical review and obtain independent physician verification.
