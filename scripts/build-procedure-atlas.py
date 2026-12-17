@@ -74,7 +74,7 @@ bodies = {os.path.basename(p)[:-5]: json.load(open(p)) for p in glob.glob(f"{S}/
 # Remove only atlas output; drafts/hidden-sheets/procedures holds the earlier PR sheets and must survive.
 for _f in glob.glob(f"{O}/*.json"): os.remove(_f)
 shutil.rmtree(f"{O}/diagrams", ignore_errors=True); os.makedirs(f"{O}/diagrams")
-for b in ["b6", "b8", "b9", "b10", "b11", "b12", "b13"]:
+for b in ["b6", "b8", "b9", "b10", "b11", "b12", "b13", "b14"]:
     d = f"{S}/batches/{b}"
     adds = json.load(open(glob.glob(f"{d}/catalog_additions_*.json")[0]))
     known = {c["slug"] for c in cat}
@@ -102,7 +102,7 @@ for c in cat:
     summary = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", c.get("summary") or "").strip()
     summary = "" if NAMES.search(summary) else summary[:220]
     json.dump({"slug": c["slug"], "code": c["code"], "title": c["title"], "section": c["section"], "source": None,
-               "difficulty": c.get("difficulty"), "sections": secs, "checklist": body.get("checklist", []), "plates": POSTERS.get(c["slug"], []) + plates},
+               "difficulty": c.get("difficulty"), "sections": secs, "checklist": body.get("checklist", []), "plates": body.get("illustrations", []) + POSTERS.get(c["slug"], []) + plates},
               open(f"{O}/{c['slug']}.json", "w"), ensure_ascii=False)
     index.append({"slug": c["slug"], "code": c["code"], "num": c["num"], "title": c["title"], "section": c["section"],
                   "summary": summary, "stub": words < 120})
