@@ -226,16 +226,9 @@ function ConditionPage({ base }: { base: ConditionSheet }) {
       <div className={tab === "Questions" ? "" : "hidden print:block"}>
         {(c.questions ?? []).length ? (
           <div className="space-y-3">
+            <p className="text-sm text-muted-foreground">Practice questions · Clinical review pending</p>
             {c.questions!.map((q, i) => (
-              <section key={i} className="sec teal">
-                <div className="sec-h">Question {i + 1}</div>
-                <div className="p-3 text-sm">
-                  <p className="font-semibold">{q.q}</p>
-                  <ul className="mt-1 list-disc pl-5">{q.options.map((o, j) => <li key={j}>{o}</li>)}</ul>
-                  <p className="mt-2"><span className="font-semibold">Answer:</span> {q.answer}</p>
-                  <p><span className="font-semibold">Explanation:</span> {q.explanation}</p>
-                </div>
-              </section>
+              <ConditionQuestion key={c.n + "-" + i} item={q} number={i + 1} />
             ))}
           </div>
         ) : (
@@ -246,5 +239,59 @@ function ConditionPage({ base }: { base: ConditionSheet }) {
         )}
       </div>
     </main>
+  );
+}
+
+// Older sheets may store the answer as a letter or prefix each option with a letter.
+function answerIndex(options: string[], answer: string) {
+  const normalise = (s: string) => s.trim().toLowerCase().replace(/\s+/g, " ");
+  const unlabel = (s: string) => normalise(s).replace(/^\(?[a-z][).:]\s+/, "");
+  const exact = options.findIndex(o => normalise(o) === normalise(answer));
+  if (exact >= 0) return exact;
+  const matches = options.map((o, i) => unlabel(o) === unlabel(answer) ? i : -1).filter(i => i >= 0);
+  if (matches.length === 1) return matches[0];
+  const letter = normalise(answer).match(/^(?:option )?\(?([a-z])[).:]?$/);
+  const index = letter ? letter[1].charCodeAt(0) - 97 : -1;
+  return index < options.length ? index : -1;
+}
+
+function ConditionQuestion({ item, number }: { item: NonNullable<ConditionSheet["questions"]>[number]; number: number }) {
+  const [pick, setPick] = useState<number | null>(null);
+  const correct = answerIndex(item.options, item.answer);
+  const done = pick !== null;
+  return (
+    <section className="sec teal">
+      <div className="sec-h">Question {number}</div>
+      <div className="p-3 text-sm">
+        <p className="font-semibold">{item.q}</p>
+        <div className="mt-3 grid gap-2 print:hidden" role="group" aria-label={"Question " + number}>
+          {item.options.map((option, index) => {
+            const right = done && index === correct;
+            const wrong = correct >= 0 && pick === index && !right;
+            return (
+              <button key={index} type="button" aria-pressed={pick === index}
+                aria-disabled={done} onClick={() => { if (!done) setPick(index); }}
+                className={"flex items-center justify-between gap-3 rounded-lg border px-3 py-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 " +
+                  (right ? "bg-green-100 border-green-700 text-green-950" :
+                    wrong ? "bg-red-100 border-red-700 text-red-950" :
+                    done ? "border-border" : "border-border hover:bg-muted cursor-pointer")}>
+                <span>{option}</span>
+                {right && <strong className="shrink-0">✓ Correct</strong>}
+                {wrong && <strong className="shrink-0">✕ Incorrect</strong>}
+              </button>
+            );
+          })}
+        </div>
+        <ul className="hidden print:block list-disc pl-5">{item.options.map((o, i) => <li key={i}>{o}</li>)}</ul>
+        <div role="status" aria-live="polite" className="print:hidden">
+          {done && <p className="mt-3 font-semibold">{correct < 0 ? "Review the answer below." : pick === correct ? "Correct." : "Incorrect. Correct answer — " + item.answer}</p>}
+        </div>
+        <div className={done ? "mt-2" : "hidden print:block"}>
+          <p className={correct < 0 ? "" : "hidden print:block"}><b>Answer</b> {item.answer}</p>
+          <p>{item.explanation}</p>
+          <button className="mt-2 rounded border px-3 py-1 font-semibold print:hidden" type="button" onClick={() => setPick(null)}>Try again</button>
+        </div>
+      </div>
+    </section>
   );
 }
