@@ -235,3 +235,10 @@ Clinical references are recorded in the case overlays. Reviewed source material 
 - [x] Extend structural checks through STAMPS-044.
 - [x] Inventory, audit, tests and build passed in [run 49976564815](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/49976564815).
 - [ ] Continue clinical review and obtain independent physician verification.
+
+## Batch 22 continuation
+
+- [x] Expand STAMPS-045 through 049 for palliative breathlessness, urosepsis, heat stroke, COPD respiratory failure and postpartum psychosis.
+- [x] Extend structural checks through STAMPS-049.
+- [ ] Confirm inventory, audit, tests and build for this batch.
+- [ ] Continue clinical review and obtain independent physician verification.
