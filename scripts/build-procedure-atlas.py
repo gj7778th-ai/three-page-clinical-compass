@@ -86,6 +86,7 @@ CAPS = json.load(open(f"{S}/captions.json")) if os.path.exists(f"{S}/captions.js
 POSTERS = {}  # owner poster illustrations (unverified), pointer files in src/assets/procedure-atlas
 for f, slug in sorted(json.load(open(f"{S}/posters.json")).items()):
     POSTERS.setdefault(slug, []).append({"url": json.load(open(f"src/assets/procedure-atlas/{f}.asset.json"))["url"], "unverified": True, **({"caption": CAPS[f]} if f in CAPS else {})})
+EXTRA_SAFETY = json.load(open(f"{S}/pitfalls-tips.json")) if os.path.exists(f"{S}/pitfalls-tips.json") else {}
 index = []
 for c in cat:
     body = bodies.get(c["slug"])
@@ -93,6 +94,10 @@ for c in cat:
     secs = [{"heading": clean_head(s["heading"]), "md": structure(tidy(fix(s["md"])), s["heading"])} for s in body.get("sections", []) if s.get("md", "").strip() and not DROP_HEAD.match(s["heading"].strip())]
     secs = [x for x in secs if x["md"].strip() and not (x["heading"] == "Status" and NAMES.search(x["md"]))]
     words = sum(len(s["md"].split()) for s in secs)
+    # Measure original clinical coverage before adding supplemental safety notes.
+    additions = [s for s in EXTRA_SAFETY.get(c["slug"], []) if not any(x["heading"].casefold() == s["heading"].casefold() for x in secs)]
+    pos = next((i for i, s in enumerate(secs) if re.search(r"guidance|verification links", s["heading"], re.I)), len(secs))
+    secs[pos:pos] = additions
     plates = [{"url": urls[PLATE.get(n, f"skin_plate_{n}.webp")]} for n in c.get("plates", []) if PLATE.get(n, f"skin_plate_{n}.webp") in urls]
     summary = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", c.get("summary") or "").strip()
     summary = "" if NAMES.search(summary) else summary[:220]

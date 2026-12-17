@@ -7,3 +7,5 @@
 - Long procedure sections get automatic sub-headings in build-procedure-atlas.py structure(): steps grouped in sixes, other dot points by topic, book source prefixes and page headers removed — why: owner 3 Dec 2026, readable sheets without editing source text.
 - Procedure sheets show a Contents box (h2 sections + ### sub-headings, ids s<i> / s<i>-<slug>) built in procedures.$slug.tsx from sheet data — why: jump links without changing sheet JSON.
 - Aesthetic Part 4 pages (Procedure 142+): scripts/split-aesthetic-drafts.mjs → batch b12 (dev-time, chat words only, empty/duplicate topics skipped); build-procedure-atlas.py must never delete drafts/hidden-sheets/procedures — why: owner 5 Dec 2026; earlier PR sheets live there.
+
+- Part 4 authoring (owner 18 Dec 2026): every new/revised sheet includes distinct Common pitfalls and Practical tips, with short procedure-specific bullets. Supplement existing atlas sheets through drafts/procedure-atlas-src/pitfalls-tips.json; builder retains original coverage calculation and all illustrations. Existing combined safety notes are not evidence that separate sections have been clinically reviewed.
