@@ -103,3 +103,7 @@ for c in cat:
                   "summary": summary, "stub": words < 120})
 json.dump(index, open(f"{O}/index.json", "w"), ensure_ascii=False)
 print(len(index), "sheets;", sum(not i["stub"] for i in index), "full;", len(os.listdir(f"{O}/diagrams")), "diagrams")
+
+# Preserve original numbered drafts as a private review library.
+import runpy
+runpy.run_path("scripts/build-procedure-recovery.py", run_name="__main__")

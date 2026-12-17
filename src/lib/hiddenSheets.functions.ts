@@ -16,7 +16,8 @@ export const getHiddenSheet = createServerFn({ method: "POST" })
   .handler(async ({ data, context }): Promise<{ json: string | null }> => {
     const { readHiddenSheet, isEditorUser } = await import("./hiddenSheets.server");
     const isPublic = data.bundle === "conditions" ? CONDITIONS_PUBLIC : PROCEDURES_PUBLIC;
-    if (!isPublic && !(await isEditorUser(context.userId))) return { json: null };
+    const recoveryDraft = data.bundle === "procedure-atlas" && data.key.startsWith("compendium-");
+    if ((!isPublic || recoveryDraft) && !(await isEditorUser(context.userId))) return { json: null };
     const sheet = await readHiddenSheet(data.bundle, data.key);
     return { json: sheet == null ? null : JSON.stringify(sheet) };
   });
