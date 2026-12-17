@@ -59,7 +59,7 @@ export function archetypeFor(title: string, request = false, chapter = ""): Arch
   if (/pain|\baches?\b|aching|\bsore\b|hurt|headache/i.test(title)) return "pain";
   const byChapter = CHAPTER_ARCH.find(([r]) => r.test(chapter))?.[1];
   if (byChapter) return byChapter;
-  if (CHILD.test(title) && !/pain|rash|lump|bleed|fever/i.test(title)) return "child";
+  if (CHILD.test(title) && !/pain|rash|lump|bleed|fever|breath|stridor|cough|wheez|noisy/i.test(title)) return "child";
   return RULES.find(([, re]) => re.test(title))?.[0] ?? (CHILD.test(title) ? "child" : "general");
 }
 

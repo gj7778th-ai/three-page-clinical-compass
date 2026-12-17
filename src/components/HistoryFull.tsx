@@ -24,8 +24,11 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
   useEffect(() => { const f = (e: Event) => { const v = (e as CustomEvent<boolean>).detail; setOpen(v); setOtherOpen(v); }; window.addEventListener("sheet-steps", f); return () => window.removeEventListener("sheet-steps", f); }, []);
   const req = isRequestPresentation(p.number, p.presentation);
   const oq = openingQuestions(p.presentation, req, chapterOfNumber(p.number));
-  // Sheet's own questions replace the general set, unless they are a pain mnemonic on a non-pain topic.
-  const own = !req && (p.history?.items?.length ?? 0) > 0 && !(oq.archetype !== "pain" && /SOCRATES|PQRST|OPQRST/i.test(p.history?.mnemonic ?? ""));
+  // A sheet's own questions always show (owner 16 Dec 2026); a pain mnemonic name is dropped on a non-pain topic.
+  const own = !req && (p.history?.items?.length ?? 0) > 0;
+  const ownName = oq.archetype !== "pain" && /SOCRATES|PQRST|OPQRST/i.test(p.history?.mnemonic ?? "") ? "" : (p.history?.mnemonic ?? "");
+  const seenOwn = new Set<string>();
+  const ownItems = (p.history?.items ?? []).filter((h) => { const k = (h.question ?? (h as { detail?: string }).detail ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); if (!k || seenOwn.has(k)) return false; seenOwn.add(k); return true; });
   const hx = HX.filter((g) => !(nc && g.clinicalOnly)).map((g, i) => ({ ...g, n: i + 2 }));
   const grp = (g: (typeof hx)[number]) => <Group key={g.key} t={`${g.n}. ${g.title}`} layout="question">{g.rows.map(([q, a], i) => <Row key={i} q={q} a={a} />)}</Group>;
   return (<>
@@ -41,8 +44,8 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
         <Group t={`2. Framework for this presentation – ${oq.name}`}>
           {oq.clarifiers.map(([l, q], i) => <tr key={i}><td className="lbl"><span className="letter mr-1">{l[0]}</span>{l}</td><td colSpan={2} className="history-question">{q}</td></tr>)}
         </Group>
-        {own && p.history?.items?.length ? <Group t={`Topic-specific questions – ${p.history?.mnemonic ?? "topic-specific questions"}`}>
-          {p.history.items.map((h, i) => <tr key={i}><td className="lbl"><span className="letter mr-1">{h.letter}</span>{h.label}</td><td colSpan={2} className="history-question">{h.question ?? (h as { detail?: string }).detail}</td></tr>)}
+        {own && ownItems.length ? <Group t={ownName ? `Topic-specific questions – ${ownName}` : "Topic-specific questions"}>
+          {ownItems.map((h, i) => <tr key={i}><td className="lbl"><span className="letter mr-1">{h.letter}</span>{h.label}</td><td colSpan={2} className="history-question">{h.question ?? (h as { detail?: string }).detail}</td></tr>)}
         </Group> : null}
         {(p as any).template?.historyQuestions?.length ? <Group t="Detailed questions for this presentation" layout="detailed">
           {(p as any).template.historyQuestions.map((h: { area?: string; q: string; why?: string }, i: number) => <tr key={`hq${i}`}><td className="lbl">{h.area ?? ""}</td><td className="history-question">{h.q}</td><td className="text-[0.9em]">{h.why ?? ""}</td></tr>)}
