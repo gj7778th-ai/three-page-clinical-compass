@@ -1,0 +1,2 @@
+# Batch 13 — core paediatric and respiratory procedures
+Nine pre-existing outline slugs expanded without new IDs. AI-drafted, unreviewed. Original source versions remain in earlier batches and Git history. Australian guidance links retained in the teaching sheets. Rebuild with scripts/build-procedure-atlas.py and refresh the private procedure-atlas bundle via scripts/upload-hidden-sheets.py. No access-flag change.
