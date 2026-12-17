@@ -254,12 +254,19 @@ Clinical references are recorded in the case overlays. Reviewed source material 
 
 - [x] Expand STAMPS-055 through 059 for ruptured ectopic pregnancy, neonatal hypoglycaemia, stroke, DKA and stimulant toxicity.
 - [x] Add case-specific marking, linked guidance and structural checks.
-- [ ] Confirm inventory, audit, tests and build for this batch.
+- [x] Inventory, audit, tests and build passed in [run 50048552914](https://github.com/gj7778th-ai/three-page-clinical-compass/actions/runs/50048552914).
 - [ ] Continue clinical review and obtain independent physician verification.
 
 ## Batch 25 continuation
 
 - [x] Expand STAMPS-060 through 064 for chronic ear discharge, obstructed labour, gastrointestinal bleeding, anaphylaxis and eclampsia.
 - [x] Add specific marking, linked guidance and structural checks.
+- [ ] Confirm inventory, audit, tests and build for this batch.
+- [ ] Continue clinical review and obtain independent physician verification.
+
+## Batch 26 continuation
+
+- [x] Expand STAMPS-065 through 069 for septic arthritis, suicide risk, limb ischaemia, hypernatraemia and carbon monoxide exposure.
+- [x] Add case specific marking, guidance and structural checks.
 - [ ] Confirm inventory, audit, tests and build for this batch.
 - [ ] Continue clinical review and obtain independent physician verification.
