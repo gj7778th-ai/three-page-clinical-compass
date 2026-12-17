@@ -9,3 +9,5 @@
 - Aesthetic Part 4 pages (Procedure 142+): scripts/split-aesthetic-drafts.mjs → batch b12 (dev-time, chat words only, empty/duplicate topics skipped); build-procedure-atlas.py must never delete drafts/hidden-sheets/procedures — why: owner 5 Dec 2026; earlier PR sheets live there.
 
 - Part 4 authoring (owner 18 Dec 2026): every new/revised sheet includes distinct Common pitfalls and Practical tips, with short procedure-specific bullets. Supplement existing atlas sheets through drafts/procedure-atlas-src/pitfalls-tips.json; builder retains original coverage calculation and all illustrations. Existing combined safety notes are not evidence that separate sections have been clinically reviewed.
+
+- Owner 18 December 2026: use docs/part4-reference-register.md for source selection, including BMJ Best Practice and BMJ specialist journals, Australian guidelines first. Confirm individual source scope and accessibility; review illustrations before clinical use.

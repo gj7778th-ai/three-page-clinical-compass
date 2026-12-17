@@ -74,7 +74,7 @@ bodies = {os.path.basename(p)[:-5]: json.load(open(p)) for p in glob.glob(f"{S}/
 # Remove only atlas output; drafts/hidden-sheets/procedures holds the earlier PR sheets and must survive.
 for _f in glob.glob(f"{O}/*.json"): os.remove(_f)
 shutil.rmtree(f"{O}/diagrams", ignore_errors=True); os.makedirs(f"{O}/diagrams")
-for b in ["b6", "b8", "b9", "b10", "b11", "b12", "b13", "b14"]:
+for b in ["b6", "b8", "b9", "b10", "b11", "b12", "b13", "b14", "b15"]:
     d = f"{S}/batches/{b}"
     adds = json.load(open(glob.glob(f"{d}/catalog_additions_*.json")[0]))
     known = {c["slug"] for c in cat}
