@@ -1,5 +1,6 @@
 import { investigationIcon } from "@/lib/clinicalIcons";
 import type { Presentation } from "@/lib/presentations";
+import { batch002OfficeAssessment } from "@/lib/historyBatch002";
 import { chapterOfNumber } from "@/lib/chapterOf";
 import { ecgContext, isUnrecognisedTest, misplacedCardiacTool, splitInvestigations, type InvestigationRow } from "@/lib/investigationSplit";
 
@@ -18,6 +19,7 @@ export function InvestigationIndex({ p }: { p: Presentation }) {
 
 export function InvestigationTable({ p, stage }: { p: Presentation; stage: "office" | "further" }) {
   const rows = splitInvestigations(Array.isArray(p.investigations) ? p.investigations : [])[stage];
+  if (!rows.length && stage === "office" && batch002OfficeAssessment(p.number)) return <><h4 className="cp-sub">Immediate / office assessment</h4><p>{batch002OfficeAssessment(p.number)}</p><p className="text-[0.85em]">No additional stand-alone office investigation is listed in the original sheet; arrange further tests as indicated in Step 9.</p></>;
   if (!rows.length) return <p className="cp-clinical-caution">No {stage === "office" ? "immediate or office" : "further"} test is specified in the current sheet. Individual clinical review required if indicated.</p>;
   return <table className="grid-t cp-table" data-v2=""><thead><tr><th>Investigation</th><th>Indication / timing</th><th>Positive finding → significance</th></tr></thead><tbody>{rows.map((r: InvestigationRow, i) => { const I = investigationIcon(r.test); const b = sameTest(r.test, p.positiveFindings?.bloods, x => x.test); const im = sameTest(r.test, p.positiveFindings?.imaging, x => x.modality); const pos = r.positive || (b ? `${b.result} → ${b.suggests}` : im ? `${im.finding} → ${im.suggests}` : undefined); return <tr key={i}><td className="lbl" data-label="Investigation"><I aria-hidden="true" className="cp-sys" />{r.test}{isUnrecognisedTest(r.test) ? <p className="cp-clinical-caution">Setting requires review</p> : null}</td><td data-label="Indication / timing">{r.detail}</td><td data-label="Positive finding → significance">{pos || "No specific positive result documented; clinical review required."}</td></tr>; })}</tbody></table>;
 }
