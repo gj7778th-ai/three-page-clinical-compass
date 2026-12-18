@@ -8,7 +8,7 @@ import type { Presentation } from "@/lib/presentations";
 import { presentationChapters } from "@/lib/chapters";
 import { complaintOf, otherWordings, patientWords } from "@/lib/sheetHeader";
 import { Sec, FitSheet } from "./Sheets";
-import { InvestigationIndex, InvestigationTable, InvestigationRisk } from "./InvestigationSections";
+import { InvestigationIndex, InvestigationTable, InvestigationRisk, EcgContextNote } from "./InvestigationSections";
 import { STEP8_TITLE, STEP9_TITLE, ecgIndicated } from "@/lib/investigationSplit";
 import { SheetBanner } from "./SheetBanner";
 import { HX, ICE } from "@/lib/historyTemplate";
@@ -123,6 +123,7 @@ function Examination({ p, r }: { p: Sheet; r: Redesign }) {
     </Sec> : null}
     <Sec n="8" title={STEP8_TITLE} color="green">
       <InvestigationTable p={p} stage="office" />
+      <EcgContextNote p={p} />
       {ecgIndicated(p) ? <>
       {r.ecgNormal ? <p className="cp-normal"><CLINICAL_ICONS.normal aria-hidden="true" /><span>{r.ecgNormal}</span></p> : null}
       <div className="cp-card-grid">{ecg.map((k) => <EcgStrip key={k} kind={k} />)}</div>
