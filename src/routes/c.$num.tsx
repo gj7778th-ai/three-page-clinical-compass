@@ -170,6 +170,27 @@ function ConditionPage({ base }: { base: ConditionSheet }) {
         </div>
       </div>
 
+      {/* ---------- P1-ALIGNED CLINICAL PATHWAY ---------- */}
+      {tab === "Detailed Notes" && c.p1Flow?.length ? (
+        <section className="mb-4 space-y-2" aria-label="P1-aligned clinical pathway">
+          <div className="rounded-md border border-slate-300 bg-slate-50 p-3">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-600">P1 clinical pathway</p>
+            <p className="text-sm text-slate-700">Stepwise assessment, decision-making and management. Adapted for this condition; use local specialist protocols for perioperative decisions.</p>
+          </div>
+          {c.p1Flow.map((step, i) => (
+            <section key={step.step} className="rounded-md border bg-card">
+              <div className="flex items-baseline gap-2 border-b bg-secondary/60 px-3 py-2">
+                <span className="font-display text-sm font-extrabold text-primary">{step.step}</span>
+                <h3 className="text-sm font-bold">{step.title}</h3>
+              </div>
+              <ul className="list-disc space-y-1 px-4 py-3 pl-8 text-sm">
+                {step.items.map((item, j) => <li key={j}><GreenDrugs text={item} /></li>)}
+              </ul>
+            </section>
+          ))}
+        </section>
+      ) : null}
+
       {/* ---------- DETAILED NOTES ---------- */}
       <div className={tab === "Detailed Notes" ? "" : "hidden print:block"}>
         {c.openingQuestions?.length ? (
