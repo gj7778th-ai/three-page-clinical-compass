@@ -31,6 +31,8 @@ export function StationWorkstation({ it, fmt }: { it: Item; fmt: Format }) {
   const rural = text(it["rural_remote_considerations"] ?? it["rural_context"]);
   const findings = text(it["examination_findings"]);
   const model = text(it["model_answer"] ?? it["model_answer_brief"]);
+  const studentMaterial = text(it["student_material"] ?? it["candidate_material"]);
+  const examinerMaterial = text(it["examiner_material"] ?? it["examiner_notes"]);
   const [showFindings, setShowFindings] = useState(false);
   const labs = Array.isArray(it["lab_report"]) ? (it["lab_report"] as { test?: string; result?: unknown; unit?: string; range?: string; flag?: string }[]) : [];
   const [showLabs, setShowLabs] = useState(false);
@@ -76,6 +78,7 @@ export function StationWorkstation({ it, fmt }: { it: Item; fmt: Format }) {
           <span aria-live="polite" className={`font-mono text-lg ${left < 60 ? "text-destructive" : ""}`}>⏱ {mm}</span>
         </div>
       )}
+      {studentMaterial && <div className="rounded-md border bg-card p-3"><b>Student material</b><p className="mt-1 whitespace-pre-line">{studentMaterial}</p></div>}
       {tasks.length > 0 && <div><b>Your tasks</b><ol className="mt-1 list-decimal pl-5">{tasks.map((t, i) => <li key={i}>{t}</li>)}</ol></div>}
       {rural && <p><b>Setting and resources:</b> {rural}</p>}
       {started && (opening || prompts.length > 0) && (
@@ -113,6 +116,7 @@ export function StationWorkstation({ it, fmt }: { it: Item; fmt: Format }) {
           <ul className="space-y-1">{checklist.map((c, i) => { const ok = result.met.includes(c); return (
             <li key={i} className={ok ? "text-green-700" : c.vital ? "text-destructive" : ""}>{ok ? "✓" : "✗"} <b>{c.domain}:</b> {c.text}</li>); })}</ul>
           {model && <details open className="rounded-md border p-2"><summary className="cursor-pointer font-semibold">Model answer</summary><p className="mt-1 whitespace-pre-line">{model}</p></details>}
+          {examinerMaterial && <details className="rounded-md border border-dashed p-2"><summary className="cursor-pointer font-semibold">Examiner materials · post-station debrief</summary><p className="mt-1 whitespace-pre-line">{examinerMaterial}</p></details>}
           <p className="text-xs text-muted-foreground">Marked automatically by matching key terms in your answer; check the model answer below for anything worded differently.</p>
         </div>)}
     </div>

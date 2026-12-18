@@ -25,6 +25,8 @@ export interface Presentation {
   };
   additionSheet?: Presentation;
   completionChecklist?: string[];
+  /** Presentation-specific administrative, occupational and medicolegal actions (master template Step 20). */
+  administrativeConsiderations?: string[];
   subtitle: string;
   objectives: string[];
   triage: { abcde: { letter: string; label: string; detail: string }[]; call000: string[] };

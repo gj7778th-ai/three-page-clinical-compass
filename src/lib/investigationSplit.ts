@@ -1,11 +1,15 @@
 /**
- * Step 8 / Step 9 split (owner, 18 Dec 2026). Step 8 "Immediate and Office Investigations" holds tests whose
- * result is available at the bedside or in the practice; Step 9 "Further Investigations and Risk Stratification"
- * holds laboratory, imaging and specialist or hospital tests plus the risk assessment. Rows are moved, never copied
- * or rewritten; names the rules do not recognise go to Step 9 and are listed by scripts/audit-step8-9.mjs.
+ * Shared presentation investigation architecture (owner, 18 Dec 2026).
+ * Step 5 = immediate / bedside office tests; Step 6 = clinical risk stratification;
+ * Step 7 = formal investigations and outpatient workup; Step 8 = pathology interpretation;
+ * Step 9 = imaging interpretation. This module classifies investigation orders only:
+ * office tests remain in Step 5 and formal pathology/imaging orders remain in Step 7.
  */
-export const STEP8_TITLE = "Immediate and Office Investigations";
-export const STEP9_TITLE = "Further Investigations and Risk Stratification";
+export const STEP5_TITLE = "Immediate & Bedside Office Tests";
+export const STEP6_TITLE = "Clinical Risk Stratification & Scoring Tools";
+export const STEP7_TITLE = "Further Investigations & Outpatient Workup";
+export const STEP8_TITLE = "Pathology – Positive Results & Diagnostic Cut-offs";
+export const STEP9_TITLE = "Imaging – Positive Signs & Radiological Findings";
 
 export type InvestigationRow = { test: string; detail: string; positive?: string };
 export type TestPlace = "office" | "further";
@@ -14,12 +18,13 @@ export type TestPlace = "office" | "further";
 const FURTHER = /holter|ambulatory|24[- ]hour|event monitor|loop recorder|stress|exercise (ecg|test)|echocardio|angiogra|tomogra|\bct\b|\bmri\b|magnetic|x-?ray|radiogra|radiolog|ultraso|imaging|\bscan|doppler|nuclear|scintigra|\bdexa\b|densitometry|mammogra|endoscop|gastroscop|colonoscop|cystoscop|bronchoscop|laryngoscop|nasendoscop|colposcop|hysteroscop|biops|histolog|histopath|cytolog|culture|serolog|\bpcr\b|polymerase|microbiolog|patholog|\bbloods?\b|blood (test|count|film|examination|gas)|serum|plasma|\bfbc\b|\bfbe\b|\buec\b|\blfts?\b|\btfts?\b|\bcrp\b|\besr\b|hba1c|troponin|d-dimer|lipid|ferritin|iron stud|thyroid|hormone|renal function|liver function|electrolyte|creatin|coagul|\binr\b|vitamin|\bb12\b|folate|antibod|genetic|karyotyp|tumour marker|drug level|toxicolog|drug screen|drug test|semen|faecal|stool|sputum|lumbar puncture|aspirat|nerve conduction|electromyogra|\bemg\b|electroencephal|\beeg\b|polysomnogra|sleep study|formal audiolog|patch test|specialist|laborator|\bmsu\b|mid-?stream|screening test|sti (screen|test)|cervical screening|swab|scraping/i;
 /** Result available at the bedside or in the practice during the consultation. */
 const OFFICE = /\becg\b|electrocardiogra|12-?lead|pulse oximetry|oximetry|spo2|vital signs|observations|blood pressure|temperature|capillary|finger-?prick|bedside|point[- ]of[- ]care|\bbgl\b|blood glucose|glucometer|ketone|urinalysis|dipstick|urine pregnancy|pregnancy test|peak (expiratory )?flow|spirometry|visual acuity|fluorescein|dermoscop|dermatoscop|wood'?s lamp|otoscop|tympanometry|audiometry|tuning fork|ankle[- ]brachial|bladder scan|rapid antigen|breath alcohol|weight|body mass index|\bbmi\b|waist|growth chart|monofilament|questionnaire|screening tool|cognitive screen|\bscale\b|\bscore\b|symptom diary|sleep diary|clinical (assessment|diagnosis|tests?|investigations)|capacity assessment|functional assessment|mental health (screening|assessment)|psychological screening|medication (reconciliation|review)|medicine review|record review/i;
-/** Office tests named together with a laboratory test still count as office when the office test comes first. */
+/** A combined row containing any formal pathology or imaging order belongs in Step 7; separate the bedside test into its own row to keep Step 5 accurate. */
 const OFFICE_FIRST = /^(12-?lead |resting )?(ecg|electrocardiogra)|^(urinalysis|urine dipstick|pulse oximetry|bedside|point[- ]of[- ]care|capillary|spirometry|peak)/i;
 
 export function placeOfTest(test: string): TestPlace {
   const name = test.replace(/\s*\(.*$/, "");
-  if (OFFICE_FIRST.test(name) && !/holter|ambulatory|stress|exercise/i.test(name)) return "office";
+  if (/^bedside\s+POCUS\b|^point[- ]of[- ]care\s+ultrasound\b/i.test(name)) return "office";
+  if (OFFICE_FIRST.test(name) && !FURTHER.test(name) && !/holter|ambulatory|stress|exercise/i.test(name)) return "office";
   if (FURTHER.test(name)) return "further";
   return OFFICE.test(name) ? "office" : "further";
 }

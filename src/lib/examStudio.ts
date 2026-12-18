@@ -60,11 +60,53 @@ export async function loadFormat(f: Format, chunks: number): Promise<Item[]> {
   const parts = await Promise.all(Array.from({ length: chunks }, (_, i) =>
     fetch(`/exam-studio/${f}-${String(i + 1).padStart(3, "0")}.json`).then((r) => { if (!r.ok) throw new Error(f); return r.json() as Promise<{ items: Item[] }>; })));
   const original = await loadOriginalFormat(f);
+  const emqCompletion = f === "emq"
+    ? await fetch("/exam-studio/emq-original-completion.json").then((r) => r.ok ? r.json() as Promise<{ sets: Record<string, Record<string, unknown>[]>; reviewNote?: string }> : { sets: {} }).catch(() => ({ sets: {} }))
+    : { sets: {} as Record<string, Record<string, unknown>[]> };
+  if (f === "emq") for (const item of original) {
+    const extra = emqCompletion.sets[String(item['id'])];
+    if (!Array.isArray(extra)) continue;
+    const existing = Array.isArray(item['vignettes']) ? item['vignettes'] as unknown[] : [];
+    item['vignettes'] = [...existing, ...extra].slice(0, 12);
+    item['review'] = "AI-drafted, unreviewed";
+    item['reviewNote'] = emqCompletion.reviewNote ?? "Supplemental vignettes require independent clinical review.";
+  }
   const originalIds = new Set(original.map((item) => item['id']));
-  const generated = [...parts.flatMap((p) => p.items), ...await loadCollege(f)];
+  const ccfpPath = f === "mcq" ? "/exam-studio/ccfp-samp-001.json" : f === "cce" ? "/exam-studio/ccfp-soo-001.json" : null;
+  const ccfpPart = ccfpPath ? await fetch(ccfpPath).then((r) => r.ok ? r.json() as Promise<{ items: Item[] }> : { items: [] }).catch(() => ({ items: [] as Item[] })) : { items: [] as Item[] };
+  const generated = [...parts.flatMap((p) => p.items), ...await loadCollege(f), ...ccfpPart.items];
   const byId = new Map(generated.map((item) => [item['id'], item]));
-  // Original rows that duplicate a generated station keep their wording; the generated copy only supplies marking detail.
-  for (const item of original) { const twin = byId.get(item['id']); if (twin) item['generatedSource'] = twin; }
+  // Original rows that duplicate a generated station keep their wording; the generated copy supplies missing EMQ vignettes and marking detail.
+  for (const item of original) {
+    const twin = byId.get(item['id']);
+    if (!twin) continue;
+    item['generatedSource'] = twin;
+    if (f === "emq" && Array.isArray(item['vignettes']) && Array.isArray(twin['vignettes'])) {
+      const originalVignettes = item['vignettes'] as Record<string, unknown>[];
+      const generatedVignettes = twin['vignettes'] as Record<string, unknown>[];
+      const stemKey = (v: Record<string, unknown>) => squash(v['stem'] ?? v['scenario'] ?? v['case']);
+      const seen = new Set(originalVignettes.map(stemKey).filter(Boolean));
+      const originalOptions = Array.isArray(item['options']) ? item['options'] as unknown[] : [];
+      const generatedOptions = Array.isArray(twin['options']) ? twin['options'] as unknown[] : [];
+      const missing = generatedVignettes.flatMap((v) => {
+        const key = stemKey(v);
+        if (!key || seen.has(key) || seen.size >= 12) return [];
+        const answerIndex = Number(v['answer_index'] ?? v['answerIndex']);
+        const answerText = v['answer_text'] ?? v['answerText'] ?? generatedOptions[answerIndex];
+        const mappedIndex = originalOptions.findIndex((option) => squash(option) === squash(answerText));
+        // Do not append a case if its keyed answer is absent from the original option list.
+        if (mappedIndex < 0) return [];
+        seen.add(key);
+        return [{ ...v, answer_index: mappedIndex, answer_text: originalOptions[mappedIndex] }];
+      });
+      if (missing.length) {
+        // Keep every original vignette and its answer index unchanged; append only genuinely missing keyed cases.
+        item['originalVignettes'] = originalVignettes;
+        item['vignettes'] = [...originalVignettes, ...missing];
+        item['vignetteCompletionSource'] = "matching complete GP Atlas twin";
+      }
+    }
+  }
   // Owner 9 Dec 2026: anonymous patients ("a 45-year-old man") get stable names for display; stored items are unchanged.
   await applyItemEdits(f, [...original, ...generated]);
   const all = dropDuplicateScenarios([...original, ...generated.filter((item) => !originalIds.has(item['id']))]).map((item) => namePatients(item, String(item['id'] ?? item.sid))); cache.set(f, all); return all;

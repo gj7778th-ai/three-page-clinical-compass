@@ -22,6 +22,21 @@ describe("static sheet delivery", () => {
       }
     }
   });
+  it("reports every catalogue presentation without a published asset", () => {
+    const catalogue = JSON.parse(readFileSync("src/data/catalogue.json", "utf8")) as { n: number; t: string; s?: string }[];
+    const coverage = JSON.parse(readFileSync("drafts/presentation-review/catalogue-coverage.json", "utf8")) as {
+      catalogueEntries: number; publishedPresentationAssets: number; missingPublishedAssets: number;
+      missing: { number: number; title: string; section: string | null; status: string }[];
+    };
+    const missing = catalogue.filter(item => !manifest.presentations[String(item.n)]).map(item => ({
+      number: item.n, title: item.t, section: item.s ?? null, status: "catalogue entry has no published presentation asset",
+    }));
+    expect(coverage.catalogueEntries).toBe(catalogue.length);
+    expect(coverage.publishedPresentationAssets).toBe(Object.keys(manifest.presentations).length);
+    expect(coverage.missingPublishedAssets).toBe(missing.length);
+    expect(coverage.missing).toEqual(missing);
+  });
+
   it("loads the IVF sheet by its static asset path", async () => {
     const source = JSON.parse(readFileSync("src/data/pres/1286.json", "utf8"));
     const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify(source)));
