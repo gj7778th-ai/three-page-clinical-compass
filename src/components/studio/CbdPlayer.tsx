@@ -23,8 +23,9 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
   const [ratings, setRatings] = useState<number[]>([0, 0, 0, 0, 0]);
   const [failHit, setFailHit] = useState(false);
   const [examiner, setExaminer] = useState(false);
-  const [activeTab, setActiveTab] = useState<"Scenario" | "Patient Health Summary" | "Student Material" | "Examiner Prompts">("Student Material");
+  const [activeTab, setActiveTab] = useState<"Scenario" | "Patient Health Summary" | "Student Material" | "Examiner Prompts">("Scenario");
   useEffect(() => { loadCbdCase(id, bank).then((x) => { setC(x); const saved = loadSaved<string[]>(`gp_atlas_cbd_answers_v1_${bank}_${id}`, []); setAnswers(x.tasks.map((_, i) => (typeof saved[i] === "string" ? saved[i] : ""))); }).catch(() => setErr(true)); }, [id, bank]);
+  useEffect(() => { setActiveTab("Scenario"); }, [id, bank]);
   useEffect(() => { if (c && answers.length) saveNow(`gp_atlas_cbd_answers_v1_${bank}_${id}`, answers); }, [answers, c, bank, id]);
   useEffect(() => {
     if (left === null || stage !== "tasks") return;
