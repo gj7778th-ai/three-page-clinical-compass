@@ -23,6 +23,7 @@ const OFFICE_FIRST = /^(12-?lead |resting )?(ecg|electrocardiogra)|^(urinalysis|
 
 export function placeOfTest(test: string): TestPlace {
   const name = test.replace(/\s*\(.*$/, "");
+  if (/^bedside\s+POCUS\b|^point[- ]of[- ]care\s+ultrasound\b/i.test(name)) return "office";
   if (OFFICE_FIRST.test(name) && !FURTHER.test(name) && !/holter|ambulatory|stress|exercise/i.test(name)) return "office";
   if (FURTHER.test(name)) return "further";
   return OFFICE.test(name) ? "office" : "further";
