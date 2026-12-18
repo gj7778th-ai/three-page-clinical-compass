@@ -86,7 +86,19 @@ export async function loadFormat(f: Format, chunks: number): Promise<Item[]> {
       const generatedVignettes = twin['vignettes'] as Record<string, unknown>[];
       const stemKey = (v: Record<string, unknown>) => squash(v['stem'] ?? v['scenario'] ?? v['case']);
       const seen = new Set(originalVignettes.map(stemKey).filter(Boolean));
-      const missing = generatedVignettes.filter((v) => { const key = stemKey(v); if (!key || seen.has(key) || originalVignettes.length + seen.size - originalVignettes.length >= 12) return false; seen.add(key); return true; });
+      const originalOptions = Array.isArray(item['options']) ? item['options'] as unknown[] : [];
+      const generatedOptions = Array.isArray(twin['options']) ? twin['options'] as unknown[] : [];
+      const missing = generatedVignettes.flatMap((v) => {
+        const key = stemKey(v);
+        if (!key || seen.has(key) || seen.size >= 12) return [];
+        const answerIndex = Number(v['answer_index'] ?? v['answerIndex']);
+        const answerText = v['answer_text'] ?? v['answerText'] ?? generatedOptions[answerIndex];
+        const mappedIndex = originalOptions.findIndex((option) => squash(option) === squash(answerText));
+        // Do not append a case if its keyed answer is absent from the original option list.
+        if (mappedIndex < 0) return [];
+        seen.add(key);
+        return [{ ...v, answer_index: mappedIndex, answer_text: originalOptions[mappedIndex] }];
+      });
       if (missing.length) {
         // Keep every original vignette and its answer index unchanged; append only genuinely missing keyed cases.
         item['originalVignettes'] = originalVignettes;
