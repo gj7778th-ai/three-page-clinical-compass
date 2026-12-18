@@ -23,6 +23,7 @@ import { Step11Matrix, buildRows } from "./Step11Matrix";
 import { splitDdx } from "@/lib/ddxTiers";
 import { TemplateDetails } from "./TemplateDetails";
 import { ConsultDomains } from "./ConsultDomains";
+import { splitInvestigations, CLINICAL_RISK_BANDS } from "@/lib/investigationSplit";
 
 /**
  * Master presentation template (owner, 18 Dec 2026). Chest pain is the model sheet.
@@ -31,7 +32,7 @@ import { ConsultDomains } from "./ConsultDomains";
 type Link5 = { q: string; answers: { answer: string; pointsTo: string; why: string }[] };
 type Sheet = Presentation & { redesign?: Redesign; chestPainHistory?: ChestHistoryItem[]; shortTitle?: string };
 const chapterOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.n, { name: c.name, seq: i.seq }] as const)));
-const NAV = [["Overview", "overview"], ["Triage", "1A"], ["History", "2A"], ["Examination", "3"], ["Investigations", "5"], ["Differentials", "11"], ["Treatment", "12"], ["Medicines", "14"], ["Follow-up", "17"], ["Safety net", "18"], ["Domains", "domains"]] as const;
+const NAV = [["Overview", "overview"], ["Triage", "1A"], ["History", "2A"], ["Examination", "3"], ["Bedside tests", "5"], ["Risk tools", "6"], ["Further tests", "7"], ["Pathology", "8"], ["Imaging", "9"], ["Differentials", "11"], ["Treatment", "12"], ["Medicines", "14"], ["Follow-up", "17"], ["Safety net", "18"], ["Domains", "domains"]] as const;
 
 function Field({ name, children, tone }: { name: string; children: ReactNode; tone?: "limit" | "ask" }) {
   return <div className="cp-field" data-tone={tone}><strong>{name}</strong><div>{children}</div></div>;
@@ -109,30 +110,28 @@ function Examination({ p, r }: { p: Sheet; r: Redesign }) {
         <tbody>{f.exam.map((x) => <tr key={x.sign}><td className="lbl" data-label="Positive sign"><span className="hl-abn" data-nohl="">{x.sign}</span></td><td data-label="Suggests">{x.suggests}</td></tr>)}</tbody></table>
     </Sec> : null}
     {signPics.length ? <Sec title="Physical signs – what you are looking for" color="teal"><div className="cp-card-grid">{signPics.map((s, i) => <ZoomImage key={`${s.src}-${i}`} src={s.src} alt={s.sign} caption={s.caption} />)}</div></Sec> : null}
-    <Sec n="5" title="Investigations – GP and same day" color="green">
-      <table className="grid-t cp-table" data-v2=""><thead><tr><th>Investigation</th><th>Indication</th><th>Positive or abnormal finding → significance</th></tr></thead>
-        <tbody>{p.investigations?.map((e) => <tr key={e.test}><td className="lbl" data-label="Investigation"><TestIcon of={e.test} />{e.test}</td><td data-label="Indication">{e.detail}</td><td data-label="Positive or abnormal finding">{e.positive}</td></tr>)}</tbody></table>
+    {(() => { const split = splitInvestigations(p.investigations); return <Sec n="5" title="Immediate & bedside office tests" color="green">
+      <p className="cp-prompt">Tests available during the consultation or in the practice. Select according to the presentation; a normal bedside test does not exclude serious disease when clinical suspicion remains.</p>
+      {split.office.length ? <table className="grid-t cp-table" data-v2=""><thead><tr><th>Office / bedside test</th><th>When to use</th><th>Positive or abnormal finding → significance</th></tr></thead><tbody>{split.office.map((e) => <tr key={e.test}><td className="lbl"><TestIcon of={e.test} />{e.test}</td><td>{e.detail}</td><td>{e.positive}</td></tr>)}</tbody></table> : <p className="cp-prompt">No specific office test is listed for this presentation. Record observations and perform focused bedside testing when indicated.</p>}
       {familyPattern(p.presentation)?.tests.length ? <Field name="Choose / avoid"><Bullets items={familyPattern(p.presentation)?.tests} /></Field> : null}
+      {ecg.length || f?.ecg?.length ? <div className="mt-2"><Sub icon="ecg">ECG – normal versus abnormal</Sub>{r.ecgNormal ? <p className="cp-normal"><CLINICAL_ICONS.normal aria-hidden="true" /><span>{r.ecgNormal}</span></p> : null}<div className="cp-card-grid">{ecg.map((k) => <EcgStrip key={k} kind={k} />)}</div>{f?.ecg?.length ? <table className="grid-t cp-table"><thead><tr><th>Abnormal ECG pattern</th><th>Significance</th></tr></thead><tbody>{f.ecg.map((v, i) => <tr key={i}><td className="lbl"><span className="cp-ecg-abn">{v.finding}</span></td><td>{v.suggests}</td></tr>)}</tbody></table> : null}<p className="cp-clinical-caution">Interpret in the clinical context and use current lead-, age- and sex-specific criteria. A normal initial ECG does not exclude acute coronary syndrome.</p></div> : null}
+    </Sec>; })()}
+    <Sec n="6" title={p.riskTool?.name ? `Clinical risk stratification – ${p.riskTool.name}` : "Clinical risk stratification"} color="purple">
+      {p.riskTool?.rows?.length ? <><table className="grid-t"><thead><tr>{p.riskTool.columns.map((c) => <th key={c}>{c}</th>)}</tr></thead><tbody>{p.riskTool.rows.map((row, i) => <tr key={i}>{row.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody></table><Sub icon="pathway">Score and action</Sub><ul className="cp-list">{p.riskTool.actions.map((a) => <li key={a.band}><b>{a.band}:</b> {a.action}</li>)}</ul></> : <><p className="cp-prompt">Use a validated tool only when it applies to this presentation and population. If no validated score applies, use this severity framework without inventing numerical cut-offs.</p><table className="grid-t cp-table"><thead><tr><th>Risk tier</th><th>Clinical situation</th><th>Action</th></tr></thead><tbody>{CLINICAL_RISK_BANDS.map((b) => <tr key={b.band}><td className="lbl">{b.band}</td><td>{b.when}</td><td>{b.action}</td></tr>)}</tbody></table></>}
+      <p className="cp-clinical-caution">A score supports, but never replaces, clinical judgement, examination, serial reassessment or urgent escalation when indicated.</p>
     </Sec>
-    {invPics.length ? <Sec title="Imaging – what it looks like" color="green"><div className="cp-card-grid">{invPics.map((s, i) => <ZoomImage key={`${s.src}-${i}`} src={s.src} alt={s.sign} caption={s.caption} />)}</div></Sec> : null}
-    {f?.bloods?.length ? <Sec n="6" title="Pathology – positive results" color="purple">
-      <table className="grid-t cp-table" data-v2=""><thead><tr><th>Test</th><th>Positive result</th><th>Significance</th></tr></thead><tbody>{f.bloods.map((x) => <tr key={x.test}><td className="lbl" data-label="Test"><CLINICAL_ICONS.bloods aria-hidden="true" className="cp-sys" />{x.test}</td><td data-label="Positive result"><span className="hl-abn" data-nohl="">{x.result}</span></td><td data-label="Significance">{x.suggests}</td></tr>)}</tbody></table>
-    </Sec> : null}
-    {f?.imaging?.length ? <Sec n="7" title="Imaging – positive signs" color="blue">
-      <table className="grid-t cp-table" data-v2=""><thead><tr><th>Imaging</th><th>Positive sign</th><th>Significance</th><th>Accuracy</th></tr></thead><tbody>{f.imaging.map((x) => <tr key={x.modality}><td className="lbl" data-label="Imaging"><CLINICAL_ICONS.imaging aria-hidden="true" className="cp-sys" />{x.modality}</td><td data-label="Positive sign"><span className="hl-abn" data-nohl="">{x.finding}</span></td><td data-label="Significance">{x.suggests}</td><td data-label="Accuracy">{accuracyValues(x).length ? <DiagnosticAccuracy claim={x} /> : <span className="cp-prompt">No individually sourced figure</span>}</td></tr>)}</tbody></table>
-    </Sec> : null}
-    <Sec n="8" title="ECG – normal versus abnormal" color="red">
-      {r.ecgNormal ? <p className="cp-normal"><CLINICAL_ICONS.normal aria-hidden="true" /><span>{r.ecgNormal}</span></p> : null}
-      <div className="cp-card-grid">{ecg.map((k) => <EcgStrip key={k} kind={k} />)}</div>
-      <table className="grid-t cp-table" data-v2=""><thead><tr><th>Abnormal ECG pattern</th><th>Significance</th></tr></thead><tbody>{f?.ecg?.map((x, i) => { const finding = x.finding ?? (x as unknown as { pattern?: string }).pattern; return <tr key={i}><td className="lbl" data-label="Abnormal ECG pattern"><CLINICAL_ICONS.ecg aria-hidden="true" className="cp-sys cp-ecg-abn" /><span className="cp-ecg-abn" data-nohl="">{finding}</span></td><td data-label="Significance">{x.suggests}</td></tr>; })}</tbody></table>
-      {(p.ecgPatterns as unknown[] | undefined)?.some((x) => typeof x === "string") ? <><Sub icon="ecg">ECG patterns to recognise</Sub><ul className="cp-list cp-two">{(p.ecgPatterns as unknown[]).filter((x): x is string => typeof x === "string").map((x) => { const [name, ...rest] = x.split(": "); return <li key={x}><b className="cp-ecg-abn" data-nohl="">{name}:</b> <EcgValues text={rest.join(": ")} /></li>; })}</ul></> : null}
-      <p className="cp-clinical-caution"><strong>Interpretation caution:</strong> use the current Australian guideline's lead-, age- and sex-specific criteria. A normal initial ECG does not exclude acute coronary syndrome.</p>
-    </Sec>
-    <Sec n="9" title={`Risk stratification – ${p.riskTool.name}`} color="purple">
-      <table className="grid-t"><thead><tr>{p.riskTool.columns.map((c) => <th key={c}>{c}</th>)}</tr></thead><tbody>{p.riskTool.rows.map((row, i) => <tr key={i}>{row.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody></table>
-      <Sub icon="pathway">Score and action</Sub>
-      <ul className="cp-list">{p.riskTool.actions.map((a) => <li key={a.band}><b>{a.band}:</b> {a.action}</li>)}</ul>
-      <p className="cp-clinical-caution">A HEART score is not a stand-alone GP discharge rule. Use it within a hospital assessment pathway, not instead of urgent transfer for suspected acute coronary syndrome.</p>
+    {(() => { const split = splitInvestigations(p.investigations); return <Sec n="7" title="Further investigations & outpatient workup" color="blue">
+      <p className="cp-prompt">Formal tests arranged through pathology, imaging, hospital services or specialist referral. Prioritise timing and destination according to clinical risk.</p>
+      {split.further.length ? <table className="grid-t cp-table" data-v2=""><thead><tr><th>Formal investigation</th><th>Indication / when to request</th><th>Expected positive result / significance</th></tr></thead><tbody>{split.further.map((e) => <tr key={e.test}><td className="lbl"><TestIcon of={e.test} />{e.test}</td><td>{e.detail}</td><td>{e.positive}</td></tr>)}</tbody></table> : <p className="cp-prompt">No additional formal investigation is specified. Do not order tests routinely; investigate only when indicated by the clinical assessment.</p>}
+      <Field name="Planning checklist"><Bullets items={["Specify the clinical question on every request.", "Choose the correct urgency and destination (same day, urgent, or routine).", "Document who will review the result and by when.", "Arrange referral or escalation when the result or clinical risk requires it."]} /></Field>
+    </Sec>; })()}
+    {f?.bloods?.length ? <Sec n="8" title="Pathology – positive results & diagnostic cut-offs" color="purple">
+      <table className="grid-t cp-table" data-v2=""><thead><tr><th>Pathology test</th><th>Positive / abnormal result</th><th>Clinical significance</th></tr></thead><tbody>{f.bloods.map((x) => <tr key={x.test}><td className="lbl"><CLINICAL_ICONS.bloods aria-hidden="true" className="cp-sys" />{x.test}</td><td><span className="hl-abn" data-nohl="">{x.result}</span></td><td>{x.suggests}</td></tr>)}</tbody></table>
+      <p className="cp-clinical-caution">Interpret against the laboratory's reference interval, units, age, pregnancy status and clinical context. A threshold is not a diagnosis in isolation.</p>
+    </Sec> : <Sec n="8" title="Pathology – positive results & diagnostic cut-offs" color="purple"><p className="cp-prompt">No presentation-specific positive pathology results are listed. Use Step 7 to select tests only when indicated, then interpret results against the local laboratory reference range and clinical context.</p></Sec>}
+    <Sec n="9" title="Imaging – positive signs & radiological findings" color="blue">
+      {f?.imaging?.length ? <table className="grid-t cp-table" data-v2=""><thead><tr><th>Modality</th><th>Positive radiological sign</th><th>Clinical significance</th><th>Diagnostic accuracy</th></tr></thead><tbody>{f.imaging.map((x) => <tr key={x.modality}><td className="lbl"><CLINICAL_ICONS.imaging aria-hidden="true" className="cp-sys" />{x.modality}</td><td><span className="hl-abn" data-nohl="">{x.finding}</span></td><td>{x.suggests}</td><td>{accuracyValues(x).length ? <DiagnosticAccuracy claim={x} /> : <span className="cp-prompt">No individually sourced figure</span>}</td></tr>)}</tbody></table> : <p className="cp-prompt">No presentation-specific positive imaging signs are listed. Use Step 7 to request imaging only when clinically indicated.</p>}
+      {invPics.length ? <div className="cp-card-grid">{invPics.map((s, i) => <ZoomImage key={`${s.src}-${i}`} src={s.src} alt={s.sign} caption={s.caption} />)}</div> : null}
     </Sec>
     <Sec n="10" title="Lead-up to working diagnosis – decision pathway" color="blue"><ol className="cp-pathway">{p.pathway.map((s, i) => <li key={s}><span>{i + 1}</span><div>{s}</div></li>)}</ol></Sec>
   </FitSheet>;
