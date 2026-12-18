@@ -272,7 +272,10 @@ export function MasterSheet({ p }: { p: Presentation }) {
         <button type="button" className="cp-arrow" onClick={() => jump("2A")} aria-label="Well or stable patient: continue to Step 2A, adaptive history"><span className="cp-arrow-shaft" aria-hidden="true" /><span className="cp-arrow-label">Well / stable → Step 2A</span><span className="cp-arrow-head" aria-hidden="true" /></button>
         <Sec n="1B" title="Unwell or unstable – immediate assessment and action" color="red" className="cp-1b">
           <p><CLINICAL_ICONS.emergency aria-hidden="true" className="cp-inline-icon" /><b className="hl-warn">Call for help and 000.</b> Oxygen only if hypoxaemic, intravenous access, monitoring and transfer per the emergency pathway.</p>
-          <ol className="cp-abcde">{p.triage.abcde.map((t) => <li key={t.letter}><b>{t.letter} · {t.label}:</b> {t.detail}</li>)}</ol>
+          <details className="cp-source-detail cp-abcde-detail">
+            <summary>ABCDE — full assessment</summary>
+            <ol className="cp-abcde">{p.triage.abcde.map((t) => <li key={t.letter}><b>{t.letter} · {t.label}:</b> {t.detail}</li>)}</ol>
+          </details>
           <Sub icon="redFlag">000 and transfer if any</Sub>
           <Bullets items={p.triage.call000} />
         </Sec>

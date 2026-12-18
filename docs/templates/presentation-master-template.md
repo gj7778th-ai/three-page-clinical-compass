@@ -10,7 +10,7 @@ Chest pain (catalogue 26, P1) is the model. Source instructions: owner's "MASTER
 
 ## Fixed layout (renderer: `src/components/MasterSheet.tsx`, styles: "Master presentation template" block in `src/styles.css`)
 - Top banner (`SheetBanner`, also used by non-clinical sheets) → sticky section bar → Key objectives (bullets).
-- Step 1A well / unwell / emergency with icons; long arrow 1A → 2A; Step 1B compact ABCDE and 000 list.
+- Step 1A well / unwell / emergency with icons; long arrow 1A → 2A; Step 1B keeps emergency actions and the 000 list visible, with full ABCDE details in a compact, initially closed dropdown.
 - Step 2A: two opening questions, patient reply under question 1, then numbered questions grouped by the framework in `redesign.framework` (SOCRATES for pain); focused clarification only where it has content.
 - Step 2B: risk-factor bullets, other histories with icons, prompts small in slate blue.
 - Steps 3–10: compact tables; pictures only in the examination and investigation picture cards.
