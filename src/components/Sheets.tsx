@@ -28,9 +28,11 @@ import { patientWords } from "@/lib/sheetHeader";
 import { Points } from "@/components/studio/Points";
 import { Step11Matrix, buildRows, VariantPatterns } from "./Step11Matrix";
 const seqOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.n, i.seq] as const)));
-import { isNonClinical, isRoutineMentalHealth, needsEcg, consultTemplate, TEMPLATE_LABEL } from "@/lib/nonClinical";
+import { isNonClinical, isRoutineMentalHealth, consultTemplate, TEMPLATE_LABEL } from "@/lib/nonClinical";
 import { splitDdx } from "@/lib/ddxTiers";
 import { TemplateDetails } from "@/components/TemplateDetails";
+import { InvestigationIndex, InvestigationTable, InvestigationRisk } from "./InvestigationSections";
+import { STEP8_TITLE, STEP9_TITLE, ecgIndicated } from "@/lib/investigationSplit";
 import { EcgStrip, ECG_PATTERNS } from "@/components/Ecg";
 import { ECG_FOR_STRIP } from "@/lib/ecgTopics";
 import { findSignImagesFor } from "@/lib/signs";
@@ -89,11 +91,6 @@ export const Ticks = ({ items, cross, check, drugs }: { items: string[]; cross?:
 const words = (t: string | undefined | null) => new Set(((t ?? "").toLowerCase().match(/[a-z]{3,}/g) ?? []).filter((w) => !STOP.has(w)));
 const STOP = new Set(["with", "your", "have", "does", "what", "when", "there", "that", "this", "from", "been", "pain", "patient", "check", "look", "signs", "about", "any", "other", "and", "the", "for", "due", "not", "per"]);
 /** Investigation results pair only with a result for the same test, never on one shared word. */
-function sameTest<T>(test: string, list: T[] | undefined, key: (x: T) => string): T | undefined {
-  const t = test.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
-  if (!t) return undefined;
-  return list?.find((x) => { const k = key(x).toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim(); return !!k && (k.includes(t) || t.includes(k)); });
-}
 
 /** One management row for every differential not already covered in conditionMgmt, matched to sheet drugs and procedures by shared words. */
 function ddxRows(p: Presentation) {
@@ -207,8 +204,7 @@ export function SheetExam({ p }: { p: Presentation }) {
             </Sec>
           )}
           <Sec n="5" title="Investigations (GP / Same Day)" color="green">
-            <table className="grid-t"><thead><tr><th>Test</th><th>Why / when</th><th>Possible positive → meaning</th></tr></thead><tbody>{p.investigations?.map((e, i) => { const pos = e.positive ?? (() => { const b = sameTest(e.test, f?.bloods, (x) => x.test); if (b) return `${b.result} → ${b.suggests}`; const m = sameTest(e.test, f?.imaging, (x) => x.modality); return m ? `${m.finding} → ${m.suggests}` : undefined; })();
-                return <tr key={i}><td className="lbl">{e.test}</td><td>{e.detail}</td><td className="text-foreground">{pos}</td></tr>; })}</tbody></table>
+            <InvestigationIndex p={p} />
             {(() => { const fp = familyPattern(p.presentation); return fp ? <p className="mt-[0.4mm]"><b className="text-navy">Choose / avoid:</b> {fp.tests.join(" · ")}</p> : null; })()}
           </Sec>
           {invPics.length > 0 && (
@@ -222,23 +218,19 @@ export function SheetExam({ p }: { p: Presentation }) {
           {f?.imaging?.length ? <Sec n="7" title="Imaging – positive signs" color="blue">
             <table className="grid-t"><tbody>{f.imaging.map((x, i) => <tr key={i}><td className="lbl">{x.modality}</td><td><b>{x.finding}</b> – {x.suggests}</td><td className="text-[0.72em]"><DiagnosticAccuracy claim={x} /></td></tr>)}</tbody></table>
           </Sec> : null}
-          {needsEcg(p.number, p.presentation) && <Sec n="8" title="ECG – Normal vs Abnormal" color="red">
+          <Sec n="8" title={STEP8_TITLE} color="green">
+            <InvestigationTable p={p} stage="office" />
+            {ecgIndicated(p) ? <>
             <div className="grid grid-cols-2 gap-[1mm]">{ecg.map((k) => <EcgStrip key={k} kind={k} />)}</div>
             <table className="grid-t mt-[1mm]"><tbody>{f?.ecg?.map((x, i) => <tr key={i}><td className="lbl">{x.finding}</td><td>{x.suggests}</td></tr>)}</tbody></table>
             <p className="no-print mt-[1mm] text-[0.8em]">📈 Read more in the ECG Interpretation chapter: {ecg.filter((k) => ECG_FOR_STRIP[k]).map((k, i) => <span key={k}>{i ? " · " : ""}<Link to="/ecg/$slug" params={{ slug: ECG_FOR_STRIP[k]! }} className="font-semibold underline">{ECG_PATTERNS[k]?.label ?? k}</Link></span>)}{!ecg.some((k) => ECG_FOR_STRIP[k]) && <Link to="/ecg/$slug" params={{ slug: "normal-ecg-and-systematic-reading" }} className="font-semibold underline">Systematic reading</Link>}</p>
-          </Sec>}
+            </> : null}
+          </Sec>
       </div>
-      {p.riskTool?.rows?.length ? <div className={`grid gap-[1.5mm] ${p.riskTool.actions?.length ? "grid-cols-[minmax(0,2.1fr)_minmax(0,1fr)]" : "grid-cols-1"}`}>
-        <Sec n="9" title={`Risk Stratification – ${p.riskTool.name}`} color="purple">
-          <table className="grid-t">
-            <thead><tr>{p.riskTool.columns?.map((c, i) => <th key={i}>{c}</th>)}</tr></thead>
-            <tbody>{p.riskTool.rows.map((r, i) => <tr key={i}>{(Array.isArray(r) ? r : Object.values(r ?? {})).map((c, j) => <td key={j} className={j === 0 ? "lbl" : ""}>{String(c ?? "")}</td>)}</tr>)}</tbody>
-          </table>
-        </Sec>
-        {p.riskTool.actions?.length ? <Sec title="Score & Action" color="orange">
-          {p.riskTool.actions?.map((a, i) => <p key={i} className="mb-[0.6mm]"><b className="text-sec-red">{a.band}:</b> {a.action}</p>)}
-        </Sec> : null}
-      </div> : null}
+      <Sec n="9" title={STEP9_TITLE} color="purple">
+          <InvestigationTable p={p} stage="further" />
+          <InvestigationRisk p={p} />
+      </Sec>
       {p.pathway?.length ? <Sec n="10" title="Lead-Up to Working Diagnosis – Decision Pathway" color="blue">
         <div className="flex flex-wrap items-stretch gap-[1mm]">
           {p.pathway.map((s, i) => (
