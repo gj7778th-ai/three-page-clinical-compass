@@ -3,7 +3,8 @@ import { Fragment } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import { fetchSheetAsset } from "@/lib/sheetAssets";
-import { OwnerToolbar } from "@/components/OwnerToolbar";
+import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
+import { useOverride, applyJsonOverride, useIsOwner } from "@/lib/owner";
 import { EcgStrip } from "@/components/Ecg";
 import { EMERGENCY_ECGS } from "@/lib/ecgLinks";
 import { ecgChapters } from "@/lib/ecgTopics";
@@ -101,7 +102,10 @@ function sourceNote(v: unknown): string {
 }
 
 function EmergencySheet() {
-  const s = Route.useLoaderData();
+  const base = Route.useLoaderData();
+  const { data: override } = useOverride("guide", `emergency-${base.id}`);
+  const owner = useIsOwner();
+  const s = applyJsonOverride(base, override);
   const meds = (Array.isArray(s["medications"]) ? s["medications"] : []).filter((m): m is Row => !!m && typeof m === "object");
   const drugNames = meds.map((m) => String(m["drug"] ?? "")).filter(Boolean);
   const { data: index = [] } = useQuery({queryKey:["emergency-index"], queryFn: async () => {const r = await fetch("/emergency/index.json"); if (!r.ok) throw new Error("Emergency index unavailable"); return (await r.json()) as {id:string;title:string;category:string;written:boolean}[];}});
@@ -125,6 +129,7 @@ function EmergencySheet() {
   const menuLink = (m: (typeof menu)[number]) => <a href={m.href} className={`block rounded px-2 py-1.5 hover:bg-secondary ${m.tone === "red" ? "font-bold text-destructive" : "text-primary"} ${FOCUS}`}>{m.label}</a>;
   const backToCategory = <Link to="/emergencies" search={{ cat: s.category }} hash="emergency-finder" className={`rounded border p-2 font-semibold text-primary hover:bg-secondary ${FOCUS}`}>↑ {s.category}</Link>;
 
+  if (override?.deleted && !owner) return <Withdrawn />;
   return (
     <main className="mx-auto max-w-6xl p-4 sm:p-6"><BackToChapter className="no-print mb-2 inline-block rounded-md bg-navy px-3 py-1.5 text-sm font-bold text-primary-foreground" />
       <Link to="/emergencies" className={`text-sm text-muted-foreground hover:underline ${FOCUS}`}>← Emergencies in Primary Care</Link>
@@ -181,7 +186,7 @@ function EmergencySheet() {
       <nav aria-label="End of emergency sheet" className="no-print mt-4 flex flex-wrap items-center gap-3 text-sm"><a href="#rapid-actions" className={`text-primary underline ${FOCUS}`}>Back to rapid actions</a>{backToCategory}{next && <Link to="/emergency/$id" params={{id:next.id}} className={`text-primary underline ${FOCUS}`}>Next: {next.title}</Link>}</nav>
         </div>
       </div>
-      <OwnerToolbar kind="guide" id={`emergency-${s.id}`} source={s} />
+      <OwnerToolbar kind="guide" id={`emergency-${s.id}`} source={base} />
     </main>
   );
 }

@@ -4,10 +4,10 @@
 
 - Sheets in Part 2: 213
 - Compared field-by-field with a source and corrected: 45
-- Minor wording fix only (explicit call 000), no source comparison: -19
+- Minor wording fix only (explicit call 000), no source comparison: 29
 - Pattern scan only: 168
 - Approved by a clinician: 0
-- Individual corrections logged: 129
+- Individual corrections logged: 275
 
 ## Sources read
 - Australasian Society of Clinical Immunology and Allergy. ASCIA Guidelines – Acute Management of Anaphylaxis. 2026 (web page updated December 2026). https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/
@@ -26,6 +26,28 @@
 
 ## Corrections (before → after)
 
+### EMG-001
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted resuscitation safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted resuscitation safety review, clinician verification pending"}
+
+### EMG-002
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted resuscitation safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted resuscitation safety review, clinician verification pending"}
+
 ### EMG-003
 - **first5Minutes.2** — 15:2 depends on paediatric life-support training, not on having two rescuers
   - Before: If two trained healthcare providers are available, use 15 compressions to 2 breaths; otherwise use 30:2. Change compressors approximately every 2 minutes with minimal interruption.
@@ -35,6 +57,30 @@
   - Before: (none)
   - After: ANZCOR Guideline 12.1 – Paediatric Basic Life Support (PBLS) for health professionals. Approved April 2026; checked 15 December 2026. https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
   - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+- **first5Minutes.2** — Expand PBLS while preserving the newer resuscitation wording and ratios
+  - Before: PBLS-trained clinicians continue 15:2; rescuers unfamiliar with PBLS use 30:2. Rotate compressors about every two minutes with minimal pauses.
+  - After: Clinicians trained in paediatric basic life support (PBLS) continue 15:2; rescuers unfamiliar with PBLS use 30:2. Rotate compressors about every two minutes with minimal pauses.
+  - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted resuscitation safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted resuscitation safety review, clinician verification pending"}
+
+### EMG-004
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted resuscitation safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted resuscitation safety review, clinician verification pending"}
 
 ### EMG-005
 - **first5Minutes.3** — Refractory threshold is 2 doses, not 2–3
@@ -200,10 +246,140 @@
   - After: ANZCOR Guideline 12.1 – Paediatric Basic Life Support (PBLS) for health professionals. Approved April 2026; checked 15 December 2026. https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
   - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
 
+### EMG-009
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted respiratory safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted respiratory safety review, clinician verification pending"}
+
+### EMG-010
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted respiratory safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted respiratory safety review, clinician verification pending"}
+
+### EMG-011
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted respiratory safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted respiratory safety review, clinician verification pending"}
+
+### EMG-013
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted cardiovascular safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted cardiovascular safety review, clinician verification pending"}
+
+### EMG-014
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted cardiovascular safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted cardiovascular safety review, clinician verification pending"}
+
+### EMG-015
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted cardiovascular safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted cardiovascular safety review, clinician verification pending"}
+
+### EMG-018
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted haemorrhage and shock safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted haemorrhage and shock safety review, clinician verification pending"}
+
 ### EMG-019
 - **crosslinks (added)** — Link the existing sheet to the new dedicated sheet (owner 15 Dec 2026)
   - Before: (none)
   - After: {"label":"EMG-211 Acute traumatic wound or laceration","href":"/emergency/EMG-211"}
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted haemorrhage and shock safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted haemorrhage and shock safety review, clinician verification pending"}
+
+### EMG-020
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted haemorrhage and shock safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted haemorrhage and shock safety review, clinician verification pending"}
+
+### EMG-021
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted infection and sepsis safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted infection and sepsis safety review, clinician verification pending"}
+
+### EMG-022
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted infection and sepsis safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted infection and sepsis safety review, clinician verification pending"}
+
+### EMG-032
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted haemorrhage and shock safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted haemorrhage and shock safety review, clinician verification pending"}
 
 ### EMG-036
 - **primarySurvey.8.act** — CPR ratio distinguished
@@ -214,6 +390,50 @@
   - Before: (none)
   - After: ANZCOR Guideline 12.1 – Paediatric Basic Life Support (PBLS) for health professionals. Approved April 2026; checked 15 December 2026. https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
   - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
+
+### EMG-052
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted resuscitation safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted resuscitation safety review, clinician verification pending"}
+
+### EMG-053
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted resuscitation safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted resuscitation safety review, clinician verification pending"}
+
+### EMG-054
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted resuscitation safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted resuscitation safety review, clinician verification pending"}
+
+### EMG-055
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted resuscitation safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted resuscitation safety review, clinician verification pending"}
 
 ### EMG-057
 - **first30Seconds.0** — Explicit call 000
@@ -457,15 +677,242 @@
   - After: ANZCOR Guideline 12.1 – Paediatric Basic Life Support (PBLS) for health professionals. Approved April 2026; checked 15 December 2026. https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
   - Source: https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-1-paediatric-basic-life-support-pbls-for-health-professionals
 
+### EMG-063
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted respiratory safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted respiratory safety review, clinician verification pending"}
+
 ### EMG-065
 - **first30Seconds.0** — The sheet opens with "Call 000" but the first 30 seconds only said "send for help"
   - Before: DRSABCD: check danger, response, send for help, airway and breathing; start CPR if unresponsive and not breathing normally.
   - After: DRSABCD: check danger, response; call 000 for an ambulance and send for help; airway and breathing; start CPR if unresponsive and not breathing normally.
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted respiratory safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted respiratory safety review, clinician verification pending"}
+
+### EMG-066
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted respiratory safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted respiratory safety review, clinician verification pending"}
+
+### EMG-071
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted cardiovascular safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted cardiovascular safety review, clinician verification pending"}
+
+### EMG-072
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted cardiovascular safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted cardiovascular safety review, clinician verification pending"}
+
+### EMG-073
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted cardiovascular safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted cardiovascular safety review, clinician verification pending"}
+
+### EMG-074
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted cardiovascular safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted cardiovascular safety review, clinician verification pending"}
+
+### EMG-075
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted cardiovascular safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted cardiovascular safety review, clinician verification pending"}
 
 ### EMG-076
 - **first30Seconds.0** — The sheet opens with "Call 000" but the first 30 seconds only said "send for help"
   - Before: DRSABCD: ensure safety, assess response, send for help, open airway, assess breathing, commence CPR if indicated.
   - After: DRSABCD: ensure safety, assess response, call 000 for an ambulance and send for help, open airway, assess breathing, commence CPR if indicated.
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted cardiovascular safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted cardiovascular safety review, clinician verification pending"}
+
+### EMG-077
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted cardiovascular safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted cardiovascular safety review, clinician verification pending"}
+
+### EMG-079
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted haemorrhage and shock safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted haemorrhage and shock safety review, clinician verification pending"}
+
+### EMG-080
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted haemorrhage and shock safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted haemorrhage and shock safety review, clinician verification pending"}
+
+### EMG-081
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted haemorrhage and shock safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted haemorrhage and shock safety review, clinician verification pending"}
+
+### EMG-082
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted haemorrhage and shock safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted haemorrhage and shock safety review, clinician verification pending"}
+
+### EMG-083
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted haemorrhage and shock safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted haemorrhage and shock safety review, clinician verification pending"}
+
+### EMG-084
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted infection and sepsis safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted infection and sepsis safety review, clinician verification pending"}
+
+### EMG-085
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted infection and sepsis safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted infection and sepsis safety review, clinician verification pending"}
+
+### EMG-086
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted infection and sepsis safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted infection and sepsis safety review, clinician verification pending"}
+
+### EMG-087
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted infection and sepsis safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted infection and sepsis safety review, clinician verification pending"}
+
+### EMG-088
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted infection and sepsis safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted infection and sepsis safety review, clinician verification pending"}
+
+### EMG-089
+- **review** — Keep explicit unreviewed status; targeted AI comparison is not clinician approval
+  - Before: AI-drafted; targeted infection and sepsis safety review, clinician verification pending
+  - After: AI-drafted, unreviewed
+- **reviewDate** — Remove the clinician-review date; preserve the AI comparison date in its own note
+  - Before: 2026-12-16
+  - After: null
+- **targetedReviewNotes (added)** — Retain the original targeted AI review provenance
+  - Before: (none)
+  - After: {"date":"2026-12-16","status":"AI-drafted; targeted infection and sepsis safety review, clinician verification pending"}
 
 ### EMG-095
 - **first30Seconds.0** — The sheet opens with "Call 000" but the first 30 seconds only said "send for help"
@@ -574,6 +1021,85 @@
   - Before: (none)
   - After: NSW Agency for Clinical Innovation. Isolated limb injury – adult. Checked 15 December 2026; checked 15 December 2026. https://aci.health.nsw.gov.au/ecat/adult/isolated-limb-injury
   - Source: https://aci.health.nsw.gov.au/ecat/adult/isolated-limb-injury
+- **crosslinks (added)** — Link the sheet to the gallery of real, licence-checked pictures (owner 16 Dec 2026)
+  - Before: (none)
+  - After: {"label":"Real X-rays and photographs: shoulder dislocation (anterior, posterior, inferior) and acromioclavicular separation","href":"/guide/emergency-orthopaedic-care#dx-shoulder-anterior"}
+
+### EMG-203
+- **crosslinks (added)** — Link the sheet to the gallery of real, licence-checked pictures (owner 16 Dec 2026)
+  - Before: (none)
+  - After: {"label":"Real X-rays and photographs: jaw dislocation","href":"/guide/emergency-orthopaedic-care#dx-tmj"}
+
+### EMG-204
+- **crosslinks (added)** — Link the sheet to the gallery of real, licence-checked pictures (owner 16 Dec 2026)
+  - Before: (none)
+  - After: {"label":"Real X-rays and photographs: native and prosthetic hip dislocation","href":"/guide/emergency-orthopaedic-care#dx-hip-native"}
+
+### EMG-205
+- **crosslinks (added)** — Link the sheet to the gallery of real, licence-checked pictures (owner 16 Dec 2026)
+  - Before: (none)
+  - After: {"label":"Real X-rays and photographs: true knee dislocation (external links) and kneecap dislocation","href":"/guide/emergency-orthopaedic-care#dx-knee-true"}
+
+### EMG-206
+- **crosslinks (added)** — Link the sheet to the gallery of real, licence-checked pictures (owner 16 Dec 2026)
+  - Before: (none)
+  - After: {"label":"Real X-rays and photographs: kneecap dislocation and subluxation","href":"/guide/emergency-orthopaedic-care#dx-patella"}
+
+### EMG-207
+- **crosslinks (added)** — Link the sheet to the gallery of real, licence-checked pictures (owner 16 Dec 2026)
+  - Before: (none)
+  - After: {"label":"Real X-rays and photographs: ankle fracture-dislocation","href":"/guide/emergency-orthopaedic-care#dx-ankle"}
+
+### EMG-208
+- **crosslinks (added)** — Link the sheet to the gallery of real, licence-checked pictures (owner 16 Dec 2026)
+  - Before: (none)
+  - After: {"label":"Real X-rays and photographs: ankle (no verified subtalar picture)","href":"/guide/emergency-orthopaedic-care#dx-ankle"}
+
+### EMG-209
+- **crosslinks (added)** — Link the sheet to the gallery of real, licence-checked pictures (owner 16 Dec 2026)
+  - Before: (none)
+  - After: {"label":"Real X-rays and photographs: elbow dislocation","href":"/guide/emergency-orthopaedic-care#dx-elbow"}
+
+### EMG-210
+- **crosslinks (added)** — Link the sheet to the gallery of real, licence-checked pictures (owner 16 Dec 2026)
+  - Before: (none)
+  - After: {"label":"Real X-rays and photographs: finger, thumb, toe and wrist dislocations","href":"/guide/emergency-orthopaedic-care#dx-finger-thumb"}
+
+### EMG-211
+- **references.0** — Scope and date of the nursing protocol stated
+  - Before: NSW Agency for Clinical Innovation. Emergency Care Assessment and Treatment: Minor wounds (adult). Checked 15 December 2026. https://aci.health.nsw.gov.au/ecat/adult/minor-wounds
+  - After: NSW Agency for Clinical Innovation. Emergency Care Assessment and Treatment protocol: Minor wounds (adult, 16 years and over; a nurse-initiated protocol for registered and enrolled nurses, not a medical guideline). Published October 2026, next review 2030. Checked 16 December 2026. https://aci.health.nsw.gov.au/ecat/adult/minor-wounds
+- **references (added)** — Owner-requested source link
+  - Before: (none)
+  - After: NSW Agency for Clinical Innovation, Emergency Care Institute. Wound care (clinical tools index: protocols, education and patient fact sheets). Published February 2015, minor revision July 2026. Checked 16 December 2026. https://aci.health.nsw.gov.au/networks/eci/clinical/tools/wound-care
+- **management (added)** — NSW nursing-scope red flags added as a labelled cross-reference
+  - Before: (none)
+  - After: {"step":"Escalation flags in the NSW nursing protocol","detail":"The NSW minor wounds protocol (nurses, patients 16 years and over) escalates rather than treats as minor when there is a bleeding disorder or anticoagulant or antiplatelet treatment, immunodeficiency, a postoperative wound, a wound more than 24 hours old, a human or animal bite, a high-energy mechanism, uncontrollable bleeding, an embedded foreign body, neurovascular compromise, a laceration to the genitals, feet, hands, lips, eyelids or ears, a laceration longer than 10 cm, a possible underlying fracture or tendon, nerve or ligament injury, or several injured regions. These are nursing escalation triggers, not a statement of what a doctor may repair."}
+
+### EMG-212
+- **references.1** — Scope and date of the nursing protocol stated
+  - Before: NSW Agency for Clinical Innovation. Emergency Care Assessment and Treatment: Ocular (adult). Checked 15 December 2026. https://aci.health.nsw.gov.au/ecat/adult/ocular
+  - After: NSW Agency for Clinical Innovation. Emergency Care Assessment and Treatment protocol: Ocular presentations (adult, 16 years and over; a nurse-initiated protocol for registered and enrolled nurses; excludes acute vision loss). Published October 2026, next review 2030. Checked 16 December 2026. https://aci.health.nsw.gov.au/ecat/adult/ocular
+- **references (added)** — Owner-requested source with real clinical photographs, link only
+  - Before: (none)
+  - After: NSW Agency for Clinical Innovation. Eye Emergency Manual: an illustrated guide, 3rd edition, December 2023; corneal or conjunctival foreign body and corneal abrasion, printed pages 100–102, with clinical photographs of corneal foreign bodies, instruments and slit-lamp removal (Creative Commons Attribution-NoDerivatives; photographs are linked, not copied). Checked 16 December 2026. https://www.aci.health.nsw.gov.au/__data/assets/pdf_file/0013/155011/ACI-Eye-Emergency-Manual.pdf#page=104
+- **management (added)** — NSW Eye Emergency Manual technique cautions added, with the photographs linked rather than copied
+  - Before: (none)
+  - After: {"step":"Slit-lamp technique points from the NSW Eye Emergency Manual (trained and supervised clinicians)","detail":"Any corneal penetration or retained foreign body needs an immediate phone consultation with an ophthalmologist; discuss a centrally placed foreign body with senior staff. For removal: topical anaesthetic first, forehead against the slit lamp with the head held steady and the patient fixing on a target; a fine needle (21 to 25 gauge) with its tip bent and the bevel angled away from the eye, brought in obliquely, tangential to the cornea, to reduce the risk of perforation; a narrow slit beam angled at 45° helps judge depth. A motorised burr is only for outside the central 5 mm of the cornea. A rust ring in the visual axis is removed by an ophthalmologist or a suitably experienced emergency physician. Padding the eye is not necessary. Check visual acuity and the slit-lamp appearance daily until the defect has healed. The manual shows real photographs of each step; always obtain supervision if unfamiliar with the procedure."}
+
+### EMG-213
+- **references.0** — Scope and date of the nursing protocol stated
+  - Before: NSW Agency for Clinical Innovation. Emergency Care Assessment and Treatment: Traumatic injury (adult, 16 years and over). Checked 15 December 2026. https://aci.health.nsw.gov.au/ecat/adult/traumatic-injury
+  - After: NSW Agency for Clinical Innovation. Emergency Care Assessment and Treatment protocol: Traumatic injury (adult, 16 years and over; a nurse-initiated protocol for registered and enrolled nurses; excludes burns). Published October 2026, next review 2030. Checked 16 December 2026. https://aci.health.nsw.gov.au/ecat/adult/traumatic-injury
+- **references (added)** — Owner-requested source link
+  - Before: (none)
+  - After: NSW Agency for Clinical Innovation. Emergency Care Assessment and Treatment protocol: Isolated limb injury (adult, 16 years and over; nurse-initiated protocol; excludes fractured neck of femur). Published October 2026, next review 2030. Checked 16 December 2026. https://aci.health.nsw.gov.au/ecat/adult/isolated-limb-injury
+- **references (added)** — Owner-requested source link
+  - Before: (none)
+  - After: NSW Agency for Clinical Innovation, Emergency Care Institute. Femur splints (with ambulance training video of traction splint application). Published June 2016, minor revision August 2025. Checked 16 December 2026. https://aci.health.nsw.gov.au/networks/eci/clinical/tools/femur-splints
+- **management (added)** — NSW nursing-scope trauma indicators added as a labelled cross-reference
+  - Before: (none)
+  - After: {"step":"Major trauma indicators in the NSW nursing protocol","detail":"The NSW traumatic injury protocol (nurses, patients 16 years and over) treats a listed mechanism together with a high-risk group as a strong indicator of major trauma. High-risk groups: people over 65 years, in whom ground-level falls and low-speed collisions can cause severe injury; pregnancy beyond 20 weeks; anticoagulant or antiplatelet treatment or a clotting disorder; anyone difficult to assess. Collision mechanisms listed: a death in the same vehicle, intrusion into the occupant compartment of more than 30 cm, steering wheel deformity, impact on the patient's side, ejection, entrapment with compression, a cyclist or motorcyclist fall or collision, vehicle against pedestrian, and any rapid deceleration. An isolated limb injury is managed under the separate limb protocol only when none of these applies; its red flags are compartment syndrome features, bleeding, open fracture, skin tenting, gross deformity, neurovascular compromise and a white, pale or cool limb. These are nursing escalation triggers; follow the local trauma criteria."}
 
 ## Remaining uncertainties
 - Glucagon for beta-blocker-associated refractory anaphylaxis (EMG-005, 006, 058, 059) is not in the ASCIA 2026 web guideline or flowcharts read; doses left unchanged and need checking against AMH / Therapeutic Guidelines (paywalled, not accessed).
@@ -591,10 +1117,10 @@
 - Region-specific splint versus definitive cast selection, fifth-metatarsal/Lisfranc/talus/calcaneus definitive treatment, and medicine doses require current local protocols and clinician review.
 
 ## Pattern scan of all sheets (prompts for review, not confirmed errors)
-- undated reference: 170 — 001 002 003 051 053 054 055 007 008 011 061 062 063 064 005 006 057 010 012 016 017 065 066 068 069 004 036 121 122 123 124 125 126 127 018 019 020 079 081 082 083 013 014 015 072 073 075 076 078 021 022 084 085 086 087 088 025 026 097 098 100 033 034 035 115 117 037 038 139 140 141 142 143 144 145 146 147 148 149 185 186 187 188 189 194 195 196 197 198 199 027 028 029 030 101 102 103 104 105 106 023 024 091 092 046 047 128 130 131 132 133 134 135 136 137 138 183 184 191 192 193 031 032 039 040 041 042 043 044 045 048 049 050 108 109 110 112 113 114 150 151 152 153 154 156 157 158 159 160 161 163 165 166 167 168 169 170 171 172 173 174 175 178 179 181 182 190 200 201 202
-- no linked source: 168 — 001 002 051 052 053 054 055 011 062 063 064 056 009 010 012 016 017 065 066 067 068 069 070 004 121 122 123 124 125 126 018 019 020 079 080 081 082 083 013 014 015 071 072 073 074 075 076 077 078 021 022 084 085 086 087 088 089 025 026 097 098 099 100 033 034 035 115 116 117 118 119 120 037 038 139 140 141 142 143 144 145 146 147 148 149 027 028 029 030 101 102 103 104 105 106 107 023 024 090 091 092 093 094 095 096 046 047 128 129 130 131 134 135 136 137 138 031 032 039 040 041 042 043 044 045 048 049 050 108 109 110 111 112 113 114 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182
-- child weight-based dose without a stated maximum: 74 — 001 003 053 054 062 005 005 006 057 058 059 009 012 017 068 122 122 123 124 126 126 079 082 083 013 073 077 022 084 085 085 087 089 026 098 033 033 034 034 034 034 034 116 038 140 141 143 146 146 030 104 107 091 093 094 095 046 131 032 039 041 042 043 043 108 109 113 114 114 114 153 153 164 177
-- adult dose has no number: 65 — 011 011 010 069 004 004 004 004 036 122 122 122 125 125 125 125 022 085 085 085 085 085 085 146 186 187 188 189 194 195 196 197 198 199 101 183 184 191 192 193 204 205 206 207 208 209 210 211 211 211 213 213 213 114 114 114 162 190 200 201 202 203 212 212 212
+- undated reference: 174 — 001 002 003 051 053 054 055 007 008 011 061 062 063 064 005 006 057 010 012 016 017 065 066 068 069 004 036 121 122 123 124 125 126 127 018 019 020 079 080 081 082 083 013 014 015 071 072 073 074 075 076 078 021 022 084 085 086 087 088 089 025 026 097 098 100 033 034 035 115 117 037 038 139 140 141 142 143 144 145 146 147 148 149 185 186 187 188 189 194 195 196 197 198 199 027 028 029 030 101 102 103 104 105 106 023 024 091 092 046 047 128 130 131 132 133 134 135 136 137 138 183 184 191 192 193 031 032 039 040 041 042 043 044 045 048 049 050 108 109 110 112 113 114 150 151 152 153 154 156 157 158 159 160 161 163 165 166 167 168 169 170 171 172 173 174 175 178 179 181 182 190 200 201 202
+- no linked source: 128 — 051 062 064 056 012 016 017 067 068 069 070 121 122 123 124 125 126 078 025 026 097 098 099 100 033 034 035 115 116 117 118 119 120 037 038 139 140 141 142 143 144 145 146 147 148 149 027 028 029 030 101 102 103 104 105 106 107 023 024 090 091 092 093 094 095 096 046 047 128 129 130 131 134 135 136 137 138 031 039 040 041 042 043 044 045 048 049 050 108 109 110 111 112 113 114 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182
+- adult dose has no number: 73 — 011 011 011 011 063 063 069 004 004 004 004 036 122 122 122 125 125 125 125 080 083 071 076 022 022 085 085 085 085 085 085 146 186 187 188 189 194 195 196 197 198 199 101 183 184 191 192 193 204 205 206 207 208 209 210 211 211 211 213 213 213 114 114 114 162 190 200 201 202 203 212 212 212
+- child weight-based dose without a stated maximum: 72 — 001 003 053 054 062 005 005 006 057 058 059 009 012 017 068 122 122 123 124 126 126 082 083 073 077 022 084 085 085 087 089 026 098 033 033 034 034 034 034 034 116 038 140 141 143 146 146 030 104 107 091 093 094 095 046 131 032 039 041 042 043 043 108 109 113 114 114 114 153 153 164 177
 - investigations do not say tests must not delay treatment or transfer: 32 — 051 053 061 122 020 081 076 077 078 097 098 099 100 140 141 143 147 149 186 188 194 195 199 101 103 104 105 096 152 171 179 180
 - disposition names no ambulance, hospital, transfer or retrieval: 7 — 195 196 184 193 210 200 202
 - first 30 seconds do not name 000 or an ambulance: 3 — 054 075 098

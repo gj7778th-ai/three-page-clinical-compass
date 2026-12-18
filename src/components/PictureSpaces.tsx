@@ -70,17 +70,17 @@ export function HeadingPictureSpaces() {
     const scan = () => {
       const skip = "nav,header,[data-no-picture-tools],[data-picture-space],dialog,[role=dialog]";
       // Presentation sheet sections (Step boxes) get a space at the end of their body; articles and history/examination chapters one per h2 section.
-      const secs = Array.from(document.querySelectorAll<HTMLElement>("section.sec")).filter((x) => !x.closest(skip) && x.querySelector(":scope > .sec-b"));
+      const secs = Array.from(document.querySelectorAll<HTMLElement>("section.sec")).filter((x) => !x.closest(skip) && !x.closest('[data-sheet-hydrated="false"]') && x.querySelector(":scope > .sec-b"));
       const hs = Array.from(document.querySelectorAll<HTMLElement>("main h2, article h2, .guide-html h2, .prose h2, section h2")).filter((h) => !h.closest(skip) && !h.closest("section.sec") && (h.textContent ?? "").trim());
       const title = (x: HTMLElement) => (x.matches("section.sec") ? x.querySelector(":scope > .sec-h")?.textContent : x.textContent) ?? "";
       // Presentation sheets (owner 14 Dec 2026): spaces only in Physical Examination and Investigations, plus one owner plate at the end.
       const sheet = /^\/p\//.test(path);
-      const all = sheet ? secs.filter((x) => /history|examination|investigation/i.test(title(x))) : [...secs, ...hs];
+      const all = sheet ? secs.filter((x) => /history|examination|investigation/i.test(title(x)) || x.dataset["step"] === "5") : [...secs, ...hs];
       const s = all.map(title).join("|"); if (s === sig) return; sig = s;
       nodes.forEach(({ node }) => node.remove());
       const seen = new Map<string, number>();
       nodes = all.map((h) => {
-        const base = sheet ? (/investigation/i.test(title(h)) ? "investigations" : /examination/i.test(title(h)) ? "examination" : "history") : slugify(title(h).replace(/[▾▸]/g, "")); const n = (seen.get(base) ?? 0) + 1; seen.set(base, n);
+        const base = sheet ? (h.dataset["step"] === "5" ? "office-tests" : /investigation/i.test(title(h)) ? "investigations" : /examination/i.test(title(h)) ? "examination" : "history") : slugify(title(h).replace(/[▾▸]/g, "")); const n = (seen.get(base) ?? 0) + 1; seen.set(base, n);
         const node = document.createElement("div"); node.dataset["pictureSpace"] = "1";
         if (h.matches("section.sec")) h.querySelector(":scope > .sec-b")?.append(node);
         else { let next = h.nextElementSibling; while (next && next.tagName !== "H2" && !next.querySelector?.("h2")) next = next.nextElementSibling; if (next) next.before(node); else h.parentElement?.append(node); }
@@ -91,7 +91,7 @@ export function HeadingPictureSpaces() {
       setTargets(nodes);
     };
     const mo = new MutationObserver(() => { clearTimeout(t); t = setTimeout(scan, 300); });
-    mo.observe(document.body, { childList: true, subtree: true }); t = setTimeout(scan, 300);
+    mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-sheet-hydrated"] }); t = setTimeout(scan, 300);
     return () => { mo.disconnect(); clearTimeout(t); nodes.forEach(({ node }) => node.remove()); setTargets([]); };
   }, [path, owner]);
   return <>{targets.map(({ key, node }) => createPortal(<Space page={path} k={key} owner={owner} />, node, key))}</>;

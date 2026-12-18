@@ -1,4 +1,10 @@
 # Open tasks (newest first)
+- [x] Emergency chapter: audited all 213 sheets; 0 structural defects; fixed 41 review records with provenance retained, current correction guards and saved-edit display. Emergency tests and desktop/mobile checks passed (18 Dec).
+- [ ] Emergency clinical verification: pattern flags on 211 sheets (undated/unlinked references, dose/transfer queries) need individual source/clinician review; not treated as confirmed errors. No invented doses.
+- [x] Correct shared full-condition/test matching, opening-condition cells, history grouping and sensory-index associations; all 2,377 packaged sources structurally scanned (18 Dec).
+- [ ] Individual clinical table/history review remains: original authored errors cannot be inferred safely from names; see docs/audits/table-history-flags-20261218.json. Requires clinician/source verification, not blanket regeneration.
+- [x] Shared clinical Steps 5–9 wired; 2,032 structurally covered, original source JSON unchanged; tested on desktop/mobile (18 Dec).
+- [x] CCFP: 12 paired-problem study drills appended to the existing guide, three consultation prompts and bounded written practice; desktop/mobile checked. These are not full SOO/SAMP stations (18 Dec).
 - [ ] Chest pain only: preserve original sections, refine history/examination, compact live layout, verify and commit (18 Dec).
 - [ ] Correct adaptive history substring routing (Digestive/STI, Bites & Stings/STI, high-pitched/itch) and verify representative sheets — owner 16 Dec 2026.
 - Book-topic run: timed out; accepted drafts loaded (MCQ 8,116, +97; other formats unchanged). Resume isolated at /tmp/book-resume; merge new drafts and checkpoint entries after completion. MCCQE excluded from this runner while its dedicated run remains active to avoid duplicate writing.

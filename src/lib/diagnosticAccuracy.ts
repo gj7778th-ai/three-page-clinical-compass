@@ -16,13 +16,21 @@ const MODALITY: [string, RegExp][] = [
   ["reflex", /\b(reflex|reflexes|jerk|babinski|plantar|clonus|hoffmann)/i],
 ];
 function modality(t: string): string | undefined { return MODALITY.find(([, r]) => r.test(t))?.[0]; }
+/** An authored index cannot put a sensory finding under a non-sensory technique. */
+function compatible(row: {area?: string; detail?: string}, finding: unknown): boolean {
+  const sign = String((finding as {sign?: unknown} | undefined)?.sign ?? "");
+  const signMod = modality(sign), rowMod = modality(row.area ?? "");
+  if (rowMod && signMod && rowMod !== signMod) return false;
+  if (signMod === "sensory" && !/sensory|sensation|touch|pinprick|discrimination|vibration|proprioception|dermatom/i.test(`${row.area ?? ""} ${row.detail ?? ""}`)) return false;
+  return true;
+}
 function words(t: string): Set<string> {
   return new Set(t.toLowerCase().replace(/[^a-z0-9\s-]/g, " ").split(/\s+/).filter((w) => w.length >= 4 && !STOP.has(w)));
 }
 /** Authored findingIndex wins; otherwise match the sign's own words to this step, never across sensory/motor/reflex modalities. */
 export function examinationFinding<T>(row: { findingIndex?: number; area?: string; detail?: string }, findings: T[] | undefined): T | undefined {
   const i = row.findingIndex;
-  if (i !== undefined && Number.isInteger(i) && i >= 0) return findings?.[i];
+  if (i !== undefined && Number.isInteger(i) && i >= 0) return compatible(row, findings?.[i]) ? findings?.[i] : undefined;
   if (!findings?.length || !row.area) return undefined;
   const area = row.area, rowText = `${area} ${row.detail ?? ""}`;
   const rowWords = words(rowText);
@@ -45,7 +53,7 @@ export function examinationFindings<T>(rows: { findingIndex?: number; area?: str
   const out: (T | undefined)[] = rows.map(() => undefined);
   if (!findings?.length) return out;
   const used = new Set<number>();
-  rows.forEach((r, i) => { const k = r.findingIndex; if (k !== undefined && Number.isInteger(k) && k >= 0 && findings[k] !== undefined) { out[i] = findings[k]; used.add(k); } });
+  rows.forEach((r, i) => { const k = r.findingIndex; if (k !== undefined && Number.isInteger(k) && k >= 0 && findings[k] !== undefined && compatible(r, findings[k]) && !used.has(k)) { out[i] = findings[k]; used.add(k); } });
   const pairs: [number, number, number][] = [];
   rows.forEach((r, i) => {
     if (out[i] !== undefined || r.findingIndex !== undefined || !r.area) return;

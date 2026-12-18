@@ -13,7 +13,16 @@ Chest pain (catalogue 26, P1) is the model. Source instructions: owner's "MASTER
 - Step 1A well / unwell / emergency with icons; long arrow 1A → 2A; Step 1B keeps emergency actions and the 000 list visible, with full ABCDE details in a compact, initially closed dropdown.
 - Step 2A: two opening questions, patient reply under question 1, then numbered questions grouped by the framework in `redesign.framework` (SOCRATES for pain); focused clarification only where it has content.
 - Step 2B: risk-factor bullets, other histories with icons, prompts small in slate blue.
-- Steps 3–10: compact tables; pictures only in the examination and investigation picture cards.
+- Steps 3–4: existing examination cards unchanged.
+- Step 5: Immediate & Bedside Office Tests; existing indicated ECG exhibits inside this card.
+- Step 6: Clinical Risk Stratification & Scoring Tools; original tools/actions plus setting limitations. Tools requiring hospital results are not GP discharge rules.
+- Step 7: Further Investigations & Outpatient Workup; includes urgent hospital/specialist tests, not only outpatient work. Original investigation picture slots remain here.
+- Step 8: Pathology – Positive Results & Diagnostic Cutoffs.
+- Step 9: Imaging – Positive Signs & Radiological Findings.
+- Step 10: original decision pathway unchanged.
+- This sequence is shared with `SheetExam` and explicitly activated investigation modules on mixed/advisory sheets. It needs no mass JSON rewrite or `redesign` block on those sheets; other master-template features still require sheet-by-sheet rollout.
+- Empty applicable sections retain their number with a source-content notice, not invented tests/scores. Unrecognised/combined test names are retained and flagged for placement review.
+- Compact tables and existing pictures/controls preserved. New office picture slots use `space:office-tests`; existing `space:investigations` stays with Step 7.
 - Step 11: five-group matrix plus related-sheet links (no separate "similar conditions" card).
 - Step 12: Condition · Medication · Adult dose · Common side effects · Contraindications and cautions; other causes; key medication tables; special groups.
 - Step 13: Procedures | Home care, monitoring, self-care; verified PBS notes in indigo.
@@ -26,4 +35,4 @@ Chest pain (catalogue 26, P1) is the model. Source instructions: owner's "MASTER
 - Legacy auto-generated treatment rows (aspirin under reflux, glyceryl trinitrate under pulmonary embolism, non-zoster regimens under shingles) are no longer rendered; those conditions show their authored Step 11 management instead.
 - PBS checked 18 Dec 2026 on pbs.gov.au: ticagrelor 90 mg (item 1418P, streamlined 5746), glyceryl trinitrate spray (13549D, restricted benefit), colchicine 500 microgram (3410L, unrestricted). Aspirin, clopidogrel, metoprolol not re-checked.
 - Not independently verified (needs owner review): medicines marked †, the twelve added drug-reference rows, per-medicine side-effect wording in Step 12, breastfeeding advice (none on the original).
-- Pictures: no hand-placed, automatic or owner-uploaded pictures are attached to this sheet; only the ECG strips, which sit in Step 8.
+- Pictures: no hand-placed, automatic or owner-uploaded pictures are attached to this sheet; only the ECG strips, which now sit inside Step 5.

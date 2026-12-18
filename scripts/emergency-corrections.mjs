@@ -148,7 +148,7 @@ export const EDITS = [
   ['EMG-061', 'set', ['management', 3, 'detail'], '30 compressions to two breaths', `Start CPR: ${PCPR}; 100–120 compressions per minute; use AED.`, 'CPR ratio distinguished', ['ANZCOR121']],
   ['EMG-061', 'ref', 'ANZCOR. Guideline 4: Airway. n.d.', R.ANZCOR4, 'Dated, linked source', ['ANZCOR4']],
   ['EMG-061', 'ref', null, R.ANZCOR121, 'Paediatric life support source added', ['ANZCOR121']],
-  ['EMG-003', 'set', ['first5Minutes', 2], 'If two trained healthcare providers are available', 'Clinicians trained in paediatric basic life support use 15 compressions to 2 breaths (whether one or two rescuers), giving 2 initial breaths first if a bag-mask is immediately at hand; otherwise use 30:2. Change compressors approximately every 2 minutes with minimal interruption.', '15:2 depends on paediatric life-support training, not on having two rescuers', ['ANZCOR121']],
+  ['EMG-003', 'set', ['first5Minutes', 2], 'PBLS-trained clinicians continue 15:2; rescuers unfamiliar with PBLS use 30:2. Rotate compressors about every two minutes with minimal pauses.', 'Clinicians trained in paediatric basic life support (PBLS) continue 15:2; rescuers unfamiliar with PBLS use 30:2. Rotate compressors about every two minutes with minimal pauses.', 'Expand PBLS while preserving the newer resuscitation wording and ratios', ['ANZCOR121']],
   ['EMG-003', 'ref', null, R.ANZCOR121, 'Paediatric life support source added', ['ANZCOR121']],
   ['EMG-036', 'set', ['primarySurvey', 8, 'act'], 'with 30:2 compressions to breaths', `Start infant CPR at 100–120 compressions/minute, depth one-third of chest: ${PCPR}. Attach AED as soon as available; follow prompts. Use paediatric pads if available.`, 'CPR ratio distinguished', ['ANZCOR121']],
   ['EMG-036', 'ref', null, R.ANZCOR121, 'Paediatric life support source added', ['ANZCOR121']],
@@ -211,6 +211,21 @@ export const EDITS = [
   ['EMG-192', 'ref', null, R.ACI_LIMB, 'Adult Australian limb-injury source added', ['ACI_LIMB']],
 ];
 
+// Preserve targeted AI review provenance without presenting a review date as clinician approval.
+const TARGETED = {
+  resuscitation: [1,2,3,4,52,53,54,55], respiratory: [9,10,11,63,65,66],
+  cardiovascular: [13,14,15,71,72,73,74,75,76,77],
+  "haemorrhage and shock": [18,19,20,32,79,80,81,82,83],
+  "infection and sepsis": [21,22,84,85,86,87,88,89],
+};
+for (const [topic, numbers] of Object.entries(TARGETED)) for (const number of numbers) {
+  const id = `EMG-${String(number).padStart(3, "0")}`;
+  const prior = `AI-drafted; targeted ${topic} safety review, clinician verification pending`;
+  EDITS.push([id, "set", ["review"], prior, "AI-drafted, unreviewed", "Keep explicit unreviewed status; targeted AI comparison is not clinician approval", []]);
+  EDITS.push([id, "set", ["reviewDate"], "2026-12-16", null, "Remove the clinician-review date; preserve the AI comparison date in its own note", []]);
+  EDITS.push([id, "insert", ["targetedReviewNotes"], null, {date:"2026-12-16",status:prior}, "Retain the original targeted AI review provenance", []]);
+}
+
 export const UNCERTAIN = [
   'Glucagon for beta-blocker-associated refractory anaphylaxis (EMG-005, 006, 058, 059) is not in the ASCIA 2026 web guideline or flowcharts read; doses left unchanged and need checking against AMH / Therapeutic Guidelines (paywalled, not accessed).',
   'Child salbutamol puff counts by age (EMG-005, 057, 058) follow asthma first-aid convention; ASCIA states 8–12 puffs or 5 mg nebulised without an age split. Left unchanged.',
@@ -243,6 +258,8 @@ export function applyEdits(load) {
       const [, , path, expect, value, reason] = e;
       const cur = get(s, path);
       if (same(cur, value)) continue;
+      // A later supplied respiratory correction already contains this action; do not replace its extra safety detail.
+      if (id === "EMG-065" && path.join(".") === "first30Seconds.0" && cur === "DRSABCD: check danger and response; immediately call 000 for advanced paediatric ambulance support and send for help; assess airway and breathing; start CPR and attach an AED if unresponsive and not breathing normally.") continue;
       if (typeof cur !== 'string' || !cur.includes(expect)) { problems.push(`${id} ${path.join('.')}: expected wording not found`); continue; }
       put(s, path, value); changes.push({ id, field: path.join('.'), before: cur, after: value, reason, sources: src });
     } else if (op === 'insert') {

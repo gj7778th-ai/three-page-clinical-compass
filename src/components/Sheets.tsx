@@ -5,7 +5,7 @@ import { examinationFindings } from "@/lib/diagnosticAccuracy";
 import { useEffect, useState } from "react";
 import { ecgKeys } from "@/lib/ecgResolve";
 import { ZoomImage } from "./ZoomImage";
-import { Link } from "@tanstack/react-router";
+import { Link, useHydrated } from "@tanstack/react-router";
 import { evidenceFor } from "@/lib/evidence";
 import { GreenDrugs } from "@/components/GreenDrugs";
 import { highlight } from "@/lib/highlight";
@@ -14,12 +14,13 @@ import { useLayoutEffect, useRef, type ReactNode } from "react";
 /** Screen sheets follow their content without shrinking text or reserving blank page space. */
 export function FitSheet({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
+  const hydrated = useHydrated();
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
     highlight(el);
   }, [children]);
-  return <div ref={ref} className="sheet">{children}</div>;
+  return <div ref={ref} className="sheet" data-sheet-hydrated={hydrated ? "true" : "false"}>{children}</div>;
 }
 import type { Presentation } from "@/lib/presentations";
 import { presentationChapters } from "@/lib/chapters";
@@ -41,10 +42,13 @@ import { atlasTags, familyPattern, adminWorkbook } from "@/lib/gpAtlas";
 import { HistoryFull } from "@/components/HistoryFull";
 import { findStandardTx, findAllDrugs, specialActionsFor } from "@/lib/standardTx";
 import { presentationModules } from "@/lib/presentationClassification";
+import { splitInvestigations, ecgIndicated, misplacedCardiacTool, isUnrecognisedTest, isAmbiguousTest, STEP5_TITLE, STEP6_TITLE, STEP7_TITLE, STEP8_TITLE, STEP9_TITLE, FURTHER_SETTING_NOTE, RISK_SETTING_NOTE, type InvestigationRow } from "@/lib/investigationSplit";
+import { clinicalIdentity, namesCondition, matchingTest } from "@/lib/clinicalMatching";
+import { investigationIcon } from "@/lib/clinicalIcons";
 
 type Color = "blue" | "red" | "green" | "orange" | "purple" | "teal";
 
-const STEP_SYMBOLS = { "1A": ShieldCheck, "1B": AlertTriangle, "2": ClipboardList, "2A": ClipboardList, "2B": ClipboardList, "19": ListChecks, "3": Stethoscope, "4": Search, "5": FlaskConical, "6": Microscope, "7": ScanLine, "8": Activity, "9": HeartPulse, "10": Route, "11": Search, "12": Pill, "13": Syringe, "14": Pill, "15": ShieldCheck, "16": BookOpen, "17": CalendarCheck, "18": AlertTriangle } as const;
+const STEP_SYMBOLS = { "1A": ShieldCheck, "1B": AlertTriangle, "2": ClipboardList, "2A": ClipboardList, "2B": ClipboardList, "19": ListChecks, "3": Stethoscope, "4": Search, "5": Activity, "6": ShieldCheck, "7": FlaskConical, "8": Microscope, "9": ScanLine, "10": Route, "11": Search, "12": Pill, "13": Syringe, "14": Pill, "15": ShieldCheck, "16": BookOpen, "17": CalendarCheck, "18": AlertTriangle } as const;
 function sectionSymbol(n: string | undefined, title: string) {
   const k = n?.replace(/^Step\s*/i, "") as keyof typeof STEP_SYMBOLS | undefined;
   if (k && STEP_SYMBOLS[k]) return STEP_SYMBOLS[k];
@@ -89,20 +93,15 @@ export const Ticks = ({ items, cross, check, drugs }: { items: string[]; cross?:
 const words = (t: string | undefined | null) => new Set(((t ?? "").toLowerCase().match(/[a-z]{3,}/g) ?? []).filter((w) => !STOP.has(w)));
 const STOP = new Set(["with", "your", "have", "does", "what", "when", "there", "that", "this", "from", "been", "pain", "patient", "check", "look", "signs", "about", "any", "other", "and", "the", "for", "due", "not", "per"]);
 /** Investigation results pair only with a result for the same test, never on one shared word. */
-function sameTest<T>(test: string, list: T[] | undefined, key: (x: T) => string): T | undefined {
-  const t = test.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
-  if (!t) return undefined;
-  return list?.find((x) => { const k = key(x).toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim(); return !!k && (k.includes(t) || t.includes(k)); });
-}
+const sameTest = matchingTest;
 
 /** One management row for every differential not already covered in conditionMgmt, matched to sheet drugs and procedures by shared words. */
 function ddxRows(p: Presentation) {
   const d = p.differentials ?? { common: [], lessCommon: [], rare: [] };
   const all = [...(d.common ?? []), ...(d.lessCommon ?? []), ...(d.rare ?? [])];
-  const covered = (x: string) => (p.conditionMgmt ?? []).some((c) => { const w = words(c.condition); return [...words(x)].some((k) => w.has(k)); });
+  const covered = (x: string) => (p.conditionMgmt ?? []).some(c => clinicalIdentity(c.condition) === clinicalIdentity(x));
   return all.filter((x) => !covered(x)).map((ddx) => {
-    const w = words(ddx);
-    const hit = (t: string) => [...words(t)].some((k) => w.has(k));
+    const hit = (t: string) => namesCondition(t, ddx);
     return { ddx, drugs: (p.drugs ?? []).filter((x) => hit(x.indication)), proc: (p.procedures ?? []).filter((x) => hit(x.procedure + " " + x.indication)) };
   });
 }
@@ -177,17 +176,59 @@ export function SheetOne({ p }: { p: Presentation }) {
   );
 }
 
+/** Shared source-row rendering: test results match the same named test, never a topic keyword. */
+export function InvestigationRows({ p, rows }: { p: Presentation; rows: readonly InvestigationRow[] }) {
+  const f = p.positiveFindings;
+  return rows.length ? <table className="grid-t cp-table" data-v2=""><thead><tr><th>Investigation</th><th>Indication</th><th>Positive or abnormal finding → significance</th></tr></thead><tbody>{rows.map((e, i) => {
+    const Icon = investigationIcon(e.test);
+    const blood = sameTest(e.test, f?.bloods, x => x.test);
+    const image = sameTest(e.test, f?.imaging, x => x.modality);
+    const positive = e.positive ?? (blood ? `${blood.result} → ${blood.suggests}` : image ? `${image.finding} → ${image.suggests}` : undefined);
+    return <tr key={i}><td className="lbl" data-label="Investigation"><Icon aria-hidden="true" className="cp-sys" />{e.test}{(isUnrecognisedTest(e.test) || isAmbiguousTest(e.test)) && <small className="block cp-prompt">Placement needs review; original combined or unrecognised test wording retained.</small>}</td><td data-label="Indication">{e.detail}</td><td data-label="Positive or abnormal finding">{positive}</td></tr>;
+  })}</tbody></table> : null;
+}
+
+/** Existing ECG exhibits are displayed only when the source sheet names an ECG indication. */
+export function PresentationEcg({ p }: { p: Presentation }) {
+  const f = p.positiveFindings;
+  const ecg = ecgKeys(p.ecgPatterns as unknown[] | undefined, ECG_PATTERNS);
+  return ecgIndicated(p) ? <>
+              <h4 className="font-semibold">ECG – Normal vs Abnormal</h4>
+            <div className="grid grid-cols-2 gap-[1mm]">{ecg.map((k) => <EcgStrip key={k} kind={k} />)}</div>
+            <table className="grid-t mt-[1mm]"><tbody>{f?.ecg?.map((x, i) => <tr key={i}><td className="lbl">{x.finding}</td><td>{x.suggests}</td></tr>)}</tbody></table>
+            <p className="no-print mt-[1mm] text-[0.8em]">📈 Read more in the ECG Interpretation chapter: {ecg.filter((k) => ECG_FOR_STRIP[k]).map((k, i) => <span key={k}>{i ? " · " : ""}<Link to="/ecg/$slug" params={{ slug: ECG_FOR_STRIP[k]! }} className="font-semibold underline">{ECG_PATTERNS[k]?.label ?? k}</Link></span>)}{!ecg.some((k) => ECG_FOR_STRIP[k]) && <Link to="/ecg/$slug" params={{ slug: "normal-ecg-and-systematic-reading" }} className="font-semibold underline">Systematic reading</Link>}</p>
+  </> : null;
+}
+
+/** Preserve supplied risk content; notices are not new scores or discharge rules. */
+export function RiskAssessment({ p, assessments }: { p: Presentation; assessments: readonly InvestigationRow[] }) {
+  const tool = p.riskTool;
+  const hasTool = !!tool?.rows?.length || !!tool?.actions?.length;
+  return <>
+    <p className="cp-clinical-caution">{RISK_SETTING_NOTE}</p>
+    {hasTool && <>
+      <h4 className="cp-sub">{tool.name}</h4>
+      {misplacedCardiacTool(tool.name, p.presentation) && <p className="cp-clinical-caution">Source risk tool needs topic-specific clinical review; do not apply it to this presentation without checking suitability.</p>}
+      {!!tool.rows?.length && <table className="grid-t"><thead><tr>{tool.columns?.map((c, i) => <th key={i}>{c}</th>)}</tr></thead><tbody>{tool.rows.map((r, i) => <tr key={i}>{(Array.isArray(r) ? r : Object.values(r ?? {})).map((c, j) => <td key={j} className={j === 0 ? "lbl" : ""}>{String(c ?? "")}</td>)}</tr>)}</tbody></table>}
+      {!!tool.actions?.length && <><h4 className="cp-sub">Score and action</h4><ul className="cp-list">{tool.actions.map((a, i) => <li key={i}><b>{a.band}:</b> {a.action}</li>)}</ul></>}
+      {/\bHEART\b|\bTIMI\b|\bGRACE\b|\bEDACS\b/i.test(tool.name ?? "") && <p className="cp-clinical-caution">A cardiac score is not a stand-alone GP discharge rule. Use the intended hospital assessment pathway with required ECG and troponin results, not instead of urgent transfer for suspected acute coronary syndrome.</p>}
+    </>}
+    <InvestigationRows p={p} rows={assessments} />
+    {!hasTool && !assessments.length && <p className="cp-prompt">No structured risk tool supplied in this sheet. Use the presentation-specific emergency assessment and decision pathway; no score is implied.</p>}
+  </>;
+}
+
 /** Page 3: examination, positive signs, tests and their interpretation, risk score, pathway to working diagnosis. */
 export function SheetExam({ p }: { p: Presentation }) {
   const f = p.positiveFindings;
-  const ecg = ecgKeys(p.ecgPatterns as unknown[] | undefined, ECG_PATTERNS);
+  const { office, further, assessments } = splitInvestigations(p.investigations);
   const linkOv = useAllOverrides("plate-link");
   const removedLinks = new Set((linkOv.data ?? []).filter((o) => o.deleted).map((o) => o.key));
   const invPics = autoPicturesFor(p.number ?? p.id, removedLinks, "investigations");
   const signPics = [...picturesFor(p.number ?? p.id), ...autoPicturesFor(p.number ?? p.id, removedLinks, "examination"), ...findSignImagesFor((f?.exam ?? []).map((x) => `${x.sign} ${x.suggests}`))];
   return (
     <FitSheet>
-      <Header p={p} page={2} sub="Examination → positive signs → investigations & interpretation → risk score → working diagnosis" />
+      <Header p={p} page={2} sub="Examination → office tests → risk assessment → further tests → positive results → working diagnosis" />
       <div className="sheet-exam-flow">
           <Sec n="3" title="Focused Examination – step → positive finding" color="teal">
             <table className="grid-t"><tbody>
@@ -206,9 +247,16 @@ export function SheetExam({ p }: { p: Presentation }) {
               <p className="text-[6.5pt] text-muted-foreground print:hidden">Double-click a picture to enlarge.</p>
             </Sec>
           )}
-          <Sec n="5" title="Investigations (GP / Same Day)" color="green">
-            <table className="grid-t"><thead><tr><th>Test</th><th>Why / when</th><th>Possible positive → meaning</th></tr></thead><tbody>{p.investigations?.map((e, i) => { const pos = e.positive ?? (() => { const b = sameTest(e.test, f?.bloods, (x) => x.test); if (b) return `${b.result} → ${b.suggests}`; const m = sameTest(e.test, f?.imaging, (x) => x.modality); return m ? `${m.finding} → ${m.suggests}` : undefined; })();
-                return <tr key={i}><td className="lbl">{e.test}</td><td>{e.detail}</td><td className="text-foreground">{pos}</td></tr>; })}</tbody></table>
+          <Sec n="5" title={STEP5_TITLE} color="green">
+            <InvestigationRows p={p} rows={office} />
+            {!office.length && <p>No immediate office test specified in this sheet.</p>}
+            <PresentationEcg p={p} />
+          </Sec>
+          <Sec n="6" title={STEP6_TITLE} color="purple"><RiskAssessment p={p} assessments={assessments} /></Sec>
+          <Sec n="7" title={STEP7_TITLE} color="green">
+            <p className="cp-clinical-caution">{FURTHER_SETTING_NOTE}</p>
+            <InvestigationRows p={p} rows={further} />
+            {!further.length && <p>No further investigations specified in this sheet.</p>}
             {(() => { const fp = familyPattern(p.presentation); return fp ? <p className="mt-[0.4mm]"><b className="text-navy">Choose / avoid:</b> {fp.tests.join(" · ")}</p> : null; })()}
           </Sec>
           {invPics.length > 0 && (
@@ -216,29 +264,15 @@ export function SheetExam({ p }: { p: Presentation }) {
               <div className="grid grid-cols-2 gap-[1.2mm] sm:grid-cols-3">{invPics.map((s) => <ZoomImage key={s.src} src={s.src} alt={s.sign} caption={s.caption} />)}</div>
             </Sec>
           )}
-          {f?.bloods?.length ? <Sec n="6" title="Pathology – positive results" color="purple">
-            <table className="grid-t"><tbody>{f.bloods.map((x, i) => <tr key={i}><td className="lbl">{x.test}</td><td><b>{x.result}</b> – {x.suggests}</td></tr>)}</tbody></table>
-          </Sec> : null}
-          {f?.imaging?.length ? <Sec n="7" title="Imaging – positive signs" color="blue">
-            <table className="grid-t"><tbody>{f.imaging.map((x, i) => <tr key={i}><td className="lbl">{x.modality}</td><td><b>{x.finding}</b> – {x.suggests}</td><td className="text-[0.72em]"><DiagnosticAccuracy claim={x} /></td></tr>)}</tbody></table>
-          </Sec> : null}
-          {needsEcg(p.number, p.presentation) && <Sec n="8" title="ECG – Normal vs Abnormal" color="red">
-            <div className="grid grid-cols-2 gap-[1mm]">{ecg.map((k) => <EcgStrip key={k} kind={k} />)}</div>
-            <table className="grid-t mt-[1mm]"><tbody>{f?.ecg?.map((x, i) => <tr key={i}><td className="lbl">{x.finding}</td><td>{x.suggests}</td></tr>)}</tbody></table>
-            <p className="no-print mt-[1mm] text-[0.8em]">📈 Read more in the ECG Interpretation chapter: {ecg.filter((k) => ECG_FOR_STRIP[k]).map((k, i) => <span key={k}>{i ? " · " : ""}<Link to="/ecg/$slug" params={{ slug: ECG_FOR_STRIP[k]! }} className="font-semibold underline">{ECG_PATTERNS[k]?.label ?? k}</Link></span>)}{!ecg.some((k) => ECG_FOR_STRIP[k]) && <Link to="/ecg/$slug" params={{ slug: "normal-ecg-and-systematic-reading" }} className="font-semibold underline">Systematic reading</Link>}</p>
-          </Sec>}
+          <Sec n="8" title={STEP8_TITLE} color="purple">
+            <table className="grid-t"><tbody>{f?.bloods?.map((x, i) => <tr key={i}><td className="lbl">{x.test}</td><td><b>{x.result}</b> – {x.suggests}</td></tr>)}</tbody></table>
+            {!f?.bloods?.length && <p>No positive pathology results supplied in this sheet.</p>}
+          </Sec>
+          <Sec n="9" title={STEP9_TITLE} color="blue">
+            <table className="grid-t"><tbody>{f?.imaging?.map((x, i) => <tr key={i}><td className="lbl">{x.modality}</td><td><b>{x.finding}</b> – {x.suggests}</td><td className="text-[0.72em]"><DiagnosticAccuracy claim={x} /></td></tr>)}</tbody></table>
+            {!f?.imaging?.length && <p>No positive imaging findings supplied in this sheet.</p>}
+          </Sec>
       </div>
-      {p.riskTool?.rows?.length ? <div className={`grid gap-[1.5mm] ${p.riskTool.actions?.length ? "grid-cols-[minmax(0,2.1fr)_minmax(0,1fr)]" : "grid-cols-1"}`}>
-        <Sec n="9" title={`Risk Stratification – ${p.riskTool.name}`} color="purple">
-          <table className="grid-t">
-            <thead><tr>{p.riskTool.columns?.map((c, i) => <th key={i}>{c}</th>)}</tr></thead>
-            <tbody>{p.riskTool.rows.map((r, i) => <tr key={i}>{(Array.isArray(r) ? r : Object.values(r ?? {})).map((c, j) => <td key={j} className={j === 0 ? "lbl" : ""}>{String(c ?? "")}</td>)}</tr>)}</tbody>
-          </table>
-        </Sec>
-        {p.riskTool.actions?.length ? <Sec title="Score & Action" color="orange">
-          {p.riskTool.actions?.map((a, i) => <p key={i} className="mb-[0.6mm]"><b className="text-sec-red">{a.band}:</b> {a.action}</p>)}
-        </Sec> : null}
-      </div> : null}
       {p.pathway?.length ? <Sec n="10" title="Lead-Up to Working Diagnosis – Decision Pathway" color="blue">
         <div className="flex flex-wrap items-stretch gap-[1mm]">
           {p.pathway.map((s, i) => (

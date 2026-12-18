@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Flag } from "lucide-react";
 import { consolidateVariants, type VariantDdx } from "@/lib/consolidateVariants";
+import { clinicalIdentity } from "@/lib/clinicalMatching";
 import { GreenDrugs } from "@/components/GreenDrugs";
 // Step 11 decision matrix (owner standard, 14 Dec 2026): five coloured groups × five columns, rows never split across pages.
 import { Points } from "@/components/studio/Points";
@@ -11,13 +12,15 @@ const GROUPS: [string, string, string, string][] = [
   ["D", "D. Serious – not to be missed", "bg-sec-red", "text-sec-red"], ["E", "E. Masquerades and atypical presentations", "bg-sec-blue", "text-sec-blue"],
 ];
 
-const key = (s: string) => s.toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z0-9 ]+/g, " ").trim().split(/\s+/).slice(0, 2).join(" ");
+const key = clinicalIdentity;
 const DISPO: Record<string, string> = { common: "Manage in general practice; review in 1–2 weeks or sooner if worse", uncommon: "Confirm with targeted tests; refer if confirmed or not improving", rare: "Specialist referral when suspected", mustNotMiss: "Same-day emergency assessment or urgent referral", masquerade: "Treat the underlying cause; review when results return" };
 type Src = { differentials?: { common?: string[]; lessCommon?: string[]; rare?: string[] }; notToBeMissed?: { condition: string; why?: string; ruleOut?: string }[]; conditionMgmt?: { condition: string; medicines?: string }[] };
-/** Zero-credit five-group rows from data already on every sheet (owner 15 Dec 2026). Management only when the condition name matches exactly on its first two words. */
+/** Zero-credit five-group rows from data already on every sheet (owner 15 Dec 2026). Management only when the condition name matches exactly on its full name. */
 export function buildRows(p: Src, split: (l?: string[]) => { other: string[]; mustNotMiss: string[] }): Row[] {
-  const mg = new Map((p.conditionMgmt ?? []).map((c) => [key(c.condition), c.medicines ?? ""]));
-  const m = (c: string) => mg.get(key(c)) || undefined;
+  const m = (c: string) => {
+    const matches = (p.conditionMgmt ?? []).filter(row => key(row.condition) === key(c));
+    return matches.length === 1 ? matches[0]?.medicines || undefined : undefined;
+  };
   const d = p.differentials ?? {}; const rows: Row[] = []; const nm = new Set<string>();
   for (const [tier, list] of [["common", d.common], ["uncommon", d.lessCommon], ["rare", d.rare]] as const) {
     const sp = split(list as string[] | undefined);

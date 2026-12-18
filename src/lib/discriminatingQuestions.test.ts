@@ -33,3 +33,15 @@ describe("questions come from the sheet's own causes", () => {
     expect(mergeDiscriminatingQuestions({ ...base, discriminators: [d, { ...d, question: "belching all day" }] } as never)).toHaveLength(1);
   });
 });
+
+describe("condition columns and coverage", () => {
+  it("puts the condition, not the patient's words, in the condition column", () => {
+    const rows=mergeDiscriminatingQuestions({number:90,presentation:"Abdominal pain",openingQuestions:[{patientSays:"It hurts after meals",ask:"Does food bring it on?",pointsTo:"Biliary colic"}]} as never);
+    expect(rows[0]?.cause).toBe("Biliary colic");
+    expect(rows[0]?.cause).not.toBe("It hurts after meals");
+  });
+  it("does not suppress a missing question because another condition shares one word", () => {
+    const rows=mergeDiscriminatingQuestions({number:90,presentation:"Abdominal pain",discriminators:[{question:"First source question?",cause:"Pulmonary hypertension",positive:"Source cue"}],template:{ddxRows:[{tier:"mustNotMiss",condition:"Pulmonary embolism",discriminator:"Source embolism cue"}]}} as never);
+    expect(rows.map(r=>r.cause)).toContain("Pulmonary embolism");
+  });
+});

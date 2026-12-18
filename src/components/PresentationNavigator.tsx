@@ -5,7 +5,7 @@ const shortcuts = [
   { label: "Triage", pattern: /unwell|emergency assessment|immediate safety/i, icon: AlertTriangle, tone: "red" },
   { label: "History", pattern: /history|clarification questions/i, icon: ClipboardList, tone: "green" },
   { label: "Exam", pattern: /focused examination|mental state examination/i, icon: Stethoscope, tone: "teal" },
-  { label: "Tests", pattern: /investigations/i, icon: FlaskConical, tone: "blue" },
+  { label: "Tests", pattern: /immediate & bedside office tests|investigations/i, icon: FlaskConical, tone: "blue" },
   { label: "Differentials", pattern: /differential diagnosis|clinical differential assessment/i, icon: Search, tone: "purple" },
   { label: "Treatment", pattern: /treatment of each|indicated medicines|management plan/i, icon: Pill, tone: "blue" },
   { label: "Safety net", pattern: /safety.netting|safety plan/i, icon: ShieldCheck, tone: "red" },

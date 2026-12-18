@@ -74,3 +74,7 @@ ov += "<h2>Across all examinations</h2>" + "".join(sec(P[k], "xs-all") for k in 
 ov += '<p><a href="/exam-studio">Back to Exam Studio →</a></p>'
 (OUT / "exam-guide-overview.html").write_text(ov)
 print(len(secs), "sections;", [(s["part"], s["n"]) for s in secs])
+
+# Keep the dedicated CCFP practice supplement after every standard guide rebuild.
+import subprocess
+subprocess.run(["bun", str(ROOT / "scripts/build-ccfp-practice.mjs")], cwd=ROOT, check=True)

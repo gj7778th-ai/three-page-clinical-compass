@@ -29,6 +29,15 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
   const ownName = oq.archetype !== "pain" && /SOCRATES|PQRST|OPQRST/i.test(p.history?.mnemonic ?? "") ? "" : (p.history?.mnemonic ?? "");
   const seenOwn = new Set<string>();
   const ownItems = (p.history?.items ?? []).filter((h) => { const k = (h.question ?? (h as { detail?: string }).detail ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); if (!k || seenOwn.has(k)) return false; seenOwn.add(k); return true; });
+  const ownBy = (bucket: string) => ownItems.filter(h => historyBucket(h.question ?? (h as {detail?: string}).detail ?? "") === bucket);
+  const detailed = ((p.template as {historyQuestions?: {area?: string; q: string; why?: string}[]} | undefined)?.historyQuestions ?? []);
+  const detailBy = (bucket: string) => detailed.filter(h => historyBucket(h.q) === bucket);
+  const ownBody = (rows: typeof ownItems) => rows.map((h, i) => <tr key={i}><td className="lbl"><span className="letter mr-1">{h.letter}</span>{h.label}</td><td colSpan={2} className="history-question">{h.question ?? (h as {detail?: string}).detail}</td></tr>);
+  const detailBody = (rows: typeof detailed) => rows.map((h, i) => <tr key={i}><td className="lbl">{h.area ?? ""}</td><td className="history-question">{h.q}</td><td className="text-[0.9em]">{h.why ?? ""}</td></tr>);
+  const discriminating = !nc && !req ? mergeDiscriminatingQuestions(p) : [];
+  const by = (bucket: string) => discriminating.filter(d => historyBucket(d.question) === bucket);
+  const questionHead = <tr><th>Question to ask</th><th>Possible condition</th><th>Positive answer means</th></tr>;
+  const questionBody = (rows: typeof discriminating) => rows.map((d, i) => <tr key={i}><td className="history-question">{d.question}</td><td className="lbl">{d.cause}</td><td>{d.positive}{d.followUp ? <> → <i>then ask:</i> <span className="history-question">{d.followUp}</span></> : null}</td></tr>);
   const hx = HX.filter((g) => !(nc && g.clinicalOnly)).map((g, i) => ({ ...g, n: i + 2 }));
   const grp = (g: (typeof hx)[number]) => <Group key={g.key} t={`${g.n}. ${g.title}`} layout="question">{g.rows.map(([q, a], i) => <Row key={i} q={q} a={a} />)}</Group>;
   return (<>
@@ -44,23 +53,9 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
         <Group t={`2. Framework for this presentation – ${oq.name}`}>
           {oq.clarifiers.map(([l, q], i) => <tr key={i}><td className="lbl"><span className="letter mr-1">{l[0]}</span>{l}</td><td colSpan={2} className="history-question">{q}</td></tr>)}
         </Group>
-        {own && ownItems.length ? <Group t={ownName ? `Topic-specific questions – ${ownName}` : "Topic-specific questions"}>
-          {ownItems.map((h, i) => <tr key={i}><td className="lbl"><span className="letter mr-1">{h.letter}</span>{h.label}</td><td colSpan={2} className="history-question">{h.question ?? (h as { detail?: string }).detail}</td></tr>)}
-        </Group> : null}
-        {(p as any).template?.historyQuestions?.length ? <Group t="Detailed questions for this presentation" layout="detailed">
-          {(p as any).template.historyQuestions.map((h: { area?: string; q: string; why?: string }, i: number) => <tr key={`hq${i}`}><td className="lbl">{h.area ?? ""}</td><td className="history-question">{h.q}</td><td className="text-[0.9em]">{h.why ?? ""}</td></tr>)}
-        </Group> : null}
-        {!nc && !req ? (() => {
-          const rows = mergeDiscriminatingQuestions(p);
-          const by = (b: string) => rows.filter((d) => historyBucket(d.question) === b);
-          const head = <tr><th>Question to ask</th><th>Possible condition</th><th>Positive answer means</th></tr>;
-          const body = (list: typeof rows) => list.map((d, i) => <tr key={i}><td className="history-question">{d.question}</td><td className="lbl">{d.cause}</td><td>{d.positive}{d.followUp ? <> → <i>then ask:</i> <span className="history-question">{d.followUp}</span></> : null}</td></tr>);
-          return <>
-            {by("discriminator").length ? <Group t="Discriminating questions (ask → possible condition → what a yes means)" layout="discriminator">{head}{body(by("discriminator"))}</Group> : null}
-            {by("pmh").length ? <Group t="Past medical & surgical history" layout="discriminator">{head}{body(by("pmh"))}</Group> : null}
-            {by("meds").length ? <Group t="Medications, allergies & drug triggers" layout="discriminator">{head}{body(by("meds"))}</Group> : null}
-          </>;
-        })() : null}
+        {own && ownBy("discriminator").length ? <Group t={ownName ? `Topic-specific questions – ${ownName}` : "Topic-specific questions"}>{ownBody(ownBy("discriminator"))}</Group> : null}
+        {detailBy("discriminator").length ? <Group t="Detailed questions for this presentation" layout="detailed">{detailBody(detailBy("discriminator"))}</Group> : null}
+        {by("discriminator").length ? <Group t="Discriminating questions (ask → possible condition → what a yes means)" layout="discriminator">{questionHead}{questionBody(by("discriminator"))}</Group> : null}
       </div>
     </section>
     <section data-sheet-section="Other histories" data-step="2B" data-section-tone="teal" className="sec teal step">
@@ -69,6 +64,12 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
         {!nc && p.riskFactors?.length ? <Group t="Risk factors to ask specifically">
           {p.riskFactors.map((r, i) => <tr key={i}><td className="lbl">{r.group}</td><td colSpan={2} className="history-question">{r.detail}</td></tr>)}
         </Group> : null}
+        {own && ownBy("pmh").length ? <Group t="Topic-specific past medical & surgical history">{ownBody(ownBy("pmh"))}</Group> : null}
+        {own && ownBy("meds").length ? <Group t="Topic-specific medicines & allergies">{ownBody(ownBy("meds"))}</Group> : null}
+        {detailBy("pmh").length ? <Group t="Detailed past medical & surgical history" layout="detailed">{detailBody(detailBy("pmh"))}</Group> : null}
+        {detailBy("meds").length ? <Group t="Detailed medicine & allergy questions" layout="detailed">{detailBody(detailBy("meds"))}</Group> : null}
+        {by("pmh").length ? <Group t="Presentation-specific past medical & surgical questions" layout="discriminator">{questionHead}{questionBody(by("pmh"))}</Group> : null}
+        {by("meds").length ? <Group t="Presentation-specific medication, allergy & trigger questions" layout="discriminator">{questionHead}{questionBody(by("meds"))}</Group> : null}
         {hx.slice(0, 1).map(grp)}
         {hx.slice(1).map(grp)}
         {p.drugSexHistory?.length ? <Group t="Sensitive history (drugs, sexual) – where relevant">
