@@ -45,7 +45,7 @@ function beatPath(x: number, b: Beat): string {
   const { p = 4, pr = 14, q = 2, r = 22, s = 6, st = 0, t = 6, qrsW = 6, delta, prd = 0 } = b;
   let d = `L${x},${BASE}`;
   if (p) d += ` Q${x + 4},${BASE - p * 2} ${x + 8},${BASE}`;
-  else d += ` L${x + 8},${BASE}`;
+  // With no P wave, go directly to the QRS; do not backtrack to an earlier x.
   const qx = x + pr;
   if (prd) d += ` L${x + 9},${BASE + prd} L${qx - 1},${BASE + prd}`;
   d += ` L${qx},${BASE}`;
@@ -64,13 +64,15 @@ function strip(kind: string): string {
     case "stdep": beats([5, 70, 135], { st: -4, t: -3 }); break;
     case "pericarditis": beats([5, 70, 135], { st: 2, t: 5, p: 3, prd: 1.5 }); break;
     case "af": {
-      const xs = [3, 38, 60, 104, 128, 170];
+      const xs = [3, 34, 77, 111, 165];
       d = `M0,${BASE}`;
       let cx = 0;
       xs.forEach((x) => {
-        while (cx < x + 6) { cx += 3; d += ` L${cx},${BASE + (cx % 6 ? -1.3 : 1.3)}`; }
-        d += " " + beatPath(x - 2, { p: 0, pr: 8 });
-        cx = x + 26;
+        const start = x - 2;
+        while (cx + 3 < start) { cx += 3; d += ` L${cx},${BASE + (cx % 6 ? -1.3 : 1.3)}`; }
+        d += " " + beatPath(start, { p: 0, pr: 8 });
+        // beatPath ends at start + PR + QRS width + 16. Keep the next beat ahead of it.
+        cx = start + 8 + 6 + 16;
       });
       break;
     }
@@ -104,7 +106,7 @@ function strip(kind: string): string {
     case "torsades": for (let x = 0; x < W; x += 8) { const a = 6 + 14 * Math.abs(Math.sin(x / 30)); d += ` L${x + 4},${BASE - a} L${x + 8},${BASE + a * 0.6}`; } break;
     case "vf": for (let x = 0; x < W; x += 5) d += ` L${x + 2.5},${BASE - 4 - ((x * 7) % 9)} L${x + 5},${BASE + 3 + ((x * 3) % 6)}`; break;
     case "asystole": for (let x = 0; x < W; x += 20) d += ` L${x + 10},${BASE - 0.6} L${x + 20},${BASE + 0.4}`; break;
-    case "paced": [5, 70, 135].forEach((x) => (d += ` L${x},${BASE} L${x},${BASE - 26} L${x + 0.5},${BASE} ` + beatPath(x - 14 + 1, { p: 0, pr: 15, qrsW: 14, r: 18, t: -4 }))); break;
+    case "paced": [5, 70, 135].forEach((x) => (d += ` L${x},${BASE} L${x},${BASE - 26} L${x + 0.5},${BASE} ` + beatPath(x + 1, { p: 0, pr: 1, qrsW: 14, r: 18, t: -4 }))); break;
     case "brugada": beats([5, 70, 135], { st: 8, t: -4, s: 0, qrsW: 8 }); break;
     case "wellens": beats([5, 70, 135], { t: -7 }); break;
     case "dewinter": beats([5, 70, 135], { st: -4, t: 12 }); break;
@@ -122,14 +124,21 @@ function strip(kind: string): string {
 }
 
 export function EcgStrip({ kind, caption = true }: { kind: string; caption?: boolean }) {
-  const info = ECG_PATTERNS[kind] ?? ECG_PATTERNS["normal"]!;
+  // Invalid data must never masquerade as a normal tracing.
+  if (!Object.hasOwn(ECG_PATTERNS, kind)) {
+    return <figure className="rounded-[1.5mm] border p-[0.6mm]"><figcaption className="leading-tight">ECG schematic unavailable for this pattern.</figcaption></figure>;
+  }
+  const info = ECG_PATTERNS[kind]!;
   const abnormal = kind !== "normal";
   return (
     <figure className="rounded-[1.5mm] border p-[0.6mm]">
       <svg role="img" aria-label={`${info.label} — schematic teaching strip, not a calibrated ECG`} viewBox={`0 0 ${W} ${H}`} className="ecg-grid block h-auto w-full" preserveAspectRatio="none">
         <path d={strip(kind)} fill="none" stroke={abnormal ? "var(--sec-red)" : "var(--sec-green)"} strokeWidth="1.2" strokeLinejoin="round" />
       </svg>
-      {caption && <figcaption className="leading-tight"><b className={abnormal ? "text-sec-red" : "text-sec-green"}>{info.label}:</b> {info.note}</figcaption>}
+      <figcaption className="leading-tight">
+        {caption && <><b className={abnormal ? "text-sec-red" : "text-sec-green"}>{info.label}:</b> {info.note}<br /></>}
+        <span className="text-muted-foreground">Schematic only — not a calibrated or 12-lead ECG.</span>
+      </figcaption>
     </figure>
   );
 }
