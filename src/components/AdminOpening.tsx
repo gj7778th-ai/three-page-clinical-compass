@@ -1,5 +1,6 @@
 import type { Presentation } from "@/lib/presentations";
 import { patientWords } from "@/lib/sheetHeader";
+import { SheetBanner } from "@/components/SheetBanner";
 import { adminKind, type AdminKind } from "@/lib/nonClinical";
 
 /** Owner 15 Dec 2026: non-clinical sheets get a top block adapted to the scenario (no ABCDE, no well/unwell triage). */
@@ -17,13 +18,11 @@ export function AdminOpening({ p, kind }: { p: Presentation; kind?: AdminKind | 
   const raw = (p.presentation ?? "") as string;
   const f = FOCUS[kind ?? adminKind(p.number, raw) ?? "ethical"];
   return (
-    <section className="sec blue mx-auto mb-[1.5mm] w-full max-w-5xl" aria-label="Presentation">
-      <div className="grid gap-[0.8mm] p-[2mm]">
-        <p className="text-[12pt] font-bold text-sec-purple">“{patientWords(raw)}”</p>
-        <p><b className="text-navy">Consultation type:</b> {f.type}</p>
-        {f.alert && <p className="tight"><b className="text-sec-red">{f.alert}</b></p>}
-        {f.rows.map(([k, v]) => <p key={k} className="tight"><b className="text-navy">{k}:</b> {v}</p>)}
-      </div>
-    </section>
+    <div className="mx-auto mb-[1.5mm] w-full max-w-5xl">
+      <SheetBanner level="p" eyebrow="GP ATLAS · THREE PAGE CLINICAL COMPASS · NON-CLINICAL CONSULTATION" title={f.type} quote={patientWords(raw)}>
+        {f.alert && <span className="sheet-banner-alert"><b>{f.alert}</b></span>}
+        {f.rows.map(([k, v]) => <span key={k}><b>{k}:</b> {v}</span>)}
+      </SheetBanner>
+    </div>
   );
 }

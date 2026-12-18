@@ -1,6 +1,8 @@
 import type { Presentation } from "@/lib/presentations";
 import { isNonClinical } from "@/lib/nonClinical";
 import { useState } from "react";
+import { GraduationCap } from "lucide-react";
+import { usesMasterTemplate } from "@/lib/masterTemplate";
 import { tieredDomainRows, type DomainRow } from "@/lib/gpAtlas";
 
 const CASCADE = ["Immediate safety", "Clinical assessment", "Patient perspective (ICE)", "Background & comorbidities", "Opportunistic prevention", "Management & shared decisions", "Safety-netting & continuity"];
@@ -12,6 +14,7 @@ const CHECK = [
 
 export function ConsultDomains({ p }: { p: Presentation }) {
   const nc = isNonClinical(p.number, p.presentation);
+  const v2 = usesMasterTemplate(p.number);
   const t = tieredDomainRows(p.number);
   const [showAll, setShowAll] = useState(false);
   const [showEss, setShowEss] = useState(false);
@@ -20,8 +23,8 @@ export function ConsultDomains({ p }: { p: Presentation }) {
     .filter(([, v]) => v?.length).map(([k, v]) => [k, v!.join("; ")] as [string, string]);
   const triggered = t.preferable.filter((r) => r.focused);
   return (
-    <section className="sec teal" data-cp-anchor={p.number === 26 ? "domains" : undefined}>
-      <h3 className="sec-h">20. GP Domains & Consultation Checklist</h3>
+    <section className="sec teal cp-domains" data-sheet-section="Domains of General Practice" data-cp-anchor={v2 ? "domains" : undefined}>
+      <h3 className="sec-h">{v2 ? <><GraduationCap aria-hidden="true" className="mr-1 inline-block h-[1em] w-[1em] shrink-0" />Domains of General Practice</> : "20. GP Domains & Consultation Checklist"}</h3>
       <div className="sec-b">
         {!nc && <div className="mb-[0.4mm] text-[0.85em] text-muted-foreground">{CASCADE.map((c, i) => `${i + 1}. ${c}`).join(" → ")}</div>}
         <div className="flex flex-wrap items-center gap-[0.8mm]">
@@ -36,12 +39,12 @@ export function ConsultDomains({ p }: { p: Presentation }) {
           <button type="button" className="pill border" aria-expanded={showAll} onClick={() => setShowAll((v) => !v)}>{showAll ? "Hide preferable" : `Show all preferable (${t.preferable.length})`}</button>
         </div>
         {showAll && <DomainTable rows={t.preferable} prefix="P" />}
-        {p.number === 26 ? <div className="cp-card-grid mt-4">{([
+        {v2 ? <div className="cp-card-grid mt-4">{([
           ["Health checks", g?.healthChecks], ["Care plan", g?.carePlan], ["Immunisation", g?.immunisations],
           ["Screening", g?.screening], ["Population health & recall", g?.populationHealth],
           ["Depression screening", g?.depressionScreening], ["GP aids", g?.gpAids],
-        ] as [string, string[] | undefined][]).filter(([,items]) => items?.length).map(([name,items]) => <details key={name} className="cp-source-detail" open><summary>{name}</summary><ul>{items?.map(item => <li key={item}>{item}</li>)}</ul>{name === "Care plan" && <p className="cp-clinical-caution">The original item numbers are preserved as supplied. These legacy care-plan items must not be treated as current billing advice; verify the current Medicare schedule before use.</p>}</details>)}</div> : gd.length || g?.gpAids?.length ? <div className="mt-[0.4mm] text-[0.9em]">{gd.map(([k, v]) => <span key={k} className="mr-[2mm]"><b>{k}:</b> {v}</span>)}{g?.gpAids?.length ? <span><b>GP aids:</b> {g.gpAids.join("; ")}</span> : null}</div> : null}
-        <div className="mt-[0.4mm] flex flex-wrap gap-x-[1.5mm] text-[0.85em] text-sec-purple"><b>Safety check:</b>{CHECK.map((c) => <span key={c}>☐ {c}</span>)}</div>
+        ] as [string, string[] | undefined][]).filter(([,items]) => items?.length).map(([name,items]) => <details key={name} className="cp-source-detail" open><summary>{name}</summary><ol className="cp-hx">{items?.map(item => <li key={item}>{item}</li>)}</ol>{name === "Care plan" && <p className="cp-clinical-caution">The original item numbers are preserved as supplied. These legacy care-plan items must not be treated as current billing advice; verify the current Medicare schedule before use.</p>}</details>)}</div> : gd.length || g?.gpAids?.length ? <div className="mt-[0.4mm] text-[0.9em]">{gd.map(([k, v]) => <span key={k} className="mr-[2mm]"><b>{k}:</b> {v}</span>)}{g?.gpAids?.length ? <span><b>GP aids:</b> {g.gpAids.join("; ")}</span> : null}</div> : null}
+        <div className="mt-[0.4mm] flex flex-wrap gap-x-[1.5mm] text-[0.85em] text-sec-purple"><b>Safety check:</b>{CHECK.map((c, i) => <span key={c}>{v2 ? `${i + 1}.` : "☐"} {c}</span>)}</div>
         <div className="text-[0.75em] text-muted-foreground">Rule-assisted – apply clinical judgement.</div>
       </div>
     </section>

@@ -69,3 +69,4 @@
 - Extra upload backups are withdrawn; any existing archive storage stays private and the paid backup dashboard is not exposed — why: owner declined duplicate storage costs.
 - Course subscriptions: prices/lookup keys in src/lib/courses.ts (keyed by hub card title); GP Atlas access ignores course price ids; course apps check /api/public/course-access — why: one subscription gateway per course, never cross-unlocking.
 - Part 5 specialty monographs: see scripts/specialty-conditions/AGENTS.md.
+- Master presentation template: sheets in MASTER_TEMPLATE_SHEETS (src/lib/masterTemplate.ts) with a `redesign` block render via MasterSheet; steps in docs/templates/presentation-master-template.md — why: owner 18 Dec 2026, chest pain is the model, rollout sheet by sheet after clinical audit.

@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { clinicalMeaning, emptyColumns, effectiveChestHistory } from "./chestPainFormatting";
+import { genericName, missingFromReference } from "./masterTemplate";
+import { classifyClinical } from "./clinicalHighlight";
 
 describe("chest pain reference rules", () => {
   it("removes If yes without removing the diagnostic meaning", () => {
@@ -25,6 +27,7 @@ describe("chest pain reference rules", () => {
   it("preserves every original chest pain data field unchanged", () => {
     const p = JSON.parse(readFileSync("src/data/pres/0026.json", "utf8"));
     delete p.chestPainHistory;
+    delete p.redesign;
     expect(createHash("sha256").update(JSON.stringify(p)).digest("hex")).toBe("9dbe6a37ea08cef59e770e8a00af926bcc65481a8493060a687349f97809ffe4");
   });
   it("retains all fifteen topic areas and all source discriminator and link sets", () => {
@@ -36,5 +39,27 @@ describe("chest pain reference rules", () => {
     expect(new Set(history.flatMap(h => h.discriminators))).toEqual(new Set([0,1,2,3,4]));
     expect(new Set(history.flatMap(h => h.links))).toEqual(new Set([0,1,2,3,4]));
     for (const h of history) for (const field of [h.question,h.meaning,h.limitations,h.alternatives]) expect(field.trim().length).toBeGreaterThan(0);
+  });
+  it("master template: every history area is asked once, two opening questions, patient reply", () => {
+    const p = JSON.parse(readFileSync("src/data/pres/0026.json", "utf8"));
+    const used = p.redesign.history.flatMap((g: { items: { area?: string }[] }) => g.items.map(i => i.area)).filter(Boolean);
+    expect([...used].sort()).toEqual(p.chestPainHistory.map((h: { area: string }) => h.area).sort());
+    expect(p.redesign.patientReply).toBe("Doctor, I have been experiencing chest pain.");
+    expect(p.redesign.history.map((g: { group: string }) => g.group.slice(0, 1)).join("").slice(0, 8)).toBe("SOCRATES");
+  });
+  it("master template: every Step 12 medicine is in the Step 14 reference and carries no brand names", () => {
+    const p = JSON.parse(readFileSync("src/data/pres/0026.json", "utf8"));
+    const reference = [...p.drugs.map((d: { drug: string }) => genericName(d.drug)), ...p.redesign.drugRef.map((d: { drug: string }) => d.drug)];
+    expect(missingFromReference(p.redesign.treatment, reference)).toEqual([]);
+    expect(JSON.stringify(p.redesign)).not.toMatch(/Aspro|Solprin|Iscover|Minax|Brufen|Indocid|Isoptin|Brilinta|Nitrolingual/);
+    for (const t of p.redesign.treatment) for (const r of t.rows) for (const f of [r.drug, r.dose, r.se, r.caution]) expect(f.trim().length).toBeGreaterThan(0);
+  });
+  it("master template: keyword colours follow the owner palette", () => {
+    expect(classifyClinical("tearing")).toBe("hl-desc");
+    expect(classifyClinical("aspirin", { drugs: ["aspirin"] })).toBe("hl-drug");
+    expect(classifyClinical("pulmonary embolism")).toBe("hl-condition");
+    expect(classifyClinical("chest radiograph")).toBe("hl-imaging");
+    expect(classifyClinical("ST-elevation")).toBe("hl-abn");
+    expect(classifyClinical("the")).toBeNull();
   });
 });

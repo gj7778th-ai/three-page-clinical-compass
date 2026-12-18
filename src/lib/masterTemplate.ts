@@ -1,0 +1,26 @@
+/** Master presentation template (owner, 18 Dec 2026). Chest pain is the model; add a catalogue number here once its sheet carries a `redesign` block. */
+export const MASTER_TEMPLATE_SHEETS: ReadonlySet<number> = new Set([26]);
+export const usesMasterTemplate = (n: number) => MASTER_TEMPLATE_SHEETS.has(n);
+
+export type HistoryAsk = { q?: string; area?: string; clarify?: [string, string][] };
+export type TreatmentRow = { line: string; drug: string; dose: string; se: string; caution: string };
+export type Redesign = {
+  version: string; review?: string; patientReply: string; secondQuestion: string; framework: string;
+  history: { group: string; items: HistoryAsk[] }[];
+  examLinks?: number[][]; examLimits?: string[]; ecgNormal?: string;
+  ddxLinks?: { number: number; label: string; with: string }[];
+  treatment: { condition: string; source?: number; covers?: string[]; note?: string; monitoring?: string; evidence?: string; rows: TreatmentRow[] }[];
+  keyMeds?: { indication: string; classes: [string, string][] }[];
+  medNotes?: [string, string][]; medFootnote?: string;
+  pbs?: { drug: string; listing: string; note: string; url: string }[]; pbsChecked?: string; pbsUnverified?: string;
+  drugRef?: { drug: string; cls: string; indication: string; se: string; serious: string; interactions: string; monitoring: string }[];
+};
+
+/** Generic name without bracketed brand or abbreviation. */
+export const genericName = (s: string) => s.replace(/\s*\([^)]*\)/g, "").trim();
+/** Every Step 12 medicine must appear in the Step 14 reference (word match on the generic name). */
+export function missingFromReference(treatment: Redesign["treatment"], reference: string[]): string[] {
+  const ref = reference.join(" | ").toLowerCase();
+  const names = new Set(treatment.flatMap((t) => t.rows.flatMap((r) => r.drug.split(/\s+or\s+/))).map((d) => d.replace(/\s*\d.*$/, "").trim().toLowerCase()));
+  return [...names].filter((n) => !ref.includes(n));
+}

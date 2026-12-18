@@ -1,0 +1,277 @@
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Link, useHydrated } from "@tanstack/react-router";
+import { clinicalMeaning, emptyColumns, effectiveChestHistory, type ChestHistoryItem } from "@/lib/chestPainFormatting";
+import { genericName, type Redesign, type HistoryAsk } from "@/lib/masterTemplate";
+import { highlightClinical, termsFromNames } from "@/lib/clinicalHighlight";
+import { CLINICAL_ICONS, historyIcon } from "@/lib/clinicalIcons";
+import type { Presentation } from "@/lib/presentations";
+import { presentationChapters } from "@/lib/chapters";
+import { complaintOf, otherWordings, patientWords } from "@/lib/sheetHeader";
+import { Sec, FitSheet } from "./Sheets";
+import { SheetBanner } from "./SheetBanner";
+import { HX, ICE } from "@/lib/historyTemplate";
+import { DiagnosticAccuracy } from "./DiagnosticAccuracy";
+import { accuracyValues } from "@/lib/diagnosticAccuracy";
+import { EcgStrip, ECG_PATTERNS } from "./Ecg";
+import { ecgKeys } from "@/lib/ecgResolve";
+import { ZoomImage } from "./ZoomImage";
+import { picturesFor, autoPicturesFor } from "@/lib/presentationPictures";
+import { findSignImagesFor } from "@/lib/signs";
+import { familyPattern } from "@/lib/gpAtlas";
+import { useAllOverrides } from "@/lib/owner";
+import { Step11Matrix, buildRows } from "./Step11Matrix";
+import { splitDdx } from "@/lib/ddxTiers";
+import { TemplateDetails } from "./TemplateDetails";
+import { ConsultDomains } from "./ConsultDomains";
+
+/**
+ * Master presentation template (owner, 18 Dec 2026). Chest pain is the model sheet.
+ * Any clinical sheet listed in MASTER_TEMPLATE_SHEETS that carries a `redesign` block renders here; see docs/templates/presentation-master-template.md.
+ */
+type Link5 = { q: string; answers: { answer: string; pointsTo: string; why: string }[] };
+type Sheet = Presentation & { redesign?: Redesign; chestPainHistory?: ChestHistoryItem[]; shortTitle?: string };
+const chapterOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.n, { name: c.name, seq: i.seq }] as const)));
+const NAV = [["Overview", "overview"], ["Triage", "1A"], ["History", "2A"], ["Examination", "3"], ["Investigations", "5"], ["Differentials", "11"], ["Treatment", "12"], ["Medicines", "14"], ["Follow-up", "17"], ["Safety net", "18"], ["Domains", "domains"]] as const;
+
+function Field({ name, children, tone }: { name: string; children: ReactNode; tone?: "limit" | "ask" }) {
+  return <div className="cp-field" data-tone={tone}><strong>{name}</strong><div>{children}</div></div>;
+}
+const Bullets = ({ items, className = "" }: { items?: string[] | undefined; className?: string }) => items?.length ? <ul className={`cp-list ${className}`}>{items.map((t) => <li key={t}>{t}</li>)}</ul> : null;
+const Sub = ({ icon, children }: { icon: keyof typeof CLINICAL_ICONS; children: ReactNode }) => { const I = CLINICAL_ICONS[icon]; return <h4 className="cp-sub"><I aria-hidden="true" />{children}</h4>; };
+
+function History({ p, r }: { p: Sheet; r: Redesign }) {
+  const areas = new Map(effectiveChestHistory(p as Parameters<typeof effectiveChestHistory>[0]).map((h) => [h.area, h]));
+  const links = (p.template as { questionLinks?: Link5[] } | undefined)?.questionLinks;
+  let n = 2;
+  const ask = (item: HistoryAsk) => {
+    const h = item.area ? areas.get(item.area) : undefined;
+    const question = item.q ?? h?.question ?? "";
+    const cues = h ? [...h.original.map((i) => p.history?.items[i]?.question), ...h.discriminators.map((i) => { const d = p.discriminators?.[i]; return d ? `${d.cause}: ${clinicalMeaning(d.positive)} → ${d.followUp}` : undefined; }), ...h.links.flatMap((i) => links?.[i]?.answers.map((a) => `${clinicalMeaning(a.answer)} → ${a.pointsTo}. ${a.why}`) ?? [])].filter((x): x is string => !!x) : [];
+    const hasClarification = !!(item.clarify?.length || h);
+    n += 1;
+    return <li className="cp-ask" key={question} data-has-clarification={hasClarification ? "" : undefined}>
+      <p className="cp-question"><span className="cp-num">{n}</span>{question}</p>
+      {hasClarification ? <div className="cp-clarify">
+        <span className="cp-clarify-h"><CLINICAL_ICONS.clarification aria-hidden="true" />Focused clarification</span>
+        {item.clarify?.length ? <ul className="cp-answers">{item.clarify.map(([a, c]) => <li key={a}><span className="cp-answer">{a}</span> → <span className="hl-condition" data-nohl="">{c}</span></li>)}</ul> : null}
+        {h ? <>
+          <p>{h.meaning}</p>
+          <p className="cp-limit"><b>Does not exclude:</b> {h.limitations}</p>
+          <p className="cp-also"><b>Also ask:</b> {h.alternatives}</p>
+          {cues.length ? <details className="cp-source-detail"><summary>More diagnostic cues ({cues.length})</summary><ul className="cp-list">{cues.map((c) => <li key={c}>{c}</li>)}</ul></details> : null}
+        </> : null}
+      </div> : null}
+    </li>;
+  };
+  return <>
+    <Sec n="2A" title={`Adaptive and focused history – ${r.framework}`} color="green">
+      <ol className="cp-opening">
+        <li><p className="cp-question"><span className="cp-num">1</span>What brings you in today?</p><p className="cp-reply"><b>Patient:</b> “{r.patientReply}”</p></li>
+        <li><p className="cp-question"><span className="cp-num">2</span>{r.secondQuestion}</p></li>
+      </ol>
+      {r.history.map((g) => <section className="cp-history-group" key={g.group}><h4 className="cp-group-h">{g.group}</h4><ol className="cp-asks">{g.items.map(ask)}</ol></section>)}
+    </Sec>
+    <Sec n="2B" title="Risk factors and other histories" color="teal">
+      <Sub icon="riskFactors">Risk factors to ask about</Sub>
+      <ul className="cp-list cp-two">{p.riskFactors?.map((x) => <li key={x.group}><b>{x.group}:</b> {x.detail}</li>)}</ul>
+      <Sub icon="history">Other histories</Sub>
+      <div className="cp-histories">{HX.map((g) => { const I = historyIcon(g.title); return <section key={g.key}><h5><I aria-hidden="true" />{g.title}</h5><ol className="cp-hx" start={n + 1}>{g.rows.map(([q, a]) => { n += 1; return <li key={q} value={n}>{q}<span className="cp-prompt">{a}</span></li>; })}</ol></section>; })}</div>
+      {p.drugSexHistory?.length ? <><Sub icon="medicines">Medicines, substances and hormonal treatment</Sub><ol className="cp-hx cp-two" start={n + 1}>{(p.drugSexHistory as { topic: string; ask: string; why?: string }[]).map((x) => { n += 1; return <li key={x.topic} value={n}><b>{x.topic}:</b> {x.ask}<span className="cp-prompt">{x.why}</span></li>; })}</ol></> : null}
+      <Sub icon="clarification">Ideas, concerns and expectations</Sub>
+      <ol className="cp-hx cp-two" start={n + 1}>{ICE.map(([q, a]) => { n += 1; return <li key={q} value={n}>{q}<span className="cp-prompt">{a}</span></li>; })}</ol>
+      <Bullets items={p.closingQuestions} />
+    </Sec>
+  </>;
+}
+
+function Examination({ p, r }: { p: Sheet; r: Redesign }) {
+  const f = p.positiveFindings;
+  const overrides = useAllOverrides("plate-link");
+  const removed = new Set((overrides.data ?? []).filter((o) => o.deleted).map((o) => o.key));
+  const signPics = [...picturesFor(p.number), ...autoPicturesFor(p.number, removed, "examination"), ...findSignImagesFor((f?.exam ?? []).map((x) => `${x.sign} ${x.suggests}`))];
+  const invPics = autoPicturesFor(p.number, removed, "investigations");
+  const ecg = ecgKeys(p.ecgPatterns as unknown[] | undefined, ECG_PATTERNS);
+  return <FitSheet>
+    <Sec n="3" title="Focused examination – what to examine, positive finding, what it suggests" color="teal">
+      <table className="grid-t cp-table" data-v2=""><thead><tr><th>Area</th><th>What to examine</th><th>Positive finding → suggests</th><th>Limitations</th></tr></thead>
+        <tbody>{p.examination?.map((e, i) => <tr key={e.area}><td className="lbl" data-label="Area">{e.area}</td><td data-label="What to examine">{e.detail}</td>
+          <td data-label="Positive finding → suggests">{(r.examLinks?.[i] ?? []).map((j) => f?.exam[j]).filter((x) => !!x).map((x) => <p key={x.sign}><span className="hl-abn" data-nohl="">{x.sign}</span> → {x.suggests}</p>)}</td>
+          <td data-label="Limitations" className="cp-limit">{r.examLimits?.[i]}</td></tr>)}</tbody></table>
+    </Sec>
+    {f?.exam?.length ? <Sec n="4" title="Positive examination signs – significance and sourced accuracy" color="teal">
+      <table className="grid-t cp-table" data-v2=""><thead><tr><th>Positive sign</th><th>Suggests</th><th>Accuracy</th></tr></thead>
+        <tbody>{f.exam.map((x) => <tr key={x.sign}><td className="lbl" data-label="Positive sign"><span className="hl-abn" data-nohl="">{x.sign}</span></td><td data-label="Suggests">{x.suggests}</td><td data-label="Accuracy">{accuracyValues(x).length ? <DiagnosticAccuracy claim={x} /> : <span className="cp-prompt">No individually sourced figure</span>}</td></tr>)}</tbody></table>
+    </Sec> : null}
+    {signPics.length ? <Sec title="Physical signs – what you are looking for" color="teal"><div className="cp-card-grid">{signPics.map((s, i) => <ZoomImage key={`${s.src}-${i}`} src={s.src} alt={s.sign} caption={s.caption} />)}</div></Sec> : null}
+    <Sec n="5" title="Investigations – GP and same day" color="green">
+      <table className="grid-t cp-table" data-v2=""><thead><tr><th>Investigation</th><th>Indication</th><th>Positive or abnormal finding → significance</th></tr></thead>
+        <tbody>{p.investigations?.map((e) => <tr key={e.test}><td className="lbl" data-label="Investigation">{e.test}</td><td data-label="Indication">{e.detail}</td><td data-label="Positive or abnormal finding">{e.positive}</td></tr>)}</tbody></table>
+      {familyPattern(p.presentation)?.tests.length ? <Field name="Choose / avoid"><Bullets items={familyPattern(p.presentation)?.tests} /></Field> : null}
+    </Sec>
+    {invPics.length ? <Sec title="Imaging – what it looks like" color="green"><div className="cp-card-grid">{invPics.map((s, i) => <ZoomImage key={`${s.src}-${i}`} src={s.src} alt={s.sign} caption={s.caption} />)}</div></Sec> : null}
+    {f?.bloods?.length ? <Sec n="6" title="Pathology – positive results" color="purple">
+      <table className="grid-t cp-table" data-v2=""><thead><tr><th>Test</th><th>Positive result</th><th>Significance</th></tr></thead><tbody>{f.bloods.map((x) => <tr key={x.test}><td className="lbl" data-label="Test">{x.test}</td><td data-label="Positive result"><span className="hl-abn" data-nohl="">{x.result}</span></td><td data-label="Significance">{x.suggests}</td></tr>)}</tbody></table>
+    </Sec> : null}
+    {f?.imaging?.length ? <Sec n="7" title="Imaging – positive signs" color="blue">
+      <table className="grid-t cp-table" data-v2=""><thead><tr><th>Imaging</th><th>Positive sign</th><th>Significance</th><th>Accuracy</th></tr></thead><tbody>{f.imaging.map((x) => <tr key={x.modality}><td className="lbl" data-label="Imaging">{x.modality}</td><td data-label="Positive sign"><span className="hl-abn" data-nohl="">{x.finding}</span></td><td data-label="Significance">{x.suggests}</td><td data-label="Accuracy">{accuracyValues(x).length ? <DiagnosticAccuracy claim={x} /> : <span className="cp-prompt">No individually sourced figure</span>}</td></tr>)}</tbody></table>
+    </Sec> : null}
+    <Sec n="8" title="ECG – normal versus abnormal" color="red">
+      {r.ecgNormal ? <p className="cp-normal"><CLINICAL_ICONS.normal aria-hidden="true" />{r.ecgNormal}</p> : null}
+      <div className="cp-card-grid">{ecg.map((k) => <EcgStrip key={k} kind={k} />)}</div>
+      <table className="grid-t cp-table" data-v2=""><thead><tr><th>Abnormal ECG pattern</th><th>Significance</th></tr></thead><tbody>{f?.ecg?.map((x, i) => { const finding = x.finding ?? (x as unknown as { pattern?: string }).pattern; return <tr key={i}><td className="lbl" data-label="Abnormal ECG pattern"><span className="hl-abn" data-nohl="">{finding}</span></td><td data-label="Significance">{x.suggests}</td></tr>; })}</tbody></table>
+      {(p.ecgPatterns as unknown[] | undefined)?.some((x) => typeof x === "string") ? <><Sub icon="ecg">ECG patterns to recognise</Sub><ul className="cp-list cp-two">{(p.ecgPatterns as unknown[]).filter((x): x is string => typeof x === "string").map((x) => { const [name, ...rest] = x.split(": "); return <li key={x}><b>{name}:</b> {rest.join(": ")}</li>; })}</ul></> : null}
+      <p className="cp-clinical-caution"><strong>Interpretation caution:</strong> use the current Australian guideline's lead-, age- and sex-specific criteria. A normal initial ECG does not exclude acute coronary syndrome.</p>
+    </Sec>
+    <Sec n="9" title={`Risk stratification – ${p.riskTool.name}`} color="purple">
+      <table className="grid-t"><thead><tr>{p.riskTool.columns.map((c) => <th key={c}>{c}</th>)}</tr></thead><tbody>{p.riskTool.rows.map((row, i) => <tr key={i}>{row.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody></table>
+      <Sub icon="pathway">Score and action</Sub>
+      <ul className="cp-list">{p.riskTool.actions.map((a) => <li key={a.band}><b>{a.band}:</b> {a.action}</li>)}</ul>
+      <p className="cp-clinical-caution">A HEART score is not a stand-alone GP discharge rule. Use it within a hospital assessment pathway, not instead of urgent transfer for suspected acute coronary syndrome.</p>
+    </Sec>
+    <Sec n="10" title="Lead-up to working diagnosis – decision pathway" color="blue"><ol className="cp-pathway">{p.pathway.map((s, i) => <li key={s}><span>{i + 1}</span><div>{s}</div></li>)}</ol></Sec>
+  </FitSheet>;
+}
+
+function Management({ p, r }: { p: Sheet; r: Redesign }) {
+  const d = p.differentials ?? { common: [], lessCommon: [], rare: [] };
+  const rows = p.template?.ddxRows?.length ? p.template.ddxRows : buildRows(p as Parameters<typeof buildRows>[0], (l) => splitDdx(l));
+  const covered = new Set(r.treatment.flatMap((t) => t.covers ?? []));
+  const others = (p.template?.ddxRows ?? []).filter((x) => !covered.has(x.condition));
+  const fam = familyPattern(p.presentation);
+  const home = [["Home care and monitoring", "monitoring", p.homeCare], ["Home remedies and self-care", "homeCare", p.homeRemedies]] as const;
+  const hasHome = home.some(([, , items]) => items?.length);
+  return <FitSheet>
+    {fam ? <Sec title={`Pattern → likely cause → action (${fam.name})`} color="purple"><Bullets items={fam.branches} /><p><b>Disposition:</b> {fam.mgmt}</p></Sec> : null}
+    <Sec n="11" title="Differential diagnoses – recognition, investigation and management" color="blue">
+      <Step11Matrix rows={rows} masquerades={p.masquerades} variants={p.variantDdx} />
+      {r.ddxLinks?.length ? <p className="cp-links"><b>Related sheets for these differentials:</b> {r.ddxLinks.map((l) => <span key={l.number}><Link to="/p/$num" params={{ num: String(l.number) }}>{l.label}</Link> ({l.with})</span>)}</p> : null}
+      {(d.common?.length || p.notToBeMissed?.length) ? <div className="cp-two-col">
+        {p.masquerades?.length ? <div><Sub icon="differential">Masquerades to rule out</Sub><ul className="cp-list">{p.masquerades.map((m) => <li key={m.masquerade}><b>{m.masquerade}:</b> {m.clue}</li>)}</ul></div> : null}
+        {p.notToBeMissed?.length ? <div><Sub icon="redFlag">Not to be missed – actively exclude</Sub><ul className="cp-list">{p.notToBeMissed.map((m) => <li key={m.condition}><b className="hl-warn">{m.condition}:</b> {m.why} <span className="cp-prompt">Exclude with: {m.ruleOut}</span></li>)}</ul></div> : null}
+      </div> : null}
+    </Sec>
+    <Sec n="12" title="Treatment and management – condition, medication, adult dose, side effects, cautions" color="blue">
+      <table className="grid-t cp-table cp-striped" data-v2=""><thead><tr><th>Condition</th><th>Medication</th><th>Adult dose</th><th>Common side effects</th><th>Contraindications and cautions</th></tr></thead>
+        <tbody>{r.treatment.flatMap((t, ti) => { const src = t.source === undefined ? undefined : p.conditionMgmt?.[t.source]; const monitoring = t.monitoring ?? src?.monitoring; const evidence = t.evidence ?? src?.evidence; return t.rows.map((x, i) => <tr key={`${t.condition}-${i}`} data-band={ti % 2 ? "b" : "a"}>
+          {i === 0 ? <td className="lbl cp-condition" rowSpan={t.rows.length} data-label="Condition"><span className="hl-condition" data-nohl="">{t.condition}</span>{monitoring ? <span className="cp-prompt"><b>Monitor:</b> {monitoring}</span> : null}{t.note ? <span className="cp-prompt">{t.note}</span> : null}{evidence ? <span className="cp-prompt cp-evidence">{evidence}</span> : null}</td> : null}
+          <td data-label="Medication"><span className="cp-line">{x.line}</span><span className="hl-drug" data-nohl="">{x.drug}</span></td>
+          <td data-label="Adult dose" className="cp-dose">{x.dose}</td><td data-label="Common side effects">{x.se}</td><td data-label="Contraindications and cautions" className="cp-contra">{x.caution}</td></tr>); })}</tbody></table>
+      {others.length ? <><Sub icon="referral">Other causes – medicines are not the first step</Sub>
+        <table className="grid-t cp-table cp-striped" data-v2=""><thead><tr><th>Condition</th><th>Initial management</th><th>Disposition</th></tr></thead><tbody>{others.map((x) => <tr key={x.condition}><td className="lbl" data-label="Condition"><span className="hl-condition" data-nohl="">{x.condition}</span></td><td data-label="Initial management">{x.management}</td><td data-label="Disposition">{x.disposition}</td></tr>)}</tbody></table></> : null}
+      {r.keyMeds?.map((k) => <div key={k.indication}><Sub icon="medicines">Key medication table – {k.indication}</Sub>
+        <table className="grid-t cp-table cp-striped cp-keymeds" data-v2=""><thead><tr><th>Drug class</th><th>All options and adult dose</th></tr></thead><tbody>{k.classes.map(([c, o]) => <tr key={c}><td className="lbl" data-label="Drug class">{c}</td><td data-label="All options and adult dose"><ul className="cp-inline">{o.split(" · ").map((x) => <li key={x}>{x}</li>)}</ul></td></tr>)}</tbody></table></div>)}
+      {r.medNotes?.length ? <><Sub icon="caution">Dose adjustments and special groups</Sub><ul className="cp-list cp-two">{r.medNotes.map(([g, t]) => <li key={g}><b>{g}:</b> {t}</li>)}</ul></> : null}
+      {r.medFootnote ? <p className="cp-prompt">{r.medFootnote}</p> : null}
+    </Sec>
+    <Sec n="13" title="Procedures, home care, monitoring and self-care" color="purple">
+      <div className={p.procedures?.length && hasHome ? "cp-two-col" : undefined}>
+        {p.procedures?.length ? <div><Sub icon="procedure">Procedures and clinical interventions</Sub>
+          <ul className="cp-list">{p.procedures.map((x) => <li key={x.procedure}><b>{x.procedure}:</b> {x.indication}</li>)}</ul>
+          <p className="cp-links"><Link to="/procedures">Open procedures in GP Atlas Part 4 →</Link></p></div> : null}
+        {hasHome ? <div>{home.map(([title, icon, items]) => items?.length ? <div key={title}><Sub icon={icon}>{title}</Sub><Bullets items={[...items]} /></div> : null)}
+          <p className="cp-prompt">Home measures never replace emergency assessment or prescribed treatment.</p></div> : null}
+      </div>
+      {r.pbs?.length ? <div className="cp-pbs"><Sub icon="pbs">Pharmaceutical Benefits Scheme</Sub>
+        <ul>{r.pbs.map((x) => <li key={x.drug}><b>{x.drug}:</b> {x.listing}. {x.note} <a href={x.url} target="_blank" rel="noreferrer">pbs.gov.au</a></li>)}</ul>
+        <p>Checked {r.pbsChecked}. Subsidy rules are separate from clinical indication. {r.pbsUnverified}</p></div> : null}
+    </Sec>
+    <Sec n="14" title="Drug reference – indication, side effects, interactions, monitoring" color="purple">
+      <table className="grid-t cp-table cp-striped" data-v2=""><thead><tr><th>Drug</th><th>Indication</th><th>Side effects</th><th>Interactions</th><th>Monitoring</th></tr></thead>
+        <tbody>{p.drugs?.map((x) => <tr key={x.drug}><td className="lbl" data-label="Drug"><span className="hl-drug" data-nohl="">{genericName(x.drug)}</span><span className="cp-prompt">{x.class}</span></td><td data-label="Indication">{x.indication}</td><td data-label="Side effects">{x.sideEffects}</td><td data-label="Interactions" className="cp-contra">{x.interactions}</td><td data-label="Monitoring">{x.monitoring}</td></tr>)}
+          {r.drugRef?.map((x) => <tr key={x.drug}><td className="lbl" data-label="Drug"><span className="hl-drug" data-nohl="">{x.drug}</span><span className="cp-prompt">{x.cls}</span></td><td data-label="Indication">{x.indication}</td><td data-label="Side effects">{x.se}<span className="cp-serious"><b>Serious:</b> {x.serious}</span></td><td data-label="Interactions" className="cp-contra">{x.interactions}</td><td data-label="Monitoring">{x.monitoring}</td></tr>)}</tbody></table>
+      <div className="cp-two-col">
+        {p.interactionAlerts?.length ? <div className="cp-warning"><Sub icon="contraindication">High-risk interactions</Sub><Bullets items={p.interactionAlerts} /></div> : null}
+        {p.specialPopulations?.length ? <div><Sub icon="paediatric">Special populations</Sub><ul className="cp-list">{p.specialPopulations.map((s) => <li key={s.group}><b>{s.group}:</b> {s.advice}</li>)}</ul></div> : null}
+      </div>
+      <p className="cp-prompt">Verify doses against current Therapeutic Guidelines, the Australian Medicines Handbook and product information before prescribing.</p>
+    </Sec>
+  </FitSheet>;
+}
+
+function Closing({ p }: { p: Sheet }) {
+  return <FitSheet>
+    <Sec n="15" title="Prevention and risk factors" color="green"><Bullets items={p.chronicPrevention} /></Sec>
+    <Sec n="16" title="Patient education" color="blue"><Bullets items={p.patientEducation} /></Sec>
+    <Sec n="17" title="Follow-up and referral" color="orange">
+      <Bullets items={p.followUp} />
+      {p.referral?.length ? <table className="grid-t cp-table cp-striped" data-v2=""><thead><tr><th>Refer to</th><th>When</th></tr></thead><tbody>{p.referral.map((x) => <tr key={x.specialist}><td className="lbl" data-label="Refer to"><span className="hl-refer" data-nohl="">{x.specialist}</span></td><td data-label="When">{x.when}</td></tr>)}</tbody></table> : null}
+    </Sec>
+    <Sec n="18" title="Safety-netting" color="red"><Bullets items={p.safetyNet} /></Sec>
+    <Sec n="19" title="Key take-home points" color="green"><Bullets items={p.takeHome} /></Sec>
+    <TemplateDetails t={p.template} />
+    <ConsultDomains p={p} />
+    {p.references?.length ? <p className="cp-prompt"><b>References:</b> {p.references.join(" · ")}</p> : null}
+  </FitSheet>;
+}
+
+export function MasterSheet({ p }: { p: Presentation }) {
+  const sheet = p as Sheet;
+  const r = sheet.redesign;
+  const root = useRef<HTMLDivElement>(null);
+  const hydrated = useHydrated();
+  const [active, setActive] = useState("overview");
+  useEffect(() => {
+    const el = root.current;
+    if (!el || !r) return;
+    const terms = { conditions: termsFromNames([...(sheet.template?.ddxRows ?? []).map((x) => x.condition), ...(sheet.notToBeMissed ?? []).map((x) => x.condition), ...(sheet.masquerades ?? []).map((x) => x.masquerade)]), drugs: [...(sheet.drugs ?? []).map((x) => genericName(x.drug)), ...r.treatment.flatMap((t) => t.rows.flatMap((x) => x.drug.split(/\s+or\s+/))), ...(r.drugRef ?? []).flatMap((x) => x.drug.split(/,\s*|\s*\/\s*/))].map((x) => x.replace(/\s*\d.*$/, "").toLowerCase()) };
+    // Presentation-only labels; clinical text never decides its own destination.
+    const prepare = () => {
+      for (const table of el.querySelectorAll<HTMLTableElement>("table:not([data-v2])")) {
+        const headers = Array.from(table.querySelectorAll("thead th")).map((h) => h.textContent ?? "");
+        const rows = Array.from(table.querySelectorAll<HTMLTableRowElement>("tbody > tr"));
+        for (const row of rows) { let column = 0; Array.from(row.cells).forEach((cell) => { if (headers[column]) cell.dataset["label"] = cell.colSpan > 1 ? "Details" : headers[column]; column += cell.colSpan; }); }
+        const empty = rows.some((x) => Array.from(x.cells).some((c) => c.colSpan > 1)) ? [] : emptyColumns(rows.map((x) => Array.from(x.cells).map((c) => c.textContent ?? "")), headers.length);
+        for (const i of empty) table.querySelectorAll(`tr > :nth-child(${i + 1})`).forEach((cell) => cell.setAttribute("data-empty-column", "true"));
+        if (headers.length >= 3) table.classList.add("cp-table");
+      }
+      mutation.disconnect();
+      highlightClinical(el, terms);
+      mutation.observe(el, { childList: true, subtree: true });
+    };
+    const mutation = new MutationObserver(prepare);
+    prepare();
+    const observed = Array.from(el.querySelectorAll<HTMLElement>("[data-step], [data-cp-anchor]"));
+    const observer = new IntersectionObserver((entries) => { for (const e of entries) if (e.isIntersecting) { const node = e.target as HTMLElement; const key = node.dataset["cpAnchor"] ?? node.dataset["step"]; if (NAV.some(([, v]) => v === key)) setActive(key!); } }, { rootMargin: "-12% 0px -72% 0px" });
+    observed.forEach((x) => observer.observe(x));
+    return () => { observer.disconnect(); mutation.disconnect(); };
+  }, [p]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!r) return null;
+  const jump = (key: string) => {
+    const node = root.current?.querySelector<HTMLElement>(`[data-step="${key}"], [data-cp-anchor="${key}"]`);
+    const toggle = node?.querySelector<HTMLButtonElement>("[data-step-toggle]");
+    if (toggle?.getAttribute("aria-expanded") === "false") toggle.click();
+    node?.scrollIntoView({ block: "start", behavior: "instant" });
+    toggle?.focus({ preventScroll: true }); setActive(key);
+  };
+  const raw = p.presentation ?? "";
+  const ch = chapterOf.get(p.number);
+  return <div ref={root} className="chest-pain-reference master-sheet" data-testid="master-sheet" data-no-picture-tools={hydrated ? undefined : ""}>
+    <SheetBanner anchor="overview" eyebrow={`GP ATLAS · THREE PAGE CLINICAL COMPASS · ${(ch?.name ?? "General practice").toUpperCase()} · P${ch?.seq ?? p.number}`} title={sheet.shortTitle || complaintOf(raw)} quote={patientWords(raw)}>
+      <span><b>Visit:</b> Clinical presentation</span><span><b>Setting:</b> General practice · urgent care · telehealth</span>
+      {otherWordings(raw).length ? <span><b>Patients may also say:</b> {otherWordings(raw).map((w) => `“${w}”`).join(" · ")}</span> : null}
+    </SheetBanner>
+    <nav className="cp-navigation no-print" aria-label="Sheet sections">{NAV.map(([name, key]) => <button key={key} onClick={() => jump(key)} aria-current={active === key ? "location" : undefined}>{name}</button>)}</nav>
+    <FitSheet>
+      <Sec title="Key objectives" color="blue" className="cp-objectives-card"><ul className="cp-list cp-two">{p.objectives.map((o) => <li key={o}>{o}</li>)}</ul></Sec>
+      <div className="cp-triage">
+        <Sec n="1A" title="Initial assessment – well or unwell?" color="green" className="cp-1a">
+          <ul className="cp-urgency">
+            <li data-urgency="well"><CLINICAL_ICONS.well aria-hidden="true" /><span><b>Well / stable</b> – go to Step 2A; reassess if anything changes.</span></li>
+            <li data-urgency="unwell"><CLINICAL_ICONS.unwell aria-hidden="true" /><span><b>Unwell</b> – Step 1B now; do not delay transfer for tests.</span></li>
+            <li data-urgency="emergency"><CLINICAL_ICONS.emergency aria-hidden="true" /><span><b>Emergency</b> – call 000, ABCDE, defibrillator ready.</span></li>
+          </ul>
+        </Sec>
+        <button type="button" className="cp-arrow" onClick={() => jump("2A")} aria-label="Well or stable patient: continue to Step 2A, adaptive history"><span className="cp-arrow-shaft" aria-hidden="true" /><span className="cp-arrow-label">Well / stable → Step 2A</span><span className="cp-arrow-head" aria-hidden="true" /></button>
+        <Sec n="1B" title="Unwell or unstable – immediate assessment and action" color="red" className="cp-1b">
+          <p><CLINICAL_ICONS.emergency aria-hidden="true" className="cp-inline-icon" /><b className="hl-warn">Call for help and 000.</b> Oxygen only if hypoxaemic, intravenous access, monitoring and transfer per the emergency pathway.</p>
+          <ol className="cp-abcde">{p.triage.abcde.map((t) => <li key={t.letter}><b>{t.letter} · {t.label}:</b> {t.detail}</li>)}</ol>
+          <Sub icon="redFlag">000 and transfer if any</Sub>
+          <Bullets items={p.triage.call000} />
+        </Sec>
+      </div>
+      <History p={sheet} r={r} />
+    </FitSheet>
+    <Examination p={sheet} r={r} /><Management p={sheet} r={r} /><Closing p={sheet} />
+    <aside className="cp-reference-note"><strong>Clinical education and reference only.</strong> Not a substitute for individual assessment. Verify prescribing against current Australian references.</aside>
+  </div>;
+}

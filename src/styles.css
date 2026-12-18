@@ -529,98 +529,168 @@ body.privileged, body.privileged .sheet, body.privileged .exam-module, body.priv
 .chat-guide .cast-photo figcaption { padding: 0.4rem 0.5rem; font-size: 0.875rem; }
 .chat-guide .cast-credit { display: block; margin-top: 0.25rem; font-size: 0.75rem; color: var(--muted-foreground); overflow-wrap: anywhere; }
 
-/* Chest pain pilot only: retain the Atlas identity without changing other sheets. */
+/* Master presentation template (owner 18 Dec 2026; chest pain is the model). cp- = clinical presentation. */
+:root { --hl-drug: oklch(0.47 0.13 162); --hl-imaging: oklch(0.38 0.15 262); --hl-abn: oklch(0.52 0.16 50); --hl-normal: oklch(0.48 0.09 195); --hl-desc: oklch(0.47 0.2 340); --hl-anat: oklch(0.45 0.09 215); --hl-caution: oklch(0.5 0.13 70); --hl-danger: oklch(0.4 0.17 25); --hl-refer: oklch(0.38 0.12 255); --hl-answer: oklch(0.47 0.05 250); --hl-pbs: oklch(0.42 0.16 280); }
+.hl-drug { color: var(--hl-drug); font-weight: 650; }
+.hl-imaging, .hl-test.hl-imaging { color: var(--hl-imaging); font-weight: 650; }
+.hl-abn { color: var(--hl-abn); font-weight: 650; }
+.hl-normal { color: var(--hl-normal); font-weight: 600; }
+.hl-desc { color: var(--hl-desc); font-weight: 600; }
+.hl-anat { color: var(--hl-anat); font-weight: 600; }
+.hl-caution { color: var(--hl-caution); font-weight: 650; }
+.hl-refer { color: var(--hl-refer); font-weight: 650; }
+.sheet-banner { background: linear-gradient(120deg, var(--navy), var(--sec-blue)); color: var(--primary-foreground); padding: 14px 20px; border-radius: 10px; }
+.sheet-banner-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.09em; opacity: 0.85; margin: 0; }
+.sheet-banner .sheet-banner-title { font-family: var(--font-display); font-size: clamp(24px, 3.2vw, 34px); font-weight: 700; line-height: 1.15; margin: 2px 0 4px; color: var(--primary-foreground); }
+.sheet-banner-quote { font-size: 16px; font-style: italic; margin: 0 0 6px; }
+.sheet-banner-meta { display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 13px; line-height: 1.4; }
+.sheet-banner-meta b, .sheet-banner b { color: inherit; font-weight: 700; }
+.sheet-banner-alert { flex-basis: 100%; background: var(--sec-red); padding: 2px 8px; border-radius: 4px; }
 .chest-pain-page > nav { position: static; }
 .chest-pain-page .presentation-sheet-wrap { overflow: visible; }
-.chest-pain-reference { --cp-ink: var(--navy); --cp-green: var(--sec-green); width: min(100%, 1180px); margin: 0 auto; color: var(--cp-ink); font-size: 16px; line-height: 1.55; }
-.chest-pain-reference .sheet { width: 100%; min-height: 0; height: auto; box-shadow: none; padding: 14px 18px; gap: 16px; font-size: 16px; line-height: 1.55; }
-.chest-pain-reference .sheet-folio { display: none; }
-.chest-pain-reference .sheet > .grid, .chest-pain-reference .sheet-exam-flow { display: flex; flex-direction: column; gap: 16px; }
-.chest-pain-reference .sheet > .grid > *, .chest-pain-reference .sheet-exam-flow > * { width: 100%; min-width: 0; }
-.chest-pain-reference .sec { width: 100%; min-width: 0; background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--c); border-radius: 8px; overflow: hidden; }
-.chest-pain-reference .sec-h { margin: 0; padding: 12px 16px; line-height: 1.4; font-size: 18px; background: var(--navy); color: var(--primary-foreground); }
-.chest-pain-reference .sec.green .sec-h, .chest-pain-reference .sec.teal .sec-h { background: var(--sec-green); }
-.chest-pain-reference .sec.red .sec-h { background: var(--sec-red); }
-.chest-pain-reference .sec.orange .sec-h { background: var(--navy); }
-.chest-pain-reference .sheet-heading-toggle { gap: 8px; align-items: center; text-align: left; }
-.chest-pain-reference .sec-b { padding: 16px; font-size: 16px; line-height: 1.55; }
-.chest-pain-reference h4 { font-size: 17px; font-weight: 700; color: var(--cp-green); margin: 0 0 8px; }
-.chest-pain-reference p { margin: 0 0 10px; }
-.chest-pain-reference ul { list-style: disc; padding-left: 22px; }
-.chest-pain-reference li { margin-bottom: 6px; }
+.chest-pain-reference { --cp-ink: var(--navy); width: min(100%, 1180px); margin: 0 auto; color: var(--foreground); font-size: 14.5px; line-height: 1.4; }
+.chest-pain-reference > .sheet-banner { margin: 10px 12px 0; }
+.chest-pain-reference .sheet { width: 100%; min-height: 0; height: auto; box-shadow: none; padding: 8px 12px; gap: 8px; font-size: 14.5px; line-height: 1.4; }
+.chest-pain-reference .sheet > * { width: 100%; min-width: 0; }
+.chest-pain-reference .sec { width: 100%; min-width: 0; background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.chest-pain-reference .sec.step { margin-top: 18px; }
+.chest-pain-reference .sec.step::before { top: -17px; font-size: 15px; }
+.chest-pain-reference .sec-h { margin: 0; padding: 6px 14px; min-height: 48px; line-height: 1.25; font-size: 17px; font-weight: 700; border-radius: 7px 7px 0 0; background: linear-gradient(180deg, color-mix(in oklch, var(--c) 86%, white), var(--c)); color: var(--primary-foreground); display: flex; align-items: center; }
+.chest-pain-reference .sec.orange { --c: oklch(0.5 0.14 45); }
+.chest-pain-reference .sheet-heading-toggle { display: flex; width: 100%; gap: 10px; align-items: center; text-align: left; }
+.chest-pain-reference .sheet-heading-toggle > svg { width: 22px; height: 22px; margin: 0; flex: none; }
+.chest-pain-reference .sheet-heading-toggle > span:first-of-type:not(.no-print) { white-space: nowrap; flex: none; background: color-mix(in oklch, white 22%, transparent); border-radius: 5px; padding: 2px 8px; font-size: 14px; }
+.chest-pain-reference .sec-b { padding: 8px 12px; font-size: 14.5px; line-height: 1.4; }
+.chest-pain-reference p { margin: 0 0 4px; }
 .chest-pain-reference strong, .chest-pain-reference b { font-weight: 650; }
-.chest-pain-reference [data-step], .chest-pain-reference [data-cp-anchor], .chest-pain-reference [data-sheet-section] { scroll-margin-top: 85px; }
-.cp-title { background: var(--card); padding: 24px 22px 16px; border-bottom: 1px solid var(--border); }
-.cp-title > p:first-child { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: var(--cp-green); }
-.cp-title h1 { font-family: var(--font-display); font-size: clamp(30px,4vw,44px); font-weight: 650; line-height: 1.15; margin: 8px 0 12px; color: var(--sec-purple); }
-.cp-title details { font-size: 14px; }
-.cp-navigation { position: sticky; top: 0; z-index: 20; display: flex; gap: 4px; overflow-x: auto; background: var(--card); border-block: 1px solid var(--border); padding: 8px; box-shadow: 0 3px 8px color-mix(in oklch,var(--navy) 8%,transparent); }
-.cp-navigation button { flex-shrink: 0; padding: 8px 11px; font-size: 14px; border-radius: 5px; font-weight: 600; color: var(--navy); }
+.chest-pain-reference [data-step], .chest-pain-reference [data-cp-anchor] { scroll-margin-top: 60px; }
+.cp-navigation { position: sticky; top: 0; z-index: 20; display: flex; gap: 2px; overflow-x: auto; background: var(--card); border-block: 1px solid var(--border); padding: 5px 8px; margin-top: 8px; box-shadow: 0 3px 8px color-mix(in oklch, var(--navy) 8%, transparent); }
+.cp-navigation button { flex-shrink: 0; padding: 6px 10px; font-size: 13.5px; border-radius: 5px; font-weight: 600; color: var(--navy); }
 .cp-navigation button[aria-current] { background: var(--navy); color: var(--primary-foreground); }
-.cp-navigation button:focus-visible, .cp-action:focus-visible, .chest-pain-reference summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
-.cp-triage { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: 16px; align-items: start; }
-.cp-action { margin-top: 10px; padding: 10px 14px; border-radius: 6px; background: var(--sec-green); color: var(--primary-foreground); font-weight: 600; }
-.cp-card-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
-.cp-card-grid > *, .cp-field { min-width: 0; overflow-wrap: anywhere; }
-.cp-field { padding: 8px 0; }
-.cp-field > strong { display: block; color: var(--cp-green); margin-bottom: 5px; font-size: 14px; }
-.cp-history-groups { display: grid; gap: 16px; }
-.cp-history-item { border-top: 1px solid var(--border); padding-top: 16px; }
-.cp-question { font-size: 17px; font-weight: 550; color: var(--navy); }
-.cp-history-meaning { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
-.cp-opening-questions { border-left: 3px solid var(--cp-green); padding: 10px 16px; background: var(--secondary); }
-.cp-source-detail { padding: 8px 0; font-size: 15px; }
+.cp-navigation button:focus-visible, .cp-arrow:focus-visible, .chest-pain-reference summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.cp-list { list-style: disc; padding-left: 18px; margin: 0; }
+.cp-list > li { margin: 0 0 2px; }
+.cp-two { columns: 2; column-gap: 28px; }
+.cp-two > li { break-inside: avoid; }
+.cp-two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 20px; margin-top: 6px; }
+.cp-sub { display: flex; align-items: center; gap: 6px; font-size: 14.5px; font-weight: 700; color: color-mix(in oklch, var(--c) 80%, black); margin: 8px 0 3px; }
+.cp-sub:first-child { margin-top: 0; }
+.cp-sub > svg, .cp-histories h5 > svg, .cp-clarify-h > svg, .cp-normal > svg { width: 16px; height: 16px; flex: none; }
+.cp-inline-icon { display: inline-block; width: 16px; height: 16px; vertical-align: -2px; margin-right: 4px; color: var(--sec-red); }
+.cp-prompt { display: block; font-size: 12.5px; color: var(--hl-answer); line-height: 1.3; }
+.cp-objectives-card .sec-h { min-height: 36px; font-size: 15px; }
+.cp-objectives-card .sec-b { font-size: 13.5px; padding-block: 5px; }
+/* Step 1A → 2A pathway */
+.cp-triage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); grid-template-rows: auto 1fr; gap: 0 14px; }
+.cp-1a { grid-column: 1; grid-row: 1; }
+.cp-1b { grid-column: 2; grid-row: 1 / span 2; }
+.cp-1b .sec-b { font-size: 13px; line-height: 1.3; padding: 6px 10px; }
+.cp-abcde { list-style: none; padding: 0; margin: 2px 0; }
+.cp-abcde > li { padding: 1px 0; border-top: 1px dashed var(--border); }
+.cp-urgency { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.cp-urgency > li { display: flex; gap: 8px; align-items: flex-start; padding: 4px 8px; border-radius: 6px; border-left: 4px solid var(--u); background: color-mix(in oklch, var(--u) 9%, white); }
+.cp-urgency > li > svg { width: 20px; height: 20px; flex: none; color: var(--u); }
+.cp-urgency [data-urgency="well"] { --u: var(--sec-green); }
+.cp-urgency [data-urgency="unwell"] { --u: var(--hl-caution); }
+.cp-urgency [data-urgency="emergency"] { --u: var(--sec-red); }
+.cp-arrow { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; align-items: center; min-height: 90px; padding: 0; margin-bottom: -14px; position: relative; cursor: pointer; }
+.cp-arrow-shaft { flex: 1; width: 14px; background: var(--sec-green); border-radius: 7px 7px 0 0; }
+.cp-arrow-head { width: 0; height: 0; border-left: 22px solid transparent; border-right: 22px solid transparent; border-top: 26px solid var(--sec-green); }
+.cp-arrow-label { position: absolute; top: 50%; left: calc(50% + 18px); transform: translateY(-50%); font-weight: 700; font-size: 14px; color: var(--sec-green); white-space: nowrap; }
+.chest-pain-reference .sec[data-step="2A"]::before { display: none; }
+/* History */
+.cp-opening, .cp-asks { list-style: none; padding: 0; margin: 0; }
+.cp-opening { border-left: 4px solid var(--sec-green); background: var(--secondary); padding: 5px 10px; border-radius: 0 6px 6px 0; }
+.cp-question { font-weight: 400; color: var(--foreground); margin: 0; }
+.cp-num { display: inline-grid; place-items: center; min-width: 22px; height: 22px; margin-right: 7px; border-radius: 11px; background: var(--navy); color: var(--primary-foreground); font-size: 12px; font-weight: 700; }
+.cp-reply { margin: 2px 0 4px 29px; color: var(--sec-purple); font-style: italic; }
+.cp-group-h { margin: 8px 0 2px; padding: 3px 8px; font-size: 13.5px; font-weight: 700; color: var(--primary-foreground); background: var(--sec-green); border-radius: 5px; display: inline-block; }
+.cp-ask { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px 16px; padding: 4px 0; border-top: 1px solid var(--border); }
+.cp-ask[data-has-clarification] { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+.cp-clarify { font-size: 13px; line-height: 1.32; }
+.cp-clarify-h { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--sec-blue); }
+.cp-answers { list-style: none; padding: 0; margin: 0 0 2px; }
+.cp-answer { color: var(--hl-answer); }
+.cp-limit { color: var(--hl-danger); }
+.cp-limit b { color: inherit; }
+.cp-also { color: var(--hl-answer); }
+.cp-also b { color: inherit; }
+.cp-source-detail { font-size: 13px; }
 .cp-source-detail summary { cursor: pointer; font-weight: 600; color: var(--sec-blue); }
-.cp-source-detail > div { margin: 12px 0; }
-.cp-background, .cp-exam-item { padding: 12px 16px; background: var(--card); border-top: 2px solid var(--border); }
-.cp-background > div { margin-bottom: 14px; }
-.cp-note { font-size: 14px; color: var(--navy); }
-.cp-clinical-caution { border-left: 3px solid var(--sec-red); background: var(--muted); padding: 12px 16px; }
-.cp-objectives { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 28px; }
-.cp-pathway { padding: 0; list-style: none; display: grid; gap: 10px; }
-.cp-pathway > li { display: flex; gap: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 6px; align-items: start; }
-.cp-pathway > li > span:first-child { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: var(--primary-foreground); }
-.cp-reference-note { margin: 16px 18px; font-size: 14px; padding: 14px; border: 1px solid var(--border); }
-.chest-pain-reference .grid-t { font-size: 16px; line-height: 1.55; table-layout: auto; }
-.chest-pain-reference .grid-t td, .chest-pain-reference .grid-t th { padding: 10px 12px; }
+.cp-histories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 20px; }
+.cp-histories h5 { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; margin: 4px 0 1px; }
+.cp-hx { list-style: decimal; padding-left: 26px; margin: 0; font-size: 13.5px; }
+.cp-hx > li { margin: 0 0 2px; break-inside: avoid; }
+.cp-hx > li::marker { color: var(--navy); font-weight: 700; font-size: 12px; }
+.cp-field { padding: 4px 0; }
+.cp-field > strong { display: block; font-size: 13px; }
+.cp-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; margin: 4px 0; }
+.cp-card-grid > * { min-width: 0; overflow-wrap: anywhere; }
+.cp-normal { display: flex; gap: 6px; align-items: flex-start; color: var(--hl-normal); font-weight: 600; }
+.cp-clinical-caution { border-left: 3px solid var(--sec-red); background: var(--muted); padding: 5px 10px; margin-top: 6px; font-size: 13.5px; }
+.cp-warning { border: 1px solid var(--hl-danger); border-left-width: 4px; border-radius: 6px; padding: 5px 10px; background: color-mix(in oklch, var(--sec-red) 6%, white); }
+.cp-warning .cp-sub { color: var(--hl-danger); }
+.cp-pathway { padding: 0; margin: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 14px; }
+.cp-pathway > li { display: flex; gap: 8px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; align-items: start; }
+.cp-pathway > li > span:first-child { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--navy); color: var(--primary-foreground); font-size: 12px; font-weight: 700; }
+.cp-links { font-size: 13.5px; margin-top: 6px; }
+.cp-links a { color: var(--hl-refer); font-weight: 650; text-decoration: underline; }
+.cp-links > span + span::before { content: " · "; }
+.cp-reference-note { margin: 8px 12px 16px; font-size: 13px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; }
+/* Compact tables */
+.chest-pain-reference .grid-t { font-size: 13.5px; line-height: 1.32; table-layout: auto; margin: 3px 0; }
+.chest-pain-reference .grid-t td, .chest-pain-reference .grid-t th { padding: 3px 7px; border: 1px solid var(--border); vertical-align: top; }
+.chest-pain-reference .grid-t th { font-size: 12.5px; }
+.chest-pain-reference .grid-t tbody > tr:nth-child(even) > td { background: color-mix(in oklch, var(--c) 4%, white); }
+.chest-pain-reference .cp-striped tbody > tr[data-band="a"] > td { background: var(--card); }
+.chest-pain-reference .cp-striped tbody > tr[data-band="b"] > td { background: color-mix(in oklch, var(--c) 6%, white); }
+.chest-pain-reference .cp-striped tbody > tr[data-band]:nth-child(even) > td:not(.cp-condition) { background-image: linear-gradient(color-mix(in oklch, var(--navy) 3%, transparent), color-mix(in oklch, var(--navy) 3%, transparent)); }
 .chest-pain-reference [data-empty-column] { display: none; }
-.chest-pain-reference table[data-wide-table] { display: block; }
-.chest-pain-reference table[data-wide-table] > thead { display: none; }
-.chest-pain-reference table[data-wide-table] > tbody { display: grid; gap: 16px; }
-.chest-pain-reference table[data-wide-table] > tbody > tr { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
-.chest-pain-reference table[data-wide-table] td { display: block; border: none; background: var(--card); padding: 12px; }
-.chest-pain-reference table[data-wide-table] td:first-child { grid-column: 1 / -1; background: var(--secondary); font-size: 18px; font-weight: 650; }
-.chest-pain-reference td[data-column-label]::before { content: attr(data-column-label); display: block; font-size: 13px; color: var(--sec-green); font-weight: 700; margin-bottom: 6px; }
-.chest-pain-reference table:not([data-wide-table]) td[data-column-label]::before { display: none; }
-.chest-pain-reference table[data-wide-table] td:first-child::before { display: none; }
-.chest-pain-reference [data-step="12"] td:nth-child(2), .chest-pain-reference [data-step="14"] td:nth-child(3) { color: var(--sec-green); font-weight: 600; }
-.chest-pain-reference [data-step="14"] td:nth-child(5), .chest-pain-reference [data-step="14"] td:nth-child(6) { border-left: 2px solid var(--sec-red); }
-.chest-pain-reference [data-step="13"] .sec-b > .grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
-.chest-pain-reference .sec-b > .flex.flex-wrap { gap: 12px; }
-.chest-pain-reference .text-\[6pt\], .chest-pain-reference .text-\[7\.5pt\] { font-size: 14px; }
-@media(max-width:800px) {
- .cp-triage, .cp-history-meaning { grid-template-columns: minmax(0,1fr); }
- .cp-card-grid { grid-template-columns: minmax(0,1fr); }
- .chest-pain-reference table[data-wide-table] > tbody > tr { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.cp-condition { width: 17%; }
+.chest-pain-reference .cp-table td:nth-child(2) { min-width: 132px; }
+.cp-line { word-break: normal; overflow-wrap: normal; display: block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--hl-answer); }
+.chest-pain-reference .cp-dose { color: var(--hl-drug); font-weight: 650; width: 26%; }
+.chest-pain-reference .cp-contra { color: var(--hl-danger); }
+.cp-serious { display: block; color: var(--hl-danger); }
+.cp-serious b { color: inherit; }
+.cp-evidence { font-style: italic; }
+.cp-inline { list-style: none; padding: 0; margin: 0; }
+.cp-inline > li { display: inline; }
+.cp-inline > li + li::before { content: " · "; color: var(--muted-foreground); }
+.cp-keymeds td:first-child { width: 22%; }
+.cp-pbs { margin-top: 8px; padding-top: 5px; border-top: 1px dashed var(--border); font-size: 12.5px; line-height: 1.3; color: var(--hl-pbs); }
+.cp-pbs .cp-sub { color: var(--hl-pbs); font-size: 13px; }
+.cp-pbs ul { list-style: disc; padding-left: 18px; margin: 0; }
+.cp-pbs b { color: inherit; }
+.cp-pbs a { text-decoration: underline; }
+.cp-domains .sec-b { font-size: 13px; line-height: 1.3; }
+@media (max-width: 800px) {
+ .cp-two, .cp-histories, .cp-two-col, .cp-card-grid, .cp-pathway { columns: 1; grid-template-columns: minmax(0, 1fr); }
+ .cp-ask[data-has-clarification] { grid-template-columns: minmax(0, 1fr); }
+ .cp-clarify { margin-left: 29px; }
+ .cp-triage { grid-template-columns: 44px minmax(0, 1fr); grid-template-rows: auto auto; gap: 0 6px; }
+ .cp-1a { grid-column: 1 / -1; }
+ .cp-arrow { grid-column: 1; grid-row: 2; margin-top: 4px; }
+ .cp-1b { grid-column: 2; grid-row: 2; margin-top: 10px !important; }
+ .cp-1b::before { display: none; }
+ .cp-arrow-label { display: none; }
+ .chest-pain-reference .cp-table { display: block; }
+ .chest-pain-reference .cp-table > thead { display: none; }
+ .chest-pain-reference .cp-table > tbody { display: grid; gap: 6px; }
+ .chest-pain-reference .cp-table > tbody > tr { display: block; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+ .chest-pain-reference .cp-table td { display: block; border: none; width: auto !important; padding: 3px 8px; }
+ .chest-pain-reference .cp-table td[data-label]::before { content: attr(data-label) ": "; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted-foreground); display: block; }
+ .chest-pain-reference .cp-table td.lbl { background: var(--secondary) !important; font-size: 14.5px; }
 }
-@media(max-width:600px) {
- .cp-title { padding: 20px 14px 12px; }
- .chest-pain-reference .sheet { padding: 10px 8px; }
- .chest-pain-reference .sec-b { padding: 12px; }
- .chest-pain-reference .sec-h { padding: 12px; font-size: 17px; }
- .cp-objectives { grid-template-columns: minmax(0,1fr); }
- .chest-pain-reference table[data-wide-table] > tbody > tr { grid-template-columns: minmax(0,1fr); }
- .chest-pain-reference .grid-t { display: block; overflow-x: auto; }
- .chest-pain-reference [data-step="13"] .sec-b > .grid { grid-template-columns: minmax(0,1fr) !important; }
+@media (max-width: 600px) {
+ .chest-pain-reference .sheet { padding: 6px; }
+ .chest-pain-reference > .sheet-banner { margin: 6px 6px 0; padding: 10px 12px; }
+ .chest-pain-reference .sec-h { min-height: 42px; font-size: 15.5px; padding: 5px 10px; }
+ .chest-pain-reference .sec-b { padding: 6px 8px; }
 }
 @media print {
  .cp-navigation { display: none; }
  .chest-pain-reference .sheet { break-after: auto; padding: 0; }
- .chest-pain-reference .sec { break-inside: avoid; }
  .chest-pain-reference details > :not(summary) { display: block; }
 }
-.chest-pain-reference .sheet-heading-toggle > span:first-of-type { white-space: nowrap; flex-shrink: 0; }
-.chest-pain-reference .cp-related { margin: 18px; padding: 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
-.cp-related h2 { font-size: 24px; font-weight: 650; color: var(--navy); margin-bottom: 10px; }
-.cp-related h3 { font-size: 18px; font-weight: 650; color: var(--sec-green); }
 .chest-pain-reference .sec-b.hidden { display: none; }
