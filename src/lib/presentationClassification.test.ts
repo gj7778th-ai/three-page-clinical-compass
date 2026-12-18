@@ -24,8 +24,8 @@ describe("mandatory presentation categories", () => {
   it("keeps psychological conditions clinical, not paperwork", () => {
     expect(classifyPresentation({ number: 0, presentation: "I have depression." })).toBe("A");
   });
-  it("does not automatically apply ABCDE to routine mental health", () => {
-    expect(presentationModules({ number: 0, presentation: "I have depression." })).not.toContain("triage");
+  it("includes stable/unstable triage for all clinical presentations, including mental health", () => {
+    expect(presentationModules({ number: 0, presentation: "I have depression." })).toContain("triage");
   });
   it("does not automatically activate disease sections on Type B", () => {
     const modules = presentationModules({ number: 2029, title: "Doctor, I need a blood test for a health check." });
