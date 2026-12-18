@@ -30,6 +30,7 @@ import { Step11Matrix, buildRows, VariantPatterns } from "./Step11Matrix";
 const seqOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.n, i.seq] as const)));
 import { isNonClinical, isRoutineMentalHealth, needsEcg, consultTemplate, TEMPLATE_LABEL } from "@/lib/nonClinical";
 import { splitDdx } from "@/lib/ddxTiers";
+import { splitInvestigations, CLINICAL_RISK_BANDS } from "@/lib/investigationSplit";
 import { TemplateDetails } from "@/components/TemplateDetails";
 import { EcgStrip, ECG_PATTERNS } from "@/components/Ecg";
 import { ECG_FOR_STRIP } from "@/lib/ecgTopics";
@@ -44,7 +45,7 @@ import { presentationModules } from "@/lib/presentationClassification";
 
 type Color = "blue" | "red" | "green" | "orange" | "purple" | "teal";
 
-const STEP_SYMBOLS = { "1A": ShieldCheck, "1B": AlertTriangle, "2": ClipboardList, "2A": ClipboardList, "2B": ClipboardList, "19": ListChecks, "3": Stethoscope, "4": Search, "5": FlaskConical, "6": Microscope, "7": ScanLine, "8": Activity, "9": HeartPulse, "10": Route, "11": Search, "12": Pill, "13": Syringe, "14": Pill, "15": ShieldCheck, "16": BookOpen, "17": CalendarCheck, "18": AlertTriangle } as const;
+const STEP_SYMBOLS = { "1A": ShieldCheck, "1B": AlertTriangle, "2": ClipboardList, "2A": ClipboardList, "2B": ClipboardList, "19": ListChecks, "3": Stethoscope, "4": Search, "5": Activity, "6": ShieldCheck, "7": FlaskConical, "8": Microscope, "9": ScanLine, "10": Route, "11": Search, "12": Pill, "13": Syringe, "14": Pill, "15": ShieldCheck, "16": BookOpen, "17": CalendarCheck, "18": AlertTriangle } as const;
 function sectionSymbol(n: string | undefined, title: string) {
   const k = n?.replace(/^Step\s*/i, "") as keyof typeof STEP_SYMBOLS | undefined;
   if (k && STEP_SYMBOLS[k]) return STEP_SYMBOLS[k];
@@ -206,39 +207,29 @@ export function SheetExam({ p }: { p: Presentation }) {
               <p className="text-[6.5pt] text-muted-foreground print:hidden">Double-click a picture to enlarge.</p>
             </Sec>
           )}
-          <Sec n="5" title="Investigations (GP / Same Day)" color="green">
-            <table className="grid-t"><thead><tr><th>Test</th><th>Why / when</th><th>Possible positive → meaning</th></tr></thead><tbody>{p.investigations?.map((e, i) => { const pos = e.positive ?? (() => { const b = sameTest(e.test, f?.bloods, (x) => x.test); if (b) return `${b.result} → ${b.suggests}`; const m = sameTest(e.test, f?.imaging, (x) => x.modality); return m ? `${m.finding} → ${m.suggests}` : undefined; })();
-                return <tr key={i}><td className="lbl">{e.test}</td><td>{e.detail}</td><td className="text-foreground">{pos}</td></tr>; })}</tbody></table>
+          {(() => { const split = splitInvestigations(p.investigations); return <Sec n="5" title="Immediate & bedside office tests" color="green">
+            <p className="text-[0.8em]">Tests available during the consultation or in the practice. Select according to the presentation; a normal bedside test does not exclude serious disease when suspicion remains.</p>
+            {split.office.length ? <table className="grid-t"><thead><tr><th>Office / bedside test</th><th>Why / when</th><th>Positive or abnormal → meaning</th></tr></thead><tbody>{split.office.map((e, i) => <tr key={i}><td className="lbl">{e.test}</td><td>{e.detail}</td><td>{e.positive ?? (() => { const b = sameTest(e.test, f?.bloods, (v) => v.test); return b ? `${b.result} → ${b.suggests}` : undefined; })()}</td></tr>)}</tbody></table> : <p className="text-[0.8em]">No presentation-specific office test is listed. Record observations and perform focused bedside tests when indicated.</p>}
             {(() => { const fp = familyPattern(p.presentation); return fp ? <p className="mt-[0.4mm]"><b className="text-navy">Choose / avoid:</b> {fp.tests.join(" · ")}</p> : null; })()}
+            {needsEcg(p.number, p.presentation) && <div className="mt-[1mm]"><b>ECG – normal versus abnormal</b><div className="grid grid-cols-2 gap-[1mm]">{ecg.map((k) => <EcgStrip key={k} kind={k} />)}</div><table className="grid-t mt-[1mm]"><tbody>{f?.ecg?.map((v, i) => <tr key={i}><td className="lbl">{v.finding}</td><td>{v.suggests}</td></tr>)}</tbody></table><p className="text-[0.72em]">A normal initial ECG does not exclude acute coronary syndrome. Interpret in clinical context and use current criteria.</p></div>}
+          </Sec>; })()}
+          <Sec n="6" title={p.riskTool?.name ? `Clinical risk stratification – ${p.riskTool.name}` : "Clinical risk stratification"} color="purple">
+            {p.riskTool?.rows?.length ? <><table className="grid-t"><thead><tr>{p.riskTool.columns?.map((c, i) => <th key={i}>{c}</th>)}</tr></thead><tbody>{p.riskTool.rows.map((r, i) => <tr key={i}>{(Array.isArray(r) ? r : Object.values(r ?? {})).map((c, j) => <td key={j} className={j === 0 ? "lbl" : ""}>{String(c ?? "")}</td>)}</tr>)}</tbody></table>{p.riskTool.actions?.length ? <div className="mt-[1mm]"><b>Score and action</b>{p.riskTool.actions.map((a, i) => <p key={i}><b>{a.band}:</b> {a.action}</p>)}</div> : null}</> : <><p className="text-[0.8em]">Use a validated tool only when it applies to this presentation and population. Otherwise use this three-tier framework without inventing numerical cut-offs.</p><table className="grid-t"><thead><tr><th>Risk tier</th><th>Clinical situation</th><th>Action</th></tr></thead><tbody>{CLINICAL_RISK_BANDS.map((b) => <tr key={b.band}><td className="lbl">{b.band}</td><td>{b.when}</td><td>{b.action}</td></tr>)}</tbody></table></>}
+            <p className="text-[0.72em]">A score supports, but never replaces, clinical judgement, serial reassessment or urgent escalation.</p>
           </Sec>
-          {invPics.length > 0 && (
-            <Sec title="Imaging – What It Looks Like" color="green">
-              <div className="grid grid-cols-2 gap-[1.2mm] sm:grid-cols-3">{invPics.map((s) => <ZoomImage key={s.src} src={s.src} alt={s.sign} caption={s.caption} />)}</div>
-            </Sec>
-          )}
-          {f?.bloods?.length ? <Sec n="6" title="Pathology – positive results" color="purple">
-            <table className="grid-t"><tbody>{f.bloods.map((x, i) => <tr key={i}><td className="lbl">{x.test}</td><td><b>{x.result}</b> – {x.suggests}</td></tr>)}</tbody></table>
-          </Sec> : null}
-          {f?.imaging?.length ? <Sec n="7" title="Imaging – positive signs" color="blue">
-            <table className="grid-t"><tbody>{f.imaging.map((x, i) => <tr key={i}><td className="lbl">{x.modality}</td><td><b>{x.finding}</b> – {x.suggests}</td><td className="text-[0.72em]"><DiagnosticAccuracy claim={x} /></td></tr>)}</tbody></table>
-          </Sec> : null}
-          {needsEcg(p.number, p.presentation) && <Sec n="8" title="ECG – Normal vs Abnormal" color="red">
-            <div className="grid grid-cols-2 gap-[1mm]">{ecg.map((k) => <EcgStrip key={k} kind={k} />)}</div>
-            <table className="grid-t mt-[1mm]"><tbody>{f?.ecg?.map((x, i) => <tr key={i}><td className="lbl">{x.finding}</td><td>{x.suggests}</td></tr>)}</tbody></table>
-            <p className="no-print mt-[1mm] text-[0.8em]">📈 Read more in the ECG Interpretation chapter: {ecg.filter((k) => ECG_FOR_STRIP[k]).map((k, i) => <span key={k}>{i ? " · " : ""}<Link to="/ecg/$slug" params={{ slug: ECG_FOR_STRIP[k]! }} className="font-semibold underline">{ECG_PATTERNS[k]?.label ?? k}</Link></span>)}{!ecg.some((k) => ECG_FOR_STRIP[k]) && <Link to="/ecg/$slug" params={{ slug: "normal-ecg-and-systematic-reading" }} className="font-semibold underline">Systematic reading</Link>}</p>
-          </Sec>}
-      </div>
-      {p.riskTool?.rows?.length ? <div className={`grid gap-[1.5mm] ${p.riskTool.actions?.length ? "grid-cols-[minmax(0,2.1fr)_minmax(0,1fr)]" : "grid-cols-1"}`}>
-        <Sec n="9" title={`Risk Stratification – ${p.riskTool.name}`} color="purple">
-          <table className="grid-t">
-            <thead><tr>{p.riskTool.columns?.map((c, i) => <th key={i}>{c}</th>)}</tr></thead>
-            <tbody>{p.riskTool.rows.map((r, i) => <tr key={i}>{(Array.isArray(r) ? r : Object.values(r ?? {})).map((c, j) => <td key={j} className={j === 0 ? "lbl" : ""}>{String(c ?? "")}</td>)}</tr>)}</tbody>
-          </table>
-        </Sec>
-        {p.riskTool.actions?.length ? <Sec title="Score & Action" color="orange">
-          {p.riskTool.actions?.map((a, i) => <p key={i} className="mb-[0.6mm]"><b className="text-sec-red">{a.band}:</b> {a.action}</p>)}
-        </Sec> : null}
-      </div> : null}
+          {(() => { const split = splitInvestigations(p.investigations); return <Sec n="7" title="Further investigations & outpatient workup" color="blue">
+            <p className="text-[0.8em]">Formal pathology, imaging, hospital tests and specialist referrals. Select the urgency and destination according to clinical risk.</p>
+            {split.further.length ? <table className="grid-t"><thead><tr><th>Formal investigation</th><th>Why / when</th><th>Expected positive → meaning</th></tr></thead><tbody>{split.further.map((e, i) => { const pos = e.positive ?? (() => { const b = sameTest(e.test, f?.bloods, (v) => v.test); if (b) return `${b.result} → ${b.suggests}`; const m = sameTest(e.test, f?.imaging, (v) => v.modality); return m ? `${m.finding} → ${m.suggests}` : undefined; })(); return <tr key={i}><td className="lbl">{e.test}</td><td>{e.detail}</td><td>{pos}</td></tr>; })}</tbody></table> : <p className="text-[0.8em]">No additional formal investigations are specified. Do not order tests routinely.</p>}
+            <p className="text-[0.72em]">Document the clinical question, urgency, destination, responsible clinician and result-review timeframe.</p>
+          </Sec>; })()}
+          {f?.bloods?.length ? <Sec n="8" title="Pathology – positive results & diagnostic cut-offs" color="purple">
+            <table className="grid-t"><thead><tr><th>Pathology test</th><th>Positive / abnormal result</th><th>Clinical significance</th></tr></thead><tbody>{f.bloods.map((v, i) => <tr key={i}><td className="lbl">{v.test}</td><td><b>{v.result}</b></td><td>{v.suggests}</td></tr>)}</tbody></table>
+            <p className="text-[0.72em]">Interpret against units, local laboratory reference intervals, age, pregnancy status and clinical context.</p>
+          </Sec> : <Sec n="8" title="Pathology – positive results & diagnostic cut-offs" color="purple"><p className="text-[0.8em]">No presentation-specific positive pathology results are listed. Use Step 7 to select tests only when indicated.</p></Sec>}
+          <Sec n="9" title="Imaging – positive signs & radiological findings" color="blue">
+            {f?.imaging?.length ? <table className="grid-t"><thead><tr><th>Modality</th><th>Positive radiological sign</th><th>Clinical significance</th><th>Accuracy</th></tr></thead><tbody>{f.imaging.map((v, i) => <tr key={i}><td className="lbl">{v.modality}</td><td><b>{v.finding}</b></td><td>{v.suggests}</td><td className="text-[0.72em]"><DiagnosticAccuracy claim={v} /></td></tr>)}</tbody></table> : <p className="text-[0.8em]">No presentation-specific positive imaging signs are listed. Use Step 7 to request imaging only when clinically indicated.</p>}
+            {invPics.length > 0 && <div className="grid grid-cols-2 gap-[1.2mm] sm:grid-cols-3">{invPics.map((v) => <ZoomImage key={v.src} src={v.src} alt={v.sign} caption={v.caption} />)}</div>}
+          </Sec>
       {p.pathway?.length ? <Sec n="10" title="Lead-Up to Working Diagnosis – Decision Pathway" color="blue">
         <div className="flex flex-wrap items-stretch gap-[1mm]">
           {p.pathway.map((s, i) => (
