@@ -32,7 +32,7 @@ import { splitInvestigations, CLINICAL_RISK_BANDS } from "@/lib/investigationSpl
 type Link5 = { q: string; answers: { answer: string; pointsTo: string; why: string }[] };
 type Sheet = Presentation & { redesign?: Redesign; chestPainHistory?: ChestHistoryItem[]; shortTitle?: string };
 const chapterOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.n, { name: c.name, seq: i.seq }] as const)));
-const NAV = [["Overview", "overview"], ["Triage", "1A"], ["History", "2A"], ["Examination", "3"], ["Bedside tests", "5"], ["Risk tools", "6"], ["Further tests", "7"], ["Pathology", "8"], ["Imaging", "9"], ["Differentials", "11"], ["Treatment", "12"], ["Medicines", "14"], ["Follow-up", "17"], ["Safety net", "18"], ["Domains", "domains"]] as const;
+const NAV = [["Overview", "overview"], ["Triage", "1A"], ["History", "2A"], ["Examination", "3"], ["Bedside tests", "5"], ["Risk tools", "6"], ["Further tests", "7"], ["Pathology", "8"], ["Imaging", "9"], ["Differentials", "11"], ["Treatment", "12"], ["Medicines", "14"], ["Follow-up", "17"], ["Safety net", "18"], ["Administration", "20"], ["Checklist", "21"], ["Domains", "domains"]] as const;
 
 function Field({ name, children, tone }: { name: string; children: ReactNode; tone?: "limit" | "ask" }) {
   return <div className="cp-field" data-tone={tone}><strong>{name}</strong><div>{children}</div></div>;
