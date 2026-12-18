@@ -700,7 +700,16 @@ body.privileged, body.privileged .sheet, body.privileged .exam-module, body.priv
 .chest-pain-reference .sec-b.hidden { display: none; }
 
 /* Owner corrections 18 Dec 2026: symbols, red flags, ECG values, compact domains, 1B arrow */
-.cp-sys { display: inline-block; width: 16px; height: 16px; flex: none; vertical-align: -3px; margin-right: 5px; color: var(--navy); }
+/* Colour-coded clinical symbols: distinct hues aid rapid scanning while retaining accessible contrast. */
+.cp-sys { display: inline-block; width: 16px; height: 16px; flex: none; vertical-align: -3px; margin-right: 5px; color: var(--sec-teal); stroke-width: 2.25; }
+.cp-sys:nth-of-type(2) { color: var(--sec-purple); }
+.cp-sys:nth-of-type(3) { color: var(--sec-orange); }
+.cp-sub > svg { color: var(--sec-blue); stroke-width: 2.3; }
+.cp-histories h5 > svg { color: var(--sec-purple); stroke-width: 2.3; }
+.cp-clarify-h > svg { color: var(--sec-teal); stroke-width: 2.4; }
+.cp-normal > svg { color: var(--sec-green); }
+.cp-flag { color: var(--sec-red); fill: color-mix(in oklch, var(--sec-red) 18%, transparent); stroke-width: 2.5; }
+
 .cp-flag { display: inline-block; width: 15px; height: 15px; vertical-align: -2px; margin-right: 4px; color: var(--sec-red); fill: var(--sec-red); }
 .chest-pain-reference .cp-ecg-abn { color: var(--sec-red); font-weight: 700; }
 .chest-pain-reference .cp-cond { display: block; font-size: 15.5px; line-height: 1.25; font-weight: 800; color: oklch(0.36 0.17 262); }
