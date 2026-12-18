@@ -11,7 +11,7 @@ const CAUTION = ["caution", "cautions", "with care", "reduce dose", "dose-reduce
 const REFER = ["cardiology", "cardiologist", "emergency department", "respiratory physician", "gastroenterologist", "hospital", "specialist", "cardiac rehabilitation", "ambulance", "transfer"];
 const DRUG_CLASSES = ["antiplatelets?", "anticoagulants?", "nitrates?", "beta-blockers?", "calcium channel blockers?", "statins?", "opioids?", "anti-inflammator(?:y|ies)", "proton pump inhibitors?", "ACE inhibitors?", "angiotensin receptor blockers?", "phosphodiesterase-5 inhibitors?", "corticosteroids?"];
 
-export type ClinicalTerms = { conditions?: string[]; drugs?: string[] };
+export type ClinicalTerms = { conditions?: string[]; drugs?: string[]; symptoms?: string[]; signs?: string[] };
 const CLASSES = ["hl-condition", "hl-drug", "hl-imaging", "hl-abn", "hl-normal", "hl-desc", "hl-anat", "hl-caution", "hl-refer"] as const;
 
 /** Condition names as they appear in sheet data: no brackets, split on "or" and "/". */
@@ -25,7 +25,7 @@ export function clinicalPattern(terms: ClinicalTerms = {}): RegExp {
   const b = (s: string) => `(?<![A-Za-z-])(?:${s})(?![A-Za-z])`;
   // Drug classes are not escaped (they carry plural patterns), so they are appended after the escaped names.
   const drugGroup = [drug, DRUG_CLASSES.join("|")].filter(Boolean).join("|");
-  return new RegExp([cond, drugGroup, alt(IMAGING), ABNORMAL.join("|"), alt(NORMAL), alt(DESCRIPTIVE), alt(ANATOMY), alt(CAUTION), alt(REFER)].map((g) => `(${b(g)})`).join("|"), "gi");
+  return new RegExp([cond, drugGroup, alt(IMAGING), [alt(terms.signs ?? []), ABNORMAL.join("|")].filter(Boolean).join("|"), alt(NORMAL), alt([...(terms.symptoms ?? []), ...DESCRIPTIVE]), alt(ANATOMY), alt(CAUTION), alt(REFER)].map((g) => `(${b(g)})`).join("|"), "gi");
 }
 export function classifyClinical(text: string, terms: ClinicalTerms = {}): string | null {
   const re = clinicalPattern(terms); const m = re.exec(text);

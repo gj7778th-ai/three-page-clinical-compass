@@ -1,4 +1,5 @@
 import { ClipboardList, Users } from "lucide-react";
+import { patientWords } from "@/lib/sheetHeader";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import type { Presentation } from "@/lib/presentations";
@@ -18,7 +19,7 @@ const Group = ({ t, children, layout = "label" }: { t: string; children: React.R
 );
 
 /** Complete GP history: HPI with discriminating questions, then PMH, meds, FH, social, occupational, mental health, ROS, ICE. */
-export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
+export function HistoryFull({ p, nc, master = false }: { p: Presentation; nc: boolean; master?: boolean }) {
   const [open, setOpen] = useState(true);
   const [otherOpen, setOtherOpen] = useState(true);
   useEffect(() => { const f = (e: Event) => { const v = (e as CustomEvent<boolean>).detail; setOpen(v); setOtherOpen(v); }; window.addEventListener("sheet-steps", f); return () => window.removeEventListener("sheet-steps", f); }, []);
@@ -43,10 +44,10 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
   return (<>
     <section data-sheet-section="History and discriminating questions" data-step="2A" data-section-tone="green" className="sec green step">
       <h3 className="sec-h"><button type="button" data-step-toggle="" className="sheet-heading-toggle" onClick={() => setOpen((o) => !o)} aria-expanded={open}><ClipboardList aria-hidden="true" className="h-[1em] w-[1em] shrink-0" /><span>Step 2A.</span>History & discriminating questions – ask in this order (question → if yes means)<span aria-hidden className="no-print ml-auto pl-2">{open ? "▾" : "▸"}</span></button></h3>
-      <div className={`sec-b history-flow ${open ? "" : "hidden print:block"}`}>
+      <div className={`sec-b history-flow ${master ? "cp-source-history" : ""} ${open ? "" : "hidden print:block"}`}>
         <p className="text-[9pt] mb-1 print:hidden"><Link to="/guide/$slug" params={{ slug: "history-beyond-socrates" }} className="underline text-emerald-800">Which questions fit which problem – history-taking beyond SOCRATES</Link></p>
         <Group t={req ? "1. Opening – reason for the request (no SOCRATES)" : "1. Opening & adaptive questions"}>
-          <tr><td className="lbl">Open</td><td colSpan={2} className="history-question">What brings you in to see us today?</td></tr>
+          <tr><td className="lbl">Open</td><td colSpan={2} className="history-question">What brings you in to see us today?{master && <p className="cp-reply"><b>Example patient reply:</b> “{patientWords(p.presentation ?? p.title ?? "")}”</p>}</td></tr>
           <tr><td className="lbl">Chronology</td><td colSpan={2} className="history-question">{oq.chronology}</td></tr>
           {ADAPTIVE.map(([l, q], i) => <tr key={`a${i}`}><td className="lbl">{l}</td><td colSpan={2} className="history-question">{q}</td></tr>)}
         </Group>
