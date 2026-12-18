@@ -47,7 +47,7 @@ export function StationPlayer({ format, item: sourceItem, itemNumber, totalCount
   const [taskDraft, setTaskDraft] = useState<Record<string, string>>({});
   const [left, setLeft] = useState<number | null>(null);
   const [examiner, setExaminer] = useState(false);
-  const [activeTab, setActiveTab] = useState<"Scenario" | "Patient Health Summary" | "Student Material" | "Examiner Prompts">("Student Material");
+  const [activeTab, setActiveTab] = useState<"Scenario" | "Patient Health Summary" | "Student Material" | "Examiner Prompts">("Scenario");
   const fmt = String(format).toLowerCase();
   const sourceIsStamps = fmt.includes("stamp") || sourceItem.exams.some((e) => /stamps/i.test(e));
   const effectiveProfileId = profileId ?? (sourceIsStamps ? "facrrm-stamps" : fmt === "osce" ? "amc-clinical" : "fracgp-cce");
@@ -111,6 +111,7 @@ export function StationPlayer({ format, item: sourceItem, itemNumber, totalCount
     setChecked([]);
     setCriticalFlag(false);
     setSaved(false);
+    setActiveTab("Scenario");
   }, [item.id, format]);
 
   const toggleCheck = (idx: number) => {
