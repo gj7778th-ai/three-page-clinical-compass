@@ -197,6 +197,17 @@ function Management({ p, r }: { p: Sheet; r: Redesign }) {
   </FitSheet>;
 }
 
+function CompletionChecklist({ items }: { items: string[] }) {
+  const [done, setDone] = useState<number[]>([]);
+  const toggle = (index: number) => setDone((current) => current.includes(index) ? current.filter((x) => x !== index) : [...current, index]);
+  return <div className="space-y-2">
+    <p className="cp-prompt" aria-live="polite">{done.length} / {items.length} completed</p>
+    <ul className="cp-list cp-two">{items.map((item, index) => <li key={index}>
+      <label className="flex items-start gap-2"><input type="checkbox" className="mt-1 accent-primary" checked={done.includes(index)} onChange={() => toggle(index)} /><span>{item}</span></label>
+    </li>)}</ul>
+  </div>;
+}
+
 function Closing({ p }: { p: Sheet }) {
   return <FitSheet>
     <Sec n="15" title="Prevention and risk factors" color="green">{p.chronicPrevention?.length ? <Bullets items={p.chronicPrevention} /> : <p className="cp-prompt">Review modifiable risks and preventive care only where relevant to the confirmed condition and the patient’s circumstances.</p>}</Sec>
@@ -207,6 +218,8 @@ function Closing({ p }: { p: Sheet }) {
     </Sec>
     <Sec n="18" title="Safety-netting" color="red">{p.safetyNet?.length ? <Bullets items={p.safetyNet} /> : <p className="cp-prompt">Give explicit condition-specific red flags, where and when to seek urgent or emergency care, and what to do if symptoms worsen or fail to improve. Record the advice given.</p>}</Sec>
     <Sec n="19" title="Key take-home points" color="green">{p.takeHome?.length ? <Bullets items={p.takeHome} /> : <p className="cp-prompt">Confirm the working diagnosis and uncertainty; document the rationale, agreed plan, result ownership, follow-up and clear safety-net advice.</p>}</Sec>
+    {p.administrativeConsiderations?.length ? <Sec n="20" title="Administrative, occupational and medicolegal considerations" color="teal"><Bullets items={p.administrativeConsiderations} /></Sec> : null}
+    {p.completionChecklist?.length ? <Sec n="21" title="Consultation completion checklist" color="purple"><CompletionChecklist items={p.completionChecklist} /></Sec> : null}
     <TemplateDetails t={p.template} />
     <ConsultDomains p={p} />
     {p.references?.length ? <p className="cp-prompt"><b>References:</b> {p.references.join(" · ")}</p> : null}
