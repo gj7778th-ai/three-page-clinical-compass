@@ -199,13 +199,13 @@ function Management({ p, r }: { p: Sheet; r: Redesign }) {
 
 function Closing({ p }: { p: Sheet }) {
   return <FitSheet>
-    <Sec n="15" title="Prevention and risk factors" color="green"><Bullets items={p.chronicPrevention} /></Sec>
-    <Sec n="16" title="Patient education" color="blue"><Bullets items={p.patientEducation} /></Sec>
+    <Sec n="15" title="Prevention and risk factors" color="green">{p.chronicPrevention?.length ? <Bullets items={p.chronicPrevention} /> : <p className="cp-prompt">Review modifiable risks and preventive care only where relevant to the confirmed condition and the patient’s circumstances.</p>}</Sec>
+    <Sec n="16" title="Patient education" color="blue">{p.patientEducation?.length ? <Bullets items={p.patientEducation} /> : <p className="cp-prompt">Explain the working diagnosis, uncertainty, options, expected course and when to seek help; tailor advice to the patient’s needs and health literacy.</p>}</Sec>
     <Sec n="17" title="Follow-up and referral" color="orange">
-      <Bullets items={p.followUp} />
+      {p.followUp?.length ? <Bullets items={p.followUp} /> : <p className="cp-prompt">Agree an individualised review interval, identify who will review pending results and document how the patient will be contacted.</p>}
       {p.referral?.length ? <table className="grid-t cp-table cp-striped" data-v2=""><thead><tr><th>Refer to</th><th>When</th></tr></thead><tbody>{p.referral.map((x) => <tr key={x.specialist}><td className="lbl" data-label="Refer to"><span className="hl-refer" data-nohl="">{x.specialist}</span></td><td data-label="When">{x.when}</td></tr>)}</tbody></table> : null}
     </Sec>
-    <Sec n="18" title="Safety-netting" color="red"><Bullets items={p.safetyNet} /></Sec>
+    <Sec n="18" title="Safety-netting" color="red">{p.safetyNet?.length ? <Bullets items={p.safetyNet} /> : <p className="cp-prompt">Give explicit condition-specific red flags, where and when to seek urgent or emergency care, and what to do if symptoms worsen or fail to improve. Record the advice given.</p>}</Sec>
     <Sec n="19" title="Key take-home points" color="green">{p.takeHome?.length ? <Bullets items={p.takeHome} /> : <p className="cp-prompt">Confirm the working diagnosis and uncertainty; document the rationale, agreed plan, result ownership, follow-up and clear safety-net advice.</p>}</Sec>
     <TemplateDetails t={p.template} />
     <ConsultDomains p={p} />
