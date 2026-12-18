@@ -58,4 +58,39 @@ describe("Exam Studio", () => {
       expect(item.review).toBe("AI-drafted, unreviewed");
     }
   });
+
+  it("completes every original EMQ to 8–12 vignettes with answer keys valid for its option list", () => {
+    const originals = JSON.parse(readFileSync("public/studio-original/emq.json", "utf8")) as Record<string, unknown>[];
+    const generated = readdirSync("public/exam-studio").filter((file) => /^emq-\\d+\\.json$/.test(file))
+      .flatMap((file) => (JSON.parse(readFileSync(`public/exam-studio/${file}`, "utf8")) as { items: Record<string, unknown>[] }).items);
+    const byId = new Map(generated.map((item) => [item.id, item]));
+    const completion = JSON.parse(readFileSync("public/exam-studio/emq-original-completion.json", "utf8")) as { sets: Record<string, Record<string, unknown>[]> };
+    const norm = (value: unknown) => String(value ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    for (const original of originals) {
+      const options = original.options as unknown[];
+      const cases = [...(original.vignettes as Record<string, unknown>[]), ...(completion.sets[String(original.id)] ?? [])];
+      const twin = byId.get(original.id);
+      if (twin) {
+        const seen = new Set(cases.map((v) => norm(v.stem ?? v.scenario ?? v.case)).filter(Boolean));
+        const twinOptions = twin.options as unknown[];
+        for (const vignette of twin.vignettes as Record<string, unknown>[]) {
+          const key = norm(vignette.stem ?? vignette.scenario ?? vignette.case);
+          if (!key || seen.has(key) || seen.size >= 12) continue;
+          const generatedIndex = Number(vignette.answer_index ?? vignette.answerIndex);
+          const answerText = vignette.answer_text ?? vignette.answerText ?? twinOptions[generatedIndex];
+          const mappedIndex = options.findIndex((option) => norm(option) === norm(answerText));
+          if (mappedIndex < 0) continue;
+          seen.add(key);
+          cases.push({ ...vignette, answer_index: mappedIndex });
+        }
+      }
+      expect(cases.length, String(original.id)).toBeGreaterThanOrEqual(8);
+      expect(cases.length, String(original.id)).toBeLessThanOrEqual(12);
+      for (const vignette of cases) {
+        const answerIndex = Number(vignette.answer_index ?? vignette.answerIndex);
+        expect(answerIndex, String(original.id)).toBeGreaterThanOrEqual(0);
+        expect(answerIndex, String(original.id)).toBeLessThan(options.length);
+      }
+    }
+  });
 });
