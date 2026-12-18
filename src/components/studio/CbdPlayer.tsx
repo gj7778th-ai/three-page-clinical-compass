@@ -23,6 +23,7 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
   const [ratings, setRatings] = useState<number[]>([0, 0, 0, 0, 0]);
   const [failHit, setFailHit] = useState(false);
   const [examiner, setExaminer] = useState(false);
+  const [activeTab, setActiveTab] = useState<"Scenario" | "Patient Health Summary" | "Student Material" | "Examiner Prompts">("Student Material");
   useEffect(() => { loadCbdCase(id, bank).then((x) => { setC(x); const saved = loadSaved<string[]>(`gp_atlas_cbd_answers_v1_${bank}_${id}`, []); setAnswers(x.tasks.map((_, i) => (typeof saved[i] === "string" ? saved[i] : ""))); }).catch(() => setErr(true)); }, [id, bank]);
   useEffect(() => { if (c && answers.length) saveNow(`gp_atlas_cbd_answers_v1_${bank}_${id}`, answers); }, [answers, c, bank, id]);
   useEffect(() => {
@@ -60,6 +61,13 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
       </div>
       <h1 className="studio-heading mt-3 font-display text-2xl font-bold">{B.label} {num}{stage === "results" ? `: ${c.title}` : ""}</h1>
       <p className="text-xs text-muted-foreground">{c.area} · {c.minutes} minutes</p>
+      <nav role="tablist" aria-label="Case sections" className="mt-4 flex flex-wrap gap-2 border-b pb-3">
+        {(["Scenario", "Patient Health Summary", "Student Material", "Examiner Prompts"] as const).map((tab) => <button key={tab} type="button" role="tab" aria-selected={activeTab === tab} onClick={() => setActiveTab(tab)} className={`rounded-md px-3 py-2 text-sm font-semibold ${activeTab === tab ? "bg-primary text-primary-foreground" : "border bg-card"}`}>{tab}</button>)}
+      </nav>
+      {activeTab === "Scenario" && <section role="tabpanel" className="sec teal mt-4 p-4 space-y-2"><h2 className="font-bold">Clinical scenario</h2>{caseInfo}<p className="whitespace-pre-wrap text-sm">{c.complaint}</p></section>}
+      {activeTab === "Patient Health Summary" && <section role="tabpanel" className="sec blue mt-4 p-4 space-y-2"><h2 className="font-bold">Patient Health Summary</h2>{caseInfo}<p className="text-xs text-muted-foreground">This summary contains only details supplied in the case file. Missing history, observations and examination findings are not assumed to be normal.</p></section>}
+      {activeTab === "Examiner Prompts" && <section role="tabpanel" className="sec purple mt-4 p-4 space-y-3"><h2 className="font-bold">Examiner Prompts</h2>{c.tasks.map((t, i) => <div key={i} className="border-t pt-2 first:border-0"><h3 className="text-sm font-semibold">Task {i+1}</h3><p className="text-sm">{t.prompt || "No separate examiner prompt supplied."}</p></div>)}</section>}
+      {activeTab === "Student Material" && <>
       {stage !== "results" && <p role="status" className="mt-3 rounded border bg-secondary p-3 text-sm">{examiner ? "Examiner mode: use the marking points below to assess the candidate. Submission uses your ticks, not automatic word matching." : "Candidate mode: answer each task; marking points and model answers stay hidden until submission. Suggested ticks come from your written answers."}</p>}
 
       {stage === "intro" && (
@@ -140,6 +148,8 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
           <div className="mt-4 flex flex-wrap gap-2"><button onClick={onExit} className="rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-primary-foreground">← All {B.plural}</button></div>
         </>
       )}
+
+      </>}
     </main>
   );
 }
