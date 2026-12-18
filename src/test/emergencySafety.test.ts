@@ -123,7 +123,7 @@ describe("all emergency sheets", () => {
       const s = load(id);
       expect(String(s["review"] ?? "")).toMatch(/AI-drafted/i);
       expect(String(s["review"] ?? "")).not.toMatch(/clinician approved/i);
-      expect(s["reviewDate"] == null || /^\\d{4}-\\d{2}-\\d{2}$/.test(String(s["reviewDate"]))).toBe(true);
+      expect(s["reviewDate"] == null || /^\d{4}-\d{2}-\d{2}$/.test(String(s["reviewDate"]))).toBe(true);
       // A dated AI source comparison is not clinician approval.
       const check = s["sourceCheck"] as string | { status: string } | undefined;
       if (check) expect(typeof check === "string" ? check : check.status).toMatch(/not clinician approved/i);
