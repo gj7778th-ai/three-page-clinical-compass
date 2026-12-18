@@ -61,7 +61,9 @@ export async function loadFormat(f: Format, chunks: number): Promise<Item[]> {
     fetch(`/exam-studio/${f}-${String(i + 1).padStart(3, "0")}.json`).then((r) => { if (!r.ok) throw new Error(f); return r.json() as Promise<{ items: Item[] }>; })));
   const original = await loadOriginalFormat(f);
   const originalIds = new Set(original.map((item) => item['id']));
-  const generated = [...parts.flatMap((p) => p.items), ...await loadCollege(f)];
+  const ccfpPath = f === "mcq" ? "/exam-studio/ccfp-samp-001.json" : f === "cce" ? "/exam-studio/ccfp-soo-001.json" : null;
+  const ccfpPart = ccfpPath ? await fetch(ccfpPath).then((r) => r.ok ? r.json() as Promise<{ items: Item[] }> : { items: [] }).catch(() => ({ items: [] as Item[] })) : { items: [] as Item[] };
+  const generated = [...parts.flatMap((p) => p.items), ...await loadCollege(f), ...ccfpPart.items];
   const byId = new Map(generated.map((item) => [item['id'], item]));
   // Original rows that duplicate a generated station keep their wording; the generated copy supplies missing EMQ vignettes and marking detail.
   for (const item of original) {
