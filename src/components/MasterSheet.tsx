@@ -3,11 +3,13 @@ import { Link, useHydrated } from "@tanstack/react-router";
 import { clinicalMeaning, emptyColumns, effectiveChestHistory, type ChestHistoryItem } from "@/lib/chestPainFormatting";
 import { genericName, type Redesign, type HistoryAsk } from "@/lib/masterTemplate";
 import { highlightClinical, termsFromNames } from "@/lib/clinicalHighlight";
-import { CLINICAL_ICONS, historyIcon, systemIcons, investigationIcon } from "@/lib/clinicalIcons";
+import { CLINICAL_ICONS, historyIcon, systemIcons } from "@/lib/clinicalIcons";
 import type { Presentation } from "@/lib/presentations";
 import { presentationChapters } from "@/lib/chapters";
 import { complaintOf, otherWordings, patientWords } from "@/lib/sheetHeader";
 import { Sec, FitSheet } from "./Sheets";
+import { InvestigationIndex, InvestigationTable, InvestigationRisk, EcgContextNote } from "./InvestigationSections";
+import { STEP8_TITLE, STEP9_TITLE, ecgIndicated } from "@/lib/investigationSplit";
 import { SheetBanner } from "./SheetBanner";
 import { HX, ICE } from "@/lib/historyTemplate";
 import { DiagnosticAccuracy } from "./DiagnosticAccuracy";
@@ -38,7 +40,6 @@ function Field({ name, children, tone }: { name: string; children: ReactNode; to
 }
 const Bullets = ({ items, className = "" }: { items?: string[] | undefined; className?: string }) => items?.length ? <ul className={`cp-list ${className}`}>{items.map((t) => <li key={t}>{t}</li>)}</ul> : null;
 const Icons = ({ of }: { of: string }) => <>{systemIcons(of).map((I, i) => <I key={i} aria-hidden="true" className="cp-sys" />)}</>;
-const TestIcon = ({ of }: { of: string }) => { const I = investigationIcon(of); return <I aria-hidden="true" className="cp-sys" />; };
 const Flagged = () => <CLINICAL_ICONS.redFlag aria-label="Red flag – not to be missed" className="cp-flag" />;
 const ECG_VALUE = /((?:>=|<=|≥|≤|>|<)?\s?\d+(?:\.\d+)?(?:[–-]\d+(?:\.\d+)?)?\s?(?:mm|ms|mV)\b)/;
 /** ECG measurements in red; wording unchanged. */
@@ -110,8 +111,7 @@ function Examination({ p, r }: { p: Sheet; r: Redesign }) {
     </Sec> : null}
     {signPics.length ? <Sec title="Physical signs – what you are looking for" color="teal"><div className="cp-card-grid">{signPics.map((s, i) => <ZoomImage key={`${s.src}-${i}`} src={s.src} alt={s.sign} caption={s.caption} />)}</div></Sec> : null}
     <Sec n="5" title="Investigations – GP and same day" color="green">
-      <table className="grid-t cp-table" data-v2=""><thead><tr><th>Investigation</th><th>Indication</th><th>Positive or abnormal finding → significance</th></tr></thead>
-        <tbody>{p.investigations?.map((e) => <tr key={e.test}><td className="lbl" data-label="Investigation"><TestIcon of={e.test} />{e.test}</td><td data-label="Indication">{e.detail}</td><td data-label="Positive or abnormal finding">{e.positive}</td></tr>)}</tbody></table>
+      <InvestigationIndex p={p} />
       {familyPattern(p.presentation)?.tests.length ? <Field name="Choose / avoid"><Bullets items={familyPattern(p.presentation)?.tests} /></Field> : null}
     </Sec>
     {invPics.length ? <Sec title="Imaging – what it looks like" color="green"><div className="cp-card-grid">{invPics.map((s, i) => <ZoomImage key={`${s.src}-${i}`} src={s.src} alt={s.sign} caption={s.caption} />)}</div></Sec> : null}
@@ -121,18 +121,20 @@ function Examination({ p, r }: { p: Sheet; r: Redesign }) {
     {f?.imaging?.length ? <Sec n="7" title="Imaging – positive signs" color="blue">
       <table className="grid-t cp-table" data-v2=""><thead><tr><th>Imaging</th><th>Positive sign</th><th>Significance</th><th>Accuracy</th></tr></thead><tbody>{f.imaging.map((x) => <tr key={x.modality}><td className="lbl" data-label="Imaging"><CLINICAL_ICONS.imaging aria-hidden="true" className="cp-sys" />{x.modality}</td><td data-label="Positive sign"><span className="hl-abn" data-nohl="">{x.finding}</span></td><td data-label="Significance">{x.suggests}</td><td data-label="Accuracy">{accuracyValues(x).length ? <DiagnosticAccuracy claim={x} /> : <span className="cp-prompt">No individually sourced figure</span>}</td></tr>)}</tbody></table>
     </Sec> : null}
-    <Sec n="8" title="ECG – normal versus abnormal" color="red">
+    <Sec n="8" title={STEP8_TITLE} color="green">
+      <InvestigationTable p={p} stage="office" />
+      <EcgContextNote p={p} />
+      {ecgIndicated(p) ? <>
       {r.ecgNormal ? <p className="cp-normal"><CLINICAL_ICONS.normal aria-hidden="true" /><span>{r.ecgNormal}</span></p> : null}
       <div className="cp-card-grid">{ecg.map((k) => <EcgStrip key={k} kind={k} />)}</div>
       <table className="grid-t cp-table" data-v2=""><thead><tr><th>Abnormal ECG pattern</th><th>Significance</th></tr></thead><tbody>{f?.ecg?.map((x, i) => { const finding = x.finding ?? (x as unknown as { pattern?: string }).pattern; return <tr key={i}><td className="lbl" data-label="Abnormal ECG pattern"><CLINICAL_ICONS.ecg aria-hidden="true" className="cp-sys cp-ecg-abn" /><span className="cp-ecg-abn" data-nohl="">{finding}</span></td><td data-label="Significance">{x.suggests}</td></tr>; })}</tbody></table>
       {(p.ecgPatterns as unknown[] | undefined)?.some((x) => typeof x === "string") ? <><Sub icon="ecg">ECG patterns to recognise</Sub><ul className="cp-list cp-two">{(p.ecgPatterns as unknown[]).filter((x): x is string => typeof x === "string").map((x) => { const [name, ...rest] = x.split(": "); return <li key={x}><b className="cp-ecg-abn" data-nohl="">{name}:</b> <EcgValues text={rest.join(": ")} /></li>; })}</ul></> : null}
       <p className="cp-clinical-caution"><strong>Interpretation caution:</strong> use the current Australian guideline's lead-, age- and sex-specific criteria. A normal initial ECG does not exclude acute coronary syndrome.</p>
+      </> : null}
     </Sec>
-    <Sec n="9" title={`Risk stratification – ${p.riskTool.name}`} color="purple">
-      <table className="grid-t"><thead><tr>{p.riskTool.columns.map((c) => <th key={c}>{c}</th>)}</tr></thead><tbody>{p.riskTool.rows.map((row, i) => <tr key={i}>{row.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody></table>
-      <Sub icon="pathway">Score and action</Sub>
-      <ul className="cp-list">{p.riskTool.actions.map((a) => <li key={a.band}><b>{a.band}:</b> {a.action}</li>)}</ul>
-      <p className="cp-clinical-caution">A HEART score is not a stand-alone GP discharge rule. Use it within a hospital assessment pathway, not instead of urgent transfer for suspected acute coronary syndrome.</p>
+    <Sec n="9" title={STEP9_TITLE} color="purple">
+      <InvestigationTable p={p} stage="further" />
+      <InvestigationRisk p={p} />
     </Sec>
     <Sec n="10" title="Lead-up to working diagnosis – decision pathway" color="blue"><ol className="cp-pathway">{p.pathway.map((s, i) => <li key={s}><span>{i + 1}</span><div>{s}</div></li>)}</ol></Sec>
   </FitSheet>;

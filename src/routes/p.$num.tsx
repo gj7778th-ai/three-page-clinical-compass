@@ -1,11 +1,16 @@
 import { StepControls } from "@/components/Sheets";
+import { batchHistoryFor } from "@/lib/historyBatch001";
+import { SheetBanner } from "@/components/SheetBanner";
+import { chapterOfNumber } from "@/lib/chapterOf";
+import { patientWords } from "@/lib/sheetHeader";
+import { highlightClinical, termsFromNames } from "@/lib/clinicalHighlight";
 import { MasterSheet } from "@/components/MasterSheet";
 import { usesMasterTemplate } from "@/lib/masterTemplate";
 import { catalogueIdForP } from "@/lib/chapters";
 import { chapterContext } from "@/lib/chapterNav";
 import { ChapterNav } from "@/components/ChapterNav";
 import { ReviewLog } from "@/components/ReviewLog";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { PresentationNavigator } from "@/components/PresentationNavigator";
 import { createFileRoute, Link, notFound, redirect, type ErrorComponentProps } from "@tanstack/react-router";
 import { SheetLoadError } from "@/components/SheetLoadError";
@@ -25,12 +30,25 @@ import { classifyPresentation, CATEGORY_LABELS, substantive } from "@/lib/presen
 import { MentalHealthPresentation } from "@/components/MentalHealthPresentation";
 import type { Presentation } from "@/lib/presentations";
 
+/** Source-backed visual rollout only. Audited master sheets retain their own renderer. */
+function BatchPresentationFrame({ p, children }: { p: Presentation; children: ReactNode }) {
+  const root=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    const el=root.current; if(!el) return;
+    const terms={ conditions:termsFromNames([...(p.template?.ddxRows??[]).map(x=>x.condition),...(p.notToBeMissed??[]).map(x=>x.condition)].filter((x):x is string=>typeof x==="string")), drugs:(p.drugs??[]).map(x=>x.drug).filter((x):x is string=>typeof x==="string") };
+    const prepare=()=>{observer.disconnect();for(const table of el.querySelectorAll<HTMLTableElement>("table.cp-table:not([data-v2])")){const heads=Array.from(table.querySelectorAll("thead th")).map(x=>x.textContent??"");for(const row of table.querySelectorAll<HTMLTableRowElement>("tbody > tr")){let i=0;for(const cell of Array.from(row.cells)){if(heads[i])cell.dataset.label=heads[i];i+=cell.colSpan;}}}highlightClinical(el,terms);observer.observe(el,{childList:true,subtree:true});};
+    const observer=new MutationObserver(prepare);prepare();return ()=>observer.disconnect();
+  },[p]);
+  return <div ref={root} className="chest-pain-reference batch-presentation-frame" data-testid="batch-p1-style"><SheetBanner anchor="overview" eyebrow={`GP ATLAS · THREE PAGE CLINICAL COMPASS · ${chapterOfNumber(p.number).toUpperCase()} · P${seqOf.get(p.number)??p.number}`} title={p.shortTitle || p.title || p.presentation} quote={patientWords(p.presentation)}><span>General practice · presentation sheet</span></SheetBanner>{children}</div>;
+}
+
 function PresentationBody({ p }: { p: Presentation }) {
   if (usesMasterTemplate(p.number) && (p as { redesign?: unknown }).redesign) return <MasterSheet p={p} />;
   const category = classifyPresentation(p);
   if (category === "B" || (category === "C" && p.professionalSections?.length)) return <ModifiedPresentation p={p} />;
   if (category === "C") return <div className="mx-auto w-full max-w-5xl"><p className="px-4 font-semibold text-primary">Type C — {CATEGORY_LABELS.C}</p><ClinicalModules p={p} /><AdminSheets p={p} kind={adminKind(p.number, p.presentation) ?? "ethical"} /></div>;
-  return <><p className="mx-auto w-full max-w-5xl px-4 font-semibold text-emerald-800">Type A — {CATEGORY_LABELS.A}</p><SheetOne p={p} /><SheetExam p={p} /><SheetTwo p={p} />{substantive(p.drugs).length > 0 && !isRequestPresentation(p.number, p.presentation) && <SheetThree p={p} />}<SheetFour p={p} /></>;
+  const content = <><p className="mx-auto w-full max-w-5xl px-4 font-semibold text-emerald-800">Type A — {CATEGORY_LABELS.A}</p><SheetOne p={p} /><SheetExam p={p} /><SheetTwo p={p} />{substantive(p.drugs).length > 0 && !isRequestPresentation(p.number, p.presentation) && <SheetThree p={p} />}<SheetFour p={p} /></>;
+  return batchHistoryFor(p.number) ? <BatchPresentationFrame p={p}>{content}</BatchPresentationFrame> : content;
 }
 
 export const Route = createFileRoute("/p/$num")({
