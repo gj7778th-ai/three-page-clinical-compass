@@ -1,5 +1,5 @@
 /** Master presentation template (owner, 18 Dec 2026). Chest pain is the model; add a catalogue number here once its sheet carries a `redesign` block. */
-export const MASTER_TEMPLATE_SHEETS: ReadonlySet<number> = new Set([26, 3020]);
+export const MASTER_TEMPLATE_SHEETS: ReadonlySet<number> = new Set([1, 26, 3020]);
 export const usesMasterTemplate = (n: number) => MASTER_TEMPLATE_SHEETS.has(n);
 
 export type HistoryAsk = { q?: string; area?: string; clarify?: [string, string][] };
