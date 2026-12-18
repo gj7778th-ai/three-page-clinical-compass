@@ -283,12 +283,12 @@ export function MasterSheet({ p }: { p: Presentation }) {
             <li data-urgency="emergency"><CLINICAL_ICONS.emergency aria-hidden="true" /><span><b>Emergency</b> – call 000, ABCDE, defibrillator ready.</span></li>
           </ul>
         </Sec>
-        <button type="button" className="cp-arrow-red" data-testid="arrow-1b" onClick={() => jump("1B")} aria-label="Unwell or emergency: go to Step 1B now"><svg viewBox="0 0 46 30" aria-hidden="true"><path d="M0 10h28V0l18 15-18 15V20H0z" /></svg></button>
+        <button type="button" className="cp-arrow-red" data-testid="arrow-1b" onClick={() => jump("1B")} aria-label="Unwell or emergency: go to Step 1B and ABCDE now"><svg viewBox="0 0 46 30" aria-hidden="true"><path d="M0 10h28V0l18 15-18 15V20H0z" /></svg><span>Unwell / emergency → Step 1B → ABCDE</span></button>
         <button type="button" className="cp-arrow" onClick={() => jump("2A")} aria-label="Well or stable patient: continue to Step 2A, adaptive history"><span className="cp-arrow-shaft" aria-hidden="true" /><span className="cp-arrow-label">Well / stable → Step 2A</span><span className="cp-arrow-head" aria-hidden="true" /></button>
-        <Sec n="1B" title="Unwell or unstable – immediate assessment and action" color="red" className="cp-1b">
+        <Sec n="1B" title="Unwell / emergency status – immediate ABCDE assessment and action" color="red" className="cp-1b">
           <p><CLINICAL_ICONS.emergency aria-hidden="true" className="cp-inline-icon" /><b className="hl-warn">Call for help and 000.</b> Oxygen only if hypoxaemic, intravenous access, monitoring and transfer per the emergency pathway.</p>
-          <details className="cp-source-detail cp-abcde-detail">
-            <summary>ABCDE — full assessment</summary>
+          <details open className="cp-source-detail cp-abcde-detail">
+            <summary>ABCDE — immediate structured assessment (A → B → C → D → E)</summary>
             <ol className="cp-abcde">{p.triage.abcde.map((t) => <li key={t.letter}><b>{t.letter} · {t.label}:</b> {t.detail}</li>)}</ol>
           </details>
           <Sub icon="redFlag">000 and transfer if any</Sub>
