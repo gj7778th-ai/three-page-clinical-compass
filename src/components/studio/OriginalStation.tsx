@@ -17,6 +17,7 @@ export function OriginalStation({ it, fmt, number, total, profileId, onPrev, onN
     patientPrompts: asList(it['patient_prompts']), actorPrompts: asList(it['actor_prompts']),
     patientOpening: text(it['simulated_patient_opening']), timing: '',
     checklist: rubric!.checklist, criticalErrors: rubric!.criticalErrors, modelAnswer: rubric!.modelAnswer,
+    review: text(it['review']), reviewNote: text(it['reviewNote']),
     caseSummary: rubric!.caseSummary, noMarkingGuide: !rubric!.hasGuide,
     illustration: null, atlasLink: null,
   };
