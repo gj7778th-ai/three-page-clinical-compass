@@ -40,7 +40,7 @@ export function presentationModules(p: ClassificationInput): PresentationModule[
   if (category === "B" && /certificate|report|clearance|centrelink|insurance|\bndis\b/i.test(title)) defaults.push("certification", "legal");
   if (SAFEGUARDING.test(title)) defaults.push("safeguarding", "legal");
   const modules = (p.activatedModules ?? defaults).filter(m => PRESENTATION_MODULES.includes(m));
-  return [...new Set([...modules, ...(p.clinicalEmergency ? ["clinical", "triage", "history", "examination", "investigations"] as const : [])])];
+  return [...new Set([...modules, ...(category === "A" ? ["triage" as const] : []), ...(p.clinicalEmergency ? ["clinical", "triage", "history", "examination", "investigations"] as const : [])])];
 }
 
 /** Empty and placeholder-only arrays must not create panels or activate modules. */
