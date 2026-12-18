@@ -5,6 +5,7 @@ import { CATEGORY_LABELS, classifyPresentation, presentationModules, substantive
 import { ConsultDomains } from "./ConsultDomains";
 import { Sec, Ticks } from "./Sheets";
 import { Step11Matrix, VariantPatterns } from "./Step11Matrix";
+import { splitInvestigations } from "@/lib/investigationSplit";
 
 /** Only explicitly activated clinical modules appear on semi/non-clinical consultations. */
 export function ClinicalModules({ p }: { p: Presentation }) {
@@ -12,16 +13,27 @@ export function ClinicalModules({ p }: { p: Presentation }) {
   const has = (name: (typeof modules)[number]) => modules.includes(name);
   const history = substantive(p.history?.items);
   const examination = substantive(p.examination);
-  const tests = substantive(p.investigations);
+  const tests = splitInvestigations(p.investigations);
   const drugs = substantive(p.drugs);
+  const treatment = substantive(p.conditionMgmt);
+  const procedures = substantive(p.procedures);
   const ddx = substantive([...(p.differentials?.common ?? []), ...(p.differentials?.lessCommon ?? []), ...(p.differentials?.rare ?? [])]);
+  const findings = p.positiveFindings;
   return <>
     {has("triage") && (substantive(p.triage?.abcde).length > 0 || substantive(p.triage?.call000).length > 0) && <Sec n="1B" title="Emergency assessment — prioritise immediate safety" color="red"><Ticks items={(p.triage?.abcde ?? []).map(r => `${r.letter}. ${r.label}: ${r.detail}`)} />{substantive(p.triage.call000).length > 0 && <Ticks items={substantive(p.triage.call000)} />}</Sec>}
     {has("history") && history.length > 0 && <Sec n="2A" title="Focused clinical history" color="blue"><Ticks items={history.map(r => `${r.label}: ${r.question}`)} /></Sec>}
     {has("examination") && examination.length > 0 && <Sec n="3" title="Indicated focused examination" color="teal"><Ticks items={examination.map(r => `${r.area}: ${r.detail}`)} /></Sec>}
-    {has("investigations") && tests.length > 0 && <Sec n="5/7" title="Indicated investigations and interpretation" color="green"><Ticks items={tests.map(r => `${r.test}: ${r.detail}${r.positive ? ` — ${r.positive}` : ""}`)} /></Sec>}
+    {has("examination") && substantive(findings?.exam).length > 0 && <Sec n="4" title="Positive examination signs and interpretation" color="teal"><Ticks items={findings!.exam.map(r => `${r.sign}: ${r.suggests}${r.context ? ` — ${r.context}` : ""}${r.source ? ` (Source: ${r.source})` : ""}`)} /></Sec>}
+    {has("investigations") && <Sec n="5" title="Immediate and bedside office tests" color="green"><Ticks items={tests.office.map(r => `${r.test}: ${r.detail}${r.positive ? ` — positive/abnormal: ${r.positive}` : ""}`)} />{!tests.office.length && <p>No presentation-specific bedside tests are listed; select only those indicated by the clinical question.</p>}</Sec>}
+    {has("investigations") && p.riskTool?.name && <Sec n="6" title={`Clinical risk stratification — ${p.riskTool.name}`} color="purple"><table className="grid-t"><thead><tr>{p.riskTool.columns?.map((c, i) => <th key={i}>{c}</th>)}</tr></thead><tbody>{p.riskTool.rows?.map((row, i) => <tr key={i}>{row.map((cell, j) => <td key={j}>{cell}</td>)}</tr>)}</tbody></table>{p.riskTool.actions?.map((a, i) => <p key={i}><b>{a.band}:</b> {a.action}</p>)}</Sec>}
+    {has("investigations") && <Sec n="7" title="Further investigations and outpatient work-up" color="blue"><Ticks items={tests.further.map(r => `${r.test}: ${r.detail}${r.positive ? ` — expected positive: ${r.positive}` : ""}`)} />{!tests.further.length && <p>No further investigations are specified; avoid routine testing without a clinical indication.</p>}</Sec>}
+    {has("investigations") && substantive(findings?.bloods).length > 0 && <Sec n="8" title="Pathology — positive results and diagnostic cut-offs" color="purple"><Ticks items={findings!.bloods.map(r => `${r.test}: ${r.result} — ${r.suggests}`)} /></Sec>}
+    {has("investigations") && substantive(findings?.imaging).length > 0 && <Sec n="9" title="Imaging — positive signs and radiological findings" color="blue"><Ticks items={findings!.imaging!.map(r => `${r.modality}: ${r.finding} — ${r.suggests}`)} /></Sec>}
+    {has("investigations") && substantive(p.pathway).length > 0 && <Sec n="10" title="Lead-up to working diagnosis — decision pathway" color="blue"><Ticks items={substantive(p.pathway)} /></Sec>}
     {has("differentials") && !p.template?.ddxRows?.length && (ddx.length > 0 || !!p.variantDdx?.length) && <Sec n="11" title="Clinical differential assessment" color="blue"><Ticks items={ddx} /><VariantPatterns variants={p.variantDdx} /></Sec>}
-    {has("medicines") && drugs.length > 0 && <Sec n="12/14" title="Indicated medicines" color="purple"><div className="overflow-x-auto"><table className="grid-t"><thead><tr><th>Generic medicine</th><th>Indication</th><th>Dose</th><th>Cautions and monitoring</th></tr></thead><tbody>{drugs.map((r, i) => <tr key={i}><td>{r.drug}</td><td>{r.indication}</td><td>{r.dose}</td><td>{[r.sideEffects, r.contraindications, r.interactions, r.monitoring].filter(Boolean).join(" · ")}</td></tr>)}</tbody></table></div></Sec>}
+    {has("medicines") && treatment.length > 0 && <Sec n="12" title="Treatment of each condition" color="blue"><div className="overflow-x-auto"><table className="grid-t"><thead><tr><th>Condition</th><th>Treatment / medicines</th><th>Side effects</th><th>Contraindications</th><th>Monitoring</th></tr></thead><tbody>{treatment.map((r, i) => <tr key={i}><td>{r.condition}</td><td>{r.medicines}</td><td>{r.sideEffects}</td><td>{r.contraindications}</td><td>{r.monitoring}</td></tr>)}</tbody></table></div></Sec>}
+    {procedures.length > 0 && <Sec n="13" title="Procedures and practical actions" color="purple"><Ticks items={procedures.map(r => `${r.procedure}: ${r.indication}`)} />{p.homeCare?.length ? <Ticks items={p.homeCare} /> : null}{p.homeRemedies?.length ? <Ticks items={p.homeRemedies} /> : null}</Sec>}
+    {has("medicines") && drugs.length > 0 && <Sec n="14" title="Medicine reference — dose, cautions and monitoring" color="purple"><div className="overflow-x-auto"><table className="grid-t"><thead><tr><th>Generic medicine</th><th>Indication</th><th>Dose</th><th>Side effects</th><th>Contraindications</th><th>Interactions</th><th>Monitoring</th></tr></thead><tbody>{drugs.map((r, i) => <tr key={i}><td>{r.drug}</td><td>{r.indication}</td><td>{r.dose}</td><td>{r.sideEffects}</td><td>{r.contraindications}</td><td>{r.interactions}</td><td>{r.monitoring}</td></tr>)}</tbody></table></div></Sec>}
   </>;
 }
 
