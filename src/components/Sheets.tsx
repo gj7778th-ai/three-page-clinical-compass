@@ -28,7 +28,7 @@ import { patientWords } from "@/lib/sheetHeader";
 import { Points } from "@/components/studio/Points";
 import { Step11Matrix, buildRows, VariantPatterns } from "./Step11Matrix";
 const seqOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.n, i.seq] as const)));
-import { isNonClinical, isRoutineMentalHealth, needsEcg, consultTemplate, TEMPLATE_LABEL } from "@/lib/nonClinical";
+import { isNonClinical, needsEcg, consultTemplate, TEMPLATE_LABEL } from "@/lib/nonClinical";
 import { splitDdx } from "@/lib/ddxTiers";
 import { splitInvestigations, CLINICAL_RISK_BANDS } from "@/lib/investigationSplit";
 import { TemplateDetails } from "@/components/TemplateDetails";
@@ -135,7 +135,7 @@ export function Header({ p, page, sub, total = 5 }: { p: Presentation; page: num
 
 export function SheetOne({ p }: { p: Presentation }) {
   const nc = isNonClinical(p.number, p.presentation);
-  const triage = presentationModules(p).includes("triage") && !isRoutineMentalHealth(p.number, p.presentation);
+  const triage = presentationModules(p).includes("triage");
   return (
     <>
     <FitSheet>
@@ -196,9 +196,10 @@ export function SheetExam({ p }: { p: Presentation }) {
                 return <tr key={i}><td className="lbl">{e.area}</td><td>{e.detail}</td><td className="text-foreground">{m ? <>Positive: {m.sign} → <b>{m.suggests}</b></> : null}</td></tr>; }); })()}
             </tbody></table>
           </Sec>
-          {f?.exam?.length ? <Sec n="4" title="Positive Exam Signs – accuracy" color="teal">
+          <Sec n="4" title="Positive Exam Signs – accuracy" color="teal">
             <table className="grid-t"><thead><tr><th>Positive finding</th><th>Inference</th><th>Sn/Sp/LR</th></tr></thead><tbody>{f.exam.map((x, i) => <tr key={i}><td className="lbl">{x.sign}</td><td>{x.suggests}</td><td className="text-[0.72em]"><DiagnosticAccuracy claim={x} /></td></tr>)}</tbody></table>
-          </Sec> : null}
+            <p className="text-[0.8em]">No presentation-specific positive signs are recorded. Document the actual findings and their limitations; absence of a listed sign does not mean the examination is normal.</p>
+          </Sec>
           {signPics.length > 0 && (
             <Sec title="Physical Signs – What You Are Looking For" color="teal">
               <div className="grid grid-cols-2 gap-[1.2mm] sm:grid-cols-3">
@@ -230,7 +231,7 @@ export function SheetExam({ p }: { p: Presentation }) {
             {f?.imaging?.length ? <table className="grid-t"><thead><tr><th>Modality</th><th>Positive radiological sign</th><th>Clinical significance</th><th>Accuracy</th></tr></thead><tbody>{f.imaging.map((v, i) => <tr key={i}><td className="lbl">{v.modality}</td><td><b>{v.finding}</b></td><td>{v.suggests}</td><td className="text-[0.72em]"><DiagnosticAccuracy claim={v} /></td></tr>)}</tbody></table> : <p className="text-[0.8em]">No presentation-specific positive imaging signs are listed. Use Step 7 to request imaging only when clinically indicated.</p>}
             {invPics.length > 0 && <div className="grid grid-cols-2 gap-[1.2mm] sm:grid-cols-3">{invPics.map((v) => <ZoomImage key={v.src} src={v.src} alt={v.sign} caption={v.caption} />)}</div>}
           </Sec>
-      {p.pathway?.length ? <Sec n="10" title="Lead-Up to Working Diagnosis – Decision Pathway" color="blue">
+      <Sec n="10" title="Lead-Up to Working Diagnosis – Decision Pathway" color="blue">
         <div className="flex flex-wrap items-stretch gap-[1mm]">
           {p.pathway.map((s, i) => (
             <div key={i} className="flex min-w-[28mm] flex-1 items-center gap-[1mm]">
@@ -239,7 +240,8 @@ export function SheetExam({ p }: { p: Presentation }) {
             </div>
           ))}
         </div>
-      </Sec> : null}
+        {!p.pathway?.length && <p className="text-[0.8em]">No presentation-specific pathway is recorded. Integrate the history, examination, risk assessment and indicated investigations; state the working diagnosis, important alternatives, uncertainty and disposition. Escalate immediately if instability or a time-critical diagnosis is suspected.</p>}
+      </Sec>
       </div>
     </FitSheet>
   );
@@ -297,11 +299,11 @@ export function SheetTwo({ p }: { p: Presentation }) {
           p.homeCare?.length ? ["Home Care & Monitoring", <Ticks items={p.homeCare} />] : null,
           sa.length ? ["Special Actions", <div>{sa.map((x) => <div key={x.key}><b>{x.key}:</b> {x.items.join("; ")}.</div>)}</div>] : null,
         ].filter(Boolean) as [string, ReactNode][];
-        return cols.length ? (
+        return (
           <Sec n="13" title="Treatment Extras – Procedures, Home Remedies, Home Care & Special Actions" color="purple">
-            <div className="grid gap-[2mm]" style={{ gridTemplateColumns: `repeat(${cols.length}, minmax(0,1fr))` }}>
+            {cols.length ? <div className="grid gap-[2mm]" style={{ gridTemplateColumns: `repeat(${cols.length}, minmax(0,1fr))` }}>
               {cols.map(([t, c]) => <div key={t}><div className="font-bold">{t}</div>{c}</div>)}
-            </div>
+            </div> : <p className="text-[0.8em]">No presentation-specific procedure, home-care or self-care instructions are recorded. Do not infer that none are needed; select advice according to the confirmed diagnosis, severity, patient circumstances and current guidance.</p>}
           </Sec>
         ) : null;
       })()}
@@ -318,9 +320,9 @@ export function SheetThree({ p }: { p: Presentation }) {
       <Sec n="14" title="Drug Reference – Doses, Side Effects, Contraindications, Interactions & Monitoring" color="purple">
         <table className="grid-t text-[0.88em] leading-[1.15]">
           <thead><tr><th>Drug (Class)</th><th>Indication</th><th className="w-[17%]">Dose (Adult)</th><th>Side Effects</th><th>Contraindications</th><th className="w-[17%]">Key Interactions</th><th>Monitoring</th><th>PBS / Schedule</th></tr></thead>
-          <tbody>{p.drugs?.map((x, i) => (
+          <tbody>{p.drugs?.length ? p.drugs.map((x, i) => (
             <tr key={i}><td className="lbl"><span className="text-sec-green">{x.drug}</span><div className="font-normal text-sec-blue">{x.class}</div></td><td><GreenDrugs text={x.indication} /></td><td className="font-semibold text-sec-green">{p.number === 26 ? <Points text={x.dose} /> : x.dose}</td><td>{p.number === 26 ? <Points text={x.sideEffects} /> : x.sideEffects}</td><td>{p.number === 26 ? <Points text={x.contraindications} /> : x.contraindications}</td><td>{p.number === 26 ? <Points text={x.interactions} /> : <GreenDrugs text={x.interactions} />}</td><td>{p.number === 26 ? <Points text={x.monitoring} /> : x.monitoring}</td><td>{x.pbs}</td></tr>
-          ))}</tbody>
+          )) : <tr><td colSpan={8}>No presentation-specific medicines are listed. Do not prescribe routinely; select treatment only after establishing the diagnosis and checking current Australian prescribing guidance.</td></tr>}</tbody>
         </table>
       </Sec>
       <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-[2mm]">
@@ -350,7 +352,7 @@ export function SheetFour({ p }: { p: Presentation }) {
         <TemplateDetails t={(p as any).template} />
       </div>
       <ConsultDomains p={p} />
-      <Sec title="Key Take-Home Points" color="green"><Ticks items={p.takeHome} /></Sec>
+      <Sec n="19" title="Key Take-Home Points" color="green">{p.takeHome?.length ? <Ticks items={p.takeHome} /> : <p>Confirm the working diagnosis and level of uncertainty; document the rationale, agreed plan, result ownership, follow-up and clear safety-net advice.</p>}</Sec>
       <p className="text-[7.5pt] text-muted-foreground"><b>References:</b> {p.references?.join(" · ")}</p>
     </FitSheet>
   );
