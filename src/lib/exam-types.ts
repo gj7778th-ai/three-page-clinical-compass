@@ -117,6 +117,8 @@ export interface CceStation extends EducationalMetadata {
   durationMinutes?: number;
   passThreshold?: number;
   pairedCaseId?: string;
+  review?: string;
+  reviewNote?: string;
 }
 
 export interface OsceStation extends EducationalMetadata {
