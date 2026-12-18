@@ -36,7 +36,9 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
   const detailed = batch ? orderedDetailedHistory(p.template?.historyQuestions, batch) : [];
   const onset = batch ? chronologyDetail(detailed, batch) : undefined;
   const specific = detailed.filter(x => x !== onset);
-  const existingLinks = batch ? (p.template?.questionLinks ?? []).filter(x => x && typeof x.q === "string" && Array.isArray(x.answers) && x.answers.length) : [];
+  type QuestionLink = {q: string; answers: {answer: string; pointsTo: string; why?: string}[]};
+  const rawLinks = p.template?.questionLinks;
+  const existingLinks: QuestionLink[] = batch && Array.isArray(rawLinks) ? rawLinks.filter((x): x is QuestionLink => x && typeof x.q === "string" && Array.isArray(x.answers) && x.answers.length) : [];
   const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   const linked = existingLinks.filter((x,i) => !detailed.some(d => norm(d.q) === norm(x.q)) && existingLinks.findIndex(y => norm(y.q) === norm(x.q)) === i);
   const clarifyingAnswers = (q:string) => existingLinks.filter(x=>norm(x.q)===norm(q)).flatMap(x=>x.answers);
