@@ -11,20 +11,21 @@ export type InvestigationRow = { test: string; detail: string; positive?: string
 export type TestPlace = "office" | "further";
 
 /** Always a laboratory, imaging, specialist or hospital test, even when an office word also appears. */
-const FURTHER = /holter|ambulatory|24[- ]hour|event monitor|loop recorder|stress|exercise (ecg|test)|echocardio|angiogra|tomogra|\bct\b|\bmri\b|magnetic|x-?ray|radiogra|radiolog|ultraso|imaging|\bscan|doppler|nuclear|scintigra|\bdexa\b|densitometry|mammogra|endoscop|gastroscop|colonoscop|cystoscop|bronchoscop|laryngoscop|nasendoscop|colposcop|hysteroscop|biops|histolog|histopath|cytolog|culture|serolog|\bpcr\b|polymerase|microbiolog|patholog|\bbloods?\b|blood (test|count|film|examination|gas)|serum|plasma|\bfbc\b|\bfbe\b|\buec\b|\blfts?\b|\btfts?\b|\bcrp\b|\besr\b|hba1c|troponin|d-dimer|lipid|ferritin|iron stud|thyroid|hormone|renal function|liver function|electrolyte|creatin|coagul|\binr\b|vitamin|\bb12\b|folate|antibod|genetic|karyotyp|tumour marker|drug level|toxicolog|drug screen|drug test|semen|faecal|stool|sputum|lumbar puncture|aspirat|nerve conduction|electromyogra|\bemg\b|electroencephal|\beeg\b|polysomnogra|sleep study|formal audiolog|patch test|specialist|laborator|\bmsu\b|mid-?stream|screening test|sti (screen|test)|cervical screening|swab|scraping/i;
+const FURTHER = /holter|ambulatory|24[- ]hour|event monitor|loop recorder|stress|exercise (ecg|test)|echocardio|angiogra|tomogra|\bct\b|\bmri\b|magnetic|x-?ray|radiogra|\bcxr\b|\bctpa\b|\bv\/q\b|radiolog|ultraso|imaging|\bscan|doppler|nuclear|scintigra|\bdexa\b|densitometry|mammogra|endoscop|gastroscop|colonoscop|cystoscop|bronchoscop|laryngoscop|nasendoscop|colposcop|hysteroscop|biops|histolog|histopath|cytolog|culture|serolog|\bpcr\b|polymerase|microbiolog|patholog|\bbloods?\b|blood (test|count|film|examination|gas)|serum|plasma|\bfbc\b|\bfbe\b|\buec\b|\blfts?\b|\btfts?\b|\bcrp\b|\besr\b|hba1c|troponin|d-dimer|lipid|ferritin|iron stud|thyroid|hormone|renal function|liver function|electrolyte|creatin|coagul|\binr\b|vitamin|\bb12\b|folate|antibod|genetic|karyotyp|tumour marker|drug level|toxicolog|drug screen|drug test|semen|faecal|stool|sputum|lumbar puncture|aspirat|nerve conduction|electromyogra|\bemg\b|electroencephal|\beeg\b|polysomnogra|sleep study|formal audiolog|patch test|specialist|laborator|\bmsu\b|mid-?stream|screening test|sti (screen|test)|cervical screening|swab|scraping/i;
 /** Result available at the bedside or in the practice during the consultation. */
 const OFFICE = /\becg\b|electrocardiogra|12-?lead|pulse oximetry|oximetry|spo2|vital signs|observations|blood pressure|temperature|capillary|finger-?prick|bedside|point[- ]of[- ]care|\bbgl\b|blood glucose|glucometer|ketone|urinalysis|dipstick|urine pregnancy|pregnancy test|peak (expiratory )?flow|spirometry|visual acuity|fluorescein|dermoscop|dermatoscop|wood'?s lamp|otoscop|tympanometry|audiometry|tuning fork|ankle[- ]brachial|bladder scan|rapid antigen|breath alcohol|weight|body mass index|\bbmi\b|waist|growth chart|monofilament|questionnaire|screening tool|cognitive screen|\bscale\b|\bscore\b|symptom diary|sleep diary|clinical (assessment|diagnosis|tests?|investigations)|capacity assessment|functional assessment|mental health (screening|assessment)|psychological screening|medication (reconciliation|review)|medicine review|record review/i;
 /** Office tests named together with a laboratory test still count as office when the office test comes first. */
 const OFFICE_FIRST = /^(12-?lead |resting )?(ecg|electrocardiogra)|^(urinalysis|urine dipstick|pulse oximetry|bedside|point[- ]of[- ]care|capillary|spirometry|peak)/i;
 
 export function placeOfTest(test: string): TestPlace {
-  const name = test.replace(/\s*\(.*$/, "");
-  if (OFFICE_FIRST.test(name) && !/holter|ambulatory|stress|exercise/i.test(name)) return "office";
+  const name = test.trim();
+  if (/^(capillary (blood )?glucose|finger-?prick glucose|point[- ]of[- ]care glucose|bladder scan|urine pregnancy test|urine dipstick|urinalysis)$/i.test(name)) return "office";
   if (FURTHER.test(name)) return "further";
+  if (OFFICE_FIRST.test(name)) return "office";
   return OFFICE.test(name) ? "office" : "further";
 }
 /** True when neither rule set recognises the name, so the row sits in Step 9 by default and needs a human look. */
-export const isUnrecognisedTest = (test: string) => { const name = test.replace(/\s*\(.*$/, ""); return !OFFICE_FIRST.test(name) && !FURTHER.test(name) && !OFFICE.test(name); };
+export const isUnrecognisedTest = (test: string) => { const name = test.trim(); return !OFFICE_FIRST.test(name) && !FURTHER.test(name) && !OFFICE.test(name); };
 
 export function splitInvestigations<T extends { test: string }>(rows: readonly T[] | undefined): { office: T[]; further: T[] } {
   const office: T[] = [], further: T[] = [];
@@ -48,6 +49,6 @@ export type RiskBand = { band: "High" | "Intermediate" | "Low"; when: string; ac
 /** Non-score risk assessment for clinical sheets without a validated tool: it points to the sheet's own steps and invents no thresholds. */
 export const CLINICAL_RISK_BANDS: RiskBand[] = [
   { band: "High", when: "Any emergency feature in Step 1, or an unstable or rapidly worsening patient.", action: "Act as in Step 1B now. Do not wait for office or laboratory tests before urgent escalation." },
-  { band: "Intermediate", when: "Stable, but a not-to-be-missed diagnosis in Step 11 is not yet excluded, or a Step 8 result is abnormal.", action: "Arrange the indicated further investigations the same day or discuss with the relevant service; set a definite review time." },
-  { band: "Low", when: "Well, no emergency features and no worrying office findings.", action: "Investigate only as indicated, review as planned and give the Step 18 safety-net advice." },
+  { band: "Intermediate", when: "Stable, but a serious diagnosis is still possible or important results are abnormal.", action: "Determine urgency using the presentation-specific pathway; emergency referral may still be required. Do not delay escalation for tests." },
+  { band: "Low", when: "Only after clinical assessment has reasonably excluded time-critical causes.", action: "Use presentation-specific management, follow-up and safety-netting. Normal office tests alone do not establish low risk." },
 ];
