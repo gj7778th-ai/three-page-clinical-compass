@@ -183,6 +183,7 @@ function CardBody({ it, fmt }: { it: Item; fmt: Format }) {
     return (
       <article className="sec blue p-4">{head}
         <p className="mt-2 whitespace-pre-line text-[1.05rem] leading-relaxed">{stem}</p>
+        <p className="mt-2 rounded-md border-l-4 border-amber-500 bg-amber-50 p-3 text-sm text-amber-950"><b>{text(it["review"]) || "AI-drafted, unreviewed"}.</b> {text(it["reviewNote"]) || "Educational practice content; not an official CFPC examination item."}</p>
         <section className="mt-4 rounded-lg border bg-card p-3">
           <h3 className="font-semibold">Short-answer question</h3>
           <p className="mt-1 text-sm">{text(it["task"])}</p>
