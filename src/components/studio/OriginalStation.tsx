@@ -14,7 +14,7 @@ export function OriginalStation({ it, fmt, number, total, profileId, onPrev, onN
     id: it.sid, title: it.title ?? 'Station', domain: text(it['topic']), difficulty: 'Difficult', exams: [],
     brief: text(it['brief'] ?? it['scenario']), scenario: text(it['scenario'] ?? it['brief']),
     mode: 'encounter', candidateTasks: stationTasks(it), candidateTask: text(it['candidate_task'] ?? it['tasks']),
-    patientPrompts: asList(it['patient_prompts']), actorPrompts: asList(it['actor_prompts']),
+    patientPrompts: scriptLines(it['patient_prompts'] ?? it['actor_prompts']), actorPrompts: scriptLines(it['actor_prompts'] ?? it['patient_prompts']),
     patientOpening: text(it['simulated_patient_opening']), timing: '',
     checklist: rubric!.checklist, criticalErrors: rubric!.criticalErrors, modelAnswer: rubric!.modelAnswer,
     caseSummary: rubric!.caseSummary, noMarkingGuide: !rubric!.hasGuide,
@@ -27,7 +27,7 @@ export function OriginalStation({ it, fmt, number, total, profileId, onPrev, onN
     // ACRRM StAMPS: ten-minute viva with three questions (examProfiles.ts). Questions are shown as authored; they are never joined together.
     const clock = stationClock('stamps', profileId);
     const tasks = viva?.tasks ?? asList(base['tasks'] ?? base['candidateTasks']).map(String).filter((t) => !NOT_A_QUESTION.test(t));
-    const station = { ...base, exams: Array.from(new Set([...((base['exams'] as string[] | undefined) ?? []), 'StAMPS'])), brief: base['scenario'], candidateTasks: tasks, patientPrompts: [], mode: 'discussion', durationMinutes: clock.stationMinutes, ...(viva ? { checklist: [...viva.checklist, ...((base['checklist'] as unknown[]) ?? [])] } : {}) } as unknown as CceStation;
+    const station = { ...base, exams: Array.from(new Set([...((base['exams'] as string[] | undefined) ?? []), 'StAMPS'])), brief: base['scenario'], candidateTasks: tasks, patientPrompts: scriptLines(base['patientPrompts'] ?? base['actorPrompts']), modelAnswer: text(base['modelAnswer'] ?? base['examinerEssentials'] ?? base['examiner_essentials']), mode: 'discussion', durationMinutes: clock.stationMinutes, ...(viva ? { checklist: [...viva.checklist, ...((base['checklist'] as unknown[]) ?? [])] } : {}) } as unknown as CceStation;
     return <>
       <h2 className="mb-3 text-xl font-bold text-sec-teal">StAMPS · Rural consultation</h2>
       {tasks.length !== 3 && <p className="mb-3 rounded-md border-l-4 border-sec-red bg-card p-3 text-sm">Practice station: this case has {tasks.length} questions. The ACRRM StAMPS has three questions per scenario, so treat it as extra practice, not as an exam-format scenario.</p>}
@@ -36,6 +36,7 @@ export function OriginalStation({ it, fmt, number, total, profileId, onPrev, onN
   }
   return fmt === 'osce' ? <StationPlayer key={it.sid} format="osce" item={base as unknown as OsceStation} {...common} /> : <StationPlayer key={it.sid} format="cce" item={base as unknown as CceStation} {...common} />;
 }
+const scriptLines = (value: unknown): string[] => Array.isArray(value) ? value.map(text) : value ? [text(value)] : [];
 const GENERIC = /^(Communication & Consultation Skills|Clinical Information Gathering & Reasoning|Clinical Management & Safety-Netting|Professionalism, Whole-Person & Ethical Practice)$/;
 
 /** Original rows whose checklist is only the four generic domains get task-by-task marking from their own text (and their generated twin); wording is untouched. */

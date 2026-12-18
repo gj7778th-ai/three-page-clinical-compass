@@ -8,12 +8,15 @@ describe("Exam Studio", () => {
     expect(scoreKfpPick([0], [0, 1])).toBe(0.5);
   });
   it("parses older list-string keys", () => expect(asNums("[0, 3]")).toEqual([0, 3]));
-  it("each format is balanced 40/40/20 by level", () => {
-    const idx = JSON.parse(readFileSync("public/exam-studio/index.json", "utf8"));
-    for (const f of Object.values(idx.formats) as { count: number; levels: Record<string, number> }[]) {
-      expect(Math.abs((f.levels["Moderate"] ?? 0) - f.count * 0.4)).toBeLessThanOrEqual(1);
-      expect(Math.abs((f.levels["Difficult"] ?? 0) - f.count * 0.4)).toBeLessThanOrEqual(1);
-      expect(Math.abs((f.levels["Very difficult"] ?? 0) - f.count * 0.2)).toBeLessThanOrEqual(2);
+  it("reports actual packaged levels without relabelling items to an authoring target", () => {
+    const idx = JSON.parse(readFileSync("public/exam-studio/index.json", "utf8")) as { formats: Record<string, { count: number; levels: Record<string, number> }> };
+    for (const [format, metadata] of Object.entries(idx.formats)) {
+      const rows = readdirSync("public/exam-studio").filter(file => new RegExp(`^${format}-\\d+\\.json$`).test(file))
+        .flatMap(file => (JSON.parse(readFileSync(`public/exam-studio/${file}`, "utf8")) as { items: { level: string }[] }).items);
+      const actual: Record<string, number> = {};
+      for (const row of rows) actual[row.level] = (actual[row.level] ?? 0) + 1;
+      expect(metadata.count).toBe(rows.length);
+      expect(metadata.levels).toEqual(actual);
     }
   });
   it("counts every packaged KFP, including the completed writing batches", () => {

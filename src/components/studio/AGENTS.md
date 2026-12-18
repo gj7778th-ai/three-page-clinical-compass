@@ -19,3 +19,5 @@
 - StAMPS rewrite (owner 11 Dec 2026, Compare_exam_structures upload): every station opens "You are a rural GP…" and has exactly 3 viva questions (Q1 recognition + focused history, Q2 exam/bedside tests/treatment, Q3 change + retrieval/communication); written by generate-exam-items.mjs --rewrite, applied by import-exam-studio.py apply_rewrites; originals overlaid from exam-studio/stamps-original-rewrite.json, source bytes untouched — why: clear objective tasks, no merged "Part 3/Part 4" prompts.
 - Dictate: one DictateButton (src/components/studio/DictateButton.tsx) beside every exam answer box (stations, CBD/PESCI, workstation), with plain error messages; Exam Material tab shows all items at once — why: owner 13 Dec 2026, buttons looked dead.
 - Station run-on text renders through Points (toPoints in src/lib/stationPoints.ts, tested) — why: owner wants pointwise checklists without rewriting data.
+
+- CCFP study adaptations use a separate HTTP-loaded bank built deterministically from CCE/OSCE and KFP/StAMPS sources; source IDs/keys and review limits remain explicit — why: low-cost reuse must not replace original banks or imply clinical validation.

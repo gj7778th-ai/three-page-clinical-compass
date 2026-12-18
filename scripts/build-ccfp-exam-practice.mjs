@@ -2,7 +2,7 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 const dir = 'public/exam-studio';
-const flatten = value => typeof value === 'string' ? value : Array.isArray(value) ? value.map(flatten).join('\n') : value && typeof value === 'object' ? Object.entries(value).map(([key, val]) => `${key.replaceAll('_', ' ')}: ${flatten(val)}`).join('\n') : '';
+const flatten = value => typeof value === 'number' || typeof value === 'boolean' ? String(value) : typeof value === 'string' ? value : Array.isArray(value) ? value.map(flatten).join('\n') : value && typeof value === 'object' ? Object.entries(value).map(([key, val]) => `${key.replaceAll('_', ' ')}: ${flatten(val)}`).join('\n') : '';
 const readBank = fmt => readdirSync(dir).filter(file => new RegExp(`^${fmt}-\\d+\\.json$`).test(file)).sort().flatMap(file => JSON.parse(readFileSync(`${dir}/${file}`, 'utf8')).items.map(item => ({ item, file })));
 const warning = 'Original GP Atlas study adaptation, not an official CFPC question. Source clinical content and keys are retained, not independently verified against current Canadian guidance. Use for educational practice and check clinical decisions before use.';
 const formatSource = 'https://www.cfpc.ca/en/education-professional-development/examinations-and-certification/certification-examination-in-family-medicine';
@@ -43,6 +43,22 @@ for (const { item, file } of [...readBank('cce'), ...readBank('osce')]) {
 const regional = /\b(Australian?|PBS|MBS|Medicare|Centrelink|AHPRA|RACGP|ACRRM|eTG|AMH|NDIS|WorkCover|NHS|NICE|BNF|GMC|999|New Zealand|Māori|Pharmac|Medsafe|Austroads|UK|ACC)\b/i;
 const dose = /\b\d+(?:\.\d+)?\s*(mg|micrograms?|mcg|units?)\b/i;
 const seen = new Set();
+// Reuse the first authored StAMPS question only: later parts may require undisclosed evolving facts.
+let stampsAdded = 0;
+for (const item of JSON.parse(readFileSync('public/studio-original/stamps.json', 'utf8'))) {
+  if (stampsAdded >= 5) break;
+  const part = item.parts?.[0];
+  if (!part || !Array.isArray(part.options) || !Number.isInteger(part.correctIndex) || part.correctIndex < 0 || part.correctIndex >= part.options.length
+    || !part.explanation || !item.scenario || item.scenario.split(/\s+/).length < 45
+    || regional.test([item.scenario, part.prompt, ...part.options, part.explanation].join(' '))
+    || dose.test([...part.options, part.explanation].join(' '))) continue;
+  items.push({ id: `CCFP-SAMP-${item.id}-P1`, format: 'samp', title: item.title, scenario: item.scenario,
+    task: `Select 1 option. ${part.prompt}`, options: part.options, answerCount: 1, correctIndices: [part.correctIndex], explanation: part.explanation,
+    warning, source: { format: 'stamps', sid: item.id, file: '../studio-original/stamps.json', part: 0, review: item.review ?? 'Source review not supplied',
+      citation: item.references ?? null, sha256: createHash('sha256').update(JSON.stringify(item)).digest('hex') },
+    sourceFields: ['scenario', 'parts[0].prompt', 'parts[0].options', 'parts[0].correctIndex', 'parts[0].explanation'] });
+  stampsAdded++;
+}
 for (const { item, file } of readBank('kfp')) {
   if (items.length >= 50) break;
   const task = flatten(item.task), options = item.options, keys = item.correct_indices;

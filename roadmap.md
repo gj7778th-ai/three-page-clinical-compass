@@ -1,9 +1,11 @@
 # Open tasks (newest first)
-- [ ] Owner 18 Dec: add 2–3 prompts plus patient/examiner scenarios and health summaries to applicable CCE, OSCE, StAMPS, SOO and CBD; keep unavailable authored material explicit.
-- [ ] PRIORITY (18 Dec): fix EMQ effective loading and complete station material tabs; preserve original sources and saved answers.
-- [ ] Owner 18 Dec: StAMPS practice must retain StAMPS source scenarios and its three-question structure.
-- [ ] Owner 18 Dec: use CCE and OSCE source scenarios for SOO-style practice and KFP for SAMP-style practice.
-- [ ] PRIORITY (18 Dec): add a source-supported CCFP practice batch without paid model calls; report actual SOO/SAMP counts and clinical-review limitations.
+- [x] Owner 18 Dec: add 2–3 prompts plus patient/examiner scenarios and health summaries to applicable CCE, OSCE, StAMPS, SOO and CBD; keep unavailable authored material explicit.
+- [x] PRIORITY (18 Dec): 203 original EMQs use complete counterparts; station/CBD and mock case tabs + three practice cues verified; original sources and saved answers preserved.
+- [x] Owner 18 Dec clarification: StAMPS questions are also a source for SAMP-style written practice; retain original StAMPS stations.
+- [x] Owner 18 Dec: StAMPS practice must retain StAMPS source scenarios and its three-question structure.
+- [x] Owner 18 Dec: use CCE and OSCE source scenarios for SOO-style practice and KFP for SAMP-style practice.
+- [x] PRIORITY (18 Dec): 50 CCFP study adaptations at /exam-studio/ccfp: 11 SOO (8 CCE, 3 OSCE), 39 SAMP (38 KFP, 1 StAMPS); no paid model calls; 51 tests and desktop/mobile checks passed.
+- [ ] Exam/CCFP source gaps: 11 EMQ sets need authored cases; KFP-00026 key mismatch held; all CCFP adaptations require individual Canadian clinical review. See docs/audits/exam-ccfp-20261218.md.
 - Condition expansion and unrelated presentation work are held while exam/CCFP changes take priority.
 - [x] Emergency chapter: audited all 213 sheets; 0 structural defects; fixed 41 review records with provenance retained, current correction guards and saved-edit display. Emergency tests and desktop/mobile checks passed (18 Dec).
 - [ ] Emergency clinical verification: pattern flags on 211 sheets (undated/unlinked references, dose/transfer queries) need individual source/clinician review; not treated as confirmed errors. No invented doses.

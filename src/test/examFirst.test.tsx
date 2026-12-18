@@ -78,14 +78,18 @@ describe('CCFP source adaptations', () => {
     expect(bank.counts).toEqual({ soo: 11, samp: 39 });
     expect(new Set(bank.items.map(item => item.id)).size).toBe(50);
     expect(new Set(bank.items.filter(item => item.format === 'soo').map(item => item.source.format))).toEqual(new Set(['cce', 'osce']));
-    expect(bank.items.filter(item => item.format === 'samp').every(item => item.source.format === 'kfp')).toBe(true);
+    expect(new Set(bank.items.filter(item => item.format === 'samp').map(item => item.source.format))).toEqual(new Set(['kfp', 'stamps']));
   });
   it('preserves every source scenario, option and key and has three SOO prompts', () => {
     for (const item of bank.items) {
-      const source = (JSON.parse(readFileSync(`public/exam-studio/${item.source.file}`, 'utf8')) as { items: Item[] }).items.find(row => row.sid === item.source.sid)!;
+      const payload = JSON.parse(readFileSync(`public/exam-studio/${item.source.file}`, 'utf8')) as { items: Item[] } | Item[];
+      const source = (Array.isArray(payload) ? payload : payload.items).find(row => (row['id'] === item.source.sid || row.sid === item.source.sid))!;
       expect(item.scenario).toBe(source['scenario']);
       if (item.format === 'samp') {
-        expect(item.options).toEqual(source['options']); expect(item.correctIndices).toEqual(source['correct_indices']);
+        if (item.source.format === 'stamps') {
+          const part = (source['parts'] as { options: string[]; correctIndex: number }[])[0]!;
+          expect(item.options).toEqual(part.options); expect(item.correctIndices).toEqual([part.correctIndex]);
+        } else { expect(item.options).toEqual(source['options']); expect(item.correctIndices).toEqual(source['correct_indices']); }
         expect(item.answerCount).toBe(item.correctIndices?.length);
       } else {
         expect(item.prompts).toHaveLength(3); expect(item.concerns).toHaveLength(2);
@@ -93,6 +97,9 @@ describe('CCFP source adaptations', () => {
       }
       expect(item.warning).toContain('not independently verified');
     }
+  });
+  it('retains numeric weights from the original SOO practice checklist', () => {
+    expect(bank.items.find(item => item.id === 'CCFP-SOO-CCE-00037')?.checklist).toContain('marks: 3');
   });
   it('is deterministic on a repeat build', () => {
     expect(execFileSync('bun', ['scripts/build-ccfp-exam-practice.mjs', '--check'], { encoding: 'utf8' })).toContain('"total":50');
