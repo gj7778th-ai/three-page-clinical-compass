@@ -9,3 +9,7 @@ Rebuild using scripts/build-procedure-atlas.py; it invokes scripts/build-procedu
 ## Procedure authoring standard
 
 Every new or revised clinical sheet must include distinct **Common pitfalls** (avoidable mistakes, consequences and prevention) and **Practical tips** (procedure-specific technique, preparation and aftercare improvements). Use short actionable bullets, not generic boilerplate. Preserve source material and existing illustrations. Notes remain unreviewed until clinical sign-off; do not infer missing drug doses, or count notes as completion of an outline. Apply this standard to Aussie Atlas imports and the 700 recovered procedures during reconciliation. The first nine completed core sheets receive authored sections via pitfalls-tips.json.
+
+## Batch 16
+
+39 existing outline records developed (8 reconstructive/injection, 31 aesthetic). Includes 39 original conceptual visual aids, 29 labelled concept panels and 10 simplified schematics. No clinical photographs are claimed. The 61 source chapter imports are separate source-review records and overlap with main sheets. They are not 61 new unique procedures. Independent clinical review, full app build testing and private bundle upload remain outstanding.

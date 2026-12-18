@@ -74,7 +74,7 @@ bodies = {os.path.basename(p)[:-5]: json.load(open(p)) for p in glob.glob(f"{S}/
 # Remove only atlas output; drafts/hidden-sheets/procedures holds the earlier PR sheets and must survive.
 for _f in glob.glob(f"{O}/*.json"): os.remove(_f)
 shutil.rmtree(f"{O}/diagrams", ignore_errors=True); os.makedirs(f"{O}/diagrams")
-for b in ["b6", "b8", "b9", "b10", "b11", "b12", "b13", "b14", "b15"]:
+for b in ["b6", "b8", "b9", "b10", "b11", "b12", "b13", "b14", "b15", "b16"]:
     d = f"{S}/batches/{b}"
     adds = json.load(open(glob.glob(f"{d}/catalog_additions_*.json")[0]))
     known = {c["slug"] for c in cat}
@@ -87,6 +87,9 @@ POSTERS = {}  # owner poster illustrations (unverified), pointer files in src/as
 for f, slug in sorted(json.load(open(f"{S}/posters.json")).items()):
     POSTERS.setdefault(slug, []).append({"url": json.load(open(f"src/assets/procedure-atlas/{f}.asset.json"))["url"], "unverified": True, **({"caption": CAPS[f]} if f in CAPS else {})})
 EXTRA_SAFETY = json.load(open(f"{S}/pitfalls-tips.json")) if os.path.exists(f"{S}/pitfalls-tips.json") else {}
+SUMMARY_PATCH = {}
+for path in sorted(glob.glob(f"{S}/batches/b16/batch16*-index-patch.json")):
+    for patch in json.load(open(path)): SUMMARY_PATCH[patch["slug"]] = patch["summary"]
 index = []
 for c in cat:
     body = bodies.get(c["slug"])
@@ -99,7 +102,7 @@ for c in cat:
     pos = next((i for i, s in enumerate(secs) if re.search(r"guidance|verification links", s["heading"], re.I)), len(secs))
     secs[pos:pos] = additions
     plates = [{"url": urls[PLATE.get(n, f"skin_plate_{n}.webp")]} for n in c.get("plates", []) if PLATE.get(n, f"skin_plate_{n}.webp") in urls]
-    summary = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", c.get("summary") or "").strip()
+    summary = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", SUMMARY_PATCH.get(c["slug"], c.get("summary") or "")).strip()
     summary = "" if NAMES.search(summary) else summary[:220]
     json.dump({"slug": c["slug"], "code": c["code"], "title": c["title"], "section": c["section"], "source": None,
                "difficulty": c.get("difficulty"), "sections": secs, "checklist": body.get("checklist", []), "plates": body.get("illustrations", []) + POSTERS.get(c["slug"], []) + plates},
