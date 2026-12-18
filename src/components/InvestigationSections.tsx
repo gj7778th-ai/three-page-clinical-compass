@@ -1,6 +1,7 @@
 import { investigationIcon } from "@/lib/clinicalIcons";
 import type { Presentation } from "@/lib/presentations";
-import { isUnrecognisedTest, misplacedCardiacTool, splitInvestigations, type InvestigationRow } from "@/lib/investigationSplit";
+import { chapterOfNumber } from "@/lib/chapterOf";
+import { ecgContext, isUnrecognisedTest, misplacedCardiacTool, splitInvestigations, type InvestigationRow } from "@/lib/investigationSplit";
 
 function sameTest<T>(test: string, list: T[] | undefined, key: (x: T) => string): T | undefined {
   const t = test.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
@@ -31,4 +32,10 @@ export function InvestigationRisk({ p }: { p: Presentation }) {
     {p.number !== 26 ? <p className="cp-clinical-caution">Existing risk tool: verify indication, population, setting and current evidence before use; individual clinical review pending.</p> : null}</> : <p className="cp-clinical-caution">{misplaced ? "Existing risk tool may be mismatched; withheld from clinical display pending verification." : "No validated presentation-specific risk tool is documented."} Use the presentation's triage, red flags, differential diagnoses and escalation pathway. Do not consider normal office tests alone sufficient to exclude serious disease.</p>}
     <p className="cp-clinical-caution">Emergency features or suspected time-critical disease require immediate escalation; do not delay for further investigation.</p>
   </>;
+}
+
+export function EcgContextNote({ p }: { p: Presentation }) {
+ const guidance = ecgContext(p.presentation, chapterOfNumber(p.number));
+ if (!guidance) return null;
+ return <section className="mt-1"><h4 className="cp-sub">ECG / rhythm assessment</h4><p>{guidance}</p></section>;
 }
