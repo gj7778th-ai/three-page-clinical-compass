@@ -2,6 +2,7 @@
 import { HISTORY_BATCH_002 } from "./historyBatch002";
 import { HISTORY_BATCH_003 } from "./historyBatch003";
 import { HISTORY_BATCH_004 } from "./historyBatch004";
+import { HISTORY_BATCH_005 } from "./historyBatch005";
 export type HistoryBatchEntry = {number:number; display:number; complaint:string; framework:string; priority:string[]; sourceQuestions:number};
 export const HISTORY_BATCH_001: readonly HistoryBatchEntry[] = [
   {
@@ -917,7 +918,7 @@ export const HISTORY_BATCH_001: readonly HistoryBatchEntry[] = [
     "sourceQuestions": 14
   }
 ];
-export const batchHistoryFor = (number: number) => HISTORY_BATCH_001.find(x => x.number === number) ?? HISTORY_BATCH_002.find(x => x.number === number) ?? HISTORY_BATCH_003.find(x => x.number === number) ?? HISTORY_BATCH_004.find(x => x.number === number);
+export const batchHistoryFor = (number: number) => HISTORY_BATCH_001.find(x => x.number === number) ?? HISTORY_BATCH_002.find(x => x.number === number) ?? HISTORY_BATCH_003.find(x => x.number === number) ?? HISTORY_BATCH_004.find(x => x.number === number) ?? HISTORY_BATCH_005.find(x => x.number === number);
 export type DetailedHistoryQuestion = {area?:string;q:string;why?:string};
 const normalise = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 /** Use the current owner-editable detailed history. Keep unique questions and their original clinical meaning. */
