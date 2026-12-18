@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Flag } from "lucide-react";
 import { consolidateVariants, type VariantDdx } from "@/lib/consolidateVariants";
 import { GreenDrugs } from "@/components/GreenDrugs";
 // Step 11 decision matrix (owner standard, 14 Dec 2026): five coloured groups × five columns, rows never split across pages.
@@ -39,7 +40,7 @@ export function groupOf(tier: string, fiveTier: boolean): string {
   return "B";
 }
 
-export function Step11Matrix({ rows, masquerades, variants, professional = false }: { rows: Row[]; masquerades?: { masquerade: string; clue: string }[] | undefined; variants?: VariantDdx[] | undefined; professional?: boolean }) {
+export function Step11Matrix({ rows, masquerades, variants, professional = false, emphasis = false }: { rows: Row[]; masquerades?: { masquerade: string; clue: string }[] | undefined; variants?: VariantDdx[] | undefined; professional?: boolean; emphasis?: boolean }) {
   const five = professional || rows.some((r) => r.disposition === DISPO[r.tier]) || rows.some((r) => r.tier === "uncommon" || r.tier === "masquerade");
   const all = [...rows];
   const professionalLabels: Record<string, string> = { A: "A. Common consultation situations", B: "B. Additional governance or authority issues", C: "C. Complex arrangements", D: "D. Urgent ethical or legal concerns", E: "E. Misunderstandings and alternative explanations" };
@@ -52,12 +53,12 @@ export function Step11Matrix({ rows, masquerades, variants, professional = false
         if (!list.length) return null;
         return (
           <div key={g} className="min-w-0 overflow-x-auto">
-            <div className={`rounded-t-[1.5mm] px-[2mm] py-[0.6mm] text-[0.85em] font-bold text-primary-foreground ${bg}`}>{professional ? professionalLabels[g] : label}</div>
-            <table className="grid-t w-full">
+            <div className={`rounded-t-[1.5mm] px-[2mm] py-[0.6mm] text-[0.85em] font-bold text-primary-foreground ${bg}`}>{emphasis && g === "D" ? <Flag aria-hidden="true" className="mr-1 inline-block h-[1em] w-[1em] fill-current align-[-0.12em]" /> : null}{professional ? professionalLabels[g] : label}{emphasis && g === "D" ? " – RED FLAG" : ""}</div>
+            <table className={`grid-t w-full ${emphasis ? "s11-emph" : ""}`}>
               <thead><tr><th>{professional ? "Issue / situation" : "Condition"}</th><th>{professional ? "Recognising the issue" : "Cardinal features and distinguishing clues"}</th><th>{professional ? "Verification → expected findings" : "Investigations → expected positive findings"}</th><th>{professional ? "Recommended action" : "Brief management"}</th><th>Disposition and follow-up</th></tr></thead>
               <tbody>{list.map((r, i) => (
                 <tr key={i} className="break-inside-avoid">
-                  <td className={`lbl font-bold ${tc}`}>{r.condition}</td>
+                  <td className={`lbl font-bold ${tc}`}>{emphasis && g === "D" ? <Flag aria-label="Red flag – not to be missed" className="mr-1 inline-block h-[1em] w-[1em] fill-current align-[-0.12em]" /> : null}{r.condition}</td>
                   <td>{r.features ? <Points text={r.features} /> : "—"}{r.discriminator ? <><br /><b>Clue:</b> {r.discriminator}</> : null}{r.variantContexts.map((v, i) => <div key={i} className="mt-1 border-l-2 border-sec-orange pl-1"><b>{v.kind === "age-sex" ? "Patient group: " : "Pattern: "}{v.variant}</b>{v.clue ? <> — {v.clue}</> : null}</div>)}</td>
                   <td>{r.tests ? <span><Points text={r.tests.replace(/,\s+(?![^()]*\))/g, "; ")} /></span> : null}{r.expected ? <> → <b>{r.expected}</b></> : null}</td>
                   <td>{r.management ? <GreenDrugs text={r.management} /> : "See Step 12"}</td>

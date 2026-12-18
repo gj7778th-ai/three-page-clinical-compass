@@ -3,7 +3,7 @@ import { Link, useHydrated } from "@tanstack/react-router";
 import { clinicalMeaning, emptyColumns, effectiveChestHistory, type ChestHistoryItem } from "@/lib/chestPainFormatting";
 import { genericName, type Redesign, type HistoryAsk } from "@/lib/masterTemplate";
 import { highlightClinical, termsFromNames } from "@/lib/clinicalHighlight";
-import { CLINICAL_ICONS, historyIcon } from "@/lib/clinicalIcons";
+import { CLINICAL_ICONS, historyIcon, systemIcons, investigationIcon } from "@/lib/clinicalIcons";
 import type { Presentation } from "@/lib/presentations";
 import { presentationChapters } from "@/lib/chapters";
 import { complaintOf, otherWordings, patientWords } from "@/lib/sheetHeader";
@@ -37,6 +37,12 @@ function Field({ name, children, tone }: { name: string; children: ReactNode; to
   return <div className="cp-field" data-tone={tone}><strong>{name}</strong><div>{children}</div></div>;
 }
 const Bullets = ({ items, className = "" }: { items?: string[] | undefined; className?: string }) => items?.length ? <ul className={`cp-list ${className}`}>{items.map((t) => <li key={t}>{t}</li>)}</ul> : null;
+const Icons = ({ of }: { of: string }) => <>{systemIcons(of).map((I, i) => <I key={i} aria-hidden="true" className="cp-sys" />)}</>;
+const TestIcon = ({ of }: { of: string }) => { const I = investigationIcon(of); return <I aria-hidden="true" className="cp-sys" />; };
+const Flagged = () => <CLINICAL_ICONS.redFlag aria-label="Red flag – not to be missed" className="cp-flag" />;
+const ECG_VALUE = /((?:>=|<=|≥|≤|>|<)?\s?\d+(?:\.\d+)?(?:[–-]\d+(?:\.\d+)?)?\s?(?:mm|ms|mV)\b)/;
+/** ECG measurements in red; wording unchanged. */
+const EcgValues = ({ text }: { text: string }) => <>{text.split(ECG_VALUE).map((t, i) => i % 2 ? <span key={i} className="cp-ecg-abn" data-nohl="">{t}</span> : t)}</>;
 const Sub = ({ icon, children }: { icon: keyof typeof CLINICAL_ICONS; children: ReactNode }) => { const I = CLINICAL_ICONS[icon]; return <h4 className="cp-sub"><I aria-hidden="true" />{children}</h4>; };
 
 function History({ p, r }: { p: Sheet; r: Redesign }) {
@@ -75,7 +81,7 @@ function History({ p, r }: { p: Sheet; r: Redesign }) {
       <Sub icon="riskFactors">Risk factors to ask about</Sub>
       <ul className="cp-list cp-two">{p.riskFactors?.map((x) => <li key={x.group}><b>{x.group}:</b> {x.detail}</li>)}</ul>
       <Sub icon="history">Other histories</Sub>
-      <div className="cp-histories">{HX.map((g) => { const I = historyIcon(g.title); return <section key={g.key}><h5><I aria-hidden="true" />{g.title}</h5><ol className="cp-hx" start={n + 1}>{g.rows.map(([q, a]) => { n += 1; return <li key={q} value={n}>{q}<span className="cp-prompt">{a}</span></li>; })}</ol></section>; })}</div>
+      <div className="cp-histories">{HX.map((g) => { const I = historyIcon(g.title); return <section key={g.key}><h5><I aria-hidden="true" />{g.title}</h5><ol className="cp-hx" start={n + 1}>{g.rows.map(([q, a]) => { n += 1; return <li key={q} value={n}>{g.key === "ros" ? <Icons of={`${q} ${a}`} /> : null}{q}<span className="cp-prompt">{a}</span></li>; })}</ol></section>; })}</div>
       {p.drugSexHistory?.length ? <><Sub icon="medicines">Medicines, substances and hormonal treatment</Sub><ol className="cp-hx cp-two" start={n + 1}>{(p.drugSexHistory as { topic: string; ask: string; why?: string }[]).map((x) => { n += 1; return <li key={x.topic} value={n}><b>{x.topic}:</b> {x.ask}<span className="cp-prompt">{x.why}</span></li>; })}</ol></> : null}
       <Sub icon="clarification">Ideas, concerns and expectations</Sub>
       <ol className="cp-hx cp-two" start={n + 1}>{ICE.map(([q, a]) => { n += 1; return <li key={q} value={n}>{q}<span className="cp-prompt">{a}</span></li>; })}</ol>
@@ -94,32 +100,32 @@ function Examination({ p, r }: { p: Sheet; r: Redesign }) {
   return <FitSheet>
     <Sec n="3" title="Focused examination – what to examine, positive finding, what it suggests" color="teal">
       <table className="grid-t cp-table" data-v2=""><thead><tr><th>Area</th><th>What to examine</th><th>Positive finding → suggests</th><th>Limitations</th></tr></thead>
-        <tbody>{p.examination?.map((e, i) => <tr key={e.area}><td className="lbl" data-label="Area">{e.area}</td><td data-label="What to examine">{e.detail}</td>
+        <tbody>{p.examination?.map((e, i) => <tr key={e.area}><td className="lbl" data-label="Area"><Icons of={e.area} />{e.area}</td><td data-label="What to examine">{e.detail}</td>
           <td data-label="Positive finding → suggests">{(r.examLinks?.[i] ?? []).map((j) => f?.exam[j]).filter((x) => !!x).map((x) => <p key={x.sign}><span className="hl-abn" data-nohl="">{x.sign}</span> → {x.suggests}</p>)}</td>
           <td data-label="Limitations" className="cp-limit">{r.examLimits?.[i]}</td></tr>)}</tbody></table>
     </Sec>
-    {f?.exam?.length ? <Sec n="4" title="Positive examination signs – significance and sourced accuracy" color="teal">
-      <table className="grid-t cp-table" data-v2=""><thead><tr><th>Positive sign</th><th>Suggests</th><th>Accuracy</th></tr></thead>
-        <tbody>{f.exam.map((x) => <tr key={x.sign}><td className="lbl" data-label="Positive sign"><span className="hl-abn" data-nohl="">{x.sign}</span></td><td data-label="Suggests">{x.suggests}</td><td data-label="Accuracy">{accuracyValues(x).length ? <DiagnosticAccuracy claim={x} /> : <span className="cp-prompt">No individually sourced figure</span>}</td></tr>)}</tbody></table>
+    {f?.exam?.length ? <Sec n="4" title="Positive examination signs – significance" color="teal">
+      <table className="grid-t cp-table" data-v2=""><thead><tr><th>Positive sign</th><th>Suggests</th></tr></thead>
+        <tbody>{f.exam.map((x) => <tr key={x.sign}><td className="lbl" data-label="Positive sign"><span className="hl-abn" data-nohl="">{x.sign}</span></td><td data-label="Suggests">{x.suggests}</td></tr>)}</tbody></table>
     </Sec> : null}
     {signPics.length ? <Sec title="Physical signs – what you are looking for" color="teal"><div className="cp-card-grid">{signPics.map((s, i) => <ZoomImage key={`${s.src}-${i}`} src={s.src} alt={s.sign} caption={s.caption} />)}</div></Sec> : null}
     <Sec n="5" title="Investigations – GP and same day" color="green">
       <table className="grid-t cp-table" data-v2=""><thead><tr><th>Investigation</th><th>Indication</th><th>Positive or abnormal finding → significance</th></tr></thead>
-        <tbody>{p.investigations?.map((e) => <tr key={e.test}><td className="lbl" data-label="Investigation">{e.test}</td><td data-label="Indication">{e.detail}</td><td data-label="Positive or abnormal finding">{e.positive}</td></tr>)}</tbody></table>
+        <tbody>{p.investigations?.map((e) => <tr key={e.test}><td className="lbl" data-label="Investigation"><TestIcon of={e.test} />{e.test}</td><td data-label="Indication">{e.detail}</td><td data-label="Positive or abnormal finding">{e.positive}</td></tr>)}</tbody></table>
       {familyPattern(p.presentation)?.tests.length ? <Field name="Choose / avoid"><Bullets items={familyPattern(p.presentation)?.tests} /></Field> : null}
     </Sec>
     {invPics.length ? <Sec title="Imaging – what it looks like" color="green"><div className="cp-card-grid">{invPics.map((s, i) => <ZoomImage key={`${s.src}-${i}`} src={s.src} alt={s.sign} caption={s.caption} />)}</div></Sec> : null}
     {f?.bloods?.length ? <Sec n="6" title="Pathology – positive results" color="purple">
-      <table className="grid-t cp-table" data-v2=""><thead><tr><th>Test</th><th>Positive result</th><th>Significance</th></tr></thead><tbody>{f.bloods.map((x) => <tr key={x.test}><td className="lbl" data-label="Test">{x.test}</td><td data-label="Positive result"><span className="hl-abn" data-nohl="">{x.result}</span></td><td data-label="Significance">{x.suggests}</td></tr>)}</tbody></table>
+      <table className="grid-t cp-table" data-v2=""><thead><tr><th>Test</th><th>Positive result</th><th>Significance</th></tr></thead><tbody>{f.bloods.map((x) => <tr key={x.test}><td className="lbl" data-label="Test"><CLINICAL_ICONS.bloods aria-hidden="true" className="cp-sys" />{x.test}</td><td data-label="Positive result"><span className="hl-abn" data-nohl="">{x.result}</span></td><td data-label="Significance">{x.suggests}</td></tr>)}</tbody></table>
     </Sec> : null}
     {f?.imaging?.length ? <Sec n="7" title="Imaging – positive signs" color="blue">
-      <table className="grid-t cp-table" data-v2=""><thead><tr><th>Imaging</th><th>Positive sign</th><th>Significance</th><th>Accuracy</th></tr></thead><tbody>{f.imaging.map((x) => <tr key={x.modality}><td className="lbl" data-label="Imaging">{x.modality}</td><td data-label="Positive sign"><span className="hl-abn" data-nohl="">{x.finding}</span></td><td data-label="Significance">{x.suggests}</td><td data-label="Accuracy">{accuracyValues(x).length ? <DiagnosticAccuracy claim={x} /> : <span className="cp-prompt">No individually sourced figure</span>}</td></tr>)}</tbody></table>
+      <table className="grid-t cp-table" data-v2=""><thead><tr><th>Imaging</th><th>Positive sign</th><th>Significance</th><th>Accuracy</th></tr></thead><tbody>{f.imaging.map((x) => <tr key={x.modality}><td className="lbl" data-label="Imaging"><CLINICAL_ICONS.imaging aria-hidden="true" className="cp-sys" />{x.modality}</td><td data-label="Positive sign"><span className="hl-abn" data-nohl="">{x.finding}</span></td><td data-label="Significance">{x.suggests}</td><td data-label="Accuracy">{accuracyValues(x).length ? <DiagnosticAccuracy claim={x} /> : <span className="cp-prompt">No individually sourced figure</span>}</td></tr>)}</tbody></table>
     </Sec> : null}
     <Sec n="8" title="ECG – normal versus abnormal" color="red">
-      {r.ecgNormal ? <p className="cp-normal"><CLINICAL_ICONS.normal aria-hidden="true" />{r.ecgNormal}</p> : null}
+      {r.ecgNormal ? <p className="cp-normal"><CLINICAL_ICONS.normal aria-hidden="true" /><span>{r.ecgNormal}</span></p> : null}
       <div className="cp-card-grid">{ecg.map((k) => <EcgStrip key={k} kind={k} />)}</div>
-      <table className="grid-t cp-table" data-v2=""><thead><tr><th>Abnormal ECG pattern</th><th>Significance</th></tr></thead><tbody>{f?.ecg?.map((x, i) => { const finding = x.finding ?? (x as unknown as { pattern?: string }).pattern; return <tr key={i}><td className="lbl" data-label="Abnormal ECG pattern"><span className="hl-abn" data-nohl="">{finding}</span></td><td data-label="Significance">{x.suggests}</td></tr>; })}</tbody></table>
-      {(p.ecgPatterns as unknown[] | undefined)?.some((x) => typeof x === "string") ? <><Sub icon="ecg">ECG patterns to recognise</Sub><ul className="cp-list cp-two">{(p.ecgPatterns as unknown[]).filter((x): x is string => typeof x === "string").map((x) => { const [name, ...rest] = x.split(": "); return <li key={x}><b>{name}:</b> {rest.join(": ")}</li>; })}</ul></> : null}
+      <table className="grid-t cp-table" data-v2=""><thead><tr><th>Abnormal ECG pattern</th><th>Significance</th></tr></thead><tbody>{f?.ecg?.map((x, i) => { const finding = x.finding ?? (x as unknown as { pattern?: string }).pattern; return <tr key={i}><td className="lbl" data-label="Abnormal ECG pattern"><CLINICAL_ICONS.ecg aria-hidden="true" className="cp-sys cp-ecg-abn" /><span className="cp-ecg-abn" data-nohl="">{finding}</span></td><td data-label="Significance">{x.suggests}</td></tr>; })}</tbody></table>
+      {(p.ecgPatterns as unknown[] | undefined)?.some((x) => typeof x === "string") ? <><Sub icon="ecg">ECG patterns to recognise</Sub><ul className="cp-list cp-two">{(p.ecgPatterns as unknown[]).filter((x): x is string => typeof x === "string").map((x) => { const [name, ...rest] = x.split(": "); return <li key={x}><b className="cp-ecg-abn" data-nohl="">{name}:</b> <EcgValues text={rest.join(": ")} /></li>; })}</ul></> : null}
       <p className="cp-clinical-caution"><strong>Interpretation caution:</strong> use the current Australian guideline's lead-, age- and sex-specific criteria. A normal initial ECG does not exclude acute coronary syndrome.</p>
     </Sec>
     <Sec n="9" title={`Risk stratification – ${p.riskTool.name}`} color="purple">
@@ -137,27 +143,28 @@ function Management({ p, r }: { p: Sheet; r: Redesign }) {
   const rows = p.template?.ddxRows?.length ? p.template.ddxRows : buildRows(p as Parameters<typeof buildRows>[0], (l) => splitDdx(l));
   const covered = new Set(r.treatment.flatMap((t) => t.covers ?? []));
   const others = (p.template?.ddxRows ?? []).filter((x) => !covered.has(x.condition));
+  const urgent = new Set((p.template?.ddxRows ?? []).filter((x) => x.tier === "mustNotMiss").map((x) => x.condition));
   const fam = familyPattern(p.presentation);
   const home = [["Home care and monitoring", "monitoring", p.homeCare], ["Home remedies and self-care", "homeCare", p.homeRemedies]] as const;
   const hasHome = home.some(([, , items]) => items?.length);
   return <FitSheet>
     {fam ? <Sec title={`Pattern → likely cause → action (${fam.name})`} color="purple"><Bullets items={fam.branches} /><p><b>Disposition:</b> {fam.mgmt}</p></Sec> : null}
     <Sec n="11" title="Differential diagnoses – recognition, investigation and management" color="blue">
-      <Step11Matrix rows={rows} masquerades={p.masquerades} variants={p.variantDdx} />
+      <Step11Matrix rows={rows} masquerades={p.masquerades} variants={p.variantDdx} emphasis />
       {r.ddxLinks?.length ? <p className="cp-links"><b>Related sheets for these differentials:</b> {r.ddxLinks.map((l) => <span key={l.number}><Link to="/p/$num" params={{ num: String(l.number) }}>{l.label}</Link> ({l.with})</span>)}</p> : null}
       {(d.common?.length || p.notToBeMissed?.length) ? <div className="cp-two-col">
         {p.masquerades?.length ? <div><Sub icon="differential">Masquerades to rule out</Sub><ul className="cp-list">{p.masquerades.map((m) => <li key={m.masquerade}><b>{m.masquerade}:</b> {m.clue}</li>)}</ul></div> : null}
-        {p.notToBeMissed?.length ? <div><Sub icon="redFlag">Not to be missed – actively exclude</Sub><ul className="cp-list">{p.notToBeMissed.map((m) => <li key={m.condition}><b className="hl-warn">{m.condition}:</b> {m.why} <span className="cp-prompt">Exclude with: {m.ruleOut}</span></li>)}</ul></div> : null}
+        {p.notToBeMissed?.length ? <div><Sub icon="redFlag">Not to be missed – actively exclude</Sub><ul className="cp-list">{p.notToBeMissed.map((m) => <li key={m.condition}><Flagged /><b className="hl-warn">{m.condition}:</b> {m.why} <span className="cp-prompt">Exclude with: {m.ruleOut}</span></li>)}</ul></div> : null}
       </div> : null}
     </Sec>
     <Sec n="12" title="Treatment and management – condition, medication, adult dose, side effects, cautions" color="blue">
       <table className="grid-t cp-table cp-striped" data-v2=""><thead><tr><th>Condition</th><th>Medication</th><th>Adult dose</th><th>Common side effects</th><th>Contraindications and cautions</th></tr></thead>
         <tbody>{r.treatment.flatMap((t, ti) => { const src = t.source === undefined ? undefined : p.conditionMgmt?.[t.source]; const monitoring = t.monitoring ?? src?.monitoring; const evidence = t.evidence ?? src?.evidence; return t.rows.map((x, i) => <tr key={`${t.condition}-${i}`} data-band={ti % 2 ? "b" : "a"}>
-          {i === 0 ? <td className="lbl cp-condition" rowSpan={t.rows.length} data-label="Condition"><span className="hl-condition" data-nohl="">{t.condition}</span>{monitoring ? <span className="cp-prompt"><b>Monitor:</b> {monitoring}</span> : null}{t.note ? <span className="cp-prompt">{t.note}</span> : null}{evidence ? <span className="cp-prompt cp-evidence">{evidence}</span> : null}</td> : null}
+          {i === 0 ? <td className="lbl cp-condition" rowSpan={t.rows.length} data-label="Condition" data-urgent={t.covers?.some((c) => urgent.has(c)) ? "" : undefined}><span className="cp-cond" data-nohl="">{t.covers?.some((c) => urgent.has(c)) ? <Flagged /> : null}{t.condition}</span>{monitoring ? <span className="cp-prompt"><b>Monitor:</b> {monitoring}</span> : null}{t.note ? <span className="cp-prompt">{t.note}</span> : null}{evidence ? <span className="cp-prompt cp-evidence">{evidence}</span> : null}</td> : null}
           <td data-label="Medication"><span className="cp-line">{x.line}</span><span className="hl-drug" data-nohl="">{x.drug}</span></td>
           <td data-label="Adult dose" className="cp-dose">{x.dose}</td><td data-label="Common side effects">{x.se}</td><td data-label="Contraindications and cautions" className="cp-contra">{x.caution}</td></tr>); })}</tbody></table>
       {others.length ? <><Sub icon="referral">Other causes – medicines are not the first step</Sub>
-        <table className="grid-t cp-table cp-striped" data-v2=""><thead><tr><th>Condition</th><th>Initial management</th><th>Disposition</th></tr></thead><tbody>{others.map((x) => <tr key={x.condition}><td className="lbl" data-label="Condition"><span className="hl-condition" data-nohl="">{x.condition}</span></td><td data-label="Initial management">{x.management}</td><td data-label="Disposition">{x.disposition}</td></tr>)}</tbody></table></> : null}
+        <table className="grid-t cp-table cp-striped" data-v2=""><thead><tr><th>Condition</th><th>Initial management</th><th>Disposition</th></tr></thead><tbody>{others.map((x) => <tr key={x.condition}><td className="lbl cp-condition" data-label="Condition" data-urgent={x.tier === "mustNotMiss" ? "" : undefined}><span className="cp-cond" data-nohl="">{x.tier === "mustNotMiss" ? <Flagged /> : null}{x.condition}</span></td><td data-label="Initial management">{x.management}</td><td data-label="Disposition">{x.disposition}</td></tr>)}</tbody></table></> : null}
       {r.keyMeds?.map((k) => <div key={k.indication}><Sub icon="medicines">Key medication table – {k.indication}</Sub>
         <table className="grid-t cp-table cp-striped cp-keymeds" data-v2=""><thead><tr><th>Drug class</th><th>All options and adult dose</th></tr></thead><tbody>{k.classes.map(([c, o]) => <tr key={c}><td className="lbl" data-label="Drug class">{c}</td><td data-label="All options and adult dose"><ul className="cp-inline">{o.split(" · ").map((x) => <li key={x}>{x}</li>)}</ul></td></tr>)}</tbody></table></div>)}
       {r.medNotes?.length ? <><Sub icon="caution">Dose adjustments and special groups</Sub><ul className="cp-list cp-two">{r.medNotes.map(([g, t]) => <li key={g}><b>{g}:</b> {t}</li>)}</ul></> : null}
@@ -261,6 +268,7 @@ export function MasterSheet({ p }: { p: Presentation }) {
             <li data-urgency="emergency"><CLINICAL_ICONS.emergency aria-hidden="true" /><span><b>Emergency</b> – call 000, ABCDE, defibrillator ready.</span></li>
           </ul>
         </Sec>
+        <button type="button" className="cp-arrow-red" data-testid="arrow-1b" onClick={() => jump("1B")} aria-label="Unwell or emergency: go to Step 1B now"><svg viewBox="0 0 46 30" aria-hidden="true"><path d="M0 10h28V0l18 15-18 15V20H0z" /></svg></button>
         <button type="button" className="cp-arrow" onClick={() => jump("2A")} aria-label="Well or stable patient: continue to Step 2A, adaptive history"><span className="cp-arrow-shaft" aria-hidden="true" /><span className="cp-arrow-label">Well / stable → Step 2A</span><span className="cp-arrow-head" aria-hidden="true" /></button>
         <Sec n="1B" title="Unwell or unstable – immediate assessment and action" color="red" className="cp-1b">
           <p><CLINICAL_ICONS.emergency aria-hidden="true" className="cp-inline-icon" /><b className="hl-warn">Call for help and 000.</b> Oxygen only if hypoxaemic, intravenous access, monitoring and transfer per the emergency pathway.</p>

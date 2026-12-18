@@ -24,11 +24,17 @@ describe("chest pain reference rules", () => {
     expect(effectiveChestHistory({chestPainHistory:[item],template:{historyQuestions:[{area:"Onset",q:"Corrected",why:"Corrected meaning"}]}})[0]).toMatchObject({question:"Corrected",meaning:"Corrected meaning"});
     expect(effectiveChestHistory({chestPainHistory:[item],template:{historyQuestions:[{area:"Onset",q:"Original",why:"Current meaning"}]}})[0]).toMatchObject({question:"Open rewrite",meaning:"Current meaning"});
   });
-  it("preserves every original chest pain data field unchanged", () => {
+  it("uses the current care plan item numbers (965 prepare, 967 review), not 721/723/732", () => {
+    const plan: string[] = JSON.parse(readFileSync("src/data/pres/0026.json", "utf8")).gpDomains.carePlan;
+    expect(plan.some((x) => x.startsWith("MBS 965"))).toBe(true);
+    expect(plan.some((x) => x.startsWith("MBS 967"))).toBe(true);
+    expect(plan.some((x) => /^MBS 7(21|23|32)/.test(x))).toBe(false);
+  });
+  it("preserves every original chest pain data field apart from the corrected care plan items", () => {
     const p = JSON.parse(readFileSync("src/data/pres/0026.json", "utf8"));
     delete p.chestPainHistory;
     delete p.redesign;
-    expect(createHash("sha256").update(JSON.stringify(p)).digest("hex")).toBe("9dbe6a37ea08cef59e770e8a00af926bcc65481a8493060a687349f97809ffe4");
+    expect(createHash("sha256").update(JSON.stringify(p)).digest("hex")).toBe("fef472d9360c4b0b6a181ac4237d86486f4139fd8e801479dc3f79d44344d5e1");
   });
   it("retains all fifteen topic areas and all source discriminator and link sets", () => {
     const p = JSON.parse(readFileSync("src/data/pres/0026.json", "utf8"));

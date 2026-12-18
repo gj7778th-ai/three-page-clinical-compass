@@ -694,3 +694,34 @@ body.privileged, body.privileged .sheet, body.privileged .exam-module, body.priv
  .chest-pain-reference details > :not(summary) { display: block; }
 }
 .chest-pain-reference .sec-b.hidden { display: none; }
+
+/* Owner corrections 18 Dec 2026: symbols, red flags, ECG values, compact domains, 1B arrow */
+.cp-sys { display: inline-block; width: 16px; height: 16px; flex: none; vertical-align: -3px; margin-right: 5px; color: var(--navy); }
+.cp-flag { display: inline-block; width: 15px; height: 15px; vertical-align: -2px; margin-right: 4px; color: var(--sec-red); fill: var(--sec-red); }
+.chest-pain-reference .cp-ecg-abn { color: var(--sec-red); font-weight: 700; }
+.chest-pain-reference .cp-cond { display: block; font-size: 15.5px; line-height: 1.25; font-weight: 800; color: oklch(0.36 0.17 262); }
+.chest-pain-reference .cp-striped td.cp-condition { background: color-mix(in oklch, var(--sec-blue) 10%, white) !important; border-left: 4px solid oklch(0.36 0.17 262); }
+.chest-pain-reference .cp-striped td.cp-condition[data-urgent] { background: color-mix(in oklch, var(--sec-red) 8%, white) !important; border-left-color: var(--sec-red); }
+.chest-pain-reference td.cp-condition[data-urgent] .cp-cond { color: var(--sec-red); }
+.chest-pain-reference .s11-emph td:first-child { font-size: 15px; font-weight: 800; line-height: 1.25; }
+.cp-triage { column-gap: 52px; }
+.cp-arrow-red { grid-column: 1; grid-row: 1; justify-self: end; align-self: end; width: 46px; height: 30px; margin: 0 -49px 22px 0; padding: 0; z-index: 1; cursor: pointer; color: var(--sec-red); }
+.cp-arrow-red > svg { width: 100%; height: 100%; fill: currentColor; }
+.cp-arrow-red:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.cp-domains .sec-b { font-size: 11.5px; line-height: 1.2; padding: 4px 10px; }
+.cp-domains .cp-card-grid { display: block; columns: 4; column-gap: 14px; margin: 4px 0 2px; }
+.cp-domains .cp-card-grid > * { break-inside: avoid; margin-bottom: 3px; }
+.cp-domains .cp-source-detail, .cp-domains .cp-hx, .cp-domains .grid-t { font-size: 11.5px; line-height: 1.2; }
+.cp-domains .cp-hx { padding-left: 20px; }
+.cp-domains .cp-hx > li { margin: 0; }
+.cp-domains .cp-prompt { font-size: 11.5px; }
+.cp-domains .pill { font-size: 11px; padding: 0 6px; line-height: 1.5; }
+@media (min-width: 801px) { .chest-pain-reference .s11-emph th:first-child, .chest-pain-reference .s11-emph td:first-child { width: 22%; min-width: 190px; } .chest-pain-reference .cp-condition { width: 20%; } }
+@media (max-width: 800px) {
+ .cp-triage { column-gap: 6px; }
+ .cp-arrow-red { grid-column: 2; grid-row: 2; justify-self: center; align-self: start; margin: 10px 0 0; transform: rotate(90deg); }
+ .cp-1b { margin-top: 52px !important; }
+ .cp-domains .cp-card-grid { columns: 1; }
+}
+.chest-pain-reference .sec[data-step="8"] :is(.hl-abn, .hl-num) { color: var(--sec-red); font-weight: 700; }
+.chest-pain-reference .sec[data-step="8"] .cp-normal :is(.hl-abn, .hl-num) { color: inherit; }

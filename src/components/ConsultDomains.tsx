@@ -39,11 +39,11 @@ export function ConsultDomains({ p }: { p: Presentation }) {
           <button type="button" className="pill border" aria-expanded={showAll} onClick={() => setShowAll((v) => !v)}>{showAll ? "Hide preferable" : `Show all preferable (${t.preferable.length})`}</button>
         </div>
         {showAll && <DomainTable rows={t.preferable} prefix="P" />}
-        {v2 ? <div className="cp-card-grid mt-4">{([
+        {v2 ? <div className="cp-card-grid">{([
           ["Health checks", g?.healthChecks], ["Care plan", g?.carePlan], ["Immunisation", g?.immunisations],
           ["Screening", g?.screening], ["Population health & recall", g?.populationHealth],
           ["Depression screening", g?.depressionScreening], ["GP aids", g?.gpAids],
-        ] as [string, string[] | undefined][]).filter(([,items]) => items?.length).map(([name,items]) => <details key={name} className="cp-source-detail" open><summary>{name}</summary><ol className="cp-hx">{items?.map(item => <li key={item}>{item}</li>)}</ol>{name === "Care plan" && <p className="cp-clinical-caution">The original item numbers are preserved as supplied. These legacy care-plan items must not be treated as current billing advice; verify the current Medicare schedule before use.</p>}</details>)}</div> : gd.length || g?.gpAids?.length ? <div className="mt-[0.4mm] text-[0.9em]">{gd.map(([k, v]) => <span key={k} className="mr-[2mm]"><b>{k}:</b> {v}</span>)}{g?.gpAids?.length ? <span><b>GP aids:</b> {g.gpAids.join("; ")}</span> : null}</div> : null}
+        ] as [string, string[] | undefined][]).filter(([,items]) => items?.length).map(([name,items]) => <details key={name} className="cp-source-detail" open><summary>{name}</summary><ol className="cp-hx">{items?.map(item => <li key={item}>{item}</li>)}</ol>{name === "Care plan" && <p className="cp-prompt">Item numbers checked on MBS Online (note AN.0.47) 18 Dec 2026; confirm claiming rules before billing.</p>}</details>)}</div> : gd.length || g?.gpAids?.length ? <div className="mt-[0.4mm] text-[0.9em]">{gd.map(([k, v]) => <span key={k} className="mr-[2mm]"><b>{k}:</b> {v}</span>)}{g?.gpAids?.length ? <span><b>GP aids:</b> {g.gpAids.join("; ")}</span> : null}</div> : null}
         <div className="mt-[0.4mm] flex flex-wrap gap-x-[1.5mm] text-[0.85em] text-sec-purple"><b>Safety check:</b>{CHECK.map((c, i) => <span key={c}>{v2 ? `${i + 1}.` : "☐"} {c}</span>)}</div>
         <div className="text-[0.75em] text-muted-foreground">Rule-assisted – apply clinical judgement.</div>
       </div>
