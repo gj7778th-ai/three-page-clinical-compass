@@ -50,7 +50,7 @@ export const CHAPTERS: { name: string; sections?: string[]; match?: RegExp }[] =
   { name: "Telehealth Consultations", match: /^$/ },
   { name: "Domestic Violence & Abuse", sections: ["Domestic and family violence", "Adult abuse, neglect and coercive control"], match: /\b(domestic violence|family violence|intimate partner|child abuse|elder abuse|sexual abuse|physical abuse|strangl|coercive)/i },
   { name: "Rural & Remote Medicine", sections: ["Rural, remote and resource-limited practice"], match: /^$/ },
-  { name: "Trauma & Initial Management", match: /^$/ },
+  { name: "Trauma & Initial Management", sections: ["Trauma & Initial Management"], match: /auricular haematoma|pinna haematoma|otohaematoma/i },
   { name: "Dilemmas in General Practice", sections: ["Ethical dilemmas in everyday general practice", "Consent, confidentiality, capacity and professional boundaries", "Death certification, family communication and ethical dilemmas", "Family circumstances, custody and child-related requests", "Missed diagnosis, delayed diagnosis and diagnostic error"], match: /^$/ },
   { name: "Everyday Non-Clinical Scenarios", sections: ["Certificates, Centrelink, work capacity and insurance requests", "Practice access, continuity, referrals and difficult consultations", "Practice systems, clinical governance and health technology"] },
   { name: "Miscellaneous", match: /^$/, sections: ["Public health, evidence-based practice and quality improvement", "Doctors' health, professional conduct and reflective practice", "Forensic medicine, safeguarding and interpersonal violence", "Gaol, prison and correctional medicine"] },
