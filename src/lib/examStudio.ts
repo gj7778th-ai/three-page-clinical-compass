@@ -63,8 +63,20 @@ export async function loadFormat(f: Format, chunks: number): Promise<Item[]> {
   const originalIds = new Set(original.map((item) => item['id']));
   const generated = [...parts.flatMap((p) => p.items), ...await loadCollege(f)];
   const byId = new Map(generated.map((item) => [item['id'], item]));
-  // Original rows that duplicate a generated station keep their wording; the generated copy only supplies marking detail.
-  for (const item of original) { const twin = byId.get(item['id']); if (twin) item['generatedSource'] = twin; }
+  // Original rows that duplicate a generated station keep their wording; the generated copy supplies missing EMQ vignettes and marking detail.
+  for (const item of original) {
+    const twin = byId.get(item['id']);
+    if (!twin) continue;
+    item['generatedSource'] = twin;
+    if (f === "emq" && Array.isArray(item['vignettes']) && Array.isArray(twin['vignettes']) && twin['vignettes'].length > item['vignettes'].length) {
+      const originalVignettes = item['vignettes'] as unknown[];
+      const generatedVignettes = twin['vignettes'] as unknown[];
+      // Keep the owner's original cases verbatim; append only the additional keyed cases from the complete twin.
+      item['originalVignettes'] = originalVignettes;
+      item['vignettes'] = [...originalVignettes, ...generatedVignettes.slice(originalVignettes.length)];
+      item['vignetteCompletionSource'] = "matching complete GP Atlas twin";
+    }
+  }
   // Owner 9 Dec 2026: anonymous patients ("a 45-year-old man") get stable names for display; stored items are unchanged.
   await applyItemEdits(f, [...original, ...generated]);
   const all = dropDuplicateScenarios([...original, ...generated.filter((item) => !originalIds.has(item['id']))]).map((item) => namePatients(item, String(item['id'] ?? item.sid))); cache.set(f, all); return all;
