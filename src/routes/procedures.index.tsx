@@ -2,6 +2,7 @@ import { createFileRoute, Link, type ErrorComponentProps } from "@tanstack/react
 import { useShowProcedures } from "@/lib/devPreview";
 import { ComingSoon } from "@/components/ComingSoon";
 import { useState } from "react";
+import { AussieSourceLibrary } from "@/components/AussieSourceLibrary";
 import { RecoveredProcedures } from "@/components/RecoveredProcedures";
 import { hiddenSheet } from "@/lib/hiddenSheets";
 import { dedupeAtlas, procedureCategory, PROCEDURE_CATEGORIES, type AtlasEntry } from "@/lib/procedureAtlas";
@@ -86,6 +87,7 @@ function AtlasInner({ all }: { all: AtlasEntry[] }) {
           </section>
         );
       })}
+      <AussieSourceLibrary />
       <RecoveredProcedures />
       {!shown.length && ql && <p className="mt-6 text-muted-foreground">No procedures match.</p>}
     </main>

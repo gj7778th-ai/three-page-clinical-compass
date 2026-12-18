@@ -1,3 +1,4 @@
+import { AussieSourceLibrary } from "@/components/AussieSourceLibrary";
 import { BackToChapter } from "@/components/BackToChapter";
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import { useShowProcedures } from "@/lib/devPreview";
@@ -61,6 +62,7 @@ function SheetInner({ p }: { p: AtlasSheet }) {
           <PictureEditor url={pl.url} page={`/procedures/${p.slug}`} />{pl.caption && <figcaption className="mt-1 text-xs text-muted-foreground">{pl.caption ? <span className="block text-sm text-foreground">{pl.caption}</span> : null}</figcaption>}
         </figure>
       ))}
+      <AussieSourceLibrary targetSlug={p.slug} />
       {p.checklist.length > 0 && (
         <section className="mt-4 rounded-md border p-4 text-sm">
           <h2 className="mb-2 text-lg font-bold">Procedure checklist <span className="text-xs font-normal text-muted-foreground">{Object.values(done).filter(Boolean).length}/{p.checklist.length}</span></h2>
