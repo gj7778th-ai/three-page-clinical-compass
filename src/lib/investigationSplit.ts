@@ -29,7 +29,7 @@ export const isUnrecognisedTest = (test: string) => { const name = test.trim(); 
 
 export function splitInvestigations<T extends { test: string }>(rows: readonly T[] | undefined): { office: T[]; further: T[] } {
   const office: T[] = [], further: T[] = [];
-  for (const r of rows ?? []) if (r && typeof r.test === "string") (placeOfTest(r.test) === "office" ? office : further).push(r);
+  for (const r of Array.isArray(rows) ? rows : []) if (r && typeof r.test === "string") (placeOfTest(r.test) === "office" ? office : further).push(r);
   return { office, further };
 }
 const ECG_NAME = /\becg\b|electrocardiogra/i;
@@ -37,7 +37,7 @@ export const isEcgTest = (test: string) => ECG_NAME.test(test) && placeOfTest(te
 
 /** ECG tracings belong in Step 8 only when the sheet itself calls for an ECG: an ECG row, ECG findings or named patterns. */
 export function ecgIndicated(p: { investigations?: readonly { test: string }[]; positiveFindings?: { ecg?: unknown[] } | null; ecgPatterns?: unknown[] }): boolean {
-  return !!(p.positiveFindings?.ecg?.length || p.ecgPatterns?.length || (p.investigations ?? []).some((r) => r && typeof r.test === "string" && isEcgTest(r.test)));
+  return !!(p.positiveFindings?.ecg?.length || p.ecgPatterns?.length || (Array.isArray(p.investigations) ? p.investigations : []).some((r) => r && typeof r.test === "string" && isEcgTest(r.test)));
 }
 
 /** Cardiac risk scores must not appear on sheets that have no cardiac content. */
