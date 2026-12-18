@@ -195,6 +195,7 @@ export function SheetExam({ p }: { p: Presentation }) {
               {(() => { const ms = examinationFindings(p.examination ?? [], f?.exam); return p.examination?.map((e, i) => { const m = ms[i];
                 return <tr key={i}><td className="lbl">{e.area}</td><td>{e.detail}</td><td className="text-foreground">{m ? <>Positive: {m.sign} → <b>{m.suggests}</b></> : null}</td></tr>; }); })()}
             </tbody></table>
+            {!p.examination?.length && <p className="text-[0.8em]">No presentation-specific examination sequence is recorded. Perform and document a focused examination guided by the history, differential diagnoses and clinical risk.</p>}
           </Sec>
           <Sec n="4" title="Positive Exam Signs – accuracy" color="teal">
             {f?.exam?.length ? <table className="grid-t"><thead><tr><th>Positive finding</th><th>Inference</th><th>Sn/Sp/LR</th></tr></thead><tbody>{f.exam.map((x, i) => <tr key={i}><td className="lbl">{x.sign}</td><td>{x.suggests}</td><td className="text-[0.72em]"><DiagnosticAccuracy claim={x} /></td></tr>)}</tbody></table> : <p className="text-[0.8em]">No presentation-specific positive signs are recorded. Document the actual findings and their limitations; absence of a listed sign does not mean the examination is normal.</p>}
@@ -267,6 +268,7 @@ export function SheetTwo({ p }: { p: Presentation }) {
           ))}
         </div>
         {!isNonClinical(p.number, p.presentation) && <VariantPatterns variants={p.variantDdx} />}
+        {!d.common?.length && !d.lessCommon?.length && !d.rare?.length && !p.notToBeMissed?.length && !p.variantDdx?.length && !p.masquerades?.length && <p className="text-[0.8em]">No presentation-specific differential list is recorded. Build and document a ranked differential from the history, examination, pre-test probability and time-critical diagnoses.</p>}
       </Sec>}
       {(p.masquerades?.length || p.notToBeMissed?.length) ? (
         <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-[2mm]">
