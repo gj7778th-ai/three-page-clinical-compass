@@ -729,3 +729,16 @@ body.privileged, body.privileged .sheet, body.privileged .exam-module, body.priv
 }
 .chest-pain-reference .sec[data-step="8"] :is(.hl-abn, .hl-num) { color: var(--sec-red); font-weight: 700; }
 .chest-pain-reference .sec[data-step="8"] .cp-normal :is(.hl-abn, .hl-num) { color: inherit; }
+
+/* P1-style source-backed batch sheets. Preserve printed folios and the existing specialised consultation routes. */
+.batch-presentation-frame > .sheet-banner { margin-bottom: 6px; }
+.batch-presentation-frame .sheet-header { display: none; }
+.batch-presentation-frame .sheet-triage { align-items: start; }
+.batch-presentation-frame .abcde-panel .sec-b { font-size: 13px; line-height: 1.25; }
+.batch-presentation-frame .cp-abcde-detail { margin: 4px 0; }
+.batch-presentation-frame .cp-striped tbody tr[data-band="a"] { background: color-mix(in oklch, var(--sec-blue) 4%, var(--card)); }
+.batch-presentation-frame .cp-striped tbody tr[data-band="b"] { background: color-mix(in oklch, var(--sec-teal) 6%, var(--card)); }
+.batch-presentation-frame .grid-t td { vertical-align: top; overflow-wrap: anywhere; }
+.batch-presentation-frame .cp-table td { font-size: 13px; }
+@media (max-width: 640px) { .batch-presentation-frame .sheet-triage { grid-template-columns: 1fr; } }
+@media print { .batch-presentation-frame .sheet-header { display: flex; } .batch-presentation-frame > .sheet-banner { display: none; } }
