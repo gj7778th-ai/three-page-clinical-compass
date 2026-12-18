@@ -1,11 +1,15 @@
 /**
- * Step 8 / Step 9 split (owner, 18 Dec 2026). Step 8 "Immediate and Office Investigations" holds tests whose
- * result is available at the bedside or in the practice; Step 9 "Further Investigations and Risk Stratification"
- * holds laboratory, imaging and specialist or hospital tests plus the risk assessment. Rows are moved, never copied
- * or rewritten; names the rules do not recognise go to Step 9 and are listed by scripts/audit-step8-9.mjs.
+ * Shared presentation investigation architecture (owner, 18 Dec 2026).
+ * Step 5 = immediate / bedside office tests; Step 6 = clinical risk stratification;
+ * Step 7 = formal investigations and outpatient workup; Step 8 = pathology interpretation;
+ * Step 9 = imaging interpretation. This module classifies investigation orders only:
+ * office tests remain in Step 5 and formal pathology/imaging orders remain in Step 7.
  */
-export const STEP8_TITLE = "Immediate and Office Investigations";
-export const STEP9_TITLE = "Further Investigations and Risk Stratification";
+export const STEP5_TITLE = "Immediate & Bedside Office Tests";
+export const STEP6_TITLE = "Clinical Risk Stratification & Scoring Tools";
+export const STEP7_TITLE = "Further Investigations & Outpatient Workup";
+export const STEP8_TITLE = "Pathology – Positive Results & Diagnostic Cut-offs";
+export const STEP9_TITLE = "Imaging – Positive Signs & Radiological Findings";
 
 export type InvestigationRow = { test: string; detail: string; positive?: string };
 export type TestPlace = "office" | "further";
