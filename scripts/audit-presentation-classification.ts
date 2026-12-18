@@ -50,5 +50,9 @@ const rows = catalogue.map(item => {
 });
 mkdirSync("drafts/presentation-review", { recursive: true });
 const totals = Object.fromEntries(["A", "B", "C"].map(category => [category, rows.filter(r => r.category === category).length]));
-writeFileSync("drafts/presentation-review/completion-register.json", JSON.stringify({ totals, scope: "Packaged sources only; saved owner overrides require separate review. Classification is not clinical or legal approval.", rows }, null, 2));
-console.log(JSON.stringify({ presentations: rows.length, packaged: source.size, totals, flagged: rows.filter(r => r.outstandingCorrections.length).length }));
+const manifest = JSON.parse(readFileSync("src/data/sheet-manifest.json", "utf8")) as { presentations: Record<string, string> };
+const missing = catalogue.filter(item => !manifest.presentations[String(item.n)]).map(item => ({ number: item.n, title: item.t, section: item.s ?? null, status: "catalogue entry has no published presentation asset" }));
+const unlisted = Object.keys(manifest.presentations).filter(id => !catalogue.some(item => String(item.n) === id));
+writeFileSync("drafts/presentation-review/completion-register.json", JSON.stringify({ totals, scope: "All catalogue records; packaged sources only; saved owner overrides require separate review. Classification is not clinical or legal approval.", rows }, null, 2));
+writeFileSync("drafts/presentation-review/catalogue-coverage.json", JSON.stringify({ generatedFrom: ["src/data/catalogue.json", "src/data/sheet-manifest.json"], catalogueEntries: catalogue.length, publishedPresentationAssets: Object.keys(manifest.presentations).length, missingPublishedAssets: missing.length, unlistedPublishedAssets: unlisted.length, missing, unlisted, scope: "Catalogue-to-manifest coverage only. Does not assess clinical completeness, correctness, source quality or review status." }, null, 2));
+console.log(JSON.stringify({ presentations: rows.length, packaged: source.size, catalogue: catalogue.length, publishedAssets: Object.keys(manifest.presentations).length, missingPublishedAssets: missing.length, unlistedPublishedAssets: unlisted.length, totals, flagged: rows.filter(r => r.outstandingCorrections.length).length }));
