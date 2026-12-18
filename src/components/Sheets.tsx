@@ -197,8 +197,7 @@ export function SheetExam({ p }: { p: Presentation }) {
             </tbody></table>
           </Sec>
           <Sec n="4" title="Positive Exam Signs – accuracy" color="teal">
-            <table className="grid-t"><thead><tr><th>Positive finding</th><th>Inference</th><th>Sn/Sp/LR</th></tr></thead><tbody>{f.exam.map((x, i) => <tr key={i}><td className="lbl">{x.sign}</td><td>{x.suggests}</td><td className="text-[0.72em]"><DiagnosticAccuracy claim={x} /></td></tr>)}</tbody></table>
-            <p className="text-[0.8em]">No presentation-specific positive signs are recorded. Document the actual findings and their limitations; absence of a listed sign does not mean the examination is normal.</p>
+            {f?.exam?.length ? <table className="grid-t"><thead><tr><th>Positive finding</th><th>Inference</th><th>Sn/Sp/LR</th></tr></thead><tbody>{f.exam.map((x, i) => <tr key={i}><td className="lbl">{x.sign}</td><td>{x.suggests}</td><td className="text-[0.72em]"><DiagnosticAccuracy claim={x} /></td></tr>)}</tbody></table> : <p className="text-[0.8em]">No presentation-specific positive signs are recorded. Document the actual findings and their limitations; absence of a listed sign does not mean the examination is normal.</p>}
           </Sec>
           {signPics.length > 0 && (
             <Sec title="Physical Signs – What You Are Looking For" color="teal">
@@ -233,7 +232,7 @@ export function SheetExam({ p }: { p: Presentation }) {
           </Sec>
       <Sec n="10" title="Lead-Up to Working Diagnosis – Decision Pathway" color="blue">
         <div className="flex flex-wrap items-stretch gap-[1mm]">
-          {p.pathway.map((s, i) => (
+          {(p.pathway ?? []).map((s, i) => (
             <div key={i} className="flex min-w-[28mm] flex-1 items-center gap-[1mm]">
               <div className="min-w-0 flex-1 break-words rounded-[2mm] border-2 border-sec-orange bg-accent p-[1mm] text-center font-semibold leading-tight">{s}</div>
               {i < p.pathway.length - 1 && <span className="font-bold text-sec-red">➜</span>}
@@ -280,6 +279,7 @@ export function SheetTwo({ p }: { p: Presentation }) {
         </div>
       ) : null}
       <Sec n="12" title="Treatment of Each Condition – Drugs, Doses, Side Effects, Contraindications & Monitoring" color="blue">
+        {!p.conditionMgmt?.length && !ddxRows(p).length && <p className="text-[0.8em]">No presentation-specific condition-treatment rows are recorded. Confirm the diagnosis first and use current Australian guidance for treatment selection, adult dosing, contraindications, interactions and monitoring.</p>}
         {p.number === 26 && <p className="cp-clinical-caution"><strong>Original treatment content – clinical review required.</strong> The supplementary rows supplied in the original include mismatched treatments: aspirin under reflux, glyceryl trinitrate under pulmonary embolism, and non-zoster regimens under shingles. These are preserved for comparison, not endorsed as treatment for those conditions. Use the condition-specific Step 11 pathway and current Australian prescribing references; hospital protocols govern acute antithrombotic treatment.</p>}
         <table className="grid-t">
           <thead><tr><th className="w-[14%]">Condition</th><th className="w-[30%]">Key Medicines & Adult Dose (Australia)</th><th>Common Side Effects</th><th>Contraindications / Cautions</th><th>Monitoring / Follow-Up</th><th className="w-[11%]">Evidence</th></tr></thead>
@@ -305,7 +305,7 @@ export function SheetTwo({ p }: { p: Presentation }) {
               {cols.map(([t, c]) => <div key={t}><div className="font-bold">{t}</div>{c}</div>)}
             </div> : <p className="text-[0.8em]">No presentation-specific procedure, home-care or self-care instructions are recorded. Do not infer that none are needed; select advice according to the confirmed diagnosis, severity, patient circumstances and current guidance.</p>}
           </Sec>
-        ) : null;
+        );
       })()}
     </FitSheet>
   );
@@ -342,13 +342,13 @@ export function SheetFour({ p }: { p: Presentation }) {
     <FitSheet>
       <Header p={p} page={5} sub="Prevention → patient education → follow-up & referral → safety-netting → GP domains & closing the consultation" />
       <div className="grid grid-cols-4 gap-[2mm]">
-        <Sec n="15" title="Prevention & Risk Factors" color="green"><Ticks items={p.chronicPrevention} /></Sec>
-        <Sec n="16" title="Patient Education" color="blue"><Ticks items={p.patientEducation} /></Sec>
+        <Sec n="15" title="Prevention & Risk Factors" color="green">{p.chronicPrevention?.length ? <Ticks items={p.chronicPrevention} /> : <p>Review relevant modifiable risks and preventive care only where applicable to the confirmed condition and the patient’s circumstances.</p>}</Sec>
+        <Sec n="16" title="Patient Education" color="blue">{p.patientEducation?.length ? <Ticks items={p.patientEducation} /> : <p>Explain the working diagnosis, uncertainty, options, expected course and when to seek help; tailor advice to the patient’s needs and health literacy.</p>}</Sec>
         <Sec n="17" title="Follow-Up & Referral" color="orange">
-          <Ticks items={p.followUp} />
+          {p.followUp?.length ? <Ticks items={p.followUp} /> : <p>Agree an individualised review interval, identify who will review pending results and document how the patient will be contacted.</p>}
           <table className="grid-t mt-[1mm]"><tbody>{p.referral?.map((r, i) => <tr key={i}><td className="lbl">{r.specialist}</td><td>{r.when}</td></tr>)}</tbody></table>
         </Sec>
-        <Sec n="18" title="Safety-Netting" color="red"><Ticks items={p.safetyNet} check /></Sec>
+        <Sec n="18" title="Safety-Netting" color="red">{p.safetyNet?.length ? <Ticks items={p.safetyNet} check /> : <p>Give explicit condition-specific red flags, where and when to seek urgent or emergency care, and what to do if symptoms worsen or fail to improve. Record the advice given.</p>}</Sec>
         <TemplateDetails t={(p as any).template} />
       </div>
       <ConsultDomains p={p} />
