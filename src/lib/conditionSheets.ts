@@ -20,6 +20,8 @@ export type ConditionSheet = {
   system: string;
   mc?: McBlock;
   questions?: Mcq[];
+  /** P1-aligned consultation pathway for structured, stepwise clinical use. */
+  p1Flow?: { step: string; title: string; items: string[] }[];
   /** First step: patient's words -> what to ask -> what a yes points to. */
   openingQuestions?: { patientSays: string; ask: string; pointsTo: string }[];
   closingQuestions?: string[];
