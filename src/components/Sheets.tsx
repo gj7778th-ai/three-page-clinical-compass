@@ -31,7 +31,7 @@ const seqOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.
 import { isNonClinical, isRoutineMentalHealth, consultTemplate, TEMPLATE_LABEL } from "@/lib/nonClinical";
 import { splitDdx } from "@/lib/ddxTiers";
 import { TemplateDetails } from "@/components/TemplateDetails";
-import { InvestigationIndex, InvestigationTable, InvestigationRisk } from "./InvestigationSections";
+import { InvestigationIndex, InvestigationTable, InvestigationRisk, EcgContextNote } from "./InvestigationSections";
 import { STEP8_TITLE, STEP9_TITLE, ecgIndicated } from "@/lib/investigationSplit";
 import { EcgStrip, ECG_PATTERNS } from "@/components/Ecg";
 import { ECG_FOR_STRIP } from "@/lib/ecgTopics";
@@ -220,7 +220,8 @@ export function SheetExam({ p }: { p: Presentation }) {
           </Sec> : null}
           <Sec n="8" title={STEP8_TITLE} color="green">
             <InvestigationTable p={p} stage="office" />
-            {ecgIndicated(p) ? <>
+            <EcgContextNote p={p} />
+      {ecgIndicated(p) ? <>
             <div className="grid grid-cols-2 gap-[1mm]">{ecg.map((k) => <EcgStrip key={k} kind={k} />)}</div>
             <table className="grid-t mt-[1mm]"><tbody>{f?.ecg?.map((x, i) => <tr key={i}><td className="lbl">{x.finding}</td><td>{x.suggests}</td></tr>)}</tbody></table>
             <p className="no-print mt-[1mm] text-[0.8em]">📈 Read more in the ECG Interpretation chapter: {ecg.filter((k) => ECG_FOR_STRIP[k]).map((k, i) => <span key={k}>{i ? " · " : ""}<Link to="/ecg/$slug" params={{ slug: ECG_FOR_STRIP[k]! }} className="font-semibold underline">{ECG_PATTERNS[k]?.label ?? k}</Link></span>)}{!ecg.some((k) => ECG_FOR_STRIP[k]) && <Link to="/ecg/$slug" params={{ slug: "normal-ecg-and-systematic-reading" }} className="font-semibold underline">Systematic reading</Link>}</p>
