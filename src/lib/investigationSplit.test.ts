@@ -38,7 +38,7 @@ describe("shared Steps 5–9 investigation architecture", () => {
   });
 
   it("flags names not recognised by the classifier for human review", () => {
-    expect(isUnrecognisedTest("Unusual bedside manoeuvre X")).toBe(true);
+    expect(isUnrecognisedTest("Mystery modality Z")).toBe(true);
     expect(isUnrecognisedTest("12-lead ECG")).toBe(false);
     expect(isUnrecognisedTest("CT abdomen")).toBe(false);
   });
