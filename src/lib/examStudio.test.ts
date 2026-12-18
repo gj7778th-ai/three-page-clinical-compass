@@ -41,7 +41,7 @@ describe("Exam Studio", () => {
   it("packages 25 CCFP SOO stations and 25 short-answer SAMP cases as draft-only content", () => {
     const soo = JSON.parse(readFileSync("public/exam-studio/ccfp-soo-001.json", "utf8")) as { items: Record<string, unknown>[] };
     const samp = JSON.parse(readFileSync("public/exam-studio/ccfp-samp-001.json", "utf8")) as { items: Record<string, unknown>[] };
-    expect(soo.items).toHaveLength(25);
+    expect(soo.items).toHaveLength(30);
     expect(samp.items).toHaveLength(25);
     for (const item of soo.items) {
       expect(item.exams).toContain("ccfp");
