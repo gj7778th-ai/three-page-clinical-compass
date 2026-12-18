@@ -194,6 +194,7 @@ export function StationPlayer({ format, item: sourceItem, itemNumber, totalCount
         </div>
       </header>
 
+      {item.review && <p className="rounded-md border-l-4 border-amber-500 bg-amber-50 p-3 text-sm text-amber-950"><b>{item.review}.</b> {item.reviewNote ?? "Educational practice material; verify against current local guidance."}</p>}
       <nav role="tablist" aria-label="Station sections" className="flex flex-wrap gap-2 border-b border-border pb-3">
         {(["Scenario", "Patient Health Summary", "Student Material", "Examiner Prompts"] as const).map((tab) => <Button key={tab} type="button" size="sm" role="tab" aria-selected={activeTab === tab} variant={activeTab === tab ? "default" : "outline"} onClick={() => setActiveTab(tab)}>{tab}</Button>)}
       </nav>
