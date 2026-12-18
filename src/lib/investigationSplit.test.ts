@@ -21,6 +21,7 @@ describe("shared Steps 5–9 investigation architecture", () => {
     expect(placeOfTest("CT pulmonary angiogram")).toBe("further");
     expect(placeOfTest("Formal echocardiogram")).toBe("further");
     expect(placeOfTest("Full blood count and CRP")).toBe("further");
+    expect(placeOfTest("12-lead ECG and troponin")).toBe("further");
   });
 
   it("moves each order once and preserves the source row unchanged", () => {
