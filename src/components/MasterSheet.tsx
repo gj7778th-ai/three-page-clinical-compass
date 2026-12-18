@@ -105,10 +105,11 @@ function Examination({ p, r }: { p: Sheet; r: Redesign }) {
           <td data-label="Positive finding → suggests">{(r.examLinks?.[i] ?? []).map((j) => f?.exam[j]).filter((x) => !!x).map((x) => <p key={x.sign}><span className="hl-abn" data-nohl="">{x.sign}</span> → {x.suggests}</p>)}</td>
           <td data-label="Limitations" className="cp-limit">{r.examLimits?.[i]}</td></tr>)}</tbody></table>
     </Sec>
-    {f?.exam?.length ? <Sec n="4" title="Positive examination signs – significance" color="teal">
+    <Sec n="4" title="Positive examination signs – significance" color="teal">
       <table className="grid-t cp-table" data-v2=""><thead><tr><th>Positive sign</th><th>Suggests</th></tr></thead>
         <tbody>{f.exam.map((x) => <tr key={x.sign}><td className="lbl" data-label="Positive sign"><span className="hl-abn" data-nohl="">{x.sign}</span></td><td data-label="Suggests">{x.suggests}</td></tr>)}</tbody></table>
-    </Sec> : null}
+      {f?.exam?.length ? null : <p className="cp-prompt">No presentation-specific positive signs are recorded. Document actual findings and limitations; absence of a listed sign does not mean the examination is normal.</p>}
+    </Sec>
     {signPics.length ? <Sec title="Physical signs – what you are looking for" color="teal"><div className="cp-card-grid">{signPics.map((s, i) => <ZoomImage key={`${s.src}-${i}`} src={s.src} alt={s.sign} caption={s.caption} />)}</div></Sec> : null}
     {(() => { const split = splitInvestigations(p.investigations); return <Sec n="5" title="Immediate & bedside office tests" color="green">
       <p className="cp-prompt">Tests available during the consultation or in the practice. Select according to the presentation; a normal bedside test does not exclude serious disease when clinical suspicion remains.</p>
@@ -133,7 +134,7 @@ function Examination({ p, r }: { p: Sheet; r: Redesign }) {
       {f?.imaging?.length ? <table className="grid-t cp-table" data-v2=""><thead><tr><th>Modality</th><th>Positive radiological sign</th><th>Clinical significance</th><th>Diagnostic accuracy</th></tr></thead><tbody>{f.imaging.map((x) => <tr key={x.modality}><td className="lbl"><CLINICAL_ICONS.imaging aria-hidden="true" className="cp-sys" />{x.modality}</td><td><span className="hl-abn" data-nohl="">{x.finding}</span></td><td>{x.suggests}</td><td>{accuracyValues(x).length ? <DiagnosticAccuracy claim={x} /> : <span className="cp-prompt">No individually sourced figure</span>}</td></tr>)}</tbody></table> : <p className="cp-prompt">No presentation-specific positive imaging signs are listed. Use Step 7 to request imaging only when clinically indicated.</p>}
       {invPics.length ? <div className="cp-card-grid">{invPics.map((s, i) => <ZoomImage key={`${s.src}-${i}`} src={s.src} alt={s.sign} caption={s.caption} />)}</div> : null}
     </Sec>
-    <Sec n="10" title="Lead-up to working diagnosis – decision pathway" color="blue"><ol className="cp-pathway">{p.pathway.map((s, i) => <li key={s}><span>{i + 1}</span><div>{s}</div></li>)}</ol></Sec>
+    <Sec n="10" title="Lead-up to working diagnosis – decision pathway" color="blue">{p.pathway?.length ? <ol className="cp-pathway">{p.pathway.map((s, i) => <li key={`${i}-${s}`}><span>{i + 1}</span><div>{s}</div></li>)}</ol> : <p className="cp-prompt">No presentation-specific pathway is recorded. Integrate the history, examination, risk assessment and indicated investigations; state the working diagnosis, important alternatives, uncertainty and disposition. Escalate immediately if instability or a time-critical diagnosis is suspected.</p>}</Sec>
   </FitSheet>;
 }
 
@@ -157,6 +158,7 @@ function Management({ p, r }: { p: Sheet; r: Redesign }) {
       </div> : null}
     </Sec>
     <Sec n="12" title="Treatment and management – condition, medication, adult dose, side effects, cautions" color="blue">
+      {!r.treatment.length && <p className="cp-prompt">No presentation-specific treatment rows are recorded. Confirm the diagnosis first and use current Australian guidance for treatment selection, adult dosing, contraindications, interactions and monitoring.</p>}
       <table className="grid-t cp-table cp-striped" data-v2=""><thead><tr><th>Condition</th><th>Medication</th><th>Adult dose</th><th>Common side effects</th><th>Contraindications and cautions</th></tr></thead>
         <tbody>{r.treatment.flatMap((t, ti) => { const src = t.source === undefined ? undefined : p.conditionMgmt?.[t.source]; const monitoring = t.monitoring ?? src?.monitoring; const evidence = t.evidence ?? src?.evidence; return t.rows.map((x, i) => <tr key={`${t.condition}-${i}`} data-band={ti % 2 ? "b" : "a"}>
           {i === 0 ? <td className="lbl cp-condition" rowSpan={t.rows.length} data-label="Condition" data-urgent={t.covers?.some((c) => urgent.has(c)) ? "" : undefined}><span className="cp-cond" data-nohl="">{t.covers?.some((c) => urgent.has(c)) ? <Flagged /> : null}{t.condition}</span>{monitoring ? <span className="cp-prompt"><b>Monitor:</b> {monitoring}</span> : null}{t.note ? <span className="cp-prompt">{t.note}</span> : null}{evidence ? <span className="cp-prompt cp-evidence">{evidence}</span> : null}</td> : null}
@@ -171,6 +173,7 @@ function Management({ p, r }: { p: Sheet; r: Redesign }) {
     </Sec>
     <Sec n="13" title="Procedures, home care, monitoring and self-care" color="purple">
       <div className={p.procedures?.length && hasHome ? "cp-two-col" : undefined}>
+        {!p.procedures?.length && !hasHome && <p className="cp-prompt">No presentation-specific procedure, home-care or self-care instructions are recorded. Select advice according to the confirmed diagnosis, severity, patient circumstances and current guidance.</p>}
         {p.procedures?.length ? <div><Sub icon="procedure">Procedures and clinical interventions</Sub>
           <ul className="cp-list">{p.procedures.map((x) => <li key={x.procedure}><b>{x.procedure}:</b> {x.indication}</li>)}</ul>
           <p className="cp-links"><Link to="/procedures">Open procedures in GP Atlas Part 4 →</Link></p></div> : null}
@@ -183,7 +186,7 @@ function Management({ p, r }: { p: Sheet; r: Redesign }) {
     </Sec>
     <Sec n="14" title="Drug reference – indication, side effects, interactions, monitoring" color="purple">
       <table className="grid-t cp-table cp-striped" data-v2=""><thead><tr><th>Drug</th><th>Indication</th><th>Side effects</th><th>Interactions</th><th>Monitoring</th></tr></thead>
-        <tbody>{p.drugs?.map((x) => <tr key={x.drug}><td className="lbl" data-label="Drug"><span className="hl-drug" data-nohl="">{genericName(x.drug)}</span><span className="cp-prompt">{x.class}</span></td><td data-label="Indication">{x.indication}</td><td data-label="Side effects">{x.sideEffects}</td><td data-label="Interactions" className="cp-contra">{x.interactions}</td><td data-label="Monitoring">{x.monitoring}</td></tr>)}
+        <tbody>{!p.drugs?.length && !r.drugRef?.length ? <tr><td colSpan={5}>No presentation-specific medicines are listed. Do not prescribe routinely; select treatment only after establishing the diagnosis and checking current Australian prescribing guidance.</td></tr> : null}{p.drugs?.map((x) => <tr key={x.drug}><td className="lbl" data-label="Drug"><span className="hl-drug" data-nohl="">{genericName(x.drug)}</span><span className="cp-prompt">{x.class}</span></td><td data-label="Indication">{x.indication}</td><td data-label="Side effects">{x.sideEffects}</td><td data-label="Interactions" className="cp-contra">{x.interactions}</td><td data-label="Monitoring">{x.monitoring}</td></tr>)}
           {r.drugRef?.map((x) => <tr key={x.drug}><td className="lbl" data-label="Drug"><span className="hl-drug" data-nohl="">{x.drug}</span><span className="cp-prompt">{x.cls}</span></td><td data-label="Indication">{x.indication}</td><td data-label="Side effects">{x.se}<span className="cp-serious"><b>Serious:</b> {x.serious}</span></td><td data-label="Interactions" className="cp-contra">{x.interactions}</td><td data-label="Monitoring">{x.monitoring}</td></tr>)}</tbody></table>
       <div className="cp-two-col">
         {p.interactionAlerts?.length ? <div className="cp-warning"><Sub icon="contraindication">High-risk interactions</Sub><Bullets items={p.interactionAlerts} /></div> : null}
@@ -203,7 +206,7 @@ function Closing({ p }: { p: Sheet }) {
       {p.referral?.length ? <table className="grid-t cp-table cp-striped" data-v2=""><thead><tr><th>Refer to</th><th>When</th></tr></thead><tbody>{p.referral.map((x) => <tr key={x.specialist}><td className="lbl" data-label="Refer to"><span className="hl-refer" data-nohl="">{x.specialist}</span></td><td data-label="When">{x.when}</td></tr>)}</tbody></table> : null}
     </Sec>
     <Sec n="18" title="Safety-netting" color="red"><Bullets items={p.safetyNet} /></Sec>
-    <Sec n="19" title="Key take-home points" color="green"><Bullets items={p.takeHome} /></Sec>
+    <Sec n="19" title="Key take-home points" color="green">{p.takeHome?.length ? <Bullets items={p.takeHome} /> : <p className="cp-prompt">Confirm the working diagnosis and uncertainty; document the rationale, agreed plan, result ownership, follow-up and clear safety-net advice.</p>}</Sec>
     <TemplateDetails t={p.template} />
     <ConsultDomains p={p} />
     {p.references?.length ? <p className="cp-prompt"><b>References:</b> {p.references.join(" · ")}</p> : null}
