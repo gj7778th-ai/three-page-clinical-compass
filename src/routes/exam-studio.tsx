@@ -89,6 +89,7 @@ function Studio() {
         <p className="mt-2 max-w-2xl text-sm opacity-90 sm:text-base">Fellowship, licensing and certification practice: multiple choice, extended matching, key feature problems and full clinical stations, marked with explanations.</p>
         <div className="mt-5 flex flex-wrap gap-2">
           <Link to="/exam-studio/mock" className="studio-btn rounded-lg px-5 py-2.5 font-semibold shadow">⏱ Timed mock exams</Link>
+          <Link to="/exam-studio/ccfp" className="studio-chip rounded-lg px-5 py-2.5 font-semibold">CCFP practice: SOO &amp; SAMP</Link>
           <Link to="/exam-studio/progress" className="studio-chip rounded-lg px-5 py-2.5 font-semibold">📈 My progress</Link>
           <Link to="/guide/$slug" params={{ slug: "exam-masterclass" }} className="studio-chip rounded-lg px-5 py-2.5 font-semibold">🎓 Masterclass: how to attempt every format</Link>
           <Link to="/guide/$slug" params={{ slug: "cbd-marking-guide" }} className="studio-chip rounded-lg px-5 py-2.5 font-semibold">📋 CBD (case-based discussion) marking guide</Link>

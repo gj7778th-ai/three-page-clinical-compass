@@ -1,3 +1,4 @@
+import { StationCaseTabs, practicePrompts } from './StationCaseTabs';
 import { Points } from "@/components/studio/Points";
 import { PictureBanner } from "@/components/PictureBanner";
 import { useEffect, useState } from "react";
@@ -69,7 +70,7 @@ export function StationPlayer({ format, item: sourceItem, itemNumber, totalCount
   const step = Math.min(steps.length - 1, Number(taskDraft["__step"] ?? 0) || 0);
   const promptShown = (key: string) => taskDraft[`${key}-promptShown`] === "1";
   const promptOpen = taskDraft[`${steps[step]?.key}-prompted`] === "1";
-  const allAnswers = () => Object.entries(taskDraft).filter(([k]) => !k.startsWith("__") && !k.endsWith("-prompted") && !k.endsWith("-promptShown") && !/-mat-\d+$/.test(k) && !k.endsWith("-matShown")).map(([, v]) => v).join(" ") + " " + Object.values(draft).join(" ");
+  const allAnswers = () => Object.entries(taskDraft).filter(([k]) => !k.startsWith("__") && !k.endsWith("-prompted") && !k.endsWith("-promptShown") && !/-mat-\d+$/.test(k) && !k.endsWith("-matShown") && !k.endsWith("-tab")).map(([, v]) => v).join(" ") + " " + Object.values(draft).join(" ");
   useEffect(() => {
     try { setTaskDraft(JSON.parse(localStorage.getItem(`gp_atlas_task_pad_v1_${item.id}`) ?? "{}")); } catch { setTaskDraft({}); }
     setLeft(null);
@@ -253,15 +254,10 @@ export function StationPlayer({ format, item: sourceItem, itemNumber, totalCount
         </figure>
       )}
 
-      {!submitted && (
-        <details open className="rounded-md border border-border bg-muted p-4 [&[open]>div]:mt-3">
-          <summary className="cursor-pointer text-xs font-semibold uppercase tracking-wider text-primary">Patient information and case (tap to hide/show)</summary>
-          <div className="space-y-2">
-            {patientDetails(briefText).map((l, i) => <p key={i} className="text-sm text-foreground">{l}</p>)}
-            <p className="border-t border-border pt-2 text-base leading-relaxed text-foreground whitespace-pre-line">{briefText}</p>
-          </div>
-        </details>
-      )}
+      <StationCaseTabs scenario={briefText} examiner={examiner} submitted={submitted}
+        material={caseMaterial(briefText).map((m) => `${m.label}: ${m.text}`)}
+        narrative={item.modelAnswer || item.caseSummary || ''}
+        patientScript={prompts.join('\n')} />
 
       <section className="space-y-4 border-t border-border pt-4" aria-label="Station tasks">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -297,12 +293,13 @@ export function StationPlayer({ format, item: sourceItem, itemNumber, totalCount
                 <div className="space-y-2">
                   <div role="tablist" aria-label={`Task ${idx + 1} resources`} className="flex gap-2">
                     <Button type="button" size="sm" role="tab" aria-selected={tab === "prompt"} variant={tab === "prompt" ? "default" : "outline"} onClick={() => setTab("prompt")}>Prompt{prompted ? " •" : ""}</Button>
-                    {mats.length > 0 && <Button type="button" size="sm" role="tab" aria-selected={tab === "material"} variant={tab === "material" ? "default" : "outline"} onClick={() => setTab("material")}>Exam Material ({mats.length})</Button>}
+                    <Button type="button" size="sm" role="tab" aria-selected={tab === "material"} variant={tab === "material" ? "default" : "outline"} onClick={() => setTab("material")}>Exam Material ({mats.length})</Button>
                   </div>
                   {tab === "prompt" && (
                     <div role="tabpanel" className="space-y-2 rounded-md border-l-4 border-primary bg-secondary p-3">
                       {st.prompt ? <>
-                        <Points text={st.prompt} className="text-sm font-medium text-foreground" />
+                        <p className="text-xs text-muted-foreground">Three practice prompts — first from the task where supplied; remaining cues organise discussion.</p>
+                        <ol className="list-decimal space-y-1 pl-5 text-sm">{practicePrompts(st.prompt).map((prompt, i) => <li key={i}>{prompt}</li>)}</ol>
                         <textarea rows={4} value={taskDraft[`${st.key}-prompt`] ?? ""} onChange={(e) => updateTask(`${st.key}-prompt`, e.target.value)} placeholder="Your follow-up answer or further questions…" aria-label={`Task ${idx + 1} follow-up`} className="w-full min-h-28 rounded-md border border-input bg-background p-3 text-base text-foreground focus:outline-hidden focus:ring-2 focus:ring-ring" />
                       </> : <p className="text-sm text-muted-foreground">No examiner prompt for this task.</p>}
                     </div>

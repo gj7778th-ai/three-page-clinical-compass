@@ -1,0 +1,81 @@
+import { useEffect, useState } from 'react';
+import { Link } from '@tanstack/react-router';
+import { StationCaseTabs } from './StationCaseTabs';
+import { DictateButton } from './DictateButton';
+import { scoreShortMenu, type CcfpBank, type CcfpItem } from '@/lib/ccfpPractice';
+
+export function CcfpPractice() {
+  const [bank, setBank] = useState<CcfpBank | null>(null);
+  const [error, setError] = useState(false);
+  const [format, setFormat] = useState<'soo' | 'samp'>('soo');
+  const [index, setIndex] = useState(0);
+  useEffect(() => { let cancelled = false;
+    fetch('/exam-studio/ccfp-practice.json').then(r => { if (!r.ok) throw new Error('CCFP unavailable'); return r.json() as Promise<CcfpBank>; })
+      .then(data => { if (!cancelled) setBank(data); }).catch(() => { if (!cancelled) setError(true); });
+    return () => { cancelled = true; };
+  }, []);
+  const items = bank?.items.filter(item => item.format === format) ?? [];
+  const item = items[index];
+  return <main className="mx-auto max-w-5xl space-y-4 px-4 py-8">
+    <Link to="/exam-studio" className="font-semibold text-primary underline">← Exam Studio</Link>
+    <h1 className="font-display text-3xl font-bold">CCFP practice adaptations</h1>
+    <p className="text-sm">Source-supported SOO-style consultations and SAMP-style short-menu exercises. Existing clinical material is reused, not newly generated or certified as Canadian guidance.</p>
+    {error && <p role="alert">These practice materials could not load. Return to Exam Studio and try again.</p>}
+    {!bank && !error && <p>Loading CCFP practice…</p>}
+    {bank && <>
+      <p role="note" className="rounded-md border-l-4 border-sec-red bg-card p-3 text-sm">{bank.warning}</p>
+      <p className="text-sm">CFPC format: starting April 2026, up to 25% of SAMP cases use multiple-choice or short-menu questions; in 2027 all cases do. <a href={bank.formatSource} target="_blank" rel="noreferrer" className="underline">CFPC examination information</a>. These adaptations are supplementary study, not a calibrated exam paper.</p>
+      <div role="tablist" aria-label="CCFP practice formats" className="flex flex-wrap gap-2">
+        {(['soo', 'samp'] as const).map(value => <button key={value} role="tab" aria-selected={format === value} onClick={() => { setFormat(value); setIndex(0); }} className={`rounded-md border px-4 py-2 font-semibold ${format === value ? 'bg-primary text-primary-foreground' : ''}`}>{value === 'soo' ? 'SOO-style consultations' : 'SAMP-style short-menu practice'} ({bank.counts[value]})</button>)}
+      </div>
+      <label className="block text-sm font-semibold">Practice item
+        <select aria-label="Practice item" value={index} onChange={e => setIndex(Number(e.target.value))} className="ml-2 max-w-full rounded-md border bg-card p-2">
+          {items.map((entry, i) => <option key={entry.id} value={i}>{i + 1} · {entry.id}</option>)}
+        </select>
+      </label>
+      {item && <PracticeItem key={item.id} item={item} />}
+      <div className="flex justify-between gap-2">
+        <button disabled={index === 0} onClick={() => setIndex(i => i - 1)} className="rounded-md border px-4 py-2 disabled:opacity-40">← Previous item</button>
+        <button disabled={index >= items.length - 1} onClick={() => setIndex(i => i + 1)} className="rounded-md border px-4 py-2 disabled:opacity-40">Next item →</button>
+      </div>
+      <details className="rounded-md border p-3"><summary className="font-semibold">Scope and source limitations</summary><ul className="list-disc space-y-1 pl-5 text-sm">{bank.limitations.map(note => <li key={note}>{note}</li>)}</ul></details>
+    </>}
+  </main>;
+}
+
+function PracticeItem({ item }: { item: CcfpItem }) {
+  const [submitted, setSubmitted] = useState(false);
+  const [examiner, setExaminer] = useState(false);
+  const [answer, setAnswer] = useState('');
+  const [picked, setPicked] = useState<number[]>([]);
+  const review = submitted || examiner;
+  return <section aria-label="CCFP practice item" className="space-y-4 rounded-lg border bg-card p-4">
+    <h2 className="text-xl font-bold">{review ? item.title : item.id}</h2>
+    {item.format === 'soo' && <button role="switch" aria-checked={examiner} onClick={() => setExaminer(value => !value)} className="rounded-md border px-3 py-1.5">{examiner ? 'Examiner mode' : 'Candidate mode'}</button>}
+    <StationCaseTabs scenario={item.scenario} examiner={examiner} submitted={submitted}
+      narrative={item.examinerNarrative ?? ''} patientScript={[item.patientOpening ?? '', ...(item.patientScript ?? [])].filter(Boolean).join('\n')} />
+    {item.format === 'soo' ? <>
+      <p className="whitespace-pre-line text-sm">{item.instructions}</p>
+      <h3 className="font-semibold">Three consultation prompts</h3>
+      <ol className="list-decimal space-y-2 pl-5 text-sm">{item.prompts?.map(prompt => <li key={prompt}>{prompt}</li>)}</ol>
+      <label className="block font-semibold" htmlFor="ccfp-answer">Your consultation approach</label>
+      <textarea id="ccfp-answer" value={answer} onChange={e => setAnswer(e.target.value)} rows={7} className="w-full rounded-md border bg-background p-3" />
+      <DictateButton onText={text => setAnswer(value => `${value} ${text}`.trim())} />
+    </> : <>
+      <p className="whitespace-pre-line font-semibold">{item.task}</p>
+      <p className="text-sm">Answer limit: {item.answerCount}. Selecting more scores zero. Partial credit shown is GP Atlas practice feedback, not official CFPC scoring.</p>
+      <fieldset disabled={submitted} className="space-y-2"><legend className="sr-only">Short-menu options</legend>{item.options?.map((option, i) => <label key={i} className="flex items-start gap-2 rounded-md border p-2 text-sm"><input type="checkbox" checked={picked.includes(i)} onChange={() => setPicked(previous => previous.includes(i) ? previous.filter(value => value !== i) : [...previous, i])} className="mt-1" /><span>{option}</span></label>)}</fieldset>
+    </>}
+    <button disabled={submitted} onClick={() => setSubmitted(true)} className="rounded-md bg-primary px-4 py-2 font-semibold text-primary-foreground disabled:opacity-40">Submit practice</button>
+    {review && <section aria-label="Practice feedback" className="space-y-2 rounded-md border bg-secondary p-3">
+      <h3 className="font-bold">Source-derived practice feedback</h3>
+      {item.format === 'samp' ? <>
+        <p>Practice score: {Math.round(scoreShortMenu(picked, item.correctIndices ?? [], item.answerCount ?? 0) * 100)}%</p>
+        <ul className="list-disc pl-5">{item.correctIndices?.map(i => <li key={i}>{item.options?.[i]}</li>)}</ul>
+        <p className="whitespace-pre-line text-sm">{item.explanation}</p>
+      </> : <><p className="text-sm">Source concerns: {item.concerns?.join(' · ')}</p><p className="whitespace-pre-line text-sm">{item.examinerNarrative}</p><details><summary className="font-semibold">Source practice checklist — not official CFPC scoring</summary><p className="whitespace-pre-line text-sm">{item.checklist}</p></details></>}
+      <p className="text-xs">Clinical source content has not been independently verified against current Canadian guidance.</p>
+      <Link to="/exam-studio" search={{ fmt: item.source.format, q: item.source.sid }} className="text-sm font-semibold underline">Open original source case</Link>
+    </section>}
+  </section>;
+}

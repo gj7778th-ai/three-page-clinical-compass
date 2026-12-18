@@ -1,3 +1,4 @@
+import { StationCaseTabs, practicePrompts } from './StationCaseTabs';
 import { clearSaved, loadSaved, saveNow } from "@/lib/answerAutosave";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -62,6 +63,8 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
       <p className="text-xs text-muted-foreground">{c.area} · {c.minutes} minutes</p>
       {stage !== "results" && <p role="status" className="mt-3 rounded border bg-secondary p-3 text-sm">{examiner ? "Examiner mode: use the marking points below to assess the candidate. Submission uses your ticks, not automatic word matching." : "Candidate mode: answer each task; marking points and model answers stay hidden until submission. Suggested ticks come from your written answers."}</p>}
 
+      <div className="mt-4"><StationCaseTabs scenario={[c.context, c.patient, c.complaint].filter(Boolean).join('\n')} examiner={examiner} submitted={stage === 'results'}
+        narrative={c.summary} patientScript="No separate patient role-player script is supplied in this case." /></div>
       {stage === "intro" && (
         <section className="sec teal mt-4 p-4">
           <h2 className="font-bold">Case scenario</h2>
@@ -87,11 +90,12 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
               <span className="text-xs text-muted-foreground">{answers[step] ? "Saved on this device" : ""}</span>
               {answers.some(Boolean) && <button onClick={() => { if (window.confirm("Clear all your answers for this case and start again?")) { clearSaved(`gp_atlas_cbd_answers_v1_${bank}_${id}`); setAnswers((a) => a.map(() => "")); setStep(0); } }} className="rounded-md border px-3 py-1 text-sm">↺ Clear answers</button>}
               <DictateButton onText={(txt) => setAnswers((a) => a.map((v, i) => (i === step ? `${v ?? ""} ${txt}`.trim() : v)))} />
-              <button onClick={() => setShowPrompt((s) => ({ ...s, [step]: !s[step] }))} className="rounded-md border px-3 py-1 text-sm">💬 {showPrompt[step] ? "Hide" : "Show"} examiner prompt</button>
-              {t.material.length ? <button onClick={() => setShowMat((s) => ({ ...s, [step]: !s[step] }))} className="rounded-md border px-3 py-1 text-sm">📋 {showMat[step] ? "Hide" : "Show"} exam material</button> : null}
+              <div role="tablist" aria-label={`Task ${step + 1} resources`} className="flex gap-2">
+              <button role="tab" aria-selected={!!showPrompt[step]} onClick={() => { setShowPrompt((s) => ({ ...s, [step]: !s[step] })); setShowMat((s) => ({ ...s, [step]: false })); }} className="rounded-md border px-3 py-1 text-sm">Prompt</button>
+              <button role="tab" aria-selected={!!showMat[step]} onClick={() => { setShowMat((s) => ({ ...s, [step]: !s[step] })); setShowPrompt((s) => ({ ...s, [step]: false })); }} className="rounded-md border px-3 py-1 text-sm">Exam Material</button></div>
             </div>
             {examiner && <div className="mt-3 rounded border-2 border-primary p-2 text-sm"><b className="text-primary">Examiner: tick each point the candidate covers</b>{t.points.map((pt, k) => <label key={k} className="mt-1 flex items-start gap-2"><input type="checkbox" className="mt-1" checked={!!ticks[`${step}-${k}`]} onChange={() => setTicks((x) => ({ ...x, [`${step}-${k}`]: !x[`${step}-${k}`] }))} /><span>{pt}</span></label>)}</div>}
-            {showPrompt[step] && <p className="mt-2 rounded bg-secondary p-2 text-sm italic">Examiner: “{t.prompt}”</p>}
+            {showPrompt[step] && <div role="tabpanel" className="mt-2 rounded bg-secondary p-3 text-sm"><p className="text-xs text-muted-foreground">Three practice prompts; organisational follow-ups are not additional clinical facts.</p><ol className="list-decimal space-y-1 pl-5">{practicePrompts(t.prompt).map((prompt, i) => <li key={i}>{prompt}</li>)}</ol></div>}
             {showMat[step] && (t.material.length ? <div className="prose prose-sm mt-2 max-w-none rounded border p-2">{t.material.map((m, i) => <ReactMarkdown key={i}>{m}</ReactMarkdown>)}</div> : <p className="mt-2 rounded border p-2 text-sm text-muted-foreground">No exam materials or further information for this task.</p>)}
           </section>
           <div className="mt-3 flex flex-wrap justify-between gap-2">

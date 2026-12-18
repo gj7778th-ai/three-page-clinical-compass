@@ -29,6 +29,12 @@ export async function loadStudioIndex(): Promise<StudioIndex> {
     index.formats[id].count += c.count; index.formats[id].cases += c.cases;
     for (const [level, count] of Object.entries(c.levels)) index.formats[id].levels[level] = (index.formats[id].levels[level] ?? 0) + count;
   }
+  // EMQs use the effective original/twin selection, not the sum of overlapping banks.
+  const emqs = await loadFormat("emq", index.formats.emq.chunks);
+  index.formats.emq.count = emqs.length;
+  index.formats.emq.cases = emqs.reduce((n, item) => n + (Array.isArray(item['vignettes']) ? item['vignettes'].length : 0), 0);
+  index.formats.emq.levels = {};
+  for (const item of emqs) index.formats.emq.levels[item.level] = (index.formats.emq.levels[item.level] ?? 0) + 1;
   return index;
 }
 type CollegeIndex = Partial<Record<Format, { count: number; cases: number; chunks: number; levels: Record<string, number> }>>;
@@ -54,6 +60,28 @@ export function dropDuplicateScenarios(items: Item[]): Item[] {
   const seen = new Set<string>();
   return items.filter((item) => { const k = scenarioKey(item); if (!k) return true; if (seen.has(k)) return false; seen.add(k); return true; });
 }
+/** Use a complete same-ID, same-theme EMQ as a whole: its options and keys must travel together.
+ * Original aliases keep existing progress and edit keys. No source object is mutated. */
+export function mergeEmqBanks(original: Item[], generated: Item[]): Item[] {
+  const byId = new Map(generated.filter((item) => typeof item['id'] === 'string').map((item) => [item['id'], item]));
+  const originalIds = new Set(original.map((item) => item['id']));
+  const selected = original.map((item) => {
+    const twin = byId.get(item['id']);
+    const oldCases = item['vignettes'];
+    const cases = twin?.['vignettes'];
+    const options = twin?.['options'];
+    if (!twin || !Array.isArray(oldCases) || oldCases.length >= 8 || !Array.isArray(cases) || cases.length < 8 || cases.length > 12
+      || !Array.isArray(options) || item['theme'] !== twin['theme']
+      || !cases.every((v: unknown) => {
+        if (!v || typeof v !== 'object') return false;
+        const row = v as Record<string, unknown>;
+        return typeof row['stem'] === 'string' && !!row['stem'].trim() && Number.isInteger(row['answer_index'])
+          && Number(row['answer_index']) >= 0 && Number(row['answer_index']) < options.length;
+      })) return { ...item };
+    return { ...twin, id: item['id'], sid: item.sid, originalSource: item, extendedSourceSid: twin.sid };
+  });
+  return [...selected, ...generated.filter((item) => !originalIds.has(item['id']))];
+}
 const cache = new Map<string, Item[]>();
 export async function loadFormat(f: Format, chunks: number): Promise<Item[]> {
   const hit = cache.get(f); if (hit) return hit;
@@ -66,8 +94,9 @@ export async function loadFormat(f: Format, chunks: number): Promise<Item[]> {
   // Original rows that duplicate a generated station keep their wording; the generated copy only supplies marking detail.
   for (const item of original) { const twin = byId.get(item['id']); if (twin) item['generatedSource'] = twin; }
   // Owner 9 Dec 2026: anonymous patients ("a 45-year-old man") get stable names for display; stored items are unchanged.
-  await applyItemEdits(f, [...original, ...generated]);
-  const all = dropDuplicateScenarios([...original, ...generated.filter((item) => !originalIds.has(item['id']))]).map((item) => namePatients(item, String(item['id'] ?? item.sid))); cache.set(f, all); return all;
+  const selected = f === 'emq' ? mergeEmqBanks(original, generated) : [...original, ...generated.filter((item) => !originalIds.has(item['id']))];
+  await applyItemEdits(f, selected);
+  const all = dropDuplicateScenarios(selected).map((item) => namePatients(item, String(item['id'] ?? item.sid))); cache.set(f, all); return all;
 }
 /** Key for owner/editor edits of one exam item (content_overrides kind "exam-item"). */
 export function itemEditKey(f: Format, item: Item): string { return `${f}:${String(item['id'] ?? item.sid)}`; }
