@@ -17,3 +17,4 @@
 - Non-clinical sheet top: AdminOpening.tsx adapts fields to the admin kind (no triage) on AdminSheets and ModifiedPresentation — why: owner 15 Dec 2026.
 - Keep-original sheets: src/lib/keepOriginal.ts lists sheets never rewritten (mirrored in template-rewrite.mjs); new tops render inside SafeTop, which falls back to the original sheet on error — why: owner 15 Dec 2026.
 - Shared top navigation is SiteHeader (mounted in __root above the Outlet, hidden on "/" and in print); the GP Atlas home search form sends ?q= to /book, which owns the search — why: one navigation and one search for every page, owner 15 Dec 2026.
+- Master presentation template: sheets in MASTER_TEMPLATE_SHEETS (src/lib/masterTemplate.ts) with a `redesign` block render via MasterSheet; steps in docs/templates/presentation-master-template.md — why: owner 18 Dec 2026, chest pain is the model, rollout sheet by sheet after clinical audit.
