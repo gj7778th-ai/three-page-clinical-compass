@@ -37,4 +37,25 @@ describe("Exam Studio", () => {
       }
     }
   });
+
+  it("packages 25 CCFP SOO stations and 25 short-answer SAMP cases as draft-only content", () => {
+    const soo = JSON.parse(readFileSync("public/exam-studio/ccfp-soo-001.json", "utf8")) as { items: Record<string, unknown>[] };
+    const samp = JSON.parse(readFileSync("public/exam-studio/ccfp-samp-001.json", "utf8")) as { items: Record<string, unknown>[] };
+    expect(soo.items).toHaveLength(25);
+    expect(samp.items).toHaveLength(25);
+    for (const item of soo.items) {
+      expect(item.exams).toContain("ccfp");
+      expect(item.mode).toBe("discussion");
+      expect(item.candidate_tasks).toBeTruthy();
+      expect(item.review).toBe("AI-drafted, unreviewed");
+    }
+    for (const item of samp.items) {
+      expect(item.exams).toContain("ccfp");
+      expect(item.question_type).toBe("samp");
+      expect(Array.isArray(item.expected_answers)).toBe(true);
+      expect((item.expected_answers as unknown[]).length).toBeGreaterThan(0);
+      expect(item.options).toBeUndefined();
+      expect(item.review).toBe("AI-drafted, unreviewed");
+    }
+  });
 });
