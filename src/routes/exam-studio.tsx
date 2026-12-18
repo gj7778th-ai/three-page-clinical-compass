@@ -171,8 +171,53 @@ function CardBody({ it, fmt }: { it: Item; fmt: Format }) {
   const opts = asList(it["options"]);
   const stem = text(it["scenario"] ?? it["brief"] ?? it["stem"]);
   const [marked, setMarked] = useState(false);
+  const [sampAnswer, setSampAnswer] = useState("");
+  const [sampFollowAnswer, setSampFollowAnswer] = useState("");
+  const [sampRevealed, setSampRevealed] = useState(false);
+  const [sampScore, setSampScore] = useState<number | null>(null);
   useEffect(() => setMarked(readProgress().bookmarks.includes(it.sid)), [it.sid]);
   const head = (<div className="flex flex-wrap items-baseline gap-2"><span className="letter">{it.sid}</span><h2 className="font-display text-lg font-bold">{fmt === "emq" ? text(it["theme"]) : done ? it.title : "Question"}</h2><span className="ml-auto rounded bg-secondary px-2 py-0.5 text-xs">{it.level}</span><button onClick={() => setMarked(toggleBookmark(it.sid))} aria-pressed={marked} aria-label={marked ? "Remove bookmark" : "Bookmark question"} className="text-lg">{marked ? "★" : "☆"}</button></div>);
+  if (fmt === "mcq" && it["question_type"] === "samp") {
+    const expected = asList(it["expected_answers"] ?? it["marking_points"]);
+    const follow = it["follow_up"] as { scenario?: string; task?: string; expected_answers?: string[]; explanation?: string } | undefined;
+    return (
+      <article className="sec blue p-4">{head}
+        <p className="mt-2 whitespace-pre-line text-[1.05rem] leading-relaxed">{stem}</p>
+        <section className="mt-4 rounded-lg border bg-card p-3">
+          <h3 className="font-semibold">Short-answer question</h3>
+          <p className="mt-1 text-sm">{text(it["task"])}</p>
+          <label className="mt-3 block text-sm font-semibold" htmlFor={`samp-${it.sid}`}>Your response</label>
+          <textarea id={`samp-${it.sid}`} value={sampAnswer} onChange={(e) => setSampAnswer(e.target.value)} rows={5} className="mt-1 w-full rounded border bg-background p-2 text-sm" placeholder="Write a concise, prioritised answer in your own words…" />
+        </section>
+        {follow && <section className="mt-3 rounded-lg border bg-card p-3">
+          <h3 className="font-semibold">Further information</h3>
+          {follow.scenario && <p className="mt-1 whitespace-pre-line text-sm">{follow.scenario}</p>}
+          <p className="mt-2 text-sm font-semibold">{follow.task}</p>
+          <textarea value={sampFollowAnswer} onChange={(e) => setSampFollowAnswer(e.target.value)} rows={4} className="mt-1 w-full rounded border bg-background p-2 text-sm" placeholder="Your response to the new information…" />
+        </section>}
+        {!sampRevealed ? <button disabled={!sampAnswer.trim()} onClick={() => setSampRevealed(true)} className="mt-3 rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground disabled:opacity-40">Reveal model answer and marking points</button> : <>
+          <section className="mt-3 rounded-lg border border-sec-green bg-card p-3">
+            <h3 className="font-semibold text-sec-green">Expected answer / marking points</h3>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{expected.map((a, i) => <li key={i}>{a}</li>)}</ul>
+            {text(it["explanation"]) && <p className="mt-2 text-sm">{text(it["explanation"])}</p>}
+          </section>
+          {follow && <section className="mt-3 rounded-lg border bg-card p-3">
+            <h3 className="font-semibold">Further-question marking points</h3>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{asList(follow.expected_answers).map((a, i) => <li key={i}>{a}</li>)}</ul>
+            {follow.explanation && <p className="mt-2 text-sm">{follow.explanation}</p>}
+          </section>}
+          <div className="mt-3 rounded-lg border bg-card p-3">
+            <p className="text-sm font-semibold">Self-assess your response against the marking points</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {[{v:1,label:"Met most points"},{v:0.5,label:"Partly met"},{v:0,label:"Needs work"}].map(o => <button key={o.v} onClick={() => setSampScore(o.v)} aria-pressed={sampScore===o.v} className={`rounded-md border px-3 py-2 text-sm ${sampScore===o.v?"bg-primary text-primary-foreground":"bg-background"}`}>{o.label}</button>)}
+              <button disabled={sampScore===null} onClick={() => recordAttempt(it, fmt, sampScore!)} className="rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground disabled:opacity-40">Save self-assessment</button>
+            </div>
+            {sampScore!==null && <p className="mt-2 text-xs text-muted-foreground">Selected: {Math.round(sampScore*100)}%. You can change this before saving.</p>}
+          </div>
+        </>}
+      </article>
+    );
+  }
   if (fmt === "mcq" || fmt === "kfp") {
     const keyed = fmt === "mcq" ? [Number(it["correct_index"])] : asNums(it["correct_indices"]);
     const multi = fmt === "kfp";
