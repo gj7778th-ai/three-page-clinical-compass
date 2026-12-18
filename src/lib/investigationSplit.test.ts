@@ -17,6 +17,7 @@ describe("shared Steps 5–9 investigation architecture", () => {
     expect(placeOfTest("Pulse oximetry")).toBe("office");
     expect(placeOfTest("Capillary BGL and ketones")).toBe("office");
     expect(placeOfTest("Urine dipstick and bedside pregnancy test")).toBe("office");
+    expect(placeOfTest("Bedside POCUS / FAST scan")).toBe("office");
     expect(placeOfTest("CT pulmonary angiogram")).toBe("further");
     expect(placeOfTest("Formal echocardiogram")).toBe("further");
     expect(placeOfTest("Full blood count and CRP")).toBe("further");
