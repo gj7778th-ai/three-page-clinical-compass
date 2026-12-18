@@ -60,6 +60,17 @@ export async function loadFormat(f: Format, chunks: number): Promise<Item[]> {
   const parts = await Promise.all(Array.from({ length: chunks }, (_, i) =>
     fetch(`/exam-studio/${f}-${String(i + 1).padStart(3, "0")}.json`).then((r) => { if (!r.ok) throw new Error(f); return r.json() as Promise<{ items: Item[] }>; })));
   const original = await loadOriginalFormat(f);
+  const emqCompletion = f === "emq"
+    ? await fetch("/exam-studio/emq-original-completion.json").then((r) => r.ok ? r.json() as Promise<{ sets: Record<string, Record<string, unknown>[]>; reviewNote?: string }> : { sets: {} }).catch(() => ({ sets: {} }))
+    : { sets: {} as Record<string, Record<string, unknown>[]> };
+  if (f === "emq") for (const item of original) {
+    const extra = emqCompletion.sets[String(item['id'])];
+    if (!Array.isArray(extra)) continue;
+    const existing = Array.isArray(item['vignettes']) ? item['vignettes'] as unknown[] : [];
+    item['vignettes'] = [...existing, ...extra].slice(0, 12);
+    item['review'] = "AI-drafted, unreviewed";
+    item['reviewNote'] = emqCompletion.reviewNote ?? "Supplemental vignettes require independent clinical review.";
+  }
   const originalIds = new Set(original.map((item) => item['id']));
   const ccfpPath = f === "mcq" ? "/exam-studio/ccfp-samp-001.json" : f === "cce" ? "/exam-studio/ccfp-soo-001.json" : null;
   const ccfpPart = ccfpPath ? await fetch(ccfpPath).then((r) => r.ok ? r.json() as Promise<{ items: Item[] }> : { items: [] }).catch(() => ({ items: [] as Item[] })) : { items: [] as Item[] };
@@ -75,7 +86,7 @@ export async function loadFormat(f: Format, chunks: number): Promise<Item[]> {
       const generatedVignettes = twin['vignettes'] as Record<string, unknown>[];
       const stemKey = (v: Record<string, unknown>) => squash(v['stem'] ?? v['scenario'] ?? v['case']);
       const seen = new Set(originalVignettes.map(stemKey).filter(Boolean));
-      const missing = generatedVignettes.filter((v) => { const key = stemKey(v); if (!key || seen.has(key)) return false; seen.add(key); return true; });
+      const missing = generatedVignettes.filter((v) => { const key = stemKey(v); if (!key || seen.has(key) || originalVignettes.length + seen.size - originalVignettes.length >= 12) return false; seen.add(key); return true; });
       if (missing.length) {
         // Keep every original vignette and its answer index unchanged; append only genuinely missing keyed cases.
         item['originalVignettes'] = originalVignettes;
