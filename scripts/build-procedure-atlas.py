@@ -74,7 +74,7 @@ bodies = {os.path.basename(p)[:-5]: json.load(open(p)) for p in glob.glob(f"{S}/
 # Remove only atlas output; drafts/hidden-sheets/procedures holds the earlier PR sheets and must survive.
 for _f in glob.glob(f"{O}/*.json"): os.remove(_f)
 shutil.rmtree(f"{O}/diagrams", ignore_errors=True); os.makedirs(f"{O}/diagrams")
-for b in ["b6", "b8", "b9", "b10", "b11", "b12", "b13", "b14", "b15", "b16"]:
+for b in ["b6", "b8", "b9", "b10", "b11", "b12", "b13", "b14", "b15", "b16", "b17"]:
     d = f"{S}/batches/{b}"
     adds = json.load(open(glob.glob(f"{d}/catalog_additions_*.json")[0]))
     known = {c["slug"] for c in cat}
@@ -88,7 +88,7 @@ for f, slug in sorted(json.load(open(f"{S}/posters.json")).items()):
     POSTERS.setdefault(slug, []).append({"url": json.load(open(f"src/assets/procedure-atlas/{f}.asset.json"))["url"], "unverified": True, **({"caption": CAPS[f]} if f in CAPS else {})})
 EXTRA_SAFETY = json.load(open(f"{S}/pitfalls-tips.json")) if os.path.exists(f"{S}/pitfalls-tips.json") else {}
 SUMMARY_PATCH = {}
-for path in sorted(glob.glob(f"{S}/batches/b16/batch16*-index-patch.json")):
+for path in sorted(glob.glob(f"{S}/batches/*/batch*-index-patch.json")):
     for patch in json.load(open(path)): SUMMARY_PATCH[patch["slug"]] = patch["summary"]
 index = []
 for c in cat:
@@ -109,8 +109,19 @@ for c in cat:
               open(f"{O}/{c['slug']}.json", "w"), ensure_ascii=False)
     index.append({"slug": c["slug"], "code": c["code"], "num": c["num"], "title": c["title"], "section": c["section"],
                   "summary": summary, "stub": words < 120})
+# Keep legacy duplicate URLs but exclude aliases from the main clinical catalogue.
+aliases_path = f"{S}/aliases.json"
+if os.path.exists(aliases_path):
+    aliases = json.load(open(aliases_path))
+    entries = {e["slug"]: e for e in index}
+    for slug, target_slug in aliases.items():
+        e, target = entries[slug], entries[target_slug]
+        assert slug != target_slug and not target["stub"] and target_slug not in aliases
+        e.update({"stub": False, "aliasOf": target_slug, "summary": f'Consolidated into {target["code"]}: {target["title"]}.'})
+        alias_body = {"slug": slug, "code": e["code"], "title": e["title"], "section": e["section"], "aliasOf": target_slug, "sections": [{"heading":"Consolidated procedure","md":f'This duplicate record has been consolidated into [{target["title"]}](/procedures/{target_slug}). The original identifier remains available.'}], "checklist":[], "plates":[]}
+        json.dump(alias_body, open(f"{O}/{slug}.json", "w"), ensure_ascii=False)
 json.dump(index, open(f"{O}/index.json", "w"), ensure_ascii=False)
-print(len(index), "sheets;", sum(not i["stub"] for i in index), "full;", len(os.listdir(f"{O}/diagrams")), "diagrams")
+print(len(index), "sheets;", sum(not i["stub"] and not i.get("aliasOf") for i in index), "full;", sum(bool(i.get("aliasOf")) for i in index), "aliases;", len(os.listdir(f"{O}/diagrams")), "diagrams")
 
 # Preserve original numbered drafts as a private review library.
 import runpy

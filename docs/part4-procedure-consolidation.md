@@ -13,3 +13,7 @@ Every new or revised clinical sheet must include distinct **Common pitfalls** (a
 ## Batch 16
 
 39 existing outline records developed (8 reconstructive/injection, 31 aesthetic). Includes 39 original conceptual visual aids, 29 labelled concept panels and 10 simplified schematics. No clinical photographs are claimed. The 61 source chapter imports are separate source-review records and overlap with main sheets. They are not 61 new unique procedures. Independent clinical review, full app build testing and private bundle upload remain outstanding.
+
+## Batch 17 — remaining outlines resolved
+
+Ten outstanding distinct aesthetic procedure outlines developed; FPM 096 foreign-body removal rewritten to replace extraction artefacts. Eleven original schematic visual aids. Sixteen duplicate outline records are now aliases to existing fuller sheets, rather than new clinical chapters. All 369 existing record identifiers retained: 353 substantive records and 16 aliases, no unresolved outline flags. This is not a count of clinically verified or semantically unique procedures. All recovered compendium and Aussie source drafts remain private pending reconciliation. Live bundle refresh and clinical/illustration review remain outstanding.

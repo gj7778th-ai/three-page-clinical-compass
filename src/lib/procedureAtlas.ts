@@ -1,6 +1,7 @@
 /** Part 4 procedure atlas: content built by scripts/build-procedure-atlas.py into public/procedure-atlas. */
-export type AtlasEntry = { slug: string; code: string; num: number; title: string; section: string; summary: string; stub: boolean };
+export type AtlasEntry = { slug: string; code: string; num: number; title: string; section: string; summary: string; stub: boolean; aliasOf?: string };
 export type AtlasSheet = {
+  aliasOf?: string;
   slug: string; code: string; title: string; section: string; source?: string | null; difficulty?: string | null;
   sections: { heading: string; md: string }[]; checklist: string[]; plates: { url: string; unverified?: boolean; caption?: string }[];
 };
@@ -81,6 +82,7 @@ const sim = (a: string, b: string) => { const A = new Set(a.split(" ")), B = new
 /** Same-topic pairs whose titles are worded too differently to match: the older FPM sheet is hidden behind the DET one. */
 const SAME_AS: Record<string, string> = { "FPM 078": "DET 021", "FPM 079": "DET 017", "FPM 080": "DET 015", "FPM 081": "DET 016", "FPM 084": "DET 020", "FPM 085": "DET 020", "FPM 086": "DET 019", "FPM 087": "DET 023", "FPM 037": "DET 001", "FPM 034": "Procedure 022" };
 export function dedupeAtlas(list: AtlasEntry[]): AtlasEntry[] {
+  list = list.filter((e) => !e.aliasOf);
   const codes = new Set(list.map((e) => e.code));
   list = list.filter((e) => !(SAME_AS[e.code] && codes.has(SAME_AS[e.code]!)));
   const groups: { key: string; cat: string; best: AtlasEntry }[] = [];

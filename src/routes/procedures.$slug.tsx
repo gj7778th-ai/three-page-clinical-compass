@@ -1,6 +1,6 @@
 import { AussieSourceLibrary } from "@/components/AussieSourceLibrary";
 import { BackToChapter } from "@/components/BackToChapter";
-import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect, type ErrorComponentProps } from "@tanstack/react-router";
 import { useShowProcedures } from "@/lib/devPreview";
 import { ComingSoon } from "@/components/ComingSoon";
 import { useEffect, useRef, useState } from "react";
@@ -15,7 +15,9 @@ import { ATLAS_SECTIONS, atlasSlugOk, type AtlasSheet } from "@/lib/procedureAtl
 export const Route = createFileRoute("/procedures/$slug")({
   loader: async ({ params }) => {
     if (!atlasSlugOk(params.slug)) throw notFound();
-    return (await hiddenSheet<AtlasSheet>("procedure-atlas", params.slug)) ?? null;
+    const sheet = await hiddenSheet<AtlasSheet>("procedure-atlas", params.slug);
+    if (sheet?.aliasOf && atlasSlugOk(sheet.aliasOf) && sheet.aliasOf !== params.slug) throw redirect({ to: "/procedures/$slug", params: { slug: sheet.aliasOf }, replace: true });
+    return sheet ?? null;
   },
   ssr: false, // released only to the owner and editors until Part 4 is public
   head: ({ loaderData }) => {
