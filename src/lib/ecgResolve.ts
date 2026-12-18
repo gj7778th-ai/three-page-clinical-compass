@@ -19,10 +19,23 @@ const RULES: [RegExp, string][] = [
 export function resolveEcgKey(x: unknown, known: Record<string, unknown>): string | null {
   const text = typeof x === "string" ? x : x && typeof x === "object" ? Object.values(x as Record<string, unknown>).filter((v) => typeof v === "string").join(" ") : "";
   if (!text) return null;
-  const k = text.trim().toLowerCase();
-  if (known[k]) return k;
-  for (const [re, key] of RULES) if (re.test(text) && known[key]) return key;
-  return null;
+  const has = (key: string) => Object.hasOwn(known, key);
+  const match = (value: string) => {
+    const k = value.trim().toLowerCase();
+    if (has(k)) return k;
+    return RULES.find(([re, key]) => has(key) && re.test(value))?.[1] ?? null;
+  };
+  // A labelled description can mention reciprocal or alternative patterns later on.
+  // Prefer its heading rather than silently choosing a secondary finding.
+  const colon = text.indexOf(":");
+  if (colon > 0) {
+    const heading = text.slice(0, colon).trim();
+    // The chest-pain source explicitly describes anterior ST depression for posterior MI.
+    // Retain that generic waveform illustration; it cannot establish an infarct territory.
+    if (/^posterior\s+(?:stemi|mi)\b/i.test(heading) && /\bst[- ]?depression\b/i.test(text) && has("stdep")) return "stdep";
+    return match(heading) ?? match(text);
+  }
+  return match(text);
 }
 /** Distinct keys in order, normal first. */
 export function ecgKeys(list: unknown[] | undefined, known: Record<string, unknown>): string[] {
