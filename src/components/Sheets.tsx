@@ -240,6 +240,7 @@ export function SheetExam({ p }: { p: Presentation }) {
           ))}
         </div>
       </Sec> : null}
+      </div>
     </FitSheet>
   );
 }
