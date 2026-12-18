@@ -201,7 +201,7 @@ export function PresentationEcg({ p }: { p: Presentation }) {
 }
 
 /** Preserve supplied risk content; notices are not new scores or discharge rules. */
-export function RiskAssessment({ p, assessments }: { p: Presentation; assessments: readonly InvestigationRow[] }) {
+export function RiskAssessment({ p, assessments, master = false }: { p: Presentation; assessments: readonly InvestigationRow[]; master?: boolean }) {
   const tool = p.riskTool;
   const hasTool = !!tool?.rows?.length || !!tool?.actions?.length;
   return <>
@@ -214,12 +214,18 @@ export function RiskAssessment({ p, assessments }: { p: Presentation; assessment
       {/\bHEART\b|\bTIMI\b|\bGRACE\b|\bEDACS\b/i.test(tool.name ?? "") && <p className="cp-clinical-caution">A cardiac score is not a stand-alone GP discharge rule. Use the intended hospital assessment pathway with required ECG and troponin results, not instead of urgent transfer for suspected acute coronary syndrome.</p>}
     </>}
     <InvestigationRows p={p} rows={assessments} />
+    {master && !hasTool && <div className="cp-risk-card" aria-label="Presentation-specific action prompts">
+      <p className="cp-prompt">Action prompts from this sheet, not a validated risk score or discharge rule.</p>
+      <div data-risk="red"><h4>Red · Emergency / transfer criteria</h4>{p.triage?.call000?.length ? <Ticks items={p.triage.call000} /> : <p>No criteria supplied.</p>}</div>
+      <div data-risk="amber"><h4>Amber · Conditions to actively exclude</h4>{p.notToBeMissed?.length ? <ul className="cp-list">{p.notToBeMissed.map((x, i) => <li key={i}><b>{x.condition}:</b> {x.why} — {x.ruleOut}</li>)}</ul> : <p>No conditions supplied.</p>}</div>
+      <div data-risk="green"><h4>Green · Safety-net after disposition</h4>{p.safetyNet?.length ? <Ticks items={p.safetyNet} /> : <p>No safety-net advice supplied.</p>}</div>
+    </div>}
     {!hasTool && !assessments.length && <p className="cp-prompt">No structured risk tool supplied in this sheet. Use the presentation-specific emergency assessment and decision pathway; no score is implied.</p>}
   </>;
 }
 
 /** Page 3: examination, positive signs, tests and their interpretation, risk score, pathway to working diagnosis. */
-export function SheetExam({ p }: { p: Presentation }) {
+export function SheetExam({ p, master = false }: { p: Presentation; master?: boolean }) {
   const f = p.positiveFindings;
   const { office, further, assessments } = splitInvestigations(p.investigations);
   const linkOv = useAllOverrides("plate-link");
@@ -228,16 +234,16 @@ export function SheetExam({ p }: { p: Presentation }) {
   const signPics = [...picturesFor(p.number ?? p.id), ...autoPicturesFor(p.number ?? p.id, removedLinks, "examination"), ...findSignImagesFor((f?.exam ?? []).map((x) => `${x.sign} ${x.suggests}`))];
   return (
     <FitSheet>
-      <Header p={p} page={2} sub="Examination → office tests → risk assessment → further tests → positive results → working diagnosis" />
+      {!master && <Header p={p} page={2} sub="Examination → office tests → risk assessment → further tests → positive results → working diagnosis" />}
       <div className="sheet-exam-flow">
           <Sec n="3" title="Focused Examination – step → positive finding" color="teal">
-            <table className="grid-t"><tbody>
+            <table className="grid-t">{master && <thead><tr><th>Area</th><th>What to examine</th><th>Positive finding → significance</th></tr></thead>}<tbody>
               {(() => { const ms = examinationFindings(p.examination ?? [], f?.exam); return p.examination?.map((e, i) => { const m = ms[i];
                 return <tr key={i}><td className="lbl">{e.area}</td><td>{e.detail}</td><td className="text-foreground">{m ? <>Positive: {m.sign} → <b>{m.suggests}</b></> : null}</td></tr>; }); })()}
             </tbody></table>
           </Sec>
-          {f?.exam?.length ? <Sec n="4" title="Positive Exam Signs – accuracy" color="teal">
-            <table className="grid-t"><thead><tr><th>Positive finding</th><th>Inference</th><th>Sn/Sp/LR</th></tr></thead><tbody>{f.exam.map((x, i) => <tr key={i}><td className="lbl">{x.sign}</td><td>{x.suggests}</td><td className="text-[0.72em]"><DiagnosticAccuracy claim={x} /></td></tr>)}</tbody></table>
+          {f?.exam?.length || master ? <Sec n="4" title="Positive Exam Signs – accuracy" color="teal">
+            <table className="grid-t"><thead><tr><th>Positive finding</th><th>Inference</th><th>Sn/Sp/LR</th></tr></thead><tbody>{f?.exam?.map((x, i) => <tr key={i}><td className="lbl">{x.sign}</td><td>{x.suggests}</td><td className="text-[0.72em]"><DiagnosticAccuracy claim={x} /></td></tr>)}</tbody></table>
           </Sec> : null}
           {signPics.length > 0 && (
             <Sec title="Physical Signs – What You Are Looking For" color="teal">
@@ -252,7 +258,7 @@ export function SheetExam({ p }: { p: Presentation }) {
             {!office.length && <p>No immediate office test specified in this sheet.</p>}
             <PresentationEcg p={p} />
           </Sec>
-          <Sec n="6" title={STEP6_TITLE} color="purple"><RiskAssessment p={p} assessments={assessments} /></Sec>
+          <Sec n="6" title={STEP6_TITLE} color="purple"><RiskAssessment p={p} assessments={assessments} master={master} /></Sec>
           <Sec n="7" title={STEP7_TITLE} color="green">
             <p className="cp-clinical-caution">{FURTHER_SETTING_NOTE}</p>
             <InvestigationRows p={p} rows={further} />
@@ -265,17 +271,17 @@ export function SheetExam({ p }: { p: Presentation }) {
             </Sec>
           )}
           <Sec n="8" title={STEP8_TITLE} color="purple">
-            <table className="grid-t"><tbody>{f?.bloods?.map((x, i) => <tr key={i}><td className="lbl">{x.test}</td><td><b>{x.result}</b> – {x.suggests}</td></tr>)}</tbody></table>
+            <table className="grid-t">{master && <thead><tr><th>Test</th><th>Positive result → significance</th></tr></thead>}<tbody>{f?.bloods?.map((x, i) => <tr key={i}><td className="lbl">{x.test}</td><td><b>{x.result}</b> – {x.suggests}</td></tr>)}</tbody></table>
             {!f?.bloods?.length && <p>No positive pathology results supplied in this sheet.</p>}
           </Sec>
           <Sec n="9" title={STEP9_TITLE} color="blue">
-            <table className="grid-t"><tbody>{f?.imaging?.map((x, i) => <tr key={i}><td className="lbl">{x.modality}</td><td><b>{x.finding}</b> – {x.suggests}</td><td className="text-[0.72em]"><DiagnosticAccuracy claim={x} /></td></tr>)}</tbody></table>
+            <table className="grid-t">{master && <thead><tr><th>Imaging</th><th>Positive finding → significance</th><th>Accuracy</th></tr></thead>}<tbody>{f?.imaging?.map((x, i) => <tr key={i}><td className="lbl">{x.modality}</td><td><b>{x.finding}</b> – {x.suggests}</td><td className="text-[0.72em]"><DiagnosticAccuracy claim={x} /></td></tr>)}</tbody></table>
             {!f?.imaging?.length && <p>No positive imaging findings supplied in this sheet.</p>}
           </Sec>
       </div>
-      {p.pathway?.length ? <Sec n="10" title="Lead-Up to Working Diagnosis – Decision Pathway" color="blue">
+      {p.pathway?.length || master ? <Sec n="10" title="Lead-Up to Working Diagnosis – Decision Pathway" color="blue">
         <div className="flex flex-wrap items-stretch gap-[1mm]">
-          {p.pathway.map((s, i) => (
+          {p.pathway?.map((s, i) => (
             <div key={i} className="flex min-w-[28mm] flex-1 items-center gap-[1mm]">
               <div className="min-w-0 flex-1 break-words rounded-[2mm] border-2 border-sec-orange bg-accent p-[1mm] text-center font-semibold leading-tight">{s}</div>
               {i < p.pathway.length - 1 && <span className="font-bold text-sec-red">➜</span>}
@@ -288,17 +294,17 @@ export function SheetExam({ p }: { p: Presentation }) {
 }
 
 /** Page 4: differentials, then treatment for each, procedures and home care. */
-export function SheetTwo({ p }: { p: Presentation }) {
+export function SheetTwo({ p, master = false }: { p: Presentation; master?: boolean }) {
   const d = p.differentials ?? { common: [], lessCommon: [], rare: [] };
   const drugNames = (p.drugs ?? []).flatMap((x) => [x.drug?.split(/[ (,]/)[0] ?? ""]);
   return (
     <FitSheet>
-      <Header p={p} page={3} sub="Differential diagnosis → treatment of each condition → procedures → home care" />
+      {!master && <Header p={p} page={3} sub="Differential diagnosis → treatment of each condition → procedures → home care" />}
           {!isNonClinical(p.number, p.presentation) && (() => { const f = familyPattern(p.presentation); return f ? <Sec title={`Pattern → Likely Cause → Action (${f.name})`} color="purple">
             <ul className="ticks">{f.branches.map((b, i) => <li key={i}><span>{b}</span></li>)}</ul>
             <p><b className="text-sec-red">Disposition:</b> {f.mgmt}</p>
           </Sec> : null; })()}
-      {p.template?.ddxRows?.length || ((p as any).template?.template !== "B" && !isNonClinical(p.number, p.presentation) && (d.common?.length || d.lessCommon?.length || d.rare?.length || p.notToBeMissed?.length || p.variantDdx?.length || p.masquerades?.length)) ? <Sec n="11" title="Differential diagnosis — what it can be, recognition, investigation and management" color="blue"><Step11Matrix rows={(p as any).template?.ddxRows?.length ? (p as any).template.ddxRows : buildRows(p as any, (l) => splitDdx(l))} masquerades={p.masquerades} variants={p.variantDdx} /></Sec> : <Sec n="11" title="Differential Diagnosis (with Likelihood)" color="blue">
+      {p.template?.ddxRows?.length || ((p as any).template?.template !== "B" && !isNonClinical(p.number, p.presentation) && (d.common?.length || d.lessCommon?.length || d.rare?.length || p.notToBeMissed?.length || p.variantDdx?.length || p.masquerades?.length)) ? <Sec n="11" title="Differential diagnosis — recognition, investigation and management" color="blue"><Step11Matrix rows={(p as any).template?.ddxRows?.length ? (p as any).template.ddxRows : buildRows(p as any, (l) => splitDdx(l))} masquerades={p.masquerades} variants={p.variantDdx} emphasis={master} /></Sec> : <Sec n="11" title="Differential Diagnosis (with Likelihood)" color="blue">
         <div className="grid gap-[1.5mm]">
           {(() => { const c = splitDdx(d.common), l = splitDdx(d.lessCommon), r = splitDdx(d.rare); const nm = [...c.mustNotMiss, ...l.mustNotMiss, ...r.mustNotMiss]; return [["Common / Likely", c.other, "bg-sec-green"], ["Less Common", l.other, "bg-sec-orange"], ["Rare / Very Rare", r.other, "bg-sec-purple"], ["Must Not Miss", nm, "bg-sec-red"]].filter(([, list]) => (list as string[]).length); })().map(([t, list, bg]) => (
             <div key={t as string} className="grid min-w-0 grid-cols-[minmax(0,1fr)] overflow-hidden rounded-[2mm] border sm:grid-cols-[28mm_minmax(0,1fr)]">
@@ -324,25 +330,26 @@ export function SheetTwo({ p }: { p: Presentation }) {
         <table className="grid-t">
           <thead><tr><th className="w-[14%]">Condition</th><th className="w-[30%]">Key Medicines & Adult Dose (Australia)</th><th>Common Side Effects</th><th>Contraindications / Cautions</th><th>Monitoring / Follow-Up</th><th className="w-[11%]">Evidence</th></tr></thead>
           <tbody>{p.conditionMgmt?.map((c, i) => (
-            <tr key={i}><td className="lbl">{c.condition}</td><td>{p.number === 26 ? <Points text={c.medicines} /> : <GreenDrugs text={c.medicines} names={drugNames} />}{findAllDrugs(c.condition) ? <div><b>All drug options:</b> <GreenDrugs text={findAllDrugs(c.condition) ?? ""} names={drugNames} /></div> : null}</td><td>{p.number === 26 ? <Points text={c.sideEffects} /> : c.sideEffects}</td><td>{p.number === 26 ? <Points text={c.contraindications} /> : c.contraindications}</td><td>{p.number === 26 ? <Points text={c.monitoring} /> : c.monitoring}</td><td className="text-[0.8em]">{c.evidence ?? evidenceFor(c.condition + " " + c.medicines)}</td></tr>
+            <tr key={i}><td className="lbl">{c.condition}</td><td>{p.number === 26 ? <Points text={c.medicines} /> : <GreenDrugs text={c.medicines} names={drugNames} />}{!master && findAllDrugs(c.condition) ? <div><b>All drug options:</b> <GreenDrugs text={findAllDrugs(c.condition) ?? ""} names={drugNames} /></div> : null}</td><td>{p.number === 26 ? <Points text={c.sideEffects} /> : c.sideEffects}</td><td>{p.number === 26 ? <Points text={c.contraindications} /> : c.contraindications}</td><td>{p.number === 26 ? <Points text={c.monitoring} /> : c.monitoring}</td><td className="text-[0.8em]">{c.evidence ?? evidenceFor(c.condition + " " + c.medicines)}</td></tr>
           ))}
-          {ddxRows(p).map((r, i) => (
+          {!master && ddxRows(p).map((r, i) => (
             <tr key={"d" + i}><td className="lbl">{r.ddx}</td><td colSpan={4}>{r.drugs.length ? <><b>Medicines:</b> <GreenDrugs text={r.drugs.map((x) => `${x.drug} ${x.dose}`).join("; ")} /> – see page 4. {findAllDrugs(r.ddx) ? <><b>All drug options:</b> <GreenDrugs text={findAllDrugs(r.ddx)} /> </> : null}</> : null}{r.proc.length ? <><b>Procedure:</b> {r.proc.map((x) => `${x.procedure} (${x.indication})`).join("; ")}. </> : null}{!r.drugs.length && !r.proc.length ? (() => { const t = findStandardTx(r.ddx); return t ? <><b>Standard:</b> <GreenDrugs text={t.tx} />. {t.proc ? <><b>Procedure:</b> {t.proc}. </> : null}{t.home ? <><b>Home:</b> {t.home}. </> : null}{t.refer ? <><b>Refer:</b> {t.refer}. </> : null}{t.all ? <><b>All drug options:</b> <GreenDrugs text={t.all} /></> : null}</> : <><b>Refer:</b> GP specialist referral for confirmation and specialist-led therapy (urgency per severity).</>; })() : null}</td><td className="text-[0.8em]">{evidenceFor(r.ddx + " " + r.drugs.map((x) => x.drug).join(" "))}</td></tr>
           ))}</tbody>
         </table>
+        {master && !p.conditionMgmt?.length && <p className="cp-prompt">No treatment rows supplied in this sheet.</p>}
       </Sec>
       {(() => {
-        const sa = specialActionsFor(p.title ?? "").slice(0, 4);
+        const sa = master ? [] : specialActionsFor(p.title ?? "").slice(0, 4);
         const cols = [
           p.procedures?.length ? ["Procedures", <table className="grid-t"><tbody>{p.procedures.map((x, i) => <tr key={i}><td className="lbl">{x.procedure}</td><td><GreenDrugs text={x.indication} /></td></tr>)}</tbody></table>] : null,
           p.homeRemedies?.length ? ["Home Remedies / Self-Care", <Ticks items={p.homeRemedies} drugs />] : null,
           p.homeCare?.length ? ["Home Care & Monitoring", <Ticks items={p.homeCare} />] : null,
           sa.length ? ["Special Actions", <div>{sa.map((x) => <div key={x.key}><b>{x.key}:</b> {x.items.join("; ")}.</div>)}</div>] : null,
         ].filter(Boolean) as [string, ReactNode][];
-        return cols.length ? (
+        return cols.length || master ? (
           <Sec n="13" title="Treatment Extras – Procedures, Home Remedies, Home Care & Special Actions" color="purple">
-            <div className="grid gap-[2mm]" style={{ gridTemplateColumns: `repeat(${cols.length}, minmax(0,1fr))` }}>
-              {cols.map(([t, c]) => <div key={t}><div className="font-bold">{t}</div>{c}</div>)}
+            <div className={master ? "cp-source-extras" : "grid gap-[2mm]"} style={master || !cols.length ? undefined : { gridTemplateColumns: `repeat(${cols.length}, minmax(0,1fr))` }}>
+              {cols.map(([t, c]) => <div key={t}><div className="font-bold">{t}</div>{c}</div>)}{!cols.length && <p className="cp-prompt">No procedures or home-care content supplied.</p>}
             </div>
           </Sec>
         ) : null;
@@ -352,10 +359,10 @@ export function SheetTwo({ p }: { p: Presentation }) {
 }
 
 /** Page 5: medicines reference. */
-export function SheetThree({ p }: { p: Presentation }) {
+export function SheetThree({ p, master = false }: { p: Presentation; master?: boolean }) {
   return (
     <FitSheet>
-      <Header p={p} page={4} sub="All medicines together – doses, side effects, interactions, monitoring, PBS · special populations" />
+      {!master && <Header p={p} page={4} sub="All medicines together – doses, side effects, interactions, monitoring, PBS · special populations" />}
       {(() => { const names = [...new Set((p.drugs ?? []).map((x) => x.drug))]; return names.length ? <p><b className="text-navy">All drugs on this sheet:</b> {names.join(" · ")}</p> : null; })()}
       <Sec n="14" title="Drug Reference – Doses, Side Effects, Contraindications, Interactions & Monitoring" color="purple">
         <table className="grid-t text-[0.88em] leading-[1.15]">
@@ -377,11 +384,11 @@ export function SheetThree({ p }: { p: Presentation }) {
 }
 
 /** Page 6: prevention, education, follow-up, referral, safety-net, GP domains and closure. */
-export function SheetFour({ p }: { p: Presentation }) {
+export function SheetFour({ p, master = false }: { p: Presentation; master?: boolean }) {
   return (
     <FitSheet>
-      <Header p={p} page={5} sub="Prevention → patient education → follow-up & referral → safety-netting → GP domains & closing the consultation" />
-      <div className="grid grid-cols-4 gap-[2mm]">
+      {!master && <Header p={p} page={5} sub="Prevention → patient education → follow-up & referral → safety-netting → GP domains & closing the consultation" />}
+      <div className={master ? "cp-source-closing" : "grid grid-cols-4 gap-[2mm]"}>
         <Sec n="15" title="Prevention & Risk Factors" color="green"><Ticks items={p.chronicPrevention} /></Sec>
         <Sec n="16" title="Patient Education" color="blue"><Ticks items={p.patientEducation} /></Sec>
         <Sec n="17" title="Follow-Up & Referral" color="orange">
@@ -389,10 +396,11 @@ export function SheetFour({ p }: { p: Presentation }) {
           <table className="grid-t mt-[1mm]"><tbody>{p.referral?.map((r, i) => <tr key={i}><td className="lbl">{r.specialist}</td><td>{r.when}</td></tr>)}</tbody></table>
         </Sec>
         <Sec n="18" title="Safety-Netting" color="red"><Ticks items={p.safetyNet} check /></Sec>
-        <TemplateDetails t={(p as any).template} />
+        {!master && <TemplateDetails t={(p as any).template} />}
       </div>
-      <ConsultDomains p={p} />
-      <Sec title="Key Take-Home Points" color="green"><Ticks items={p.takeHome} /></Sec>
+      {!master && <ConsultDomains p={p} />}
+      <Sec n={master ? "19" : undefined} title="Key Take-Home Points" color="green"><Ticks items={p.takeHome} /></Sec>
+      {master && <><TemplateDetails t={p.template} />{p.completionChecklist?.length ? <Sec title="Completion checklist" color="green"><Ticks items={p.completionChecklist} check /></Sec> : null}<ConsultDomains p={p} /></>}
       <p className="text-[7.5pt] text-muted-foreground"><b>References:</b> {p.references?.join(" · ")}</p>
     </FitSheet>
   );

@@ -7,7 +7,8 @@ import { CLINICAL_ICONS, historyIcon, systemIcons, investigationIcon } from "@/l
 import type { Presentation } from "@/lib/presentations";
 import { presentationChapters } from "@/lib/chapters";
 import { complaintOf, otherWordings, patientWords } from "@/lib/sheetHeader";
-import { Sec, FitSheet } from "./Sheets";
+import { Sec, FitSheet, SheetExam, SheetTwo, SheetThree, SheetFour } from "./Sheets";
+import { HistoryFull } from "./HistoryFull";
 import { SheetBanner } from "./SheetBanner";
 import { HX, ICE } from "@/lib/historyTemplate";
 import { DiagnosticAccuracy } from "./DiagnosticAccuracy";
@@ -28,7 +29,7 @@ import { InvestigationRows, RiskAssessment } from "./Sheets";
 
 /**
  * Master presentation template (owner, 18 Dec 2026). Chest pain is the model sheet.
- * Any clinical sheet listed in MASTER_TEMPLATE_SHEETS that carries a `redesign` block renders here; see docs/templates/presentation-master-template.md.
+ * Clinical sheets without a bespoke redesign use the same chrome and the source-preserving clinical sections.
  */
 type Link5 = { q: string; answers: { answer: string; pointsTo: string; why: string }[] };
 type Sheet = Presentation & { redesign?: Redesign; chestPainHistory?: ChestHistoryItem[]; shortTitle?: string };
@@ -221,14 +222,29 @@ function Closing({ p }: { p: Sheet }) {
 
 export function MasterSheet({ p }: { p: Presentation }) {
   const sheet = p as Sheet;
-  const r = sheet.redesign;
+  // The reviewed P1 block is bespoke; never copy it to another presentation.
+  const r = sheet.number === 26 ? sheet.redesign : undefined;
   const root = useRef<HTMLDivElement>(null);
   const hydrated = useHydrated();
   const [active, setActive] = useState("overview");
   useEffect(() => {
     const el = root.current;
-    if (!el || !r) return;
-    const terms = { conditions: termsFromNames([...(sheet.template?.ddxRows ?? []).map((x) => x.condition), ...(sheet.notToBeMissed ?? []).map((x) => x.condition), ...(sheet.masquerades ?? []).map((x) => x.masquerade)]), drugs: [...(sheet.drugs ?? []).map((x) => genericName(x.drug)), ...r.treatment.flatMap((t) => t.rows.flatMap((x) => x.drug.split(/\s+or\s+/))), ...(r.drugRef ?? []).flatMap((x) => x.drug.split(/,\s*|\s*\/\s*/))].map((x) => x.replace(/\s*\d.*$/, "").toLowerCase()) };
+    if (!el) return;
+    const names = (xs: unknown[]) => xs.filter((x): x is string => typeof x === "string" && !!x.trim());
+    const terms = {
+      conditions: termsFromNames(names([
+        ...(sheet.template?.ddxRows ?? []).map(x => x.condition),
+        ...(sheet.notToBeMissed ?? []).map(x => x.condition),
+        ...(sheet.masquerades ?? []).map(x => x.masquerade),
+        ...(sheet.differentials?.common ?? []), ...(sheet.differentials?.lessCommon ?? []), ...(sheet.differentials?.rare ?? []),
+        ...(sheet.conditionMgmt ?? []).map(x => x.condition),
+      ])),
+      drugs: names([...(sheet.drugs ?? []).map(x => x.drug),
+        ...(r?.treatment ?? []).flatMap(t => t.rows.flatMap(x => x.drug.split(/\s+or\s+/))),
+        ...(r?.drugRef ?? []).flatMap(x => x.drug.split(/,\s*|\s*\/\s*/))]).map(x => genericName(x).replace(/\s*\d.*$/, "").toLowerCase()),
+      signs: names((sheet.positiveFindings?.exam ?? []).map(x => x.sign)),
+      symptoms: names([sheet.shortTitle, complaintOf(sheet.presentation ?? "")]).filter(x => x.length < 70),
+    };
     // Presentation-only labels; clinical text never decides its own destination.
     const prepare = () => {
       for (const table of el.querySelectorAll<HTMLTableElement>("table:not([data-v2])")) {
@@ -250,7 +266,6 @@ export function MasterSheet({ p }: { p: Presentation }) {
     observed.forEach((x) => observer.observe(x));
     return () => { observer.disconnect(); mutation.disconnect(); };
   }, [p]); // eslint-disable-line react-hooks/exhaustive-deps
-  if (!r) return null;
   const jump = (key: string) => {
     const node = root.current?.querySelector<HTMLElement>(`[data-step="${key}"], [data-cp-anchor="${key}"]`);
     const toggle = node?.querySelector<HTMLButtonElement>("[data-step-toggle]");
@@ -267,30 +282,32 @@ export function MasterSheet({ p }: { p: Presentation }) {
     </SheetBanner>
     <nav className="cp-navigation no-print" aria-label="Sheet sections">{NAV.map(([name, key]) => <button key={key} onClick={() => jump(key)} aria-current={active === key ? "location" : undefined}>{name}</button>)}</nav>
     <FitSheet>
-      <Sec title="Key objectives" color="blue" className="cp-objectives-card"><ul className="cp-list cp-two">{p.objectives.map((o) => <li key={o}>{o}</li>)}</ul></Sec>
+      <Sec title="Key objectives" color="blue" className="cp-objectives-card"><ul className="cp-list cp-two">{p.objectives?.map((o) => <li key={o}>{o}</li>)}</ul>{!p.objectives?.length && <p className="cp-prompt">No objectives supplied.</p>}</Sec>
       <div className="cp-triage">
         <Sec n="1A" title="Initial assessment – well or unwell?" color="green" className="cp-1a">
           <ul className="cp-urgency">
             <li data-urgency="well"><CLINICAL_ICONS.well aria-hidden="true" /><span><b>Well / stable</b> – go to Step 2A; reassess if anything changes.</span></li>
             <li data-urgency="unwell"><CLINICAL_ICONS.unwell aria-hidden="true" /><span><b>Unwell</b> – Step 1B now; do not delay transfer for tests.</span></li>
-            <li data-urgency="emergency"><CLINICAL_ICONS.emergency aria-hidden="true" /><span><b>Emergency</b> – call 000, ABCDE, defibrillator ready.</span></li>
+            <li data-urgency="emergency"><CLINICAL_ICONS.emergency aria-hidden="true" /><span><b>Emergency</b> – {r ? "call 000, ABCDE, defibrillator ready." : "follow the emergency assessment in Step 1B."}</span></li>
           </ul>
         </Sec>
         <button type="button" className="cp-arrow-red" data-testid="arrow-1b" onClick={() => jump("1B")} aria-label="Unwell or emergency: go to Step 1B now"><svg viewBox="0 0 46 30" aria-hidden="true"><path d="M0 10h28V0l18 15-18 15V20H0z" /></svg></button>
         <button type="button" className="cp-arrow" onClick={() => jump("2A")} aria-label="Well or stable patient: continue to Step 2A, adaptive history"><span className="cp-arrow-shaft" aria-hidden="true" /><span className="cp-arrow-label">Well / stable → Step 2A</span><span className="cp-arrow-head" aria-hidden="true" /></button>
         <Sec n="1B" title="Unwell or unstable – immediate assessment and action" color="red" className="cp-1b">
-          <p><CLINICAL_ICONS.emergency aria-hidden="true" className="cp-inline-icon" /><b className="hl-warn">Call for help and 000.</b> Oxygen only if hypoxaemic, intravenous access, monitoring and transfer per the emergency pathway.</p>
+          <p><CLINICAL_ICONS.emergency aria-hidden="true" className="cp-inline-icon" /><b className="hl-warn">Call for help and 000.</b> {r ? "Oxygen only if hypoxaemic, intravenous access, monitoring and transfer per the emergency pathway." : "Follow the presentation-specific emergency assessment and transfer criteria below."}</p>
           <details className="cp-source-detail cp-abcde-detail">
             <summary>ABCDE — full assessment</summary>
-            <ol className="cp-abcde">{p.triage.abcde.map((t) => <li key={t.letter}><b>{t.letter} · {t.label}:</b> {t.detail}</li>)}</ol>
+            <ol className="cp-abcde">{p.triage?.abcde?.map((t) => <li key={t.letter}><b>{t.letter} · {t.label}:</b> {t.detail}</li>)}</ol>
           </details>
           <Sub icon="redFlag">000 and transfer if any</Sub>
-          <Bullets items={p.triage.call000} />
+          <Bullets items={p.triage?.call000} />{!p.triage?.call000?.length && <p className="cp-prompt">No presentation-specific transfer criteria supplied; see the applicable emergency pathway.</p>}
         </Sec>
       </div>
-      <History p={sheet} r={r} />
+      {r ? <History p={sheet} r={r} /> : <HistoryFull p={sheet} nc={false} master />}
+      {!r && p.lesionMnemonics?.length ? <Sec title="Describe the rash — mnemonics" color="teal">{p.lesionMnemonics.map((m, i) => <div key={i}><h4 className="cp-sub">{m.name}</h4><ul className="cp-list">{m.items.map(([letter, label, detail], j) => <li key={j}><b>{letter} · {label}:</b> {detail}</li>)}</ul></div>)}</Sec> : null}
     </FitSheet>
-    <Examination p={sheet} r={r} /><Management p={sheet} r={r} /><Closing p={sheet} />
+    {r ? <><Examination p={sheet} r={r} /><Management p={sheet} r={r} /><Closing p={sheet} /></> :
+      <><SheetExam p={sheet} master /><SheetTwo p={sheet} master /><SheetThree p={sheet} master /><SheetFour p={sheet} master /></>}
     <aside className="cp-reference-note"><strong>Clinical education and reference only.</strong> Not a substitute for individual assessment. Verify prescribing against current Australian references.</aside>
   </div>;
 }

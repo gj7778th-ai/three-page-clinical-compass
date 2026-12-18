@@ -729,3 +729,24 @@ body.privileged, body.privileged .sheet, body.privileged .exam-module, body.priv
 }
 .chest-pain-reference .sec[data-step="8"] :is(.hl-abn, .hl-num) { color: var(--sec-red); font-weight: 700; }
 .chest-pain-reference .sec[data-step="8"] .cp-normal :is(.hl-abn, .hl-num) { color: inherit; }
+
+/* Shared P1 chrome: source-backed clinical cards, independent of bespoke P1 text. */
+.master-sheet .cp-source-closing { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
+.master-sheet .cp-source-extras { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); gap:12px; }
+.master-sheet .cp-source-history { counter-reset:cp-question; }
+.master-sheet .cp-source-history .history-table tr > td.history-question:first-of-type::before,
+.master-sheet .cp-source-history .history-table tr > td.lbl + td.history-question::before {
+  counter-increment:cp-question; content:counter(cp-question) ". "; font-weight:700; color:var(--sec-green);
+}
+.master-sheet .cp-source-history .history-question { font-weight:400; }
+.master-sheet .cp-risk-card { display:grid; gap:8px; margin-top:10px; }
+.master-sheet .cp-risk-card > div { border:1px solid var(--border); border-left:5px solid var(--risk); border-radius:7px; padding:8px 10px; background:color-mix(in oklch,var(--risk) 5%,var(--card)); }
+.master-sheet .cp-risk-card > div h4 { font-weight:700; color:var(--risk); margin-bottom:4px; }
+.master-sheet .cp-risk-card [data-risk="red"] { --risk:var(--sec-red); }
+.master-sheet .cp-risk-card [data-risk="amber"] { --risk:oklch(0.45 0.14 50); }
+.master-sheet .cp-risk-card [data-risk="green"] { --risk:var(--sec-green); }
+.master-sheet .cp-source-history .history-table { table-layout:fixed; overflow-wrap:anywhere; }
+@media(max-width:640px) {
+  .master-sheet .cp-source-history .history-table { display:table; width:100%; font-size:12px; }
+  .master-sheet .cp-source-history .history-table td { overflow-wrap:anywhere; }
+}
