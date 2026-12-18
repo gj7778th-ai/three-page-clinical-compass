@@ -56,7 +56,7 @@ export function ModifiedPresentation({ p }: { p: Presentation }) {
   return <article className="mx-auto w-full max-w-5xl px-4 text-base leading-relaxed">
     <header className="border-b pb-5"><p className="font-semibold text-primary">Type {category} — {CATEGORY_LABELS[category]}</p><h1 className="mt-2 font-display text-2xl font-bold">{p.presentation}</h1>{p.subtitle && <p className="mt-4">{p.subtitle}</p>}</header>
     <div className="mt-5 space-y-5">
-      <Sec n="1A/1B" title="Establish the request and immediate safety" color="red"><SafeTop><AdminOpening p={p} /></SafeTop></Sec>
+      <Sec n="1" title="Establish the request and immediate safety" color="red"><SafeTop><AdminOpening p={p} /></SafeTop></Sec>
       <ClinicalModules p={p} />
       {purpose.length > 0 && <Sec n="2A" title="Purpose and consultation goals" color="blue"><Ticks items={purpose} /></Sec>}
       {questions.length > 0 && <Sec n="2A" title="Clarification questions" color="teal"><Ticks items={questions.map(r => `${r.ask}${r.pointsTo ? ` — ${r.pointsTo}` : ""}`)} /></Sec>}
@@ -73,6 +73,11 @@ export function ModifiedPresentation({ p }: { p: Presentation }) {
           : title === "Key advice" || title === "Completion checklist" ? "19" : undefined;
         return <Sec key={`${title}-${i}`} n={step} title={title} color={title === "Safety-netting" ? "red" : "blue"}><Ticks items={items} /></Sec>;
       })}
+      {!substantive(p.chronicPrevention).length && <Sec n="15" title="Prevention and risk reduction" color="green"><p>Consider prevention, screening and risk reduction only where relevant to the presenting request and the person's circumstances.</p></Sec>}
+      {!substantive(p.patientEducation).length && <Sec n="16" title="Patient education and shared decisions" color="blue"><p>Explain the outcome, uncertainty, options and next steps in accessible language; check understanding and document the person's preferences.</p></Sec>}
+      {!substantive(p.followUp).length && !p.referral?.length && <Sec n="17" title="Follow-up, results and responsibilities" color="blue"><p>Agree who is responsible for outstanding information or results, the review timeframe and how the person will be contacted.</p></Sec>}
+      {!substantive(p.safetyNet).length && <Sec n="18" title="Safety-netting" color="red"><p>Explain what changes should prompt urgent review, where to seek help and what to do if the situation worsens or remains unresolved.</p></Sec>}
+      {!substantive(p.takeHome).length && !substantive(p.completionChecklist).length && <Sec n="19" title="Key take-home points and documentation" color="green"><p>Document the request, evidence considered, consent, decision and rationale, agreed actions, responsible person and review plan.</p></Sec>}
       <ConsultDomains p={p} />
     </div>
   </article>;
