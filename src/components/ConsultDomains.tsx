@@ -20,7 +20,7 @@ export function ConsultDomains({ p }: { p: Presentation }) {
     .filter(([, v]) => v?.length).map(([k, v]) => [k, v!.join("; ")] as [string, string]);
   const triggered = t.preferable.filter((r) => r.focused);
   return (
-    <section className="sec teal">
+    <section className="sec teal" data-cp-anchor={p.number === 26 ? "domains" : undefined}>
       <h3 className="sec-h">20. GP Domains & Consultation Checklist</h3>
       <div className="sec-b">
         {!nc && <div className="mb-[0.4mm] text-[0.85em] text-muted-foreground">{CASCADE.map((c, i) => `${i + 1}. ${c}`).join(" → ")}</div>}
@@ -36,7 +36,11 @@ export function ConsultDomains({ p }: { p: Presentation }) {
           <button type="button" className="pill border" aria-expanded={showAll} onClick={() => setShowAll((v) => !v)}>{showAll ? "Hide preferable" : `Show all preferable (${t.preferable.length})`}</button>
         </div>
         {showAll && <DomainTable rows={t.preferable} prefix="P" />}
-        {gd.length || g?.gpAids?.length ? <div className="mt-[0.4mm] text-[0.9em]">{gd.map(([k, v]) => <span key={k} className="mr-[2mm]"><b>{k}:</b> {v}</span>)}{g?.gpAids?.length ? <span><b>GP aids:</b> {g.gpAids.join("; ")}</span> : null}</div> : null}
+        {p.number === 26 ? <div className="cp-card-grid mt-4">{([
+          ["Health checks", g?.healthChecks], ["Care plan", g?.carePlan], ["Immunisation", g?.immunisations],
+          ["Screening", g?.screening], ["Population health & recall", g?.populationHealth],
+          ["Depression screening", g?.depressionScreening], ["GP aids", g?.gpAids],
+        ] as [string, string[] | undefined][]).filter(([,items]) => items?.length).map(([name,items]) => <details key={name} className="cp-source-detail" open><summary>{name}</summary><ul>{items?.map(item => <li key={item}>{item}</li>)}</ul>{name === "Care plan" && <p className="cp-clinical-caution">The original item numbers are preserved as supplied. These legacy care-plan items must not be treated as current billing advice; verify the current Medicare schedule before use.</p>}</details>)}</div> : gd.length || g?.gpAids?.length ? <div className="mt-[0.4mm] text-[0.9em]">{gd.map(([k, v]) => <span key={k} className="mr-[2mm]"><b>{k}:</b> {v}</span>)}{g?.gpAids?.length ? <span><b>GP aids:</b> {g.gpAids.join("; ")}</span> : null}</div> : null}
         <div className="mt-[0.4mm] flex flex-wrap gap-x-[1.5mm] text-[0.85em] text-sec-purple"><b>Safety check:</b>{CHECK.map((c) => <span key={c}>☐ {c}</span>)}</div>
         <div className="text-[0.75em] text-muted-foreground">Rule-assisted – apply clinical judgement.</div>
       </div>

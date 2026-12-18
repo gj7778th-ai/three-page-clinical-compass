@@ -249,9 +249,9 @@ function answerIndex(options: string[], answer: string) {
   const exact = options.findIndex(o => normalise(o) === normalise(answer));
   if (exact >= 0) return exact;
   const matches = options.map((o, i) => unlabel(o) === unlabel(answer) ? i : -1).filter(i => i >= 0);
-  if (matches.length === 1) return matches[0];
+  if (matches.length === 1) return matches[0] ?? -1;
   const letter = normalise(answer).match(/^(?:option )?\(?([a-z])[).:]?$/);
-  const index = letter ? letter[1].charCodeAt(0) - 97 : -1;
+  const index = letter?.[1] ? letter[1].charCodeAt(0) - 97 : -1;
   return index < options.length ? index : -1;
 }
 

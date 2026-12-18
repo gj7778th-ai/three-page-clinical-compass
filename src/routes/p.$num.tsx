@@ -1,4 +1,5 @@
 import { StepControls } from "@/components/Sheets";
+import { ChestPainSheet } from "@/components/ChestPainSheet";
 import { catalogueIdForP } from "@/lib/chapters";
 import { chapterContext } from "@/lib/chapterNav";
 import { ChapterNav } from "@/components/ChapterNav";
@@ -24,6 +25,7 @@ import { MentalHealthPresentation } from "@/components/MentalHealthPresentation"
 import type { Presentation } from "@/lib/presentations";
 
 function PresentationBody({ p }: { p: Presentation }) {
+  if (p.number === 26) return <ChestPainSheet p={p} />;
   const category = classifyPresentation(p);
   if (category === "B" || (category === "C" && p.professionalSections?.length)) return <ModifiedPresentation p={p} />;
   if (category === "C") return <div className="mx-auto w-full max-w-5xl"><p className="px-4 font-semibold text-primary">Type C — {CATEGORY_LABELS.C}</p><ClinicalModules p={p} /><AdminSheets p={p} kind={adminKind(p.number, p.presentation) ?? "ethical"} /></div>;
@@ -73,7 +75,7 @@ function Page() {
   const prev = ctx?.prev, next = ctx?.next;
   const cnav = ctx && <ChapterNav name={ctx.name} slug={ctx.slug} prev={prev} next={next} />;
   return (
-    <div>
+    <div className={base.number === 26 ? "chest-pain-page" : undefined}>
       <nav className="no-print sticky top-0 z-10 flex items-center gap-2 bg-navy px-2 py-2 sm:gap-3 sm:px-4 text-primary-foreground">
         <Link to="/book" hash={ctx ? `chapter-${ctx.slug}` : ""} className="shrink-0 font-display text-lg font-bold">← <span className="hidden sm:inline">Back to chapter</span><span className="sm:hidden">Chapter</span></Link>
         <span className="min-w-0 flex-1 truncate">P{seqOf.get(p.number) ?? p.number} {p.presentation}</span>
@@ -81,13 +83,13 @@ function Page() {
         {prev && <Link to="/p/$num" params={{ num: String(prev.n) }} className="shrink-0 px-1 sm:px-2">‹ Prev</Link>}
         {next && <Link to="/p/$num" params={{ num: String(next.n) }} className="shrink-0 rounded bg-secondary text-secondary-foreground px-2 py-1 font-semibold sm:px-3">Next ›</Link>}
       </nav>
-      {ctx && <ChapterNav name={ctx.name} slug={ctx.slug} prev={prev} next={next} title={`P${seqOf.get(p.number) ?? p.number} ${p.presentation}`} />}
+      {ctx && base.number !== 26 && <ChapterNav name={ctx.name} slug={ctx.slug} prev={prev} next={next} title={`P${seqOf.get(p.number) ?? p.number} ${p.presentation}`} />}
       {/\b(rash|itch|prurit|blister|bulla|skin|mole|pigment|naev|eczema|dermat|psoria|urticaria|spot|lesion)/i.test(p.presentation) && (
         <p className="no-print mx-auto mt-3 max-w-5xl rounded-md border bg-card px-3 py-2 text-sm">Skin presentation: follow the <Link to="/ref/$slug" params={{ slug: "dermatology-scheme" }} className="font-semibold underline">dermatology consultation scheme</Link> (describe the lesion, pattern, pathways, biopsy and dermoscopy).</p>
       )}
       <OwnerToolbar kind="presentation" id={String(base.number)} source={base} />
-      <PresentationNavigator scope={sheetScope} sheetKey={base.number} />
-      <StepControls />
+      {base.number !== 26 && <PresentationNavigator scope={sheetScope} sheetKey={base.number} />}
+      {base.number !== 26 && <StepControls />}
       <div ref={sheetScope} className="sheet-wrap presentation-sheet-wrap flex flex-col overflow-x-auto">
         {p.mentalHealthAssessment ? <>
           <MentalHealthPresentation p={p} />
