@@ -19,6 +19,7 @@ Chest pain (catalogue 26, P1) is the model. Source instructions: owner's "MASTER
 - Step 13: Procedures | Home care, monitoring, self-care; verified PBS notes in indigo.
 - Step 14: Drug · Indication · Side effects · Interactions · Monitoring.
 - Steps 15–19 separate cards; Domains of General Practice without a number.
+- Steps 20–21, when present: administrative/occupational/medicolegal considerations and an interactive consultation-completion checklist.
 - Colours: `src/lib/clinicalHighlight.ts` (terms from the sheet's own conditions and medicines); icons: `src/lib/clinicalIcons.ts`.
 
 ## Chest pain audit notes
