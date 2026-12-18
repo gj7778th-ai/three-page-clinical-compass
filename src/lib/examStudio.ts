@@ -68,13 +68,18 @@ export async function loadFormat(f: Format, chunks: number): Promise<Item[]> {
     const twin = byId.get(item['id']);
     if (!twin) continue;
     item['generatedSource'] = twin;
-    if (f === "emq" && Array.isArray(item['vignettes']) && Array.isArray(twin['vignettes']) && twin['vignettes'].length > item['vignettes'].length) {
-      const originalVignettes = item['vignettes'] as unknown[];
-      const generatedVignettes = twin['vignettes'] as unknown[];
-      // Keep the owner's original cases verbatim; append only the additional keyed cases from the complete twin.
-      item['originalVignettes'] = originalVignettes;
-      item['vignettes'] = [...originalVignettes, ...generatedVignettes.slice(originalVignettes.length)];
-      item['vignetteCompletionSource'] = "matching complete GP Atlas twin";
+    if (f === "emq" && Array.isArray(item['vignettes']) && Array.isArray(twin['vignettes'])) {
+      const originalVignettes = item['vignettes'] as Record<string, unknown>[];
+      const generatedVignettes = twin['vignettes'] as Record<string, unknown>[];
+      const stemKey = (v: Record<string, unknown>) => squash(v['stem'] ?? v['scenario'] ?? v['case']);
+      const seen = new Set(originalVignettes.map(stemKey).filter(Boolean));
+      const missing = generatedVignettes.filter((v) => { const key = stemKey(v); if (!key || seen.has(key)) return false; seen.add(key); return true; });
+      if (missing.length) {
+        // Keep every original vignette and its answer index unchanged; append only genuinely missing keyed cases.
+        item['originalVignettes'] = originalVignettes;
+        item['vignettes'] = [...originalVignettes, ...missing];
+        item['vignetteCompletionSource'] = "matching complete GP Atlas twin";
+      }
     }
   }
   // Owner 9 Dec 2026: anonymous patients ("a 45-year-old man") get stable names for display; stored items are unchanged.
