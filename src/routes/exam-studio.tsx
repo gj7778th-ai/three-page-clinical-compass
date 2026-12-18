@@ -118,7 +118,7 @@ function Studio() {
               <div className="mt-1 font-display font-bold">{f.id === "osce" ? "OSCE (clinical)" : f.label}</div>
               <div className="text-xs opacity-80">{FMT_FULL[f.id]}</div>
               <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full bg-sec-green" style={{ width: `${Math.min(100, Math.round((n / Math.max(1, TARGETS[f.id])) * 100))}%` }} /></div>
-              <div className="mt-1 text-xs font-semibold opacity-80">{n.toLocaleString()} items</div>
+              <div className="mt-1 text-xs font-semibold opacity-80">{n.toLocaleString()} {f.id === "emq" ? `cases · ${s.count.toLocaleString()} sets` : "items"}</div>
             </button>); })}
           <Link to="/exam-studio/cbd" className="rounded-xl border-2 bg-card p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-sec-green hover:shadow-md"><div className="text-2xl" aria-hidden>🗂️</div><div className="mt-1 font-display font-bold">CBD</div><div className="text-xs opacity-80">Case-based discussion</div><div className="mt-2 text-xs font-semibold opacity-80">170 cases</div></Link>
           <Link to="/exam-studio/pesci" className="rounded-xl border-2 bg-card p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-sec-green hover:shadow-md"><div className="text-2xl" aria-hidden>🎙️</div><div className="mt-1 font-display font-bold">PESCI</div><div className="text-xs opacity-80">Pre-employment structured clinical interview</div><div className="mt-2 text-xs font-semibold opacity-80">100 interviews</div></Link>
