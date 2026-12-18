@@ -30,11 +30,11 @@ describe("chest pain reference rules", () => {
     expect(plan.some((x) => x.startsWith("MBS 967"))).toBe(true);
     expect(plan.some((x) => /^MBS 7(21|23|32)/.test(x))).toBe(false);
   });
-  it("preserves every original chest pain data field apart from the corrected care plan items", () => {
+  it("preserves chest pain data baseline after approved Step 8–9 investigation and reference correction", () => {
     const p = JSON.parse(readFileSync("src/data/pres/0026.json", "utf8"));
     delete p.chestPainHistory;
     delete p.redesign;
-    expect(createHash("sha256").update(JSON.stringify(p)).digest("hex")).toBe("fef472d9360c4b0b6a181ac4237d86486f4139fd8e801479dc3f79d44344d5e1");
+    expect(createHash("sha256").update(JSON.stringify(p)).digest("hex")).toBe("b617af9e19876b18d8db455715cea84b4d6b3fe0fb082db74e5c75733fc282d8");
   });
   it("retains all fifteen topic areas and all source discriminator and link sets", () => {
     const p = JSON.parse(readFileSync("src/data/pres/0026.json", "utf8"));
