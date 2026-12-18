@@ -11,7 +11,7 @@ export function OriginalStation({ it, fmt, number, total, profileId, onPrev, onN
   const rubric = row ? null : buildStationRubric(it);
   const enriched = row ? enrichGenericRow(row, it['generatedSource'] as Record<string, unknown> | undefined) : null;
   const base = enriched ?? {
-    id: it.sid, title: it.title ?? 'Station', domain: text(it['topic']), difficulty: 'Difficult', exams: [],
+    id: it.sid, title: it.title ?? 'Station', domain: text(it['domain'] ?? it['topic']), difficulty: text(it['level']) || 'Difficult', exams: asList(it['exams']),
     brief: text(it['brief'] ?? it['scenario']), scenario: text(it['scenario'] ?? it['brief']),
     mode: text(it['mode']) || 'encounter', candidateTasks: stationTasks(it), candidateTask: text(it['candidate_task'] ?? it['tasks']),
     patientPrompts: asList(it['patient_prompts']), actorPrompts: asList(it['actor_prompts']),
