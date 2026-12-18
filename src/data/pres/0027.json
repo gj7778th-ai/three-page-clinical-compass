@@ -6,7 +6,7 @@
  "subtitle": "Systematic evaluation of acute and stable chest discomfort, risk stratification, and emergency triage",
  "objectives": [
   "Rapidly identify and triage life-threatening causes of chest tightness (ACS, PE, aortic dissection, tension pneumothorax, oesophageal rupture)",
-  "Apply validated clinical decision rules (e.g. HEART score, Wells score) to guide emergency transfer versus outpatient workup",
+  "Use validated, setting-specific decision pathways for ACS and pulmonary embolism; do not use a HEART score to defer emergency transfer when ACS is suspected.",
   "Differentiate cardiac ischaemic pain from respiratory, gastrointestinal, and musculoskeletal aetiologies",
   "Formulate evidence-based acute management protocols for suspected acute coronary syndromes in general practice",
   "Execute comprehensive secondary prevention and long-term risk factor modification in line with Heart Foundation guidelines"
@@ -40,11 +40,11 @@
    }
   ],
   "call000": [
-   "Chest tightness with haemodynamic instability (SBP <90 mmHg, HR >120 bpm, syncope, shock)",
-   "New ECG changes showing ST-segment elevation, dynamic ST-depression, or new LBBB",
-   "Severe tearing or ripping pain radiating through to the interscapular back (suspected aortic dissection)",
+   "New, ongoing, recurrent or otherwise concerning chest tightness with suspected ACS, especially with syncope, shock or haemodynamic compromise. Call even if vital signs or the initial ECG are normal.",
+   "Acute coronary occlusion MI (ACOMI) or other new ischaemic ECG changes with suspected ACS; left bundle branch block requires appropriate criteria and clinical assessment.",
+   "Abrupt severe chest or back pain, with or without tearing quality, pulse deficit or neurological features (suspected acute aortic syndrome).",
    "Sudden onset severe dyspnoea, hypoxia (SpO2 <90%), or haemoptysis with pleuritic tightness (suspected massive PE)",
-   "Unilateral absent breath sounds with hypotension and tracheal deviation (tension pneumothorax)"
+   "Acute respiratory deterioration with suspected tension pneumothorax; tracheal deviation and hypotension may be late findings. Call 000; do not wait for imaging in an unstable patient."
   ]
  },
  "history": {
@@ -120,37 +120,37 @@
  "investigations": [
   {
    "test": "12-Lead Electrocardiogram (ECG)",
-   "detail": "Perform within 10 minutes of presentation. Look for STEMI, ST-depression, T-wave inversion, new Q waves, S1Q3T3 pattern, or pericardial PR depression.",
-   "positive": "ST elevation >1mm in contiguous leads -> Acute transmural MI requiring immediate reperfusion"
+   "detail": "For possible ACS, acquire and interpret an ECG within 10 minutes of first clinical contact if feasible, and repeat if symptoms persist, change, recur or uncertainty remains. Do not delay ambulance transfer to obtain it.",
+   "positive": "Assess for ACOMI using lead-, age- and sex-specific ST elevation criteria and other coronary occlusion patterns, including appropriate LBBB criteria. Dynamic ST depression or T-wave change can support ischaemia; a normal tracing does not exclude ACS."
   },
   {
    "test": "Point-of-Care or Laboratory Troponin (hs-cTnI / hs-cTnT)",
-   "detail": "Repeat at 1–3 hours according to validated accelerated diagnostic protocols (e.g. Australian 0/1h or 0/2h algorithm).",
-   "positive": "Value above 99th percentile URL with rising/falling delta -> Myocardial injury/NSTE-ACS"
+   "detail": "If ACS remains possible, arrange ambulance transfer for acute-care assessment and serial high-sensitivity troponin using an assay-specific validated pathway (for example 0/1-hour or 0/2-hour). Never delay transfer for GP troponin; a single negative point-of-care result does not exclude ACS.",
+   "positive": "A rise or fall with at least one result above the sex- and assay-specific 99th percentile indicates acute myocardial injury. Myocardial infarction also requires evidence of acute ischaemia."
   },
   {
    "test": "D-dimer (High-Sensitivity)",
-   "detail": "Indicated in patients with low or intermediate pre-test probability for pulmonary embolism (Wells score ≤4).",
-   "positive": "Age-adjusted elevated D-dimer -> Requires CT Pulmonary Angiogram to exclude PE"
+   "detail": "Use a high-sensitivity D-dimer in clinically appropriate non-pregnant adults with low pre-test probability under a validated PE pathway; high probability warrants imaging without relying on D-dimer.",
+   "positive": "An elevated result above the applicable assay-specific or age-adjusted threshold is nonspecific. Arrange appropriate urgent imaging when indicated; select CTPA or an alternative according to patient factors and local pathway."
   },
   {
    "test": "Chest Radiography (CXR)",
-   "detail": "Erect CXR to evaluate for widened mediastinum (>8 cm), cardiomegaly, pulmonary vascular congestion, pneumothorax, or subdiaphragmatic free air.",
-   "positive": "Widened mediastinum or tracheal shift -> Aortic dissection or tension pneumothorax"
+   "detail": "Consider a chest radiograph in a stable patient to investigate alternative causes; never delay emergency treatment, transfer or reperfusion for imaging.",
+   "positive": "A widened mediastinum may suggest acute aortic pathology; a pleural line with absent peripheral lung markings may indicate pneumothorax. A normal radiograph does not exclude PE, dissection or other acute chest pathology."
   },
   {
    "test": "Routine Blood Pathology",
    "detail": "FBE, UEC, LFT, lipase, coags, BGL, and serum lipids to identify secondary triggers (severe anaemia, renal impairment, pancreatitis).",
-   "positive": "Severe microcytic anaemia (Hb <70 g/L) -> Type 2 myocardial infarction secondary to supply-demand mismatch"
+   "positive": "Severe anaemia may contribute to myocardial oxygen supply–demand mismatch. Diagnose myocardial infarction only when acute myocardial injury and clinical evidence of ischaemia are both present."
   },
   {
    "test": "Computed Tomography Pulmonary Angiogram (CTPA)",
-   "detail": "Definitive imaging for suspected pulmonary embolism when Wells score >4 or D-dimer positive.",
+   "detail": "Urgent PE imaging if indicated by clinical probability and D-dimer under a validated pathway; high probability usually requires direct imaging. Select CTPA or V/Q imaging according to clinical circumstances, not a universal threshold.",
    "positive": "Intraluminal filling defect in pulmonary arterial tree -> Confirmed pulmonary embolism"
   }
  ],
  "riskTool": {
-  "name": "HEART Score for Suspected Acute Coronary Syndrome",
+  "name": "HEART score (acute-care pathway only; not a GP rule-out or discharge rule)",
   "columns": [
    "Component",
    "Criteria",
@@ -186,24 +186,24 @@
   "actions": [
    {
     "band": "0–3 (Low Risk)",
-    "action": "MACE risk 0.9–1.7%. Outpatient workup or discharge after negative serial troponin protocol."
+    "action": "A low score alone does not exclude ACS. Disposition is determined by the receiving acute-care team using a validated clinical decision pathway including appropriate serial troponin and ECG results."
    },
    {
     "band": "4–6 (Moderate Risk)",
-    "action": "MACE risk 12–16.6%. Admit to hospital/chest pain unit for observation, serial troponins, and non-invasive testing."
+    "action": "Acute-care observation and further assessment using a validated pathway; a score alone is insufficient to determine disposition."
    },
    {
     "band": "7–10 (High Risk)",
-    "action": "MACE risk 50–65%. Immediate admission, urgent cardiology consult, early coronary angiography and medical stabilisation."
+    "action": "Urgent acute-care evaluation and cardiology involvement as indicated. Suspected ACOMI requires emergency reperfusion assessment regardless of score."
    }
   ]
  },
  "pathway": [
-  "Immediate clinical assessment: Check ABCDE; obtain 12-lead ECG within 10 minutes.",
-  "If STEMI, new LBBB, or haemodynamic compromise: Call 000 immediately; administer aspirin 300 mg chewed, sublingual GTN (if SBP >90 and no PDE5 inhibitors), and high-flow oxygen only if SpO2 <93%.",
-  "If non-ST elevation presentation: Calculate HEART score; obtain baseline high-sensitivity troponin and CXR.",
-  "Differentiate high-risk non-cardiac causes (CTPA for suspected PE, CT aortogram for tearing back pain with BP differential).",
-  "If acute life threats excluded and serial troponins normal: Assess for stable ischaemic heart disease via CT coronary angiography (CTCA) or functional stress imaging.",
+  "Assess ABCDE and call 000 immediately for suspected ACS or another time-critical cause. Obtain and interpret a 12-lead ECG within 10 minutes if feasible without delaying transfer.",
+  "For suspected ACS, give aspirin 300 mg orally, chewed or dispersed, unless contraindicated (including significant active bleeding, severe hypersensitivity or suspected acute aortic syndrome). Consider glyceryl trinitrate for ongoing ischaemic pain only if safe. If hypoxaemic, titrate oxygen to the appropriate target: in ACS without hypercapnia risk, SpO2 90–96%; with COPD or hypercapnic respiratory failure, 88–92%. No routine oxygen for normoxaemic ACS.",
+  "If ACS remains possible without ACOMI, transfer for serial high-sensitivity troponin and ECG assessment using an assay-specific acute-care clinical decision pathway. Do not use a HEART score or a normal initial ECG to delay transfer.",
+  "Consider other time-critical causes such as pulmonary embolism, acute aortic syndrome, pneumothorax and oesophageal rupture; urgent emergency assessment and appropriate hospital investigations are required.",
+  "Only after an appropriate acute-care pathway has excluded urgent causes, consider further investigation of stable ischaemic heart disease according to clinical assessment and cardiology advice.",
   "If non-cardiac: Treat specific aetiology (e.g. trial high-dose PPI for GORD, NSAIDs/analgesia for costochondritis, CBT/breathing retraining for panic disorder)."
  ],
  "differentials": {
@@ -212,7 +212,7 @@
    "Acute Coronary Syndrome (Unstable Angina, NSTEMI, STEMI)",
    "Gastro-oesophageal Reflux Disease (burning, retrosternal, postprandial, acid taste)",
    "Musculoskeletal Chest Wall Pain / Costochondritis (tender to palpation, movement-related)",
-   "Anxiety Disorder / Panic Attack (associated hyperventilation, acroparaesthesia, normal ECG)"
+   "Anxiety disorder / panic attack (possible hyperventilation and acroparaesthesia; do not diagnose solely from a normal ECG or before appropriate assessment for urgent causes)"
   ],
   "lessCommon": [
    "Pericarditis / Myocarditis (pleuritic, positional, relieved by sitting forward, PR depression)",
@@ -232,11 +232,11 @@
  "conditionMgmt": [
   {
    "condition": "Acute Coronary Syndrome (STEMI / NSTEMI / Unstable Angina)",
-   "medicines": "Aspirin (Aspro Clear) 300mg PO chewed STAT. Glyceryl trinitrate (glyceryl trinitrate 600microg SL sublingual tab OR glyceryl trinitrate 400microg/spray SL 1-2 sprays q5min, max 3 doses). Heparin (Unfractionated heparin 5000 units IV bolus or Enoxaparin [enoxaparin] 1mg/kg SC q12h). Dual antiplatelet therapy: Ticagrelor (ticagrelor) 180mg PO loading then 90mg PO bd OR Clopidogrel (Iscover/clopidogrel) 300-600mg PO loading then 75mg PO daily. Morphine 2.5-5mg IV q5-10min PRN for refractory pain. Pregnancy: Aspirin category C, Enoxaparin category C (preferred anticoagulant); emergency PCI indicated regardless of gestation.",
+   "medicines": "Suspected ACS in GP: call 000, monitor, and give aspirin 300 mg orally chewed/dispersed once if appropriate. Consider glyceryl trinitrate for ongoing pain only with adequate blood pressure and no contraindication. Further P2Y12 inhibitor, anticoagulant, IV opioid and reperfusion regimens are ambulance/hospital protocol- and specialist-directed, not routine empiric GP prescriptions. Pregnancy requires urgent ambulance and specialist assessment; individualise medicines with obstetric and cardiology input.",
    "sideEffects": "Bleeding, hypotension, headache (GTN), bradycardia, nausea, respiratory depression (morphine).",
-   "contraindications": "Severe active bleeding, SBP <90 mmHg, phosphodiesterase-5 inhibitor use within 24h (sildenafil) or 48h (tadalafil), severe aortic stenosis (relative for nitrates).",
-   "monitoring": "Continuous ECG monitoring, vitals q5min, repeat ECG at 15-30 mins or if symptoms recur, monitor for reperfusion arrhythmias.",
-   "evidence": "NHMRC Level I; Cochrane Review confirms immediate chewed aspirin reduces 35-day vascular mortality by 23% in acute MI."
+   "contraindications": "Aspirin: significant active bleeding, serious hypersensitivity, or suspected acute aortic syndrome. Nitrate: hypotension, suspected right ventricular infarction, recent phosphodiesterase-5 inhibitor or concurrent riociguat. Screen for bleeding risk, renal function, age and interactions before hospital antithrombotic therapy.",
+   "monitoring": "Monitor vital signs, ECG and clinical status while awaiting ambulance; ensure defibrillator availability for ongoing ischaemic symptoms or haemodynamic compromise. Do not delay emergency transfer.",
+   "evidence": "2025 Australian clinical guideline for diagnosing and managing acute coronary syndromes (Heart Foundation/CSANZ), initial assessment and treatment; ANZCOR Guideline 14.2."
   },
   {
    "condition": "Stable Angina Pectoris",
@@ -406,7 +406,7 @@
  ],
  "patientEducation": [
   "Recognise the warning signs of a heart attack: chest tightness, pressure, heavy ache, or spreading pain to arm, jaw, neck, or back accompanied by nausea or cold sweat.",
-  "Action plan for chest pain: Stop and rest immediately. Take one dose of GTN spray under the tongue. If pain persists after 5 minutes, take a second spray. If pain remains after 10 minutes total, dial 000 immediately for an ambulance.",
+  "For new, severe, ongoing or otherwise concerning chest tightness, stop activity, rest and call 000 immediately. Do not wait to see whether glyceryl trinitrate helps. For established stable angina, follow the individual's clinician-provided action plan; a changed or worsening pattern requires urgent assessment.",
   "Do not drive yourself or have a family member drive you to hospital during acute chest tightness; paramedics provide life-saving defibrillation, ECGs, and hospital pre-notification.",
   "Never stop taking your antiplatelet or blood-thinning medication without speaking to your doctor or cardiologist first, as sudden cessation can cause stent thrombosis and fatal heart attacks.",
   "Chest wall tenderness or reflux symptoms should still be checked urgently if they feel new, heavy, or are accompanied by breathlessness."
@@ -415,7 +415,7 @@
   "Patients discharged from ED with low-risk chest pain: GP review within 48-72 hours to ensure symptom stability and organise outpatient functional or anatomical testing.",
   "Post-ACS discharge review at 1 week: Re-evaluate medication adherence, bleeding signs, heart rate, blood pressure, and mental health (screen for post-infarct depression).",
   "Pathology review at 8-12 weeks: Repeat lipid panel, renal function, and HbA1c to monitor statin/ACEi efficacy and titrate to guideline targets.",
-  "MBS Item 721/723 (GPMP / TCA) creation and referral to exercise physiology, dietetics, and accredited cardiac rehabilitation."
+  "For eligible patients with chronic conditions, prepare a GP chronic condition management plan (MBS 965) and review using MBS 967 as applicable; refer to cardiac rehabilitation and eligible allied health services according to current MBS requirements."
  ],
  "referral": [
   {
@@ -437,23 +437,29 @@
  ],
  "takeHome": [
   "Every minute counts: Acute chest tightness is a medical emergency until acute coronary syndromes and other life-threatening vascular catastrophes are excluded.",
-  "A normal 12-lead ECG does not exclude unstable angina or developing NSTEMI; perform serial tracings and obtain high-sensitivity troponin.",
+  "A normal first ECG or a single normal troponin does not exclude ACS. If ACS remains possible after GP assessment, transfer for definitive acute-care assessment.",
   "Atypical symptoms are common in women, diabetics, and elderly patients—always maintain a high index of clinical suspicion.",
-  "Reproducible chest wall tenderness does not fully rule out underlying CAD; 5-10% of patients with acute MI have concomitant reproducible chest wall pain.",
+  "Reproducible chest wall tenderness supports a musculoskeletal cause but does not exclude ACS.",
   "Long-term outcomes rely on rigorous adherence to secondary prevention: dual antiplatelets, high-intensity statins, beta-blockers, ACE inhibitors, and structured lifestyle modification."
  ],
  "safetyNet": [
-  "Explicit verbal and written warning: If chest tightness returns, intensifies, lasts longer than 10 minutes, or is accompanied by breathlessness, sweating, or dizziness, immediately call 000 for an ambulance.",
+  "Give verbal and written instructions: call 000 immediately for new, ongoing, recurrent or worsening concerning chest tightness, particularly with breathlessness, sweating, fainting or severe sudden pain. Do not wait for symptoms to last 10 minutes.",
   "Instruct the patient to avoid strenuous physical exertion until cleared by outpatient cardiac investigations.",
   "Advise family members or carers on the location of the GTN spray and how to summon emergency services if the patient collapses or becomes unresponsive."
  ],
  "references": [
-  "National Heart Foundation of Australia & Cardiac Society of Australia and New Zealand (CSANZ): Guidelines for the management of acute coronary syndromes, 2022",
+  "National Heart Foundation of Australia & Cardiac Society of Australia and New Zealand. Australian clinical guideline for diagnosing and managing acute coronary syndromes 2025. https://www.heartfoundation.org.au/for-professionals/acs-guideline (accessed 2026-12-19).",
   "Therapeutic Guidelines (eTG): Cardiovascular - Acute coronary syndromes and stable angina, 2024",
   "Australian Family Physician / AJGP: Chest pain – Initial evaluation and management in primary care, 2021",
   "Australian Medicines Handbook (AMH): Cardiovascular drugs - Antiplatelet, Nitrate, and Beta-blocker monographs, 2024",
   "European Society of Cardiology (ESC): Guidelines for the management of acute coronary syndromes, 2023",
-  "RACGP: Guidelines for preventive activities in general practice (Red Book, 9th/10th Ed) - Cardiovascular risk assessment"
+  "RACGP: Guidelines for preventive activities in general practice (Red Book, 9th/10th Ed) - Cardiovascular risk assessment",
+  "ANZCOR. Guideline 14.2 – Acute Coronary Syndromes: Initial Medical Therapy. https://www.anzcor.org/home/acute-coronary-syndromes/guideline-14-2-acute-coronary-syndromes-initial-medical-therapy (accessed 2026-12-19).",
+  "RACGP AJGP. Pulmonary embolus (2022), D-dimer and imaging. https://www1.racgp.org.au/getattachment/b4728028-fa9c-47f5-91d2-21739e97b273/Pulmonary-embolus.aspx (accessed 2026-12-19).",
+  "NSW ACI Emergency Care Institute. Aortic dissection, revised May 2025. https://aci.health.nsw.gov.au/networks/eci/clinical/tools/aortic-dissection (accessed 2026-12-19).",
+  "Ambulance Victoria ALS/MICA Clinical Practice Guidelines, November 2025, Chest Injury P0802: tension pneumothorax. https://www.ambulance.vic.gov.au/sites/default/files/2025-11/ALS-MICA-CPG-November-2025.pdf (accessed 2026-12-19).",
+  "Esophageal emergencies: WSES guidelines (2019). https://pmc.ncbi.nlm.nih.gov/articles/PMC6544956/ (accessed 2026-12-19).",
+  "MBS Online, item 965 and note AN.15.5. https://www9.health.gov.au/mbs/fullDisplay.cfm?q=965&qt=ItemID&type=item (accessed 2026-12-19)."
  ],
  "presentation": "I have chest tightness.",
  "discriminators": [
@@ -461,7 +467,7 @@
    "cause": "Acute Coronary Syndrome",
    "question": "Does the tightness feel like an elephant sitting on your chest, and does it spread to your jaw, neck, or left arm with sweating?",
    "positive": "Yes - retrosternal crushing ache, diaphoresis, arm radiation",
-   "followUp": "Perform immediate 12-lead ECG, call 000, administer aspirin 300mg chewed"
+   "followUp": "Call 000 for suspected ACS, obtain an ECG if it does not delay transfer, and consider aspirin 300 mg chewed once if appropriate."
   },
   {
    "cause": "Thoracic Aortic Dissection",
@@ -473,7 +479,7 @@
    "cause": "Pulmonary Embolism",
    "question": "Is the tightness sharp when you breathe in, and do you have sudden breathlessness, coughing, or recent calf swelling?",
    "positive": "Yes - pleuritic tightness, tachypnoea, unilateral leg swelling",
-   "followUp": "Calculate Wells score, check SpO2, transfer for urgent CTPA or D-dimer"
+   "followUp": "Assess PE probability and stability; call 000 for instability, otherwise arrange urgent assessment and testing via an appropriate pathway."
   },
   {
    "cause": "Musculoskeletal / Costochondritis",
@@ -521,8 +527,8 @@
   ],
   "ecg": [
    {
-    "pattern": "ST-segment elevation ≥1mm in contiguous limb leads or ≥2mm in precordial leads",
-    "suggests": "Acute STEMI requiring emergency reperfusion (PCI/thrombolysis)"
+    "pattern": "ACOMI patterns, including ST elevation meeting lead-, age- and sex-specific criteria in contiguous leads, and other recognised occlusion patterns",
+    "suggests": "Acute coronary occlusion MI requiring emergency reperfusion assessment; a normal or non-diagnostic initial ECG does not exclude ACS."
    },
    {
     "pattern": "Horizontal or downsloping ST depression ≥0.5mm or deep T-wave inversion",
@@ -534,24 +540,24 @@
    },
    {
     "pattern": "S1Q3T3 pattern with sinus tachycardia and right bundle branch block",
-    "suggests": "Acute right ventricular strain secondary to massive Pulmonary Embolism"
+    "suggests": "Possible right ventricular strain, including PE; S1Q3T3 is neither diagnostic nor adequate for exclusion."
    }
   ],
   "bloods": [
    {
     "test": "High-Sensitivity Troponin (hs-cTnI / hs-cTnT)",
-    "result": "Elevated above 99th percentile with dynamic change",
-    "suggests": "Acute myocardial necrosis / Myocardial Infarction"
+    "result": "Dynamic rise or fall with at least one high-sensitivity troponin value above the assay- and sex-specific 99th percentile",
+    "suggests": "Acute myocardial injury; acute myocardial infarction requires evidence of acute ischaemia."
    },
    {
     "test": "D-Dimer",
-    "result": "Elevated (>500 ng/mL or above age-adjusted cut-off)",
-    "suggests": "Active intravascular thrombosis; requires CTPA to exclude PE"
+    "result": "Elevated above the appropriate assay-specific or age-adjusted threshold under a validated pathway",
+    "suggests": "Nonspecific elevation; further diagnostic assessment and imaging are required if indicated by the PE pathway."
    },
    {
     "test": "Full Blood Count",
     "result": "Haemoglobin <70 g/L with microcytosis",
-    "suggests": "Severe anaemia causing secondary Type 2 myocardial ischaemia"
+    "suggests": "Severe anaemia may produce myocardial oxygen supply–demand mismatch; anaemia alone does not diagnose myocardial infarction."
    }
   ],
   "imaging": [
@@ -574,7 +580,7 @@
   ]
  },
  "ecgPatterns": [
-  "STEMI: J-point elevation in ≥2 contiguous leads with reciprocal ST depression.",
+  "ACOMI: assess ST elevation using lead-, age- and sex-specific criteria and recognise occlusion patterns not meeting conventional STEMI criteria.",
   "Wellens Syndrome: Deeply inverted or biphasic T-waves in V2-V3 indicating critical proximal LAD stenosis.",
   "de Winter T-waves: Upsloping ST depression at J-point with tall, symmetric T-waves in precordial leads (LAD occlusion equivalent).",
   "Pericarditis: Diffuse saddle-shaped ST elevation with PR depression (except aVR which shows PR elevation).",
@@ -595,11 +601,11 @@
  "procedures": [
   {
    "procedure": "12-Lead Electrocardiogram (ECG)",
-   "indication": "Mandatory in all patients presenting with acute or recent chest tightness"
+   "indication": "Possible ACS: ECG acquisition and interpretation within 10 minutes if feasible without delaying emergency transfer."
   },
   {
-   "procedure": "Sublingual GTN Administration Trial",
-   "indication": "Suspected acute ischaemic chest pain with SBP >90 mmHg"
+   "procedure": "Sublingual glyceryl trinitrate for symptom relief (not a diagnostic trial)",
+   "indication": "Ongoing suspected ischaemic discomfort only if blood pressure is adequate and no contraindications exist; symptom relief does not confirm or exclude ACS."
   },
   {
    "procedure": "Percutaneous Coronary Intervention (PCI) / Angiography",
@@ -612,9 +618,9 @@
    "MBS 701-707: Health assessments incorporating Australian CVD risk score calculation."
   ],
   "carePlan": [
-   "MBS 721: GP Management Plan (GPMP) for established coronary heart disease, heart failure, or diabetes.",
-   "MBS 723: Team Care Arrangement (TCA) coordinating exercise physiologist, dietitian, and cardiac nurse.",
-   "MBS 732: Regular reviews of GPMP/TCA every 3 to 6 months to optimise risk factor targets."
+   "MBS 965: preparation of a GP chronic condition management plan for eligible patients.",
+   "Coordinate appropriate multidisciplinary care, including cardiac rehabilitation and referrals to eligible allied health services, within current MBS requirements.",
+   "MBS 967: review of a GP chronic condition management plan when eligible. Do not use this item to review the superseded GPMP/TCA."
   ],
   "immunisations": [
    "Annual Influenza vaccine: Proven to reduce secondary ischaemic cardiovascular events and hospitalisations.",
@@ -629,7 +635,7 @@
   "gpAids": [
    "Australian Absolute Cardiovascular Disease Risk Calculator (cvdcheck.org.au).",
    "Heart Foundation Clinical Heart Attack Action Plan tear-off pad for patients.",
-   "HEART Score and Wells Score online calculators integrated into GP clinical software."
+   "Use HEART only as part of an appropriate validated acute-care ACS pathway. Use PE clinical probability scores only within their intended validated population and pathway."
   ],
   "populationHealth": [
    "Target First Nations communities for early primary prevention and vascular screening from age 30.",
@@ -669,27 +675,27 @@
   {
    "condition": "Acute Coronary Syndrome (STEMI / NSTEMI)",
    "why": "High immediate risk of ventricular fibrillation, cardiogenic shock, and irreversible myocardial necrosis.",
-   "ruleOut": "Normal serial high-sensitivity troponins, normal serial 12-lead ECGs, and low HEART score (<3)."
+   "ruleOut": "Requires appropriate acute-care ECG and serial troponin assessment and clinical judgement within a validated pathway. Normal initial ECG, a single normal troponin or a low HEART score alone does not exclude ACS."
   },
   {
    "condition": "Thoracic Aortic Dissection",
    "why": "Mortality increases by 1-2% per hour from onset; catastrophic risk of aortic rupture, cardiac tamponade, and stroke.",
-   "ruleOut": "Absence of tearing pain, equal bilateral arm pulses/BPs, normal mediastinum on CXR, definitive CT Aortogram if suspected."
+   "ruleOut": "Absence of tearing pain, equal pulses or normal CXR does not exclude acute aortic syndrome. Arrange emergency assessment and definitive imaging when suspected."
   },
   {
    "condition": "Pulmonary Embolism",
    "why": "Can rapidly precipitate acute right heart failure, obstructive shock, and sudden cardiac death.",
-   "ruleOut": "Wells score ≤4 with negative high-sensitivity D-dimer, or normal CT Pulmonary Angiogram."
+   "ruleOut": "Apply a validated PE diagnostic pathway in the correct population. Low clinical probability with a negative appropriately selected D-dimer may exclude PE; high probability requires imaging. Pregnancy requires a specific pathway."
   },
   {
    "condition": "Tension Pneumothorax",
    "why": "Rapidly fatal cardiovascular collapse due to impaired venous return and mediastinal shift.",
-   "ruleOut": "Bilateral equal breath sounds, midline trachea, normal percussion, absence of hemodynamic instability."
+   "ruleOut": "Do not use equal breath sounds, midline trachea or initially preserved circulation to exclude tension pneumothorax in a deteriorating patient. Urgent clinical assessment and treatment are required."
   },
   {
    "condition": "Boerhaave Syndrome (Oesophageal Rupture)",
    "why": "Rapid development of fulminant chemical mediastinitis, septic shock, and multi-organ failure.",
-   "ruleOut": "Absence of preceding forceful retching, absence of surgical emphysema on palpation or CXR."
+   "ruleOut": "Absence of preceding forceful vomiting or subcutaneous emphysema does not exclude oesophageal perforation. If suspected, arrange emergency assessment and appropriate definitive imaging."
   }
  ],
  "drugSexHistory": [
