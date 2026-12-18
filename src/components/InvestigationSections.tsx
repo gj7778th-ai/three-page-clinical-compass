@@ -5,7 +5,7 @@ import { isUnrecognisedTest, misplacedCardiacTool, splitInvestigations, type Inv
 function sameTest<T>(test: string, list: T[] | undefined, key: (x: T) => string): T | undefined {
   const t = test.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
   if (!t) return undefined;
-  return list?.find((x) => { const k = key(x).toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim(); return !!k && (k.includes(t) || t.includes(k)); });
+  return (Array.isArray(list) ? list : []).find((x) => { if (!x || typeof key(x) !== "string") return false; const k = key(x).toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim(); return !!k && (k.includes(t) || t.includes(k)); });
 }
 
 export function InvestigationIndex({ p }: { p: Presentation }) {
@@ -26,8 +26,8 @@ export function InvestigationRisk({ p }: { p: Presentation }) {
   const hasTool = !!(t && Array.isArray(t.rows) && t.rows.length);
   const misplaced = hasTool && misplacedCardiacTool(t.name, p.presentation);
   return <><h4 className="cp-sub">Risk stratification</h4>
-    {hasTool && !misplaced ? <><p><b>{t.name}</b></p><table className="grid-t"><thead><tr>{t.columns?.map((c,i) => <th key={i}>{c}</th>)}</tr></thead><tbody>{t.rows.map((row,i) => <tr key={i}>{(Array.isArray(row) ? row : Object.values(row ?? {})).map((c,j) => <td key={j}>{String(c ?? "")}</td>)}</tr>)}</tbody></table>
-    {t.actions?.map((a,i) => <p key={i}><b>{a.band}:</b> {a.action}</p>)}
+    {hasTool && !misplaced ? <><p><b>{t.name}</b></p><table className="grid-t"><thead><tr>{(Array.isArray(t.columns) ? t.columns : []).map((c,i) => <th key={i}>{c}</th>)}</tr></thead><tbody>{t.rows.map((row,i) => <tr key={i}>{(Array.isArray(row) ? row : Object.values(row ?? {})).map((c,j) => <td key={j}>{String(c ?? "")}</td>)}</tr>)}</tbody></table>
+    {(Array.isArray(t.actions) ? t.actions : []).map((a,i) => <p key={i}><b>{a.band}:</b> {a.action}</p>)}
     {p.number !== 26 ? <p className="cp-clinical-caution">Existing risk tool: verify indication, population, setting and current evidence before use; individual clinical review pending.</p> : null}</> : <p className="cp-clinical-caution">{misplaced ? "Existing risk tool may be mismatched; withheld from clinical display pending verification." : "No validated presentation-specific risk tool is documented."} Use the presentation's triage, red flags, differential diagnoses and escalation pathway. Do not consider normal office tests alone sufficient to exclude serious disease.</p>}
     <p className="cp-clinical-caution">Emergency features or suspected time-critical disease require immediate escalation; do not delay for further investigation.</p>
   </>;
