@@ -13,7 +13,7 @@ export function OriginalStation({ it, fmt, number, total, profileId, onPrev, onN
   const base = enriched ?? {
     id: it.sid, title: it.title ?? 'Station', domain: text(it['topic']), difficulty: 'Difficult', exams: [],
     brief: text(it['brief'] ?? it['scenario']), scenario: text(it['scenario'] ?? it['brief']),
-    mode: 'encounter', candidateTasks: stationTasks(it), candidateTask: text(it['candidate_task'] ?? it['tasks']),
+    mode: text(it['mode']) || 'encounter', candidateTasks: stationTasks(it), candidateTask: text(it['candidate_task'] ?? it['tasks']),
     patientPrompts: asList(it['patient_prompts']), actorPrompts: asList(it['actor_prompts']),
     patientOpening: text(it['simulated_patient_opening']), timing: '',
     checklist: rubric!.checklist, criticalErrors: rubric!.criticalErrors, modelAnswer: rubric!.modelAnswer,
