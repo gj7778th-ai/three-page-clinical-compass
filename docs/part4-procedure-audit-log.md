@@ -277,3 +277,16 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - Updated hidden-sheet index and upstream source catalogue summaries/keywords; stale catalogue cards cleared for these records.
 - Existing IDs/slugs preserved. All three records have empty plates arrays.
 - Educational rewrites pending neonatal specialist review and local governance; not permission for GP office performance or independent neonatal procedural practice.
+
+
+## FPM 018 phototherapy care-management rewrite — 19 December 2026
+
+**FPM 018 — Manage phototherapy** has been rewritten and retained under its original code and slug. The extracted source contained a mixture of historical South African neonatal jaundice recommendations and unrelated adult neurological examination text. The unrelated contamination and unsafe historical operational instructions have been removed.
+
+- Preserved FPM 018 as a distinct companion chapter rather than deleting it or duplicating Procedure 011. Procedure 011 remains the device/procedure chapter; FPM 018 now covers clinical plan coordination, bedside monitoring, feeding/hydration, response review, handover, stopping/rebound follow-up and escalation.
+- Removed historical 2006 thresholds, fixed lamp distances, routine fixed turning intervals, automatic fluid increases, universal feeding interruptions and visual-only bilirubin assessment.
+- Added use of current gestation-/age-/risk-specific local treatment graphs, serum bilirubin trend review, risk assessment, cause investigation, device-specific care, parent communication, individualized fluid/feeding support, urgent bilirubin encephalopathy recognition and neonatal escalation.
+- Cross-linked the chapter conceptually to Procedure 011; preserved identifiers. Checklist expanded to 12 items; illustration plates remain empty.
+- Guidance checked: NSW Health GL2026_002 (January 2026), Queensland Health neonatal jaundice/phototherapy flowchart (2025), RCH Melbourne phototherapy and early-infancy jaundice guidance, and Safer Care Victoria neonatal jaundice guidance.
+
+**Status:** rewritten educational content pending neonatal specialist review and local governance. This does not authorize independent GP or home phototherapy outside a formal neonatal-led program. The wider 700+ recovered-draft text audit remains incomplete; illustration work remains deferred until the text audit is complete.
