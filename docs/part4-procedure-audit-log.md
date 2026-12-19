@@ -797,3 +797,11 @@ Treat piercing as a small family of distinct procedure chapters/pathways, not a 
 Each relevant chapter must cover patient selection and consent (including age/guardian and capacity requirements), site-specific anatomy and contraindications, sterile technique and infection prevention, jewellery/material allergy (including nickel sensitivity), aftercare, expected healing, complications, red flags, documentation and Australian state/territory regulatory requirements. Verify current local rules and professional standards before publication. Do not provide a universal technique for all body sites.
 
 This clarification expands the audit scope; it does not alter the 329 selected-topic tally and does not establish that these topics are already present or complete in the app. Inspect the catalogue and source library for existing site-specific material before creating new canonical entries; preserve source records and avoid duplicate chapters by body comparison.
+
+
+## Selected-topic reconciliation — batch 4 (19 December 2026)
+- Audited selected topics #99, #101, #102, #113, #114, #118, #120, #124, #125 and #126 against recovered source bodies and actual repository chapter/framework content. See docs/part4-selected-topic-reconciliation-batch-04.md for topic-level findings and rejected crosswalks.
+- Batch 4: **0 built, 9 partially built, 1 totally unbuilt**. None clinically approved/release-ready.
+- Cumulative after 41/329 selected topics: **1 built, 22 partially built, 18 totally unbuilt; 288 awaiting reconciliation; 0 clinically approved/release-ready**.
+- Rechecked the Aussie source index and src/lib/chapters.ts. Explicit Diagnostics & Monitoring entries: ECG, spirometry, peak flow, ABI/ABPI, ABPM/orthostatic BP, Holter fitting/trace analysis and pure-tone audiometry/tympanometry. Current Part 4 category lists ECG, spirometry, peak flow and ABI, but ABPM, Holter and audiometry/tympanometry still need dedicated catalogue entries/chapters. Topic-specific requirements are recorded in batch 4 report.
+- Continue auditing the wider source index for diagnostic test-performance workflows outside the explicit Diagnostics & Monitoring classification; do not treat the eight entries as an exhaustive list of every diagnostic procedure.
