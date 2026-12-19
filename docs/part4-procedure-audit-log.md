@@ -643,3 +643,22 @@ Ten musculoskeletal injection/aspiration topics were audited and added as separa
 
 ### Release and image status
 All ten are hidden pending clinical review. Procedures 325, 330, 331 and 334 are explicitly quarantined pending specialist foot/ankle or hand/wrist review because the recovered source's blind procedural routes are not suitable for release. The remaining six are also not clinically approved; they require relevant specialty review and local protocol mapping. No public access flags changed and no illustrations were added.
+
+
+## Procedure text-audit batch 335–344 — 19 December 2026
+
+Ten musculoskeletal procedure entries were rewritten into distinct hidden review chapters. Historical fixed needle paths, angles, depths, doses, volumes and injectate recipes were not carried forward as universal instructions. All chapters include scope/status, diagnosis, treatment selection, anatomy safeguards, risk review, asepsis/stop rules, aftercare, separate **Common pitfalls** and **Practical tips**, a checklist and empty illustration arrays. Illustrations remain deferred until text audit is complete.
+
+- **335 — Sternoclavicular joint injection — safety framework:** Small, high-consequence joint adjacent to mediastinal and major neurovascular structures; specialist image-guided procedure. Quarantined pending specialist review. **Clinical release blocked pending specialist review.**
+- **336 — Sacroiliac joint injection — image-guided framework:** Image-guided spinal/pain procedure. Quarantined pending credentialled pain or musculoskeletal specialist review. **Clinical release blocked pending specialist review.**
+- **337 — Piriformis-region injection — safety framework:** Deep gluteal injection near the sciatic nerve and major vessels. Quarantined pending specialist image-guided review. **Clinical release blocked pending specialist review.**
+- **338 — Iliopsoas (iliopectineal) bursa injection — safety framework:** Deep anterior hip target adjacent to femoral neurovascular structures and prosthetic hip. Quarantined pending specialist image-guided review. **Clinical release blocked pending specialist review.**
+- **339 — Greater trochanteric pain syndrome — injection framework:** Soft-tissue injection; text review required before clinical release. Pending relevant clinical review and local protocol mapping.
+- **340 — Pes anserine region injection — assessment and safety framework:** Periarticular injection near medial knee structures; text review required before clinical release. Pending relevant clinical review and local protocol mapping.
+- **341 — Prepatellar bursitis aspiration — diagnostic framework:** Aspiration may introduce infection and create a chronic wound; text review required before clinical release. Pending relevant clinical review and local protocol mapping.
+- **342 — Baker’s cyst — diagnostic and image-guided aspiration framework:** Popliteal fossa intervention adjacent to major vessels, nerves and deep veins. Quarantined pending specialist image-guided review. **Clinical release blocked pending specialist review.**
+- **343 — Iliotibial band region pain — injection framework:** Injection near lateral knee soft tissues; text review required before clinical release. Pending relevant clinical review and local protocol mapping.
+- **344 — Posterior tibial nerve block and tarsal tunnel — safety framework:** Regional nerve block adjacent to posterior tibial vessels and nerve branches. Quarantined pending anaesthesia/podiatry specialist review. **Clinical release blocked pending specialist review.**
+
+### Release and image status
+All ten remain hidden and are not approved for point-of-care use. Procedures 335, 336, 337, 338, 342 and 344 are quarantined for specialist image-guided review because of adjacent mediastinal, neurovascular, deep pelvic, popliteal or nerve-block anatomy. Procedures 339–341 and 343 remain pending relevant musculoskeletal review. No public access flags changed and no illustrations were added.
