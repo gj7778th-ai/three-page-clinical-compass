@@ -28,6 +28,8 @@ export const standaloneGuides = [
   { slug: "symptom-navigation", title: "Symptom Assessment & Presentation Navigation" },
   { slug: "presentation-index", title: "Body-System Assessment & Presentations Index" },
   { slug: "diagnostic-panels", title: "Diagnostic Panels & Investigation Stewardship" },
+  { slug: "imaging-results", title: "Imaging Results: Patient-Friendly Interpretation & GP Action" },
+  { slug: "pathology-results", title: "Pathology & Serology Results: Patient-Friendly Interpretation & GP Action" },
   { slug: "gp-domain-practice", title: "Applying GP Domains in Clinical Practice" },
   { slug: "clinical-library", title: "Using Clinical Guides in Complex & Remote Care" },
   { slug: "physical-signs", title: "Physical Signs: Recognition & Interpretation" },
