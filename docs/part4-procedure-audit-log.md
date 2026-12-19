@@ -805,3 +805,10 @@ This clarification expands the audit scope; it does not alter the 329 selected-t
 - Cumulative after 41/329 selected topics: **1 built, 22 partially built, 18 totally unbuilt; 288 awaiting reconciliation; 0 clinically approved/release-ready**.
 - Rechecked the Aussie source index and src/lib/chapters.ts. Explicit Diagnostics & Monitoring entries: ECG, spirometry, peak flow, ABI/ABPI, ABPM/orthostatic BP, Holter fitting/trace analysis and pure-tone audiometry/tympanometry. Current Part 4 category lists ECG, spirometry, peak flow and ABI, but ABPM, Holter and audiometry/tympanometry still need dedicated catalogue entries/chapters. Topic-specific requirements are recorded in batch 4 report.
 - Continue auditing the wider source index for diagnostic test-performance workflows outside the explicit Diagnostics & Monitoring classification; do not treat the eight entries as an exhaustive list of every diagnostic procedure.
+
+
+## Diagnostic recording catalogue additions (19 December 2026)
+- Updated src/lib/chapters.ts to add **24-hour ABPM and orthostatic BP recording** and **Holter monitor fitting/event diary/trace-quality checks** under Cardiorespiratory Tests.
+- Added a separate **Diagnostic Monitoring & Audiology** category with **pure-tone audiometry** and **impedance audiometry/tympanometry** topics. These are distinct from paediatric hearing/vision screening.
+- This is a catalogue/navigation addition only. It does **not** mean the dedicated chapters have been authored, clinically checked, or released. Keep all four topics as pending chapter builds; ABI/ABPI also remains without a dedicated canonical chapter despite appearing in the catalogue.
+- Catalogue change commit: e0a6df95d50766cbb7d5aefd9019efaabb95367e.
