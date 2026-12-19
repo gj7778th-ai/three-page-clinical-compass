@@ -62,3 +62,8 @@ The earlier audit identified seven legacy FPM chapters that require specialist c
 ## Audit limitation
 
 This register contains confirmed decisions for the items listed above and a rolling triage of the wider catalogue. It does **not** claim that all 700 compendium records, all 369 main-atlas records, all 61 Aussie chapters or all earlier PR topics have already been individually compared and clinically reviewed. Continue the audit batch-by-batch and update this register as duplicates, non-go items and review decisions are confirmed.
+
+
+## Link to the complete 700-topic reconciliation
+
+The complete item-by-item list of probable overlaps, manual-review candidates, no-close-title-match candidates, quarantined entries and within-source duplicate candidates is maintained in `docs/part4-700-topic-reconciliation.md`. No-close-title-match entries are candidates for additional coverage, not confirmed unique procedures.
