@@ -370,3 +370,10 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - Added the Queensland 2025 emergency pathway: battery/magnet urgency, first-attempt success principle, single-attempt limit, method selection by object type, direct-vision requirements, cooperation/positioning, stopping rules, post-removal inspection and caregiver safety-netting.
 - Removed the unverified generic illustration. Images remain deferred until text audit is complete.
 - Checked against Children's Health Queensland QPEC 2025, Queensland Primary Clinical Care Manual 12th ed (2025), RACGP AJGP 2024 and Perth Children's Hospital guidance.
+
+
+### Procedure 003 — Suprapubic bladder aspiration in infants (19 December 2026)
+- Replaced a single malformed section and mismatched image with a 15-section chapter and 10-point checklist.
+- Added current RCH guidance on indication/alternatives, contraindications, real-time ultrasound bladder assessment, analgesia, asepsis, limited attempts, specimen labelling and no-delay sepsis treatment.
+- Removed the unvalidated schematic plate. Image phase remains deferred.
+- Source: RCH Melbourne Suprapubic aspirate guideline, NICE NG224 and Safer Care Victoria neonatal urine sampling guidance.
