@@ -19,7 +19,7 @@
 
 **Please note:** the checklist covers the 700 recovered compendium topics. The wider app has other indexed procedures outside these 700; this checklist does not silently remove those.
 
-## RETained — pending content audit (353)
+## Pending content audit (353)
 
 _Pending content audit._
 
