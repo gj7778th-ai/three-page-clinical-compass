@@ -746,3 +746,10 @@ A rolling audit register has been added at `docs/part4-duplicate-and-non-go-audi
 - Batch detail: `docs/part4-selected-topic-reconciliation-batch-03.md`.
 - Cumulative audit: **31/329 selected topics reviewed**; 1 fully covered, 13 partial, 17 not adequately covered; 0 clinically approved/release-ready.
 - Next batch: #99, #101, #102, #113, #114, #118, #120, #124, #125 and #126.
+
+
+## Diagnostic recording procedures — additional scope check (19 December 2026)
+The user correctly noted that recording/diagnostic procedures include spirometry and audiometry. These must not be lost in the selected-topic reconciliation:
+- **#228 Office Spirometry: Calibration, Performance & ATS/ERS Quality Criteria** is in the 329 selected build queue. Its recovered body is in `drafts/hidden-sheets/compendium-201.json`; the separate Aussie source index also lists **Aussie-source #2 Diagnostic Spirometry & Reversibility Testing**, linked to `procedure-015-office-spirometry`, with status `draft_pending_review`. Count as existing draft content, not clinically approved or fully audited.
+- **Aussie-source #33 Pure Tone Audiometry & Impedance Tympanometry** exists in `drafts/hidden-sheets/aussie-source-index.json`, volume 2, Diagnostics & Monitoring, but has no canonical chapter mapping and is not currently present in the 329 selected consolidated build list. It must be retained as an additional diagnostic-recording chapter candidate and reconciled separately; do not silently count it as one of the 329.
+- These are recording/test-performance procedures, not simply disease assessment or result-interpretation chapters. Their chapter format should cover equipment/setup, calibration/quality control, patient preparation/instructions, test performance, artefact/quality criteria, recording/documentation, interpretation limits, infection control, contraindications/precautions and referral/escalation.
