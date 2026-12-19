@@ -17,3 +17,11 @@ User explicitly selected these recovered source procedure numbers to KEEP:
 143, 144, 146, 148, 149, 151, 152, 153, 155, 156, 165, 185, 191, 197, 198, 202, 210, 224, 226, 227, 228, 230, 231, 232, 236, 237, 238, 239, 240, 242, 243, 244, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 261, 262, 263.
 
 Selection means retain the topic in GP Atlas Part 4, not automatic approval as a GP-performed procedure. Specialist, hospital-only, or high-risk topics must be rewritten to the appropriate recognition, assessment, stabilisation, scope/competency, and referral level, or quarantined for specialist review. Do not publish unsafe procedural instructions.
+
+## Batch 1C — submitted 2026-12-19
+
+User explicitly selected these recovered source procedure numbers to KEEP:
+
+264, 265, 266, 267, 271, 272, 274, 277, 278, 279, 280, 290, 292, 295, 297, 300, 301, 303, 356, 363, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 378, 379, 383, 384, 388, 389, 395, 396, 398, 399, 400, 401, 402, 403, 404, 405, 406.
+
+Selection means retain the topic in GP Atlas Part 4, not automatic approval as a GP-performed procedure. Specialist, hospital-only, or high-risk topics must be rewritten to the appropriate recognition, assessment, stabilisation, scope/competency, and referral level, or quarantined for specialist review. Do not publish unsafe procedural instructions.
