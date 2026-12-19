@@ -736,3 +736,13 @@ A rolling audit register has been added at `docs/part4-duplicate-and-non-go-audi
 - Batch detail: `docs/part4-selected-topic-reconciliation-batch-02.md`.
 - Cumulative audit: **21/329 selected topics reviewed**; 1 fully covered, 11 partial, 9 not adequately covered; 0 clinically approved/release-ready.
 - Next batch: #73, #75, #76, #77, #78, #79, #87, #94, #97 and #98.
+
+
+## Selected-topic reconciliation — Batch 3 (19 December 2026)
+- Audited #73, #75, #76, #77, #78, #79, #87, #94, #97 and #98 against source bodies and candidate chapter JSON.
+- Results: **0 fully covered**, **2 partial overlaps** (#73 and #75), and **8 not adequately covered**. None clinically signed off/release-ready.
+- Rejected unrelated automated mappings: diagnostic peritoneal lavage → pleural aspiration; paraphimosis → lumbar puncture; priapism aspiration → pleural aspiration; sexual-assault forensic care → eye examination; epicondylitis injection → polynucleotide injection; olecranon bursitis aspiration → pleural aspiration.
+- Specialist/hospital-only topics remain scope-limited; source drafts are not endorsed as GP how-to instructions.
+- Batch detail: `docs/part4-selected-topic-reconciliation-batch-03.md`.
+- Cumulative audit: **31/329 selected topics reviewed**; 1 fully covered, 13 partial, 17 not adequately covered; 0 clinically approved/release-ready.
+- Next batch: #99, #101, #102, #113, #114, #118, #120, #124, #125 and #126.
