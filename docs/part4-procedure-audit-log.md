@@ -753,3 +753,32 @@ The user correctly noted that recording/diagnostic procedures include spirometry
 - **#228 Office Spirometry: Calibration, Performance & ATS/ERS Quality Criteria** is in the 329 selected build queue. Its recovered body is in `drafts/hidden-sheets/compendium-201.json`; the separate Aussie source index also lists **Aussie-source #2 Diagnostic Spirometry & Reversibility Testing**, linked to `procedure-015-office-spirometry`, with status `draft_pending_review`. Count as existing draft content, not clinically approved or fully audited.
 - **Aussie-source #33 Pure Tone Audiometry & Impedance Tympanometry** exists in `drafts/hidden-sheets/aussie-source-index.json`, volume 2, Diagnostics & Monitoring, but has no canonical chapter mapping and is not currently present in the 329 selected consolidated build list. It must be retained as an additional diagnostic-recording chapter candidate and reconciled separately; do not silently count it as one of the 329.
 - These are recording/test-performance procedures, not simply disease assessment or result-interpretation chapters. Their chapter format should cover equipment/setup, calibration/quality control, patient preparation/instructions, test performance, artefact/quality criteria, recording/documentation, interpretation limits, infection control, contraindications/precautions and referral/escalation.
+
+
+## Additional user-requested procedure scope — frenulum, circumcision, ear and minor skin procedures (19 December 2026)
+
+The following must be explicitly represented as distinct procedure topics in the Part 4 reconciliation/build queue. Do not assume that a related title or a broad surgery chapter provides adequate coverage. Existing source mappings below are leads only; the full chapter body must be inspected before assigning a completion status.
+
+### Frenulum procedures
+- **Lingual frenotomy / tongue-tie release** — already present in the selected 329 queue as **#246 Neonatal & Infant Frenotomy (PR-06)**. Keep as a dedicated paediatric procedure chapter, with age-appropriate assessment, functional indication, consent, feeding/lactation assessment, alternatives, bleeding/airway/infection risks, aftercare and follow-up. Avoid implying that an anatomical appearance alone establishes an indication.
+- **Penile frenulum breve / frenuloplasty or frenulotomy** — add as a separate scope candidate; do not conflate with circumcision, paraphimosis reduction or general genital examination. Requires urology-led assessment/referral boundaries and specialist review of any operative technique.
+- Terminology must be checked carefully: *frenotomy* (division/release) and *frenuloplasty* (reconstructive procedure) are not interchangeable in every context.
+
+### Circumcision
+- **Adult/child male circumcision** — Aussie source index **#21**, mapped to `det-006-circumcision-adult-child`; reconcile the full source body and age-specific content.
+- **Neonatal circumcision** — selected queue **#101 Neonatal Circumcision: Plastibell & Gomco Clamp (safpm-117b)**. Keep separate from adult/older-child circumcision because indications, consent/guardianship, anatomy, analgesia, devices, safeguarding and complication pathways differ.
+- Both require a clear scope/credentialing and jurisdictional governance gate; do not publish device-specific operative instructions as routine GP guidance without specialist clinical review.
+
+### Ear and piercing procedures
+- **Split/cleft earlobe repair (lobuloplasty)** — Aussie source **#14**, mapped to `procedure-176-split-earlobe-repair-lobuloplasty`; retain as a dedicated repair chapter and audit actual body.
+- **Embedded earlobe stud / butterfly-back removal** — Aussie source **#13**, currently no canonical mapping; create/reconcile a distinct minor-procedure chapter. Include embedded/overgrown jewellery, infection, tissue injury, allergy and escalation considerations.
+- **Ear piercing / ear-stud insertion** — add as a separate procedure candidate; do not treat removal of an embedded stud as coverage of insertion. Include consent, age/guardian requirements, infection prevention, material allergy, site selection, aftercare and complications; verify applicable Australian state/territory requirements and local infection-control standards.
+- **Auricular haematoma evacuation and bolster care** — Aussie source **#12**, mapped to `procedure-045-auricular-and-earlobe-surgery`; assess separately from earlobe repair and piercing.
+
+### Minor skin and ring-related procedures
+- **Skin-tag (acrochordon) removal** — selected queue **#25** and **#274** contain related topics; compare full bodies and consolidate only after confirming scope, lesion-selection safeguards, histopathology triggers and technique coverage.
+- **Digital ring removal from a swollen/strangulated finger** — selected queue **#10** and **#247**; reconcile overlap, preserving urgent neurovascular assessment and escalation for threatened digit. This is not the same as skin-tag removal.
+- The phrase “skin rings” is not a standard procedure title; interpret provisionally as skin tags only where context supports that meaning, and do not create an invented procedure from the phrase.
+
+### Reconciliation rule
+These additions do not silently change the **329 explicitly selected source-topic count**. #101 and #246 are already in that queue; the Aussie source topics #12–14 and #21 are additional crosswalk leads, while penile frenuloplasty/frenulotomy and ear-stud insertion are new scope candidates pending catalogue/source verification. Do not count them as built until a complete, clinically relevant chapter body is audited. Maintain separate content-completion and clinical-sign-off statuses. Images remain deferred until text audit and approval.
