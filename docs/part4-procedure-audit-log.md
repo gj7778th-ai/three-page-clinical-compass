@@ -782,3 +782,18 @@ The following must be explicitly represented as distinct procedure topics in the
 
 ### Reconciliation rule
 These additions do not silently change the **329 explicitly selected source-topic count**. #101 and #246 are already in that queue; the Aussie source topics #12–14 and #21 are additional crosswalk leads, while penile frenuloplasty/frenulotomy and ear-stud insertion are new scope candidates pending catalogue/source verification. Do not count them as built until a complete, clinically relevant chapter body is audited. Maintain separate content-completion and clinical-sign-off statuses. Images remain deferred until text audit and approval.
+
+
+### Expanded piercing procedures — insertion and removal (user clarification, 19 December 2026)
+
+Treat piercing as a small family of distinct procedure chapters/pathways, not a single ear-stud topic:
+
+- **Ear piercing insertion** — earlobe and, where within the stated service scope, cartilage/upper-ear piercing. Distinguish low-risk earlobe piercing from cartilage piercing, which has materially different infection and perichondritis risks.
+- **Ear jewellery removal** — routine removal/replacement where uncomplicated; removal of tight, embedded, overgrown, infected or partially buried studs and backs as a separate complication pathway, with escalation when removal risks tissue damage or the jewellery is not safely accessible.
+- **Other cutaneous/body piercing insertion** — consider common non-ear sites (e.g. nose, eyebrow, lip/oral, navel and other surface piercings) as separate site-specific scope entries or a structured chapter with distinct site modules. Do not imply all sites are suitable for routine primary-care performance; oral, genital, nipple, deep-cartilage and other higher-risk sites require explicit scope, consent, safeguarding and referral boundaries.
+- **Other cutaneous/body piercing removal** — routine jewellery removal and complication management (embedded/retained jewellery, infection, swelling, tissue overgrowth, trauma, suspected migration/rejection and allergic/contact reactions) must be distinguished. Site-specific anatomy and risks determine whether removal is appropriate in primary care or requires urgent/specialist care.
+- **Piercing tract closure / repair** — not assumed to be part of routine jewellery removal; record separately if the catalogue/source contains a procedure for repair of an enlarged, torn or persistently patent piercing tract.
+
+Each relevant chapter must cover patient selection and consent (including age/guardian and capacity requirements), site-specific anatomy and contraindications, sterile technique and infection prevention, jewellery/material allergy (including nickel sensitivity), aftercare, expected healing, complications, red flags, documentation and Australian state/territory regulatory requirements. Verify current local rules and professional standards before publication. Do not provide a universal technique for all body sites.
+
+This clarification expands the audit scope; it does not alter the 329 selected-topic tally and does not establish that these topics are already present or complete in the app. Inspect the catalogue and source library for existing site-specific material before creating new canonical entries; preserve source records and avoid duplicate chapters by body comparison.
