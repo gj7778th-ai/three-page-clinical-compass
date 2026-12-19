@@ -820,3 +820,17 @@ This clarification expands the audit scope; it does not alter the 329 selected-t
 - Cumulative after 51/329 selected topics: **2 built (one is a duplicate topic already covered), 28 partially built, 21 totally unbuilt; 278 awaiting reconciliation; 0 clinically approved/release-ready**.
 - Main findings: paraphimosis #127 overlaps rewritten #77; wound debridement #129 partially covered by procedure-040; hydrocele/spermatocele #131 has no safe GP chapter; oxygen delivery #132 needs its own current device/target chapter; neuromuscular blockade #136 and spinal anaesthesia #138 remain specialist-only and unbuilt; Bier block #137 has only unsafe historical material; reprocessing #140 is partly covered by sheet-001 and requires AS 5369:2023-aligned workflow; IUD insertion #143 duplicates already reviewed #62; IUD removal/lost strings #144 needs a dedicated missing-string pathway.
 - Historical source dosing/technical recipes for neuromuscular blockade, Bier block, spinal anaesthesia, hydrocele surgery, oxygen delivery and steriliser cycles are quarantined from clinical reuse.
+
+
+## Selected-topic reconciliation — Batch 6 (19 December 2026)
+
+Reviewed selected source topics #145, #146, #148, #149, #151, #152, #153, #155, #156 and #165 against actual chapter bodies and recovered source drafts. Detailed report: `docs/part4-selected-topic-reconciliation-batch-06.md`.
+
+- **Built:** 3 — #152 suture materials/needle selection (with knot mechanics cross-link), #153 subcuticular/buried closure (Sheet 005 plus companion closure chapter), #156 undermining/haemostasis (Sheet 008).
+- **Partially built:** 5 — #145 Pipelle endometrial sampling, #146 Bartholin Word catheter, #149 surgical hand scrub/gowning/closed gloving, #151 local anaesthetic infiltration/buffering/maximum-dose reference, #155 elliptical excision/M-plasty.
+- **Totally unbuilt:** 2 — #148 vaginal ring/Gellhorn pessary fitting, #165 O-to-Z flap.
+- Rejected false crosswalks: #148 mapped to penile ring block; #165 mapped to O–S flap. These are not equivalent topics.
+- Historical AI source drafts for #145, #146 and #165 remain unverified and are not to be treated as clinical instructions. Fixed procedural recipes and geometry require specialty verification.
+- Images remain deferred. All three built items remain subject to specialty review; none is clinically signed off or release-ready.
+
+**Cumulative selected-topic tally after 61/329:** built 5 (including one duplicate already covered by #62), partially built 33, totally unbuilt 23, awaiting audit 268, clinically approved/release-ready 0. These are working audit statuses, not clinical sign-off.
