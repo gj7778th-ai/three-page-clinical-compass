@@ -391,3 +391,15 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - **Procedure 029 — Drainage of peritonsillar abscess:** rebuilt around airway-first triage and hospital/ENT procedural scope; removed any implication of routine GP drainage and added deep-neck infection/vascular injury safeguards.
 - **Procedure 030 — Management of epistaxis:** rebuilt first-aid and escalation pathway; added timed compression, posterior bleed red flags, selective cautery, bilateral septal cautery avoidance, packing governance and antithrombotic review.
 - Removed existing unverified plates pending the separate two-image phase. Sources checked include ASOHNS 2024 tonsillectomy guidance, Victorian Eye and Ear quinsy guideline, Queensland ENT prioritisation and Australian epistaxis guidance.
+
+
+### Paediatric and neonatal procedure repair batch (19 December 2026)
+- **Procedure 001 — Childhood immunisation:** rebuilt 12 sections; current AIR/schedule, cold chain, vaccine-specific contraindications/routes, anaphylaxis readiness and documentation.
+- **Procedure 002 — Paediatric IM injection:** rebuilt 12 sections; separated vaccine and non-vaccine rules, weight-based dose checks, anatomy/site/needle selection, comfort and complications.
+- **Procedure 004 — Peripheral IV cannulation:** rebuilt 12 sections against RCH November 2025 guidance; added difficult-access assessment, two-attempt escalation, asepsis, extravasation monitoring and removal.
+- **Procedure 005 — Intraosseous access:** rebuilt 12 sections against RCH guidance; added device-specific site selection, contraindications, confirmation, analgesia, compartment-syndrome monitoring and conversion.
+- **Procedure 006 — Paediatric lumbar puncture:** rebuilt 13 sections against RCH guidance; added senior review, raised-ICP/instability safeguards, antibiotic priority, imaging limitations, analgesia and attempt limits.
+- **Procedure 007 — Mantoux test:** rebuilt 12 sections; clarified product-specific intradermal administration, 48–72-hour trained reading, induration measurement and risk-based TB service interpretation.
+- **Procedure 008 — Neonatal resuscitation:** rebuilt 11 sections against ANZCOR 13.3/13.4; emphasised ventilation effectiveness, heart-rate response, titrated oxygen, preterm differences and post-resuscitation care.
+- **Procedure 010 — Kangaroo mother care:** rebuilt 12 sections against WHO 2025; added immediate/prolonged KMC criteria, caregiver assessment, airway-safe positioning, monitoring, lines/support and safe-sleep distinction.
+- Removed legacy unverified plates from the eight records pending the separate illustration phase. Specialist review remains required before clinical release.
