@@ -228,4 +228,24 @@ Three additional foundational sheets were rewritten and synchronised across hidd
 - Updated hidden sheets: Sheet 001 (13 sections, 10 checks), Sheet 002 (10 sections, 8 checks), Sheet 004 (11 sections, 10 checks).
 - Updated index summaries and upstream catalogue summaries/keywords; stale flashcards removed from these source catalogue records.
 - Original IDs and slugs preserved; no new illustrations generated.
-- All five sheets in the two skin-procedure batches (Sheets 001, 002, 004, 006, 009 and 010 — six records total) remain educational rewrites pending specialist review and local governance. The wider Part 4 audit remains incomplete.
+- All six sheets in the two skin-procedure batches (Sheets 001, 002, 004, 006, 009 and 010) remain educational rewrites pending specialist review and local governance. The wider Part 4 audit remains incomplete.
+## Closure and haemostasis text audit batch — 19 December 2026
+
+Two further foundational sheets were rewritten and synchronised across hidden-sheet records, app index summaries and upstream source catalogue summaries. Illustrations remain deferred.
+
+### Sheet 005 — Suturing techniques, knots and wound-edge eversion
+- Replaced rigid 90-degree needle entry, fixed bite dimensions and simplistic claims about running closure strength with technique-specific principles based on wound geometry, tissue, tension and operator competence.
+- Added interrupted, mattress, buried dermal, running and subcuticular technique selection; knot security and material dependence; avoiding strangulation, ischaemia and cheese-wiring; completion reassessment and scope limits.
+- Added pre-closure assessment of contamination, tissue viability, neurovascular/tendon function and whether primary closure is appropriate.
+- References: DermNet suturing techniques; AAFP practical wound-closure guidance; user-uploaded excision/suturing reference reviewed critically.
+
+### Sheet 008 — Undermining, haemostasis and postoperative bleeding
+- Removed fixed adrenaline wait, fixed mandatory pressure duration and automatic haematoma drainage instructions.
+- Reframed undermining as anatomy-led, limited dissection in a site-appropriate plane with repeated perfusion checks; explicitly rejects blind sweeping/clamping/cautery.
+- Added direct-vision haemostasis, electrosurgery device/fire precautions, patient-specific anticoagulant assessment, postoperative bleeding first aid, haematoma triage and escalation.
+- References: Australian College of Dermatologists infection-control guide; Queensland Health skin-antisepsis guideline; RACGP postoperative wound-management guidance; uploaded excision/suturing guide reviewed critically.
+
+### Batch verification and limitations
+- Updated hidden sheets: Sheet 005 (13 sections, 10 checks), Sheet 008 (13 sections, 10 checks).
+- Updated app index summaries and upstream source catalogue summaries/keywords; stale source-catalogue flashcards removed.
+- Original IDs/slugs retained; plates remain empty. These chapters are educational rewrites pending specialist review and local governance, not procedural credentialling.
