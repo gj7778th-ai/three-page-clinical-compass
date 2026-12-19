@@ -356,3 +356,10 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - Sources: RACGP eye-presentation curriculum and 2026 glaucoma framework, NSW Health ECAT adult ocular assessment, and RCH Melbourne eye examination/acute eye injury guidance.
 
 **Status:** educational rewrite pending clinical review and local governance. Plates remain empty pending completion of the full text audit.
+
+
+### Procedure 023 — Ophthalmological treatments (19 December 2026)
+- Replaced the brief AI-drafted six-section outline with a 15-section clinically structured chapter and 10-point checklist.
+- Added immediate chemical irrigation without delay, pH-guided reassessment, open-globe precautions, urgent red flags, limits on corneal foreign-body removal, safe topical drop/ointment technique, storage/expiry and patient teach-back.
+- Removed the unverified generic eye-drop schematic; image phase remains deferred.
+- Checked against RCH Melbourne acute eye injury guidance, NHS eye injury/red-eye guidance, AAO EyeWiki and College of Optometrists chemical trauma guidance. Requires local ophthalmology review before release.
