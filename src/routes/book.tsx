@@ -56,7 +56,7 @@ const HIDDEN_SKILLS = ["30 Domains of a GP Consultation", "Specialty Quick Guide
 // Imaging is shown inside the Pathology chapter (pathology first, radiology second).
 const IMAGING = "Choosing & Interpreting Imaging", PATHOLOGY = "Choosing & Interpreting Pathology";
 // Standalone chapters without a /ref page open the app page that holds their content (owner: chapter 67 did not open).
-const ALT_PAGE = { "symptom-navigation": "/symptoms", "presentation-index": "/contents", "gp-domain-practice": "/gp-domains", "physical-signs": "/signs", "clinical-library": "/guide", "diagnostic-panels": "/panels" } as const;
+const ALT_PAGE = { "symptom-navigation": "/symptoms", "presentation-index": "/contents", "gp-domain-practice": "/gp-domains", "physical-signs": "/signs", "clinical-library": "/guide", "diagnostic-panels": "/panels", "pathology-results": "/guide/pathology-results", "imaging-results": "/guide/imaging-results" } as const;
 const altOf = (slug?: string) => (slug && slug in ALT_PAGE ? ALT_PAGE[slug as keyof typeof ALT_PAGE] : undefined);
 // Old index chapters 3–4 removed from the Book (owner 9 Dec 2026); their presentations live in their system chapters; /symptoms and /contents stay.
 const REMOVED_INDEX = ["Symptom Assessment & Presentation Navigation", "Body-System Assessment & Presentations Index"];
