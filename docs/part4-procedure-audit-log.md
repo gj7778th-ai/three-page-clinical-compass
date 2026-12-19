@@ -541,3 +541,11 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - **Procedure 172 — Intralesional triamcinolone:** rebuilt 12 sections/8 checks; clarified hypertrophic scar vs keloid, site-specific concentration, dermal plane, atrophy/pigment risk, reassessment and combination therapy.
 - **Procedure 173 — Silicone sheets and pressure garments:** rebuilt 11 sections/8 checks; added Cochrane evidence limitations, healed-skin silicone use, custom garment fitting, no universal 23-hour/20–30 mmHg recipe and skin/perfusion monitoring.
 - Removed unverified plates pending image phase. Sources checked include Ahpra/Medical Board, ARPANSA, DermNet, KECORT and Cochrane.
+
+
+### Scar surgery, cosmetic governance and eyelid/earlobe repair batch (19 December 2026)
+- **Procedure 174 — Surgical excision of scars:** rebuilt 12 sections/8 checks; added scar classification/maturity, functional contracture timing, keloid recurrence and planned adjuvant treatment, tension-reducing options, histology and long-term follow-up.
+- **Procedure 175 — Aesthetic practice regulation/consent/treatment sequencing:** rebuilt 13 sections/8 checks; corrected universal cooling-off claim, separated Medical Board/Ahpra rules, added individual injectable consultation, under-18 restrictions, advertising/photography consent, lawful product supply and clinically driven sequencing.
+- **Procedure 176 — Split earlobe repair:** rebuilt 12 sections/8 checks; added cleft classification, tissue/perfusion preservation, inferior margin alignment, aftercare, delayed re-piercing and referral boundaries.
+- **Procedure 177 — Upper blepharoplasty:** rebuilt 12 sections/8 checks; removed fixed sex/ethnicity incision distances and pinch recipes; added ocular surface, brow/ptosis, Bell phenomenon, eyelid closure, conservative tissue preservation and orbital emergency recognition.
+- Removed unverified plates pending image phase. Sources checked include S2k scar guideline, AAO, Ahpra/Medical Board and Cleveland Clinic.
