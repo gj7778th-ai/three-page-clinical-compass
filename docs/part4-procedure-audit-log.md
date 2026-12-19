@@ -477,3 +477,11 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - **Procedure 143 — Dermal fillers:** expanded to 12 sections/8 checks; strengthened product distinctions, vascular anatomy, consent, limitations of aspiration/cannula and emergency vision/neurology transfer.
 - **Procedure 144 — Hyaluronidase for HA vascular occlusion:** rebuilt 13 sections/8 checks; removed unreviewed fixed aspirin/prednisolone and repeat-hourly recipe; added CMAC high-dose pulsed principles, perfusion reassessment, no routine nitroglycerin/steroids and immediate ED transfer for ocular/neurological signs.
 - Removed unverified plates pending the separate image phase. All aesthetic injection procedures require independent clinical review, credentialling and emergency readiness before release.
+
+
+### Aesthetic peel and biostimulator procedure repair batch (19 December 2026)
+- **Procedure 145 — Glycolic acid 70% peel:** rebuilt 12 sections/8 checks; removed universal 2–3 minute rule, added product-specific timing/neutralisation, skin-barrier and phototype selection, overexposure response and complication care.
+- **Procedure 146 — TCA 30–35% with Jessner:** rebuilt 12 sections/8 checks; clarified specialist-only medium-depth scope, TCA is not chemically neutralised, frosting is an imperfect depth marker and scarring/pigment risk requires conservative selection.
+- **Procedure 147 — Calcium hydroxylapatite:** rebuilt 11 sections/8 checks; replaced universal dilution/needle/cannula/bolus recipes with product-specific IFU, excluded sites, off-label consent, vascular risk and irreversibility safeguards.
+- **Procedure 148 — Poly-L-lactic acid:** rebuilt 12 sections/8 checks against Australian Sculptra IFU v4.6; corrected generic reconstitution/time assumptions, qualified 5-5-5 as product-specific and added nodule/vascular complication pathways.
+- Removed unverified plates pending image phase. All medium-depth peels and injectable biostimulators require independent specialist review, product-specific training and emergency readiness.
