@@ -549,3 +549,11 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - **Procedure 176 — Split earlobe repair:** rebuilt 12 sections/8 checks; added cleft classification, tissue/perfusion preservation, inferior margin alignment, aftercare, delayed re-piercing and referral boundaries.
 - **Procedure 177 — Upper blepharoplasty:** rebuilt 12 sections/8 checks; removed fixed sex/ethnicity incision distances and pinch recipes; added ocular surface, brow/ptosis, Bell phenomenon, eyelid closure, conservative tissue preservation and orbital emergency recognition.
 - Removed unverified plates pending image phase. Sources checked include S2k scar guideline, AAO, Ahpra/Medical Board and Cleveland Clinic.
+
+
+### Orbital emergency, facial reconstruction and botulinum toxin repair batch (19 December 2026)
+- **Procedure 178 — Retrobulbar haematoma/lateral canthotomy and cantholysis:** rebuilt 13 sections/8 checks; removed unsupported fixed 60–90 minute irreversibility claim and detailed unreviewed incision recipe; added clinical OCS recognition, no imaging delay, canthotomy plus cantholysis, open-globe caution and immediate reassessment.
+- **Procedure 179 — Facial reconstruction principles:** rebuilt 12 sections/8 checks; corrected universal random-flap length:width ratios, added reconstructive ladder, aesthetic subunits, critical free-margin protection, vascular supply and flap monitoring.
+- **Procedure 180 — Glabellar botulinum toxin:** rebuilt 11 sections/8 checks; removed cross-brand dose conversion and fixed injection map; added brand-specific PI, individualized muscle/brow assessment, ptosis precautions and corrected aftercare.
+- **Procedure 181 — Frontalis botulinum toxin:** rebuilt 11 sections/8 checks; removed fixed dose/grid and Spock-brow correction recipe; added frontalis-as-brow-elevator assessment, product-specific dosing and ptosis/dry-eye safeguards.
+- Removed unverified plates pending image phase. Sources checked include ACI Eye Emergency Manual, AAO/MSD Manual, AccessSurgery and product-specific botulinum toxin information.
