@@ -418,3 +418,11 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - **Procedure 035 — Skin biopsy:** rebuilt with melanoma-safe sampling, technique selection, specimen media/orientation, pathology request and closed-loop results tracking.
 - **Procedure 036 — Cryotherapy:** removed unrelated total-body skin examination text from active cryotherapy instructions; preserved the recovered text in an archival field for separate catalogue recovery. Rebuilt cryotherapy indications, contraindications, individualised freeze parameters, aftercare and follow-up.
 - Removed unverified plates pending the separate two-image phase. Sources checked include PCH/QAS post-tonsillectomy bleeding, ASCIA, RACGP AJGP, RCPA, and DermNet.
+
+
+### Skin surgery and wound-care procedure repair batch (19 December 2026)
+- **Procedure 037 — Curettage/electrosurgery/RF:** rebuilt selection and safety controls; added high-risk lesion exclusions, implanted-device precautions, smoke evacuation, energy/device-specific use and follow-up.
+- **Procedure 038 — Epidermoid/pilar cyst excision:** rebuilt clinical selection, differential diagnosis, inflamed versus infected distinction, delayed definitive excision, complete capsule principles and antibiotic stewardship.
+- **Procedure 039 — Compression bandaging for venous ulcers:** rebuilt arterial assessment and compression safety, including ABI limitations in diabetes/CKD, mixed disease referral, trained application, immediate neurovascular checks and stop criteria.
+- **Procedure 040 — Wound debridement:** rebuilt tissue identification, perfusion/infection assessment, stable heel eschar and pyoderma gangrenosum precautions, conservative versus surgical scope and urgent infection escalation.
+- Removed unverified plates pending the image phase. Sources checked include RACGP, PCDS, IDSA, Australian Prescriber, ANZSVS and Australian diabetic-foot wound guidance.
