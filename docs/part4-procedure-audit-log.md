@@ -317,3 +317,16 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - Checklist: 12 items; plates empty. Guidance checked against National Asthma Council Australia's Australian Asthma Handbook and TSANZ acute oxygen guidance.
 
 **Status:** educational rewrite pending clinician review and local governance. Paediatric dosing is intentionally not included in this adult-oriented chapter. Illustration work remains deferred pending completion of the full text audit.
+
+
+## Procedure 020 venepuncture rewrite — 19 December 2026
+
+**Procedure 020 — Venepuncture** has been expanded from a short draft into a 14-section adult peripheral venous collection chapter with a 15-item checklist. Original slug and code retained; existing schematic removed from the active plates pending the later illustration phase because it was explicitly unverified and not a substitute for reviewed procedural illustrations.
+
+- Added patient identification and consent, test-specific preparation, site selection/anatomy, equipment, antisepsis, stepwise collection, order of draw/tube fill/mixing, bedside labelling, transport, aftercare, complications, quality safeguards and governance.
+- Corrected overly generic advice about limb restrictions: functioning fistula/graft, active IV infusion/transfusion, recent access and unsuitable local tissue are avoided; previous mastectomy/lymphoedema risk is referred to local policy and individual assessment rather than an unqualified universal rule.
+- No universal tube-colour order is hard-coded. The receiving laboratory's current order-of-draw and tube guide governs because additives/colours and special handling vary. Added citrate fill-volume caution, winged-set dead-space note, bedside labelling and strict transfusion-sample identification.
+- Added safety device activation, immediate sharps disposal without recapping, minimising tourniquet stasis, avoiding vigorous fist pumping, patient positioning for syncope risk, prolonged pressure where bleeding risk exists, and stop/escalation for nerve pain, arterial puncture or neurovascular compromise.
+- Sources: RCPA point-of-collection labelling guideline (latest approval December 2023), RCPA blood collection guidance, RCPA consent guidance updated April 2026, Australian HLTPAT002 competency standard, ACSQHC PoCT collection/traceability requirements and WHO phlebotomy guidance.
+
+**Status:** educational rewrite pending clinical review and local laboratory validation. Adult routine peripheral collection only; paediatric/neonatal, arterial, central-line and specialist collections excluded. Plates remain empty until the text audit is complete.
