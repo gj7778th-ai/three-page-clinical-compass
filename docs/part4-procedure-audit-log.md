@@ -557,3 +557,11 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - **Procedure 180 — Glabellar botulinum toxin:** rebuilt 11 sections/8 checks; removed cross-brand dose conversion and fixed injection map; added brand-specific PI, individualized muscle/brow assessment, ptosis precautions and corrected aftercare.
 - **Procedure 181 — Frontalis botulinum toxin:** rebuilt 11 sections/8 checks; removed fixed dose/grid and Spock-brow correction recipe; added frontalis-as-brow-elevator assessment, product-specific dosing and ptosis/dry-eye safeguards.
 - Removed unverified plates pending image phase. Sources checked include ACI Eye Emergency Manual, AAO/MSD Manual, AccessSurgery and product-specific botulinum toxin information.
+
+
+### Periorbital botulinum, botulinum preparation, deoxycholic acid and facial danger-zone batch (19 December 2026)
+- **Procedure 182 — Lateral canthal botulinum toxin:** rebuilt 11 sections/8 checks; removed fixed 3-point arc and cross-brand dose, added eyelid closure/dry-eye/lower-lid risk and corrected unsupported aftercare.
+- **Procedure 183 — Botulinum toxin preparation/safety:** rebuilt 13 sections/8 checks; removed universal 2.5 mL reconstitution, 4U/0.1 mL conversion, preservative-saline assumption and cross-brand dose ratios; added exact PI verification and individual consultation.
+- **Procedure 184 — Deoxycholic acid submental lipolysis:** rebuilt 12 sections/8 checks; critical correction: TGA lists BELKYRA AUST R 233201 as deleted from market on 31 December 2025 with supply reduction until exhausted. Historical PI dosing is explicitly not transferable to other products; verify lawful current supply and product-specific PI before any treatment.
+- **Procedure 185 — Facial/submental danger zones:** rebuilt 12 sections/8 checks; removed fixed landmark distances and generic safe planes, added variable anatomy, prior-procedure modifiers, product-specific boundaries and immediate visual/neurological emergency transfer.
+- Removed unverified plates pending image phase. Sources checked include TGA, AHPRA, CMAC and current product information.
