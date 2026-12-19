@@ -726,3 +726,13 @@ A rolling audit register has been added at `docs/part4-duplicate-and-non-go-audi
 - Rejected clinically unrelated automated mappings: shoulder dislocation → shoulder injection; pulled elbow → elbow dislocation; ring removal → tick removal; suprapubic cystostomy → IUD insertion; venous cutdown → umbilical venous catheterisation; chest tube removal → peripheral IV cannulation.
 - Batch detail: `docs/part4-selected-topic-reconciliation-batch-01.md`.
 - Next batch: #28, #34, #35, #38, #47, #50, #51, #54, #62 and #72.
+
+
+## Selected-topic reconciliation — Batch 2 (19 December 2026)
+- Audited the next 10 selected topics: #28, #34, #35, #38, #47, #50, #51, #54, #62 and #72.
+- Results: **1 fully covered at content-structure level** (#62), **7 partial overlaps requiring merge/expansion**, and **2 not adequately covered** (#34 and #54). None is clinically signed off/release-ready.
+- Rejected unrelated automated matches: shoulder dystocia → painful shoulder injection; basic obstetric ultrasound → microfocused cosmetic ultrasound.
+- The RSI chapter is explicitly quarantined and is not counted as a completed procedural checklist.
+- Batch detail: `docs/part4-selected-topic-reconciliation-batch-02.md`.
+- Cumulative audit: **21/329 selected topics reviewed**; 1 fully covered, 11 partial, 9 not adequately covered; 0 clinically approved/release-ready.
+- Next batch: #73, #75, #76, #77, #78, #79, #87, #94, #97 and #98.
