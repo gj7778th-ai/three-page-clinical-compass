@@ -384,3 +384,10 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - **Procedure 012 — Adult lumbar puncture:** replaced a one-section note with a 15-section safety framework; added meningitis treatment priority, contraindication assessment, anticoagulant review against local policy, imaging limitations, specimen handling and aftercare.
 - **Procedure 013 — Diabetic foot examination:** replaced a one-section note with a 14-section GP examination; added validated monofilament method, vascular limitations, risk classification, acute Charcot/infection/ischaemia escalation and prevention.
 - Removed unverified plates from these three records pending the separate illustration phase. All three require local specialist review before clinical release.
+
+
+### ENT procedure safety rewrite batch (19 December 2026)
+- **Procedure 028 — Tonsillectomy and adenoidectomy:** rebuilt as a specialist operation/referral chapter, clarified episode thresholds as decision aids rather than automatic indications, added OSA assessment and urgent post-tonsillectomy haemorrhage response.
+- **Procedure 029 — Drainage of peritonsillar abscess:** rebuilt around airway-first triage and hospital/ENT procedural scope; removed any implication of routine GP drainage and added deep-neck infection/vascular injury safeguards.
+- **Procedure 030 — Management of epistaxis:** rebuilt first-aid and escalation pathway; added timed compression, posterior bleed red flags, selective cautery, bilateral septal cautery avoidance, packing governance and antithrombotic review.
+- Removed existing unverified plates pending the separate two-image phase. Sources checked include ASOHNS 2024 tonsillectomy guidance, Victorian Eye and Ear quinsy guideline, Queensland ENT prioritisation and Australian epistaxis guidance.
