@@ -581,3 +581,15 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - **Procedure 192 — KTP 532 nm laser:** rebuilt 12 sections/8 checks; added wavelength distinction, epidermal melanin absorption and darker phototype risk, test spot, device-specific settings and eye safety.
 - **Procedure 193 — Alexandrite 755 nm laser:** rebuilt 12 sections/8 checks; separated long-pulsed hair removal from Q-switched/picosecond pigment mode; added phototype, hair/ink response, paradoxical cosmetic pigment darkening and device-specific safety.
 - Removed unverified plates pending image phase. Sources checked include DermNet, ARPANSA, AAD and specialist chemical peel/laser guidance.
+
+
+### Energy devices, autologous blood products and HA skin boosters repair batch (19 December 2026)
+- **Procedure 194 — Microfocused ultrasound:** rebuilt 12 sections/8 checks; removed generic transducer-depth/line recipes, added device-specific IFU/ARTG, fat-compartment and nerve-risk assessment, and realistic outcome counselling.
+- **Procedure 195 — Autologous PRP:** rebuilt 13 sections/8 checks; added conditional TGA exemption criteria, registered medical practitioner supervision, cosmetic-claim regulatory caveats, kit regulation, RCF/rotor/tube documentation and removed generic 3–7× platelet concentration and injection maps.
+- **Procedure 196 — PRF/i-PRF:** rebuilt 13 sections/8 checks; added TGA regulation and protocol heterogeneity, removed universal RPM/time recipes, clarified tube/RCF/time-to-spin documentation and evidence limitations.
+- **Procedure 197 — PN/PDRN:** rebuilt 13 sections/8 checks; distinguished PN from PDRN, added product-specific ARTG/lawful supply and evidence limits, removed generic papule map/session schedule; cross-linked Procedure 149.
+- **Procedure 198 — HA bioremodelling:** rebuilt 13 sections/8 checks; removed universal 5-point BAP map/0.2 mL and fixed course, added exact brand/ARTG/IFU verification and vascular emergency response.
+- **Procedure 199 — Non-crosslinked HA with amino acids:** rebuilt 13 sections/8 checks; removed fixed needle/bleb/cannula maps and session schedule, added product-specific evidence/regulatory verification and vascular safety.
+- **Procedure 200 — Acne scar assessment/treatment sequencing:** rebuilt 12 sections/8 checks; added active acne control, scar morphology, psychological suitability, phototype and evidence-based sequencing; removed rigid size cut-offs and incomplete sections.
+- **Procedure 201 — Fractional ablative laser:** rebuilt 13 sections/8 checks; added scar morphology, active acne/herpes preparation, phototype/PIH risk, device-specific settings, plume/eye protection and structured wound care.
+- Removed unverified plates pending image phase. TGA sources checked include PRP/PRF regulation guidance (updated 30 September 2024), autologous HCT exemptions and medical device rules.
