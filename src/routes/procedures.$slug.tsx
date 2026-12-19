@@ -47,6 +47,7 @@ function SheetInner({ p }: { p: AtlasSheet }) {
       <h1 className="font-display text-3xl font-bold">{p.title}</h1>
       <EducationNotice procedures />
       <Contents sections={p.sections} />
+      <QuickGuidance sections={p.sections} />
       {editor && p.plates.length === 0 && !p.sections.some((s) => s.md.includes("![")) && (
         <div className="mt-4 rounded-md border-2 border-dashed bg-muted p-8 text-center text-sm text-muted-foreground">Picture to come</div>
       )}
@@ -73,6 +74,21 @@ function SheetInner({ p }: { p: AtlasSheet }) {
       )}
     </main>
   );
+}
+
+function QuickGuidance({ sections }: { sections: { heading: string; md: string }[] }) {
+  const firstBullet = (heading: string) => {
+    const section = sections.find((s) => s.heading.trim().toLowerCase() === heading);
+    const bullet = section?.md.split("\n").find((line) => /^\s*[-*+]\s+/.test(line));
+    return bullet?.replace(/^\s*[-*+]\s+/, "").trim();
+  };
+  const tip = firstBullet("practical tips");
+  const pitfall = firstBullet("common pitfalls");
+  if (!tip && !pitfall) return null;
+  return <div className="mt-4 grid gap-3 sm:grid-cols-2" aria-label="Procedure tips and pitfalls">
+    {tip && <aside className="rounded-lg border border-teal-600/40 bg-teal-500/10 p-3 text-sm"><p className="mb-1 font-bold text-teal-800 dark:text-teal-300">★ GP Atlas practical tip</p><p>{tip}</p></aside>}
+    {pitfall && <aside className="rounded-lg border border-amber-500/50 bg-amber-500/10 p-3 text-sm"><p className="mb-1 font-bold text-amber-800 dark:text-amber-300">⚠ Common pitfall</p><p>{pitfall}</p></aside>}
+  </div>;
 }
 
 function subId(text: string) {
