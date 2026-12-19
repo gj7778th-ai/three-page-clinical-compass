@@ -330,3 +330,16 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - Sources: RCPA point-of-collection labelling guideline (latest approval December 2023), RCPA blood collection guidance, RCPA consent guidance updated April 2026, Australian HLTPAT002 competency standard, ACSQHC PoCT collection/traceability requirements and WHO phlebotomy guidance.
 
 **Status:** educational rewrite pending clinical review and local laboratory validation. Adult routine peripheral collection only; paediatric/neonatal, arterial, central-line and specialist collections excluded. Plates remain empty until the text audit is complete.
+
+
+## Procedure 021 injection techniques rewrite — 19 December 2026
+
+**Procedure 021 — Injection techniques** has been rewritten as a 15-section adult IM/SC/ID injection chapter with a 14-item checklist. Original identifier and slug retained. Both legacy unverified image plates were removed from the active record pending the later illustration phase.
+
+- Added medication rights, explicit route confirmation, consent, contraindication/allergy/bleeding risk checks, product preparation, aseptic technique, sharps safety, site anatomy, route-specific technique, aftercare, documentation, complications and scope.
+- Separated vaccine administration from non-vaccine injections. The Australian Immunisation Handbook (page updated 22 June 2026) governs vaccine site, needle, angle, preparation, aspiration and observation. Vaccine recommendations are not presented as universal rules for all medicines.
+- Corrected the oversimplified approach that IM/SC/ID can be selected from generic needle-angle rules. Needle length, gauge, site, volume, tissue depth, rate, aspiration, skin pinch, massage and Z-track are product-/patient-/route-specific.
+- Added intradermal administration as a specifically trained technique; wrong route/dose/product response; anaphylaxis and vasovagal management; repeated SC site rotation and lipohypertrophy precautions; no unqualified dorsogluteal recommendation.
+- Sources: Australian Immunisation Handbook administration guidance (updated 22 June 2026), vaccine needle-size/length/angle table, ACSQHC medication-safety resources and TGA product information.
+
+**Status:** educational rewrite pending clinical review and local governance. Adult IM/SC/ID scope only; paediatric/neonatal and specialist routes excluded. Plates remain empty until the full text audit is complete.
