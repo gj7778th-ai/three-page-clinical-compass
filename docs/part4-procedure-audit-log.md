@@ -290,3 +290,16 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - Guidance checked: NSW Health GL2026_002 (January 2026), Queensland Health neonatal jaundice/phototherapy flowchart (2025), RCH Melbourne phototherapy and early-infancy jaundice guidance, and Safer Care Victoria neonatal jaundice guidance.
 
 **Status:** rewritten educational content pending neonatal specialist review and local governance. This does not authorize independent GP or home phototherapy outside a formal neonatal-led program. The wider 700+ recovered-draft text audit remains incomplete; illustration work remains deferred until the text audit is complete.
+
+
+## FPM 019 neurological examination text rewrite — 19 December 2026
+
+**FPM 019 — Perform a brief, appropriate neurological examination** has been rewritten under its original code and slug. The OCR-extracted body was contaminated by adult lumbar-puncture instructions and diabetic-foot examination content from adjacent chapters. Those unrelated sections were removed and the record rebuilt as a focused adult neurological examination framework.
+
+- Added history-led examination selection, preparation/general assessment, cranial nerves, motor system, reflexes, sensory mapping, coordination/gait, targeted meningeal/spinal examination, clinical localisation, documentation and scope.
+- Corrected unsafe or oversimplified examination conventions: MRC power documented by muscle group; root/reflex associations presented as approximate; gag testing not recommended as a routine swallowing screen; forehead sparing not treated as an infallible facial-palsy discriminator; Romberg test interpreted as a sensory/postural test rather than a stand-alone cerebellar test.
+- Added emergency red flags for acute focal deficit/stroke, thunderclap headache, reduced consciousness, seizure, meningitis, acute visual loss, rapidly progressive/bulbar/respiratory weakness and cord/cauda equina compression.
+- Original source provenance remains subject to re-extraction from the source PDF; this is a reconstructed educational framework, not a claim that the contaminated extraction was faithfully recovered. Checklist: 10 items; plates empty.
+- Guidance checked: NICE NG128 and NG127, RACGP clinical resources and Merck Manual Professional neurological examination.
+
+**Status:** educational rewrite pending clinician review. The wider Part 4 audit remains incomplete; images remain deferred.
