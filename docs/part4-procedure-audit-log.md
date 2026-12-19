@@ -434,3 +434,11 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - **Procedure 043 — Ingrown toenail surgery:** rebuilt selection, conservative options, diabetes/PAD/neuropathy precautions, partial avulsion and product-specific matrixectomy safeguards.
 - **Procedure 044 — Nail and fingertip surgery:** rebuilt differential and procedural scope; added herpetic whitlow no-incision rule, felon distinction, Seymour fracture/hand surgery referral and germinal matrix protection.
 - Removed unverified plates pending the illustration phase. Sources checked include IDSA, Cancer Australia/Peter Mac, AAFP, RCH and NSW Health ACI.
+
+
+### ENT and colorectal procedure repair batch (19 December 2026)
+- **Procedure 045 — Auricular/earlobe surgery:** rebuilt acute haematoma and cartilage injury guidance; corrected aspiration-alone recurrence risk, added compression/bolster follow-up and specialist reconstruction boundaries.
+- **Procedure 046 — Haemorrhoid surgery:** rebuilt diagnostic and procedural selection; added rectal bleeding red flags, internal/external distinction, dentate-line safety, antithrombotic review and surgical indications.
+- **Procedure 047 — Anal fissure, perianal abscess and fistula:** separated the three pathways; added prompt abscess drainage, sphincter-preserving fistula principles, fissure medical treatment and urgent sepsis referral.
+- **Procedure 048 — Pilonidal disease:** rebuilt asymptomatic/acute/chronic pathways; added drainage for abscess, off-midline closure preference and specialist management of recurrent disease.
+- Removed unverified plates pending image phase. Sources checked include MSD Manual, ASCRS 2022/2024, ESCP 2024 and Western Health colorectal referral guidance.
