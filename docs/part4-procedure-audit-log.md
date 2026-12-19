@@ -565,3 +565,11 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - **Procedure 184 — Deoxycholic acid submental lipolysis:** rebuilt 12 sections/8 checks; critical correction: TGA lists BELKYRA AUST R 233201 as deleted from market on 31 December 2025 with supply reduction until exhausted. Historical PI dosing is explicitly not transferable to other products; verify lawful current supply and product-specific PI before any treatment.
 - **Procedure 185 — Facial/submental danger zones:** rebuilt 12 sections/8 checks; removed fixed landmark distances and generic safe planes, added variable anatomy, prior-procedure modifiers, product-specific boundaries and immediate visual/neurological emergency transfer.
 - Removed unverified plates pending image phase. Sources checked include TGA, AHPRA, CMAC and current product information.
+
+
+### Aesthetic psychological screening and chemical peel repair batch (19 December 2026)
+- **Procedure 186 — Australian regulation and psychological screening:** rebuilt 13 sections/8 checks; removed rigid BDD-YBOCS/BDDQ score cut-offs as automatic exclusion, added screening-not-diagnosis, defer/referral, suicidality, correct cooling-off distinction and individual injectable consultation.
+- **Procedure 187 — Salicylic acid peel:** rebuilt 12 sections/8 checks; added salicylate allergy/aspirin-sensitive asthma, systemic absorption risk, pseudofrost distinction, formulation-specific removal and salicylism warning signs.
+- **Procedure 188 — Mandelic acid peel:** rebuilt 13 sections/8 checks; added evidence limitations, product-specific pH/concentration/contact time, phototype/barrier risk, no generic neutralisation/layering recipe and aftercare.
+- **Procedure 189 — Resorcinol/salicylic/lactic (Jessner-type) peel:** rebuilt 13 sections/8 checks; clarified formulation variability, resorcinol/salicylate systemic exposure, increased depth with TCA layering, non-universal frosting and removal/neutralisation.
+- Removed unverified plates pending the separate image phase. Sources checked include Ahpra/Medical Board, DermNet, AAD and product-specific peel instructions.
