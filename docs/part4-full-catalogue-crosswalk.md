@@ -12,7 +12,7 @@
 | Original recovered compendium | 700 | 700 numbered historical drafts, preserved in 14 recovered markdown chunks |
 | Aussie Procedure Atlas | 61 | Separate source chapters; overlaps with main sheets |
 | Base source catalogue | 228 | One upstream catalogue only; not the total app count |
-| Earlier PR catalogue items | 2388 | Legacy topic catalogue, separate from the 700 drafts |
+| Earlier PR topics | Not yet enumerated | Legacy topics are assembled from chapter configuration; raw catalogue totals include non-procedure topics and are not a valid procedure count |
 
 Do not sum these counts as unique procedures. The 700 compendium records are historical drafts; 61 Aussie chapters are a separate source collection; 16 main-atlas records are aliases; and PR topics can overlap with all of them.
 
