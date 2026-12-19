@@ -525,3 +525,11 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - **Procedure 164 — Sunscreen selection:** rebuilt 11 sections/8 checks; corrected mineral/organic filter claims, added TGA/AS-NZS regulation, broad-spectrum/SPF50+, amount, timing, reapplication, storage and visible-light tinted protection.
 - **Procedure 165 — Delayed-onset filler complications:** rebuilt 13 sections/8 checks; removed automatic ciprofloxacin/macrolide dual therapy and fixed 48–72-hour hyaluronidase/steroid recipes; added diagnostic differentiation, ultrasound/sampling when useful, product-specific treatment and specialist escalation.
 - Removed unverified plates pending image phase. Sources checked include Australian Prescriber 2026, Victorian Health 2026, Cancer Council/TGA, PCDS, CARE consensus and ASDS.
+
+
+### Hyperhidrosis, hair-loss and scalp micropigmentation repair batch (19 December 2026)
+- **Procedure 166 — Axillary hyperhidrosis:** rebuilt 11 sections/8 checks; added secondary-cause assessment, topical aluminium chloride first-line, systemic anticholinergic heat risks, botulinum/device options and sympathectomy limitations.
+- **Procedure 167 — Palmar/plantar hyperhidrosis:** rebuilt 11 sections/8 checks; added iontophoresis device-specific safety, botulinum pain/weakness, anticholinergic heat precautions and sympathectomy last-line.
+- **Procedure 168 — Androgenetic alopecia:** rebuilt 12 sections/8 checks against Australian Prescriber 2025; added diagnosis/referral, topical/oral minoxidil risks, finasteride/dutasteride counselling, female antiandrogen contraception and monitoring.
+- **Procedure 169 — Scalp micropigmentation:** rebuilt 12 sections/8 checks; clarified cosmetic tattoo rather than hair-growth treatment, scalp disease selection, pigment traceability, local skin-penetration rules, asepsis and long-term hairline planning.
+- Removed unverified plates pending image phase. Sources checked include International Hyperhidrosis Society, Australian Prescriber, Monash Health and AHPRA.
