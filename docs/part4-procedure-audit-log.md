@@ -153,3 +153,17 @@ The seven previously blocked FPM records have now been replaced in the hidden-sh
 - ANZCA PG09 FAQs — competence, staffing, monitoring, office-based settings and deep sedation: https://www.anzca.edu.au/safety-and-advocacy/standards-of-practice/professional-documents/pg09-faqs
 
 **Release caveat:** these are source-level rewrites. They still require review by the relevant specialty lead, local protocol mapping, and clinical governance approval. No new illustrations were generated; illustration work remains deferred until the text audit is complete.
+
+
+## Recovered and rewritten source-mismatch records — 19 December 2026
+
+Two previously blocked records have now been rewritten after recovering matching compendium source entries. Existing identifiers and slugs are preserved; both the hidden-sheet source and revision source are updated, and the index/catalogue summaries are synchronised. Both remain pending specialty review before clinical release.
+
+- **FPM 020 — Perform a lumbar puncture in an adult:** recovered matching source leads from compendium entries 14 and 218 and reconciled them with the existing adult lumbar puncture study record (Procedure 012). Replaced the diabetic-foot examination contamination with an adult diagnostic LP framework covering indications, contraindications and escalation, anticoagulation/bleeding assessment, time-critical meningitis treatment, consent, asepsis, positioning, supervised technique, opening-pressure conditions, CSF specimens, aftercare and complications. Removed fixed coagulation thresholds and simplistic opening-pressure cut-offs. The original Family Practice Manual chapter body itself remains unverified; provenance is explicitly stated rather than falsely attributed.
+- **Procedure 031 — Nasal trauma and septal haematoma:** recovered compendium-201 entry 208. Rewrote it as a nasal trauma assessment and urgent septal haematoma pathway. Added anterior rhinoscopy, associated facial/skull-base injury screen, CSF leak escalation, imaging principles, initial care, ENT drainage pathway, packing/antibiotic caveats and fracture follow-up. Removed the source draft's fixed incision size, routine bilateral packing and empiric antibiotic recipe; drainage remains an ENT/credentialled procedure, not routine GP work.
+
+### Guidance checked
+- Adult LP: Royal Cornwall Hospitals NHS Trust adult LP guideline; Merck Manual Professional adult LP guidance; WHO 2025 meningitis guideline.
+- Nasal injury: WA Health nasal trauma ED and pre-referral guidance; Royal Children's Hospital Melbourne nasal fracture guideline; RACGP traumatic nasal injuries in general practice; ENT UK septal haematoma guidance; Defence Medical Command nasal injuries guideline (reviewed 2026).
+
+**Status:** The seven earlier high-risk rewrites plus these two recovered records now have rewritten text. Specialist review is still required; no illustrations have been generated during this text-audit phase.
