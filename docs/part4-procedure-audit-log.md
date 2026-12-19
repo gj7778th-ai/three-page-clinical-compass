@@ -57,3 +57,34 @@ These sources are teaching references and must be cross-checked against current 
 
 ## Release gate
 Do not generate final procedure illustrations until the associated clinical text has been audited and approved. Each procedure will then receive two procedure-specific illustrations with explanatory captions and descriptive text: (1) anatomy/equipment/setup or procedural sequence; (2) interpretation/findings/complications or aftercare, selected according to the procedure. Images must not substitute for written safety-critical steps.
+
+
+## Phase 1 — full inventory and clinical text batch (19 December 2026)
+
+### Full inventory crosswalk committed
+- Added `docs/part4-full-catalogue-crosswalk.md` and its machine-readable JSON companion.
+- Confirmed 369 main atlas index records (353 substantive + 16 aliases), 700 recovered compendium drafts, 61 Aussie source chapters (41 linked to main slugs; 20 awaiting a canonical link), and 228 base-source catalogue entries.
+- Automated title similarity triage of the 700 compendium records: 89 probable title overlaps, 146 manual-review candidates and 465 with no close title match. These are only search aids, not confirmed duplicates or clinical matches.
+- Legacy PR topics are not yet counted separately; the raw medical presentation catalogue was deliberately not misreported as a procedure count.
+
+### Uploaded reference review
+- Read pages 1–8 of the uploaded *Anaesthesia & ICU Ventilation* booklet. Its safety framing supports patient-specific dosing, supervised competency, monitoring, rescue plans and use of the current local LAST checklist rather than universal recipes.
+- Inspected the uploaded GP Atlas excision/suturing guide image. It contains oversimplified statements that must not be carried into the clinical text, including a universal 1–2 mm excision margin, broad lesion indications, and fixed wound/suture timings. These are not suitable as stand-alone oncological or procedural rules.
+- Reviewed the uploaded office spirometry guide image. Its six-second expiration instruction is a coaching aid, not a universal pass/fail criterion; acceptability and end-of-test criteria must follow current spirometry standards.
+
+### Detailed procedure text rewritten
+1. **Sheet 007 — Excisional biopsy & elliptical excision**
+   - Replaced rigid ellipse geometry and a generic BCC/SCC/melanoma margin table with lesion-, site-, histology- and risk-specific planning.
+   - Explicitly distinguishes narrow diagnostic biopsy from definitive oncological excision.
+   - Added patient selection, referral triggers, consent/time-out, equipment, specimen handling/orientation, histopathology workflow, results tracking, aftercare, complications, practical tips and pitfalls.
+   - Added a competency-dependent scope statement and high-risk site referral safeguards.
+
+2. **Sheet 003 — Local anaesthesia, field blocks & infiltration**
+   - Removed generic maximum-dose tables and fixed 10–15 minute adrenaline wait.
+   - Added mg/mL conversion and total-dose calculation, additive exposure caution when combining agents, exact-product/local-guideline verification, and no-proceed language when drug/concentration/route/dose is uncertain.
+   - Clarified that negative aspiration does not guarantee extravascular placement.
+   - Replaced fixed LAST dosing with activation of the current local/national checklist, airway/ventilation priorities and current weight-based lipid-emulsion protocol.
+   - Added competency and setting limits for regional/neuraxial techniques.
+
+### Remaining limitation
+These two sheets have been edited in the source and hidden review records, but the entire 700-draft corpus and all 369 main-atlas records have not yet undergone individual clinical verification. The private app bundle has not been rebuilt or verified live. Continue Phase 1; images remain deferred.
