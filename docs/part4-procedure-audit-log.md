@@ -410,3 +410,11 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - Reconciled overlap with Procedure 029 without deleting either record: Procedure 029 covers recognition/triage/scope; Procedure 032 now focuses on specialist drainage safety, specimen/antimicrobial management and post-procedure care.
 - Removed fixed depth/coordinate procedural recipes and strengthened airway, carotid injury, deep-neck infection and discharge safeguards.
 - Removed unverified plates pending the image phase. Checked against the Victorian Eye and Ear quinsy guideline and Queensland ENT prioritisation.
+
+
+### Dermatology and ENT procedure repair batch (19 December 2026)
+- **Procedure 033 — Tonsillectomy and post-tonsillectomy haemorrhage:** rebuilt as an emergency recognition/transfer chapter; any fresh bleeding or blood-stained saliva triggers ED transfer, nil by mouth and urgent ENT/anaesthesia assessment.
+- **Procedure 034 — Skin prick allergy testing:** rebuilt against ASCIA 2025 standards and December 2026 update; added medical practitioner presence, controls, 2 cm spacing, antihistamine/medication screening, wheal measurement, risk-based observation and anaphylaxis readiness.
+- **Procedure 035 — Skin biopsy:** rebuilt with melanoma-safe sampling, technique selection, specimen media/orientation, pathology request and closed-loop results tracking.
+- **Procedure 036 — Cryotherapy:** removed unrelated total-body skin examination text from active cryotherapy instructions; preserved the recovered text in an archival field for separate catalogue recovery. Rebuilt cryotherapy indications, contraindications, individualised freeze parameters, aftercare and follow-up.
+- Removed unverified plates pending the separate two-image phase. Sources checked include PCH/QAS post-tonsillectomy bleeding, ASCIA, RACGP AJGP, RCPA, and DermNet.
