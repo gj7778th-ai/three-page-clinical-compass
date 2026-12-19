@@ -847,3 +847,19 @@ Reviewed selected topics #185, #191, #197, #198, #202, #210, #224, #226, #227 an
 - Images remain deferred. None of the batch topics is clinically signed off or release-ready.
 
 **Cumulative selected-topic tally after 71/329:** built 8 (including one duplicate already covered by #62), partially built 37, totally unbuilt 26, awaiting audit 258, clinically approved/release-ready 0. These are working audit statuses, not clinical sign-off.
+
+
+## Selected-topic reconciliation — Batch 8 (20 December 2026)
+
+Reviewed selected topics #230, #231, #232, #236, #237, #238, #239, #240, #242 and #243 against actual chapter bodies and emergency-framework content. Detailed report: `docs/part4-selected-topic-reconciliation-batch-08.md`.
+
+- **Built:** 3 — #230 inhaler technique; #231 nebulisation (croup/paediatric module still required); #236 exosome safety/regulatory caution sheet (intentionally no injection technique).
+- **Partially built:** 5 — #232 difficult adult venepuncture; #237 hair apposition; #238 tissue adhesive/strips; #239 skin stapling; #240 acute patellar dislocation.
+- **Totally unbuilt:** 2 — #242 IV iron infusion and #243 IM hydroxocobalamin; historical AI dosing drafts quarantined.
+- Rejected unrelated mappings: #232 → cervical sample collection; #238 → paediatric TB skin test; #239 → tick removal; #240 → hip dislocation; #242 → paediatric IV access; #243 → paediatric IM injection.
+- The existing venepuncture chapter is substantial but lacks a dedicated difficult-access escalation pathway. The shared wound-closure chapter covers HAT, tissue adhesive/strips and staples but needs technique-specific selection, pitfalls, complications and aftercare expansion. The EMG-205 tibiofemoral knee-dislocation pathway is not a patellar reduction chapter.
+- Images remain deferred. None of the batch topics is clinically signed off or release-ready.
+
+**Cumulative selected-topic tally after 81/329:** built 11, partially built 42, totally unbuilt 28, awaiting audit 248, clinically approved/release-ready 0. These are content-audit statuses, not clinical sign-off.
+
+- Next batch: #244, #246, #247, #248, #249, #250, #251, #252, #253 and #254.
