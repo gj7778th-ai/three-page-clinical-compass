@@ -662,3 +662,26 @@ Ten musculoskeletal procedure entries were rewritten into distinct hidden review
 
 ### Release and image status
 All ten remain hidden and are not approved for point-of-care use. Procedures 335, 336, 337, 338, 342 and 344 are quarantined for specialist image-guided review because of adjacent mediastinal, neurovascular, deep pelvic, popliteal or nerve-block anatomy. Procedures 339–341 and 343 remain pending relevant musculoskeletal review. No public access flags changed and no illustrations were added.
+
+
+## Procedure text-audit batch 345–354 — 19 December 2026
+
+Ten recovered entries were audited. Existing chapters were expanded where the procedure was already covered; distinct procedures received new hidden chapters. Fixed freeze times, high-strength topical acid schedules, cytotoxic injection recipes, intralesional antigen volumes, cantharidin wash-off times and repeated wart-needling counts were not carried forward as universal instructions.
+
+- **345 — Peroneal tendon sheath injection:** new hidden safety framework; distinguishes tenosynovitis from split tear/subluxation and highlights tendon, sural nerve and vessel safeguards. Quarantined pending specialist review.
+- **346 — Achilles paratenon high-volume injection:** new evidence/safety review; explains uncertain efficacy and avoids the historical steroid-containing high-volume recipe. Quarantined pending sports medicine/orthopaedic review.
+- **347 — Plantar wart needling:** new specialist review chapter; removed fixed deep puncture count and unproven viral-inoculation explanation. Quarantined.
+- **348 — Plantar wart cryotherapy:** integrated into existing Sheet 039 rather than duplicated. Removed universal freeze duration, halo and automatic double-cycle claims; added perfusion/sensation and site-specific safety.
+- **349 — Salicylic acid for plantar warts:** new safe-use framework; does not endorse a compounded 70% paste or fixed prolonged occlusion schedule. Product-specific Australian labelling required.
+- **350 — Intralesional bleomycin:** new cytotoxic safety framework; removed concentration, volume and injection recipe. Quarantined pending dermatology/pharmacy governance.
+- **351 — Candida antigen immunotherapy:** new off-label/product-governance framework; removed fixed volume and repeat schedule. Quarantined pending dermatology/pharmacy review.
+- **352 — Cantharidin for molluscum:** integrated into existing Procedure 049. Added jurisdiction/product-specific availability and wash-off safeguards; did not assume a US formulation or transfer its timing to Australia.
+- **353 — Paediatric molluscum curettage:** integrated into existing Procedure 049. Added observation-first decision-making, child assent/consent and product-specific analgesia; removed fixed topical anaesthetic timing.
+- **354 — Pyogenic granuloma shave/excision:** new diagnostic safety framework; highlights amelanotic melanoma mimics, specimen handling and result tracking; does not prescribe a universal deep shave or base-cautery method.
+
+### Release and image status
+All ten entries remain hidden pending clinical review. Entries 345–347 and 350–351 are explicitly quarantined for specialist review. Entries 348, 349, 352–354 remain pending relevant dermatology/podiatry/skin-surgery review and local product/protocol mapping. No public access flags changed and no illustrations were added.
+
+## Structural correction to batch 335–344 — 19 December 2026
+
+A post-commit audit identified a section-alignment error in the ten new JSON chapters: urgent-exclusion content had been placed under the procedural safeguards heading, and the final practical-tips text had not been included. All ten chapters were corrected in source: urgent escalation/exclusion was given its own heading, asepsis/guidance/stop rules, aftercare, common pitfalls and practical tips were restored to their proper separate sections. The hidden index and crosswalk mappings remain unchanged. The corrected chapters remain pending specialist/clinical review and are not approved for point-of-care use.
