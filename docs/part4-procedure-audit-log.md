@@ -509,3 +509,11 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - **Procedure 018 — Pleural biopsy:** rebuilt 12 sections/8 checks against BTS 2023; prohibited blind biopsy, clarified image-guided vs thoracoscopic pathways, specimen allocation, anticoagulation review and post-procedure monitoring.
 - **Procedure 157 — Pulsed-dye laser:** rebuilt 11 sections/8 checks; added vascular lesion diagnosis, skin phototype/tanning risk, device-specific parameters, wavelength-specific eye protection and burn/ocular escalation.
 - Removed unverified plates pending illustration phase. Sources checked include Australian Asthma Handbook, BTS 2023 and ARPANSA.
+
+
+### Laser and RF procedure repair batch (19 December 2026)
+- **Procedure 158 — Long-pulsed Nd:YAG:** rebuilt 11 sections/8 checks; distinguished long-pulsed vascular/hair indications from Q-switched pigment mode, added skin phototype, test spot, device-specific settings and eye safety.
+- **Procedure 159 — Q-switched/picosecond Nd:YAG:** rebuilt 12 sections/8 checks; corrected oversimplified pigment/wavelength and universal frosting claims, added cosmetic ink paradoxical darkening, melasma caution and no laser destruction of suspicious naevi.
+- **Procedure 160 — Fractional non-ablative laser:** rebuilt 12 sections/8 checks; added scar morphology selection, active acne control, phototype/retinoid assessment, device-specific settings, staged treatment and complication monitoring.
+- **Procedure 161 — RF shave excision:** rebuilt 12 sections/8 checks; removed universal grounding-pad assumptions, strengthened suspicious pigmented lesion exclusion, thermal artefact control and closed-loop histology tracking.
+- Removed unverified plates pending image phase. Sources checked include ARPANSA, DermNet and RACGP.
