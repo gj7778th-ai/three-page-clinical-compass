@@ -599,3 +599,10 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - **Procedure 304 — PIP/DIP dislocation and buddy taping:** audited against the recovered historical draft and existing DET 009 chapter. Rewrote DET 009 to distinguish joint-specific injury patterns, require pre/post neurovascular and tendon assessment, avoid a universal reduction manoeuvre, define stop/referral criteria, and separate Common pitfalls from Practical tips. Post-reduction imaging, injury-specific splinting and follow-up are explicit. Clinical review by hand/orthopaedics remains required.
 - Corrected the procedure 304 crosswalk from the misleading hip-dislocation candidate to `det-009-finger-toe-dislocations` (manual review retained).
 - Historical compendium content remains unverified; no fixed reduction or injection parameters were accepted solely because they appeared in the recovered draft. Illustrations remain deferred until the text audit is complete.
+
+
+### Procedures 305–314 — obstetric, emergency, vascular, neuraxial and ophthalmic review (19 December 2026)
+- Recovered and audited the original drafts for procedures 305–314. All ten contained specialist-level emergency or invasive interventions; several included rigid medication doses, device volumes, numeric thresholds or operative sequences that were not safe to carry forward as universal instructions.
+- Created ten separate hidden review chapters: shoulder dystocia; PPH balloon tamponade; umbilical cord prolapse; eclampsia/magnesium safety; radial ABG sampling; central venous catheter removal/air embolism; epidural blood patch; preseptal/orbital cellulitis; anterior chamber paracentesis; acute epiglottitis.
+- Each chapter is explicitly quarantined, omits unverified procedural recipes and includes scope, recognition, escalation, common pitfalls, practical tips and specialist release requirements. The chapters are not clinically approved for point-of-care use.
+- Updated the 305–314 crosswalk to the new review chapters with status `manual-review-quarantined`. Public Part 4 access remains unchanged; no illustrations added before text review.
