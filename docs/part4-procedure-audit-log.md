@@ -452,3 +452,11 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - **Procedure 049A — Deep tissue suturing and embedded foreign-body removal:** created a separate record from 18.6 kB of misfiled source text previously stored under Procedure 050. The original source text is retained in an archival field; Procedure 050 now contains the correct pregnancy ultrasound chapter.
 - Added Procedure 025–052 and 049A to the base catalogue so the repaired chapters are discoverable; this is a catalogue integration, not a claim that the Lovable deployment is updated.
 - Removed unverified plates pending the two-image phase. Sources checked include Australian Commission 2026, RANZCOG, Queensland Health, RCOG/FIGO, STI Guidelines Australia and Melbourne Sexual Health Centre.
+
+
+### Obstetric surgery and perineal trauma repair batch (19 December 2026)
+- **Procedure 053 — Caesarean section:** rebuilt 14 sections as a major obstetric operation framework; added urgency categories, consent, antibiotic prophylaxis before incision, placenta accreta risk, PPH and postoperative safety.
+- **Procedure 054 — Episiotomy and first-/second-degree tears:** rebuilt 13 sections; removed unrelated facial danger-zone lecture material from active instructions and retained it in archival source text. Added selective episiotomy, mediolateral 60-degree principle, tear classification, rectal examination and repair scope.
+- **Procedure 055 — Third-/fourth-degree perineal tears:** rebuilt 14 sections against RCOG/RANZCOG and Australian Commission standards; added OASIS classification, trained theatre repair, sphincter-layer principles, rectal check, antibiotics, bowel care and follow-up.
+- **Procedure 056 — Manual removal of placenta:** rebuilt 12 sections against NICE/RANZCOG guidance; clarified no manual removal without anaesthesia, retained placenta assessment, accreta-spectrum precautions and PPH escalation.
+- Removed unverified plates pending image phase. All are specialist maternity procedures; chapter text is educational and requires local credentialling review.
