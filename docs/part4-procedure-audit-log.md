@@ -303,3 +303,17 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - Guidance checked: NICE NG128 and NG127, RACGP clinical resources and Merck Manual Professional neurological examination.
 
 **Status:** educational rewrite pending clinician review. The wider Part 4 audit remains incomplete; images remain deferred.
+
+
+## Procedure 019 nebulisation text rewrite — 19 December 2026
+
+**Procedure 019 — Nebulisation** has been rewritten and synchronised under its original code and slug.
+
+- Reframed nebulisation as a medicine-delivery method, not the default for wheeze or breathlessness; pMDI plus spacer is preferred/equally effective for many acute asthma presentations.
+- Added pre-treatment severity assessment, indication/device selection, medicine and formulation checks, device-specific assembly, patient positioning, observation and response review.
+- Clarified the critical distinction between the gas driving the nebuliser and supplemental oxygen prescribed to the patient. Added controlled oxygen principles for patients at risk of hypercapnic respiratory failure and the adult Australian Asthma Handbook target ranges.
+- Added infection prevention/PPE considerations, compatibility checks before mixing medicines, adverse effects, documentation, cleaning, patient education and emergency escalation.
+- Removed the implication that nebulisation is routinely indicated and the unqualified instruction to choose oxygen as the driving gas. No universal flow, dilution or duration recipe is supplied; use device/product instructions and local protocol.
+- Checklist: 12 items; plates empty. Guidance checked against National Asthma Council Australia's Australian Asthma Handbook and TSANZ acute oxygen guidance.
+
+**Status:** educational rewrite pending clinician review and local governance. Paediatric dosing is intentionally not included in this adult-oriented chapter. Illustration work remains deferred pending completion of the full text audit.
