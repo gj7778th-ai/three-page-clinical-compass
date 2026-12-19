@@ -129,3 +129,27 @@ These are release blocks, not completed rewrites. The app index and base source 
 
 ### Source review status
 The current Library search surfaced the uploaded excision/suturing guide, spirometry guides, anaesthesia/ICU guides and teleconsultation references. These are useful but do not constitute a complete indexed set of all procedural textbooks. Further Library discovery and source-by-source review remain necessary.
+
+
+## High-risk emergency and sedation chapter rewrites — 19 December 2026
+
+The seven previously blocked FPM records have now been replaced in the hidden-sheet source with structured clinical education frameworks. The original IDs and slugs are preserved; the source catalogue and hidden-sheet index have been synchronised. All seven remain marked **rewritten — specialist clinical review required before release**. These are not declarations of clinical credentialling or permission to perform the procedures.
+
+- **FPM 078 — Adult tracheal intubation and airway management:** replaced legacy mixed content with indication and physiological assessment, team/equipment preparation, Plan A–D framework, preoxygenation/physiological optimisation, waveform-capnography confirmation, post-intubation care, failed-airway response and scope safeguards. Current DAS 2025 adult guidance used.
+- **FPM 079 — Adult emergency front-of-neck access/cricothyrotomy:** rewritten as a CICO rescue framework; excludes improvised devices and historical needle-catheter shortcuts; requires a standardised local adult technique, hands-on simulation, credentialling and critical-care follow-up.
+- **FPM 081 — Tension pneumothorax:** removed the universal historical second-intercostal-space needle approach; rewrote recognition, clinical decision-making, emergency decompression options according to setting/operator/local protocol, definitive drainage and reassessment.
+- **FPM 083 — Cardiac tamponade:** replaced blind landmark-based approach with recognition, urgent echocardiography, monitored stabilisation, urgent echo-/fluoro-guided specialist drainage, controlled drainage and surgical escalation criteria.
+- **FPM 089 — Central venous catheterisation:** added indication/alternatives, site selection, maximal sterile barrier, antisepsis, real-time ultrasound, guidewire safety, validated tip confirmation, maintenance and daily necessity review.
+- **FPM 098 — Adult intraosseous access:** removed improvised needle and non-standard-site instructions; now requires an approved device/site, manufacturer-specific training, confirmation, pressure-assisted infusion where required, extravasation/compartment surveillance and prompt transition to definitive access.
+- **FPM 139 — Procedural sedation and analgesia:** complete rewrite replacing historical fixed-dose recipes and unsafe drug-combination examples. Adds sedation continuum, pre-sedation assessment, fasting/urgency decision, role separation, monitoring, rescue capability, recovery/discharge and governance. Aligned with ANZCA PG09(G) 2023 and current ANZCA PG09 FAQs.
+
+### Current guidance checked for this batch
+- Difficult Airway Society, 2025 guidelines for management of unanticipated difficult tracheal intubation in adults (published in BJA 2026): https://das.uk.com/guidelines/ and https://pubmed.ncbi.nlm.nih.gov/41203471/
+- NICE NG39, Major trauma: assessment and initial management — chest decompression recommendations: https://www.nice.org.uk/guidance/ng39/chapter/Recommendations
+- 2025 ESC Guidelines for myocarditis and pericarditis — image-guided pericardiocentesis and drainage: https://academic.oup.com/eurheartj/article/46/40/3952/8234483
+- CDC, Prevention of Intravascular Catheter-Related Infections — maximal sterile barrier and skin antisepsis: https://www.cdc.gov/infection-control/hcp/intravascular-catheter-related-infections/summary-recommendations.html
+- ANZCOR Guideline 11.5 — adult cardiac-arrest vascular access and IO route: https://www.anzcor.org/home/adult-advanced-life-support/guideline-11-5-medications-in-adult-cardiac-arrest
+- ANZCA PG09(G), Guideline on Procedural Sedation (2023): https://www.anzca.edu.au/getContentAsset/3faa17f6-a6e0-4719-9992-9d67acef952b/80feb437-d24d-46b8-a858-4a2a28b9b970/PG09%28G%29-Sedation-2023.pdf
+- ANZCA PG09 FAQs — competence, staffing, monitoring, office-based settings and deep sedation: https://www.anzca.edu.au/safety-and-advocacy/standards-of-practice/professional-documents/pg09-faqs
+
+**Release caveat:** these are source-level rewrites. They still require review by the relevant specialty lead, local protocol mapping, and clinical governance approval. No new illustrations were generated; illustration work remains deferred until the text audit is complete.
