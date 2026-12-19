@@ -44,8 +44,6 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
     <section data-sheet-section="History and discriminating questions" data-step="2A" data-section-tone="green" className="sec green step">
       <h3 className="sec-h"><button type="button" data-step-toggle="" className="sheet-heading-toggle" onClick={() => setOpen((o) => !o)} aria-expanded={open}><ClipboardList aria-hidden="true" className="h-[1em] w-[1em] shrink-0" /><span>Step 2A.</span>History & discriminating questions – ask in this order (question → if yes means)<span aria-hidden className="no-print ml-auto pl-2">{open ? "▾" : "▸"}</span></button></h3>
       <div className={`sec-b history-flow ${open ? "" : "hidden print:block"}`}>
-        <div className="grid grid-cols-1 gap-[2mm] lg:grid-cols-[minmax(0,1fr)_42mm] print:grid-cols-[minmax(0,1fr)_42mm] print:items-start">
-          <div className="min-w-0">
         <p className="text-[9pt] mb-1 print:hidden"><Link to="/guide/$slug" params={{ slug: "history-beyond-socrates" }} className="underline text-emerald-800">Which questions fit which problem – history-taking beyond SOCRATES</Link></p>
         <Group t={req ? "1. Opening – reason for the request (no SOCRATES)" : "1. Opening & adaptive questions"}>
           <tr><td className="lbl">Open</td><td colSpan={2} className="history-question">What brings you in to see us today?</td></tr>
@@ -58,9 +56,8 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
         {own && ownBy("discriminator").length ? <Group t={ownName ? `Topic-specific questions – ${ownName}` : "Topic-specific questions"}>{ownBody(ownBy("discriminator"))}</Group> : null}
         {detailBy("discriminator").length ? <Group t="Detailed questions for this presentation" layout="detailed">{detailBody(detailBy("discriminator"))}</Group> : null}
         {by("discriminator").length ? <Group t="Discriminating questions (ask → possible condition → what a yes means)" layout="discriminator">{questionHead}{questionBody(by("discriminator"))}</Group> : null}
-          </div>
-          {!nc ? <aside aria-label="Possible causes of this presentation" className="min-w-0 self-start rounded border border-slate-300 bg-slate-50 p-[1.5mm] text-[7.5pt] leading-tight print:break-inside-avoid">
-            <h4 className="mb-[1mm] border-b border-slate-300 pb-[1mm] text-[8.5pt] font-bold text-navy">Possible causes of these symptoms</h4>
+        {!nc ? <aside aria-label="Possible causes to consider when formulating history questions" className="ml-auto mt-[2mm] w-full max-w-[48mm] rounded border border-slate-300 bg-slate-50 p-[1.5mm] text-[7.5pt] leading-tight print:break-inside-avoid">
+            <h4 className="mb-[1mm] border-b border-slate-300 pb-[1mm] text-[8.5pt] font-bold text-navy">Diagnostic prompts – possible causes</h4>
             {[
               { title: "Common", items: p.differentials?.common ?? [], tone: "text-emerald-800" },
               { title: "Less common", items: p.differentials?.lessCommon ?? [], tone: "text-amber-800" },
@@ -79,7 +76,6 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
             </section> : null}
             {!p.differentials?.common?.length && !p.differentials?.lessCommon?.length && !p.differentials?.rare?.length && !p.notToBeMissed?.length && !p.masquerades?.length ? <p className="text-slate-600">No cause list has been entered for this presentation yet. Do not assume the list is exhaustive.</p> : null}
           </aside> : null}
-        </div>
       </div>
     </section>
     <section data-sheet-section="Other histories" data-step="2B" data-section-tone="teal" className="sec teal step">
