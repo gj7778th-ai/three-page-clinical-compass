@@ -343,3 +343,16 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - Sources: Australian Immunisation Handbook administration guidance (updated 22 June 2026), vaccine needle-size/length/angle table, ACSQHC medication-safety resources and TGA product information.
 
 **Status:** educational rewrite pending clinical review and local governance. Adult IM/SC/ID scope only; paediatric/neonatal and specialist routes excluded. Plates remain empty until the full text audit is complete.
+
+
+## Procedure 022 eye examination rewrite — 19 December 2026
+
+**Procedure 022 — Eye examination** has been expanded into a 16-section primary-care examination framework with a 12-item checklist. Original slug/code retained; the legacy unverified anatomy plate was removed from the active record pending the illustration phase.
+
+- Added focused history, equipment, early monocular visual acuity with correction/pinhole, external/anterior segment, pupils/RAPD, ocular alignment/motility, fields/colour vision, fluorescein/corneal assessment, red reflex/fundus, appropriate limits on tonometry/dilation, documentation and handover.
+- Strengthened immediate exceptions: chemical injury requires irrigation before routine examination; suspected open globe requires no pressure, tonometry, drops or manipulation and a rigid shield/urgent transfer.
+- Added urgent red flags for acute angle closure, endophthalmitis, microbial keratitis/contact-lens red eye, retinal detachment, orbital disease, acute visual loss, RAPD/anisocoria and neurological ocular signs.
+- Corrected the implication that a normal direct ophthalmoscopy excludes retinal detachment and clarified that a limited examination cannot exclude all sight-threatening disease. Steroid eye drops are not for undiagnosed red eye without ophthalmology direction.
+- Sources: RACGP eye-presentation curriculum and 2026 glaucoma framework, NSW Health ECAT adult ocular assessment, and RCH Melbourne eye examination/acute eye injury guidance.
+
+**Status:** educational rewrite pending clinical review and local governance. Plates remain empty pending completion of the full text audit.
