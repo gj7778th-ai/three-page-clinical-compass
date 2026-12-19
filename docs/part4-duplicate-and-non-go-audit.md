@@ -14,11 +14,21 @@ Part 4 is a multi-source collection, not one flat list. Current repository inven
 
 Do not add these figures to claim a unique procedure count. The 700-item title-similarity triage reports 89 probable overlaps, 146 manual-review candidates and 465 with no close title match. Those are search candidates only, not confirmed duplicates or clinical matches.
 
+## Current catalogue reduction decision (19 December 2026)
+
+The 700 recovered drafts are now represented by a reduced working index at `drafts/hidden-sheets/gp-procedure-catalogue-index.json`. It excludes entries mapped as specialist-only procedures, duplicate source records and probable overlaps already covered by a canonical chapter. Original numbered source drafts remain archived; they have not been deleted.
+
+The reduced index retains records still awaiting content-level review rather than falsely labelling them unique. The crosswalk now records a disposition for each of the 700 entries. Items marked `hold-for-content-level-overlap-review` must be compared against the complete source body before final release.
+
+**Explicit exception:** lower-lip mucocele remains in the active working catalogue at the user's direction. Its draft has been rewritten to remove unsafe universal excision claims and to emphasise scope, diagnostic uncertainty, consent, histopathology and referral.
+
+**New chapter:** Dental Trauma Management has been added as Procedure 365, focused on GP triage and first aid. Definitive dental procedures remain dentist / specialist-led.
+
 ## Confirmed duplicate
 
 | Canonical item | Duplicate item | Topic | Decision |
 |---:|---:|---|---|
-| 363 | 567 | Punctal plug insertion | Keep 363 as canonical; compare and merge any useful unique details from 567. Both remain quarantined as ophthalmology-only procedural content. |
+| 363 | 567 | Punctal plug insertion | Keep 363 as canonical; merge any useful unique details from 567. Both excluded from active GP how-to catalogue as ophthalmology-only. |
 
 ## Integrated into existing chapters — do not create another chapter
 
@@ -36,7 +46,7 @@ Do not add these figures to claim a unique procedure count. The 700-item title-s
 | Item | Procedure | Classification | Recommended content |
 |---:|---|---|---|
 | 356 | Neurofibroma subcutaneous excision | Specialist-only / case-selected | Recognise solitary vs plexiform disease, assess NF1 context and red flags, refer; no routine office dissection/cautery instructions. |
-| 357 | Lower-lip mucocele excision | Oral medicine/oral surgery pathway | Recognition, differential, recurrence/duct considerations and referral; no generic excision technique. |
+| 357 | Lower-lip mucocele excision | Retained by explicit user instruction | Scope-limited GP educational chapter retained; no universal excision recipe; refer atypical, recurrent, complex or out-of-scope lesions. |
 | 358 | Ranula marsupialisation | Oral-maxillofacial / ENT specialist surgery | Recognition, floor-of-mouth/airway warning signs and urgent referral; no operative steps. |
 | 359 | Oral leukoplakia incisional biopsy | Oral medicine/dental/oral-maxillofacial/ENT pathway | Cancer-risk assessment and prompt site-appropriate referral; do not transfer skin punch technique to oral mucosa. |
 | 361 | Chalazion incision and curettage | Ophthalmology procedure | Conservative care, red flags, recurrent/atypical lesion assessment and referral; no transconjunctival operative steps. |
