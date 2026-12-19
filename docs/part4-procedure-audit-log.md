@@ -485,3 +485,11 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - **Procedure 147 — Calcium hydroxylapatite:** rebuilt 11 sections/8 checks; replaced universal dilution/needle/cannula/bolus recipes with product-specific IFU, excluded sites, off-label consent, vascular risk and irreversibility safeguards.
 - **Procedure 148 — Poly-L-lactic acid:** rebuilt 12 sections/8 checks against Australian Sculptra IFU v4.6; corrected generic reconstitution/time assumptions, qualified 5-5-5 as product-specific and added nodule/vascular complication pathways.
 - Removed unverified plates pending image phase. All medium-depth peels and injectable biostimulators require independent specialist review, product-specific training and emergency readiness.
+
+
+### Aesthetic medicine and regulatory procedure repair batch (19 December 2026)
+- **Procedure 149 — Polynucleotide injections:** rebuilt 12 sections/8 checks; distinguished PN/PDRN, added ARTG verification and lawful supply (some injectable salmon-DNA products are unapproved/unlawfully imported), removed unsupported generic mechanism claims and fixed injection maps.
+- **Procedure 150 — Subcision:** rebuilt 12 sections/8 checks; removed fixed 18G/20G/entry-distance/depth/endpoint recipe, added scar selection, contraindications, facial nerve/vessel risk and complications.
+- **Procedure 151 — TCA CROSS:** rebuilt 12 sections/8 checks; clarified focal specialist use, scar morphology, skin/retinoid risk, eye/mucosal protection, variable concentration and non-neutralisation of TCA.
+- **Procedure 152 — Aesthetic practice essentials:** rebuilt 14 sections/10 checks against Medical Board/Ahpra requirements effective September 2025; added individual video/in-person prescribing consultation, no asynchronous/batch prescribing, under-18 rules, correct cooling-off distinctions, ARTG/lawful supply, consent, facility and emergency responsibilities.
+- Removed unverified plates pending the separate illustration phase. All aesthetic procedures require independent clinical review and appropriate credentialling before clinical release.
