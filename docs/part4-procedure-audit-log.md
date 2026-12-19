@@ -103,3 +103,29 @@ These two sheets have been edited in the source and hidden review records, but t
    - The missing clinical content remains blocked; a separate historical compendium draft is not promoted as a verified substitute.
 
 These are source-integrity corrections, not completed clinical monographs. High-risk procedure instructions remain withheld until the correct source and current standards can be checked.
+
+
+## Phase 1 — high-risk legacy source triage and pleural aspiration rewrite (19 December 2026)
+
+### Seven high-risk historical records blocked in the app index
+The following records now carry a prominent **CLINICAL RELEASE BLOCKED** warning in their individual hidden-sheet record and app index; their source text is retained for traceability, not as current procedural instruction:
+- FPM 078 — Intubate a patient and manage the airway: combines airway and front-of-neck airway material, includes legacy sources and outdated tube-size shortcuts.
+- FPM 079 — Cricothyroidotomy: contaminated with intercostal/chest-drain preparation and copied steps.
+- FPM 081 — Tension pneumothorax: legacy needle site and reliance on late classic signs require replacement with current emergency guidance.
+- FPM 083 — Cardiac tamponade: unsafe legacy framing and blind landmark-based approach; modern specialist/echo-guided pathway required.
+- FPM 089 — Central venous line: incomplete legacy approach without current ultrasound-guided access, maximal sterile barrier, tip confirmation and post-procedure safeguards.
+- FPM 098 — Adult intraosseous access: obsolete improvised needle advice and non-standard sites; requires device-specific current guidance.
+- FPM 139 — Procedural sedation: historical sedation-depth statement is oversimplified; needs current Australian sedation/anaesthesia standards and rescue/monitoring framework.
+
+These are release blocks, not completed rewrites. The app index and base source catalogue summaries are also flagged so the status is visible in the catalogue.
+
+### Procedure 017 — Pleural aspiration: detailed text rewrite
+- Replaced the short AI draft with a structured procedure sheet: scope, indications, contraindications/cautions, ultrasound anatomy, equipment, consent/time-out, technique principles, specimen handling, aftercare, complications, tips, pitfalls, escalation and checklist.
+- Verified against BTS 2023 pleural procedure statement and pleural disease guideline plus the 2025 BTS quality standard.
+- Explicitly requires thoracic ultrasound (except exceptional emergency context), scanning in the intended position, controlled slow drainage, no vacuum/wall suction for therapeutic drainage, catheter use for therapeutic drainage beyond small diagnostic sampling, and stopping for symptoms or physiological deterioration.
+- Clarifies 1.5 L is a general maximum in one attempt, not a target; stop earlier for chest tightness, pain, persistent cough or worsening breathlessness. Routine post-procedure CXR is not required after every uncomplicated asymptomatic procedure; image when clinically indicated.
+- Added specimen/result tracking, cytology limitations and specialist credentialing safeguards.
+- Removed the pre-existing unverified single schematic plate. Illustrations remain deferred until the text audit phase is complete.
+
+### Source review status
+The current Library search surfaced the uploaded excision/suturing guide, spirometry guides, anaesthesia/ICU guides and teleconsultation references. These are useful but do not constitute a complete indexed set of all procedural textbooks. Further Library discovery and source-by-source review remain necessary.
