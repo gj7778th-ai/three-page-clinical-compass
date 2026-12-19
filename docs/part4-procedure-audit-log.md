@@ -249,3 +249,31 @@ Two further foundational sheets were rewritten and synchronised across hidden-sh
 - Updated hidden sheets: Sheet 005 (13 sections, 10 checks), Sheet 008 (13 sections, 10 checks).
 - Updated app index summaries and upstream source catalogue summaries/keywords; stale source-catalogue flashcards removed.
 - Original IDs/slugs retained; plates remain empty. These chapters are educational rewrites pending specialist review and local governance, not procedural credentialling.
+
+## Neonatal procedures text audit batch — 19 December 2026
+
+Three neonatal procedure records were rewritten and synchronised across hidden sheets, app index and upstream source catalogue. No illustrations retained or generated.
+
+### FPM 015 — Newborn resuscitation
+- Replaced historical South African algorithm and unsafe legacy instructions with an ANZCOR-aligned ventilation-first framework.
+- Removed Apgar-triggered resuscitation, routine meconium suction/intubation, universal 100% oxygen, fixed tidal-volume/rate recipes, routine naloxone, historical drug-dose instructions and outdated stopping rules.
+- Added preparation/team roles, initial assessment, effective ventilation, preductal saturation-guided oxygen, criteria for compressions after effective ventilation, advanced escalation and post-resuscitation care.
+- Sources: ANZCOR Guidelines 13.3, 13.4 and 13.6; current local neonatal algorithm required.
+
+### FPM 016 — Umbilical venous catheter insertion
+- Removed fixed insertion-depth recipes, improvised feeding-tube substitution and unconfirmed central-line use.
+- Distinguished temporary emergency low UVC access from a central UVC for ongoing therapy; added neonatal-specific equipment, gestational-age-appropriate antisepsis, closed air-free system, stop rules, imaging/ultrasound tip confirmation, line-care bundle and complications.
+- Explicitly states blood return is not proof of safe central tip location; routine central infusions require documented acceptable tip position.
+- Sources: Safer Care Victoria neonatal UVC guidance; WA CAHS Neonatology UVC guideline; East of England Neonatal ODN UVC guideline (2025).
+
+### Procedure 011 — Neonatal phototherapy
+- Removed generic threshold assumptions, fixed device distance, automatic fluid increases and non-individualised feeding interruptions.
+- Added serum bilirubin threshold selection by postnatal age in hours, gestation and risk; early jaundice and cholestasis red flags; device-specific irradiance/distance; thermal/feeding/hydration monitoring; repeat bilirubin; risk-based stopping and rebound testing.
+- Removed existing unverified illustration/poster plates pending the later illustration phase.
+- Source: Royal Children's Hospital Melbourne neonatal phototherapy guideline and Safer Care Victoria neonatal jaundice guidance.
+
+### Batch verification and limitations
+- Updated FPM 015 (13 sections, 10 checks), FPM 016 (13 sections, 10 checks) and Procedure 011 (12 sections, 10 checks).
+- Updated hidden-sheet index and upstream source catalogue summaries/keywords; stale catalogue cards cleared for these records.
+- Existing IDs/slugs preserved. All three records have empty plates arrays.
+- Educational rewrites pending neonatal specialist review and local governance; not permission for GP office performance or independent neonatal procedural practice.
