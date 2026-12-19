@@ -707,3 +707,13 @@ A rolling audit register has been added at `docs/part4-duplicate-and-non-go-audi
 - Sheet 006 now contains dermatofibroma-specific biopsy/excision selection, avoids the unsupported “greater than 2 cm means wide excision” rule, and directs suspected DFSP to specialist planning.
 - Sheet 033 now treats vermilion marking as a preparatory step before local anaesthetic, not a standalone tattooing procedure.
 - Original compendium source records remain preserved. Specialist-only entries are quarantined from GP how-to release; no public release flags were changed.
+
+
+## Catalogue reduction and dental trauma addition — 19 December 2026
+- Created `drafts/hidden-sheets/gp-procedure-catalogue-index.json`, a reduced working index derived from the 700 recovered drafts.
+- Current dispositions: **514 retained/held entries** (353 pending content audit, 160 held for content-level overlap review, and the explicitly retained lower-lip mucocele); **120 specialist-procedure exclusions**; **58 probable overlaps merged into existing chapters**; and **8 duplicate source entries removed from the active index**. These categories total 700.
+- The 514 figure is a working-index count, not 514 clinically approved or proven-unique procedures. The 160 manual-review items still require full source-body comparison. Original source drafts remain archived.
+- **Lower-lip mucocele (item 357) remains** at the user's explicit request. Its source draft was revised to remove the unsupported mandatory gland-excision / guaranteed-recurrence claims and to add diagnostic, scope, consent, histopathology, pitfalls and referral safeguards.
+- Added **Procedure 365 — Dental Trauma Management** to the hidden index. The chapter covers GP triage and first aid, permanent versus primary avulsion, safe handling/storage, associated injury/aspiration checks and urgent dental referral. It does not teach dentist-level splinting or operative dental treatment.
+- The 58 probable overlaps are no longer separate active-index entries; distinct details are to be merged into their mapped canonical chapter. Eight duplicate source records are likewise removed from the active index with provenance preserved.
+- Images remain deferred until text audit and clinical review are complete. No public release flags changed.
