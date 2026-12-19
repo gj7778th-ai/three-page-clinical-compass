@@ -685,3 +685,25 @@ All ten entries remain hidden pending clinical review. Entries 345–347 and 350
 ## Structural correction to batch 335–344 — 19 December 2026
 
 A post-commit audit identified a section-alignment error in the ten new JSON chapters: urgent-exclusion content had been placed under the procedural safeguards heading, and the final practical-tips text had not been included. All ten chapters were corrected in source: urgent escalation/exclusion was given its own heading, asepsis/guidance/stop rules, aftercare, common pitfalls and practical tips were restored to their proper separate sections. The hidden index and crosswalk mappings remain unchanged. The corrected chapters remain pending specialist/clinical review and are not approved for point-of-care use.
+
+
+## Catalogue-wide duplicate and non-go audit — 19 December 2026
+
+A rolling audit register has been added at `docs/part4-duplicate-and-non-go-audit.md`. It distinguishes exact duplicates, partial overlaps, alias records and procedures that should not be taught as routine GP office procedures. The 700-item automated title triage (89 probable overlaps; 146 manual-review candidates; 465 no-close-title-match) is not a clinical deduplication result.
+
+### Batch 355–364 decisions
+- **355 Dermatofibroma biopsy/excision:** integrated diagnostic selection safeguards into Sheet 006. Routine excision of a typical stable dermatofibroma is not a default; suspected DFSP requires specialist planning, not generic wide-margin excision.
+- **356 Neurofibroma excision:** non-go for routine GP procedural instruction; retain recognition and referral only.
+- **357 Lower-lip mucocele excision:** non-go for routine GP procedural instruction; oral medicine/oral surgery referral.
+- **358 Ranula marsupialisation:** non-go; oral-maxillofacial/ENT specialist procedure.
+- **359 Oral leukoplakia biopsy:** non-go as a generic GP skin-punch procedure; prompt oral medicine/dental/oral-maxillofacial/ENT assessment and site-appropriate biopsy pathway.
+- **360 Vermilion border marking:** integrated as a pre-anaesthetic substep in Sheet 033; not a standalone procedure. Removed unvalidated needle-tattoo/ink instruction.
+- **361 Chalazion incision and curettage:** ophthalmology-only procedural content; GP recognition, conservative management and referral only.
+- **362 Pterygium excision/autograft:** ophthalmic surgery; no GP procedural how-to.
+- **363 Punctal plug insertion:** ophthalmology-only and confirmed duplicate of later compendium item 567; retain 363 as canonical and merge/reconcile 567.
+- **364 Nasolacrimal probing/syringing:** ophthalmology lacrimal procedure; GP assessment and referral only.
+
+### Text integrations
+- Sheet 006 now contains dermatofibroma-specific biopsy/excision selection, avoids the unsupported “greater than 2 cm means wide excision” rule, and directs suspected DFSP to specialist planning.
+- Sheet 033 now treats vermilion marking as a preparatory step before local anaesthetic, not a standalone tattooing procedure.
+- Original compendium source records remain preserved. Specialist-only entries are quarantined from GP how-to release; no public release flags were changed.
