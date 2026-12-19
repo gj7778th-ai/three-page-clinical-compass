@@ -625,3 +625,21 @@ Ten recovered compendium entries were reconciled with existing chapters or rewri
 
 ### Release and image status
 New emergency/paediatric chapters 315, 317, 318 and 319 are explicitly quarantined from clinical release. All ten topics remain pending relevant clinical review; this work is a source-level rewrite, not credentialling or clinical approval. No illustrations were added.
+
+## Procedure text-audit batch 325–334 — 19 December 2026
+
+Ten musculoskeletal injection/aspiration topics were audited and added as separate hidden review chapters. Existing generic injection and knee/shoulder chapters were not treated as interchangeable with these distinct anatomical targets. The historical compendium's fixed doses, drug mixtures, needle paths, angles, depths, volumes and "zero resistance" rules were not promoted as universal technique. All ten chapters have distinct **Common pitfalls** and **Practical tips**, checklists and empty illustration arrays; pictures remain deferred until the text audit phase is complete.
+
+- **325 — Retrocalcaneal bursa injection:** new chapter differentiates retrocalcaneal and superficial retro-Achilles bursae from insertional Achilles disease; highlights tendon integrity and steroid-associated rupture risk. Blind approach quarantined pending specialist foot/ankle review.
+- **326 — Plantar fascia injection:** new chapter prioritises conservative treatment and explains short-term/variable benefit alongside plantar fascia rupture and heel fat-pad atrophy risks. No fixed medial trajectory or dose retained.
+- **327 — Morton's neuroma injection:** new chapter adds diagnostic differential (including intermetatarsal bursitis and plantar-plate injury), footwear/offloading first-line care, variable benefit and repeated-injection tissue risks.
+- **328 — First MTP aspiration/injection:** new chapter makes septic arthritis exclusion central; covers synovial fluid testing and explicitly states crystals or a small/clear aspirate do not exclude concurrent infection.
+- **329 — Trigger thumb injection:** new chapter covers diagnosis/severity, fixed contracture referral, A1 pulley/FPL and digital neurovascular anatomy. Removed the historical needle-hub movement test as an unreliable position check.
+- **330 — FCR tenosynovitis injection:** new chapter emphasises radial artery pseudoaneurysm differential, vessel mapping and ultrasound guidance. Blind trajectory quarantined pending specialist hand/wrist review.
+- **331 — STT joint injection:** new chapter differentiates STT from thumb CMC/scaphoid pain and highlights the small joint, radial artery and FCR tendon. Image-guided specialist review required; quarantined.
+- **332 — Thumb CMC injection:** new chapter covers symptomatic diagnosis, STT differential, splinting/hand therapy, small-joint capacity and adjacent neurovascular structures.
+- **333 — Radiocarpal aspiration/injection:** new chapter adds urgent septic wrist pathway, synovial fluid handling and compartment distinction; steroid withheld until infection adequately excluded.
+- **334 — DRUJ injection:** new chapter differentiates DRUJ disease from TFCC injury, ECU pathology and ulnocarpal disorders; image-guided specialist review required; quarantined.
+
+### Release and image status
+All ten are hidden pending clinical review. Procedures 325, 330, 331 and 334 are explicitly quarantined pending specialist foot/ankle or hand/wrist review because the recovered source's blind procedural routes are not suitable for release. The remaining six are also not clinically approved; they require relevant specialty review and local protocol mapping. No public access flags changed and no illustrations were added.
