@@ -493,3 +493,11 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - **Procedure 151 — TCA CROSS:** rebuilt 12 sections/8 checks; clarified focal specialist use, scar morphology, skin/retinoid risk, eye/mucosal protection, variable concentration and non-neutralisation of TCA.
 - **Procedure 152 — Aesthetic practice essentials:** rebuilt 14 sections/10 checks against Medical Board/Ahpra requirements effective September 2025; added individual video/in-person prescribing consultation, no asynchronous/batch prescribing, under-18 rules, correct cooling-off distinctions, ARTG/lawful supply, consent, facility and emergency responsibilities.
 - Removed unverified plates pending the separate illustration phase. All aesthetic procedures require independent clinical review and appropriate credentialling before clinical release.
+
+
+### Thread, vascular and light-based cosmetic procedure repair batch (19 December 2026)
+- **Procedure 153 — PDO monothread mesh:** rebuilt 12 sections/8 checks; removed universal 5–10 mm grid and 20–50 thread count; added product/ARTG verification, limited evidence and facial anatomy safeguards.
+- **Procedure 154 — Barbed/cog thread suspension:** rebuilt 12 sections/8 checks; removed fixed entry points, vectors, volumes and rotation instructions; added device-specific IFU, facial nerve/vessel/parotid risk and complications.
+- **Procedure 155 — Sclerotherapy:** rebuilt 13 sections/8 checks; added DVT/PFO risk, duplex assessment where indicated, product-specific sclerosant concentrations/foam preparation, no universal compression duration and stop rules for suspected arterial injection/extravasation.
+- **Procedure 156 — Intense pulsed light:** rebuilt 12 sections/8 checks against ARPANSA; added phototype/tan/medicine assessment, test patch observation, device-specific parameters, eye protection and burn/ocular injury escalation.
+- Removed unverified plates pending the illustration phase. These procedures are within the Australian non-surgical cosmetic regulatory framework where performed for cosmetic purposes.
