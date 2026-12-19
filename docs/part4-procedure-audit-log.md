@@ -363,3 +363,10 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - Added immediate chemical irrigation without delay, pH-guided reassessment, open-globe precautions, urgent red flags, limits on corneal foreign-body removal, safe topical drop/ointment technique, storage/expiry and patient teach-back.
 - Removed the unverified generic eye-drop schematic; image phase remains deferred.
 - Checked against RCH Melbourne acute eye injury guidance, NHS eye injury/red-eye guidance, AAO EyeWiki and College of Optometrists chemical trauma guidance. Requires local ophthalmology review before release.
+
+
+### Procedure 024 — Nasal foreign body removal (19 December 2026)
+- Rebuilt the short AI outline into a 16-section chapter with a 10-point checklist.
+- Added the Queensland 2025 emergency pathway: battery/magnet urgency, first-attempt success principle, single-attempt limit, method selection by object type, direct-vision requirements, cooperation/positioning, stopping rules, post-removal inspection and caregiver safety-netting.
+- Removed the unverified generic illustration. Images remain deferred until text audit is complete.
+- Checked against Children's Health Queensland QPEC 2025, Queensland Primary Clinical Care Manual 12th ed (2025), RACGP AJGP 2024 and Perth Children's Hospital guidance.
