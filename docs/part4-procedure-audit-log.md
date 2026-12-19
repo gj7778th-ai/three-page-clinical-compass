@@ -468,3 +468,12 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - **Procedure 059 — Female sterilisation by mini-laparotomy:** rebuilt 12 sections; added voluntary consent, permanence, alternatives, failure/ectopic risk, surgical scope and complications.
 - **Procedure 060 — Laparoscopic tubal sterilisation:** rebuilt 12 sections; added safe anatomy/access principles, occlusion versus salpingectomy, consent, device-specific approach and conversion-to-open capability.
 - Removed unverified plates pending image phase. Sources checked include Australian NCSP 2026, RANZCOG, WHO family planning guidance and ACOG salpingectomy guidance.
+
+
+### Medical termination and aesthetic medicine procedure repair batch (19 December 2026)
+- **Procedure 061 — Medical termination of pregnancy:** rebuilt 14 sections and 10-point checklist against RANZCOG v1.4 (2026), Queensland PCCM and TGA's 21 October 2026 MS-2 Step indication update. Explicitly documented the discrepancy between the new TGA 70-day approval and the RANZCOG PDF's older 63-day note; directs prescribers to verify current product information and local implementation.
+- **Procedure 141 — Etonogestrel implant insertion/removal:** rebuilt 13 sections; corrected old 3-year duration, strengthened product-specific insertion site, palpation confirmation, non-palpable/deep implant imaging/referral and drug interaction safeguards.
+- **Procedure 142 — Upper-face botulinum toxin:** expanded to 11 sections/8 checks; clarified brand-specific non-interchangeable units, facial function assessment, contraindications and toxin-effect red flags.
+- **Procedure 143 — Dermal fillers:** expanded to 12 sections/8 checks; strengthened product distinctions, vascular anatomy, consent, limitations of aspiration/cannula and emergency vision/neurology transfer.
+- **Procedure 144 — Hyaluronidase for HA vascular occlusion:** rebuilt 13 sections/8 checks; removed unreviewed fixed aspirin/prednisolone and repeat-hourly recipe; added CMAC high-dose pulsed principles, perfusion reassessment, no routine nitroglycerin/steroids and immediate ED transfer for ocular/neurological signs.
+- Removed unverified plates pending the separate image phase. All aesthetic injection procedures require independent clinical review, credentialling and emergency readiness before release.
