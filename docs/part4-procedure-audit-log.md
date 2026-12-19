@@ -202,3 +202,30 @@ Three foundational skin-procedure sheets were rewritten and synchronised across 
 - Existing IDs/slugs retained. No illustrations generated or retained in these rewritten records.
 - These are educational rewrites pending specialist clinical review and local governance; they do not establish procedural credentialling or release approval.
 - The wider 700-draft corpus, 369 main-atlas records, Aussie source chapters and earlier PR topics remain under audit. No claim is made that the full Part 4 text audit is complete.
+## Skin-surgery fundamentals text audit batch — 19 December 2026
+
+Three additional foundational sheets were rewritten and synchronised across hidden-sheet records, app index summaries and the upstream source catalogue. All rewritten records have no plates; illustrations remain deferred.
+
+### Sheet 001 — Surgical instruments, theatre preparation and asepsis
+- Replaced the oversimplified setup/cleaning advice with a complete workflow covering room readiness, instrument selection, skin antisepsis, alcohol fire risk, vulnerable sites, hand hygiene, sterile-field integrity, sharps safety and procedural close-out.
+- Added validated reusable-device reprocessing principles aligned with AS 5369:2023, device manufacturer instructions, staff competency, dirty-to-clean workflow, traceability and the rule that instruments must not be reused when cleaning/reprocessing status is uncertain.
+- Clarified that temporary containment of used instruments is not cleaning or sterilisation.
+- References: ACSQHC reusable-device reprocessing advisory, RACGP reprocessing guidance, Australian College of Dermatologists infection-control guide (2024), Queensland Health skin-antisepsis guideline (2025).
+
+### Sheet 002 — Relaxed skin tension lines and cosmetic units
+- Distinguished cadaver-derived Langer lines from living-patient RSTLs, wrinkle lines and biodynamic excisional skin-tension lines.
+- Replaced rigid face/back/breast/limb design rules with a patient-specific assessment: functional position, movement, dynamic creases, multidirectional pinch test, local laxity, free margins and cosmetic units.
+- Added guidance not to force primary closure or sacrifice function simply to follow a presumed tension line; consider alternative closure or referral when tension is excessive.
+- References: DermNet skin-tension-line review; 2025 dermatologic-surgery review; BSDS workshop manual.
+
+### Sheet 004 — Suture materials, needles and closure choice
+- Replaced fixed suture-size and removal-time tables with a tissue-, tension-, product- and patient-specific selection framework.
+- Added material categories and trade-offs, needle selection, layered closure principles, avoiding strangulation/cheese-wiring, product-pack checks and documented removal/recall planning.
+- Removed overgeneralised claims about one material being universally stronger and clarified that published removal ranges are guides rather than mandatory deadlines.
+- References: DermNet suturing techniques; AAFP laceration repair guidance; uploaded GP Atlas excision/suturing reference reviewed critically.
+
+### Batch verification and limitations
+- Updated hidden sheets: Sheet 001 (13 sections, 10 checks), Sheet 002 (10 sections, 8 checks), Sheet 004 (11 sections, 10 checks).
+- Updated index summaries and upstream catalogue summaries/keywords; stale flashcards removed from these source catalogue records.
+- Original IDs and slugs preserved; no new illustrations generated.
+- All five sheets in the two skin-procedure batches (Sheets 001, 002, 004, 006, 009 and 010 — six records total) remain educational rewrites pending specialist review and local governance. The wider Part 4 audit remains incomplete.
