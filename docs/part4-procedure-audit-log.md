@@ -501,3 +501,11 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - **Procedure 155 — Sclerotherapy:** rebuilt 13 sections/8 checks; added DVT/PFO risk, duplex assessment where indicated, product-specific sclerosant concentrations/foam preparation, no universal compression duration and stop rules for suspected arterial injection/extravasation.
 - **Procedure 156 — Intense pulsed light:** rebuilt 12 sections/8 checks against ARPANSA; added phototype/tan/medicine assessment, test patch observation, device-specific parameters, eye protection and burn/ocular injury escalation.
 - Removed unverified plates pending the illustration phase. These procedures are within the Australian non-surgical cosmetic regulatory framework where performed for cosmetic purposes.
+
+
+### Respiratory and light-based procedure repair batch (19 December 2026)
+- **Procedure 014 — Inhalers and spacers:** rebuilt 13 sections/8 checks against the Australian Asthma Handbook; separated pMDI, DPI, soft-mist and breath-actuated devices; corrected single-actuation spacer method, acute tidal breathing, spacer cleaning and ICS mouth care.
+- **Procedure 016 — Peak expiratory flow:** rebuilt 11 sections/8 checks; clarified highest of three efforts, personal best, serial variability, diagnostic limitations and no-delay emergency assessment.
+- **Procedure 018 — Pleural biopsy:** rebuilt 12 sections/8 checks against BTS 2023; prohibited blind biopsy, clarified image-guided vs thoracoscopic pathways, specimen allocation, anticoagulation review and post-procedure monitoring.
+- **Procedure 157 — Pulsed-dye laser:** rebuilt 11 sections/8 checks; added vascular lesion diagnosis, skin phototype/tanning risk, device-specific parameters, wavelength-specific eye protection and burn/ocular escalation.
+- Removed unverified plates pending illustration phase. Sources checked include Australian Asthma Handbook, BTS 2023 and ARPANSA.
