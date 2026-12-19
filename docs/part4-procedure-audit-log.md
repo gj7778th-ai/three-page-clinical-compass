@@ -593,3 +593,9 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - **Procedure 200 — Acne scar assessment/treatment sequencing:** rebuilt 12 sections/8 checks; added active acne control, scar morphology, psychological suitability, phototype and evidence-based sequencing; removed rigid size cut-offs and incomplete sections.
 - **Procedure 201 — Fractional ablative laser:** rebuilt 13 sections/8 checks; added scar morphology, active acne/herpes preparation, phototype/PIH risk, device-specific settings, plume/eye protection and structured wound care.
 - Removed unverified plates pending image phase. TGA sources checked include PRP/PRF regulation guidance (updated 30 September 2024), autologous HCT exemptions and medical device rules.
+
+
+### Recovered compendium crosswalk and finger/toe dislocation repair (19 December 2026)
+- **Procedure 304 — PIP/DIP dislocation and buddy taping:** audited against the recovered historical draft and existing DET 009 chapter. Rewrote DET 009 to distinguish joint-specific injury patterns, require pre/post neurovascular and tendon assessment, avoid a universal reduction manoeuvre, define stop/referral criteria, and separate Common pitfalls from Practical tips. Post-reduction imaging, injury-specific splinting and follow-up are explicit. Clinical review by hand/orthopaedics remains required.
+- Corrected the procedure 304 crosswalk from the misleading hip-dislocation candidate to `det-009-finger-toe-dislocations` (manual review retained).
+- Historical compendium content remains unverified; no fixed reduction or injection parameters were accepted solely because they appeared in the recovered draft. Illustrations remain deferred until the text audit is complete.
