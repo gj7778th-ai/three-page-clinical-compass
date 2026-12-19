@@ -573,3 +573,11 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - **Procedure 188 — Mandelic acid peel:** rebuilt 13 sections/8 checks; added evidence limitations, product-specific pH/concentration/contact time, phototype/barrier risk, no generic neutralisation/layering recipe and aftercare.
 - **Procedure 189 — Resorcinol/salicylic/lactic (Jessner-type) peel:** rebuilt 13 sections/8 checks; clarified formulation variability, resorcinol/salicylate systemic exposure, increased depth with TCA layering, non-universal frosting and removal/neutralisation.
 - Removed unverified plates pending the separate image phase. Sources checked include Ahpra/Medical Board, DermNet, AAD and product-specific peel instructions.
+
+
+### Chemical peel and laser repair batch (19 December 2026)
+- **Procedure 190 — TCA peel:** rebuilt 12 sections/8 checks; separated broad-area TCA peel from TCA CROSS, removed universal coat count, clarified frosting as imperfect depth marker and TCA non-neutralisation.
+- **Procedure 191 — Phenol-croton oil peel:** rebuilt 12 sections/8 checks; specialist-only, highlighted phenol systemic absorption/cardiotoxicity and requirement for monitored facility/anaesthesia support; removed generic formula and fixed coat recipe.
+- **Procedure 192 — KTP 532 nm laser:** rebuilt 12 sections/8 checks; added wavelength distinction, epidermal melanin absorption and darker phototype risk, test spot, device-specific settings and eye safety.
+- **Procedure 193 — Alexandrite 755 nm laser:** rebuilt 12 sections/8 checks; separated long-pulsed hair removal from Q-switched/picosecond pigment mode; added phototype, hair/ink response, paradoxical cosmetic pigment darkening and device-specific safety.
+- Removed unverified plates pending image phase. Sources checked include DermNet, ARPANSA, AAD and specialist chemical peel/laser guidance.
