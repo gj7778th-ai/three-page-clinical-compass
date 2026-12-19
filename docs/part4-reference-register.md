@@ -25,3 +25,10 @@ Prioritise applicable Australian government, hospital and professional society g
 - BMJ Best Practice red eye overview: https://bestpractice.bmj.com/topics/en-gb/496
 - BTS training standards: https://bmjopenrespres.bmj.com/content/12/1/e003548
 - RACGP AJGP ophthalmic trauma, July 2026: https://ajgp.racgp.org.au/issues/july-2026/clinical-ophthalmic-trauma-first-line-management-in-primary-care
+
+
+## Added for office spirometry revision (19 December 2026)
+- TSANZ, *Technical Standards for Spirometry in Australian Primary Care* (SPC01, 2026): https://thoracic.org.au/wp-content/uploads/2026/02/TSANZ-SPC01-TSANZ-Technical-Standards-for-Spirometry-in-Australian-Primary-Care.pdf
+- Australian Asthma Handbook, lung function tests: https://www.asthmahandbook.org.au/lung-function-tests
+- Australian Asthma Handbook, diagnosing asthma in adults and adolescents: https://www.asthmahandbook.org.au/diagnosis/adults-and-adolescents/diagnosing-asthma-in-adults-and-adolescents
+- ERS/ATS technical standard on interpretive strategies for routine lung function tests (2022): https://publications.ersnet.org/content/erj/60/1/2101499/
