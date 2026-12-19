@@ -834,3 +834,16 @@ Reviewed selected source topics #145, #146, #148, #149, #151, #152, #153, #155, 
 - Images remain deferred. All three built items remain subject to specialty review; none is clinically signed off or release-ready.
 
 **Cumulative selected-topic tally after 61/329:** built 5 (including one duplicate already covered by #62), partially built 33, totally unbuilt 23, awaiting audit 268, clinically approved/release-ready 0. These are working audit statuses, not clinical sign-off.
+
+
+## Selected-topic reconciliation — Batch 7 (19 December 2026)
+
+Reviewed selected topics #185, #191, #197, #198, #202, #210, #224, #226, #227 and #228 against actual chapter bodies and recovered source records. Detailed report: `docs/part4-selected-topic-reconciliation-batch-07.md`.
+
+- **Built:** 3 — #224 neonatal phototherapy (hospital-level, neonatal specialist review required), #226 12-lead ECG acquisition (interpretation separate), #228 office spirometry (respiratory clinician sign-off required).
+- **Partially built:** 4 — #185 ED&C (Sheet 039 safety framework but no dedicated verified ED&C pathway), #191 Z-plasty (brief theory only), #198 hip dislocation (recognition/transfer framework, no reduction instructions; native/prosthetic distinctions need expansion), #210 thrombosed external haemorrhoid (assessment/conservative/excision selection, no operative technique).
+- **Totally unbuilt:** 3 — #197 anterior shoulder dislocation reduction (hip crosswalk rejected), #202 slit-lamp/fluorescein (only an unverified recovered source draft; no canonical chapter), #227 exercise stress ECG (quarantined placeholder only).
+- Crosswalk errors rejected: #197 shoulder reduction is not hip reduction; #202 source draft is not a canonical clinical chapter.
+- Images remain deferred. None of the batch topics is clinically signed off or release-ready.
+
+**Cumulative selected-topic tally after 71/329:** built 8 (including one duplicate already covered by #62), partially built 37, totally unbuilt 26, awaiting audit 258, clinically approved/release-ready 0. These are working audit statuses, not clinical sign-off.
