@@ -717,3 +717,12 @@ A rolling audit register has been added at `docs/part4-duplicate-and-non-go-audi
 - Added **Procedure 365 — Dental Trauma Management** to the hidden index. The chapter covers GP triage and first aid, permanent versus primary avulsion, safe handling/storage, associated injury/aspiration checks and urgent dental referral. It does not teach dentist-level splinting or operative dental treatment.
 - The 58 probable overlaps are no longer separate active-index entries; distinct details are to be merged into their mapped canonical chapter. Eight duplicate source records are likewise removed from the active index with provenance preserved.
 - Images remain deferred until text audit and clinical review are complete. No public release flags changed.
+
+
+## Selected-topic reconciliation — Batch 1 (19 December 2026)
+- Audited the first 11 selected source topics in consolidated build-list order: #1, #2, #8, #9, #10, #15, #21, #22, #23, #24 and #25.
+- Compared recovered source-body records with actual candidate chapter JSON. Source drafts were not counted as completed atlas chapters.
+- Results: **0 fully covered**, **4 partial overlaps requiring merge/expansion**, **7 not adequately covered by an existing chapter**; none clinically approved or release-ready.
+- Rejected clinically unrelated automated mappings: shoulder dislocation → shoulder injection; pulled elbow → elbow dislocation; ring removal → tick removal; suprapubic cystostomy → IUD insertion; venous cutdown → umbilical venous catheterisation; chest tube removal → peripheral IV cannulation.
+- Batch detail: `docs/part4-selected-topic-reconciliation-batch-01.md`.
+- Next batch: #28, #34, #35, #38, #47, #50, #51, #54, #62 and #72.
