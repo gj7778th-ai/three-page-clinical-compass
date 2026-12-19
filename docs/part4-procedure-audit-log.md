@@ -517,3 +517,11 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - **Procedure 160 — Fractional non-ablative laser:** rebuilt 12 sections/8 checks; added scar morphology selection, active acne control, phototype/retinoid assessment, device-specific settings, staged treatment and complication monitoring.
 - **Procedure 161 — RF shave excision:** rebuilt 12 sections/8 checks; removed universal grounding-pad assumptions, strengthened suspicious pigmented lesion exclusion, thermal artefact control and closed-loop histology tracking.
 - Removed unverified plates pending image phase. Sources checked include ARPANSA, DermNet and RACGP.
+
+
+### Dermatology prescribing and filler complication repair batch (19 December 2026)
+- **Procedure 162 — Topical retinoid prescribing:** rebuilt 12 sections/8 checks; removed oversimplified potency hierarchy and fixed titration; corrected pregnancy/planning and breastfeeding nuance; added gradual initiation and irritation management.
+- **Procedure 163 — Depigmenting agents:** rebuilt 11 sections/8 checks; corrected triple-combination formulation, removed unsupported dexamethasone substitution and mandatory hydroquinone holiday, and strengthened oral tranexamic acid off-label thrombosis screening.
+- **Procedure 164 — Sunscreen selection:** rebuilt 11 sections/8 checks; corrected mineral/organic filter claims, added TGA/AS-NZS regulation, broad-spectrum/SPF50+, amount, timing, reapplication, storage and visible-light tinted protection.
+- **Procedure 165 — Delayed-onset filler complications:** rebuilt 13 sections/8 checks; removed automatic ciprofloxacin/macrolide dual therapy and fixed 48–72-hour hyaluronidase/steroid recipes; added diagnostic differentiation, ultrasound/sampling when useful, product-specific treatment and specialist escalation.
+- Removed unverified plates pending image phase. Sources checked include Australian Prescriber 2026, Victorian Health 2026, Cancer Council/TGA, PCDS, CARE consensus and ASDS.
