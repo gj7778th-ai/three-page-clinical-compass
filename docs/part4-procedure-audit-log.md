@@ -88,3 +88,18 @@ Do not generate final procedure illustrations until the associated clinical text
 
 ### Remaining limitation
 These two sheets have been edited in the source and hidden review records, but the entire 700-draft corpus and all 369 main-atlas records have not yet undergone individual clinical verification. The private app bundle has not been rebuilt or verified live. Continue Phase 1; images remain deferred.
+
+
+### Source integrity and release-block batch
+3. **FPM 020 — Adult lumbar puncture**
+   - Confirmed that the source record title had OCR/concatenation contamination and its body was actually diabetic-foot examination text.
+   - Corrected the display title while preserving the existing record identifier/slug.
+   - Replaced the mismatched body with a prominent source-reconciliation block; no lumbar-puncture technique was invented or copied from unverified compendium drafts.
+   - Flagged the record in the source catalogue as a blocked stub pending recovery of the correct chapter.
+
+4. **Procedure 031 — Nasal trauma and septal haematoma**
+   - Confirmed that the recovered body is a recovery/archive note, not a clinical chapter.
+   - Replaced the archive instructions in the review sheet with a clear not-for-clinical-use warning and source-recovery requirements.
+   - The missing clinical content remains blocked; a separate historical compendium draft is not promoted as a verified substitute.
+
+These are source-integrity corrections, not completed clinical monographs. High-risk procedure instructions remain withheld until the correct source and current standards can be checked.
