@@ -377,3 +377,10 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - Added current RCH guidance on indication/alternatives, contraindications, real-time ultrasound bladder assessment, analgesia, asepsis, limited attempts, specimen labelling and no-delay sepsis treatment.
 - Removed the unvalidated schematic plate. Image phase remains deferred.
 - Source: RCH Melbourne Suprapubic aspirate guideline, NICE NG224 and Safer Care Victoria neonatal urine sampling guidance.
+
+
+### Additional rebuilt procedure chapters (19 December 2026)
+- **Procedure 009 — Umbilical venous catheterisation:** replaced a one-section source note with a 15-section neonatal specialist framework; separated temporary low emergency access from confirmed central UVC; prohibited fixed-depth assumptions, improvised feeding tubes and unconfirmed central infusions.
+- **Procedure 012 — Adult lumbar puncture:** replaced a one-section note with a 15-section safety framework; added meningitis treatment priority, contraindication assessment, anticoagulant review against local policy, imaging limitations, specimen handling and aftercare.
+- **Procedure 013 — Diabetic foot examination:** replaced a one-section note with a 14-section GP examination; added validated monofilament method, vascular limitations, risk classification, acute Charcot/infection/ischaemia escalation and prevention.
+- Removed unverified plates from these three records pending the separate illustration phase. All three require local specialist review before clinical release.
