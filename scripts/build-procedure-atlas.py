@@ -120,6 +120,17 @@ if os.path.exists(aliases_path):
         e.update({"stub": False, "aliasOf": target_slug, "summary": f'Consolidated into {target["code"]}: {target["title"]}.'})
         alias_body = {"slug": slug, "code": e["code"], "title": e["title"], "section": e["section"], "aliasOf": target_slug, "sections": [{"heading":"Consolidated procedure","md":f'This duplicate record has been consolidated into [{target["title"]}](/procedures/{target_slug}). The original identifier remains available.'}], "checklist":[], "plates":[]}
         json.dump(alias_body, open(f"{O}/{slug}.json", "w"), ensure_ascii=False)
+# Reviewed revisions win: drafts/procedure-atlas-src/revisions/sheets/<slug>.json is copied unchanged over the generated
+# sheet, and revisions/index.json rows (keyed by slug) replace the matching index row. Slugs must already exist.
+REV = f"{S}/revisions"
+REV_INDEX = json.load(open(f"{REV}/index.json")) if os.path.exists(f"{REV}/index.json") else {}
+_known = {e["slug"] for e in index}
+for p in sorted(glob.glob(f"{REV}/sheets/*.json")):
+    slug = os.path.basename(p)[:-5]
+    assert slug in _known and json.load(open(p))["slug"] == slug, f"revision for unknown record: {slug}"
+    shutil.copy(p, f"{O}/{slug}.json")
+assert set(REV_INDEX) <= _known, sorted(set(REV_INDEX) - _known)
+index = [REV_INDEX.get(e["slug"], e) for e in index]
 json.dump(index, open(f"{O}/index.json", "w"), ensure_ascii=False)
 print(len(index), "sheets;", sum(not i["stub"] and not i.get("aliasOf") for i in index), "full;", sum(bool(i.get("aliasOf")) for i in index), "aliases;", len(os.listdir(f"{O}/diagrams")), "diagrams")
 
