@@ -66,3 +66,11 @@ User explicitly selected these recovered source procedure numbers to KEEP:
 
 Selection means retain the topic in GP Atlas Part 4, not automatic approval as a GP-performed procedure. Specialist, hospital-only, or high-risk topics must be rewritten to the appropriate recognition, assessment, stabilisation, scope/competency, and referral level, or quarantined for specialist review. Do not publish unsafe procedural instructions.
 
+## Batch 1I — submitted 2026-12-19
+
+User explicitly selected these recovered source procedure numbers to KEEP:
+
+411.
+
+Selection means retain the topic in GP Atlas Part 4, not automatic approval as a GP-performed procedure. Specialist, hospital-only, or high-risk topics must be rewritten to the appropriate recognition, assessment, stabilisation, scope/competency, and referral level, or quarantined for specialist review. Do not publish unsafe procedural instructions.
+
