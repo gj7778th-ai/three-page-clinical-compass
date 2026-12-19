@@ -426,3 +426,11 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - **Procedure 039 — Compression bandaging for venous ulcers:** rebuilt arterial assessment and compression safety, including ABI limitations in diabetes/CKD, mixed disease referral, trained application, immediate neurovascular checks and stop criteria.
 - **Procedure 040 — Wound debridement:** rebuilt tissue identification, perfusion/infection assessment, stable heel eschar and pyoderma gangrenosum precautions, conservative versus surgical scope and urgent infection escalation.
 - Removed unverified plates pending the image phase. Sources checked include RACGP, PCDS, IDSA, Australian Prescriber, ANZSVS and Australian diabetic-foot wound guidance.
+
+
+### Minor surgery and hand/wound procedure repair batch (19 December 2026)
+- **Procedure 041 — Incision and drainage of cutaneous abscesses:** rebuilt superficial abscess pathway; separated site-specific conditions, sepsis/necrotising red flags, operator scope, culture/packing and antibiotic stewardship.
+- **Procedure 042 — Excision of lipomas and benign lumps:** rebuilt sarcoma-safe assessment; explicit referral before biopsy/excision for deep, enlarging, ≥5 cm, recurrent or otherwise suspicious masses; no reliance on ultrasound alone.
+- **Procedure 043 — Ingrown toenail surgery:** rebuilt selection, conservative options, diabetes/PAD/neuropathy precautions, partial avulsion and product-specific matrixectomy safeguards.
+- **Procedure 044 — Nail and fingertip surgery:** rebuilt differential and procedural scope; added herpetic whitlow no-incision rule, felon distinction, Seymour fracture/hand surgery referral and germinal matrix protection.
+- Removed unverified plates pending the illustration phase. Sources checked include IDSA, Cancer Australia/Peter Mac, AAFP, RCH and NSW Health ACI.
