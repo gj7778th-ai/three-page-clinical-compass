@@ -460,3 +460,11 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - **Procedure 055 — Third-/fourth-degree perineal tears:** rebuilt 14 sections against RCOG/RANZCOG and Australian Commission standards; added OASIS classification, trained theatre repair, sphincter-layer principles, rectal check, antibiotics, bowel care and follow-up.
 - **Procedure 056 — Manual removal of placenta:** rebuilt 12 sections against NICE/RANZCOG guidance; clarified no manual removal without anaesthesia, retained placenta assessment, accreta-spectrum precautions and PPH escalation.
 - Removed unverified plates pending image phase. All are specialist maternity procedures; chapter text is educational and requires local credentialling review.
+
+
+### Women's health and reproductive procedure repair batch (19 December 2026)
+- **Procedure 057 — Cervical cancer screening/sample collection:** rebuilt 14 sections against NCSP 2026; distinguished screening from diagnostic evaluation, expanded self-collection choice/eligibility and result follow-up, and added symptomatic co-test pathway.
+- **Procedure 058 — IUD insertion/removal:** rebuilt 14 sections; removed brand-agnostic duration assumptions, added pregnancy/infection exclusion, informed choice, device-specific instructions, missing-string/perforation/ectopic pathways and forceful-removal stop rules.
+- **Procedure 059 — Female sterilisation by mini-laparotomy:** rebuilt 12 sections; added voluntary consent, permanence, alternatives, failure/ectopic risk, surgical scope and complications.
+- **Procedure 060 — Laparoscopic tubal sterilisation:** rebuilt 12 sections; added safe anatomy/access principles, occlusion versus salpingectomy, consent, device-specific approach and conversion-to-open capability.
+- Removed unverified plates pending image phase. Sources checked include Australian NCSP 2026, RANZCOG, WHO family planning guidance and ACOG salpingectomy guidance.
