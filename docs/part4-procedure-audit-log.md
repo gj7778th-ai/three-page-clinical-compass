@@ -533,3 +533,11 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - **Procedure 168 — Androgenetic alopecia:** rebuilt 12 sections/8 checks against Australian Prescriber 2025; added diagnosis/referral, topical/oral minoxidil risks, finasteride/dutasteride counselling, female antiandrogen contraception and monitoring.
 - **Procedure 169 — Scalp micropigmentation:** rebuilt 12 sections/8 checks; clarified cosmetic tattoo rather than hair-growth treatment, scalp disease selection, pigment traceability, local skin-penetration rules, asepsis and long-term hairline planning.
 - Removed unverified plates pending image phase. Sources checked include International Hyperhidrosis Society, Australian Prescriber, Monash Health and AHPRA.
+
+
+### Nasal filler, tattoo laser and scar treatment repair batch (19 December 2026)
+- **Procedure 170 — Aesthetic practice/nasal filler safety:** rebuilt 12 sections/8 checks; archived unrelated androgenetic alopecia material to preserve it, removed fixed nasal injection map/needle/bolus/aspiration recipe, added high-risk anatomy, Ahpra prescribing/consent and immediate vision-loss transfer.
+- **Procedure 171 — Laser tattoo removal:** rebuilt 12 sections/8 checks; added wavelength/pigment distinctions, paradoxical darkening of cosmetic pigments, test spots, device-specific settings, no universal frosting endpoint and eye safety.
+- **Procedure 172 — Intralesional triamcinolone:** rebuilt 12 sections/8 checks; clarified hypertrophic scar vs keloid, site-specific concentration, dermal plane, atrophy/pigment risk, reassessment and combination therapy.
+- **Procedure 173 — Silicone sheets and pressure garments:** rebuilt 11 sections/8 checks; added Cochrane evidence limitations, healed-skin silicone use, custom garment fitting, no universal 23-hour/20–30 mmHg recipe and skin/perfusion monitoring.
+- Removed unverified plates pending image phase. Sources checked include Ahpra/Medical Board, ARPANSA, DermNet, KECORT and Cochrane.
