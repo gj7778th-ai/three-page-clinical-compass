@@ -18,7 +18,7 @@ Do not add these figures to claim a unique procedure count. The 700-item title-s
 
 The 700 recovered drafts are now represented by a reduced working index at `drafts/hidden-sheets/gp-procedure-catalogue-index.json`. It excludes entries mapped as specialist-only procedures, duplicate source records and probable overlaps already covered by a canonical chapter. Original numbered source drafts remain archived; they have not been deleted.
 
-The reduced index retains records still awaiting content-level review rather than falsely labelling them unique. The crosswalk now records a disposition for each of the 700 entries. Items marked `hold-for-content-level-overlap-review` must be compared against the complete source body before final release.
+The reduced working index contains **514 entries**: 353 pending content audit, 160 held for content-level overlap review, and the lower-lip mucocele exception. The 700-source reduction removes 120 specialist-only procedures, merges 58 probable overlaps into mapped chapters, and removes 8 duplicate source records from the active index. These categories reconcile to all 700 source entries. The 514 are not 514 clinically approved or proven-unique procedures; the 160 held items and 353 pending-content-audit items remain subject to source-body review.
 
 **Explicit exception:** lower-lip mucocele remains in the active working catalogue at the user's direction. Its draft has been rewritten to remove unsafe universal excision claims and to emphasise scope, diagnostic uncertainty, consent, histopathology and referral.
 
