@@ -167,3 +167,38 @@ Two previously blocked records have now been rewritten after recovering matching
 - Nasal injury: WA Health nasal trauma ED and pre-referral guidance; Royal Children's Hospital Melbourne nasal fracture guideline; RACGP traumatic nasal injuries in general practice; ENT UK septal haematoma guidance; Defence Medical Command nasal injuries guideline (reviewed 2026).
 
 **Status:** The seven earlier high-risk rewrites plus these two recovered records now have rewritten text. Specialist review is still required; no illustrations have been generated during this text-audit phase.
+
+## Skin-procedure text audit batch — 19 December 2026
+
+Three foundational skin-procedure sheets were rewritten and synchronised across the hidden-sheet review records, app index summaries and upstream source catalogue summaries. All three have empty illustration arrays; the image phase remains deferred.
+
+### Sheet 006 — Shave, punch and incisional biopsies
+- Replaced the unsafe absolute statement that all suspected melanoma lesions must never be sampled by punch or shave with a more precise diagnostic-intent framework: complete full-thickness narrow-margin excisional sampling is preferred when feasible; partial sampling is reserved for selected difficult/large lesions and experienced clinicians.
+- Clarified that a full-thickness punch or deep saucerisation is only a possible complete diagnostic technique when the entire small lesion is removed appropriately; a partial punch or superficial shave is not an acceptable shortcut for suspected invasive melanoma.
+- Added distinct sampling considerations for inflammatory dermatoses, blistering disease/direct immunofluorescence, infection/microbiology and panniculitis.
+- Removed generic local-anaesthetic maximum-dose tables, fixed punch sizes and universal suture-removal timings.
+- Added medication/bleeding/healing assessment, consent/time-out, laboratory-specific specimen media, complete-versus-partial intent, orientation, specimen tracking, clinicopathological reconciliation, tips, pitfalls and referral/scope criteria.
+- References: RCPA melanoma clinical and structured-reporting guidance, RACGP skin-biopsy guidance, Cancer Council Australia melanoma guidance, and user-uploaded excision/suturing reference (used critically).
+
+### Sheet 009 — Antibiotic prophylaxis in cutaneous surgery
+- Removed the legacy fixed antibiotic regimens, automatic lower-limb/diabetes/flap/graft triggers and outdated prosthetic-joint timing rules.
+- Reframed the sheet around antimicrobial stewardship: routine prophylaxis is not indicated for clean uncomplicated minor cutaneous surgery; distinguish prophylaxis from treatment of established infection.
+- Clarified that infective-endocarditis prophylaxis applies only to selected high-risk cardiac patients and relevant procedures involving infected skin/skin structures or musculoskeletal tissue, according to current Australian guidance.
+- Clarified that a prosthetic joint alone is not an automatic indication.
+- Added risk assessment, local Therapeutic Guidelines/protocol verification, agent selection principles, shortest effective duration, avoidance of routine postoperative/topical antibiotics, infection prevention and postoperative infection/source-control pathway.
+- References: Australian Prescriber surgical antimicrobial prophylaxis; ACSQHC Antimicrobial Stewardship Clinical Care Standard; SA Health adult prophylaxis guideline; Australian infection-prevention guidance.
+
+### Sheet 010 — Wound healing, dressings and postoperative complications
+- Removed the unsupported fixed “40% faster” healing claim, universal 7–10-day immobilisation instruction and automatic “re-suture within 48 hours” rule.
+- Added individualised dressing selection, primary/secondary/delayed-intention distinctions, aseptic dressing changes, early cleansing/showering principles, and product-/procedure-specific instructions.
+- Replaced automatic haematoma aspiration/drainage with severity-, expansion- and perfusion-based assessment and escalation.
+- Added a structured complication pathway for bleeding/haematoma, seroma, infection, dehiscence, flap/graft compromise, contact dermatitis and abnormal scarring.
+- Added patient aftercare, safety-netting, review/suture-removal planning, documentation and escalation criteria.
+- References: Australian Guidelines for Prevention and Control of Infection in Healthcare; RACGP postoperative wound management; NICE NG125; WA Health plastic-surgery wound-care guidance.
+
+### Batch verification and limitations
+- Updated hidden sheets: Sheet 006 (10 sections, 10 checks), Sheet 009 (10 sections, 10 checks), Sheet 010 (10 sections, 10 checks).
+- Updated the hidden-sheet index summaries and upstream source catalogue summaries/keywords; stale flashcards were removed from Sheet 010's source catalogue record.
+- Existing IDs/slugs retained. No illustrations generated or retained in these rewritten records.
+- These are educational rewrites pending specialist clinical review and local governance; they do not establish procedural credentialling or release approval.
+- The wider 700-draft corpus, 369 main-atlas records, Aussie source chapters and earlier PR topics remain under audit. No claim is made that the full Part 4 text audit is complete.
