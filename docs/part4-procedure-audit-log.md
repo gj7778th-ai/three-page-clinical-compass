@@ -197,7 +197,7 @@ Three foundational skin-procedure sheets were rewritten and synchronised across 
 - References: Australian Guidelines for Prevention and Control of Infection in Healthcare; RACGP postoperative wound management; NICE NG125; WA Health plastic-surgery wound-care guidance.
 
 ### Batch verification and limitations
-- Updated hidden sheets: Sheet 006 (10 sections, 10 checks), Sheet 009 (10 sections, 10 checks), Sheet 010 (10 sections, 10 checks).
+- Updated hidden sheets: Sheet 006 (13 sections, 10 checks), Sheet 009 (12 sections, 10 checks), Sheet 010 (12 sections, 10 checks).
 - Updated the hidden-sheet index summaries and upstream source catalogue summaries/keywords; stale flashcards were removed from Sheet 010's source catalogue record.
 - Existing IDs/slugs retained. No illustrations generated or retained in these rewritten records.
 - These are educational rewrites pending specialist clinical review and local governance; they do not establish procedural credentialling or release approval.
