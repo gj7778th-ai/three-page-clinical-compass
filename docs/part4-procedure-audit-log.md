@@ -812,3 +812,11 @@ This clarification expands the audit scope; it does not alter the 329 selected-t
 - Added a separate **Diagnostic Monitoring & Audiology** category with **pure-tone audiometry** and **impedance audiometry/tympanometry** topics. These are distinct from paediatric hearing/vision screening.
 - This is a catalogue/navigation addition only. It does **not** mean the dedicated chapters have been authored, clinically checked, or released. Keep all four topics as pending chapter builds; ABI/ABPI also remains without a dedicated canonical chapter despite appearing in the catalogue.
 - Catalogue change commit: e0a6df95d50766cbb7d5aefd9019efaabb95367e.
+
+
+## Selected-topic reconciliation — batch 5 (19 December 2026)
+- Audited selected topics #127, #129, #131, #132, #136, #137, #138, #140, #143 and #144 against source bodies and actual procedure sheets. Detailed findings and safety holds: docs/part4-selected-topic-reconciliation-batch-05.md.
+- Batch 5: **1 built (duplicate topic already covered), 6 partially built, 3 totally unbuilt**. None clinically approved/release-ready.
+- Cumulative after 51/329 selected topics: **2 built (one is a duplicate topic already covered), 28 partially built, 21 totally unbuilt; 278 awaiting reconciliation; 0 clinically approved/release-ready**.
+- Main findings: paraphimosis #127 overlaps rewritten #77; wound debridement #129 partially covered by procedure-040; hydrocele/spermatocele #131 has no safe GP chapter; oxygen delivery #132 needs its own current device/target chapter; neuromuscular blockade #136 and spinal anaesthesia #138 remain specialist-only and unbuilt; Bier block #137 has only unsafe historical material; reprocessing #140 is partly covered by sheet-001 and requires AS 5369:2023-aligned workflow; IUD insertion #143 duplicates already reviewed #62; IUD removal/lost strings #144 needs a dedicated missing-string pathway.
+- Historical source dosing/technical recipes for neuromuscular blockade, Bier block, spinal anaesthesia, hydrocele surgery, oxygen delivery and steriliser cycles are quarantined from clinical reuse.
