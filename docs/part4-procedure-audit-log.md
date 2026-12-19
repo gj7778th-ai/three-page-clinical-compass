@@ -403,3 +403,10 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - **Procedure 008 — Neonatal resuscitation:** rebuilt 11 sections against ANZCOR 13.3/13.4; emphasised ventilation effectiveness, heart-rate response, titrated oxygen, preterm differences and post-resuscitation care.
 - **Procedure 010 — Kangaroo mother care:** rebuilt 12 sections against WHO 2025; added immediate/prolonged KMC criteria, caregiver assessment, airway-safe positioning, monitoring, lines/support and safe-sleep distinction.
 - Removed legacy unverified plates from the eight records pending the separate illustration phase. Specialist review remains required before clinical release.
+
+
+### Procedure 032 — Drainage of peritonsillar abscess (19 December 2026)
+- Rebuilt the AI-drafted 11-section outline into a 14-section hospital/ENT pathway with 10-point checklist.
+- Reconciled overlap with Procedure 029 without deleting either record: Procedure 029 covers recognition/triage/scope; Procedure 032 now focuses on specialist drainage safety, specimen/antimicrobial management and post-procedure care.
+- Removed fixed depth/coordinate procedural recipes and strengthened airway, carotid injury, deep-neck infection and discharge safeguards.
+- Removed unverified plates pending the image phase. Checked against the Victorian Eye and Ear quinsy guideline and Queensland ENT prioritisation.
