@@ -442,3 +442,13 @@ Three neonatal procedure records were rewritten and synchronised across hidden s
 - **Procedure 047 — Anal fissure, perianal abscess and fistula:** separated the three pathways; added prompt abscess drainage, sphincter-preserving fistula principles, fissure medical treatment and urgent sepsis referral.
 - **Procedure 048 — Pilonidal disease:** rebuilt asymptomatic/acute/chronic pathways; added drainage for abscess, off-midline closure preference and specialist management of recurrent disease.
 - Removed unverified plates pending image phase. Sources checked include MSD Manual, ASCRS 2022/2024, ESCP 2024 and Western Health colorectal referral guidance.
+
+
+### Dermatology and obstetric procedure repair batch (19 December 2026)
+- **Procedure 049 — Warts and molluscum:** rebuilt 13 sections; distinguished HPV warts from poxvirus molluscum, added observation, genital STI pathway, biopsy red flags and pregnancy/product safeguards.
+- **Procedure 050 — Pregnancy ultrasound:** rebuilt 12 sections against Australian Commission 2026 guidance; corrected routine scan timing (7–11 weeks dating, 12–13+6 weeks early development, 18–22 weeks morphology) and result follow-up.
+- **Procedure 051 — Normal vaginal delivery:** rebuilt 14 sections as a credentialled maternity framework; added maternal/fetal monitoring, neonatal transition, third-stage management, PPH and escalation.
+- **Procedure 052 — Assisted vaginal delivery:** rebuilt 12 sections; added prerequisites, contraindications, specialist operator requirements, stop rules, failed-attempt plan and maternal/neonatal risk.
+- **Procedure 049A — Deep tissue suturing and embedded foreign-body removal:** created a separate record from 18.6 kB of misfiled source text previously stored under Procedure 050. The original source text is retained in an archival field; Procedure 050 now contains the correct pregnancy ultrasound chapter.
+- Added Procedure 025–052 and 049A to the base catalogue so the repaired chapters are discoverable; this is a catalogue integration, not a claim that the Lovable deployment is updated.
+- Removed unverified plates pending the two-image phase. Sources checked include Australian Commission 2026, RANZCOG, Queensland Health, RCOG/FIGO, STI Guidelines Australia and Melbourne Sexual Health Centre.
