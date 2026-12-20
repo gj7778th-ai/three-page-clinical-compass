@@ -16,8 +16,8 @@
 - Older children require a separate age-appropriate specialist surgical and anaesthetic pathway; do not extrapolate newborn device instructions.
 
 ## Original training plates
-- Gomco device workflow: `docs/assets/part4/circumcision/gomco-clamp-workflow.png` (planned reference asset, generated simulation, not manufacturer's device instructions).
-- Lingual frenotomy: `docs/assets/part4/circumcision/lingual-frenotomy-six-stages.png` (planned reference asset, generated anatomy illustration).
+- Gomco device workflow: [Gomco clamp workflow](assets/part4/circumcision/gomco-clamp-workflow.png) (repository reference asset, generated simulation, not manufacturer's device instructions).
+- Lingual frenotomy: [Lingual frenotomy six stages](assets/part4/circumcision/lingual-frenotomy-six-stages.png) (repository reference asset, generated anatomy illustration).
 - The initial generated Mogen/Plastibell comparison has incorrect device details and must not be deployed.
 - No direct paediatric genital photography has been copied. The original diagrams are teaching aids, not stand-alone operative instructions.
 
