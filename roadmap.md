@@ -113,3 +113,8 @@ Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only
 - [ ] Confirm the spirometry procedure page shows its tips/pitfalls banners and diagram
 - [x] Asthma only: P56 on the P1 pattern; original content preserved, 16 tests passed, desktop/mobile verified; screenshots delivered. Clinical review limitations: docs/audits/asthma-p56-p1-layout-20261220.md. Other tasks remain paused.
 - [ ] Paused: Part 4 two-illustration blocks per procedure (first spirometry painting saved in Files as spirometry-setup-draft.png, not yet on the sheet)
+
+## Asthma P56 refinements (20 Dec 2026)
+- [x] Moved three asthma tools posters to GP Aids; Additional questions, removed limitations display, retained Atrovent, crimson findings; desktop/mobile verified.
+- [x] Aligned the asthma red arrow with Step 1B; desktop arrow navigation and phone layout verified.
+- [x] Owner-only Hide/Show beside Edit for articles/presentations and on Book chapter listings; retains content and saved edits. Five visibility tests passed; controls verified on screen. No real content hidden during checks.

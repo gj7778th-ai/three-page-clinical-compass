@@ -77,10 +77,10 @@ function History({ p, r }: { p: Sheet; r: Redesign }) {
         <li><p className="cp-question"><span className="cp-num">1</span>What brings you in today?</p><p className="cp-reply"><b>Patient:</b> “{r.patientReply}”</p></li>
         <li><p className="cp-question"><span className="cp-num">2</span>{r.secondQuestion}</p></li>
       </ol>
-      {r.history.map((g) => <section className="cp-history-group" key={g.group}><h4 className="cp-group-h">{g.group}</h4><ol className="cp-asks">{g.items.map(ask)}</ol></section>)}
-      {r.actionCard && <details className="cp-source-detail"><summary>Original opening scenarios and discriminating questions</summary>
+      {r.history.map((g) => <section className="cp-history-group" key={g.group}><h4 className="cp-group-h">{g.group === "Original focused respiratory questions" ? "Additional respiratory questions" : g.group}</h4><ol className="cp-asks">{g.items.map(ask)}</ol></section>)}
+      {r.actionCard && <details className="cp-source-detail"><summary>Additional questions</summary>
         {p.openingQuestions?.map((x) => <div className="cp-field" key={x.patientSays}><strong>“{x.patientSays}”</strong><p>{x.ask}</p><p className="cp-prompt">{x.pointsTo}</p></div>)}
-        {p.discriminators?.map((x) => <div className="cp-field" key={x.cause}><strong>{x.cause}</strong><p>{x.question}</p><p className="cp-answer">{x.positive}</p><p>{x.followUp}</p></div>)}
+        {p.discriminators?.map((x) => <div className="cp-field" key={x.cause}><strong>{x.cause}</strong><p>{x.question}</p><p className="cp-positive-finding" data-nohl="">{x.positive}</p><p>{x.followUp}</p></div>)}
       </details>}
     </Sec>
     <Sec n="2B" title="Risk factors and other histories" color="teal">
@@ -108,12 +108,12 @@ function Examination({ p, r }: { p: Sheet; r: Redesign }) {
     <Sec n="3" title="Focused examination – what to examine, positive finding, what it suggests" color="teal">
       <table className="grid-t cp-table" data-v2=""><thead><tr><th>Area</th><th>What to examine</th><th>Positive finding → suggests</th><th>Limitations</th></tr></thead>
         <tbody>{p.examination?.map((e, i) => <tr key={e.area}><td className="lbl" data-label="Area"><Icons of={e.area} />{e.area}</td><td data-label="What to examine">{e.detail}</td>
-          <td data-label="Positive finding → suggests">{(r.examLinks?.[i] ?? []).map((j) => f?.exam[j]).filter((x) => !!x).map((x) => <p key={x.sign}><span className="hl-abn" data-nohl="">{x.sign}</span> → {x.suggests}</p>)}</td>
+          <td data-label="Positive finding → suggests">{(r.examLinks?.[i] ?? []).map((j) => f?.exam[j]).filter((x) => !!x).map((x) => <p key={x.sign}><span className="cp-positive-finding" data-nohl="">{x.sign}</span> → {x.suggests}</p>)}</td>
           <td data-label="Limitations" className="cp-limit">{r.examLimits?.[i]}</td></tr>)}</tbody></table>
     </Sec>
     {f?.exam?.length ? <Sec n="4" title="Positive examination signs – significance" color="teal">
       <table className="grid-t cp-table" data-v2=""><thead><tr><th>Positive sign</th><th>Suggests</th></tr></thead>
-        <tbody>{f.exam.map((x) => <tr key={x.sign}><td className="lbl" data-label="Positive sign"><span className="hl-abn" data-nohl="">{x.sign}</span></td><td data-label="Suggests">{x.suggests}</td></tr>)}</tbody></table>
+        <tbody>{f.exam.map((x) => <tr key={x.sign}><td className="lbl" data-label="Positive sign"><span className="cp-positive-finding" data-nohl="">{x.sign}</span></td><td data-label="Suggests">{x.suggests}</td></tr>)}</tbody></table>
     </Sec> : null}
     {signPics.length ? <Sec title="Physical signs – what you are looking for" color="teal"><div className="cp-card-grid">{signPics.map((s, i) => <ZoomImage key={`${s.src}-${i}`} src={s.src} alt={s.sign} caption={s.caption} />)}</div></Sec> : null}
     <Sec n="5" title={STEP5_TITLE} color="green">
@@ -139,11 +139,11 @@ function Examination({ p, r }: { p: Sheet; r: Redesign }) {
     </Sec>
     {invPics.length ? <Sec title="Imaging – what it looks like" color="green"><div className="cp-card-grid">{invPics.map((s, i) => <ZoomImage key={`${s.src}-${i}`} src={s.src} alt={s.sign} caption={s.caption} />)}</div></Sec> : null}
     <Sec n="8" title={STEP8_TITLE} color="purple">
-      <table className="grid-t cp-table" data-v2=""><thead><tr><th>Test</th><th>Positive result</th><th>Significance</th></tr></thead><tbody>{f?.bloods?.map((x) => <tr key={x.test}><td className="lbl" data-label="Test"><CLINICAL_ICONS.bloods aria-hidden="true" className="cp-sys" />{x.test}</td><td data-label="Positive result"><span className="hl-abn" data-nohl="">{x.result}</span></td><td data-label="Significance">{x.suggests}</td></tr>)}</tbody></table>
+      <table className="grid-t cp-table" data-v2=""><thead><tr><th>Test</th><th>Positive result</th><th>Significance</th></tr></thead><tbody>{f?.bloods?.map((x) => <tr key={x.test}><td className="lbl" data-label="Test"><CLINICAL_ICONS.bloods aria-hidden="true" className="cp-sys" />{x.test}</td><td data-label="Positive result"><span className="cp-positive-finding" data-nohl="">{x.result}</span></td><td data-label="Significance">{x.suggests}</td></tr>)}</tbody></table>
       {!f?.bloods?.length && <p className="cp-prompt">No positive pathology results supplied in this sheet.</p>}
     </Sec>
     <Sec n="9" title={STEP9_TITLE} color="blue">
-      <table className="grid-t cp-table" data-v2=""><thead><tr><th>Imaging</th><th>Positive sign</th><th>Significance</th><th>Accuracy</th></tr></thead><tbody>{f?.imaging?.map((x) => <tr key={x.modality}><td className="lbl" data-label="Imaging"><CLINICAL_ICONS.imaging aria-hidden="true" className="cp-sys" />{x.modality}</td><td data-label="Positive sign"><span className="hl-abn" data-nohl="">{x.finding}</span></td><td data-label="Significance">{x.suggests}</td><td data-label="Accuracy">{accuracyValues(x).length ? <DiagnosticAccuracy claim={x} /> : <span className="cp-prompt">No individually sourced figure</span>}</td></tr>)}</tbody></table>
+      <table className="grid-t cp-table" data-v2=""><thead><tr><th>Imaging</th><th>Positive sign</th><th>Significance</th><th>Accuracy</th></tr></thead><tbody>{f?.imaging?.map((x) => <tr key={x.modality}><td className="lbl" data-label="Imaging"><CLINICAL_ICONS.imaging aria-hidden="true" className="cp-sys" />{x.modality}</td><td data-label="Positive sign"><span className="cp-positive-finding" data-nohl="">{x.finding}</span></td><td data-label="Significance">{x.suggests}</td><td data-label="Accuracy">{accuracyValues(x).length ? <DiagnosticAccuracy claim={x} /> : <span className="cp-prompt">No individually sourced figure</span>}</td></tr>)}</tbody></table>
       {!f?.imaging?.length && <p className="cp-prompt">No positive imaging findings supplied in this sheet.</p>}
     </Sec>
     <Sec n="10" title="Lead-up to working diagnosis – decision pathway" color="blue"><ol className="cp-pathway">{p.pathway.map((s, i) => <li key={s}><span>{i + 1}</span><div>{s}</div></li>)}</ol></Sec>
@@ -163,7 +163,7 @@ function Management({ p, r }: { p: Sheet; r: Redesign }) {
     {fam ? <Sec title={`Pattern → likely cause → action (${fam.name})`} color="purple"><Bullets items={fam.branches} /><p><b>Disposition:</b> {fam.mgmt}</p></Sec> : null}
     <Sec n="11" title="Differential diagnoses – recognition, investigation and management" color="blue">
       <Step11Matrix rows={rows} masquerades={p.masquerades} variants={p.variantDdx} emphasis />
-      {r.actionCard && <details className="cp-source-detail" open><summary>Additional original differential descriptions</summary>
+      {r.actionCard && <details className="cp-source-detail" open><summary>Additional differential descriptions</summary>
         <div className="cp-card-grid">{[["Common", d.common], ["Less common", d.lessCommon], ["Rare", d.rare]].map(([name, items]) => <div key={String(name)}><h4 className="cp-sub">{String(name)}</h4><Bullets items={items as string[]} /></div>)}</div>
       </details>}
       {r.ddxLinks?.length ? <p className="cp-links"><b>Related sheets for these differentials:</b> {r.ddxLinks.map((l) => <span key={l.number}><Link to="/p/$num" params={{ num: String(l.number) }}>{l.label}</Link> ({l.with})</span>)}</p> : null}
@@ -199,7 +199,7 @@ function Management({ p, r }: { p: Sheet; r: Redesign }) {
     </Sec>
     <Sec n="14" title="Drug reference – indication, side effects, interactions, monitoring" color="purple">
       <table className="grid-t cp-table cp-striped" data-v2=""><thead><tr><th>Drug</th><th>Indication</th><th>Side effects</th><th>Interactions</th><th>Monitoring</th></tr></thead>
-        <tbody>{p.drugs?.map((x) => <tr key={x.drug}><td className="lbl" data-label="Drug"><span className="hl-drug" data-nohl="">{genericName(x.drug)}</span><span className="cp-prompt">{x.class}</span>{r.actionCard && <><span className="cp-dose">{x.dose}</span><span className="cp-contra"><b>Contraindications:</b> {x.contraindications}</span><span className="cp-prompt">Original PBS label (not reverified): {x.pbs}</span></>}</td><td data-label="Indication">{x.indication}</td><td data-label="Side effects">{x.sideEffects}</td><td data-label="Interactions" className="cp-contra">{x.interactions}</td><td data-label="Monitoring">{x.monitoring}</td></tr>)}
+        <tbody>{p.drugs?.map((x) => <tr key={x.drug}><td className="lbl" data-label="Drug"><span className="hl-drug" data-nohl="">{/^(?:SABA|SAMA|ICS|LABA|LAMA|Inhaled|Device|Implant)\b/i.test(x.class) ? x.drug : genericName(x.drug)}</span><span className="cp-prompt">{x.class}</span>{r.actionCard && <><span className="cp-dose">{x.dose}</span><span className="cp-contra"><b>Contraindications:</b> {x.contraindications}</span><span className="cp-prompt">Original PBS label (not reverified): {x.pbs}</span></>}</td><td data-label="Indication">{x.indication}</td><td data-label="Side effects">{x.sideEffects}</td><td data-label="Interactions" className="cp-contra">{x.interactions}</td><td data-label="Monitoring">{x.monitoring}</td></tr>)}
           {r.drugRef?.map((x) => <tr key={x.drug}><td className="lbl" data-label="Drug"><span className="hl-drug" data-nohl="">{x.drug}</span><span className="cp-prompt">{x.cls}</span></td><td data-label="Indication">{x.indication}</td><td data-label="Side effects">{x.se}<span className="cp-serious"><b>Serious:</b> {x.serious}</span></td><td data-label="Interactions" className="cp-contra">{x.interactions}</td><td data-label="Monitoring">{x.monitoring}</td></tr>)}</tbody></table>
       <div className="cp-two-col">
         {p.interactionAlerts?.length ? <div className="cp-warning"><Sub icon="contraindication">High-risk interactions</Sub><Bullets items={p.interactionAlerts} /></div> : null}
@@ -275,7 +275,7 @@ export function MasterSheet({ p }: { p: Presentation }) {
     <nav className="cp-navigation no-print" aria-label="Sheet sections">{NAV.map(([name, key]) => <button key={key} onClick={() => jump(key)} aria-current={active === key ? "location" : undefined}>{name}</button>)}</nav>
     <FitSheet>
       <Sec title="Key objectives" color="blue" className="cp-objectives-card"><ul className="cp-list cp-two">{p.objectives.map((o) => <li key={o}>{o}</li>)}</ul></Sec>
-      <div className="cp-triage">
+      <div className="cp-triage" data-action-card={r.actionCard ? "" : undefined}>
         <Sec n="1A" title="Initial assessment – well or unwell?" color="green" className="cp-1a">
           {r.actionCard ? <div aria-label="Asthma clinical action card">
             <h4 className="cp-sub">Asthma — red / amber / green actions</h4>
@@ -303,7 +303,7 @@ export function MasterSheet({ p }: { p: Presentation }) {
           <Bullets items={p.triage.call000} />
         </Sec>
       </div>
-      {r.actionCard && <div className="cp-warning"><Sub icon="caution">Source-content review limitations</Sub><p>{r.review}</p><details className="cp-source-detail"><summary>Existing asthma consultation pearls and safety notes</summary><Bullets items={sheet.template?.["pearls"] as string[] | undefined} /></details></div>}
+      {r.actionCard && <details className="cp-source-detail"><summary>Asthma consultation pearls and safety notes</summary><Bullets items={sheet.template?.["pearls"] as string[] | undefined} /></details>}
       <History p={sheet} r={r} />
     </FitSheet>
     <Examination p={sheet} r={r} /><Management p={sheet} r={r} /><Closing p={sheet} r={r} />

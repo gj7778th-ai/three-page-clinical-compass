@@ -1,10 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { GoodiesGrid } from "@/components/GoodiesGrid";
 import { GP_AIDS } from "@/lib/gpAids";
+import { ZoomImage } from "@/components/ZoomImage";
+import { asthmaToolPosters } from "@/lib/presentationPictures";
+import { useAllOverrides } from "@/lib/owner";
 import { tabFor } from "@/lib/tabColors";
 
 export const Route = createFileRoute("/gp-aids/")({
-  head: () => ({ meta: [{ title: "GP Aids: Calculators, Questionnaires & Scores – GP Atlas" }, { name: "description", content: "CVD risk, CHA2DS2-VA, Wells, CURB-65, PHQ-9, K10, EPDS, AUDIT-C and more for Australian GPs." }] }),
+  head: () => ({ meta: [
+    { title: "GP Aids: Calculators, Questionnaires & Scores – GP Atlas" },
+    { name: "description", content: "Clinical tools, asthma action plans, inhaler posters, calculators and scores for Australian GPs." },
+    { property: "og:title", content: "GP Aids and Tools – GP Atlas" },
+    { property: "og:description", content: "Clinical tools, asthma action plans, inhaler posters, calculators and scores for Australian GPs." },
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
+  ] }),
   component: AidsIndex,
 });
 
@@ -14,6 +23,9 @@ const AID_GUIDES = [
 ];
 
 function AidsIndex() {
+  const overrides = useAllOverrides("plate-link");
+  const removed = new Set((overrides.data ?? []).filter((o) => o.deleted).map((o) => o.key));
+  const posters = asthmaToolPosters(removed);
   return (
     <main className="mx-auto max-w-5xl px-4 py-6">
       <Link to="/book" className="text-sm underline">← Book contents</Link>
@@ -26,6 +38,11 @@ function AidsIndex() {
           <span className="font-medium">📖 {g.title}</span><span className="block text-xs text-muted-foreground">{g.what}</span>
         </Link></li>
       ))}</ul>
+      <section id="asthma-tools" aria-labelledby="asthma-tools-heading" className="mb-6 scroll-mt-20 rounded-lg border bg-card p-4">
+        <h2 id="asthma-tools-heading" className="mb-3 font-display text-lg font-bold text-primary">Asthma action plans and inhaler tools</h2>
+        <p className="mb-3 text-sm text-muted-foreground">Reference posters. Double-click an image to enlarge. Use the appropriate individual action plan and check device-specific technique.</p>
+        <div className="grid gap-4 sm:grid-cols-2">{posters.map((p) => <ZoomImage key={p.sha256} src={p.url} alt={p.title} caption={p.title} />)}</div>
+      </section>
       <GoodiesGrid exclude={["/tools/ebm-atlas.html"]} />
       <h2 className="mb-2 font-display text-lg font-bold text-primary">Calculators, questionnaires &amp; scores</h2>
       <ul className="grid gap-2 sm:grid-cols-2">{GP_AIDS.filter((a) => !a.slug.startsWith("ebm-")).map((a, i) => (

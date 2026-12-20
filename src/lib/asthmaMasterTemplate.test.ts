@@ -1,11 +1,31 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { ASTHMA_TOOL_POSTERS, autoPicturesFor, PLATE_LINKS, asthmaToolPosters, plateLinkKey } from "./presentationPictures";
 import { MASTER_TEMPLATE_SHEETS, usesMasterTemplate } from "./masterTemplate";
 
 const asthma = () => JSON.parse(readFileSync("src/data/pres/0062.json", "utf8"));
 
 describe("asthma-only P1 rollout", () => {
+  it("moves all three existing P56 tool posters without changing other sheet attachments", () => {
+    expect(ASTHMA_TOOL_POSTERS.map((p) => p.title)).toEqual([
+      "Asthma Action Plan Infographic Poster", "Asthma and Anaphylaxis Action Plans", "Asthma and COPD Inhaler Guide",
+    ]);
+    const tools = new Set(ASTHMA_TOOL_POSTERS.map((p) => p.url));
+    expect(autoPicturesFor(62, new Set(), "examination").some((p) => tools.has(p.src))).toBe(false);
+    for (const [id, rows] of Object.entries(PLATE_LINKS)) {
+      if (id === "62") continue;
+      const expected = rows.filter((p) => p.section === "examination");
+      const displayed = autoPicturesFor(id, new Set(), "examination");
+      for (const row of expected) expect(displayed.some((p) => p.src === row.url)).toBe(true);
+    }
+  });
+  it("honours owner removal and put-back for moved posters", () => {
+    const first = ASTHMA_TOOL_POSTERS[0]!;
+    const key = plateLinkKey(62, first.sha256);
+    expect(asthmaToolPosters(new Set([key])).some((p) => p.sha256 === first.sha256)).toBe(false);
+    expect(asthmaToolPosters(new Set()).some((p) => p.sha256 === first.sha256)).toBe(true);
+  });
   it("activates existing P56 without rolling out to other presentations", () => {
     expect([...MASTER_TEMPLATE_SHEETS]).toEqual([26, 62]);
     expect(usesMasterTemplate(62)).toBe(true);

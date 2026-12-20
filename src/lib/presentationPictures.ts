@@ -20,8 +20,18 @@ import LINKS from "@/data/refs/plate-links.json";
 /** Automatic links from scripts/match-plates.mjs (owner 15 Dec 2026); owner removes one via content_overrides kind "plate-link", key "<n>:<sha256>". */
 export type AutoPicture = { sha256: string; url: string; title: string; section: "examination" | "investigations"; word: string };
 export const PLATE_LINKS = LINKS as Record<string, AutoPicture[]>;
+/** Existing P56 posters now belong to GP Aids; retain assignment metadata and stable image URLs. */
+const ASTHMA_TOOL_IDS = new Set([
+  "2590d2c833759f29a29eebbda732251bacb30fbbc98193e7686486440757e36e",
+  "422add7898e8623012725474886fe1a966aae9e6b121309b7829903f1a171e9a",
+  "42e733ef61dc47489999cecc661a3367f6f76b94d39e82ba5b24eec7062d8dd5",
+]);
+export const ASTHMA_TOOL_POSTERS = (PLATE_LINKS["62"] ?? []).filter((p) => ASTHMA_TOOL_IDS.has(p.sha256));
 export const plateLinkKey = (n: string | number, sha: string) => `${Number(n)}:${sha}`;
+export function asthmaToolPosters(removed: Set<string>): AutoPicture[] {
+  return ASTHMA_TOOL_POSTERS.filter((p) => !removed.has(plateLinkKey(62, p.sha256)));
+}
 export function autoPicturesFor(id: string | number | undefined, removed: Set<string>, section: AutoPicture["section"]): SheetPicture[] {
   const have = new Set(picturesFor(id).map((x) => x.src));
-  return (PLATE_LINKS[String(Number(id))] ?? []).filter((a) => a.section === section && !have.has(a.url) && !removed.has(plateLinkKey(id ?? 0, a.sha256))).map((a) => ({ src: a.url, sign: a.title, caption: a.title }));
+  return (PLATE_LINKS[String(Number(id))] ?? []).filter((a) => a.section === section && !(Number(id) === 62 && ASTHMA_TOOL_IDS.has(a.sha256)) && !have.has(a.url) && !removed.has(plateLinkKey(id ?? 0, a.sha256))).map((a) => ({ src: a.url, sign: a.title, caption: a.title }));
 }

@@ -29,13 +29,13 @@ export function OwnerToolbar({ kind, id, source, format = "json", ownerOnly = fa
       {save.error && <p role="alert" className="text-destructive">Could not save: {save.error.message}</p>}
       <div className="flex flex-wrap items-center gap-2">
         <span className="mr-2 font-bold text-[oklch(0.42_0.1_160)]">{realOwner ? "Owner tools" : "Editor tools"}</span>
-        {(o?.deleted || (o?.status && o.status !== "unreviewed")) && <span className="rounded bg-secondary px-2 py-0.5 text-xs">Status: {o?.deleted ? "deleted" : o?.status}{o?.body ? " · edited" : ""}</span>}
+        {(o?.deleted || (o?.status && o.status !== "unreviewed")) && <span className="rounded bg-secondary px-2 py-0.5 text-xs">Status: {o?.deleted ? "hidden from readers" : o?.status}{o?.body ? " · edited" : ""}</span>}
         <button className={`${btn} bg-emerald-700 text-white`} onClick={() => save.mutate({ status: "reviewed", reviewed_at: new Date().toISOString() })}>✔ Mark reviewed</button>
         <button className={`${btn} bg-orange-700 text-white`} onClick={() => save.mutate({ status: "needs-work" })}>⚑ Needs work</button>
         <button className={`${btn} border bg-background`} onClick={openEdit}>✎ Edit</button>
         {realOwner && (o?.deleted
-          ? <button className={`${btn} border bg-background`} onClick={() => save.mutate({ deleted: false })}>↺ Restore</button>
-          : <button className={`${btn} border bg-secondary text-secondary-foreground`} onClick={() => { if (confirm("Delete this page for visitors? You can restore it later.")) save.mutate({ deleted: true }); }}>🗑 Delete</button>)}
+          ? <button className={`${btn} border bg-background`} disabled={save.isPending} onClick={() => save.mutate({ deleted: false })}>Show</button>
+          : <button className={`${btn} border bg-secondary text-secondary-foreground`} onClick={() => { if (confirm("Hide this page from readers while you edit? Your content and edits are preserved; use Show to make it available again.")) save.mutate({ deleted: true }); }} disabled={save.isPending}>Hide</button>)}
         {o?.body && <button className={`${btn} border bg-background`} onClick={() => save.mutate({ body: null })}>Revert to original</button>}
       </div>
       {o?.review_note && !editing && <p className="mt-2 text-sm"><b>Note:</b> {o.review_note}</p>}

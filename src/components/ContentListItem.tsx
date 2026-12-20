@@ -19,7 +19,7 @@ function DeleteControl({ kind, id, deleted }: { kind: OverrideKind; id: string; 
     {deleted && <span className="text-muted-foreground">Hidden from readers</span>}
     <button type="button" disabled={save.isPending} className="rounded border px-2 py-1 font-semibold text-destructive disabled:opacity-50"
       onClick={() => { if (deleted || confirm("Hide this item from readers? You can restore it later.")) save.mutate({ deleted: !deleted }); }}>
-      {save.isPending ? "Saving…" : deleted ? "↺ Restore" : "🗑 Delete"}
+      {save.isPending ? "Saving…" : deleted ? "Show" : "Hide"}
     </button>
     {save.error && <span role="alert" className="text-destructive">Could not save: {save.error.message}</span>}
   </div>;
