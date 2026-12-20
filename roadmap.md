@@ -107,3 +107,9 @@ Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only
 - [x] Check chest pain pictures for topic mismatch — none attached; only ECG strips in Step 8
 - [x] Non-clinical sheets: top banner matches clinical banner (not viewed in browser)
 - [ ] Roll the template out to other clinical sheets (each needs its own audited `redesign` block) — waits on owner approval of the chest pain model
+
+## Owner priorities 20 Dec 2026
+- [ ] Apply the P1 (chest pain) layout to every clinical presentation, using each sheet's own wording
+- [ ] Confirm the spirometry procedure page shows its tips/pitfalls banners and diagram
+- [ ] Asthma presentation on the P1 pattern; report its number
+- [ ] Paused: Part 4 two-illustration blocks per procedure (first spirometry painting saved in Files as spirometry-setup-draft.png, not yet on the sheet)
