@@ -78,6 +78,10 @@ function History({ p, r }: { p: Sheet; r: Redesign }) {
         <li><p className="cp-question"><span className="cp-num">2</span>{r.secondQuestion}</p></li>
       </ol>
       {r.history.map((g) => <section className="cp-history-group" key={g.group}><h4 className="cp-group-h">{g.group}</h4><ol className="cp-asks">{g.items.map(ask)}</ol></section>)}
+      {r.actionCard && <details className="cp-source-detail"><summary>Original opening scenarios and discriminating questions</summary>
+        {p.openingQuestions?.map((x) => <div className="cp-field" key={x.patientSays}><strong>“{x.patientSays}”</strong><p>{x.ask}</p><p className="cp-prompt">{x.pointsTo}</p></div>)}
+        {p.discriminators?.map((x) => <div className="cp-field" key={x.cause}><strong>{x.cause}</strong><p>{x.question}</p><p className="cp-answer">{x.positive}</p><p>{x.followUp}</p></div>)}
+      </details>}
     </Sec>
     <Sec n="2B" title="Risk factors and other histories" color="teal">
       <Sub icon="riskFactors">Risk factors to ask about</Sub>
@@ -121,7 +125,7 @@ function Examination({ p, r }: { p: Sheet; r: Redesign }) {
       <div className="cp-card-grid">{ecg.map((k) => <EcgStrip key={k} kind={k} />)}</div>
       <table className="grid-t cp-table" data-v2=""><thead><tr><th>Abnormal ECG pattern</th><th>Significance</th></tr></thead><tbody>{f?.ecg?.map((x, i) => { const finding = x.finding ?? (x as unknown as { pattern?: string }).pattern; return <tr key={i}><td className="lbl" data-label="Abnormal ECG pattern"><CLINICAL_ICONS.ecg aria-hidden="true" className="cp-sys cp-ecg-abn" /><span className="cp-ecg-abn" data-nohl="">{finding}</span></td><td data-label="Significance">{x.suggests}</td></tr>; })}</tbody></table>
       {(p.ecgPatterns as unknown[] | undefined)?.some((x) => typeof x === "string") ? <><Sub icon="ecg">ECG patterns to recognise</Sub><ul className="cp-list cp-two">{(p.ecgPatterns as unknown[]).filter((x): x is string => typeof x === "string").map((x) => { const [name, ...rest] = x.split(": "); return <li key={x}><b className="cp-ecg-abn" data-nohl="">{name}:</b> <EcgValues text={rest.join(": ")} /></li>; })}</ul></> : null}
-      <p className="cp-clinical-caution"><strong>Interpretation caution:</strong> use the current Australian guideline's lead-, age- and sex-specific criteria. A normal initial ECG does not exclude acute coronary syndrome.</p>
+      <p className="cp-clinical-caution"><strong>Interpretation caution:</strong> {r.actionCard ? "An ECG evaluates relevant cardiac alternatives or complications; it does not diagnose or exclude asthma. Never delay emergency care for testing." : "use the current Australian guideline's lead-, age- and sex-specific criteria. A normal initial ECG does not exclude acute coronary syndrome."}</p>
       </> : null}
     </Sec>
     <Sec n="6" title={STEP6_TITLE} color="purple">
@@ -159,6 +163,9 @@ function Management({ p, r }: { p: Sheet; r: Redesign }) {
     {fam ? <Sec title={`Pattern → likely cause → action (${fam.name})`} color="purple"><Bullets items={fam.branches} /><p><b>Disposition:</b> {fam.mgmt}</p></Sec> : null}
     <Sec n="11" title="Differential diagnoses – recognition, investigation and management" color="blue">
       <Step11Matrix rows={rows} masquerades={p.masquerades} variants={p.variantDdx} emphasis />
+      {r.actionCard && <details className="cp-source-detail" open><summary>Additional original differential descriptions</summary>
+        <div className="cp-card-grid">{[["Common", d.common], ["Less common", d.lessCommon], ["Rare", d.rare]].map(([name, items]) => <div key={String(name)}><h4 className="cp-sub">{String(name)}</h4><Bullets items={items as string[]} /></div>)}</div>
+      </details>}
       {r.ddxLinks?.length ? <p className="cp-links"><b>Related sheets for these differentials:</b> {r.ddxLinks.map((l) => <span key={l.number}><Link to="/p/$num" params={{ num: String(l.number) }}>{l.label}</Link> ({l.with})</span>)}</p> : null}
       {(d.common?.length || p.notToBeMissed?.length) ? <div className="cp-two-col">
         {p.masquerades?.length ? <div><Sub icon="differential">Masquerades to rule out</Sub><ul className="cp-list">{p.masquerades.map((m) => <li key={m.masquerade}><b>{m.masquerade}:</b> {m.clue}</li>)}</ul></div> : null}
@@ -192,7 +199,7 @@ function Management({ p, r }: { p: Sheet; r: Redesign }) {
     </Sec>
     <Sec n="14" title="Drug reference – indication, side effects, interactions, monitoring" color="purple">
       <table className="grid-t cp-table cp-striped" data-v2=""><thead><tr><th>Drug</th><th>Indication</th><th>Side effects</th><th>Interactions</th><th>Monitoring</th></tr></thead>
-        <tbody>{p.drugs?.map((x) => <tr key={x.drug}><td className="lbl" data-label="Drug"><span className="hl-drug" data-nohl="">{genericName(x.drug)}</span><span className="cp-prompt">{x.class}</span></td><td data-label="Indication">{x.indication}</td><td data-label="Side effects">{x.sideEffects}</td><td data-label="Interactions" className="cp-contra">{x.interactions}</td><td data-label="Monitoring">{x.monitoring}</td></tr>)}
+        <tbody>{p.drugs?.map((x) => <tr key={x.drug}><td className="lbl" data-label="Drug"><span className="hl-drug" data-nohl="">{genericName(x.drug)}</span><span className="cp-prompt">{x.class}</span>{r.actionCard && <><span className="cp-dose">{x.dose}</span><span className="cp-contra"><b>Contraindications:</b> {x.contraindications}</span><span className="cp-prompt">Original PBS label (not reverified): {x.pbs}</span></>}</td><td data-label="Indication">{x.indication}</td><td data-label="Side effects">{x.sideEffects}</td><td data-label="Interactions" className="cp-contra">{x.interactions}</td><td data-label="Monitoring">{x.monitoring}</td></tr>)}
           {r.drugRef?.map((x) => <tr key={x.drug}><td className="lbl" data-label="Drug"><span className="hl-drug" data-nohl="">{x.drug}</span><span className="cp-prompt">{x.cls}</span></td><td data-label="Indication">{x.indication}</td><td data-label="Side effects">{x.se}<span className="cp-serious"><b>Serious:</b> {x.serious}</span></td><td data-label="Interactions" className="cp-contra">{x.interactions}</td><td data-label="Monitoring">{x.monitoring}</td></tr>)}</tbody></table>
       <div className="cp-two-col">
         {p.interactionAlerts?.length ? <div className="cp-warning"><Sub icon="contraindication">High-risk interactions</Sub><Bullets items={p.interactionAlerts} /></div> : null}
@@ -203,7 +210,7 @@ function Management({ p, r }: { p: Sheet; r: Redesign }) {
   </FitSheet>;
 }
 
-function Closing({ p }: { p: Sheet }) {
+function Closing({ p, r }: { p: Sheet; r: Redesign }) {
   return <FitSheet>
     <Sec n="15" title="Prevention and risk factors" color="green"><Bullets items={p.chronicPrevention} /></Sec>
     <Sec n="16" title="Patient education" color="blue"><Bullets items={p.patientEducation} /></Sec>
@@ -214,7 +221,7 @@ function Closing({ p }: { p: Sheet }) {
     <Sec n="18" title="Safety-netting" color="red"><Bullets items={p.safetyNet} /></Sec>
     <Sec n="19" title="Key take-home points" color="green"><Bullets items={p.takeHome} /></Sec>
     <TemplateDetails t={p.template} />
-    <ConsultDomains p={p} />
+    <ConsultDomains p={p} carePlanVerified={!r.actionCard} />
     {p.references?.length ? <p className="cp-prompt"><b>References:</b> {p.references.join(" · ")}</p> : null}
   </FitSheet>;
 }
@@ -270,16 +277,24 @@ export function MasterSheet({ p }: { p: Presentation }) {
       <Sec title="Key objectives" color="blue" className="cp-objectives-card"><ul className="cp-list cp-two">{p.objectives.map((o) => <li key={o}>{o}</li>)}</ul></Sec>
       <div className="cp-triage">
         <Sec n="1A" title="Initial assessment – well or unwell?" color="green" className="cp-1a">
-          <ul className="cp-urgency">
+          {r.actionCard ? <div aria-label="Asthma clinical action card">
+            <h4 className="cp-sub">Asthma — red / amber / green actions</h4>
+            <ul className="cp-urgency">{([
+              ["emergency", "RED — Emergency / call 000", r.actionCard.red, CLINICAL_ICONS.emergency],
+              ["unwell", "AMBER — Same-day assessment / review", r.actionCard.amber, CLINICAL_ICONS.unwell],
+              ["well", "GREEN — Stable / planned care", r.actionCard.green, CLINICAL_ICONS.well],
+            ] as const).map(([tone, title, items, I]) => <li data-urgency={tone} key={tone}><I aria-hidden="true" /><div><b>{title}</b><Bullets items={[...items]} /></div></li>)}</ul>
+            <p className="cp-prompt">Use the most urgent applicable action. Do not use the green pathway when red flags are present. These actions retain the existing asthma safety-net wording.</p>
+          </div> : <ul className="cp-urgency">
             <li data-urgency="well"><CLINICAL_ICONS.well aria-hidden="true" /><span><b>Well / stable</b> – go to Step 2A; reassess if anything changes.</span></li>
             <li data-urgency="unwell"><CLINICAL_ICONS.unwell aria-hidden="true" /><span><b>Unwell</b> – Step 1B now; do not delay transfer for tests.</span></li>
             <li data-urgency="emergency"><CLINICAL_ICONS.emergency aria-hidden="true" /><span><b>Emergency</b> – call 000, ABCDE, defibrillator ready.</span></li>
-          </ul>
+          </ul>}
         </Sec>
         <button type="button" className="cp-arrow-red" data-testid="arrow-1b" onClick={() => jump("1B")} aria-label="Unwell or emergency: go to Step 1B now"><svg viewBox="0 0 46 30" aria-hidden="true"><path d="M0 10h28V0l18 15-18 15V20H0z" /></svg></button>
         <button type="button" className="cp-arrow" onClick={() => jump("2A")} aria-label="Well or stable patient: continue to Step 2A, adaptive history"><span className="cp-arrow-shaft" aria-hidden="true" /><span className="cp-arrow-label">Well / stable → Step 2A</span><span className="cp-arrow-head" aria-hidden="true" /></button>
         <Sec n="1B" title="Unwell or unstable – immediate assessment and action" color="red" className="cp-1b">
-          <p><CLINICAL_ICONS.emergency aria-hidden="true" className="cp-inline-icon" /><b className="hl-warn">Call for help and 000.</b> Oxygen only if hypoxaemic, intravenous access, monitoring and transfer per the emergency pathway.</p>
+          <p><CLINICAL_ICONS.emergency aria-hidden="true" className="cp-inline-icon" /><b className="hl-warn">Call for help and 000.</b> {r.actionCard ? "Treat suspected acute asthma promptly; do not delay emergency care for diagnostic spirometry. Follow the acute asthma emergency pathway and the patient's action plan while arranging transfer." : "Oxygen only if hypoxaemic, intravenous access, monitoring and transfer per the emergency pathway."}</p>
           <details className="cp-source-detail cp-abcde-detail">
             <summary>ABCDE — full assessment</summary>
             <ol className="cp-abcde">{p.triage.abcde.map((t) => <li key={t.letter}><b>{t.letter} · {t.label}:</b> {t.detail}</li>)}</ol>
@@ -288,9 +303,11 @@ export function MasterSheet({ p }: { p: Presentation }) {
           <Bullets items={p.triage.call000} />
         </Sec>
       </div>
+      {r.actionCard && <div className="cp-warning"><Sub icon="caution">Source-content review limitations</Sub><p>{r.review}</p><details className="cp-source-detail"><summary>Existing asthma consultation pearls and safety notes</summary><Bullets items={sheet.template?.["pearls"] as string[] | undefined} /></details></div>}
       <History p={sheet} r={r} />
     </FitSheet>
-    <Examination p={sheet} r={r} /><Management p={sheet} r={r} /><Closing p={sheet} />
+    <Examination p={sheet} r={r} /><Management p={sheet} r={r} /><Closing p={sheet} r={r} />
+    {r.reviewSources?.length ? <aside className="cp-reference-note"><strong>Action-card source cross-check — 20 December 2026:</strong><ul className="cp-list">{r.reviewSources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a></li>)}</ul><p>This targeted check does not validate every original medicine, dose, numerical claim or billing item.</p></aside> : null}
     <aside className="cp-reference-note"><strong>Clinical education and reference only.</strong> Not a substitute for individual assessment. Verify prescribing against current Australian references.</aside>
   </div>;
 }

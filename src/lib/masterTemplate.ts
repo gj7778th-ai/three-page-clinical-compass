@@ -1,11 +1,13 @@
 /** Master presentation template (owner, 18 Dec 2026). Chest pain is the model; add a catalogue number here once its sheet carries a `redesign` block. */
-export const MASTER_TEMPLATE_SHEETS: ReadonlySet<number> = new Set([26]);
+export const MASTER_TEMPLATE_SHEETS: ReadonlySet<number> = new Set([26, 62]);
 export const usesMasterTemplate = (n: number) => MASTER_TEMPLATE_SHEETS.has(n);
 
 export type HistoryAsk = { q?: string; area?: string; clarify?: [string, string][] };
 export type TreatmentRow = { line: string; drug: string; dose: string; se: string; caution: string };
 export type Redesign = {
-  version: string; review?: string; patientReply: string; secondQuestion: string; framework: string;
+  version: string; review?: string;
+  actionCard?: { red: string[]; amber: string[]; green: string[] };
+  reviewSources?: { title: string; url: string }[]; patientReply: string; secondQuestion: string; framework: string;
   history: { group: string; items: HistoryAsk[] }[];
   examLinks?: number[][]; examLimits?: string[]; ecgNormal?: string;
   ddxLinks?: { number: number; label: string; with: string }[];

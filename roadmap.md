@@ -111,5 +111,5 @@ Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only
 ## Owner priorities 20 Dec 2026
 - [ ] Apply the P1 (chest pain) layout to every clinical presentation, using each sheet's own wording
 - [ ] Confirm the spirometry procedure page shows its tips/pitfalls banners and diagram
-- [ ] Asthma presentation on the P1 pattern; report its number
+- [x] Asthma only: P56 on the P1 pattern; original content preserved, 16 tests passed, desktop/mobile verified; screenshots delivered. Clinical review limitations: docs/audits/asthma-p56-p1-layout-20261220.md. Other tasks remain paused.
 - [ ] Paused: Part 4 two-illustration blocks per procedure (first spirometry painting saved in Files as spirometry-setup-draft.png, not yet on the sheet)
