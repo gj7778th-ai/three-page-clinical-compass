@@ -40,8 +40,8 @@ function PracticeItem({item}:{item:Item}) {
   <section className="space-y-2"><h3 className="font-semibold">Case scenario</h3><p className="whitespace-pre-line text-sm">{item.scenario}</p></section>
   {item.format==='soo'?<>
    <section className="space-y-2"><h3 className="font-semibold">Candidate instructions</h3><p className="whitespace-pre-line text-sm">{item.instructions}</p>{item.patientOpening&&<p className="rounded-md bg-secondary p-3 text-sm"><b>Patient opening:</b> {item.patientOpening}</p>}
-    {item.patientScript?.length>0&&<><h4 className="font-semibold text-sm">Patient / consultation prompts</h4><ul className="list-disc space-y-1 pl-5 text-sm">{item.patientScript.map((v,i)=><li key={i}>{v}</li>)}</ul></>}
-    {item.prompts?.length>0&&<><h4 className="font-semibold text-sm">Additional prompts</h4><ol className="list-decimal space-y-1 pl-5 text-sm">{item.prompts.map((v,i)=><li key={i}>{v}</li>)}</ol></>}
+    {!!item.patientScript?.length&&<><h4 className="font-semibold text-sm">Patient / consultation prompts</h4><ul className="list-disc space-y-1 pl-5 text-sm">{item.patientScript.map((v,i)=><li key={i}>{v}</li>)}</ul></>}
+    {!!item.prompts?.length&&<><h4 className="font-semibold text-sm">Additional prompts</h4><ol className="list-decimal space-y-1 pl-5 text-sm">{item.prompts.map((v,i)=><li key={i}>{v}</li>)}</ol></>}
    </section>
    <label className="block text-sm font-semibold">Your consultation approach<textarea value={answer} onChange={e=>setAnswer(e.target.value)} rows={8} className="mt-1 w-full rounded-md border bg-background p-3 font-normal" placeholder="Structure your consultation, reasoning, management and safety-netting…"/></label>
    <button onClick={()=>setExaminer(v=>!v)} className="rounded-md border px-3 py-2 text-sm">{examiner?'Hide examiner material':'Show examiner material'}</button>
