@@ -47,7 +47,7 @@ export function deriveRedesign(p: MasterSource): Redesign {
     framework: p.history?.mnemonic || "focused questions",
     history,
     ...(card ? { actionCard: card } : {}),
-    treatment: (p.conditionMgmt ?? []).filter((c) => c.condition?.trim()).map((c, source) => ({ condition: c.condition, source, rows: [{ line: "", drug: "", dose: c.medicines, se: c.sideEffects, caution: c.contraindications }] })),
+    treatment: (p.conditionMgmt ?? []).map((c, source) => ({ c, source })).filter(({ c }) => c.condition?.trim()).map(({ c, source }) => ({ condition: c.condition, source, rows: [{ line: "", drug: "", dose: c.medicines, se: c.sideEffects, caution: c.contraindications }] })),
   };
 }
 

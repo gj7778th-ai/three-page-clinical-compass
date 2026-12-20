@@ -233,7 +233,7 @@ function Closing({ p, r }: { p: Sheet; r: Redesign }) {
     {p.safetyNet?.length ? <Sec n="18" title="Safety-netting" color="red"><Bullets items={p.safetyNet} /></Sec> : null}
     {p.takeHome?.length ? <Sec n="19" title="Key take-home points" color="green"><Bullets items={p.takeHome} /></Sec> : null}
     <TemplateDetails t={p.template} />
-    <ConsultDomains p={p} carePlanVerified={!r.actionCard || !!r.derived} />
+    <ConsultDomains p={p} carePlanVerified={!r.actionCard && !r.derived} />
     {p.references?.length ? <p className="cp-prompt"><b>References:</b> {p.references.join(" · ")}</p> : null}
   </FitSheet>;
 }
@@ -244,6 +244,7 @@ export function MasterSheet({ p }: { p: Presentation }) {
   const root = useRef<HTMLDivElement>(null);
   const hydrated = useHydrated();
   const [active, setActive] = useState("overview");
+  const [present, setPresent] = useState<Set<string> | null>(null);
   useEffect(() => {
     const el = root.current;
     if (!el || !r) return;
@@ -265,6 +266,7 @@ export function MasterSheet({ p }: { p: Presentation }) {
     const mutation = new MutationObserver(prepare);
     prepare();
     const observed = Array.from(el.querySelectorAll<HTMLElement>("[data-step], [data-cp-anchor]"));
+    setPresent(new Set(observed.map((x) => x.dataset["cpAnchor"] ?? x.dataset["step"] ?? "")));
     const observer = new IntersectionObserver((entries) => { for (const e of entries) if (e.isIntersecting) { const node = e.target as HTMLElement; const key = node.dataset["cpAnchor"] ?? node.dataset["step"]; if (NAV.some(([, v]) => v === key)) setActive(key!); } }, { rootMargin: "-12% 0px -72% 0px" });
     observed.forEach((x) => observer.observe(x));
     return () => { observer.disconnect(); mutation.disconnect(); };
@@ -284,7 +286,7 @@ export function MasterSheet({ p }: { p: Presentation }) {
       <span><b>Visit:</b> Clinical presentation</span><span><b>Setting:</b> General practice · urgent care · telehealth</span>
       {otherWordings(raw).length ? <span><b>Patients may also say:</b> {otherWordings(raw).map((w) => `“${w}”`).join(" · ")}</span> : null}
     </SheetBanner>
-    <nav className="cp-navigation no-print" aria-label="Sheet sections">{NAV.map(([name, key]) => <button key={key} onClick={() => jump(key)} aria-current={active === key ? "location" : undefined}>{name}</button>)}</nav>
+    <nav className="cp-navigation no-print" aria-label="Sheet sections">{NAV.filter(([, key]) => !present || present.has(key)).map(([name, key]) => <button key={key} onClick={() => jump(key)} aria-current={active === key ? "location" : undefined}>{name}</button>)}</nav>
     <FitSheet>
       <Sec title="Key objectives" color="blue" className="cp-objectives-card"><ul className="cp-list cp-two">{(p.objectives ?? []).map((o, i) => <li key={`${i}-${o}`}>{o}</li>)}</ul></Sec>
       <div className="cp-triage" data-action-card={r.actionCard ? "" : undefined}>
