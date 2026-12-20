@@ -91,6 +91,7 @@ function Studio() {
           <Link to="/exam-studio/mock" className="studio-btn rounded-lg px-5 py-2.5 font-semibold shadow">⏱ Timed mock exams</Link>
           <Link to="/exam-studio/progress" className="studio-chip rounded-lg px-5 py-2.5 font-semibold">📈 My progress</Link>
           <Link to="/guide/$slug" params={{ slug: "exam-masterclass" }} className="studio-chip rounded-lg px-5 py-2.5 font-semibold">🎓 Masterclass: how to attempt every format</Link>
+          <Link to="/exam-studio/soo-samp" className="studio-chip rounded-lg px-5 py-2.5 font-semibold">🗣️ SOO &amp; SAMP practice (400 items)</Link>
           <Link to="/guide/$slug" params={{ slug: "cbd-marking-guide" }} className="studio-chip rounded-lg px-5 py-2.5 font-semibold">📋 CBD (case-based discussion) marking guide</Link>
         </div>
       </section>
