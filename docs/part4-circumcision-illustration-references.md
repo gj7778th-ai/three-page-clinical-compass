@@ -15,6 +15,18 @@
 - Device diagrams should be equipment-only simulation illustrations. Validate exact clamp components and device-specific steps against the manufacturer's instructions; Mogen requires confirmation that the glans is excluded from its jaws. The Plastibell handle is detached, leaving the ring temporarily. Check bleeding, urination, infection and ring displacement/retention according to the local protocol.
 - Older children require a separate age-appropriate specialist surgical and anaesthetic pathway; do not extrapolate newborn device instructions.
 
+## Authentic equipment photographs — supplier references
+
+For verification of generated device shapes, these pages show the actual devices without patient anatomy:
+
+| Device | Photograph source |
+| --- | --- |
+| Mogen infant circumcision clamp | [Millennium Surgical](https://www.surgicalinstruments.com/mogen-circumcision-clamp-infant/) |
+| Gomco circumcision clamp | [Minerva Health](https://minervahealthinc.com/collections/gomco-circumcision-clamps) |
+| Plastibell ring and handle | [Farla Medical Healthcare](https://farlamedicalhealthcare.com/products/plastibell-circumcision-device-1-2cm-pack-of-125) |
+
+These are reference links, not endorsements or licensing grants. Supplier photograph reuse permission has not been established; do not embed or redistribute the photographs without permission. For operation and safety follow the applicable manufacturer's instructions and credentialed clinical guidance.
+
 ## Original training plates
 - Gomco device workflow: [Gomco clamp workflow](assets/part4/circumcision/gomco-clamp-workflow.png) (repository reference asset, generated simulation, not manufacturer's device instructions).
 - Lingual frenotomy: [Lingual frenotomy six stages](assets/part4/circumcision/lingual-frenotomy-six-stages.png) (repository reference asset, generated anatomy illustration).
