@@ -1,4 +1,5 @@
 import { rememberChapter } from "@/lib/lastChapter";
+import { searchMatch } from "@/lib/termMatch";
 import { CLINICAL_PLATE_GROUPS, groupsByHome } from "@/lib/clinicalPlateGroups";
 import { ClinicalPlates } from "@/components/ClinicalPlates";
 import { CHAT_GUIDES } from "@/lib/chatGuides";
@@ -120,7 +121,7 @@ function Index() {
     setOpen(open === k ? null : k);
     requestAnimationFrame(() => { if (el) window.scrollBy(0, el.getBoundingClientRect().top - before); });
   };
-  const has = (t: string, q: string) => t.toLowerCase().includes(q.toLowerCase());
+  const has = (t: string, q: string) => searchMatch(t, q);
 
   const renderSkill = (c: (typeof skills)[number], num: number, sub?: boolean) => {
         const items = c.topics;

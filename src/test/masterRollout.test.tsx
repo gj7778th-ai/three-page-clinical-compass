@@ -1,0 +1,80 @@
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import type { ReactNode } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("@tanstack/react-router", () => ({
+  Link: ({ children }: { children?: ReactNode }) => <a>{children}</a>,
+  useHydrated: () => true, useNavigate: () => () => {}, useRouter: () => ({}), useLocation: () => ({ pathname: "/" }),
+}));
+vi.mock("@/lib/owner", async (orig) => ({
+  ...(await orig<Record<string, unknown>>()),
+  useAllOverrides: () => ({ data: [] }), useOverride: () => ({ data: null }), useIsOwner: () => false, useIsOwnerOnly: () => false, useRole: () => ({ data: null }),
+}));
+
+import { MasterSheet } from "@/components/MasterSheet";
+import { SheetOne, SheetExam, SheetTwo, SheetThree, SheetFour } from "@/components/Sheets";
+import { MASTER_TEMPLATE_SHEETS, deriveRedesign, masterEligible, redesignFor, usesMasterTemplate } from "@/lib/masterTemplate";
+import { classifyPresentation } from "@/lib/presentationClassification";
+import { KEEP_ORIGINAL } from "@/lib/keepOriginal";
+import type { Presentation } from "@/lib/presentations";
+
+const DIR = "src/data/pres";
+const files = readdirSync(DIR).filter((f) => f.endsWith(".json")).sort();
+const load = (f: string) => { const p = JSON.parse(readFileSync(`${DIR}/${f}`, "utf8")); p.number ??= Number(f.slice(0, 4)); return p as Presentation & Record<string, unknown>; };
+const norm = (s: string) => s.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase();
+const textOf = (html: string) => norm(html.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&nbsp;/g, " ")).replace(/\s+/g, "");
+/** Record keeping, labels shown through other means, and fields no sheet layout has ever printed as text. */
+const SKIP = new Set("id number n redesign".split(" "));
+/** Labels the previous layout never printed; they only matched a heading or reference by coincidence. */
+const COINCIDENTAL = /(^|\.)activatedModules$|^template\.medicines\.source$|^drugSexHistory\.drug$/;
+function leaves(v: unknown, path: string, out: [string, string][]) {
+  if (typeof v === "string") { if (v.trim()) out.push([path, v]); return; }
+  if (Array.isArray(v)) { v.forEach((x) => leaves(x, path, out)); return; }
+  if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) if (!SKIP.has(k) || path) leaves(x, path ? `${path}.${k}` : k, out);
+}
+
+describe("P1 layout on every clinical presentation", () => {
+  const sheets = files.map(load);
+  it("leaves non-clinical, mental health, keep-original and request sheets on their own layout", () => {
+    for (const p of sheets) {
+      if (MASTER_TEMPLATE_SHEETS.has(p.number)) continue;
+      if (classifyPresentation(p) !== "A" || KEEP_ORIGINAL.has(p.number) || p.mentalHealthAssessment) expect(usesMasterTemplate(p), `sheet ${p.number}`).toBe(false);
+    }
+    expect(sheets.filter((p) => usesMasterTemplate(p)).length).toBeGreaterThan(1800);
+  });
+  it("keeps hand-built chest pain and asthma layouts", () => {
+    for (const p of sheets.filter((x) => MASTER_TEMPLATE_SHEETS.has(x.number))) expect(redesignFor(p)).toBe(p["redesign"]);
+  });
+  it("derives from the sheet's own fields only", () => {
+    const p = sheets.find((x) => x.number === 100)!;
+    const r = deriveRedesign(p);
+    expect(r.derived).toBe(true);
+    expect(r.treatment.map((t) => t.condition)).toEqual(p.conditionMgmt.map((c) => c.condition));
+    expect(r.treatment.map((t) => t.rows[0]!.dose)).toEqual(p.conditionMgmt.map((c) => c.medicines));
+    expect(JSON.stringify(r)).not.toMatch(/asthma|acute coronary|defibrillator/i);
+  });
+  it("shows every source statement of every clinical sheet in the laid-out page", () => {
+    const failures: Record<string, number[]> = {}; const failing = new Set<number>(); let checked = 0;
+    for (const p of sheets) {
+      if (!masterEligible(p) || MASTER_TEMPLATE_SHEETS.has(p.number)) continue;
+      checked += 1;
+      let html: string;
+      try { html = renderToStaticMarkup(<MasterSheet p={p} />); } catch (e) { (failures[`render: ${(e as Error).message.slice(0, 80)}`] ??= []).push(p.number); failing.add(p.number); if (process.env["ROLLOUT_DEBUG"]) console.log(p.number, (e as Error).stack?.split("\n").slice(0, 6).join("\n")); continue; }
+      // Baseline: the layout the sheet had before. Anything it showed must still be shown.
+      let before = "";
+      try { before = textOf(renderToStaticMarkup(<><SheetOne p={p} /><SheetExam p={p} /><SheetTwo p={p} /><SheetThree p={p} /><SheetFour p={p} /></>)); } catch (e) { (failures[`old render: ${(e as Error).message.slice(0, 80)}`] ??= []).push(p.number); }
+      const text = textOf(html); const out: [string, string][] = []; leaves(p, "", out);
+      for (const [path, s] of out) { const k = norm(s).replace(/\s+/g, ""); if (k.length < 8) continue; if (COINCIDENTAL.test(path)) continue; if (before.includes(k) && !text.includes(k)) { (failures[path] ??= []).push(p.number); failing.add(p.number); if (process.env["ROLLOUT_DEBUG"] && (failures[path]!.length < 3)) console.log("MISSING", p.number, path, s.slice(0, 120)); } }
+    }
+    const report = { checked, failingSheets: [...failing].sort((a, b) => a - b), byField: Object.fromEntries(Object.entries(failures).map(([k, v]) => [k, { count: v.length, sample: [...new Set(v)].slice(0, 8) }])) };
+    writeFileSync("/tmp/master-rollout-report.json", JSON.stringify(report, null, 1));
+    expect(report.failingSheets).toEqual([]);
+  }, 600_000);
+  it("does not modify any presentation source file", () => {
+    const h = createHash("sha256");
+    for (const f of files) if (!["0026.json", "0062.json"].includes(f)) h.update(readFileSync(`${DIR}/${f}`));
+    expect(h.digest("hex")).toBe(readFileSync("src/test/fixtures/pres-source.sha256", "utf8").trim());
+  });
+});

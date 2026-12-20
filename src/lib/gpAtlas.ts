@@ -1,4 +1,5 @@
 import data from "@/data/refs/gpatlas.json";
+import { wordStart } from "./termMatch";
 
 type Row = [string, string, string, string, string];
 type Over = [string, string, string];
@@ -34,23 +35,23 @@ export function gpDomainRows(n: number): DomainRow[] {
 
 /** Presentation-family pattern box: positive answer → diagnosis, test choice, disposition. */
 export function familyPattern(title: string): Spec | undefined {
-  return D.specific.find((s) => new RegExp(s.re, "i").test(title));
+  return D.specific.find((s) => wordStart(new RegExp(s.re, "i")).test(title));
 }
 
 const ADMIN_KEYS: [RegExp, string][] = [
-  [/telehealth|video|phone|remote/i, "Telehealth and remote consultation"],
+  [/telehealth|video|(?:tele)?phone|remote/i, "Telehealth and remote consultation"],
   [/workcover|work ?injur|workplace|fitness.for.work|occupational|return to work/i, "WorkCover and occupational medicine"],
   [/prescri|script|repeat|opioid|controlled|medication request|authority/i, "Prescribing and medication governance"],
   [/notif|public health|outbreak|exclusion|quarantine/i, "Public health and regulatory"],
   [/ndis|aged care|carer|care plan|community|home care|my aged/i, "Care coordination and community services"],
   [/court|coroner|legal|ethic|consent|capacity|confidential|complaint|insurance|report|lawyer|police|guardian/i, "Medicolegal and ethical"],
-  [/certificat|centrelink|form|letter|document|licen|clearance/i, "Certificates and documentation"],
+  [/certificat|centrelink|forms?\b|letter|document|licen|clearance/i, "Certificates and documentation"],
 ];
 
 /** Seven-step admin/legal consultation workbook for non-clinical presentations. */
 export function adminWorkbook(title: string, section = ""): { group: string; steps: [string, string, string][] } {
   const s = `${title} ${section}`;
-  const group = ADMIN_KEYS.find(([r]) => r.test(s))?.[1] ?? "Medicolegal and ethical";
+  const group = ADMIN_KEYS.find(([r]) => wordStart(r).test(s))?.[1] ?? "Medicolegal and ethical";
   const a = D.admin[group] ?? ["", "", "", ""];
   return {
     group,
@@ -67,7 +68,7 @@ export function adminWorkbook(title: string, section = ""): { group: string; ste
 }
 
 const KEYQ_RULES: [RegExp, string][] = [
-  [/suicid|mood|depress|anxi|psych|mental|halluc|mania|stress|panic/i, "Mental health"],
+  [/suicid|mood|depress|antidepress|anxi|psych|mental|halluc|mania|stress|distress|panic/i, "Mental health"],
   [/baby|infant|child|toddler|elderly|frail|confus|delirium|\bfall(?:s|ing)?\b/i, "Paediatric / geriatric"],
   [/chest|palpit|\bheart\b|faint|syncope|\bbp\b|blood pressure|ankle swell/i, "Cardiovascular / emergency"],
   [/breath|cough|wheez|sputum|asthma|lung/i, "Respiratory"],
@@ -93,6 +94,6 @@ const CHAPTER_KEYQ: [RegExp, string][] = [
 /** Chapter name first, then title keywords (genital words outrank skin words). */
 export function keyQuestions(title: string, category = "", chapter = ""): [string, string, string][] {
   const s = `${title} ${category}`;
-  const g = CHAPTER_KEYQ.find(([r]) => r.test(chapter))?.[1] ?? KEYQ_RULES.find(([r]) => r.test(s))?.[1];
+  const g = CHAPTER_KEYQ.find(([r]) => r.test(chapter))?.[1] ?? KEYQ_RULES.find(([r]) => wordStart(r).test(s))?.[1];
   return g ? D.keyQs[g] ?? [] : [];
 }

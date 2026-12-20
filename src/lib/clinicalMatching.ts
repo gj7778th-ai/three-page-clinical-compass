@@ -1,5 +1,5 @@
 /** Conservative identities: preserve subtype and qualifier words; never match only the first two words. */
-export const clinicalIdentity = (text: string) => text.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").replace(/\s+/g, " ").trim();
+export const clinicalIdentity = (text: string | undefined) => (text ?? "").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").replace(/\s+/g, " ").trim();
 /** Match a whole named condition in an indication, not a shared generic word. */
 export function namesCondition(indication: string, condition: string): boolean {
   const name = clinicalIdentity(condition);

@@ -36,14 +36,14 @@ describe("owner content curation", () => {
     expect(screen.queryByText("Clinical topic")).toBeNull();
     state.owner = true;
     rerender(<ContentListItem kind="guide" id="sample">Clinical topic</ContentListItem>);
-    fireEvent.click(screen.getByRole("button", { name: "↺ Restore" }));
+    fireEvent.click(screen.getByRole("button", { name: "Show" }));
     expect(state.mutate).toHaveBeenCalledWith({ deleted: false });
   });
   it("owner list deletion writes only the withdrawal flag", () => {
     state.owner = true;
     vi.spyOn(window, "confirm").mockReturnValueOnce(true);
     render(<ContentListItem kind="presentation" id="sample">Clinical topic</ContentListItem>);
-    fireEvent.click(screen.getByRole("button", { name: "🗑 Delete" }));
+    fireEvent.click(screen.getByRole("button", { name: "Hide" }));
     expect(state.mutate).toHaveBeenCalledWith({ deleted: true });
   });
   it("withdrawn atlas pictures are hidden for readers and restorable by the owner", async () => {

@@ -14,7 +14,7 @@ const CHECK = [
 
 export function ConsultDomains({ p, carePlanVerified = true }: { p: Presentation; carePlanVerified?: boolean }) {
   const nc = isNonClinical(p.number, p.presentation);
-  const v2 = usesMasterTemplate(p.number);
+  const v2 = usesMasterTemplate(p);
   const t = tieredDomainRows(p.number);
   const [showAll, setShowAll] = useState(false);
   const [showEss, setShowEss] = useState(false);

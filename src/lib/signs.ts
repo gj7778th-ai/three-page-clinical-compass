@@ -156,10 +156,23 @@ export const SIGN_IMAGES: SignImage[] = [
  * Match a free-text exam finding to its teaching picture.
  * Returns each picture once, even if several findings point to it.
  */
+/** Keywords start a word; single complete words must also end one ("malar" never matches "malaria"), and Osler nodes never match Osler–Weber–Rendu. */
+const STEMS = /(?:haemorrh|hemorrh|pail|icter|xanthom|naev|eryth)$/;
+const keywordCache = new Map<string, RegExp>();
+function signKeyword(k: string): RegExp {
+  let re = keywordCache.get(k);
+  if (!re) {
+    const body = k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const tail = STEMS.test(k) ? "" : k === "osler" ? "(?![\\p{L}\\p{N}])(?![\\s–-]*weber)" : "(?![\\p{L}\\p{N}])";
+    re = new RegExp(`(?<![\\p{L}\\p{N}])${body}${k === "clubbing" || k === "spoon nail" || k === "rose spot" || k === "target lesion" ? "\\w*" : ""}${tail}`, "iu");
+    keywordCache.set(k, re);
+  }
+  return re;
+}
 export function findSignImages(text: string): SignImage | undefined {
   const t = (text || "").toLowerCase();
   if (!t.trim()) return undefined;
-  return SIGN_IMAGES.find((s) => s.keywords.some((k) => t.includes(k)));
+  return SIGN_IMAGES.find((s) => s.keywords.some((k) => signKeyword(k).test(t)));
 }
 
 /** Match a list of findings, de-duplicated by picture. */

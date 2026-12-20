@@ -118,3 +118,4 @@ Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only
 - [x] Moved three asthma tools posters to GP Aids; Additional questions, removed limitations display, retained Atrovent, crimson findings; desktop/mobile verified.
 - [x] Aligned the asthma red arrow with Step 1B; desktop arrow navigation and phone layout verified.
 - [x] Owner-only Hide/Show beside Edit for articles/presentations and on Book chapter listings; retains content and saved edits. Five visibility tests passed; controls verified on screen. No real content hidden during checks.
+- [x] 21 Dec 2026: P1 layout on all 1,824 clinical presentations (derived at render time, sources unchanged); whole-term matching; arrow alignment; audit in docs/audits/p1-rollout-term-matching-20261221.md.

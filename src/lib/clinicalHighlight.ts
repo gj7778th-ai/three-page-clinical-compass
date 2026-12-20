@@ -16,7 +16,9 @@ const CLASSES = ["hl-condition", "hl-drug", "hl-imaging", "hl-abn", "hl-normal",
 
 /** Condition names as they appear in sheet data: no brackets, split on "or" and "/". */
 export function termsFromNames(names: string[]): string[] {
-  return names.flatMap((n) => n.replace(/\([^)]*\)/g, " ").split(/\s+or\s+|\s*\/\s*|\s+and\s+/i)).map((s) => s.replace(/^(acute|severe|massive|thoracic)\s+/i, "").trim()).filter((s) => s.length > 4);
+  // The complete name is offered first (the pattern prefers the longest), then its alternatives, so a whole name is coloured rather than a fragment.
+  const clean = (x: string) => x.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+  return names.flatMap((n) => { const whole = clean(n); const parts = whole.split(/\s+or\s+|\s*\/\s*/i).map((x) => x.replace(/^(acute|severe|massive|thoracic)\s+/i, "").trim()); return [whole, ...parts]; }).filter((x) => x.length > 4 && x.split(" ").length <= 7);
 }
 
 export function clinicalPattern(terms: ClinicalTerms = {}): RegExp {

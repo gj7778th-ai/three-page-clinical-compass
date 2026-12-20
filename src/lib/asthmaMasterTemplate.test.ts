@@ -26,11 +26,10 @@ describe("asthma-only P1 rollout", () => {
     expect(asthmaToolPosters(new Set([key])).some((p) => p.sha256 === first.sha256)).toBe(false);
     expect(asthmaToolPosters(new Set()).some((p) => p.sha256 === first.sha256)).toBe(true);
   });
-  it("activates existing P56 without rolling out to other presentations", () => {
+  it("keeps the hand-built P56 layout and number", () => {
     expect([...MASTER_TEMPLATE_SHEETS]).toEqual([26, 62]);
-    expect(usesMasterTemplate(62)).toBe(true);
-    expect(usesMasterTemplate(26)).toBe(true);
-    expect(usesMasterTemplate(63)).toBe(false);
+    expect(usesMasterTemplate(asthma())).toBe(true);
+    expect(asthma().redesign.version).toBe("asthma-p1-v1");
     expect(JSON.parse(readFileSync("src/data/presentation-numbers.json", "utf8"))["62"]).toBe(56);
     expect(asthma().id).toBe("p-62");
   });

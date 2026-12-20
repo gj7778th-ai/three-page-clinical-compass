@@ -1,3 +1,4 @@
+import { wordStart } from "./termMatch";
 /** Static evidence grades for common GP treatments (NHMRC levels; TG/AMH, Heart Foundation, RACGP, Cochrane). First match wins. */
 const RULES: [RegExp, string][] = [
   [/\b(statin|atorvastatin|rosuvastatin)/i, "Level I (CTT meta-analysis) · Heart Foundation strong"],
@@ -7,13 +8,13 @@ const RULES: [RegExp, string][] = [
   [/hypertension|blood pressure|\b(ace inhibitor|perindopril|ramipril|amlodipine|candesartan|telmisartan)/i, "Level I · Heart Foundation Hypertension 2016"],
   [/\b(dvt|pulmonary embol|venous thrombo)/i, "Level I (RCTs) · TG Cardiovascular"],
   [/asthma|inhaled corticosteroid|budesonide|salbutamol/i, "Level I · Australian Asthma Handbook"],
-  [/copd|tiotropium|emphysema/i, "Level I · COPD-X Plan (Lung Foundation)"],
+  [/copd|aecopd|tiotropium|emphysema/i, "Level I · COPD-X Plan (Lung Foundation)"],
   [/pneumonia|amoxicillin|doxycycline/i, "TG Antibiotic first-line · consensus + RCTs"],
   [/helicobacter|peptic|\b(ppi|omeprazole|pantoprazole|esomeprazole)|reflux|gord/i, "Level I (Cochrane) · TG Gastrointestinal"],
-  [/irritable bowel|ibs/i, "Level I–II · TG GI; low-FODMAP RCT evidence"],
+  [/irritable bowel|ibs\b/i, "Level I–II · TG GI; low-FODMAP RCT evidence"],
   [/constipation|macrogol|laxative/i, "Level I (Cochrane) · TG GI"],
   [/migraine|triptan|sumatriptan/i, "Level I (Cochrane) · TG Neurology"],
-  [/depress|ssri|sertraline|escitalopram|cbt/i, "Level I (Cochrane) · RANZCP 2020"],
+  [/(?<!respiratory |marrow |segment |st[- ])depress|ssri\b|sertraline|escitalopram|cbt\b/i, "Level I (Cochrane) · RANZCP 2020"],
   [/anxiety|panic/i, "Level I · RANZCP 2018 (CBT/SSRI first-line)"],
   [/insomnia|sleep hygiene|cbt-i/i, "Level I (CBT-I) · RACGP sleep guidance"],
   [/diabet|metformin|sglt2|glp-1|insulin/i, "Level I · RACGP/ADS Diabetes Handbook"],
@@ -26,6 +27,6 @@ const RULES: [RegExp, string][] = [
   [/anaphylaxis|adrenaline/i, "ASCIA consensus (observational evidence)"],
 ];
 export function evidenceFor(text: string): string {
-  for (const [re, ev] of RULES) if (re.test(text)) return ev;
+  for (const [re, ev] of RULES) if (wordStart(re).test(text)) return ev;
   return "";
 }

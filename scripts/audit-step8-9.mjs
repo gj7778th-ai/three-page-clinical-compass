@@ -8,7 +8,7 @@ const counts = {};
 for (const file of readdirSync("src/data/pres").filter(f => f.endsWith(".json")).sort()) {
   const p = JSON.parse(readFileSync(`src/data/pres/${file}`, "utf8"));
   stats.total++;
-  const full = (usesMasterTemplate(p.number) && !!p.redesign) || classifyPresentation(p) === "A";
+  const full = usesMasterTemplate(p) || classifyPresentation(p) === "A";
   const activated = !full && presentationModules(p).includes("investigations");
   if (!full && !activated) { stats.excluded++; continue; }
   stats[full ? "full" : "activated"]++;
