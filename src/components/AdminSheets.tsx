@@ -19,7 +19,6 @@ export function AdminSheets({ p, kind }: { p: Presentation; kind: AdminKind }) {
       <SafeTop><AdminOpening p={p} kind={kind} /></SafeTop>
       <header className="border-b pb-5">
         <p className="font-semibold text-primary">{f.label}</p>
-        <h1 className="mt-2 font-display text-2xl font-bold">{p.presentation}</h1>
         <p className="mt-4">{p.subtitle || `This consultation concerns “${p.presentation.replace(/\.$/, "")}”. Clarify the request, support the person's participation and use the relevant consent, ethical or statutory process rather than a disease-assessment template.`}</p>
       </header>
       {p.objectives?.length ? <section className="border-b py-5"><h2 className="mb-3 text-lg font-bold">Consultation goals</h2><Ticks items={p.objectives} /></section> : null}

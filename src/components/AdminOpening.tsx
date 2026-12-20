@@ -1,6 +1,5 @@
 import type { Presentation } from "@/lib/presentations";
-import { patientWords } from "@/lib/sheetHeader";
-import { SheetBanner } from "@/components/SheetBanner";
+import { PresentationBanner } from "@/components/PresentationBanner";
 import { adminKind, type AdminKind } from "@/lib/nonClinical";
 
 /** Owner 15 Dec 2026: non-clinical sheets get a top block adapted to the scenario (no ABCDE, no well/unwell triage). */
@@ -19,10 +18,10 @@ export function AdminOpening({ p, kind }: { p: Presentation; kind?: AdminKind | 
   const f = FOCUS[kind ?? adminKind(p.number, raw) ?? "ethical"];
   return (
     <div className="mx-auto mb-[1.5mm] w-full max-w-5xl">
-      <SheetBanner level="p" eyebrow="GP ATLAS · THREE PAGE CLINICAL COMPASS · NON-CLINICAL CONSULTATION" title={f.type} quote={patientWords(raw)}>
+      <PresentationBanner p={p} alsoSay={false} visit={`Non-clinical consultation · ${f.type}`}>
         {f.alert && <span className="sheet-banner-alert"><b>{f.alert}</b></span>}
         {f.rows.map(([k, v]) => <span key={k}><b>{k}:</b> {v}</span>)}
-      </SheetBanner>
+      </PresentationBanner>
     </div>
   );
 }

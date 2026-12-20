@@ -1,15 +1,15 @@
 import type { Presentation } from "@/lib/presentations";
 import { Sec, Ticks } from "./Sheets";
 import { ConsultDomains } from "./ConsultDomains";
+import { PresentationBanner } from "./PresentationBanner";
 
 /** Presentation-specific assessment data stays in the individually fetched sheet. */
 export function MentalHealthPresentation({ p }: { p: Presentation }) {
   const assessment = p.mentalHealthAssessment;
   if (!assessment) return null;
   return <article aria-label="Mental health presentation" className="mx-auto w-full max-w-5xl px-4 text-base leading-relaxed">
+    <PresentationBanner p={p} visit={`Mental health assessment · ${assessment.category === "B" ? "Semi-clinical" : "Clinical"}`} />
     <header className="border-b pb-5">
-      <p className="font-semibold text-primary">Type {assessment.category} — {assessment.category === "B" ? "Semi-clinical" : "Clinical"} · Mental health assessment</p>
-      <h1 className="mt-2 font-display text-2xl font-bold">{p.presentation}</h1>
       <p className="mt-4">{assessment.introduction}</p>
       <a className="no-print mt-3 inline-block font-semibold text-primary underline" href="#additional-sheet">Go to additional sheet — previous consultation</a>
     </header>

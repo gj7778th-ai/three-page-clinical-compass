@@ -113,21 +113,12 @@ export function Header({ p, page, sub, total = 5 }: { p: Presentation; page: num
       <span>Page {page} of {total}</span><span>·</span><span>P{seqOf.get(p.number) ?? p.number}</span><span>·</span><span className="min-w-0 truncate">{title}</span>
     </div>
   );
+  // Page 1 opens with the shared top banner (SheetOpening); this line keeps the page count and curriculum tag.
   return (
-    <header className="sheet-header">
-      <span className="text-[22pt]">❤</span>
-      <div>
-        <div className="sheet-title">“{patientWords(p.presentation ?? (p as any).title ?? "").replace(/\.$/, "")}” – GP Approach</div>
-        <div className="font-display text-[10pt] font-semibold">{sub}</div>
-        {/* AI-drafted notice hidden: owner reviews each sheet (6 Dec 2026) */}
-        <div className="text-[7pt] font-semibold">{TEMPLATE_LABEL[consultTemplate(p.number, p.presentation)]}</div>
-        {atlasTags(p.number) ? <div className="text-[7pt]">{atlasTags(p.number)!.category} · Curriculum: {atlasTags(p.number)!.context}</div> : null}
-      </div>
-      <div className="sheet-badge">
-        <div className="text-[12pt] font-bold">Page {page} of {total}</div>
-        <div className="text-[7pt]">P{seqOf.get(p.number) ?? p.number} · Australian Guidelines · RACGP · AJGP · TG · AMH</div>
-      </div>
-    </header>
+    <div className="sheet-folio" title={sub}>
+      <span>Page {page} of {total}</span><span>·</span><span className="min-w-0 truncate">{sub}</span>
+      {atlasTags(p.number) ? <><span>·</span><span className="min-w-0 truncate">{atlasTags(p.number)!.category} · Curriculum: {atlasTags(p.number)!.context}</span></> : null}
+    </div>
   );
 }
 
@@ -137,8 +128,9 @@ export function SheetOne({ p }: { p: Presentation }) {
   return (
     <>
     <FitSheet>
-      <Header p={p} page={1} sub={triage ? "Objectives → Step 1A well → Step 2A history · Step 1B unwell → ABCDE" : "Consultation objectives → focused history and risk assessment"} />
       <SafeTop><SheetOpening p={p} triage={!nc && triage} /></SafeTop>
+      <Header p={p} page={1} sub={triage ? "Objectives → Step 1A well → Step 2A history · Step 1B unwell → ABCDE" : "Consultation objectives → focused history and risk assessment"} />
+
       {p.objectives?.length ? <Sec title="Key Objectives (GP)" color="blue"><ul className="ticks grid grid-cols-3 gap-x-[2mm]">{p.objectives?.map((t, i) => <li key={i}><span>{t}</span></li>)}</ul></Sec> : null}
       <div className="sheet-triage grid grid-cols-[1fr_1.8fr] gap-[1.5mm]">
           {!nc && triage && <div className="stable-triage-branch"><Sec n="Step 1A" title="Patient Looks Well / Stable" color="blue">

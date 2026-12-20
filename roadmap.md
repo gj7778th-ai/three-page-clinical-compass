@@ -119,3 +119,5 @@ Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only
 - [x] Aligned the asthma red arrow with Step 1B; desktop arrow navigation and phone layout verified.
 - [x] Owner-only Hide/Show beside Edit for articles/presentations and on Book chapter listings; retains content and saved edits. Five visibility tests passed; controls verified on screen. No real content hidden during checks.
 - [x] 21 Dec 2026: P1 layout on all 1,824 clinical presentations (derived at render time, sources unchanged); whole-term matching; arrow alignment; audit in docs/audits/p1-rollout-term-matching-20261221.md.
+- [x] 21 Dec 2026: same new-format top banner on every sheet type (PresentationBanner).
+- [x] 21 Dec 2026: mixed clinical + administrative layout on 119 sheets (MixedSheet); audit in docs/audits/mixed-sheets-banner-20261221.md.

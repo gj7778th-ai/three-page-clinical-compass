@@ -52,9 +52,9 @@ export function ModifiedPresentation({ p }: { p: Presentation }) {
     ["Completion checklist", p.completionChecklist],
   ] as const;
   return <article className="mx-auto w-full max-w-5xl px-4 text-base leading-relaxed">
-    <header className="border-b pb-5"><p className="font-semibold text-primary">Type {category} — {CATEGORY_LABELS[category]}</p><h1 className="mt-2 font-display text-2xl font-bold">{p.presentation}</h1>{p.subtitle && <p className="mt-4">{p.subtitle}</p>}</header>
+    <SafeTop><AdminOpening p={p} /></SafeTop>
+    <header className="border-b pb-5"><p className="font-semibold text-primary">Type {category} — {CATEGORY_LABELS[category]}</p>{p.subtitle && <p className="mt-4">{p.subtitle}</p>}</header>
     <div className="mt-5 space-y-5">
-      <SafeTop><AdminOpening p={p} /></SafeTop>
       <ClinicalModules p={p} />
       {purpose.length > 0 && <Sec title="Purpose and consultation goals" color="blue"><Ticks items={purpose} /></Sec>}
       {questions.length > 0 && <Sec title="Clarification questions" color="teal"><Ticks items={questions.map(r => `${r.ask}${r.pointsTo ? ` — ${r.pointsTo}` : ""}`)} /></Sec>}

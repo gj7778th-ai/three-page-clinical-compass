@@ -1,6 +1,8 @@
 import { StepControls } from "@/components/Sheets";
 import { MasterSheet } from "@/components/MasterSheet";
 import { usesMasterTemplate } from "@/lib/masterTemplate";
+import { isMixedSheet } from "@/lib/mixedSheets";
+import { MixedSheet } from "@/components/MixedSheet";
 import { catalogueIdForP } from "@/lib/chapters";
 import { chapterContext } from "@/lib/chapterNav";
 import { ChapterNav } from "@/components/ChapterNav";
@@ -27,6 +29,7 @@ import type { Presentation } from "@/lib/presentations";
 
 function PresentationBody({ p, original }: { p: Presentation; original?: boolean }) {
   if (!original && usesMasterTemplate(p)) return <MasterSheet p={p} />;
+  if (!original && isMixedSheet(p)) return <MixedSheet p={p} />;
   const category = classifyPresentation(p);
   if (category === "B" || (category === "C" && p.professionalSections?.length)) return <ModifiedPresentation p={p} />;
   if (category === "C") return <div className="mx-auto w-full max-w-5xl"><p className="px-4 font-semibold text-primary">Type C — {CATEGORY_LABELS.C}</p><ClinicalModules p={p} /><AdminSheets p={p} kind={adminKind(p.number, p.presentation) ?? "ethical"} /></div>;
@@ -72,7 +75,7 @@ function Page() {
     window.__lovableEvents?.track?.("project.presentation_opened", { number: base.number, review: drafted ? "ai-drafted" : "reviewed" });
   }, [base.number, withdrawn]); // eslint-disable-line react-hooks/exhaustive-deps
   if (ov?.deleted && !owner) return <Withdrawn />;
-  const master = usesMasterTemplate(p);
+  const master = usesMasterTemplate(p) || isMixedSheet(p);
   const ctx = chapterContext(p.number, (n) => builtNumbers.has(n));
   const prev = ctx?.prev, next = ctx?.next;
   const cnav = ctx && <ChapterNav name={ctx.name} slug={ctx.slug} prev={prev} next={next} />;
