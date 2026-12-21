@@ -6,6 +6,7 @@ export type RecoveryTopic = {key:string;title:string;items:RecoveredEntry[];atla
  * Each archived draft keeps its original number, content, review flag and source chunk.
  */
 export const RECOVERY_RELATED_TOPICS: Readonly<Record<number,string>> = {
+  "265": "pr-004-ankle-brachial-index",
   "553": "comp-553-brachial-plexus-blocks",
   "554": "comp-553-brachial-plexus-blocks",
   "555": "comp-553-brachial-plexus-blocks",
@@ -345,7 +346,7 @@ export const RECOVERY_RELATED_TOPICS: Readonly<Record<number,string>> = {
   "240": "det-008-knee-patella-ankle-dislocations",
   "248": "det-037-nail-bed-repair-subungual-haematoma",
   "249": "procedure-022-eye-examination",
-  "250": "procedure-022-eye-examination",
+  "250": "pr-073-visual-field-perimetry",
   "255": "det-032-digital-wrist-nerve-blocks",
   "256": "det-014-plaster-splints-casts",
   "257": "det-014-plaster-splints-casts",

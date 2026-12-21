@@ -30,6 +30,14 @@ function Atlas() {
 type PRTopic = { t: string; seq: number; chapter: string; slug?: string };
 /** Cross-references to genuinely overlapping earlier PR topics. Broad technique collections remain separate. */
 const PR_REFERENCES: Record<string, string> = {
+  "Ankle-brachial index (ABI) with Doppler": "PR 004",
+  "24-hour ambulatory blood pressure monitoring (ABPM) and orthostatic BP recording": "PR 005",
+  "Holter monitor fitting, event diary and trace-quality checks (24-hour to 7-day)": "PR 006",
+  "Pulse oximetry and home oxygen assessment": "PR 007",
+  "Tonometry (Goldmann, iCare, non-contact)": "PR 072",
+  "Perimetry (visual fields: confrontation and automated)": "PR 073",
+  "Pure-tone audiometry: air and bone conduction, masking and threshold recording": "PR 082",
+  "Impedance audiometry (tympanometry): probe checks, tympanogram acquisition and limitations": "PR 083",
   "Recording a 12-lead ECG (lead placement, artefact)": "FPM 022",
   "Spirometry with bronchodilator response": "Procedure 015",
   "Peak flow measurement and diary": "Procedure 016",
