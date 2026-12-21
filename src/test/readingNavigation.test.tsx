@@ -38,6 +38,23 @@ describe("History Taking and Physical Examination are chapters, not symptom cons
       expect(html).toContain('class="sheet-banner"'); expect(html).toContain("Reference chapter"); expect(html).not.toContain("sheet-banner-quote"); expect(html).not.toContain("cp-step");
       for (const banned of ["Doctor,", "Patients may also say", "Step 1A", "Step 1B", "Type A", "SOCRATES first;", "Differential diagnosis", "Home remedies", "No specific medicine"]) expect(page, banned).not.toContain(banned);
     });
+    it("shows general questions and condition-specific frameworks only on History Taking", () => {
+      if (n === 1957) {
+        expect(html).toContain("General questions for any clinical history");
+        expect(html).toContain('id="chapter-complaint-frameworks"');
+        expect(html).toContain("PQRST — alternative pain history");
+        expect(html).toContain("DETAILS — general non-pain concern");
+        expect(html).toContain("TiTrATE — dizziness and vertigo");
+        expect(html).toContain("HEEADSSS — adolescent psychosocial history");
+        expect(html.match(/<details\b/g)?.length).toBe(28);
+        expect(page).not.toContain("Always execute SOCRATES first");
+        expect(page).not.toContain("Apply SOCRATES to the presenting concern");
+        expect(html.indexOf("General questions for any clinical history")).toBeLessThan(html.indexOf("SOCRATES for pain and broader history domains"));
+      } else {
+        expect(html).not.toContain("chapter-complaint-frameworks");
+        expect(html).not.toContain("<details");
+      }
+    });
     it("maps every field of the sheet and shows every teaching line", () => {
       const { shown, unmapped } = chapterContent(p as unknown as Record<string, unknown>, spec);
       expect(unmapped).toEqual([]);

@@ -1,6 +1,6 @@
 /** History Taking and Physical Examination are reference chapters, not symptom sheets (owner 21 Dec 2026).
  *  Each chapter lists its teaching headings and the sheet fields shown under them, in the sheet's own words. */
-export type ChapterPart = { path: string; label?: string };
+export type ChapterPart = { path: string; label?: string; expandable?: boolean };
 export type ChapterSection = { id: string; heading: string; parts: ChapterPart[] };
 export type ReferenceChapterSpec = { name: string; sections: ChapterSection[]; omit: string[] };
 
@@ -16,7 +16,8 @@ export const REFERENCE_CHAPTERS: Record<number, ReferenceChapterSpec> = {
     sections: [
       { id: "structure", heading: "Consultation structure (Calgary-Cambridge)", parts: [{ path: "objectives" }, { path: "pathway", label: "Sequence of the consultation" }] },
       { id: "opening", heading: "Opening the consultation", parts: [{ path: "openingQuestions" }] },
-      { id: "presenting-concern", heading: "Exploring the presenting concern", parts: [{ path: "history.items" }, { path: "template.historyQuestions", label: "Additional questions" }] },
+      { id: "presenting-concern", heading: "Exploring the presenting concern", parts: [{ path: "template.historyQuestions", label: "General questions for any clinical history" }, { path: "history.items", label: "SOCRATES for pain and broader history domains" }] },
+      { id: "complaint-frameworks", heading: "Choosing the right history framework", parts: [{ path: "template.historyFrameworkIntro" }, { path: "template.historyFrameworks", label: "Complaint-specific mnemonics and question sets", expandable: true }, { path: "template.historyFrameworkSources", label: "Further reading and source notes" }] },
       { id: "discriminating", heading: "Discriminating questions", parts: [{ path: "discriminators" }, { path: "template.questionLinks", label: "What an answer points to" }] },
       { id: "systems-review", heading: "Systems review", parts: [{ path: "systemsReview" }] },
       { id: "medicines-sensitive", heading: "Medicines, substances and sensitive history", parts: [{ path: "drugSexHistory" }, { path: "interactionAlerts", label: "Medicine history" }, { path: "conditionMgmt", label: "Before any prescribing" }, { path: "drugs" }, { path: "template.medicines", label: "Emergency medicines named in the examples" }] },
