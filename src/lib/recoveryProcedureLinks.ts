@@ -6,6 +6,21 @@ export type RecoveryTopic = {key:string;title:string;items:RecoveredEntry[];atla
  * Each archived draft keeps its original number, content, review flag and source chunk.
  */
 export const RECOVERY_RELATED_TOPICS: Readonly<Record<number,string>> = {
+  "79": "comp-079-ischaemic-priapism-emergency",
+  "317": "comp-079-ischaemic-priapism-emergency",
+  "482": "comp-079-ischaemic-priapism-emergency",
+  "78": "comp-078-emergency-dorsal-slit",
+  "316": "comp-078-emergency-dorsal-slit",
+  "481": "comp-078-emergency-dorsal-slit",
+  "309": "comp-309-radial-arterial-blood-gas",
+  "397": "comp-397-radial-arterial-line",
+  "446": "comp-397-radial-arterial-line",
+  "395": "comp-395-picc-catheter",
+  "444": "comp-395-picc-catheter",
+  "396": "comp-396-midline-catheter",
+  "445": "comp-396-midline-catheter",
+  "23": "comp-023-chest-drain-removal",
+  "535": "comp-535-negative-pressure-wound-therapy",
   "15": "comp-399-diagnostic-abdominal-paracentesis",
   "399": "comp-399-diagnostic-abdominal-paracentesis",
   "400": "comp-400-therapeutic-abdominal-paracentesis",
