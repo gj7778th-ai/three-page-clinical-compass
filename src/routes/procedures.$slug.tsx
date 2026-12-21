@@ -10,7 +10,8 @@ import { PictureEditor } from "@/components/PictureEditor";
 import { useAllOverrides, useIsOwnerOnly, useIsOwner } from "@/lib/owner";
 import { EducationNotice } from "@/components/EducationNotice";
 import { hiddenSheet } from "@/lib/hiddenSheets";
-import { ATLAS_SECTIONS, atlasSlugOk, dedupeAtlas, procedureCategory, type AtlasEntry, type AtlasSheet } from "@/lib/procedureAtlas";
+import { atlasSlugOk, type AtlasEntry, type AtlasSheet } from "@/lib/procedureAtlas";
+import { PART4_CHAPTERS, catalogueGroups, chapterFor, part4Placement } from "@/lib/procedureCatalogue";
 
 export const Route = createFileRoute("/procedures/$slug")({
   loader: async ({ params }) => {
@@ -37,7 +38,6 @@ function Sheet() {
 }
 
 function SheetInner({ p }: { p: AtlasSheet }) {
-  const sec = ATLAS_SECTIONS.find((s) => s.id === p.section);
   const [done, setDone] = useState<Record<number, boolean>>({});
   const editor = useIsOwner();
   const owner = useIsOwnerOnly();
@@ -45,25 +45,32 @@ function SheetInner({ p }: { p: AtlasSheet }) {
   const [index, setIndex] = useState<AtlasEntry[]>([]);
   useEffect(() => { let active = true; hiddenSheet<AtlasEntry[]>("procedure-atlas", "index").then((list) => { if (active) setIndex(list ?? []); }).catch(() => { if (active) setIndex([]); }); return () => { active = false; }; }, []);
   const hidden = new Set((overrides ?? []).filter((x) => x.deleted && !owner).map((x) => x.key));
-  const category = procedureCategory(p);
-  const items = dedupeAtlas(index).filter((x) => x.slug === p.slug || (!hidden.has(x.slug) && procedureCategory(x) === category)).sort((a, b) => a.title.localeCompare(b.title));
-  const idx = items.findIndex((x) => x.slug === p.slug);
-  const prev = items[idx - 1], next = idx >= 0 ? items[idx + 1] : undefined;
+  const groups = catalogueGroups(index.filter(x => !hidden.has(x.slug)));
+  const group = groups.find(g => [g.primary, ...g.versions, ...g.aliases].some(x => x.slug === p.slug));
+  const placement = part4Placement(group?.primary.title ?? p.title, group?.primary.section ?? p.section);
+  const category = placement.chapter;
+  const chapter = chapterFor(placement);
+  const chapterNumber = PART4_CHAPTERS.findIndex(c => c.id === category)+1;
+  const items = groups.map(g => g.primary).filter(x => part4Placement(x.title,x.section).chapter === category);
+  const idx = items.findIndex(x => x.slug === (group?.primary.slug ?? p.slug));
+  const prev = idx > 0 ? items[idx-1] : undefined, next = idx >= 0 ? items[idx+1] : undefined;
   const nav = <PageNavigation chapter={`/procedures#cat-${category}`} prev={prev ? { to: `/procedures/${prev.slug}`, title: prev.title } : undefined} next={next ? { to: `/procedures/${next.slug}`, title: next.title } : undefined} />;
+  const sources = group ? [group.primary,...group.versions].filter(x => x.slug !== p.slug) : [];
   return (
     <main className="mx-auto max-w-4xl p-4 sm:p-6">{nav}
-      <Link to="/procedures" className="text-sm text-muted-foreground hover:underline">← Procedures Atlas{sec ? ` · ${sec.label}` : ""}</Link>
+      <Link to="/procedures" className="text-sm text-muted-foreground hover:underline">← Procedures Atlas · 4.{chapterNumber} {chapter.label}</Link>
+      <p className="mt-2 text-xs text-muted-foreground">4.{chapterNumber}.{placement.sub+1} {chapter.sub[placement.sub]}</p>
       <p className="mt-2 font-mono text-xs text-muted-foreground">{p.code}{p.difficulty ? ` · ${p.difficulty}` : ""}</p>
       <h1 className="font-display text-3xl font-bold">{p.title}</h1>
       <EducationNotice procedures />
       <Contents sections={p.sections} />
-      <QuickGuidance sections={p.sections} />
+      {sources.length > 0 && <details className="mt-4 rounded-md border p-3 text-sm"><summary className="cursor-pointer font-semibold">Other source versions and illustrations</summary><ul className="mt-2 space-y-2">{sources.map(x => <li key={x.slug}><Link to="/procedures/$slug" params={{ slug:x.slug }} className="hover:underline">{x.code} · {x.title}</Link></li>)}</ul></details>}
       {editor && p.plates.length === 0 && !p.sections.some((s) => s.md.includes("![")) && (
         <div className="mt-4 rounded-md border-2 border-dashed bg-muted p-8 text-center text-sm text-muted-foreground">Picture to come</div>
       )}
       {p.sections.map((s, i) => (
         <section key={i} id={`s${i}`} className={`${/^common pitfalls$/i.test(s.heading) ? "border border-destructive/40 bg-destructive/5" : /^practical tips$/i.test(s.heading) ? "border border-teal-600/40 bg-teal-500/5" : `tab-${(i % 6) + 1}`} scroll-mt-20 mt-4 rounded-md p-4 text-sm`}>
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-2"><h2 className="tab-head mb-2 text-lg font-bold">{s.heading}</h2><a href="#contents" className="text-xs text-muted-foreground hover:underline">↑ Contents</a></div>
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-2"><h2 className="tab-head mb-2 text-lg font-bold">{i+1}. {s.heading}</h2><a href="#contents" className="text-xs text-muted-foreground hover:underline">↑ Contents</a></div>
           <div className="atlas-md space-y-2 [&_h3]:mt-4 [&_h3]:border-b [&_h3]:pb-1 [&_h3]:text-base [&_h3]:font-bold [&_h4]:mt-3 [&_h4]:font-semibold [&_blockquote]:border-l-4 [&_blockquote]:pl-3 [&_blockquote]:text-muted-foreground [&_img]:my-2 [&_img]:w-full [&_img]:rounded-md [&_img]:border [&_img]:bg-white [&_ol]:list-decimal [&_ol]:pl-5 [&_table]:w-full [&_table]:border-collapse [&_td]:border [&_td]:p-1.5 [&_th]:border [&_th]:p-1.5 [&_ul]:list-disc [&_ul]:pl-5 overflow-x-auto">
             <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ img: ({ src, alt }) => <><img src={String(src ?? "")} alt={alt ?? ""} />{src ? <PictureEditor url={String(src)} page={`/procedures/${p.slug}`} /> : null}</>, h3: ({ children }) => { const id = `s${i}-${subId(String(children))}`; return <h3 id={id} className="scroll-mt-20">{children}</h3>; } }}>{s.md}</ReactMarkdown>
           </div>
@@ -71,7 +78,7 @@ function SheetInner({ p }: { p: AtlasSheet }) {
       ))}
       {p.plates.map((pl, i) => (
         <figure key={i} className="mt-4">
-          <img src={pl.url} alt={`${p.title} plate ${i + 1}`} loading="lazy" className="w-full rounded-md border bg-white" />
+          <a href={pl.url} target="_blank" rel="noopener noreferrer" aria-label={`Enlarge illustration ${i+1}`}><img src={pl.url} alt={pl.caption || `${p.title} plate ${i+1}`} loading="lazy" className="w-full rounded-md border bg-white object-contain" /></a>
           <PictureEditor url={pl.url} page={`/procedures/${p.slug}`} />{pl.caption && <figcaption className="mt-1 text-xs text-muted-foreground">{pl.caption ? <span className="block text-sm text-foreground">{pl.caption}</span> : null}</figcaption>}
         </figure>
       ))}
@@ -85,21 +92,6 @@ function SheetInner({ p }: { p: AtlasSheet }) {
       {nav}
     </main>
   );
-}
-
-function QuickGuidance({ sections }: { sections: { heading: string; md: string }[] }) {
-  const firstBullet = (heading: string) => {
-    const section = sections.find((s) => s.heading.trim().toLowerCase() === heading);
-    const bullet = section?.md.split("\n").find((line) => /^\s*[-*+]\s+/.test(line));
-    return bullet?.replace(/^\s*[-*+]\s+/, "").trim();
-  };
-  const tip = firstBullet("practical tips");
-  const pitfall = firstBullet("common pitfalls");
-  if (!tip && !pitfall) return null;
-  return <div className="mt-4 grid gap-3 sm:grid-cols-2" aria-label="Procedure tips and pitfalls">
-    {tip && <aside className="rounded-lg border border-teal-600/40 bg-teal-500/10 p-3 text-sm"><p className="mb-1 font-bold text-teal-800 dark:text-teal-300">★ GP Atlas practical tip</p><p>{tip}</p></aside>}
-    {pitfall && <aside className="rounded-lg border border-amber-500/50 bg-amber-500/10 p-3 text-sm"><p className="mb-1 font-bold text-amber-800 dark:text-amber-300">⚠ Common pitfall</p><p>{pitfall}</p></aside>}
-  </div>;
 }
 
 function subId(text: string) {
