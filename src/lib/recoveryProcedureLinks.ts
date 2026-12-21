@@ -6,6 +6,19 @@ export type RecoveryTopic = {key:string;title:string;items:RecoveredEntry[];atla
  * Each archived draft keeps its original number, content, review flag and source chunk.
  */
 export const RECOVERY_RELATED_TOPICS: Readonly<Record<number,string>> = {
+  "361": "comp-361-chalazion-incision-curettage",
+  "363": "comp-363-punctal-plug-insertion",
+  "567": "comp-363-punctal-plug-insertion",
+  "377": "comp-377-flexible-nasendoscopy",
+  "31": "comp-031-endocervical-polypectomy",
+  "357": "comp-357-lower-lip-mucocele",
+  "658": "comp-357-lower-lip-mucocele",
+  "359": "comp-359-oral-mucosal-biopsy",
+  "380": "comp-380-submandibular-duct-stone",
+  "576": "comp-380-submandibular-duct-stone",
+  "199": "comp-199-tmj-dislocation-reduction",
+  "620": "comp-199-tmj-dislocation-reduction",
+  "679": "comp-199-tmj-dislocation-reduction",
   "79": "comp-079-ischaemic-priapism-emergency",
   "317": "comp-079-ischaemic-priapism-emergency",
   "482": "comp-079-ischaemic-priapism-emergency",
