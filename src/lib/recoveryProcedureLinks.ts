@@ -6,6 +6,14 @@ export type RecoveryTopic = {key:string;title:string;items:RecoveredEntry[];atla
  * Each archived draft keeps its original number, content, review flag and source chunk.
  */
 export const RECOVERY_RELATED_TOPICS: Readonly<Record<number,string>> = {
+  "420": "comp-420-disaster-triage",
+  "320": "comp-320-neonatal-heel-prick-capillary-gas",
+  "457": "comp-457-defibrillation-refractory-vf",
+  "540": "comp-540-delayed-primary-wound-closure",
+  "355": "comp-355-dermatofibroma-biopsy-excision",
+  "356": "comp-356-neurofibroma-medical-excision",
+  "685": "comp-685-corneal-sensitivity-testing",
+  "364": "comp-364-nasolacrimal-probing-irrigation",
   "361": "comp-361-chalazion-incision-curettage",
   "363": "comp-363-punctal-plug-insertion",
   "567": "comp-363-punctal-plug-insertion",
