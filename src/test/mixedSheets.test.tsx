@@ -15,7 +15,7 @@ vi.mock("@/lib/owner", async (orig) => ({
 import { MixedSheet } from "@/components/MixedSheet";
 import { ModifiedPresentation, ClinicalModules } from "@/components/ModifiedPresentation";
 import { AdminSheets } from "@/components/AdminSheets";
-import { MIXED_GROUPS, isMixedSheet, mixedGroup } from "@/lib/mixedSheets";
+import { MIXED_GROUPS, SAFEGUARDING_GROUP, isMixedSheet, mixedGroup } from "@/lib/mixedSheets";
 import { usesMasterTemplate } from "@/lib/masterTemplate";
 import { classifyPresentation } from "@/lib/presentationClassification";
 import { adminKind } from "@/lib/nonClinical";
@@ -45,9 +45,32 @@ describe("mixed clinical and administrative sheets", () => {
     for (const n of [2589, 1401, 527]) expect(isMixedSheet(sheets.find((p) => p.number === n)!), `sheet ${n}`).toBe(true);
     for (const n of all) expect(sheets.some((p) => p.number === n), `sheet ${n} exists`).toBe(true);
   });
-  it("leaves P1, keep-original, mental health, safeguarding and ethical-dilemma sheets alone", () => {
+  it("leaves P1, keep-original, mental health and ethical-dilemma sheets alone", () => {
     for (const p of sheets) if (usesMasterTemplate(p) || KEEP_ORIGINAL.has(p.number) || p.mentalHealthAssessment) expect(isMixedSheet(p), `sheet ${p.number}`).toBe(false);
-    for (const n of [1356, 1358, 1357, 1646, 1676]) expect(isMixedSheet(sheets.find((p) => p.number === n)!), `sheet ${n}`).toBe(false);
+    for (const n of [1356, 1358, 1357]) expect(isMixedSheet(sheets.find((p) => p.number === n)!), `sheet ${n}`).toBe(false);
+  });
+  it("adds the remaining report and clearance sheets", () => {
+    for (const n of [1004, 1014, 1403, 1420, 1412, 1417, 1419, 2593, 2755, 1423, 1424]) expect(isMixedSheet(sheets.find((p) => p.number === n)!), `sheet ${n}`).toBe(true);
+  });
+  it("shows physical and mental state examination on safeguarding sheets, safety first", () => {
+    const sg = sheets.filter((p) => mixedGroup(p) === SAFEGUARDING_GROUP);
+    expect(sg.length).toBe(34);
+    for (const n of [1219, 1221, 1316, 1668, 1676, 2607, 1646]) expect(sg.some((p) => p.number === n), `sheet ${n}`).toBe(true);
+    const p = sg.find((x) => x.number === 1219)!;
+    const html = renderToStaticMarkup(<MixedSheet p={p} />).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    expect(html.indexOf("Immediate safety and emergency features")).toBeLessThan(html.indexOf("Setting, confidentiality and consent"));
+    expect(html).toContain("History of non-fatal strangulation with loss of consciousness");
+    expect(html).toContain("Inspect for circumferential ligature marks");
+    expect(html.indexOf("Mental state examination")).toBeLessThan(html.indexOf("Evaluate cranial nerves, speech clarity"));
+    expect(html).not.toContain("SOCRATES");
+    for (const x of sg) for (const e of x.examination ?? []) if (e.detail && e.detail.length >= 8) expect(textOf(renderToStaticMarkup(<MixedSheet p={x} />)).includes(norm(e.detail)), `sheet ${x.number}`).toBe(true);
+  }, 120_000);
+  it("gives a sheet without a written pathway one assembled from its own actions and follow-up", () => {
+    const p = sheets.find((x) => x.number === 1389)!;
+    expect(p.pathway?.length ?? 0).toBe(0);
+    const html = renderToStaticMarkup(<MixedSheet p={p} />);
+    expect(html).toContain("Assembled in order from this sheet");
+    expect(html).toContain("Decision pathway");
   });
   it("keeps every statement of the previous layout and shows the sheet's clinical content", () => {
     const failures: Record<string, number[]> = {}; const failing = new Set<number>(); const groups: Record<string, number[]> = {}; let hiddenBefore = 0;

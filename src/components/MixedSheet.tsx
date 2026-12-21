@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useHydrated } from "@tanstack/react-router";
 import formats from "@/data/refs/admin-formats.json";
 import type { Presentation } from "@/lib/presentations";
-import { mixedGroup } from "@/lib/mixedSheets";
+import { mixedGroup, SAFEGUARDING_GROUP } from "@/lib/mixedSheets";
 import { adminKind, type AdminKind } from "@/lib/nonClinical";
 import { presentationModules, substantive } from "@/lib/presentationClassification";
 import { highlightClinical, termsFromNames } from "@/lib/clinicalHighlight";
@@ -23,7 +23,11 @@ import { ConsultDomains } from "./ConsultDomains";
  */
 type Row = Record<string, unknown>;
 type Fmt = { label: string; pages: { sub: string; steps: [string, string, string[]][] }[] };
-const NAV = [["Overview", "overview"], ["Request", "1"], ["Rules", "2"], ["Safety", "3"], ["History", "4"], ["Examination", "6"], ["Tests", "7"], ["Decision", "10"], ["Document", "12"], ["Treatment", "13"], ["Follow-up", "14"], ["Domains", "domains"]] as const;
+/** Mental state rows inside a sheet's examination list are shown under their own heading on safeguarding sheets. */
+const MENTAL_STATE = /\b(?:mental state|mental health|psychological|psychiatric|cognit\w*|affect|mood|suicid\w*|self-harm|emotional|trauma response)\b/i;
+const NAV_REST = [ ["History", "4"], ["Examination", "6"], ["Tests", "7"], ["Decision", "10"], ["Document", "12"], ["Treatment", "13"], ["Follow-up", "14"], ["Domains", "domains"]] as const;
+const NAV_REQUEST = [["Overview", "overview"], ["Request", "1"], ["Rules", "2"], ["Safety", "3"], ...NAV_REST] as const;
+const NAV_SAFETY = [["Overview", "overview"], ["Safety", "1"], ["Setting", "2"], ["Duties", "3"], ...NAV_REST] as const;
 
 const text = (v: unknown) => (typeof v === "string" ? v.trim() : typeof v === "number" ? String(v) : "");
 /** Sheet fields arrive as a text list, a table of rows, or a single line; all three are shown as written. */
@@ -58,6 +62,9 @@ export function MixedSheet({ p }: { p: Presentation }) {
   const raw = p.presentation ?? "";
   const t = (p.template ?? {}) as Row;
   const group = mixedGroup(p) ?? "Mixed clinical and administrative consultation";
+  const sg = group === SAFEGUARDING_GROUP;
+  const NAV = sg ? NAV_SAFETY : NAV_REQUEST;
+  const no = sg ? { safety: "1", request: "2", rules: "3" } : { request: "1", rules: "2", safety: "3" };
   const modules = presentationModules(p);
   const kind = adminKind(p.number, raw) as AdminKind | null;
   const fmt = kind ? (formats as unknown as Record<AdminKind, Fmt>)[kind] : undefined;
@@ -74,9 +81,27 @@ export function MixedSheet({ p }: { p: Presentation }) {
   const ddxRows = p.template?.ddxRows?.length ? p.template.ddxRows : hasDdx && plainDdx ? buildRows(p as Parameters<typeof buildRows>[0], (l) => splitDdx(l)) : [];
   const drugs = substantive(p.drugs);
   const mgmt = substantive(p.conditionMgmt);
-  const emergency = modules.includes("triage") ? substantive(p.triage?.abcde) : [];
+  const emergency = modules.includes("triage") || sg ? substantive(p.triage?.abcde) : [];
+  const examRows = asList(p.examination);
+  const mse = sg ? examRows.filter((x) => typeof x !== "string" && MENTAL_STATE.test(text(x["area"]))) : [];
+  const physical = examRows.filter((x) => !mse.includes(x));
+  const line = (s: string | Row) => (typeof s === "string" ? s : Object.values(s).map(text).filter(Boolean).join(" – "));
+  /** A sheet without a written pathway gets one assembled, in order, from its own agreed actions and follow-up. */
+  const pathway = any(p.pathway) ? asList(p.pathway).map(line) : [...asList(t["actions"]), ...asList(p.followUp)].map(line);
+  const assembled = !any(p.pathway) && pathway.length > 0;
   const call000 = substantive(p.triage?.call000);
   const rest = Object.fromEntries(Object.entries(t).filter(([k]) => !["context", "duties", "issues", "actions", "historyQuestions", "ddxRows", ...(card ? ["safetyNet"] : [])].includes(k)));
+
+  const safety = card || call000.length || emergency.length ? <Sec n={no.safety} title={sg ? "Immediate safety and emergency features – before anything else" : "Safety check first – clinical risk comes before the paperwork"} color="red">
+
+        {card ? <ul className="cp-urgency">{([
+          ["emergency", "RED — Emergency / call 000", card.red ?? [], CLINICAL_ICONS.emergency],
+          ["unwell", "AMBER — Same-day assessment / review", card.amber ?? [], CLINICAL_ICONS.unwell],
+          ["well", "GREEN — Stable / planned care", card.green ?? [], CLINICAL_ICONS.well],
+        ] as const).filter(([, , items]) => items.length).map(([tone, title, items, I]) => <li data-urgency={tone} key={tone}><I aria-hidden="true" /><div><b>{title}</b><Items v={[...items]} /></div></li>)}</ul> : null}
+        {call000.length ? <><Sub icon="redFlag">000 and transfer if any</Sub><Items v={call000} /></> : null}
+        {emergency.length ? <details className="cp-source-detail cp-abcde-detail"><summary>Emergency assessment — full detail</summary><ol className="cp-abcde">{emergency.map((x, i) => <li key={i}><b>{x.letter} · {x.label}:</b> {x.detail}</li>)}</ol></details> : null}
+      </Sec> : null;
 
   useEffect(() => {
     const el = root.current;
@@ -100,35 +125,28 @@ export function MixedSheet({ p }: { p: Presentation }) {
   };
 
   return <div ref={root} className="chest-pain-reference master-sheet mixed-sheet" data-testid="mixed-sheet" data-no-picture-tools={hydrated ? undefined : ""}>
-<PresentationBanner p={p} anchor="overview" visit="Mixed clinical and administrative consultation"><span><b>Type:</b> {group}</span></PresentationBanner>
+<PresentationBanner p={p} anchor="overview" visit={sg ? "Safeguarding consultation – clinical and protective" : "Mixed clinical and administrative consultation"}><span><b>Type:</b> {group}</span></PresentationBanner>
     <nav className="cp-navigation no-print" aria-label="Sheet sections">{NAV.filter(([, key]) => !present || present.has(key)).map(([name, key]) => <button key={key} onClick={() => jump(key)} aria-current={active === key ? "location" : undefined}>{name}</button>)}</nav>
     <FitSheet>
       {p.subtitle ? <p className="cp-prompt">{p.subtitle}</p> : null}
       {any(p.objectives) ? <Sec title="Key objectives" color="blue" className="cp-objectives-card"><Items v={p.objectives} /></Sec> : null}
 
-      <Part>Part 1 — The request</Part>
-      {any(t["context"], p.openingQuestions, t["note"]) || fmt ? <Sec n="1" title="Purpose and authority – who is asking, for what, and with whose consent" color="blue">
+      <Part>{sg ? "Part 1 — Safety, authority and duties" : "Part 1 — The request"}</Part>
+      {sg ? safety : null}
+      {any(t["context"], p.openingQuestions, t["note"]) || fmt ? <Sec n={no.request} title={sg ? "Setting, confidentiality and consent – who is present and what can be shared" : "Purpose and authority – who is asking, for what, and with whose consent"} color="blue">
         <Items v={t["context"]} cols={[["step", "Step"], ["ask", "Ask"]]} />
         {any(p.openingQuestions) ? <><Sub icon="clarification">Clarifying questions</Sub><Items v={p.openingQuestions} cols={[["patientSays", "Patient says"], ["ask", "Ask"], ["pointsTo", "Why it matters"]]} /></> : null}
         <Items v={t["note"]} />
         {fmt ? <details className="cp-source-detail"><summary>General steps for this type of request – {fmt.label}</summary>{fmt.pages.flatMap((pg) => pg.steps).map(([title, , items]) => <div key={title}><h4 className="cp-sub">{title}</h4><Items v={items} /></div>)}</details> : null}
       </Sec> : null}
-      {any(t["duties"]) || p.professionalSections?.length ? <Sec n="2" title="Rules that apply – duties, standards and sources" color="purple">
+      {any(t["duties"]) || p.professionalSections?.length ? <Sec n={no.rules} title={sg ? "Duties that apply – reporting, standards and sources" : "Rules that apply – duties, standards and sources"} color="purple">
         <Items v={t["duties"]} cols={[["duty", "Duty"], ["detail", "Detail"], ["source", "Source"]]} />
         {p.professionalSections?.map((s, i) => any(s.items) ? <div key={i}><Sub icon="clarification">{s.title}</Sub><Items v={s.items} /></div> : null)}
       </Sec> : null}
-      {card || call000.length || emergency.length ? <Sec n="3" title="Safety check first – clinical risk comes before the paperwork" color="red">
-        {card ? <ul className="cp-urgency">{([
-          ["emergency", "RED — Emergency / call 000", card.red ?? [], CLINICAL_ICONS.emergency],
-          ["unwell", "AMBER — Same-day assessment / review", card.amber ?? [], CLINICAL_ICONS.unwell],
-          ["well", "GREEN — Stable / planned care", card.green ?? [], CLINICAL_ICONS.well],
-        ] as const).filter(([, , items]) => items.length).map(([tone, title, items, I]) => <li data-urgency={tone} key={tone}><I aria-hidden="true" /><div><b>{title}</b><Items v={[...items]} /></div></li>)}</ul> : null}
-        {call000.length ? <><Sub icon="redFlag">000 and transfer if any</Sub><Items v={call000} /></> : null}
-        {emergency.length ? <details className="cp-source-detail cp-abcde-detail"><summary>Emergency assessment — full detail</summary><ol className="cp-abcde">{emergency.map((x, i) => <li key={i}><b>{x.letter} · {x.label}:</b> {x.detail}</li>)}</ol></details> : null}
-      </Sec> : null}
+      {sg ? null : safety}
 
       {hq.length || hx.length || any(p.discriminators, p.riskFactors, p.drugSexHistory, p.examination, f?.exam) || office.length || further.length || hasTool || any(f?.bloods, f?.imaging) || hasDdx ? <Part>Part 2 — Targeted clinical assessment</Part> : null}
-      {hq.length || hx.length || any(p.discriminators, p.closingQuestions) ? <Sec n="4" title="Focused history – what the decision depends on" color="green">
+      {hq.length || hx.length || any(p.discriminators, p.closingQuestions) ? <Sec n="4" title={sg ? "Focused history – safety, risk and what has happened" : "Focused history – what the decision depends on"} color="green">
         {hq.length ? <ol className="cp-asks">{hq.map((x, i) => typeof x === "string" ? <li className="cp-ask" key={i}><p className="cp-question"><span className="cp-num">{i + 1}</span>{x}</p></li> : <li className="cp-ask" key={i} data-has-clarification={text(x["why"]) || text(x["area"]) ? "" : undefined}><p className="cp-question"><span className="cp-num">{i + 1}</span>{text(x["q"])}</p>{text(x["why"]) || text(x["area"]) ? <div className="cp-clarify"><span className="cp-clarify-h"><CLINICAL_ICONS.clarification aria-hidden="true" />Why it matters</span><p>{text(x["why"])}</p>{text(x["area"]) ? <p className="cp-prompt" data-nohl=""><b>{text(x["area"])}</b></p> : null}</div> : null}</li>)}</ol> : null}
         {hx.length ? (hq.length ? <details className="cp-source-detail"><summary>Additional questions</summary><Items v={hx} cols={[["letter", ""], ["label", "Area"], ["question", "Question"], ["detail", "Detail"]]} /></details> : <Items v={hx} cols={[["letter", ""], ["label", "Area"], ["question", "Question"], ["detail", "Detail"]]} />) : null}
         {any(p.discriminators) ? <details className="cp-source-detail"><summary>Discriminating questions</summary><Items v={p.discriminators} cols={[["cause", "Cause"], ["question", "Question"], ["positive", "Positive answer"], ["followUp", "Then ask"]]} positive="positive" /></details> : null}
@@ -138,8 +156,10 @@ export function MixedSheet({ p }: { p: Presentation }) {
         <Items v={p.riskFactors} cols={[["group", "Area"], ["detail", "Detail"]]} />
         {any(p.drugSexHistory) ? <><Sub icon="medicines">Medicines, substances and sensitive history</Sub><Items v={p.drugSexHistory} cols={[["topic", "Topic"], ["ask", "Ask"], ["why", "Why"]]} /></> : null}
       </Sec> : null}
-      {any(p.examination, f?.exam) ? <Sec n="6" title="Focused examination – only what the decision needs" color="teal">
-        <Items v={p.examination} cols={[["area", "Area"], ["detail", "What to examine"]]} />
+      {any(p.examination, f?.exam) ? <Sec n="6" title={sg ? "Targeted examination – injuries, physical findings and mental state" : "Focused examination – only what the decision needs"} color="teal">
+        {mse.length && physical.length ? <Sub icon="clarification">Physical examination</Sub> : null}
+        <Items v={physical} cols={[["area", "Area"], ["detail", "What to examine"]]} />
+        {mse.length ? <><Sub icon="clarification">Mental state examination</Sub><Items v={mse} cols={[["area", "Area"], ["detail", "What to assess"]]} /></> : null}
         {f?.exam?.length ? <><Sub icon="clarification">Positive findings – significance</Sub>
           <table className="grid-t cp-table" data-v2=""><thead><tr><th>Positive finding</th><th>Suggests</th>{f.exam.some((x) => accuracyValues(x).length || x.context) ? <th>Accuracy</th> : null}</tr></thead>
             <tbody>{f.exam.map((x, i) => <tr key={i}><td className="lbl" data-label="Positive finding"><span className="cp-positive-finding" data-nohl="">{x.sign}</span></td><td data-label="Suggests">{x.suggests}</td>{f.exam.some((y) => accuracyValues(y).length || y.context) ? <td data-label="Accuracy">{accuracyValues(x).length ? <DiagnosticAccuracy claim={x} /> : x.context ? <span className="cp-prompt">{x.context}</span> : null}</td> : null}</tr>)}</tbody></table></> : null}
@@ -161,9 +181,10 @@ export function MixedSheet({ p }: { p: Presentation }) {
         {any(p.masquerades) ? <><Sub icon="differential">Masquerades</Sub><Items v={p.masquerades} cols={[["masquerade", "Masquerade"], ["clue", "Clue"]]} /></> : null}
       </Sec> : null}
 
-      <Part>Part 3 — Decision and document</Part>
-      {any(p.pathway, t["switchToClinical"]) ? <Sec n="10" title="Decision pathway" color="blue">
-        {any(p.pathway) ? <ol className="cp-pathway">{asList(p.pathway).map((s, i) => <li key={i}><span>{i + 1}</span><div>{typeof s === "string" ? s : Object.values(s).map(text).filter(Boolean).join(" – ")}</div></li>)}</ol> : null}
+      <Part>{sg ? "Part 3 — Decision, documentation and referral" : "Part 3 — Decision and document"}</Part>
+      {pathway.length || any(t["switchToClinical"]) ? <Sec n="10" title="Decision pathway" color="blue">
+        {assembled ? <p className="cp-prompt" data-nohl="">Assembled in order from this sheet's agreed actions and follow-up.</p> : null}
+        {pathway.length ? <ol className="cp-pathway">{pathway.map((s, i) => <li key={i}><span>{i + 1}</span><div>{s}</div></li>)}</ol> : null}
         {any(t["switchToClinical"]) ? <><Sub icon="redFlag">Switch to a full clinical assessment when</Sub><Items v={t["switchToClinical"]} /></> : null}
       </Sec> : null}
       {any(t["issues"]) ? <Sec n="11" title="Issues and how to resolve them" color="orange"><Items v={t["issues"]} cols={[["issue", "Issue"], ["need", "Need"], ["solution", "Solution"], ["detail", "Detail"]]} /></Sec> : null}
@@ -196,6 +217,6 @@ export function MixedSheet({ p }: { p: Presentation }) {
       <ConsultDomains p={p} carePlanVerified={false} />
       {p.references?.length ? <p className="cp-prompt"><b>References:</b> {p.references.join(" · ")}</p> : null}
     </FitSheet>
-    <aside className="cp-reference-note"><strong>Clinical education and reference only.</strong> Not a substitute for individual assessment. Check the current form, scheme rules and jurisdiction before certifying.</aside>
+    <aside className="cp-reference-note"><strong>Clinical education and reference only.</strong> Not a substitute for individual assessment. {sg ? "Check current state and territory reporting law and local referral pathways before acting." : "Check the current form, scheme rules and jurisdiction before certifying."}</aside>
   </div>;
 }
