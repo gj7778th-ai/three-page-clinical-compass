@@ -6,7 +6,7 @@ import { VolumeVIAtlas } from "@/components/VolumeVIAtlas";
 import { SIGN_IMAGES } from "@/lib/signs";
 import { useIsOwner } from "@/lib/owner";
 import { SYSTEMS, MODALITIES, filterSigns, type SignItem } from "@/lib/signFilter";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { PictureLightbox } from "@/components/PictureLightbox";
 
 export const Route = createFileRoute("/signs")({
   head: () => {
@@ -42,8 +42,8 @@ function Page() {
   const filtering = !!(q.trim() || system || modality);
   const hits = filtering ? filterSigns(all, q, system, modality) : [];
   return (
-    <main className="mx-auto max-w-6xl px-4 py-6" onDoubleClick={(e) => { if (e.target instanceof HTMLImageElement) setPicture({ src: e.target.src, title: e.target.alt }); }}>
-      <Dialog open={!!picture} onOpenChange={(open) => { if (!open) setPicture(null); }}><DialogContent className="max-h-[90vh] max-w-5xl overflow-y-auto"><DialogHeader><DialogTitle>{picture?.title}</DialogTitle></DialogHeader>{picture && <img src={picture.src} alt={picture.title} className="max-h-[72vh] w-full object-contain" />}</DialogContent></Dialog>
+    <main className="mx-auto max-w-6xl px-4 py-6" onClick={(e) => { if (e.target instanceof HTMLImageElement) setPicture({ src: e.target.src, title: e.target.alt }); }}>
+      <PictureLightbox src={picture?.src ?? ''} caption={picture?.title ?? ''} open={!!picture} onClose={() => setPicture(null)} />
       <nav className="no-print mb-4 flex gap-4">
         <BackToChapter className="underline" />
         <Link to="/exam" className="ml-auto rounded bg-sec-red px-3 py-1 font-semibold text-primary-foreground">Next › Physical examination</Link>

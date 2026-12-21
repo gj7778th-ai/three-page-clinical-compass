@@ -21,3 +21,4 @@
 - Station run-on text renders through Points (toPoints in src/lib/stationPoints.ts, tested) — why: owner wants pointwise checklists without rewriting data.
 
 - CCFP study adaptations use a separate HTTP-loaded bank built deterministically from CCE/OSCE and KFP/StAMPS sources; source IDs/keys and review limits remain explicit — why: low-cost reuse must not replace original banks or imply clinical validation.
+- CBD/PESCI/SOO/SAMP Materials panel and prompts come from src/lib/caseMaterials.ts at display time (case's own sentences grouped under headings; three prompts from the task's marking points, pointing to the missed area only; SAMP gets study hints); scripts/audit-station-materials.ts reports counts and leaks — why: owner 21 Dec 2026, bank files stay byte-identical, zero runtime AI.

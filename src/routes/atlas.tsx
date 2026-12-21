@@ -4,7 +4,7 @@ import { useState, type ReactNode } from "react";
 import { ArrowRight, GraduationCap, LifeBuoy, Search, Stethoscope } from "lucide-react";
 import { SearchSuggestions } from "@/components/SearchSuggestions";
 import { catalogueItems } from "@/lib/chapters";
-import logoAsset from "@/assets/vita-clinical-education-emblem.png.asset.json";
+import logoAsset from "@/assets/vce-logo.png.asset.json";
 import { useIsOwner } from "@/lib/owner";
 
 const PATHWAYS: [string, string, string][] = [
@@ -86,8 +86,8 @@ function Title() {
               {owner && <Link to="/reference-updates" className={openAlt}>Update the app</Link>}
             </div>
           </div>
-          <div className="hidden justify-self-end rounded-2xl bg-card p-5 shadow-xs ring-1 ring-border/70 md:block">
-            <img src={logoAsset.url} alt="Vita Clinical Education" width={176} height={176} className="h-44 w-44 object-contain" draggable={false} />
+          <div className="hidden justify-self-end rounded-2xl bg-card p-2 shadow-xs ring-1 ring-border/70 md:block">
+            <img src={logoAsset.url} alt="Vita Clinical Education" width={72} height={72} className="h-18 w-18 object-contain" draggable={false} />
           </div>
         </section>
 

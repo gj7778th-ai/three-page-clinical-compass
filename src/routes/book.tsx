@@ -10,7 +10,7 @@ import { SearchSuggestions } from "@/components/SearchSuggestions";
 import { matchesSearch } from "@/lib/searchSuggestions";
 import NAV_DATA from "@/data/refs/contents.json";
 import TYPES from "@/data/refs/presentation-types.json";
-import emblem from "@/assets/vita-clinical-education-emblem.png.asset.json";
+import emblem from "@/assets/vce-logo.png.asset.json";
 import { topicIds } from "@/lib/topics";
 import { titleKeyword } from "@/lib/highlight";
 import { PROCEDURE_CATEGORIES } from "@/lib/procedureAtlas";
@@ -168,7 +168,7 @@ function Index() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-8" onClickCapture={(e) => { const sec = (e.target as HTMLElement).closest?.("section[id^='chapter-']"); if (sec && (e.target as HTMLElement).closest("a")) rememberChapter(sec.id); }}>
       <header className="sheet-header mb-6">
-        <img src={emblem.url} alt="Vita Clinical Education" className="h-16 w-16 shrink-0 rounded-lg bg-white object-contain p-1" draggable={false} />
+        <img src={emblem.url} alt="Vita Clinical Education" width={72} height={72} className="h-18 w-18 shrink-0 rounded-lg bg-white object-contain p-0.5" draggable={false} />
         <div>
           <h1 className="sheet-title text-4xl">GP Desktop Reference</h1>
           <p className="font-display text-lg">

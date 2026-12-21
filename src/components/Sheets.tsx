@@ -9,6 +9,7 @@ import { Link, useHydrated } from "@tanstack/react-router";
 import { evidenceFor } from "@/lib/evidence";
 import { GreenDrugs } from "@/components/GreenDrugs";
 import { highlight } from "@/lib/highlight";
+import { DeviceBrand } from "./DeviceBrand";
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 
 /** Screen sheets follow their content without shrinking text or reserving blank page space. */
@@ -236,7 +237,7 @@ export function SheetExam({ p }: { p: Presentation }) {
               <div className="grid grid-cols-2 gap-[1.2mm] sm:grid-cols-3">
                 {signPics.map((s) => <ZoomImage key={s.src} src={s.src} alt={s.sign} caption={s.caption} />)}
               </div>
-              <p className="text-[6.5pt] text-muted-foreground print:hidden">Double-click a picture to enlarge.</p>
+              <p className="text-[6.5pt] text-muted-foreground print:hidden">Click a picture to enlarge.</p>
             </Sec>
           )}
           <Sec n="5" title={STEP5_TITLE} color="green">
@@ -353,7 +354,7 @@ export function SheetThree({ p }: { p: Presentation }) {
         <table className="grid-t text-[0.88em] leading-[1.15]">
           <thead><tr><th>Drug (Class)</th><th>Indication</th><th className="w-[17%]">Dose (Adult)</th><th>Side Effects</th><th>Contraindications</th><th className="w-[17%]">Key Interactions</th><th>Monitoring</th><th>PBS / Schedule</th></tr></thead>
           <tbody>{p.drugs?.map((x, i) => (
-            <tr key={i}><td className="lbl"><span className="text-sec-green">{x.drug}</span><div className="font-normal text-sec-blue">{x.class}</div></td><td><GreenDrugs text={x.indication} /></td><td className="font-semibold text-sec-green">{p.number === 26 ? <Points text={x.dose} /> : x.dose}</td><td>{p.number === 26 ? <Points text={x.sideEffects} /> : x.sideEffects}</td><td>{p.number === 26 ? <Points text={x.contraindications} /> : x.contraindications}</td><td>{p.number === 26 ? <Points text={x.interactions} /> : <GreenDrugs text={x.interactions} />}</td><td>{p.number === 26 ? <Points text={x.monitoring} /> : x.monitoring}</td><td>{x.pbs}</td></tr>
+            <tr key={i}><td className="lbl"><span className="text-sec-green">{x.drug}</span><DeviceBrand drug={x.drug} cls={x.class} dose={x.dose} /><div className="font-normal text-sec-blue">{x.class}</div></td><td><GreenDrugs text={x.indication} /></td><td className="font-semibold text-sec-green">{p.number === 26 ? <Points text={x.dose} /> : x.dose}</td><td>{p.number === 26 ? <Points text={x.sideEffects} /> : x.sideEffects}</td><td>{p.number === 26 ? <Points text={x.contraindications} /> : x.contraindications}</td><td>{p.number === 26 ? <Points text={x.interactions} /> : <GreenDrugs text={x.interactions} />}</td><td>{p.number === 26 ? <Points text={x.monitoring} /> : x.monitoring}</td><td>{x.pbs}</td></tr>
           ))}</tbody>
         </table>
       </Sec>

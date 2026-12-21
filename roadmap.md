@@ -136,3 +136,12 @@ Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only
 - [x] Explicit 25-station register: 19 simulated ECGs and 6 licensed reference CT examples; source banks and Part 4 unchanged.
 - [x] Verified CCE/OSCE/StAMPS material disclosure and review-only CT on desktop/phone; 35 focused tests passed; build clean.
 - [x] Verified shared information tabs across all six players. Reported limits: derived summaries and missing authored narratives; CBD/SOO/SAMP top Materials panel is not populated (task material is separate).
+
+- [x] Owner asked "where is my new logo?" (21 Dec): find the logo upload/commit and where the header and tab icon read it; report or wire it.
+- [x] Owner (21 Dec): logo shown at about 5c coin size (roughly 19 mm, 72px) on the front page, Atlas page and Book.
+- [x] Owner (21 Dec): clicked pictures (Atlas page and elsewhere) open 50% larger by default; fix the resizing controls that do not work.
+- [x] Owner (21 Dec): history-taking and physical-exam pages (seen at /p/1957) back to the previous format with the new top banner; P1 layout only for clinical presentations, not exam, GP aids, non-clinical topics, atlas or clinical guides.
+- [x] Owner (21 Dec, clarified): previous format + new banner for all chapters without clinical presentations (history, examination, GP aids, statistics and similar), not only single sheets.
+- [x] 21 Dec: CBD/PESCI/SOO/SAMP Materials panels and checklist-based cascading prompts; verified device brand names beside generic device medicines.
+- [ ] Device brand names not yet shown in guide articles or mixed-sheet medicine tables; insulin pumps, spacers and Semglee unconfirmed.
+- [ ] History Taking / Physical Examination topic sheets (P1957, P2014 and similar) still carry symptom-style wording ("Doctor, history taking", ABCDE) in their own data; needs owner decision on rewriting as guide pages.

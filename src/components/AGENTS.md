@@ -22,3 +22,5 @@
 - Top banner: every presentation layout opens with PresentationBanner (chapter · P number, title, patient words, visit type) — why: owner 21 Dec 2026, one banner for clinical, mixed and non-clinical sheets.
 
 - Picture Hide/Show updates visibility alone on existing picture_overrides rows; deleting a replacement remains a separate action — why: hiding must retain the uploaded object and caption.
+- Device brand names: src/data/refs/device-brands.json (each entry with its read source) via src/lib/deviceBrands.ts and DeviceBrand.tsx, shown beside the generic in sheet medicine tables at display time; only unambiguous device rows match, sheet JSON untouched — why: owner 20–21 Dec 2026, brands must be verified, never inferred.
+- master-template-exclusions.json also holds guide and skills topics (History Taking, Physical Examination, Choosing Pathology Tests, Telehealth chapter topics) and non-clinical practice/quality sheets; they keep the previous layout under the shared top banner — why: owner 21 Dec 2026, the P1 layout is for clinical presentations only.

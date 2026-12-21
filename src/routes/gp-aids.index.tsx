@@ -40,7 +40,7 @@ function AidsIndex() {
       ))}</ul>
       <section id="asthma-tools" aria-labelledby="asthma-tools-heading" className="mb-6 scroll-mt-20 rounded-lg border bg-card p-4">
         <h2 id="asthma-tools-heading" className="mb-3 font-display text-lg font-bold text-primary">Asthma action plans and inhaler tools</h2>
-        <p className="mb-3 text-sm text-muted-foreground">Reference posters. Double-click an image to enlarge. Use the appropriate individual action plan and check device-specific technique.</p>
+        <p className="mb-3 text-sm text-muted-foreground">Reference posters. Click an image to enlarge. Use the appropriate individual action plan and check device-specific technique.</p>
         <div className="grid gap-4 sm:grid-cols-2">{posters.map((p) => <ZoomImage key={p.sha256} src={p.url} alt={p.title} caption={p.title} />)}</div>
       </section>
       <GoodiesGrid exclude={["/tools/ebm-atlas.html"]} />

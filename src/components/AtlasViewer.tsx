@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { PictureBanner } from "@/components/PictureBanner";
 import { createPortal } from 'react-dom';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { PictureLightbox } from '@/components/PictureLightbox';
 import { formatAtlas } from '@/lib/atlasLayout';
 import { atlasPictureKey } from '@/lib/atlasPictures';
 import { useAllOverrides, useIsOwnerOnly, useSaveOverride } from '@/lib/owner';
@@ -83,23 +83,19 @@ export function AtlasViewer({ html, slug }: { html: string; slug: string }) {
   };
   return <>
     <div ref={root} className="atlas-content" dangerouslySetInnerHTML={markup}
-      onDoubleClick={(e) => enlarge(e.target)}
+      onClick={(e) => enlarge(e.target)}
       onKeyDown={(e) => { if (e.key === 'Enter') enlarge(e.target); }} />
     {targets.map(({ image, node, key }, i) => {
       const deleted = overrides?.find((o) => o.key === key)?.deleted ?? false;
       if (deleted && !owner) return null;
       return createPortal(<div className="no-print flex flex-wrap gap-2 text-sm">
-        <button type="button" className="rounded border px-2 py-1 font-semibold text-primary" onClick={() => setPicture({ src: image.src, caption: image.alt || 'Clinical teaching plate' })}>View full size</button>
+        <button type="button" className="rounded border px-2 py-1 font-semibold text-primary" onClick={() => setPicture({ src: image.src, caption: image.alt || 'Clinical teaching plate' })}>Enlarge</button>
         {owner && <AtlasDelete id={key} deleted={deleted} />}
       </div>, node, `${key}:${i}`);
     })}
-    <Dialog open={!!picture} onOpenChange={(open) => { if (!open) setPicture(null); }}>
-      <DialogContent className="max-h-[90vh] max-w-5xl overflow-y-auto">
-        <DialogHeader><DialogTitle>{picture?.caption}</DialogTitle></DialogHeader>
-        {picture && <PictureBanner title={picture.caption ?? ""} />}{picture && <img src={picture.src} alt={picture.caption} className="max-h-[72vh] w-full object-contain" />}
-        {picture && <a href={picture.src} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline">Open original at full resolution</a>}
-      </DialogContent>
-    </Dialog>
+    <PictureLightbox src={picture?.src ?? ''} caption={picture?.caption ?? ''} open={!!picture} onClose={() => setPicture(null)} top={picture ? <PictureBanner title={picture.caption} /> : null}>
+      {picture && <a href={picture.src} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-primary underline">Open original at full resolution</a>}
+    </PictureLightbox>
   </>;
 }
 

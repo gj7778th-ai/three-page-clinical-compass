@@ -1,5 +1,6 @@
-import { StationCaseTabs, practicePrompts } from './StationCaseTabs';
+import { StationCaseTabs } from './StationCaseTabs';
 import { CascadingPrompts } from './CascadingPrompts';
+import { caseFileMaterials, casePrompts, missedAreas } from '@/lib/caseMaterials';
 import { clearSaved, loadSaved, saveNow } from "@/lib/answerAutosave";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -66,6 +67,7 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
 
       <div className="mt-4"><StationCaseTabs scenario={[c.context, c.patient, c.complaint].filter(Boolean).join('\n')} examiner={examiner} submitted={stage === 'results'}
         candidateInstructions={c.tasks.map((t, i) => `Task ${i + 1}: ${i === c.tasks.length - 1 && t.q.startsWith('The case evolves') ? 'The case evolves — respond to new information' : t.q}`).join('\n')}
+        groups={caseFileMaterials(c, stage === 'intro' ? -1 : stage === 'results' ? c.tasks.length : step)}
         narrative={c.summary} patientScript="No separate patient role-player script is supplied in this case." /></div>
       {stage === "intro" && (
         <section className="sec teal mt-4 p-4">
@@ -93,11 +95,11 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
               {answers.some(Boolean) && <button onClick={() => { if (window.confirm("Clear all your answers for this case and start again?")) { clearSaved(`gp_atlas_cbd_answers_v1_${bank}_${id}`); setAnswers((a) => a.map(() => "")); setStep(0); } }} className="rounded-md border px-3 py-1 text-sm">↺ Clear answers</button>}
               <DictateButton onText={(txt) => setAnswers((a) => a.map((v, i) => (i === step ? `${v ?? ""} ${txt}`.trim() : v)))} />
               <div role="tablist" aria-label={`Task ${step + 1} resources`} className="flex gap-2">
-              <button role="tab" aria-selected={!!showPrompt[step]} onClick={() => { setShowPrompt((s) => ({ ...s, [step]: !s[step] })); setShowMat((s) => ({ ...s, [step]: false })); }} className="rounded-md border px-3 py-1 text-sm">Prompt</button>
+              <button role="tab" aria-selected={!!showPrompt[step]} onClick={() => { setShowPrompt((s) => ({ ...s, [step]: !s[step] })); setShowMat((s) => ({ ...s, [step]: false })); }} className="rounded-md border px-3 py-1 text-sm">Prompt{!examiner && (answers[step] ?? '').trim() && missedAreas(t.points, answers[step] ?? '').length ? <span aria-label="Prompt suggested: part of the checklist is not yet covered" className="ml-1 text-destructive">●</span> : null}</button>
               <button role="tab" aria-selected={!!showMat[step]} onClick={() => { setShowMat((s) => ({ ...s, [step]: !s[step] })); setShowPrompt((s) => ({ ...s, [step]: false })); }} className="rounded-md border px-3 py-1 text-sm">Exam Material</button></div>
             </div>
             {examiner && <div className="mt-3 rounded border-2 border-primary p-2 text-sm"><b className="text-primary">Examiner: tick each point the candidate covers</b>{t.points.map((pt, k) => <label key={k} className="mt-1 flex items-start gap-2"><input type="checkbox" className="mt-1" checked={!!ticks[`${step}-${k}`]} onChange={() => setTicks((x) => ({ ...x, [`${step}-${k}`]: !x[`${step}-${k}`] }))} /><span>{pt}</span></label>)}</div>}
-            {showPrompt[step] && <div role="tabpanel" className="mt-2 rounded bg-secondary p-3 text-sm"><p className="text-xs text-muted-foreground">Three practice prompts; organisational follow-ups are not additional clinical facts.</p><CascadingPrompts key={`${c.id}:${step}`} prompts={practicePrompts(t.prompt)} /></div>}
+            {showPrompt[step] && <div role="tabpanel" className="mt-2 rounded bg-secondary p-3 text-sm"><p className="text-xs text-muted-foreground">Three examiner prompts, opened in order. They point to an area of the checklist without giving the answer.</p><CascadingPrompts key={`${c.id}:${step}`} prompts={casePrompts({ authored: [t.prompt], points: t.points, answer: answers[step] ?? '' })} /></div>}
             {showMat[step] && (t.material.length ? <div className="prose prose-sm mt-2 max-w-none rounded border p-2">{t.material.map((m, i) => <ReactMarkdown key={i}>{m}</ReactMarkdown>)}</div> : <p className="mt-2 rounded border p-2 text-sm text-muted-foreground">No exam materials or further information for this task.</p>)}
           </section>
           <div className="mt-3 flex flex-wrap justify-between gap-2">

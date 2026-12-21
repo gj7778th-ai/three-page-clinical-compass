@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from '@tanstack/react-router';
-import { StationCaseTabs, practicePrompts } from './StationCaseTabs';
+import { StationCaseTabs } from './StationCaseTabs';
+import { casePrompts, groupMaterials, missedAreas, sampHints, sooPoints } from '@/lib/caseMaterials';
 import { CascadingPrompts } from './CascadingPrompts';
 import { DictateButton } from './DictateButton';
 import { loadCcfpBank, scoreShortMenu, type CcfpBank, type CcfpItem } from '@/lib/ccfpPractice';
@@ -51,28 +52,30 @@ function PracticeItem({ item }: { item: CcfpItem }) {
   const [answer, setAnswer] = useState('');
   const [picked, setPicked] = useState<number[]>([]);
   const review = submitted || examiner;
-  const authored = item.prompts ?? [];
-  const prompts = authored.length >= 3 ? authored : [...authored, ...practicePrompts('')].slice(0, 3);
+  const points = sooPoints(item.checklist);
+  const prompts = item.format === 'soo'
+    ? casePrompts({ authored: item.prompts ?? [], points, answer, style: 'patient' })
+    : sampHints(item.task ?? '', item.scenario, item.answerCount);
+  const missed = item.format === 'soo' && answer.trim() ? missedAreas(points, answer) : [];
   return <section aria-label="CCFP practice item" className="space-y-4 rounded-lg border bg-card p-4">
     <h2 className="text-xl font-bold">{review ? item.title : item.id}</h2>
     {item.format === 'soo' && <button role="switch" aria-checked={examiner} onClick={() => setExaminer(value => !value)} className="rounded-md border px-3 py-1.5">{examiner ? 'Examiner mode' : 'Candidate mode'}</button>}
     <StationCaseTabs scenario={item.scenario} examiner={examiner} submitted={submitted}
+      groups={groupMaterials(item.scenario)}
       candidateInstructions={item.instructions || item.task || ''}
       narrative={item.examinerNarrative ?? ''} patientScript={[item.patientOpening ?? '', ...(item.patientScript ?? [])].filter(Boolean).join('\n')} />
     {item.format === 'soo' ? <>
       <p className="whitespace-pre-line text-sm">{item.instructions}</p>
-      <h3 className="font-semibold">Three consultation prompts</h3>
+      <h3 className="font-semibold">Three consultation prompts{missed.length > 0 && !review && <span role="status" className="ml-2 text-sm font-normal text-destructive">● Prompt suggested: part of the checklist is not yet covered</span>}</h3>
       <CascadingPrompts prompts={prompts} />
       <label className="block font-semibold" htmlFor="ccfp-answer">Your consultation approach</label>
       <textarea id="ccfp-answer" value={answer} onChange={e => setAnswer(e.target.value)} rows={7} className="w-full rounded-md border bg-background p-3" />
       <DictateButton onText={text => setAnswer(value => `${value} ${text}`.trim())} />
     </> : <>
       <p className="whitespace-pre-line font-semibold">{item.task}</p>
-      <CascadingPrompts prompts={item.prompts?.length ? item.prompts : [
-        'Review the case and the question before choosing an answer.',
-        'Explain how the information provided supports your selection.',
-        'Check the answer limit and whether your selections address the requested task.',
-      ]} />
+      <h3 className="font-semibold">Three study hints</h3>
+      <p className="text-xs text-muted-foreground">SAMP is a written paper with no examiner prompts. These hints are for practice only and do not change the answer key or score.</p>
+      <CascadingPrompts prompts={prompts} />
       <p className="text-sm">Answer limit: {item.answerCount}. Selecting more scores zero. Partial credit shown is GP Atlas practice feedback, not official CFPC scoring.</p>
       <fieldset disabled={submitted} className="space-y-2"><legend className="sr-only">Short-menu options</legend>{item.options?.map((option, i) => <label key={i} className="flex items-start gap-2 rounded-md border p-2 text-sm"><input type="checkbox" checked={picked.includes(i)} onChange={() => setPicked(previous => previous.includes(i) ? previous.filter(value => value !== i) : [...previous, i])} className="mt-1" /><span>{option}</span></label>)}</fieldset>
     </>}

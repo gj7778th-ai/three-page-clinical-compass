@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { hasEvidence, NO_EVIDENCE_NOTE, type MaterialGroup } from '@/lib/caseMaterials';
 
 /** Organisational practice cues only; they introduce no diagnosis, result or treatment. */
 export function practicePrompts(authored: string): string[] {
@@ -14,8 +15,8 @@ export function patientSummary(scenario: string): string {
 }
 
 /** Candidate views contain only already-available scenario/material, never the role-player script or marking key. */
-export function StationCaseTabs({ scenario, candidateInstructions = '', summary, material = [], examiner = false, submitted = false, narrative = '', patientScript = '' }: {
-  scenario: string; candidateInstructions?: string; summary?: string; material?: string[]; examiner?: boolean; submitted?: boolean; narrative?: string; patientScript?: string;
+export function StationCaseTabs({ scenario, candidateInstructions = '', summary, material = [], groups, examiner = false, submitted = false, narrative = '', patientScript = '' }: {
+  scenario: string; candidateInstructions?: string; summary?: string; material?: string[]; groups?: MaterialGroup[]; examiner?: boolean; submitted?: boolean; narrative?: string; patientScript?: string;
 }) {
   const [active, setActive] = useState('Candidate Instructions');
   useEffect(() => setActive('Candidate Instructions'), [scenario]);
@@ -32,7 +33,13 @@ export function StationCaseTabs({ scenario, candidateInstructions = '', summary,
     <div role="tablist" aria-label="Case information" className="flex flex-wrap gap-2">
       {tabs.map((tab) => <button key={tab} type="button" role="tab" aria-selected={current === tab} onClick={() => setActive(tab)} className={`rounded-md border px-3 py-1.5 text-sm font-semibold ${current === tab ? 'bg-primary text-primary-foreground' : ''}`}>{tab}</button>)}
     </div>
-    <div role="tabpanel" aria-label={current} className="mt-3 whitespace-pre-line text-sm leading-relaxed">{body}</div>
+    {current === 'Materials' && groups?.length
+      ? <div role="tabpanel" aria-label={current} className="mt-3 space-y-3 text-sm leading-relaxed">
+          {groups.map((g) => <div key={g.heading}><h4 className="font-bold">{g.heading}</h4><ul className="list-disc space-y-1 whitespace-pre-line pl-5">{g.lines.map((l, i) => <li key={i}>{l}</li>)}</ul></div>)}
+          {material.length > 0 && <div><h4 className="font-bold">Other material</h4><p className="whitespace-pre-line">{material.join('\n\n')}</p></div>}
+          {!hasEvidence(groups) && !material.length && <p className="text-muted-foreground">{NO_EVIDENCE_NOTE}</p>}
+        </div>
+      : <div role="tabpanel" aria-label={current} className="mt-3 whitespace-pre-line text-sm leading-relaxed">{body}</div>}
     {current === 'Examiner Instructions' && mayReview && <p className="mt-2 text-xs text-muted-foreground">Source-derived examiner material for practice, not an official college marking rubric.</p>}
   </section>;
 }

@@ -2,7 +2,7 @@ import { PictureBanner } from "@/components/PictureBanner";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { PictureLightbox } from "@/components/PictureLightbox";
 import { useIsOwner, useIsOwnerOnly, useOverride, useSaveOverride } from "@/lib/owner";
 import { usePictureSlot, SlotButtons } from "@/components/PictureSpaces";
 import { groupsForGuide, platesForGroups, plateAccent, plateTag, CLINICAL_PLATE_GROUPS, type ClinicalPlate } from "@/lib/clinicalPlateGroups";
@@ -37,7 +37,7 @@ function PlateCard({ plate }: { plate: ClinicalPlate }) {
   const editor = useIsOwner(), owner = useIsOwnerOnly();
   const { data: ov } = useOverride("atlas-picture", `uploaded:${plate.sha256}`);
   const save = useSaveOverride("atlas-picture", `uploaded:${plate.sha256}`);
-  const [editing, setEditing] = useState(false), [title, setTitle] = useState(plate.title), [open, setOpen] = useState(false), [zoom, setZoom] = useState(1);
+  const [editing, setEditing] = useState(false), [title, setTitle] = useState(plate.title), [open, setOpen] = useState(false);
   // Owner replacements are shared on every page that shows this plate.
   const slot = usePictureSlot("/clinical-plates", `plate:${plate.sha256}`);
   const slotHidden = slot.row?.action === "hide";
@@ -50,7 +50,7 @@ function PlateCard({ plate }: { plate: ClinicalPlate }) {
     {/* Bannered files carry the same GP ATLAS bar burned in; a replaced picture gets the web bar. */}
     <div style={{ borderBottom: `3px solid ${plateAccent(plate.group)}` }}>{(!plate.bannered || replaced || caption !== plate.title) && <PictureBanner title={caption} tag={tag} />}</div>
     <figure className="p-3">
-      <button type="button" aria-label={`Enlarge ${caption}`} onClick={() => { setOpen(true); setZoom(1); }} className="block w-full cursor-zoom-in">
+      <button type="button" aria-label={`Enlarge ${caption}`} onClick={() => setOpen(true)} className="block w-full cursor-zoom-in">
         <img src={src} alt={caption} width={plate.width} height={plate.height} loading="lazy" className={`h-64 w-full rounded object-contain ${dark ? "bg-atlas-scan" : "bg-card"}`} />
       </button>
       <figcaption className="mt-2 break-words text-sm font-semibold">{caption}</figcaption>
@@ -64,10 +64,6 @@ function PlateCard({ plate }: { plate: ClinicalPlate }) {
       <p className="text-xs text-muted-foreground">Use the picture tools for upload, drawing and replacement requests. Only the owner can hide or show pictures; the picture and saved edits are retained.</p>
       {save.isError && <p role="alert" className="text-destructive">Could not save the picture change.</p>}
     </div>}
-    <Dialog open={open} onOpenChange={setOpen}><DialogContent data-no-picture-tools className="max-h-[94vh] max-w-[94vw] overflow-hidden p-4 sm:max-w-6xl">
-      {(!plate.bannered || replaced) && <PictureBanner title={caption} tag={tag} />}<DialogHeader><DialogTitle>{caption}</DialogTitle><DialogDescription>Owner-supplied teaching plate. Use zoom controls or pinch on your device to inspect it.</DialogDescription></DialogHeader>
-      <div className="flex gap-2"><button type="button" aria-label="Zoom out" disabled={zoom <= 1} onClick={() => setZoom((z) => Math.max(1, z - 0.5))} className="rounded border px-3 py-1">−</button><button type="button" aria-label="Reset zoom" onClick={() => setZoom(1)} className="rounded border px-3 py-1">{Math.round(zoom * 100)}%</button><button type="button" aria-label="Zoom in" disabled={zoom >= 4} onClick={() => setZoom((z) => Math.min(4, z + 0.5))} className="rounded border px-3 py-1">+</button></div>
-      <div className="max-h-[70vh] overflow-auto"><img src={src} alt={caption} width={plate.width} height={plate.height} style={{ width: `${zoom * 100}%`, maxWidth: "none" }} className="h-auto rounded bg-card" /></div>
-    </DialogContent></Dialog>
+    <PictureLightbox src={src} caption={caption} open={open} onClose={() => setOpen(false)} top={(!plate.bannered || replaced) ? <PictureBanner title={caption} tag={tag} /> : null} />
   </article>;
 }
