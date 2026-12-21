@@ -131,3 +131,8 @@ Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only
 - [x] 21 Dec 2026: P1 layout on all 1,824 clinical presentations (derived at render time, sources unchanged); whole-term matching; arrow alignment; audit in docs/audits/p1-rollout-term-matching-20261221.md.
 - [x] 21 Dec 2026: same new-format top banner on every sheet type (PresentationBanner).
 - [x] 21 Dec 2026: mixed clinical + administrative layout on 119 sheets (MixedSheet); audit in docs/audits/mixed-sheets-banner-20261221.md.
+
+## Exam Studio visual exhibits (21 Dec 2026)
+- [x] Explicit 25-station register: 19 simulated ECGs and 6 licensed reference CT examples; source banks and Part 4 unchanged.
+- [x] Verified CCE/OSCE/StAMPS material disclosure and review-only CT on desktop/phone; 35 focused tests passed; build clean.
+- [x] Verified shared information tabs across all six players. Reported limits: derived summaries and missing authored narratives; CBD/SOO/SAMP top Materials panel is not populated (task material is separate).

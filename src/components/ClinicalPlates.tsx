@@ -40,12 +40,13 @@ function PlateCard({ plate }: { plate: ClinicalPlate }) {
   const [editing, setEditing] = useState(false), [title, setTitle] = useState(plate.title), [open, setOpen] = useState(false), [zoom, setZoom] = useState(1);
   // Owner replacements are shared on every page that shows this plate.
   const slot = usePictureSlot("/clinical-plates", `plate:${plate.sha256}`);
-  const replaced = slot.row?.action === "replace" ? slot.row.url : null;
+  const slotHidden = slot.row?.action === "hide";
+  const replaced = slot.row?.url ?? null;
   const src = replaced ?? plate.url;
   const caption = ov?.body ?? plate.title;
-  if (ov?.deleted && !owner) return null;
+  if ((ov?.deleted || slotHidden) && !owner) return null;
   const tag = plateTag(caption, plate.group), dark = plate.group.startsWith("01");
-  return <article className={`min-w-0 overflow-hidden rounded-xl border bg-background shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${ov?.deleted ? "opacity-50" : ""}`}>
+  return <article className={`min-w-0 overflow-hidden rounded-xl border bg-background shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${ov?.deleted || slotHidden ? "opacity-50" : ""}`}>
     {/* Bannered files carry the same GP ATLAS bar burned in; a replaced picture gets the web bar. */}
     <div style={{ borderBottom: `3px solid ${plateAccent(plate.group)}` }}>{(!plate.bannered || replaced || caption !== plate.title) && <PictureBanner title={caption} tag={tag} />}</div>
     <figure className="p-3">

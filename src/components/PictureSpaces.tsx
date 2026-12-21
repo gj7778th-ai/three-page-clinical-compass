@@ -7,7 +7,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
 import { getPictureOverrides } from "@/lib/guidePictures.functions";
 import { useIsOwnerOnly } from "@/lib/owner";
-import { uploadProblem, visibleSpacePictures } from "@/lib/pictureKeys";
+import { uploadProblem, visibleSpacePictures, canSwapPictures } from "@/lib/pictureKeys";
 
 type Ov = { key: string; action: "hide" | "replace"; caption: string | null; url: string | null };
 
@@ -160,6 +160,7 @@ function SpacePicture({ page, row, owner, onOpen, prev, next }: { page: string; 
   const qc = useQueryClient();
   // Swap this picture's saved file and caption with a neighbour's row.
   const swap = async (other: Ov) => {
+    if (!canSwapPictures(row, other)) return;
     const { data } = await supabase.from("picture_overrides").select("picture_key,object_path,caption").eq("page_path", page).in("picture_key", [row.key, other.key]);
     const a = data?.find((d) => d.picture_key === row.key), b = data?.find((d) => d.picture_key === other.key); if (!a || !b) return;
     await supabase.from("picture_overrides").update({ object_path: b.object_path, caption: b.caption }).eq("page_path", page).eq("picture_key", row.key);
@@ -172,8 +173,8 @@ function SpacePicture({ page, row, owner, onOpen, prev, next }: { page: string; 
     {row.caption && <figcaption className="mt-1 text-sm">{row.caption}</figcaption>}
     {owner && <>
       {(prev || next) && <div className="no-print mt-2 flex gap-2">
-        {prev && <button type="button" className={btn} aria-label="Move picture left" onClick={() => void swap(prev)}>←</button>}
-        {next && <button type="button" className={btn} aria-label="Move picture right" onClick={() => void swap(next)}>→</button>}
+        {prev && <button type="button" className={btn} aria-label="Move picture left" disabled={!canSwapPictures(row, prev)} onClick={() => void swap(prev)}>←</button>}
+        {next && <button type="button" className={btn} aria-label="Move picture right" disabled={!canSwapPictures(row, next)} onClick={() => void swap(next)}>→</button>}
       </div>}
       <SlotButtons slot={slot} hasPicture />
     </>}

@@ -1,5 +1,6 @@
 import { StationCaseTabs, practicePrompts } from './StationCaseTabs';
 import { CascadingPrompts } from './CascadingPrompts';
+import { StationExhibits } from './StationExhibits';
 import { Points } from "@/components/studio/Points";
 import { PictureBanner } from "@/components/PictureBanner";
 import { useEffect, useState } from "react";
@@ -33,13 +34,14 @@ type CommonStationProps = {
   onNext: () => void;
   onOpenPairedCase?: (pairedCaseId: string) => void;
   profileId?: string | undefined;
+  exhibitId?: string;
 };
 
 type StationProps =
   | ({ format: "cce"; item: CceStation } & CommonStationProps)
   | ({ format: "osce"; item: OsceStation } & CommonStationProps);
 
-export function StationPlayer({ format, item: sourceItem, itemNumber, totalCount, onRecord, onPrev, onNext, onOpenPairedCase, profileId }: StationProps) {
+export function StationPlayer({ format, item: sourceItem, itemNumber, totalCount, onRecord, onPrev, onNext, onOpenPairedCase, profileId, exhibitId }: StationProps) {
   const [draft, setDraft] = useState<WorkingPadDraft>({ ...EMPTY_PAD_DRAFT });
   const [revealedPrompts, setRevealedPrompts] = useState(0);
   const [submitted, setSubmitted] = useState(false);
@@ -254,6 +256,7 @@ export function StationPlayer({ format, item: sourceItem, itemNumber, totalCount
           <figcaption className="mt-2 text-xs text-muted-foreground">{item.illustration.caption}</figcaption>
         </figure>
       )}
+      {submitted && <StationExhibits stationId={exhibitId ?? item.id} reviewed />}
 
       <StationCaseTabs scenario={briefText} examiner={examiner} submitted={submitted}
         candidateInstructions={steps.map((s, i) => `Task ${i + 1}: ${s.task || s.label}`).join('\n')}
@@ -308,6 +311,7 @@ export function StationPlayer({ format, item: sourceItem, itemNumber, totalCount
                   )}
                   {tab === "material" && (
                     <div role="tabpanel" className="space-y-2 rounded-md border border-border bg-secondary p-3">
+                      {idx === 0 && <StationExhibits stationId={exhibitId ?? item.id} />}
                       {mats.length ? <>
                         {mats.map((m, mi) => <div key={mi}><h4 className="text-sm font-semibold text-foreground">{m.label}</h4><pre className="whitespace-pre-wrap rounded-md bg-background p-3 font-sans text-sm text-foreground">{m.text}</pre></div>)}
                       </> : <p className="text-sm text-muted-foreground">No exam material for this task — ask the examiner or patient if you need more information.</p>}

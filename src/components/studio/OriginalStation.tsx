@@ -1,4 +1,5 @@
 import { StationPlayer } from "./StationPlayer";
+import { stationExhibitId } from './StationExhibits';
 import { saveAttempt } from "@/lib/exam-engine";
 import { buildStationRubric } from "@/lib/stationScoring";
 import { asList, text, type Format, type Item } from "@/lib/examStudio";
@@ -21,7 +22,7 @@ export function OriginalStation({ it, fmt, number, total, profileId, onPrev, onN
     illustration: null, atlasLink: null,
   };
   const onRecord = (record: AttemptRecord) => { saveAttempt(record); recordAttempt(it, fmt, record.criticalError ? 0 : record.earned / Math.max(1, record.possible), record.domains); };
-  const common = { itemNumber: number, totalCount: total, onPrev, onNext, onRecord, profileId };
+  const common = { itemNumber: number, totalCount: total, onPrev, onNext, onRecord, profileId, exhibitId: stationExhibitId(it) };
   if (fmt === 'stamps') {
     const viva = stampsAsViva(base);
     // ACRRM StAMPS: ten-minute viva with three questions (examProfiles.ts). Questions are shown as authored; they are never joined together.

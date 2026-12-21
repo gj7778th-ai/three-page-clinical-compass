@@ -24,3 +24,7 @@ export function uploadProblem(type: string, size: number): string | null {
 export function visibleSpacePictures<T extends { action: 'hide' | 'replace'; url: string | null }>(rows: T[], owner: boolean): T[] {
   return rows.filter(row => !!row.url && (row.action === 'replace' || owner));
 }
+/** Moving across a hidden neighbour would put its file into a visible slot. */
+export function canSwapPictures(a: { action: 'hide' | 'replace' }, b: { action: 'hide' | 'replace' }): boolean {
+  return a.action === b.action;
+}

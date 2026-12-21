@@ -1,5 +1,6 @@
 import { StationCaseTabs, practicePrompts } from '@/components/studio/StationCaseTabs';
 import { CascadingPrompts } from '@/components/studio/CascadingPrompts';
+import { StationExhibits, stationExhibitId } from '@/components/studio/StationExhibits';
 import { KfpQuestions } from "@/components/KfpQuestions";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
@@ -124,6 +125,7 @@ function Mock() {
               <option value="">Choose…</option>{opts.map((o, i) => <option key={i} value={i}>{String.fromCharCode(65 + i)}. {o}</option>)}</select></li>))}</ol>
         </>)}
         {caseFmt && (<>
+          <details className="mt-3"><summary className="cursor-pointer font-semibold">Visual exam material</summary><StationExhibits stationId={stationExhibitId(it)} /></details>
           {["candidate_task", "candidate_tasks", "candidate_instructions", "tasks"].filter((k) => it[k]).map((k) => <p key={k} className="mt-1 text-sm"><b className="capitalize">{k.replace(/_/g, " ")}:</b> {asList(it[k]).join(" · ") || text(it[k])}</p>)}
           <details className="mt-3"><summary className="font-semibold">Three practice prompts</summary><CascadingPrompts key={it.sid} prompts={practicePrompts('')} /></details>
           <p className="mt-3 text-sm">Answer aloud or in writing, then rate yourself against the marking guide after you submit the paper.</p>
@@ -168,6 +170,7 @@ function Results({ paper, items, scoreOf, answers, seconds, savedAt, onAgain }: 
             {it._fmt === "emq" && <ul className="mt-1 list-disc pl-5">{((it["vignettes"] as { stem: string; answer_index: number; brief_explanation?: string }[]) ?? []).map((v, i) => <li key={i}>{a?.emq?.[i] === v.answer_index ? "✓" : "✗"} {opts[v.answer_index]}{` — ${v.brief_explanation || "No explanation available for this item yet."}`}{(v as { nearest_miss?: string }).nearest_miss ? ` Nearest miss: ${(v as { nearest_miss?: string }).nearest_miss}` : ""}</li>)}</ul>}
             {!isCase(it) && <details className="mt-1"><summary className="cursor-pointer underline">Explanation</summary><p className="whitespace-pre-line">{(text(it["explanation"]) + " " + text(it["answer_explanation_brief"])).trim() || "No explanation available for this item yet."}</p>{asList(it["option_by_option_v4"]).length > 0 && <ul className="mt-1 list-disc pl-5">{asList(it["option_by_option_v4"]).map((x, i) => <li key={i}>{x}</li>)}</ul>}</details>}
             {isCase(it) && (<>
+              <StationExhibits stationId={stationExhibitId(it)} reviewed />
               <StationCaseTabs scenario={text(it['scenario'] ?? it['brief'])} submitted
                 narrative={text(it['model_answer'] ?? it['modelAnswer'] ?? it['model_answer_brief'] ?? it['examiner_essentials'] ?? it['examinerEssentials'])}
                 patientScript={text(it['actor_prompts'] ?? it['patient_prompts'] ?? it['actorPrompts'] ?? it['patientPrompts'])} />

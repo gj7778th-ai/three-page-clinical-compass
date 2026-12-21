@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { SlotButtons, usePictureSlot } from '@/components/PictureSpaces';
-import { visibleSpacePictures } from '@/lib/pictureKeys';
+import { visibleSpacePictures, canSwapPictures } from '@/lib/pictureKeys';
 import { ClinicalPlates } from '@/components/ClinicalPlates';
 const state = vi.hoisted(() => ({ owner: true, hidden: false, stored: { action: 'replace', object_path: 'teaching/retained-picture.png', caption: 'Retained caption' }, update: vi.fn() }));
 vi.mock('@tanstack/react-start', () => ({ useServerFn: (fn: unknown) => fn }));
@@ -22,6 +22,23 @@ function Harness() { const slot = usePictureSlot('/guide/example', 'picture'); r
 afterEach(cleanup);
 beforeEach(() => { state.owner = true; state.hidden = false; state.stored = { action: 'replace', object_path: 'teaching/retained-picture.png', caption: 'Retained caption' }; state.update.mockClear(); vi.spyOn(window, 'confirm').mockReturnValue(true); });
 describe('reversible picture visibility', () => {
+  it('does not move a hidden file into a visible slot', () => {
+    expect(canSwapPictures({ action: 'hide' }, { action: 'replace' })).toBe(false);
+    expect(canSwapPictures({ action: 'replace' }, { action: 'hide' })).toBe(false);
+    expect(canSwapPictures({ action: 'replace' }, { action: 'replace' })).toBe(true);
+  });
+  it('honours replacement-slot Hide for readers and retains its image for the owner', () => {
+    const client = new QueryClient();
+    client.setQueryData(['uploaded-clinical-plates'], [{ sha256: 'retained', title: 'Retained plate', group: '10_Functional_Medicine_and_Nutrition', width: 200, height: 200, url: '/original.png' }]);
+    client.setQueryData(['picture-overrides', '/clinical-plates'], [{ key: 'plate:retained', action: 'hide', caption: 'Saved caption', url: '/replacement.png' }]);
+    state.owner = false;
+    const { rerender } = render(<QueryClientProvider client={client}><ClinicalPlates guide="functional-integrative-medicine" /></QueryClientProvider>);
+    expect(screen.queryByRole('img', { name: 'Retained plate' })).toBeNull();
+    state.owner = true;
+    rerender(<QueryClientProvider client={client}><ClinicalPlates guide="functional-integrative-medicine" /></QueryClientProvider>);
+    expect(screen.getByRole('img', { name: 'Retained plate' })).toHaveAttribute('src', '/replacement.png');
+    expect(screen.getByRole('button', { name: 'Show' })).toBeVisible();
+  });
   it('hides and shows an uploaded picture without discarding its file or caption', async () => {
     const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
     render(<QueryClientProvider client={client}><Harness /></QueryClientProvider>);
