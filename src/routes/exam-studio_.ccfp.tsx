@@ -1,8 +1,9 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, redirect } from '@tanstack/react-router';
 import { ExamLock } from '@/components/ExamLock';
 import { CcfpPractice } from '@/components/studio/CcfpPractice';
 
 export const Route = createFileRoute('/exam-studio_/ccfp')({
+  beforeLoad: () => { throw redirect({ to: '/exam-studio', search: { exam: 'ccfp', fmt: 'cce' } }); },
   head: () => ({ meta: [
     { title: 'CCFP Practice Adaptations | GP Atlas Exam Studio' },
     { name: 'description', content: 'Source-supported SOO-style consultations and SAMP-style short-menu practice in GP Atlas.' },

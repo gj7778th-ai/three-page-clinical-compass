@@ -33,5 +33,9 @@ export function asthmaToolPosters(removed: Set<string>): AutoPicture[] {
 }
 export function autoPicturesFor(id: string | number | undefined, removed: Set<string>, section: AutoPicture["section"]): SheetPicture[] {
   const have = new Set(picturesFor(id).map((x) => x.src));
-  return (PLATE_LINKS[String(Number(id))] ?? []).filter((a) => a.section === section && !(Number(id) === 62 && ASTHMA_TOOL_IDS.has(a.sha256)) && !have.has(a.url) && !removed.has(plateLinkKey(id ?? 0, a.sha256))).map((a) => ({ src: a.url, sign: a.title, caption: a.title }));
+  return (PLATE_LINKS[String(Number(id))] ?? []).filter((a) => a.section === section && !isFunctionalMedicinePicture(a.title) && !(Number(id) === 62 && ASTHMA_TOOL_IDS.has(a.sha256)) && !have.has(a.url) && !removed.has(plateLinkKey(id ?? 0, a.sha256))).map((a) => ({ src: a.url, sign: a.title, caption: a.title }));
+}
+/** Conceptual functional-medicine diagrams belong in their chapter, not as exam findings. */
+export function isFunctionalMedicinePicture(title: string): boolean {
+  return /\bfunctional medicine\b|\bgut[–— -]brain\b|\bmycotoxins?\b|\b(?:health|balance|relationships) (?:branch|root)\b|\bsleep disruption to health risks\b|\bstress management - from stress to disease\b|\bnutrition to disease\b/i.test(title);
 }

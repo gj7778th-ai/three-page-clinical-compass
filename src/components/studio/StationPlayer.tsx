@@ -1,4 +1,5 @@
 import { StationCaseTabs, practicePrompts } from './StationCaseTabs';
+import { CascadingPrompts } from './CascadingPrompts';
 import { Points } from "@/components/studio/Points";
 import { PictureBanner } from "@/components/PictureBanner";
 import { useEffect, useState } from "react";
@@ -255,6 +256,7 @@ export function StationPlayer({ format, item: sourceItem, itemNumber, totalCount
       )}
 
       <StationCaseTabs scenario={briefText} examiner={examiner} submitted={submitted}
+        candidateInstructions={steps.map((s, i) => `Task ${i + 1}: ${s.task || s.label}`).join('\n')}
         material={caseMaterial(briefText).map((m) => `${m.label}: ${m.text}`)}
         narrative={item.modelAnswer || item.caseSummary || ''}
         patientScript={prompts.join('\n')} />
@@ -299,7 +301,7 @@ export function StationPlayer({ format, item: sourceItem, itemNumber, totalCount
                     <div role="tabpanel" className="space-y-2 rounded-md border-l-4 border-primary bg-secondary p-3">
                       {st.prompt ? <>
                         <p className="text-xs text-muted-foreground">Three practice prompts — first from the task where supplied; remaining cues organise discussion.</p>
-                        <ol className="list-decimal space-y-1 pl-5 text-sm">{practicePrompts(st.prompt).map((prompt, i) => <li key={i}>{prompt}</li>)}</ol>
+                        <CascadingPrompts key={`${item.id}:${st.key}`} prompts={practicePrompts(st.prompt)} />
                         <textarea rows={4} value={taskDraft[`${st.key}-prompt`] ?? ""} onChange={(e) => updateTask(`${st.key}-prompt`, e.target.value)} placeholder="Your follow-up answer or further questions…" aria-label={`Task ${idx + 1} follow-up`} className="w-full min-h-28 rounded-md border border-input bg-background p-3 text-base text-foreground focus:outline-hidden focus:ring-2 focus:ring-ring" />
                       </> : <p className="text-sm text-muted-foreground">No examiner prompt for this task.</p>}
                     </div>

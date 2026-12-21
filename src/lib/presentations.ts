@@ -92,10 +92,15 @@ export interface Presentation {
 const paths: Record<string, string> = manifest.presentations;
 export const builtNumbers = new Set(Object.keys(paths).map(Number));
 export const sortedBuilt = [...builtNumbers].sort((a, b) => a - b);
+/** Route identity is canonical, including when an owner body has stale metadata. */
+export function withPresentationNumber(p: Presentation, n: number): Presentation {
+  return { ...p, number: n, ...(!p.objectives && p.subtitle ? { objectives: [p.subtitle] } : {}) };
+}
 export async function loadPresentation(n: number): Promise<Presentation | undefined> {
   if (!Number.isSafeInteger(n) || n < 1) return undefined;
   const path = paths[String(n)];
   if (!path) return undefined;
   const p = await fetchSheetAsset<Presentation>(path);
-  return { ...p, presentationCategory: classifyPresentation(p) };
+  const numbered = withPresentationNumber(p, n);
+  return { ...numbered, presentationCategory: classifyPresentation(numbered) };
 }

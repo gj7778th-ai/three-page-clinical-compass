@@ -20,3 +20,7 @@ export function uploadProblem(type: string, size: number): string | null {
   if (size > MAX_UPLOAD_BYTES) return "That picture is larger than 10 MB.";
   return null;
 }
+/** Hidden section pictures remain available to the owner for restoration, never to readers. */
+export function visibleSpacePictures<T extends { action: 'hide' | 'replace'; url: string | null }>(rows: T[], owner: boolean): T[] {
+  return rows.filter(row => !!row.url && (row.action === 'replace' || owner));
+}

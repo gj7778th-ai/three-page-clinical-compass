@@ -8,7 +8,7 @@ export const CLINICAL_PLATE_GROUPS = [
   { key: "07_Pathology_and_Laboratory_Medicine", title: "Pathology and laboratory medicine", guides: ["pathology-test-selection"], home: "atlas" },
   { key: "08_Clinical_Examination_and_Signs", title: "Clinical examination and signs", guides: [], home: "exam" },
   { key: "09_Mental_Health_and_Telehealth", title: "Mental health and telehealth", guides: ["teleconsultation"], home: "atlas" },
-  { key: "10_Functional_Medicine_and_Nutrition", title: "Functional medicine and nutrition", guides: ["lifestyle-diet-exercise"], home: "atlas" },
+  { key: "10_Functional_Medicine_and_Nutrition", title: "Functional medicine and nutrition", guides: ["functional-integrative-medicine"], home: "functional" },
   { key: "11_Cardiovascular_and_Respiratory", title: "Cardiovascular and respiratory", guides: ["emergency-ecg"], home: "exam" },
   { key: "12_Paediatrics_Obstetrics_and_Womens_Health", title: "Paediatrics, obstetrics and women’s health", guides: [], home: "atlas" },
   { key: "13_Anatomy_and_Other_Clinical_Guides", title: "Anatomy and other clinical guides", guides: [], home: "atlas" },

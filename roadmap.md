@@ -1,4 +1,14 @@
 # Open tasks (newest first)
+
+## Approved scope — 21 Dec 07:36 UTC
+- [ ] Fix presentation identifiers, mixed routing and collapsible Red/Green; move Amber to safety-netting.
+- [ ] Owner 07:53 UTC: audit all presentations for incomplete content and incorrect identifiers; repair source-supported structural defects and list clinical gaps.
+- [ ] Owner 07:54 UTC: verify chapter/article Hide controls and expose reversible picture Hide/Show without removing editing tools.
+- [ ] Verify committed diet/exercise chapter on desktop and phone without abridging it.
+- [ ] Move functional-medicine pictures to their own chapter, retaining tools and assets.
+- [ ] Exam resource tabs, cascading prompts, main CCFP bank integration and disabled future evaluator contract.
+- [ ] Owner 07:47 UTC: add more source-based CCFP practice cases after the exam integration checks; no paid AI.
+- [ ] Focused checks, audit and history commit; stop after exams, no publishing.
 - [x] Owner 18 Dec: add 2–3 prompts plus patient/examiner scenarios and health summaries to applicable CCE, OSCE, StAMPS, SOO and CBD; keep unavailable authored material explicit.
 - [x] PRIORITY (18 Dec): 203 original EMQs use complete counterparts; station/CBD and mock case tabs + three practice cues verified; original sources and saved answers preserved.
 - [x] Owner 18 Dec clarification: StAMPS questions are also a source for SAMP-style written practice; retain original StAMPS stations.

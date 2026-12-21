@@ -43,7 +43,7 @@ function PlateCard({ plate }: { plate: ClinicalPlate }) {
   const replaced = slot.row?.action === "replace" ? slot.row.url : null;
   const src = replaced ?? plate.url;
   const caption = ov?.body ?? plate.title;
-  if (ov?.deleted && !owner && !replaced) return null;
+  if (ov?.deleted && !owner) return null;
   const tag = plateTag(caption, plate.group), dark = plate.group.startsWith("01");
   return <article className={`min-w-0 overflow-hidden rounded-xl border bg-background shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${ov?.deleted ? "opacity-50" : ""}`}>
     {/* Bannered files carry the same GP ATLAS bar burned in; a replaced picture gets the web bar. */}
@@ -56,11 +56,11 @@ function PlateCard({ plate }: { plate: ClinicalPlate }) {
     </figure>
     {editor && <div data-no-picture-tools className="space-y-2 px-3 pb-3 text-sm">
       <div className="flex flex-wrap gap-2"><button type="button" onClick={() => { setTitle(caption); setEditing(!editing); }} className="rounded border px-2 py-1">Edit caption</button>
-        {owner && <button type="button" disabled={save.isPending} onClick={() => save.mutate({ deleted: !ov?.deleted })} className="rounded border px-2 py-1 text-destructive">{ov?.deleted ? "Restore" : "Delete"}</button>}
+        {owner && <button type="button" disabled={save.isPending} onClick={() => save.mutate({ deleted: !ov?.deleted })} className="rounded border px-2 py-1 text-destructive">{ov?.deleted ? "Show" : "Hide"}</button>}
       </div>
       {editing && <><label className="block">Picture caption<input value={title} onChange={(e) => setTitle(e.target.value)} className="mt-1 w-full rounded border bg-background p-2" /></label><button type="button" disabled={!title.trim() || save.isPending} onClick={() => save.mutate({ body: title.trim() }, { onSuccess: () => setEditing(false) })} className="rounded bg-primary px-3 py-1 text-primary-foreground">Save</button></>}
       {owner && <><SlotButtons slot={slot} hasPicture noCaption />{ov?.deleted && replaced && <button type="button" onClick={() => save.mutate({ deleted: false })} className="rounded border px-2 py-1">Show replacement to readers</button>}</>}
-      <p className="text-xs text-muted-foreground">Use the picture tools for upload, drawing and replacement requests. Only the owner can delete or restore.</p>
+      <p className="text-xs text-muted-foreground">Use the picture tools for upload, drawing and replacement requests. Only the owner can hide or show pictures; the picture and saved edits are retained.</p>
       {save.isError && <p role="alert" className="text-destructive">Could not save the picture change.</p>}
     </div>}
     <Dialog open={open} onOpenChange={setOpen}><DialogContent data-no-picture-tools className="max-h-[94vh] max-w-[94vw] overflow-hidden p-4 sm:max-w-6xl">

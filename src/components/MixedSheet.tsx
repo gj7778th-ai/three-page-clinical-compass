@@ -16,6 +16,8 @@ import { DiagnosticAccuracy } from "./DiagnosticAccuracy";
 import { Step11Matrix, buildRows } from "./Step11Matrix";
 import { TemplateDetails } from "./TemplateDetails";
 import { ConsultDomains } from "./ConsultDomains";
+import { ActionDisclosure } from "./ActionDisclosure";
+import { assessmentPathway } from "@/lib/assessmentPathway";
 
 /**
  * Mixed clinical + administrative layout (owner, 21 Dec 2026): the request and its rules, the targeted clinical assessment, then the decision and the document.
@@ -85,10 +87,10 @@ export function MixedSheet({ p }: { p: Presentation }) {
   const examRows = asList(p.examination);
   const mse = sg ? examRows.filter((x) => typeof x !== "string" && MENTAL_STATE.test(text(x["area"]))) : [];
   const physical = examRows.filter((x) => !mse.includes(x));
-  const line = (s: string | Row) => (typeof s === "string" ? s : Object.values(s).map(text).filter(Boolean).join(" – "));
   /** A sheet without a written pathway gets one assembled, in order, from its own agreed actions and follow-up. */
-  const pathway = any(p.pathway) ? asList(p.pathway).map(line) : [...asList(t["actions"]), ...asList(p.followUp)].map(line);
-  const assembled = !any(p.pathway) && pathway.length > 0;
+  const pathwayInfo = assessmentPathway(p);
+  const pathway = pathwayInfo.steps;
+  const assembled = pathwayInfo.origin !== 'authored' && pathway.length > 0;
   const call000 = substantive(p.triage?.call000);
   const rest = Object.fromEntries(Object.entries(t).filter(([k]) => !["context", "duties", "issues", "actions", "historyQuestions", "ddxRows", ...(card ? ["safetyNet"] : [])].includes(k)));
 
@@ -96,9 +98,8 @@ export function MixedSheet({ p }: { p: Presentation }) {
 
         {card ? <ul className="cp-urgency">{([
           ["emergency", "RED — Emergency / call 000", card.red ?? [], CLINICAL_ICONS.emergency],
-          ["unwell", "AMBER — Same-day assessment / review", card.amber ?? [], CLINICAL_ICONS.unwell],
           ["well", "GREEN — Stable / planned care", card.green ?? [], CLINICAL_ICONS.well],
-        ] as const).filter(([, , items]) => items.length).map(([tone, title, items, I]) => <li data-urgency={tone} key={tone}><I aria-hidden="true" /><div><b>{title}</b><Items v={[...items]} /></div></li>)}</ul> : null}
+        ] as const).filter(([, , items]) => items.length).map(([tone, title, items]) => <li data-urgency={tone} key={tone}><ActionDisclosure tone={tone} title={title} items={items} /></li>)}</ul> : null}
         {call000.length ? <><Sub icon="redFlag">000 and transfer if any</Sub><Items v={call000} /></> : null}
         {emergency.length ? <details className="cp-source-detail cp-abcde-detail"><summary>Emergency assessment — full detail</summary><ol className="cp-abcde">{emergency.map((x, i) => <li key={i}><b>{x.letter} · {x.label}:</b> {x.detail}</li>)}</ol></details> : null}
       </Sec> : null;
@@ -183,7 +184,7 @@ export function MixedSheet({ p }: { p: Presentation }) {
 
       <Part>{sg ? "Part 3 — Decision, documentation and referral" : "Part 3 — Decision and document"}</Part>
       {pathway.length || any(t["switchToClinical"]) ? <Sec n="10" title="Decision pathway" color="blue">
-        {assembled ? <p className="cp-prompt" data-nohl="">Assembled in order from this sheet's agreed actions and follow-up.</p> : null}
+        {assembled ? <p className="cp-prompt" data-nohl="">{pathwayInfo.origin === 'assessment' ? "Assessment branches from this sheet’s existing questions and answer cues; not a validated decision rule." : "Assembled in order from this sheet's agreed actions and follow-up."}</p> : null}
         {pathway.length ? <ol className="cp-pathway">{pathway.map((s, i) => <li key={i}><span>{i + 1}</span><div>{s}</div></li>)}</ol> : null}
         {any(t["switchToClinical"]) ? <><Sub icon="redFlag">Switch to a full clinical assessment when</Sub><Items v={t["switchToClinical"]} /></> : null}
       </Sec> : null}
@@ -207,8 +208,9 @@ export function MixedSheet({ p }: { p: Presentation }) {
         {any(p.chronicPrevention) ? <><Sub icon="riskFactors">Prevention and risk reduction</Sub><Items v={p.chronicPrevention} /></> : null}
         {any(p.followUp) ? <><Sub icon="monitoring">Follow-up and review</Sub><Items v={p.followUp} /></> : null}
       </Sec> : null}
-      {any(p.referral, p.safetyNet, p.takeHome, p.completionChecklist) ? <Sec n="15" title="Referral, safety-netting and key points" color="red">
+      {any(p.referral, p.safetyNet, p.takeHome, p.completionChecklist, card?.amber) ? <Sec n="15" title="Referral, safety-netting and key points" color="red">
         <Items v={p.referral} cols={[["specialist", "Refer to"], ["when", "When"]]} />
+        <ActionDisclosure tone="unwell" title="AMBER — Safety-netting and review advice" items={card?.amber ?? []} />
         {any(p.safetyNet) ? <><Sub icon="redFlag">Safety-netting</Sub><Items v={p.safetyNet} /></> : null}
         {any(p.takeHome) ? <><Sub icon="clarification">Key points</Sub><Items v={p.takeHome} /></> : null}
         {any(p.completionChecklist) ? <><Sub icon="clarification">Completion checklist</Sub><Items v={p.completionChecklist} /></> : null}

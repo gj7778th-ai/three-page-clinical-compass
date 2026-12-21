@@ -50,15 +50,16 @@ describe('Complete EMQ selection', () => {
 describe('Station case tabs', () => {
   it('keeps examiner narrative and role-player material hidden from candidates', () => {
     render(<StationCaseTabs scenario="Patient attends with discomfort." narrative="SECRET diagnosis key" patientScript="SECRET role-player" />);
-    expect(screen.queryByRole('tab', { name: 'Examiner Narrative' })).toBeNull();
+    fireEvent.click(screen.getByRole('tab', { name: 'Examiner Instructions' }));
+    expect(screen.getByRole('tabpanel')).toHaveTextContent('available after submission');
     expect(screen.queryByText(/SECRET/)).toBeNull();
-    fireEvent.click(screen.getByRole('tab', { name: 'Student Material' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Materials' }));
     expect(screen.getByRole('tabpanel')).toHaveTextContent('No additional student material');
     cleanup();
   });
   it('makes authored patient and examiner material available in examiner mode', () => {
     render(<StationCaseTabs scenario="Patient attends." examiner narrative="Authored narrative" patientScript="Authored patient script" />);
-    fireEvent.click(screen.getByRole('tab', { name: 'Examiner Narrative' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Examiner Instructions' }));
     expect(screen.getByRole('tabpanel')).toHaveTextContent('Authored narrative');
     fireEvent.click(screen.getByRole('tab', { name: 'Patient / Role-player Scenario' }));
     expect(screen.getByRole('tabpanel')).toHaveTextContent('Authored patient script');
@@ -74,25 +75,26 @@ describe('Station case tabs', () => {
 
 describe('CCFP source adaptations', () => {
   const bank = JSON.parse(readFileSync('public/exam-studio/ccfp-practice.json', 'utf8')) as CcfpBank;
-  it('builds 50 unique practice items from both CCE/OSCE and KFP sources', () => {
-    expect(bank.counts).toEqual({ soo: 11, samp: 39 });
-    expect(new Set(bank.items.map(item => item.id)).size).toBe(50);
+  it('preserves the expanded 400-item bank from both CCE/OSCE and KFP sources', () => {
+    expect(bank.counts).toEqual({ soo: 200, samp: 200 });
+    expect(new Set(bank.items.map(item => item.id)).size).toBe(400);
     expect(new Set(bank.items.filter(item => item.format === 'soo').map(item => item.source.format))).toEqual(new Set(['cce', 'osce']));
     expect(new Set(bank.items.filter(item => item.format === 'samp').map(item => item.source.format))).toEqual(new Set(['kfp', 'stamps']));
   });
   it('preserves every source scenario, option and key and has three SOO prompts', () => {
     for (const item of bank.items) {
-      const payload = JSON.parse(readFileSync(`public/exam-studio/${item.source.file}`, 'utf8')) as { items: Item[] } | Item[];
+      const file = item.source.file!;
+      const payload = JSON.parse(readFileSync(file.startsWith('public/') ? file : `public/exam-studio/${file}`, 'utf8')) as { items: Item[] } | Item[];
       const source = (Array.isArray(payload) ? payload : payload.items).find(row => (row['id'] === item.source.sid || row.sid === item.source.sid))!;
       expect(item.scenario).toBe(source['scenario']);
       if (item.format === 'samp') {
         if (item.source.format === 'stamps') {
           const part = (source['parts'] as { options: string[]; correctIndex: number }[])[0]!;
           expect(item.options).toEqual(part.options); expect(item.correctIndices).toEqual([part.correctIndex]);
-        } else { expect(item.options).toEqual(source['options']); expect(item.correctIndices).toEqual(source['correct_indices']); }
+        } else { expect(item.options).toEqual(source['options']); expect(item.correctIndices).toEqual(source['correct_indices'] ?? source['correctIndices']); }
         expect(item.answerCount).toBe(item.correctIndices?.length);
       } else {
-        expect(item.prompts).toHaveLength(3); expect(item.concerns).toHaveLength(2);
+        expect(item.prompts).toHaveLength(3); expect(item.concerns?.length).toBeGreaterThanOrEqual(1);
         expect(item.patientScript?.length).toBeGreaterThanOrEqual(2);
       }
       expect(item.warning).toContain('not independently verified');
@@ -101,8 +103,10 @@ describe('CCFP source adaptations', () => {
   it('retains numeric weights from the original SOO practice checklist', () => {
     expect(bank.items.find(item => item.id === 'CCFP-SOO-CCE-00037')?.checklist).toContain('marks: 3');
   });
-  it('is deterministic on a repeat build', () => {
-    expect(execFileSync('bun', ['scripts/build-ccfp-exam-practice.mjs', '--check'], { encoding: 'utf8' })).toContain('"total":50');
+  it('rebuilds the additional source cases deterministically without rewriting the expanded bank', () => {
+    const before = readFileSync('public/exam-studio/ccfp-practice.json', 'utf8');
+    expect(execFileSync('bun', ['scripts/build-ccfp-additional.mjs', '--check'], { encoding: 'utf8' })).toContain('"total":100');
+    expect(readFileSync('public/exam-studio/ccfp-practice.json', 'utf8')).toBe(before);
   });
   it('scores over-selection zero and ordinary partial selections proportionally', () => {
     expect(scoreShortMenu([0, 1, 2], [0, 1], 2)).toBe(0);

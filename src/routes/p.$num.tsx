@@ -11,7 +11,7 @@ import { useEffect, useRef } from "react";
 import { PresentationNavigator } from "@/components/PresentationNavigator";
 import { createFileRoute, Link, notFound, redirect, type ErrorComponentProps } from "@tanstack/react-router";
 import { SheetLoadError } from "@/components/SheetLoadError";
-import { loadPresentation, builtNumbers } from "@/lib/presentations";
+import { loadPresentation, builtNumbers, withPresentationNumber } from "@/lib/presentations";
 import { presentationChapters, MERGED_INTO } from "@/lib/chapters";
 
 const seqOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.n, i.seq] as const)));
@@ -67,7 +67,7 @@ function Page() {
   const sheetScope = useRef<HTMLDivElement>(null);
   const owner = useIsOwner();
   const { data: ov } = useOverride("presentation", String(base.number));
-  const p = applyJsonOverride(base, ov);
+  const p = withPresentationNumber(applyJsonOverride(base, ov), base.number);
   const withdrawn = !!ov?.deleted && !owner;
   const drafted = !!(p as { review?: string }).review;
   useEffect(() => {

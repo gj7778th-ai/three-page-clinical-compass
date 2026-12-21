@@ -20,4 +20,11 @@ describe("uploaded clinical plate allocation", () => {
     const cannabis = plate("Endocannabinoid system", "10_Functional_Medicine_and_Nutrition");
     expect(platesForGroups([cannabis, plate("Root sleep", "10_Functional_Medicine_and_Nutrition")], groupsForGuide("cannabis-medicine"))).toEqual([cannabis]);
   });
+  it("places functional medicine in its own guide, not diet, examination, radiology or the general atlas", () => {
+    const key = "10_Functional_Medicine_and_Nutrition";
+    expect(groupsForGuide("functional-integrative-medicine")).toContain(key);
+    for (const slug of ["lifestyle-diet-exercise", "clinical-picture-atlas", "radiology-album", "pathology-test-selection"])
+      expect(groupsForGuide(slug)).not.toContain(key);
+    expect(groupsByHome("exam")).not.toContain(key);
+  });
 });

@@ -25,6 +25,8 @@ import { TemplateDetails } from "./TemplateDetails";
 import { ConsultDomains } from "./ConsultDomains";
 import { splitInvestigations, ecgIndicated, STEP5_TITLE, STEP6_TITLE, STEP7_TITLE, STEP8_TITLE, STEP9_TITLE, FURTHER_SETTING_NOTE } from "@/lib/investigationSplit";
 import { InvestigationRows, RiskAssessment } from "./Sheets";
+import { ActionDisclosure } from "./ActionDisclosure";
+import { assessmentPathway } from "@/lib/assessmentPathway";
 
 /**
  * Master presentation template (owner, 18 Dec 2026). Chest pain is the model sheet.
@@ -101,6 +103,7 @@ function History({ p, r }: { p: Sheet; r: Redesign }) {
 }
 
 function Examination({ p, r }: { p: Sheet; r: Redesign }) {
+  const pathway = assessmentPathway(p);
   const f = p.positiveFindings;
   const overrides = useAllOverrides("plate-link");
   const removed = new Set((overrides.data ?? []).filter((o) => o.deleted).map((o) => o.key));
@@ -156,7 +159,10 @@ function Examination({ p, r }: { p: Sheet; r: Redesign }) {
       <table className="grid-t cp-table" data-v2=""><thead><tr><th>Imaging</th><th>Positive sign</th><th>Significance</th><th>Accuracy</th></tr></thead><tbody>{f?.imaging?.map((x) => <tr key={x.modality}><td className="lbl" data-label="Imaging"><CLINICAL_ICONS.imaging aria-hidden="true" className="cp-sys" />{x.modality}</td><td data-label="Positive sign"><span className="cp-positive-finding" data-nohl="">{x.finding}</span></td><td data-label="Significance">{x.suggests}</td><td data-label="Accuracy">{accuracyValues(x).length ? <DiagnosticAccuracy claim={x} /> : <span className="cp-prompt">No individually sourced figure</span>}</td></tr>)}</tbody></table>
       {!f?.imaging?.length && <p className="cp-prompt">No positive imaging findings supplied in this sheet.</p>}
     </Sec>
-    {p.pathway?.length ? <Sec n="10" title="Lead-up to working diagnosis – decision pathway" color="blue"><ol className="cp-pathway">{p.pathway.map((s, i) => <li key={`${i}-${s}`}><span>{i + 1}</span><div>{s}</div></li>)}</ol></Sec> : null}
+    {pathway.steps.length ? <Sec n="10" title="Lead-up to working diagnosis – decision pathway" color="blue">
+      {pathway.origin !== 'authored' && <p className="cp-prompt">{pathway.origin === 'assessment' ? "Assessment branches from this sheet’s existing questions and answer cues; not a validated decision rule." : "Assembled from this sheet’s existing actions and follow-up."}</p>}
+      <ol className="cp-pathway">{pathway.steps.map((s, i) => <li key={`${i}-${s}`}><span>{i + 1}</span><div>{s}</div></li>)}</ol>
+    </Sec> : null}
   </FitSheet>;
 }
 
@@ -230,7 +236,10 @@ function Closing({ p, r }: { p: Sheet; r: Redesign }) {
       <Bullets items={p.followUp} />
       {p.referral?.length ? <table className="grid-t cp-table cp-striped" data-v2=""><thead><tr><th>Refer to</th><th>When</th></tr></thead><tbody>{p.referral.map((x, i) => <tr key={`${x.specialist}-${i}`}><td className="lbl" data-label="Refer to"><span className="hl-refer" data-nohl="">{x.specialist}</span></td><td data-label="When">{x.when}</td></tr>)}</tbody></table> : null}
     </Sec> : null}
-    {p.safetyNet?.length ? <Sec n="18" title="Safety-netting" color="red"><Bullets items={p.safetyNet} /></Sec> : null}
+    {p.safetyNet?.length || r.actionCard?.amber?.length ? <Sec n="18" title="Safety-netting" color="red">
+      <ActionDisclosure tone="unwell" title="AMBER — Safety-netting and review advice" items={r.actionCard?.amber ?? []} />
+      <Bullets items={p.safetyNet} />
+    </Sec> : null}
     {p.takeHome?.length ? <Sec n="19" title="Key take-home points" color="green"><Bullets items={p.takeHome} /></Sec> : null}
     <TemplateDetails t={p.template} />
     <ConsultDomains p={p} carePlanVerified={!r.actionCard && !r.derived} />
@@ -292,17 +301,15 @@ export function MasterSheet({ p }: { p: Presentation }) {
       <div className="cp-triage" data-action-card={r.actionCard ? "" : undefined}>
         <Sec n="1A" title="Initial assessment – well or unwell?" color="green" className="cp-1a">
           {r.actionCard ? <div aria-label={r.derived ? "Clinical action card" : "Asthma clinical action card"}>
-            <h4 className="cp-sub" data-nohl="">{r.derived ? sheet.shortTitle || complaintOf(raw) : "Asthma"} — red / amber / green actions</h4>
+            <h4 className="cp-sub" data-nohl="">{r.derived ? sheet.shortTitle || complaintOf(raw) : "Asthma"} — red / green actions</h4>
             <ul className="cp-urgency">{([
               ["emergency", "RED — Emergency / call 000", r.actionCard.red, CLINICAL_ICONS.emergency],
-              ["unwell", "AMBER — Same-day assessment / review", r.actionCard.amber, CLINICAL_ICONS.unwell],
               ["well", "GREEN — Stable / planned care", r.actionCard.green, CLINICAL_ICONS.well],
-            ] as const).filter(([, , items]) => items.length).map(([tone, title, items, I]) => <li data-urgency={tone} key={tone}><I aria-hidden="true" /><div><b>{title}</b><Bullets items={[...items]} /></div></li>)}</ul>
+            ] as const).filter(([, , items]) => items.length).map(([tone, title, items]) => <li data-urgency={tone} key={tone}><ActionDisclosure tone={tone} title={title} items={items} /></li>)}</ul>
             <p className="cp-prompt">Use the most urgent applicable action. Do not use the green pathway when red flags are present. {r.derived ? "These actions use this sheet's own safety-net wording." : "These actions retain the existing asthma safety-net wording."}</p>
           </div> : <ul className="cp-urgency">
-            <li data-urgency="well"><CLINICAL_ICONS.well aria-hidden="true" /><span><b>Well / stable</b> – go to Step 2A; reassess if anything changes.</span></li>
-            <li data-urgency="unwell"><CLINICAL_ICONS.unwell aria-hidden="true" /><span><b>Unwell</b> – Step 1B now; do not delay transfer for tests.</span></li>
-            <li data-urgency="emergency"><CLINICAL_ICONS.emergency aria-hidden="true" /><span><b>Emergency</b> – {r.derived ? "call 000 and start ABCDE." : "call 000, ABCDE, defibrillator ready."}</span></li>
+            <li data-urgency="well"><ActionDisclosure tone="well" title="GREEN — Well / stable" items={["Well / stable – go to Step 2A; reassess if anything changes."]} /></li>
+            <li data-urgency="emergency"><ActionDisclosure tone="emergency" title="RED — Unwell / emergency" items={["Unwell – Step 1B now; do not delay transfer for tests.", r.derived ? "Emergency – call 000 and start ABCDE." : "Emergency – call 000, ABCDE, defibrillator ready."]} /></li>
           </ul>}
         </Sec>
         <button type="button" className="cp-arrow-red" data-testid="arrow-1b" onClick={() => jump("1B")} aria-label="Unwell or emergency: go to Step 1B now"><svg viewBox="0 0 46 30" aria-hidden="true"><path d="M0 10h28V0l18 15-18 15V20H0z" /></svg></button>

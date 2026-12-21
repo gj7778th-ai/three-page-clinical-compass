@@ -1,4 +1,5 @@
 import { StationCaseTabs, practicePrompts } from '@/components/studio/StationCaseTabs';
+import { CascadingPrompts } from '@/components/studio/CascadingPrompts';
 import { KfpQuestions } from "@/components/KfpQuestions";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
@@ -104,7 +105,7 @@ function Mock() {
       <article className="sec blue p-4">
         <p className="text-xs text-muted-foreground">{section.label}{caseFmt ? ` · ${fmt.toUpperCase()}` : ""} · {it.level}</p>
         <h2 className="font-display text-lg font-bold">{fmt === "emq" ? text(it["theme"]) : `Question ${at + 1}`}</h2>
-        {caseFmt ? <StationCaseTabs scenario={text(it["scenario"] ?? it["brief"] ?? it["stem"] ?? it["instruction"])} /> : <p className="mt-2 whitespace-pre-line">{text(it["scenario"] ?? it["brief"] ?? it["stem"] ?? it["instruction"])}</p>}
+        {caseFmt ? <StationCaseTabs scenario={text(it["scenario"] ?? it["brief"] ?? it["stem"] ?? it["instruction"])} candidateInstructions={["candidate_task", "candidate_tasks", "candidate_instructions", "tasks"].filter(k => it[k]).map(k => text(it[k])).join('\n')} /> : <p className="mt-2 whitespace-pre-line">{text(it["scenario"] ?? it["brief"] ?? it["stem"] ?? it["instruction"])}</p>}
         <Facts f={it["facts"]} />
         {fmt === "kfp" && <p className="mt-1 text-sm font-semibold">{text(it["task"])}</p>}
         {(fmt === "mcq" || fmt === "kfp") && (() => {
@@ -124,7 +125,7 @@ function Mock() {
         </>)}
         {caseFmt && (<>
           {["candidate_task", "candidate_tasks", "candidate_instructions", "tasks"].filter((k) => it[k]).map((k) => <p key={k} className="mt-1 text-sm"><b className="capitalize">{k.replace(/_/g, " ")}:</b> {asList(it[k]).join(" · ") || text(it[k])}</p>)}
-          <details className="mt-3"><summary className="font-semibold">Three practice prompts</summary><ol className="list-decimal space-y-1 pl-5 text-sm">{practicePrompts('').map(prompt => <li key={prompt}>{prompt}</li>)}</ol></details>
+          <details className="mt-3"><summary className="font-semibold">Three practice prompts</summary><CascadingPrompts key={it.sid} prompts={practicePrompts('')} /></details>
           <p className="mt-3 text-sm">Answer aloud or in writing, then rate yourself against the marking guide after you submit the paper.</p>
         </>)}
       </article>

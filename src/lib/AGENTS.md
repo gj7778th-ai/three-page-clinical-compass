@@ -45,3 +45,6 @@
 - Open-licence examination step pictures are unchanged copies stored as CDN pointers in src/assets/exam-open-images (imported by src/lib/examIllustratedSteps.ts, which keeps author, licence and the Wikimedia source file name) — why: owner 15 Dec 2026, no dependence on Wikimedia; attribution stays visible.
 - Casting and emergency pictures are real photographs only (no SVG or generated depictions); rule and register: public/emergency/AGENTS.md — why: owner 16 Dec 2026.
 - Word matching that attaches content (pattern boxes, key questions, sign pictures, evidence grades, search) goes through src/lib/termMatch.ts: whole terms or word starts only, never mid-word substrings — why: owner 21 Dec 2026, "bin" must not pull in "binocular" content.
+
+- Presentation identity is normalised from the opened catalogue record before saved-body rendering; assessmentPathway assembles missing display pathways only from that sheet’s authored actions or question links — why: legacy metadata and empty pathway arrays must not misroute sheets or borrow clinical content.
+- CCFP practice merges the preserved banks and the separately generated source-only additions by stable item/source-task identity inside the main bank; stationEvaluator is an inactive extension contract — why: preserve existing keys and make future AI optional without paid calls now.

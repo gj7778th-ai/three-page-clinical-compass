@@ -61,10 +61,14 @@ export function PictureTools() {
       const key = keyOf(el); const o = key ? list.find((x) => x.key === key) : undefined; if (!o || !key) continue;
       el.dataset["picKey"] = key;
       if (o.action === "hide") { el.dataset["picHidden"] = "1"; el.style.display = editor ? "" : "none"; el.style.opacity = editor ? "0.3" : ""; continue; }
+      if (el.dataset["picHidden"]) { el.style.display = ""; el.style.opacity = ""; delete el.dataset["picHidden"]; }
       if (o.url) {
         if (el instanceof HTMLImageElement) { if (el.getAttribute("src") !== o.url) { el.dataset["origSrc"] ??= el.getAttribute("src") ?? ""; el.removeAttribute("srcset"); el.src = o.url; } }
-        else if (!el.nextElementSibling?.matches?.(`img[data-pic-key="${CSS.escape(key)}"]`)) {
-          const img = document.createElement("img"); img.src = o.url; img.alt = o.caption ?? "Picture"; img.dataset["picKey"] = key; img.className = "h-auto max-w-full"; el.style.display = "none"; el.after(img);
+        else {
+          el.style.display = "none";
+          if (!el.nextElementSibling?.matches?.(`img[data-pic-key="${CSS.escape(key)}"]`)) {
+            const img = document.createElement("img"); img.src = o.url; img.alt = o.caption ?? "Picture"; img.dataset["picKey"] = key; img.className = "h-auto max-w-full"; el.after(img);
+          }
         }
       }
       const cap = el.closest("figure")?.querySelector("figcaption"); if (o.caption && cap && cap.textContent !== o.caption) cap.textContent = o.caption;
@@ -92,7 +96,19 @@ export function PictureTools() {
   const upsert = useMutation({
     mutationFn: async (row: { action: "hide" | "replace"; object_path?: string | null; caption?: string | null; key: string }) => {
       const { data: u } = await supabase.auth.getUser();
+      if (row.action === "hide" && (ov.data ?? []).some(o => o.key === row.key)) {
+        const { error } = await supabase.from("picture_overrides").update({ action: "hide", updated_by: u.user?.id ?? "", updated_at: new Date().toISOString() }).eq("page_path", path).eq("picture_key", row.key);
+        if (error) throw error;
+        return;
+      }
       const { error } = await supabase.from("picture_overrides").upsert({ page_path: path, picture_key: row.key, action: row.action, object_path: row.object_path ?? null, caption: row.caption ?? null, updated_by: u.user?.id ?? "", updated_at: new Date().toISOString() }, { onConflict: "page_path,picture_key" });
+      if (error) throw error;
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ovKey }),
+  });
+  const show = useMutation({
+    mutationFn: async (key: string) => {
+      const { error } = await supabase.from("picture_overrides").update({ action: "replace", updated_at: new Date().toISOString() }).eq("page_path", path).eq("picture_key", key);
       if (error) throw error;
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ovKey }),
@@ -134,8 +150,9 @@ export function PictureTools() {
         <button type="button" className={btn} onClick={() => open("upload")}>⬆ Upload</button>
         <button type="button" className={btn} onClick={() => open("draw")}>✏️ Draw</button>
         <button type="button" className={btn} onClick={() => open("build")}>✨ Build by Lovable</button>
-        {owner && !isHidden && <button type="button" className={`${btn} text-primary`} onClick={() => { if (confirm("Delete this picture for readers? You can restore it later.")) upsert.mutate({ key: hover.key, action: "hide" }); }}>🗑 Delete</button>}
-        {isChanged && (owner || !isHidden) && <button type="button" className={btn} onClick={() => { if (confirm(isHidden ? "Restore this picture?" : "Go back to the original picture?")) restore.mutate(hover.key); }}>↺ {isHidden ? "Restore" : "Original"}</button>}
+        {owner && !isHidden && <button type="button" className={`${btn} text-primary`} onClick={() => { if (confirm("Hide this picture from readers? Its file, caption and replacement are preserved.")) upsert.mutate({ key: hover.key, action: "hide" }); }}>Hide</button>}
+        {owner && isHidden && <button type="button" className={btn} onClick={() => show.mutate(hover.key)}>Show</button>}
+        {isChanged && !isHidden && <button type="button" className={btn} onClick={() => { if (confirm("Go back to the original picture?")) restore.mutate(hover.key); }}>↺ Original</button>}
       </div>
     )}
     {active && mode && (

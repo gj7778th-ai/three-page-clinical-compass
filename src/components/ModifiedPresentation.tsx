@@ -7,6 +7,7 @@ import { Sec, Ticks, InvestigationRows, RiskAssessment, PresentationEcg } from "
 import { splitInvestigations, STEP5_TITLE, STEP6_TITLE, STEP7_TITLE, STEP8_TITLE, STEP9_TITLE, FURTHER_SETTING_NOTE } from "@/lib/investigationSplit";
 import { DiagnosticAccuracy } from "./DiagnosticAccuracy";
 import { Step11Matrix, VariantPatterns } from "./Step11Matrix";
+import { assessmentPathway } from "@/lib/assessmentPathway";
 
 /** Only explicitly activated clinical modules appear on semi/non-clinical consultations. */
 export function ClinicalModules({ p }: { p: Presentation }) {
@@ -36,13 +37,14 @@ export function ClinicalModules({ p }: { p: Presentation }) {
 }
 
 export function ModifiedPresentation({ p }: { p: Presentation }) {
+  const pathway = assessmentPathway(p);
   const category = classifyPresentation(p);
   const purpose = substantive(p.objectives);
   const questions = substantive(p.openingQuestions);
   const background = substantive(p.riskFactors);
   const sections = [
     ...(p.professionalSections ?? []).map(s => [s.title, s.items] as const),
-    ["Consultation-specific decision pathway", p.pathway],
+    [pathway.origin === 'assessment' ? "Assessment branches – existing questions and answer cues, not a validated decision rule" : "Consultation-specific decision pathway", pathway.steps],
     ["Counselling and shared decisions", p.patientEducation],
     ["Prevention and risk reduction", p.chronicPrevention],
     ["Follow-up and responsibilities", p.followUp],
