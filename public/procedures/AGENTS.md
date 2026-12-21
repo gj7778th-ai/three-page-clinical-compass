@@ -11,3 +11,6 @@
 - Part 4 authoring (owner 18 Dec 2026): every new/revised sheet includes distinct Common pitfalls and Practical tips, with short procedure-specific bullets. Supplement existing atlas sheets through drafts/procedure-atlas-src/pitfalls-tips.json; builder retains original coverage calculation and all illustrations. Existing combined safety notes are not evidence that separate sections have been clinically reviewed.
 
 - Owner 18 December 2026: use docs/part4-reference-register.md for source selection, including BMJ Best Practice and BMJ specialist journals, Australian guidelines first. Confirm individual source scope and accessibility; review illustrations before clinical use.
+
+- Owner-uploaded procedure diagrams: register drafts/procedure-atlas-src/uploaded-pictures.json (picture → procedures, plus held-back pictures with reasons) → scripts/build-procedure-pictures.py → src/data/refs/procedure-pictures.json, appended to a sheet's pictures by getHiddenSheet (procedurePictures.server.ts) — why: owner 21 Dec 2026; no sheet edits, no private-bundle re-upload, list stays out of the browser bundle.
+- Do not run build-procedure-atlas.py over drafts/hidden-sheets: the committed sheets and index now carry hand revisions the builder does not reproduce (21 Dec 2026 run rewrote 209 files and deleted 50; restored) — why: a rebuild silently discards reviewed text.

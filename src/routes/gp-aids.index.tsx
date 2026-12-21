@@ -28,7 +28,6 @@ function AidsIndex() {
   const posters = asthmaToolPosters(removed);
   return (
     <main className="mx-auto max-w-5xl px-4 py-6">
-      <Link to="/book" className="text-sm underline">← Book contents</Link>
       <h1 className="my-2 rounded-md bg-primary px-4 py-2 font-display text-2xl font-bold text-primary-foreground">GP Aids: Calculators, Questionnaires &amp; Scores</h1>
       <p className="mb-3 text-sm text-muted-foreground">🧮 marks a calculator that works on this page. Check every result with clinical judgement.</p>
       <h2 className="mb-2 font-display text-lg font-bold text-primary">Guides</h2>

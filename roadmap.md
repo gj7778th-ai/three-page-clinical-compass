@@ -150,4 +150,11 @@ Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only
 - [x] Owner (21 Dec, clarified): previous format + new banner for all chapters without clinical presentations (history, examination, GP aids, statistics and similar), not only single sheets.
 - [x] 21 Dec: CBD/PESCI/SOO/SAMP Materials panels and checklist-based cascading prompts; verified device brand names beside generic device medicines.
 - [ ] Device brand names not yet shown in guide articles or mixed-sheet medicine tables; insulin pumps, spacers and Semglee unconfirmed.
-- [ ] History Taking / Physical Examination topic sheets (P1957, P2014 and similar) still carry symptom-style wording ("Doctor, history taking", ABCDE) in their own data; needs owner decision on rewriting as guide pages.
+- [x] History Taking / Physical Examination topic sheets (P1957, P2014) still carried symptom-style wording ("Doctor, history taking", ABCDE) in their own data; needs owner decision on rewriting as guide pages.
+
+## 21 Dec 2026 (evening)
+- [x] History Taking (P1957) and Physical Examination (P2014) as reference chapters without symptom-style wording; remove duplicate return link on GP Aids list.
+- [x] Exam Studio: show SOO and SAMP as format tabs alongside MCQ/EMQ/KFP/CCE etc. on the exam bank page.
+- [x] Part 4: assign pictures to procedures (owner request 21 Dec; check which sheets have none and what pictures exist).
+- [ ] Part 4 pictures still open: 10 uploaded diagrams held back (Mantoux chart has reversed thresholds; 6 near-duplicates or screenshots; 3 sign atlases); about 300 procedures still have no picture and no matching upload exists.
+- [ ] History Taking chapter text still says "Always execute SOCRATES first", which conflicts with the pain-only SOCRATES rule; needs the owner's wording.

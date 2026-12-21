@@ -18,6 +18,7 @@ export const getHiddenSheet = createServerFn({ method: "POST" })
     const isPublic = data.bundle === "conditions" ? CONDITIONS_PUBLIC : PROCEDURES_PUBLIC;
     const recoveryDraft = data.bundle === "procedure-atlas" && (data.key.startsWith("compendium-") || data.key.startsWith("aussie-source-"));
     if ((!isPublic || recoveryDraft) && !(await isEditorUser(context.userId))) return { json: null };
-    const sheet = await readHiddenSheet(data.bundle, data.key);
+    const stored = await readHiddenSheet(data.bundle, data.key);
+    const sheet = stored != null && data.bundle === "procedure-atlas" ? (await import("./procedurePictures.server")).withProcedurePictures(data.key, stored) : stored;
     return { json: sheet == null ? null : JSON.stringify(sheet) };
   });

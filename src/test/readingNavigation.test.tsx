@@ -2,7 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { PageNavigation, destinationParts } from "@/components/PageNavigation";
 import { neighbours, sheetChapter } from "@/lib/readingNavigation";
-import { HistoryChapter } from "@/components/HistoryChapter";
+import { ReferenceChapter } from "@/components/ReferenceChapter";
+import { REFERENCE_CHAPTERS, CHAPTER_META, PLACEHOLDER, chapterContent } from "@/lib/referenceChapters";
 import type { Presentation } from "@/lib/presentations";
 import { readFileSync } from "node:fs";
 vi.mock("@tanstack/react-router", () => ({ Link: ({ to, hash, children, title, className }: { to: string; hash?: string; children: React.ReactNode; title?: string; className?: string }) => <a href={`${to}${hash ? `#${hash}` : ""}`} title={title} className={className}>{children}</a> }));
@@ -26,17 +27,30 @@ describe("reading navigation", () => {
     expect(html).toContain('disabled=""'); expect(html).toContain('href="/p/2013"'); expect(html).toContain('href="/book#chapter-history-taking"'); expect(html).toContain('href="/book"');
   });
 });
-describe("History is a chapter, not a symptom consultation", () => {
-  const p = JSON.parse(readFileSync("src/data/pres/1957.json", "utf8")) as Presentation;
-  it("keeps the new banner without clinical step cards or a patient quote", () => {
-    const html = renderToStaticMarkup(<HistoryChapter p={p} />);
-    expect(html).toContain('class="sheet-banner"'); expect(html).toContain('data-testid="history-chapter"'); expect(html).not.toContain('sheet-banner-quote'); expect(html).not.toContain('cp-step'); expect(html).not.toContain('Step 1A');
-  });
-  it("retains every non-metadata source statement", () => {
-    const excluded = new Set(["id", "number", "n", "title", "shortTitle", "presentation", "subtitle", "references", "review", "aiDrafted"]);
-    const leaves = (v: unknown): string[] => typeof v === "string" ? [v] : Array.isArray(v) ? v.flatMap(leaves) : v && typeof v === "object" ? Object.values(v).flatMap(leaves) : [];
-    const html = renderToStaticMarkup(<HistoryChapter p={p} />);
-    const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
-    for (const [k, v] of Object.entries(p)) if (!excluded.has(k)) for (const text of leaves(v)) if (text) expect(html, `${k}: ${text}`).toContain(escape(text));
+describe("History Taking and Physical Examination are chapters, not symptom consultations", () => {
+  const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/\s+/g, " ");
+  const norm = (s: string) => s.replace(/\*/g, "").replace(/\s+/g, " ").trim();
+  for (const n of [1957, 2014]) describe(`sheet ${n}`, () => {
+    const p = JSON.parse(readFileSync(`src/data/pres/${n}.json`, "utf8")) as Presentation;
+    const spec = REFERENCE_CHAPTERS[n]!;
+    const html = renderToStaticMarkup(<ReferenceChapter p={p} />), page = text(html).replace(/\s+/g, " ");
+    it("opens under the chapter banner with no symptom-sheet wording", () => {
+      expect(html).toContain('class="sheet-banner"'); expect(html).toContain("Reference chapter"); expect(html).not.toContain("sheet-banner-quote"); expect(html).not.toContain("cp-step");
+      for (const banned of ["Doctor,", "Patients may also say", "Step 1A", "Step 1B", "Type A", "SOCRATES first;", "Differential diagnosis", "Home remedies", "No specific medicine"]) expect(page, banned).not.toContain(banned);
+    });
+    it("maps every field of the sheet and shows every teaching line", () => {
+      const { shown, unmapped } = chapterContent(p as unknown as Record<string, unknown>, spec);
+      expect(unmapped).toEqual([]);
+      for (const line of shown) expect(page.replace(/ /g, ""), line).toContain(norm(line).replace(/ /g, ""));
+    });
+    it("leaves out only placeholder lines and the listed symptom-sheet fields", () => {
+      const { shown } = chapterContent(p as unknown as Record<string, unknown>, spec);
+      const structural = new Set(["letter", "kind", "tier", "template", "evidence"]);
+      const walk = (v: unknown, path: string): [string, string][] => typeof v === "string" ? [[path, v]] : Array.isArray(v) ? v.flatMap((x) => walk(x, path)) : v && typeof v === "object" ? Object.entries(v).flatMap(([k, x]) => structural.has(k) ? [] : walk(x, path ? `${path}.${k}` : k)) : [];
+      const missing = walk(p, "").filter(([path, s]) => !CHAPTER_META.has(path.split(".")[0]!) && !shown.has(s) && !spec.omit.some((o) => path === o || path.startsWith(o + ".")));
+      const unexplained = missing.filter(([, s]) => !PLACEHOLDER.test(s.trim()));
+      console.log(`P${n}: ${missing.length} placeholder lines left out`, missing.map(([path, s]) => `${path}: ${s}`));
+      expect(unexplained).toEqual([]);
+    });
   });
 });
