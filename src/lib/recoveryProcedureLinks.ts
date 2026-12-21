@@ -6,6 +6,14 @@ export type RecoveryTopic = {key:string;title:string;items:RecoveredEntry[];atla
  * Each archived draft keeps its original number, content, review flag and source chunk.
  */
 export const RECOVERY_RELATED_TOPICS: Readonly<Record<number,string>> = {
+  "607": "comp-607-snakebite-pressure-immobilisation",
+  "608": "comp-608-funnel-web-envenomation",
+  "609": "comp-609-box-jellyfish-envenomation",
+  "610": "comp-610-blue-ringed-octopus-envenomation",
+  "611": "comp-611-stonefish-envenomation",
+  "612": "comp-612-redback-spider-bite",
+  "614": "comp-614-severe-hypothermia-rewarming",
+  "536": "comp-536-traumatic-digit-amputation",
   "585": "comp-585-modified-valsalva",
   "513": "comp-513-mallet-finger-splinting",
   "366": "comp-366-hyphema-assessment",
