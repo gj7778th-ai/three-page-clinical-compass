@@ -6,6 +6,23 @@ export type RecoveryTopic = {key:string;title:string;items:RecoveredEntry[];atla
  * Each archived draft keeps its original number, content, review flag and source chunk.
  */
 export const RECOVERY_RELATED_TOPICS: Readonly<Record<number,string>> = {
+  "308": "comp-308-eclampsia-emergency-management",
+  "58": "comp-058-postpartum-uterine-balloon-tamponade",
+  "306": "comp-058-postpartum-uterine-balloon-tamponade",
+  "462": "comp-058-postpartum-uterine-balloon-tamponade",
+  "34": "comp-034-shoulder-dystocia-emergency",
+  "305": "comp-034-shoulder-dystocia-emergency",
+  "471": "comp-034-shoulder-dystocia-emergency",
+  "472": "comp-034-shoulder-dystocia-emergency",
+  "307": "comp-307-umbilical-cord-prolapse",
+  "464": "comp-307-umbilical-cord-prolapse",
+  "456": "comp-456-synchronised-cardioversion",
+  "455": "comp-455-transcutaneous-cardiac-pacing",
+  "696": "comp-455-transcutaneous-cardiac-pacing",
+  "267": "comp-267-acute-non-invasive-ventilation",
+  "692": "comp-267-acute-non-invasive-ventilation",
+  "315": "comp-315-tracheostomy-emergencies",
+  "577": "comp-315-tracheostomy-emergencies",
   "607": "comp-607-snakebite-pressure-immobilisation",
   "608": "comp-608-funnel-web-envenomation",
   "609": "comp-609-box-jellyfish-envenomation",

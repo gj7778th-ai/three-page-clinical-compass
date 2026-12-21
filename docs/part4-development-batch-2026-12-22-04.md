@@ -1,0 +1,22 @@
+# Part 4 development batch 04 — 22 December 2026
+
+Eight new emergency procedure sheets and eight original schematic plates, drawn specifically for the Atlas. Cosmetic surgery and reconstruction are outside this batch. Each sheet includes indications, preparation and technique or emergency management, escalation, monitoring, pitfalls, practical tips, checklist and direct clinical source links. The sources are Australian emergency/maternity/resuscitation guidance, with supplementary RCOG guidance for cord prolapse where relevant. Device-dependent settings and high-risk emergency procedures are deliberately tied to local credentialling and escalation protocols.
+
+- Eclampsia: emergency seizure control and magnesium sulfate — comp-308-eclampsia-emergency-management; related archive record(s): 308.
+  - [Queensland hypertension and pregnancy](https://www.health.qld.gov.au/__data/assets/pdf_file/0034/139948/g-hdp.pdf); [Queensland PCCM 12th edition](https://www.health.qld.gov.au/__data/assets/pdf_file/0022/1447051/PCCM_full.pdf)
+- Postpartum haemorrhage: intrauterine balloon tamponade — comp-058-postpartum-uterine-balloon-tamponade; related archive record(s): 58, 306, 462.
+  - [Queensland primary PPH guideline](https://www.health.qld.gov.au/__data/assets/pdf_file/0015/140136/g-pph.pdf)
+- Shoulder dystocia: emergency birth manoeuvres — comp-034-shoulder-dystocia-emergency; related archive record(s): 34, 305, 471, 472.
+  - [Queensland PCCM 12th edition](https://www.health.qld.gov.au/__data/assets/pdf_file/0022/1447051/PCCM_full.pdf); [Queensland Ambulance Service shoulder dystocia](https://www.ambulance.qld.gov.au/__data/assets/pdf_file/0022/219073/cpg_shoulder-dystocia.pdf)
+- Umbilical cord prolapse: decompression and emergency birth pathway — comp-307-umbilical-cord-prolapse; related archive record(s): 307, 464.
+  - [Queensland PCCM 12th edition](https://www.health.qld.gov.au/__data/assets/pdf_file/0022/1447051/PCCM_full.pdf); [WA Women and Newborn Health Service cord prolapse](https://www.kemh.health.wa.gov.au/~/media/HSPs/NMHS/Hospitals/WNHS/Documents/Clinical-guidelines/Obs-Gyn-Guidelines/Cord-Prolapse.pdf); [RCOG Green-top 50](https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/umbilical-cord-prolapse-green-top-guideline-no-50/)
+- Synchronised electrical cardioversion in unstable adult tachycardia — comp-456-synchronised-cardioversion; related archive record(s): 456.
+  - [ANZCOR 11.9 acute dysrhythmias](https://www.anzcor.org/home/adult-advanced-life-support/guideline-11-9-managing-acute-dysrhythmias); [ANZCOR 11.2 adult ALS](https://www.anzcor.org/home/adult-advanced-life-support/guideline-11-2-protocols-for-adult-advanced-life-support); [QAS synchronised cardioversion procedure](https://www.ambulance.qld.gov.au/__data/assets/pdf_file/0017/219221/CPP_Synchronised-cardioversion.pdf)
+- Transcutaneous cardiac pacing for symptomatic bradycardia — comp-455-transcutaneous-cardiac-pacing; related archive record(s): 455, 696.
+  - [ANZCOR 11.9 acute dysrhythmias](https://www.anzcor.org/home/adult-advanced-life-support/guideline-11-9-managing-acute-dysrhythmias); [ANZCOR 11.2 adult ALS](https://www.anzcor.org/home/adult-advanced-life-support/guideline-11-2-protocols-for-adult-advanced-life-support)
+- Acute non-invasive ventilation: CPAP and bilevel NIV — comp-267-acute-non-invasive-ventilation; related archive record(s): 267, 692.
+  - [NSW ACI acute NIV clinical practice guide (2023)](https://aci.health.nsw.gov.au/__data/assets/pdf_file/0007/239740/ACI14_Man_NIV_1-2.pdf); [NSW ACI ventilation tool](https://aci.health.nsw.gov.au/networks/eci/clinical/tools/ventilation)
+- Tracheostomy emergencies: blocked or displaced tube — comp-315-tracheostomy-emergencies; related archive record(s): 315, 577.
+  - [NSW ACI adult tracheostomy clinical guide, appendices 2–3](https://aci.health.nsw.gov.au/__data/assets/pdf_file/0004/685300/ACI-CPG-Care-adult-patients-acute-tracheostomy.pdf); [National Tracheostomy Safety Project](https://tracheostomy.org.uk/)
+
+Archive mappings are related-topic cross-references, not assertions of precise procedural equivalence. No archive source records were deleted. Original illustrations are educational schematics, not photographs or device instructions. Source checking and structural validation are not an independent clinician sign-off; use in clinical governance requires local protocol and authorisation. Preserve owner/editor access and existing visibility. Lovable refresh is separate from the repository commit.
