@@ -6,6 +6,19 @@ export type RecoveryTopic = {key:string;title:string;items:RecoveredEntry[];atla
  * Each archived draft keeps its original number, content, review flag and source chunk.
  */
 export const RECOVERY_RELATED_TOPICS: Readonly<Record<number,string>> = {
+  "553": "comp-553-brachial-plexus-blocks",
+  "554": "comp-553-brachial-plexus-blocks",
+  "555": "comp-553-brachial-plexus-blocks",
+  "467": "comp-467-pudendal-nerve-block",
+  "635": "comp-467-pudendal-nerve-block",
+  "676": "comp-676-digital-mucous-cyst-excision",
+  "39": "comp-039-hip-joint-aspiration-injection",
+  "675": "comp-675-dupuytren-needle-aponeurotomy",
+  "323": "comp-323-long-head-biceps-sheath-injection",
+  "674": "comp-674-percutaneous-trigger-finger-release",
+  "562": "comp-562-trigger-point-injection",
+  "642": "comp-642-knee-hyaluronic-acid-viscosupplementation",
+  "641": "comp-641-prp-tendon-procedure",
   "420": "comp-420-disaster-triage",
   "320": "comp-320-neonatal-heel-prick-capillary-gas",
   "457": "comp-457-defibrillation-refractory-vf",
