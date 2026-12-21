@@ -6,6 +6,19 @@ export type RecoveryTopic = {key:string;title:string;items:RecoveredEntry[];atla
  * Each archived draft keeps its original number, content, review flag and source chunk.
  */
 export const RECOVERY_RELATED_TOPICS: Readonly<Record<number,string>> = {
+  "15": "comp-399-diagnostic-abdominal-paracentesis",
+  "399": "comp-399-diagnostic-abdominal-paracentesis",
+  "400": "comp-400-therapeutic-abdominal-paracentesis",
+  "449": "comp-400-therapeutic-abdominal-paracentesis",
+  "485": "comp-485-continuous-bladder-irrigation",
+  "688": "comp-485-continuous-bladder-irrigation",
+  "413": "comp-413-penile-hair-tourniquet-release",
+  "412": "comp-412-penile-zipper-entrapment",
+  "407": "comp-407-faecal-disimpaction-enema",
+  "486": "comp-407-faecal-disimpaction-enema",
+  "488": "comp-488-rectal-prolapse-reduction",
+  "414": "comp-414-testicular-torsion-emergency",
+  "480": "comp-414-testicular-torsion-emergency",
   "550": "comp-550-fascia-iliaca-block",
   "631": "comp-631-femoral-nerve-block",
   "632": "comp-632-lateral-femoral-cutaneous-block",
