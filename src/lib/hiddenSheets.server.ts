@@ -1,4 +1,5 @@
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import { procedureLookupKey, canonicaliseProcedureSheet } from "./procedureStorageKeys";
 
 export type HiddenBundle = "conditions" | "procedure-atlas" | "procedures";
 const cache = new Map<HiddenBundle, { at: number; data: Record<string, unknown> }>();
@@ -11,6 +12,10 @@ export async function readHiddenSheet(bundle: HiddenBundle, key: string): Promis
     if (error || !data) { console.error("hidden sheet bundle unavailable", bundle, error?.message); throw new Error("Sheet library unavailable"); }
     hit = { at: Date.now(), data: JSON.parse(await data.text()) as Record<string, unknown> };
     cache.set(bundle, hit);
+  }
+  if (bundle === "procedure-atlas") {
+    const value = hit.data[key] ?? hit.data[procedureLookupKey(key)] ?? null;
+    return canonicaliseProcedureSheet(key,value);
   }
   return hit.data[key] ?? null;
 }
