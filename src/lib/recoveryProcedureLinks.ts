@@ -6,6 +6,15 @@ export type RecoveryTopic = {key:string;title:string;items:RecoveredEntry[];atla
  * Each archived draft keeps its original number, content, review flag and source chunk.
  */
 export const RECOVERY_RELATED_TOPICS: Readonly<Record<number,string>> = {
+  "585": "comp-585-modified-valsalva",
+  "513": "comp-513-mallet-finger-splinting",
+  "366": "comp-366-hyphema-assessment",
+  "539": "comp-539-skin-tear-management",
+  "243": "comp-243-intramuscular-hydroxocobalamin",
+  "367": "comp-367-chemical-eye-burn-irrigation",
+  "565": "comp-367-chemical-eye-burn-irrigation",
+  "615": "comp-615-exertional-heat-stroke-cooling",
+  "429": "comp-429-emergency-burr-hole",
   "375": "comp-375-dix-hallpike-test",
   "372": "comp-372-epley-manoeuvre",
   "373": "comp-373-semont-manoeuvre",
