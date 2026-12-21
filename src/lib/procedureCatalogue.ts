@@ -20,6 +20,8 @@ const at = (chapter: Placement["chapter"], sub: number): Placement => ({ chapter
 export function part4Placement(title: string, section = ""): Placement {
   const t = title.toLowerCase();
   // More specific title-led destinations before generic emergency and anatomy rules.
+  if (/umbilical (venous|vein) catheter/.test(t)) return at("emergencies",8);
+  if (/local anaesthetic systemic toxicity/.test(t)) return at("emergencies",5);
   if (/redback spider|funnel.web spider|snake bite|antivenom|envenomation/.test(t)) return at("emergencies",6);
   if (/uterine balloon tamponade|uterine compression|shoulder dystocia/.test(t)) return at("emergencies",8);
   if (/chemical ocular burn|chemical eye burn|anterior chamber paracentesis/.test(t)) return at("emergencies",3);
@@ -328,7 +330,8 @@ export const SOURCE_GROUPS: readonly (readonly string[])[] = [
   ],
   [
     "procedure-004-peripheral-iv-cannulation",
-    "safpm-082-insert-a-peripheral-line"
+    "safpm-082-insert-a-peripheral-line",
+    "safpm-006-get-intravenous-access-in-a-child"
   ],
   [
     "det-020-trauma-primary-secondary-survey-gcs",
@@ -382,6 +385,32 @@ export const SOURCE_GROUPS: readonly (readonly string[])[] = [
   [
     "greater-trochanteric-pain-syndrome-injection",
     "safpm-107-diagnose-and-inject-trochanteric-bursitis"
+  ],
+  [
+    "procedure-005-intraosseous-access",
+    "safpm-007-establish-an-intraosseous-infusion-in-a-child"
+  ],
+  [
+    "companion-001-wound-closure-sutures-glue-strips-staples-hair-apposition",
+    "sheet-005-suturing-techniques-knots-wound-edge-eversion",
+    "chapter-097-suturing-a-laceration"
+  ],
+  [
+    "procedure-035-skin-biopsy-shave-punch-incisional-excisional-and-saucerisat",
+    "sheet-006-shave-punch-incisional-biopsies",
+    "sheet-007-excisional-biopsy-elliptical-excision"
+  ],
+  [
+    "procedure-150-subcision-for-rolling-and-tethered-atrophic-scars",
+    "procedure-204-surgical-subcision"
+  ],
+  [
+    "procedure-149-polynucleotide-injections",
+    "procedure-197-polynucleotides-and-polydeoxyribonucleotides"
+  ],
+  [
+    "procedure-046-surgical-management-of-haemorrhoids",
+    "safpm-118-manage-haemorrhoids-and-perianal-haematomas"
   ]
 ];
 /** Verified presence in the source catalogue, including registered plates and embedded Markdown images; not clinical image validation. */

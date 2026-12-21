@@ -33,7 +33,7 @@ describe("Part 4 refinement",()=>{
    const groups=catalogueGroups(index);
    const topics=recoveryTopics(recovered,groups);
    expect(topics.flatMap(t=>t.items.map(e=>e.n)).sort((a,b)=>a-b)).toEqual(recovered.map(e=>e.n).sort((a:number,b:number)=>a-b));
-   expect(topics.length).toBe(444);
+   expect(topics.length).toBe(441);
    expect(topics.filter(t=>t.atlasSlug).reduce((n,t)=>n+t.items.length,0)).toBe(397);
    const links=Object.values(RECOVERY_RELATED_TOPICS);
    for(const slug of links)expect(groups.some(g=>g.primary.slug===slug),slug).toBe(true);

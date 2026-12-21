@@ -30,6 +30,20 @@ function Atlas() {
 type PRTopic = { t: string; seq: number; chapter: string; slug?: string };
 /** Cross-references to genuinely overlapping earlier PR topics. Broad technique collections remain separate. */
 const PR_REFERENCES: Record<string, string> = {
+  "Tattoo removal principles": "Procedure 171",
+  "Sclerotherapy for spider veins": "Procedure 155",
+  "Botulinum toxin injection for facial lines": "Procedure 142",
+  "Intralesional cortisone into keloid and hypertrophic scars": "Procedure 172",
+  "Ankle fracture-dislocation: realignment": "DET 035",
+  "Knee dislocation: vascular check and referral": "DET 008",
+  "Patellar dislocation reduction": "DET 008",
+  "Hip dislocation: assessment and referral": "DET 007",
+  "Excision biopsy and margins": "Procedure 035",
+  "Punch biopsy": "Procedure 035",
+  "Shave biopsy": "Procedure 035",
+  "Wound assessment and cleaning": "DET 025",
+  "Local anaesthesia and digital nerve block": "Sheet 003",
+  "IM, subcut and intradermal injections": "Procedure 021",
   "Recording a 12-lead ECG (lead placement, artefact)": "FPM 022",
   "Spirometry with bronchodilator response": "Procedure 015",
   "Peak flow measurement and diary": "Procedure 016",
@@ -78,7 +92,7 @@ function AtlasInner({ all }: { all: AtlasEntry[] }) {
       <Link to="/book" hash="procedures" className="text-sm text-muted-foreground hover:underline">← Part 4 Procedures</Link>
       <h1 className="mt-2 font-display text-3xl font-bold">Practical Procedures & Skin Surgery Atlas</h1>
       <EducationNotice procedures />
-      <p className="mt-2 text-sm text-muted-foreground">{groups.length} procedure topics · {prUnique.length} additional earlier topics</p>
+      <p className="mt-2 text-sm text-muted-foreground">{groups.length} consolidated procedure topics · {prUnique.length} distinct or unlinked earlier topics</p>
       <div className="mt-4 grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
         <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search procedure, synonym or number…" aria-label="Search procedures" className="w-full rounded-md border bg-background px-3 py-2" />
         <label className="flex items-center gap-2 rounded-md border bg-card px-3 py-2 text-sm"><input type="checkbox" checked={illustrated} onChange={e => setIllustrated(e.target.checked)} /> Illustrated procedures</label>
@@ -143,12 +157,12 @@ function ProcedureTile({group:g,owner,removed}:{group:ProcedureGroup;owner:boole
       {owner && <DeleteToggle slug={e.slug} title={e.title} removed={removed.has(e.slug)} />}
     </div>
     {illustratedVersion?.slug && <Link to="/procedure/$slug" params={{slug:illustratedVersion.slug}} className="mt-2 inline-block rounded-md border px-2 py-1 text-xs font-semibold hover:border-primary">Illustrated procedure guide: {illustratedVersion.t}</Link>}
-    {(g.versions.length>0 || related.length>0 || g.aliases.length>0) && <details className="mt-2 text-xs text-muted-foreground">
-      <summary className="cursor-pointer">Source versions & aliases ({g.versions.length+related.length+g.aliases.length})</summary>
+    {(g.versions.length>0 || related.some(p=>p.seq!==illustratedVersion?.seq) || g.aliases.length>0) && <details className="mt-2 text-xs text-muted-foreground">
+      <summary className="cursor-pointer">Supplementary sources & aliases ({g.versions.length+related.length+g.aliases.length-(illustratedVersion?1:0)})</summary>
       <ul className="mt-2 space-y-2">
         {g.versions.map(v=><li key={v.slug} className="flex items-center justify-between gap-2"><Link to="/procedures/$slug" params={{slug:v.slug}} className="hover:underline">{v.code} · {v.title}</Link>{owner&&<DeleteToggle slug={v.slug} title={v.title} removed={removed.has(v.slug)}/>}</li>)}
         {g.aliases.map(v=><li key={v.slug}>{v.code} · {v.title}</li>)}
-        {related.map(p=><li key={p.seq}>PR{p.seq} · {p.slug ? <Link to="/procedure/$slug" params={{slug:p.slug}} className="hover:underline">{p.t}</Link>:p.t}</li>)}
+        {related.filter(p=>p.seq!==illustratedVersion?.seq).map(p=><li key={p.seq}>PR{p.seq} · {p.slug ? <Link to="/procedure/$slug" params={{slug:p.slug}} className="hover:underline">{p.t}</Link>:p.t}</li>)}
       </ul>
     </details>}
   </li>;

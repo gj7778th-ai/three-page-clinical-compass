@@ -41,6 +41,7 @@ function Sheet() {
 
 function SheetInner({ p }: { p: AtlasSheet }) {
   const [done, setDone] = useState<Record<number, boolean>>({});
+  useEffect(() => { setDone({}); }, [p.slug, p.checklist.join("\n")]);
   const editor = useIsOwner();
   const owner = useIsOwnerOnly();
   const { data: overrides } = useAllOverrides("procedure");
@@ -66,8 +67,9 @@ function SheetInner({ p }: { p: AtlasSheet }) {
       <h1 className="font-display text-3xl font-bold">{p.title}</h1>
       <div className="mt-2 flex flex-wrap gap-1">{procedurePurposes(p.title,p.section).map(t=><span key={t} className="rounded-full border px-2 py-0.5 text-xs capitalize">{t}</span>)}</div>
       <EducationNotice procedures />
+      {p.audit_status?.startsWith("Evidence cross-checked") && <p className="mt-3 rounded-md border bg-card p-3 text-sm font-medium">{p.audit_status}</p>}
+      {group && group.primary.slug !== p.slug && <p className="mt-3 rounded-md border bg-muted p-3 text-sm">Supplementary source for this topic. Open the <Link to="/procedures/$slug" params={{slug:group.primary.slug}} className="font-semibold underline">main procedure chapter: {group.primary.title}</Link>. Older source material must not override current guidance.</p>}
       <Contents sections={p.sections} />
-      <ProcedureSourceVersions key={p.slug} primary={p} sources={sources} />
       {editor && !group?.illustrated && p.plates.length === 0 && !p.sections.some((s) => s.md.includes("![")) && (
         <div className="mt-4 rounded-md border-2 border-dashed bg-muted p-8 text-center text-sm text-muted-foreground">Picture to come</div>
       )}
@@ -87,6 +89,7 @@ function SheetInner({ p }: { p: AtlasSheet }) {
           <ul className="space-y-1">{p.checklist.map((c, i) => <li key={i}><label className="flex gap-2"><input type="checkbox" checked={!!done[i]} onChange={(e) => setDone({ ...done, [i]: e.target.checked })} /><span>{c}</span></label></li>)}</ul>
         </section>
       )}
+      <ProcedureSourceVersions key={p.slug} primary={p} sources={sources} />
       {nav}
     </main>
   );
