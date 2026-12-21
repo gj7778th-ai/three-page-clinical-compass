@@ -6,6 +6,15 @@ export type RecoveryTopic = {key:string;title:string;items:RecoveredEntry[];atla
  * Each archived draft keeps its original number, content, review flag and source chunk.
  */
 export const RECOVERY_RELATED_TOPICS: Readonly<Record<number,string>> = {
+  "550": "comp-550-fascia-iliaca-block",
+  "631": "comp-631-femoral-nerve-block",
+  "632": "comp-632-lateral-femoral-cutaneous-block",
+  "556": "comp-556-occipital-nerve-blocks",
+  "557": "comp-557-supraorbital-supratrochlear-blocks",
+  "558": "comp-558-infraorbital-nerve-block",
+  "559": "comp-559-mental-nerve-block",
+  "120": "comp-638-suprascapular-nerve-block",
+  "638": "comp-638-suprascapular-nerve-block",
   "7": "comp-007-paronychia-drainage",
   "677": "comp-007-paronychia-drainage",
   "496": "comp-496-total-nail-avulsion",
