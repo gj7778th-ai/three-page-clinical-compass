@@ -2,13 +2,13 @@ import type { AtlasEntry } from "./procedureAtlas";
 
 export const PART4_CHAPTERS = [
   { id: "foundations", label: "Procedure foundations", sub: ["Treatment room, instruments & asepsis", "Local & regional anaesthesia", "Sedation & general anaesthesia", "Safety, preparation & documentation"] },
-  { id: "diagnostic", label: "Diagnostic procedures", sub: ["Specimen collection & sampling", "Cardiorespiratory testing", "Imaging & ultrasound", "Skin diagnostics & biopsy", "Neurological & other examination"] },
+  { id: "diagnostic", label: "Diagnostic procedures", sub: ["Specimen collection & sampling", "Cardiorespiratory testing", "Imaging & ultrasound", "Skin diagnostics & biopsy", "Neurological & other examination", "Physiological monitoring & functional tests"] },
   { id: "therapeutic", label: "Non-surgical therapeutic procedures", sub: ["Injections & immunisation", "Vascular access, infusions & transfusion", "Respiratory treatment", "Tubes, catheters & devices", "Dressings, compression & wound care"] },
   { id: "minor-surgery", label: "Minor surgery & wound procedures", sub: ["Sutures, knots & wound closure", "Skin lesion removal & destructive techniques", "Abscesses & minor drainage", "Nail & fingertip surgery", "Superficial foreign bodies", "Haemostasis, healing & postoperative care"] },
   { id: "reconstruction", label: "Skin surgery & reconstruction", sub: ["Excision planning & surgical anatomy", "Advancement flaps", "Rotation flaps", "Transposition flaps", "Special anatomical sites", "Grafts & complex closures"] },
   { id: "msk", label: "Musculoskeletal & orthopaedic procedures", sub: ["Examination & assessment", "Joint aspiration & injections", "Soft tissue & nerve procedures", "Splinting, casts & immobilisation", "Fractures & reductions"] },
-  { id: "specialty", label: "Specialty procedures", sub: ["Eye & ophthalmology", "ENT, oral & dental", "Women's health & contraception", "Men's health & urology", "Obstetrics", "Paediatrics & neonatal care", "Gastrointestinal & anorectal"] },
-  { id: "emergencies", label: "Emergency & surgical emergency procedures", sub: ["Resuscitation & initial assessment", "Airway & ventilation", "Circulation, access & major haemorrhage", "Emergency surgical procedures", "Trauma & first response", "Emergency complications & escalation"] },
+  { id: "specialty", label: "Specialty procedures", sub: ["Eye & ophthalmology", "ENT, oral & dental", "Women's health & contraception", "Men's health & urology", "Obstetrics", "Paediatrics & neonatal care", "Gastrointestinal & anorectal", "Dental & oral surgery", "Renal & specialist supportive procedures"] },
+  { id: "emergencies", label: "Emergency & surgical emergency procedures", sub: ["Resuscitation & initial assessment", "Airway & ventilation", "Circulation, access & major haemorrhage", "Emergency surgical procedures", "Trauma & first response", "Emergency complications & escalation", "Toxicology & envenomation", "Critical care support & monitoring", "Obstetric & neonatal emergencies"] },
   { id: "aesthetic", label: "Aesthetic procedures", sub: ["Assessment, consent & safety", "Injectables & biostimulation", "Peels, resurfacing & devices", "Scars, pigmentation & hair", "Cosmetic surgery & reconstruction", "Other aesthetic therapies"] },
   { id: "other", label: "Other practical procedures", sub: ["Additional office procedures"] },
 ] as const;
@@ -19,6 +19,44 @@ const at = (chapter: Placement["chapter"], sub: number): Placement => ({ chapter
 /** Specific procedure type before organ-system fallbacks; each record has exactly one primary home. */
 export function part4Placement(title: string, section = ""): Placement {
   const t = title.toLowerCase();
+  // More specific title-led destinations before generic emergency and anatomy rules.
+  if (/redback spider|funnel.web spider|snake bite|antivenom|envenomation/.test(t)) return at("emergencies",6);
+  if (/uterine balloon tamponade|uterine compression|shoulder dystocia/.test(t)) return at("emergencies",8);
+  if (/chemical ocular burn|chemical eye burn|anterior chamber paracentesis/.test(t)) return at("emergencies",3);
+  if (/intra.abdominal pressure|massive haemoptysis|oesophageal balloon tamponade/.test(t)) return at("emergencies",7);
+  if (/andexanet|idarucizumab|prothrombin complex concentrate/.test(t)) return at("emergencies",2);
+  if (/cryoprecipitate|fibrinogen concentrate/.test(t)) return at("therapeutic",1);
+  if (/breech delivery|external cephalic version/.test(t)) return at("specialty",4);
+  if (/bronchoalveolar lavage|transbronchial needle aspiration|endobronchial ultrasound/.test(t)) return at("diagnostic",0);
+  if (/fishhook|fish.hook/.test(t)) return at("minor-surgery",4);
+  if (/chest wall oscillation/.test(t)) return at("therapeutic",2);
+  if (/intralesional triamcinolone.*alopecia|intramuscular hydroxocobalamin/.test(t)) return at("therapeutic",0);
+  if (/mucocele|salivary duct stone/.test(t)) return at("specialty",7);
+  if (/neurofibroma.*excision/.test(t)) return at("minor-surgery",1);
+  if (/hearing.*vision screening/.test(t)) return at("specialty",5);
+  if (/^diagnostic paracentesis/.test(t)) return at("diagnostic",0);
+  if (/paracentesis/.test(t)&&!/anterior chamber/.test(t)) return at("specialty",6);
+  if (/skin tear management/.test(t)) return at("therapeutic",4);
+
+  if (/\benvenom|antivenom|snakebite|spider bite|jellyfish|stonefish|blue.ringed octopus|toxicity|poisoning|toxic alcohol|methaemoglobinaemia|digoxin.specific|sulfonylurea.induced|cyanide poisoning/.test(t)) return at("emergencies",6);
+  if (/shoulder dystocia|cord prolapse|eclampsia|postpartum haemorrhage|uterine (compression suture|tamponade)|bakri|b.lynch|perimortem caesarean|emergency.*caesarean|resuscitative hysterotomy|neonatal collapse|neonatal resuscitation/.test(t)) return at("emergencies",8);
+  if (/thoracotomy|laparotomy.*trauma|trauma laparotomy|fasciotomy|escharotomy|reboa|resuscitative endovascular|splenectomy|burr hole|craniostomy|surgical decompression|open pericardiotomy|compartment.*pressure|damage control|abdominal stab wound|emergency (drainage|reduction|salpingectomy|dorsal slit|washout)|testicular torsion.*detorsion|dorsal slit.*prepuce/.test(t)) return at("emergencies",3);
+  if (/cardioversion|defibrillation|cardiac pacing|cardiac massage|carotid sinus massage|modified valsalva|disaster triage/.test(t)) return at("emergencies",0);
+  if (/extracorporeal membrane oxygenation|\becmo\b|intra.aortic balloon pump|swan.ganz|targeted temperature management|intracranial pressure|external ventricular drain|crrt|continuous renal replacement|transvesical pressure|prone positioning.*ards|lumbar drain/.test(t)) return at("emergencies",7);
+  if (/traumatic digit amputation|high.pressure injection injury|severe hypothermia|heat stroke/.test(t)) return at("emergencies",4);
+  if (/cpap.*sleep apnoea|sleep apnoea.*cpap/.test(t)) return at("therapeutic",2);
+  if (/non.invasive (positive pressure )?ventilation|\bniv\b|bipap|laryngeal mask|supraglottic airway|i.gel|tracheostomy|endotracheal tube|video.laryngoscop|fibreoptic.*intubat|fiberoptic.*intubat|cricoid pressure|jet ventilation|rigid laryngoscop/.test(t)) return at("emergencies",1);
+  if (/arterial line|artery cannulation|central (venous )?catheterisation|central line|central venous catheter|venous cut.?down|picc|peripherally inserted central catheter|massive clot retention/.test(t)) return at("emergencies",2);
+  if (/blood gas|abg sampling|heel.prick|specimen|diagnostic paracentesis|diagnostic peritoneal lavage|fine.needle aspiration|core needle biopsy/.test(t)) return at("diagnostic",0);
+  if (/ankle.brachial|abpi|transcranial doppler|audiometr|tympanometr|perimetry|visual field testing|tonometr|intraocular pressure|head impulse test|dix.hallpike/.test(t)) return at("diagnostic",5);
+  if (/therapeutic paracentesis|peritoneal dialysis|dialysis catheter/.test(t)) return at("specialty",8);
+  if (/fren[eo]tomy|frenectomy|dental|tooth|lingual fren|oral leukoplakia|mucocele.*lip|ranula|sialolith|parotid duct|temporomandibular|mandibular \(tmj\)/.test(t)) return at("specialty",7);
+  if (/chalazion|pterygium|punctal plug|nasolacrimal|hyphema|ocular|corneal|eyelid|subconjunctival|canalicular/.test(t) && !/emergency|acute glaucoma|chemical.*burn/.test(t)) return at("specialty",0);
+  if (/epley|semont|barbecue \(lempert\)|bppv|nasendoscop|sialolith|parotid duct|ear wick|auricular|nasal|choanal|epistaxis/.test(t) && !/emergency|drainage.*septal haematoma|septal haematoma/.test(t)) return at("specialty",1);
+  if (/inguinal hernia.*reduction|incarcerated.*hernia|rectal prolapse.*reduction|rectal foreign body|faecal (disimpaction|impaction)|anoscopy|sigmoid volvulus/.test(t)) return at("specialty",6);
+  if (/urethral|suprapubic cystostomy|bladder irrigation|prostate biopsy|spermatocele|hydrocele|priapism|penile/.test(t) && !/aspiration in infants|aspiration.*infant|ring block|nerve block|emergency/.test(t)) return at("specialty",3);
+  if (/nerve block|brachial plexus block|plane \(tap\) block|rectus sheath block|fascia iliaca.*block|ganglion block|regional anaesth|bier block|subarachnoid.*anaesth|local anaesthetic infiltrat|epidural blood patch/.test(t) && !/emergency|toxicity/.test(t)) return at("foundations",1);
+
   if (/emergency|tension pneumothorax|cardiac tamponade|cricothyro|intercostal (chest )?drain|lateral canthotomy|septal haematoma|post-tonsillectomy haemorrhage/.test(t)) {
     if (/toxicity|reaction|visual loss|complication|vascular occlusion/.test(t)) return at("emergencies", 5);
     if (/cricothyro|intercostal|pneumothorax|tamponade|canthotomy|haematoma|haemorrhage/.test(t)) return at("emergencies", 3);
@@ -42,8 +80,8 @@ export function part4Placement(title: string, section = ""): Placement {
   if (/fine.needle aspiration biopsy|core needle biopsy/.test(t)) return at("diagnostic",0);
   const recon: Record<string, number> = { advancement: 1, rotation: 2, transposition: 3, "special-sites": 4, grafts: 5 };
   if (section in recon) return at("reconstruction", recon[section]!);
-  if (/skin flap|skin graft|tension lines|cosmetic unit|elliptical excision|facial vascular.*danger zone|undermining|flap salvage/.test(t)) return at("reconstruction", /graft/.test(t) ? 5 : /flap/.test(t) ? 1 : 0);
-  if (/skin prick|dermoscop|skin biops|shave.{0,30}biops|punch.{0,30}biops|excision biops|wood.s lamp|skin scraping|koh test/.test(t)) return at("diagnostic", 3);
+  if (/\bflap\b|\bplasty\b|skin graft|tension lines|cosmetic unit|elliptical excision|facial vascular.*danger zone|undermining|flap salvage/.test(t)) return at("reconstruction", /graft|z.plasty|salvage/.test(t) ? 5 : /rotation|curvilinear/.test(t) ? 2 : /transposition|rhomboid|bilobed|trilobed|dufourmentel|banner|limberg/.test(t) ? 3 : /flap|plasty/.test(t) ? 1 : 0);
+  if (/skin prick|dermoscop|skin (?:punch )?biops|shave.{0,30}biops|punch.{0,30}biops|excision biops|wood.s lamp|skin scraping|koh test|potassium hydroxide/.test(t)) return at("diagnostic", 3);
   if (/venepuncture|phlebotomy|blood sample|blood collection|lumbar puncture|suprapubic bladder aspiration|pleural aspiration|pleural tap|pleural biopsy|mantoux|tuberculosis.*skin test|skin test.*tuberculosis|fine-needle aspiration biopsy/.test(t)) return at("diagnostic", 0);
   if (/ecg|electrocardiogram|spirometr|peak.*flow|ankle.brachial|ambulatory blood pressure|holter|pulse oximetry|orthostatic bp/.test(t)) return at("diagnostic", 1);
   if (/ultrasound|sonograph|pocus/.test(t) && !/injection|aspirat/.test(t)) return at("diagnostic", 2);
@@ -53,10 +91,10 @@ export function part4Placement(title: string, section = ""): Placement {
   if (/cervical|iucd|\biud\b|contracept|implanon|mirena|bartholin|endometrial|pessar|speculum|breast examination|tubal|sterilisation|termination of pregnancy|sexually assaulted woman|vacuum aspiration/.test(t)) return at("specialty", 2);
   if (/\beye\b|corneal|conjunctiv|intraocular|ophthalm|slit lamp|tonometr|perimetry|fluorescein|eyelid/.test(t)) return at("specialty", 0);
   if (/\bear\b|earlobe|auricular|nasal|epistaxis|nose bleed|mouth|throat|tonsil|quinsy|peritonsillar|audiometr|tympanometr|dental|frenotomy/.test(t)) return at("specialty", 1);
-  if (/haemorrhoid|perianal|anal fissure|fistula-in-ano|pilonidal|proctoscop|sigmoidoscop/.test(t)) return at("specialty", 6);
+  if (/haemorrhoid|perianal|anal fissure|fistula-in-ano|pilonidal|proctoscop|sigmoidoscop|anoscopy|ischiorectal/.test(t)) return at("specialty", 6);
   if (/growth chart|developmental milestone|newborn check|head circumference|healthy kids|neonat|kangaroo mother|phototherapy|child abuse|hearing and vision screening/.test(t)) return at("specialty", 5);
   if (/suture|suturing|wound closure|steri.strip|hair apposition|wound glue|glue and/.test(t)) return at("minor-surgery", 0);
-  if (/toenail|ingrown|ingrowing|nail bed|subungual|nail and fingertip|nail wedge/.test(t)) return at("minor-surgery", 3);
+  if (/toenail|ingrown|ingrowing|nail bed|subungual|nail and fingertip|nail wedge|nail avulsion|paronychia/.test(t)) return at("minor-surgery", 3);
   if (/abscess|felon/.test(t)) return at("minor-surgery", 2);
   if (/foreign bod|fish.hook|tick removal|ring removal/.test(t)) return at("minor-surgery", 4);
   if (/cyst excision|sebaceous|epidermoid|lipoma|cryotherap|curettage|electrosurg|electrotherap|warts?|molluscum|pyogenic granuloma|skin tag/.test(t) && !/baker.s cyst|ganglion/.test(t)) return at("minor-surgery", 1);
@@ -346,7 +384,8 @@ export const SOURCE_GROUPS: readonly (readonly string[])[] = [
     "safpm-107-diagnose-and-inject-trochanteric-bursitis"
   ]
 ];
-export const ILLUSTRATED_SLUGS = new Set<string>(["chapter-045-skin-biopsy-cryotherapy-and-electrotherapy","chapter-097-suturing-a-laceration","chapter-127-incision-and-drainage-of-an-abscess","companion-001-wound-closure-sutures-glue-strips-staples-hair-apposition","det-001-ear-foreign-body-removal","det-002-corneal-conjunctival-foreign-body-removal","det-032-digital-wrist-nerve-blocks","det-036-joint-aspiration-injection-knee-shoulder","procedure-006-paediatric-lumbar-puncture","procedure-025-removal-of-foreign-bodies-from-the-ear","procedure-029-drainage-of-peritonsillar-abscess-quinsy","procedure-030-management-of-epistaxis","procedure-032-drainage-of-peritonsillar-abscess","procedure-035-skin-biopsy-shave-punch-incisional-excisional-and-saucerisat","procedure-041-incision-and-drainage-of-cutaneous-abscesses","procedure-053-caesarean-section-lower-segment-caesarean-delivery","safpm-008-perform-a-lumbar-puncture-in-a-child","safpm-037-remove-a-foreign-body-from-the-ear-canal","safpm-041-drain-a-peritonsillar-abscess-or-quinsy","safpm-042-manage-epistaxis-or-a-nose-bleed","safpm-062-do-a-caesarean-section","safpm-108-examine-aspirate-and-inject-an-inflamed-knee","safpm-132-administer-general-anaesthesia","safpm-137-administer-regional-anaesthesia-and-local-blocks","sheet-002-relaxed-skin-tension-lines-rstls-cosmetic-units","sheet-003-local-anaesthesia-field-blocks-infiltration-technique","sheet-004-suture-materials-needles-closure-choice","sheet-005-suturing-techniques-knots-wound-edge-eversion","sheet-006-shave-punch-incisional-biopsies","sheet-007-excisional-biopsy-elliptical-excision","sheet-011-single-advancement-flap-u-plasty-rectangular-advancement","sheet-015-v-y-advancement-flap","sheet-025-bilobed-flap-zitelli-design","sheet-026-trilobed-flap","sheet-038-abscess-incision-drainage-hilton-s-method","sheet-040-epistaxis-management-chemical-cautery"]);
+/** Verified presence in the source catalogue, including registered plates and embedded Markdown images; not clinical image validation. */
+export const ILLUSTRATED_SLUGS = new Set<string>(["companion-001-wound-closure-sutures-glue-strips-staples-hair-apposition","det-001-ear-foreign-body-removal","sheet-002-relaxed-skin-tension-lines-rstls-cosmetic-units","det-002-corneal-conjunctival-foreign-body-removal","sheet-003-local-anaesthesia-field-blocks-infiltration-technique","sheet-004-suture-materials-needles-closure-choice","sheet-005-suturing-techniques-knots-wound-edge-eversion","sheet-006-shave-punch-incisional-biopsies","procedure-006-paediatric-lumbar-puncture","det-006-circumcision-adult-child","sheet-007-excisional-biopsy-elliptical-excision","det-007-hip-dislocation-reduction","safpm-008-perform-a-lumbar-puncture-in-a-child","det-008-knee-patella-ankle-dislocations","sheet-011-single-advancement-flap-u-plasty-rectangular-advancement","det-011-scars-keloids-treatment","det-014-plaster-splints-casts","sheet-015-v-y-advancement-flap","procedure-015-office-spirometry","det-015-intercostal-chest-drain","det-016-needle-decompression-tension-pneumothorax","det-018-urinary-catheterisation","det-019-nasogastric-orogastric-tube","det-020-trauma-primary-secondary-survey-gcs","det-023-blood-transfusion-safe-administration","det-024-vasectomy","sheet-025-bilobed-flap-zitelli-design","procedure-025-removal-of-foreign-bodies-from-the-ear","det-025-wound-cleansing-irrigation-debridement","sheet-026-trilobed-flap","sheet-027-banner-flap","sheet-028-multiple-rhomboid-flaps","sheet-029-multiple-transposition-flaps","procedure-029-drainage-of-peritonsillar-abscess-quinsy","det-029-blood-components-indications","procedure-030-management-of-epistaxis","det-030-transfusion-reactions","det-031-massive-transfusion","det-032-digital-wrist-nerve-blocks","procedure-032-drainage-of-peritonsillar-abscess","det-033-elbow-dislocation-reduction-splint","sheet-034-w-plasty-of-the-lower-lip-perioral-reconstructions","det-034-distal-radius-fracture-reduction-splint","det-035-ankle-fracture-reduction-splint","procedure-035-skin-biopsy-shave-punch-incisional-excisional-and-saucerisat","det-036-joint-aspiration-injection-knee-shoulder","sheet-037-ingrowing-toenail-partial-nail-avulsion-chemical-phenolisati","safpm-037-remove-a-foreign-body-from-the-ear-canal","det-037-nail-bed-repair-subungual-haematoma","sheet-038-abscess-incision-drainage-hilton-s-method","sheet-040-composite-skin-cartilage-grafts","sheet-040-epistaxis-management-chemical-cautery","sheet-041-pedicled-interpolation-flaps-paramedian-forehead-flap","safpm-041-drain-a-peritonsillar-abscess-or-quinsy","procedure-041-incision-and-drainage-of-cutaneous-abscesses","safpm-042-manage-epistaxis-or-a-nose-bleed","chapter-045-skin-biopsy-cryotherapy-and-electrotherapy","safpm-048-remove-an-ingrowing-toenail","procedure-053-caesarean-section-lower-segment-caesarean-delivery","safpm-062-do-a-caesarean-section","safpm-096-remove-percutaneous-foreign-bodies","chapter-097-suturing-a-laceration","safpm-108-examine-aspirate-and-inject-an-inflamed-knee","chapter-127-incision-and-drainage-of-an-abscess","safpm-132-administer-general-anaesthesia","safpm-137-administer-regional-anaesthesia-and-local-blocks","procedure-202-punch-excision","procedure-203-punch-elevation","procedure-205-spacer-therapy-following-subcision","procedure-208-acoustic-wave-therapy-for-cellulite","procedure-209-cryolipolysis","procedure-210-high-intensity-focused-electromagnetic-body-contouring","procedure-211-focused-ultrasound-body-contouring","procedure-212-pulsed-dye-laser-for-striae-rubrae","procedure-213-topical-tretinoin-for-striae-rubrae","procedure-214-radiofrequency-microneedling-for-striae-albae","procedure-215-calcium-hydroxylapatite-and-platelet-rich-plasma-for-striae-","procedure-216-hyaluronic-acid-blanching-for-horizontal-neck-lines","procedure-217-calcium-hydroxylapatite-micro-droplets-for-horizontal-neck-l","procedure-218-onabotulinumtoxina-for-vertical-platysmal-bands","procedure-219-light-based-treatment-for-poikiloderma-of-civatte","procedure-223-botulinum-lip-flip","procedure-228-vitiligo-camouflage","procedure-230-subcutaneous-skin-only-facelift","procedure-231-smas-plication-imbrication","procedure-232-lower-blepharoplasty","procedure-235-upper-limb-brachioplasty"]);
 const groupBySlug = new Map(SOURCE_GROUPS.flatMap(g => g.map(slug => [slug, g[0]!] as const)));
 export type ProcedureGroup = { primary: AtlasEntry; versions: AtlasEntry[]; aliases: AtlasEntry[]; illustrated: boolean };
 export function catalogueGroups(entries: readonly AtlasEntry[]): ProcedureGroup[] {
@@ -365,3 +404,17 @@ export function catalogueGroups(entries: readonly AtlasEntry[]): ProcedureGroup[
 }
 export const matchesGroup = (g: ProcedureGroup, q: string) => [g.primary, ...g.versions, ...g.aliases].some(e => [e.title,e.code,e.summary].join(" ").toLowerCase().includes(q));
 export function chapterFor(p: Placement) { return PART4_CHAPTERS.find(c => c.id === p.chapter)!; }
+
+export const PROCEDURE_PURPOSES = ["diagnostic","therapeutic","surgical","emergency","foundations"] as const;
+export type ProcedurePurpose = typeof PROCEDURE_PURPOSES[number];
+/** Navigation facet only, not a recommendation about scope or urgency for an individual patient. */
+export function procedurePurposes(title:string,section=""):ProcedurePurpose[] {
+  const t=title.toLowerCase(),p=part4Placement(title,section),types=new Set<ProcedurePurpose>();
+  if(p.chapter==="foundations")types.add("foundations");
+  if(p.chapter==="diagnostic"||/diagnostic|examination|assessment|biops|sampling|test\b|testing|record.*ecg|screening|tonometr|perimetry|aspiration/.test(t))types.add("diagnostic");
+  if(p.chapter==="minor-surgery"||p.chapter==="reconstruction"||/surgery|surgical|excis|incision|repair|flap|graft|circumcis|vasectom|drainage|laparotomy|suturing|cricothyro|canthotomy|marsupialis|thoracotomy/.test(t))types.add("surgical");
+  if(p.chapter==="emergencies")types.add("emergency");
+  if(p.chapter==="therapeutic"||/inject|infusion|transfusion|treatment|therapy|irrigation|catheter|splint|cast|reduction|inhaler|nebulis|oxygen|aspirat|drainage|immunis|vaccin|removal/.test(t))types.add("therapeutic");
+  if(!types.size)types.add("therapeutic");
+  return PROCEDURE_PURPOSES.filter(k=>types.has(k));
+}

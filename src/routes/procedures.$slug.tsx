@@ -11,7 +11,9 @@ import { useAllOverrides, useIsOwnerOnly, useIsOwner } from "@/lib/owner";
 import { EducationNotice } from "@/components/EducationNotice";
 import { hiddenSheet } from "@/lib/hiddenSheets";
 import { atlasSlugOk, type AtlasEntry, type AtlasSheet } from "@/lib/procedureAtlas";
-import { PART4_CHAPTERS, catalogueGroups, chapterFor, part4Placement } from "@/lib/procedureCatalogue";
+import { ProcedureSourceVersions, ProcedurePlate } from "@/components/ProcedureSourceVersions";
+import { collectProcedurePlates } from "@/lib/procedureSourceCompare";
+import { PART4_CHAPTERS, catalogueGroups, chapterFor, part4Placement, procedurePurposes } from "@/lib/procedureCatalogue";
 
 export const Route = createFileRoute("/procedures/$slug")({
   loader: async ({ params }) => {
@@ -62,10 +64,11 @@ function SheetInner({ p }: { p: AtlasSheet }) {
       <p className="mt-2 text-xs text-muted-foreground">4.{chapterNumber}.{placement.sub+1} {chapter.sub[placement.sub]}</p>
       <p className="mt-2 font-mono text-xs text-muted-foreground">{p.code}{p.difficulty ? ` · ${p.difficulty}` : ""}</p>
       <h1 className="font-display text-3xl font-bold">{p.title}</h1>
+      <div className="mt-2 flex flex-wrap gap-1">{procedurePurposes(p.title,p.section).map(t=><span key={t} className="rounded-full border px-2 py-0.5 text-xs capitalize">{t}</span>)}</div>
       <EducationNotice procedures />
       <Contents sections={p.sections} />
-      {sources.length > 0 && <details className="mt-4 rounded-md border p-3 text-sm"><summary className="cursor-pointer font-semibold">Other source versions and illustrations</summary><ul className="mt-2 space-y-2">{sources.map(x => <li key={x.slug}><Link to="/procedures/$slug" params={{ slug:x.slug }} className="hover:underline">{x.code} · {x.title}</Link></li>)}</ul></details>}
-      {editor && p.plates.length === 0 && !p.sections.some((s) => s.md.includes("![")) && (
+      <ProcedureSourceVersions key={p.slug} primary={p} sources={sources} />
+      {editor && !group?.illustrated && p.plates.length === 0 && !p.sections.some((s) => s.md.includes("![")) && (
         <div className="mt-4 rounded-md border-2 border-dashed bg-muted p-8 text-center text-sm text-muted-foreground">Picture to come</div>
       )}
       {p.sections.map((s, i) => (
@@ -76,12 +79,7 @@ function SheetInner({ p }: { p: AtlasSheet }) {
           </div>
         </section>
       ))}
-      {p.plates.map((pl, i) => (
-        <figure key={i} className="mt-4">
-          <a href={pl.url} target="_blank" rel="noopener noreferrer" aria-label={`Enlarge illustration ${i+1}`}><img src={pl.url} alt={pl.caption || `${p.title} plate ${i+1}`} loading="lazy" className="w-full rounded-md border bg-white object-contain" /></a>
-          <PictureEditor url={pl.url} page={`/procedures/${p.slug}`} />{pl.caption && <figcaption className="mt-1 text-xs text-muted-foreground">{pl.caption ? <span className="block text-sm text-foreground">{pl.caption}</span> : null}</figcaption>}
-        </figure>
-      ))}
+      {p.plates.length>0&&<section className="mt-4 space-y-3"><h2 className="font-display text-xl font-bold">Procedure illustrations</h2>{collectProcedurePlates([p]).map(plate=><ProcedurePlate key={plate.url} plate={plate} page={`/procedures/${p.slug}`}/>)}</section>}
       <AussieSourceLibrary targetSlug={p.slug} />
       {p.checklist.length > 0 && (
         <section className="mt-4 rounded-md border p-4 text-sm">

@@ -6,7 +6,7 @@ import { AussieSourceLibrary } from "@/components/AussieSourceLibrary";
 import { RecoveredProcedures } from "@/components/RecoveredProcedures";
 import { hiddenSheet } from "@/lib/hiddenSheets";
 import type { AtlasEntry } from "@/lib/procedureAtlas";
-import { PART4_CHAPTERS, catalogueGroups, matchesGroup, part4Placement, type ProcedureGroup } from "@/lib/procedureCatalogue";
+import { PART4_CHAPTERS, catalogueGroups, matchesGroup, part4Placement, procedurePurposes, PROCEDURE_PURPOSES, type ProcedurePurpose, type ProcedureGroup } from "@/lib/procedureCatalogue";
 import { procedures } from "@/lib/chapters";
 import { PROCEDURE_PAGES } from "@/lib/procedurePages";
 import { EducationNotice } from "@/components/EducationNotice";
@@ -57,6 +57,7 @@ function AtlasInner({ all }: { all: AtlasEntry[] }) {
   const [q, setQ] = useState("");
   const [illustrated, setIllustrated] = useState(false);
   const [selected, setSelected] = useState("");
+  const [purpose, setPurpose] = useState<ProcedurePurpose | "">("");
   useEffect(() => {
     const expand = () => { const id = window.location.hash.slice(1); if (!id.startsWith("cat-")) return; const root = document.getElementById(id); const target = root?.querySelector("details"); if (target) target.open = true; };
     expand(); window.addEventListener("hashchange", expand); return () => window.removeEventListener("hashchange", expand);
@@ -69,8 +70,8 @@ function AtlasInner({ all }: { all: AtlasEntry[] }) {
   const prUnique = allPR.filter((p, i) => !attachedPR.has(p.t) && allPR.findIndex(t => t.t === p.t) === i);
   const visible = groups.filter(g => (!illustrated || g.illustrated || groupPR(g).some(p => p.slug)) && (!ql || matchesGroup(g, ql) || groupPR(g).some(p => ("PR"+p.seq+" "+p.t).toLowerCase().includes(ql))));
   const pr = prUnique.filter(p => (!illustrated || !!p.slug) && (!ql || ("PR"+p.seq+" "+p.t+" "+p.chapter).toLowerCase().includes(ql)));
-  const filtered = visible.filter(g => !selected || part4Placement(g.primary.title, g.primary.section).chapter === selected);
-  const filteredPR = pr.filter(p => !selected || part4Placement(p.t).chapter === selected);
+  const filtered = visible.filter(g => (!selected || part4Placement(g.primary.title, g.primary.section).chapter === selected) && (!purpose || [g.primary,...g.versions].some(e=>procedurePurposes(e.title,e.section).includes(purpose))));
+  const filteredPR = pr.filter(p => (!selected || part4Placement(p.t).chapter === selected) && (!purpose || procedurePurposes(p.t).includes(purpose)));
   const count = filtered.length + filteredPR.length;
   return (
     <main className="mx-auto max-w-5xl p-4 sm:p-6">
@@ -80,14 +81,16 @@ function AtlasInner({ all }: { all: AtlasEntry[] }) {
       <p className="mt-2 text-sm text-muted-foreground">{groups.length} procedure topics · {prUnique.length} additional earlier topics</p>
       <div className="mt-4 grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
         <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search procedure, synonym or number…" aria-label="Search procedures" className="w-full rounded-md border bg-background px-3 py-2" />
-        <label className="flex items-center gap-2 rounded-md border bg-card px-3 py-2 text-sm"><input type="checkbox" checked={illustrated} onChange={e => setIllustrated(e.target.checked)} /> Known uploaded illustrations</label>
+        <label className="flex items-center gap-2 rounded-md border bg-card px-3 py-2 text-sm"><input type="checkbox" checked={illustrated} onChange={e => setIllustrated(e.target.checked)} /> Illustrated procedures</label>
       </div>
       <label className="mt-3 block text-sm font-semibold" htmlFor="part4Category">Category</label>
       <select id="part4Category" value={selected} onChange={e => setSelected(e.target.value)} className="mt-1 w-full rounded-md border bg-background px-3 py-2 text-sm">
         <option value="">All categories</option>
         {PART4_CHAPTERS.map((c, i) => <option key={c.id} value={c.id}>4.{i+1} {c.label}</option>)}
       </select>
-      {(ql || illustrated || selected) && <p aria-live="polite" className="mt-3 text-sm text-muted-foreground">{count} matching topics</p>}
+      <label className="mt-3 block text-sm font-semibold" htmlFor="part4Purpose">Procedure type</label>
+      <select id="part4Purpose" value={purpose} onChange={e=>setPurpose(e.target.value as ProcedurePurpose | "")} className="mt-1 w-full rounded-md border bg-background px-3 py-2 text-sm"><option value="">All procedure types</option>{PROCEDURE_PURPOSES.map(p=><option key={p} value={p}>{p.charAt(0).toUpperCase()+p.slice(1)}</option>)}</select>
+      {(ql || illustrated || selected || purpose) && <p aria-live="polite" className="mt-3 text-sm text-muted-foreground">{count} matching topics</p>}
       <nav aria-label="Procedure chapters" className="mt-4 grid gap-2 sm:grid-cols-2">
         {PART4_CHAPTERS.map((c, i) => {
           const n = filtered.filter(g => part4Placement(g.primary.title,g.primary.section).chapter === c.id).length + filteredPR.filter(p => part4Placement(p.t).chapter === c.id).length;
@@ -99,7 +102,7 @@ function AtlasInner({ all }: { all: AtlasEntry[] }) {
         const legacy = filteredPR.filter(p => part4Placement(p.t).chapter === c.id);
         if (!items.length && !legacy.length) return null;
         return <section key={c.id} id={"cat-"+c.id} className="mt-6 scroll-mt-4 rounded-lg border bg-card">
-          <details open={!!ql || !!selected || illustrated || undefined}>
+          <details open={!!ql || !!selected || illustrated || !!purpose || undefined}>
             <summary className="cursor-pointer rounded-t-lg bg-navy px-4 py-3 font-display text-lg font-bold text-primary-foreground">
               4.{ci+1} {c.label} <span className="ml-2 text-sm font-normal">({items.length+legacy.length})</span>
             </summary>
@@ -108,7 +111,7 @@ function AtlasInner({ all }: { all: AtlasEntry[] }) {
                 const gs = items.filter(g => part4Placement(g.primary.title,g.primary.section).sub === si);
                 const ps = legacy.filter(p => part4Placement(p.t).sub === si);
                 if (!gs.length && !ps.length) return null;
-                return <details key={label} open={!!ql || !!selected || illustrated || undefined} className="rounded-md border">
+                return <details key={label} open={!!ql || !!selected || illustrated || !!purpose || undefined} className="rounded-md border">
                   <summary className="cursor-pointer px-3 py-3 font-semibold">4.{ci+1}.{si+1} {label} <span className="ml-1 text-xs font-normal text-muted-foreground">({gs.length+ps.length})</span></summary>
                   <ul className="space-y-2 px-3 pb-3">
                     {gs.map(g => <ProcedureTile key={g.primary.slug} group={g} owner={isOwner} removed={removed} />)}
@@ -124,7 +127,7 @@ function AtlasInner({ all }: { all: AtlasEntry[] }) {
         </section>;
       })}
       {!count && <p className="mt-6 text-muted-foreground">No procedures match.</p>}
-      <details className="mt-6 rounded-md border p-3"><summary className="cursor-pointer font-semibold">References & earlier source material</summary><AussieSourceLibrary /><RecoveredProcedures /></details>
+      <details className="mt-6 rounded-md border p-3"><summary className="cursor-pointer font-semibold">References & earlier source material</summary><AussieSourceLibrary /><RecoveredProcedures catalogue={groups} /></details>
     </main>
   );
 }
