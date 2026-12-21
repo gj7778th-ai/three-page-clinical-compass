@@ -35,10 +35,10 @@ export function ProcedureSourceVersions({primary,sources}:{primary:AtlasSheet;so
   const additional=collectProcedurePlates(loaded??[]).filter(p=>!existing.has(p.url));
   if(!sources.length)return null;
   return <details className="mt-4 rounded-lg border bg-card p-4">
-    <summary className="cursor-pointer font-semibold">Related source versions & illustrations ({sources.length})</summary>
-    <p className="mt-2 text-sm text-muted-foreground">Original sources are preserved separately. Differences in technique, age group, precautions or recommendations must be reviewed before combining content.</p>
+    <summary className="cursor-pointer font-semibold">Supplementary / archived source material & illustrations ({sources.length})</summary>
+    <p className="mt-2 text-sm text-muted-foreground">Use the main procedure chapter as the starting point. Supplementary sources can contain historical instructions, different age groups or conflicting recommendations; they are not interchangeable current protocols. Distinct illustrations are retained for review.</p>
     <ul className="mt-2 space-y-1 text-sm">{sources.map(x=><li key={x.slug}><Link className="underline" to="/procedures/$slug" params={{slug:x.slug}}>{x.code} · {x.title}</Link></li>)}</ul>
-    <button disabled={busy} onClick={compare} type="button" className="mt-3 rounded border px-3 py-2 text-sm font-semibold">{busy?"Loading sources…":loaded?"Reload source comparison":"Compare all versions here"}</button>
+    <button disabled={busy} onClick={compare} type="button" className="mt-3 rounded border px-3 py-2 text-sm font-semibold">{busy?"Loading sources…":loaded?"Reload source comparison":"Show supplementary sources and images"}</button>
     {errors.length>0&&<p role="alert" className="mt-2 text-sm text-destructive">Unable to load: {errors.join("; ")}. Original links remain above.</p>}
     {loaded&&<>
       {additional.length>0&&<div className="mt-4 space-y-3"><h2 className="font-semibold">Additional distinct illustrations</h2>{additional.map(plate=><ProcedurePlate key={plate.url} plate={plate} page={`/procedures/${plate.sourceSlugs[0]??primary.slug}`}/>)}</div>}

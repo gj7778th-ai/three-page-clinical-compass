@@ -32,6 +32,16 @@ describe("Part 4 canonical catalogue and subchapters", () => {
     const lumbar=groups.filter(g=>/lumbar puncture/i.test(g.primary.title));
     expect(lumbar).toHaveLength(2);
   });
+  it("consolidates additional duplicate procedure and older source records into one topic", () => {
+    const groups=catalogueGroups(index);
+    for(const [primary, alternate] of [["Procedure 004","FPM 006"],["Procedure 005","FPM 007"],["Companion 001","Chapter 097"],["Procedure 035","Sheet 006"],["Procedure 035","Sheet 007"],["Procedure 150","Procedure 204"],["Procedure 149","Procedure 197"],["Procedure 046","FPM 118"]]){
+      const group=groups.find(g=>g.primary.code===primary);
+      expect(group?.versions.some(v=>v.code===alternate),alternate).toBe(true);
+      expect(groups.some(g=>g.primary.code===alternate),alternate).toBe(false);
+    }
+    expect(part4Placement("Umbilical venous catheterisation")).toEqual({chapter:"emergencies",sub:8});
+    expect(part4Placement("Local anaesthetic systemic toxicity emergency management")).toEqual({chapter:"emergencies",sub:5});
+  });
   it("does not conflate distinct flaps, and assigns every primary to a real subchapter", () => {
     const groups=catalogueGroups(index);
     expect(groups.some(g=>g.primary.code==="Sheet 013")).toBe(true);

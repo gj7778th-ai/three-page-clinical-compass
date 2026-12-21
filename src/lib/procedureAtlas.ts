@@ -1,8 +1,8 @@
 /** Part 4 procedure atlas: content built by scripts/build-procedure-atlas.py into public/procedure-atlas. */
-export type AtlasEntry = { slug: string; code: string; num: number; title: string; section: string; summary: string; stub: boolean; aliasOf?: string };
+export type AtlasEntry = { slug: string; code: string; num: number; title: string; section: string; summary: string; stub: boolean; aliasOf?: string; audit_status?: string };
 export type AtlasSheet = {
   aliasOf?: string;
-  slug: string; code: string; title: string; section: string; source?: string | null; difficulty?: string | null;
+  slug: string; code: string; title: string; section: string; source?: string | null; difficulty?: string | null; audit_status?: string;
   sections: { heading: string; md: string }[]; checklist: string[]; plates: { url: string; unverified?: boolean; caption?: string }[];
 };
 export const ATLAS_SECTIONS: { id: string; label: string; blurb: string }[] = [
