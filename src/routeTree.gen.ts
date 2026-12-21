@@ -441,7 +441,6 @@ export interface FileRoutesByFullPath {
   '/exam-studio/pesci': typeof ExamStudioPesciRoute
   '/exam-studio/progress': typeof ExamStudioProgressRoute
   '/exam-studio/soo-samp': typeof ExamStudioSooSampRoute
-  '/exam-studio/soo-samp': typeof ExamStudioSooSampRoute
   '/exam/$slug': typeof ExamSlugRoute
   '/gp-aids/$slug': typeof GpAidsSlugRoute
   '/guide/$slug': typeof GuideSlugRoute
@@ -507,6 +506,7 @@ export interface FileRoutesByTo {
   '/exam-studio/mock': typeof ExamStudioMockRoute
   '/exam-studio/pesci': typeof ExamStudioPesciRoute
   '/exam-studio/progress': typeof ExamStudioProgressRoute
+  '/exam-studio/soo-samp': typeof ExamStudioSooSampRoute
   '/exam/$slug': typeof ExamSlugRoute
   '/gp-aids/$slug': typeof GpAidsSlugRoute
   '/guide/$slug': typeof GuideSlugRoute
@@ -641,6 +641,7 @@ export interface FileRouteTypes {
     | '/exam-studio/mock'
     | '/exam-studio/pesci'
     | '/exam-studio/progress'
+    | '/exam-studio/soo-samp'
     | '/exam/$slug'
     | '/gp-aids/$slug'
     | '/guide/$slug'
@@ -706,6 +707,7 @@ export interface FileRouteTypes {
     | '/exam-studio/mock'
     | '/exam-studio/pesci'
     | '/exam-studio/progress'
+    | '/exam-studio/soo-samp'
     | '/exam/$slug'
     | '/gp-aids/$slug'
     | '/guide/$slug'
@@ -771,6 +773,7 @@ export interface FileRouteTypes {
     | '/exam-studio_/mock'
     | '/exam-studio_/pesci'
     | '/exam-studio_/progress'
+    | '/exam-studio_/soo-samp'
     | '/exam/$slug'
     | '/gp-aids/$slug'
     | '/guide/$slug'
@@ -837,6 +840,7 @@ export interface RootRouteChildren {
   ExamStudioMockRoute: typeof ExamStudioMockRoute
   ExamStudioPesciRoute: typeof ExamStudioPesciRoute
   ExamStudioProgressRoute: typeof ExamStudioProgressRoute
+  ExamStudioSooSampRoute: typeof ExamStudioSooSampRoute
   ExamSlugRoute: typeof ExamSlugRoute
   GpAidsSlugRoute: typeof GpAidsSlugRoute
   GuideSlugRoute: typeof GuideSlugRoute
@@ -1173,6 +1177,13 @@ declare module '@tanstack/react-router' {
       path: '/exam-studio/progress'
       fullPath: '/exam-studio/progress'
       preLoaderRoute: typeof ExamStudioProgressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exam-studio_/soo-samp': {
+      id: '/exam-studio_/soo-samp'
+      path: '/exam-studio/soo-samp'
+      fullPath: '/exam-studio/soo-samp'
+      preLoaderRoute: typeof ExamStudioSooSampRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/exam/': {
