@@ -6,6 +6,10 @@ export type RecoveryTopic = {key:string;title:string;items:RecoveredEntry[];atla
  * Each archived draft keeps its original number, content, review flag and source chunk.
  */
 export const RECOVERY_RELATED_TOPICS: Readonly<Record<number,string>> = {
+  "375": "comp-375-dix-hallpike-test",
+  "372": "comp-372-epley-manoeuvre",
+  "373": "comp-373-semont-manoeuvre",
+  "371": "comp-371-ear-wick-insertion",
   "1": "safpm-074-treat-a-bartholin-s-cyst-or-abscess",
   "2": "procedure-030-management-of-epistaxis",
   "3": "det-001-ear-foreign-body-removal",
