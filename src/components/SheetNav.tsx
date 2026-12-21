@@ -1,24 +1,22 @@
 import { Link } from "@tanstack/react-router";
-import { BackToChapter } from "./BackToChapter";
+import { PageNavigation } from "./PageNavigation";
+import { sheetChapter, neighbours } from "@/lib/readingNavigation";
+import { useAllOverrides, useIsOwner } from "@/lib/owner";
 
 type SheetRoute = "/guide/$slug" | "/pathways/$slug" | "/care-plan/$slug" | "/gp-aids/$slug" | "/exam/$slug" | "/ref/$slug";
-type Item = { slug: string; title: string };
+type Item = { slug: string; title: string; group?: string };
 
 /** Back to chapter/Book plus Previous/Next within the same list; shown at the top and bottom of every sheet. */
 export function SheetNav({ items, slug, route, back, backLabel }: { items: Item[]; slug: string; route: SheetRoute; back: string; backLabel: string }) {
-  const i = items.findIndex((x) => x.slug === slug);
-  const prev = i > 0 ? items[i - 1] : undefined;
-  const next = i >= 0 && i < items.length - 1 ? items[i + 1] : undefined;
-  const btn = "inline-flex min-w-0 items-center gap-1 rounded-md border bg-card px-3 py-1.5 text-sm font-medium hover:border-primary hover:bg-secondary";
-  return (
-    <nav aria-label="Sheet navigation" className="no-print my-3 flex flex-wrap items-center gap-2">
-      <Link to={back as never} className={btn}>← {backLabel}</Link>
-      <BackToChapter className={btn} />
-      <Link to="/book" className={btn}>📚 Book</Link>
-      <span className="ml-auto flex flex-wrap gap-2">
-        {prev && <Link to={route} params={{ slug: prev.slug }} className={btn} title={prev.title}>‹ Previous</Link>}
-        {next && <Link to={route} params={{ slug: next.slug }} className={btn} title={next.title}>Next ›</Link>}
-      </span>
-    </nav>
-  );
+  const owner = useIsOwner();
+  const kind = route === "/ref/$slug" ? "reference" : route === "/gp-aids/$slug" ? "gp-aid" : route === "/pathways/$slug" ? "pathway" : route === "/exam/$slug" ? (slug === "history" ? "history" : "exam") : "guide";
+  const { data: overrides } = useAllOverrides(kind);
+  const hidden = new Set((overrides ?? []).filter((x) => x.deleted && !owner).map((x) => x.key));
+  const grouped = route === "/gp-aids/$slug" ? items.map((x) => ({ ...x, group: x.slug.startsWith("ebm-") ? "EBM" : "GP Aids" })) : items;
+  const { prev, next } = neighbours(grouped, slug, hidden);
+  const chapter = sheetChapter(route, slug, back);
+  return <>
+    {back !== chapter && back !== "/book" && <div className="no-print mx-auto max-w-5xl px-4"><Link to={back.split("#")[0] as never} hash={back.split("#")[1] ?? ""} className="text-sm underline">← {backLabel}</Link></div>}
+    <PageNavigation label="Sheet navigation" chapter={chapter} prev={prev ? { to: route.replace("$slug", prev.slug), title: prev.title } : undefined} next={next ? { to: route.replace("$slug", next.slug), title: next.title } : undefined} />
+  </>;
 }

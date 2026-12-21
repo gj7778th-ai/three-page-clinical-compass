@@ -1,3 +1,4 @@
+import { HistoryChapter } from "@/components/HistoryChapter";
 import { StepControls } from "@/components/Sheets";
 import { MasterSheet } from "@/components/MasterSheet";
 import { usesMasterTemplate } from "@/lib/masterTemplate";
@@ -16,7 +17,7 @@ import { presentationChapters, MERGED_INTO } from "@/lib/chapters";
 
 const seqOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.n, i.seq] as const)));
 import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
-import { useIsOwner, useOverride, applyJsonOverride } from "@/lib/owner";
+import { useIsOwner, useOverride, useAllOverrides, applyJsonOverride } from "@/lib/owner";
 import { AdminSheets } from "@/components/AdminSheets";
 import { adminKind, isRequestPresentation } from "@/lib/nonClinical";
 import { QuickLookCard } from "@/components/QuickLookCard";
@@ -28,6 +29,7 @@ import { MentalHealthPresentation } from "@/components/MentalHealthPresentation"
 import type { Presentation } from "@/lib/presentations";
 
 function PresentationBody({ p, original }: { p: Presentation; original?: boolean }) {
+  if (p.number === 1957) return <HistoryChapter p={p} />;
   if (!original && usesMasterTemplate(p)) return <MasterSheet p={p} />;
   if (!original && isMixedSheet(p)) return <MixedSheet p={p} />;
   const category = classifyPresentation(p);
@@ -66,6 +68,7 @@ function Page() {
   const { p: base } = Route.useLoaderData();
   const sheetScope = useRef<HTMLDivElement>(null);
   const owner = useIsOwner();
+  const { data: allOverrides } = useAllOverrides("presentation");
   const { data: ov } = useOverride("presentation", String(base.number));
   const p = withPresentationNumber(applyJsonOverride(base, ov), base.number);
   const withdrawn = !!ov?.deleted && !owner;
@@ -76,25 +79,27 @@ function Page() {
   }, [base.number, withdrawn]); // eslint-disable-line react-hooks/exhaustive-deps
   if (ov?.deleted && !owner) return <Withdrawn />;
   const master = usesMasterTemplate(p) || isMixedSheet(p);
-  const ctx = chapterContext(p.number, (n) => builtNumbers.has(n));
+  const hidden = new Set((allOverrides ?? []).filter((x) => x.deleted && !owner).map((x) => Number(x.key)));
+  const ctx = chapterContext(p.number, (n) => builtNumbers.has(n) && !hidden.has(n));
   const prev = ctx?.prev, next = ctx?.next;
   const cnav = ctx && <ChapterNav name={ctx.name} slug={ctx.slug} prev={prev} next={next} />;
   return (
     <div className={master ? "chest-pain-page" : undefined}>
-      <nav className="no-print sticky top-0 z-10 flex items-center gap-2 bg-navy px-2 py-2 sm:gap-3 sm:px-4 text-primary-foreground">
+      <nav aria-label="Presentation quick navigation" className="no-print sticky top-0 z-10 flex flex-wrap items-center gap-2 bg-navy px-2 py-2 sm:gap-3 sm:px-4 text-primary-foreground">
         <Link to="/book" hash={ctx ? `chapter-${ctx.slug}` : ""} className="shrink-0 font-display text-lg font-bold">← <span className="hidden sm:inline">Back to chapter</span><span className="sm:hidden">Chapter</span></Link>
+        <Link to="/book" className="shrink-0 rounded border px-2 py-1 text-sm font-semibold">Back to Book</Link>
         <span className="min-w-0 flex-1 truncate">P{seqOf.get(p.number) ?? p.number} {p.presentation}</span>
         <QuickLookCard p={p as unknown as Record<string, unknown>} kind={adminKind(p.number, p.presentation)} title={p.presentation} num={p.number} />
         {prev && <Link to="/p/$num" params={{ num: String(prev.n) }} className="shrink-0 px-1 sm:px-2">‹ Prev</Link>}
         {next && <Link to="/p/$num" params={{ num: String(next.n) }} className="shrink-0 rounded bg-secondary text-secondary-foreground px-2 py-1 font-semibold sm:px-3">Next ›</Link>}
       </nav>
-      {ctx && !master && <ChapterNav name={ctx.name} slug={ctx.slug} prev={prev} next={next} title={`P${seqOf.get(p.number) ?? p.number} ${p.presentation}`} />}
+      {ctx && <ChapterNav name={ctx.name} slug={ctx.slug} prev={prev} next={next} title={`P${seqOf.get(p.number) ?? p.number} ${p.presentation}`} />}
       {/\b(rash(?:es)?|itch\w*|prurit\w*|blisters?|bulla\w*|skin|moles?|pigment\w*|naev\w*|eczema|dermat\w*|psoria\w*|urticaria|spots?|lesions?)\b/i.test(p.presentation) && (
         <p className="no-print mx-auto mt-3 max-w-5xl rounded-md border bg-card px-3 py-2 text-sm">Skin presentation: follow the <Link to="/ref/$slug" params={{ slug: "dermatology-scheme" }} className="font-semibold underline">dermatology consultation scheme</Link> (describe the lesion, pattern, pathways, biopsy and dermoscopy).</p>
       )}
       <OwnerToolbar kind="presentation" id={String(base.number)} source={base} />
-      {!master && <PresentationNavigator scope={sheetScope} sheetKey={base.number} />}
-      {!master && <StepControls />}
+      {!master && p.number !== 1957 && <PresentationNavigator scope={sheetScope} sheetKey={base.number} />}
+      {!master && p.number !== 1957 && <StepControls />}
       <div ref={sheetScope} className="sheet-wrap presentation-sheet-wrap flex flex-col overflow-x-auto">
         {p.mentalHealthAssessment ? <>
           <MentalHealthPresentation p={p} />

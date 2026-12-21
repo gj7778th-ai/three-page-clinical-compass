@@ -1,3 +1,4 @@
+import { READING_HOME } from "@/lib/readingNavigation";
 import { rememberChapter } from "@/lib/lastChapter";
 import { searchMatch } from "@/lib/termMatch";
 import { CLINICAL_PLATE_GROUPS, groupsByHome } from "@/lib/clinicalPlateGroups";
@@ -381,14 +382,5 @@ function TypeBadge({ n }: { n: number }) {
 }
 
 /** Chat-guide groups that belong inside a Part 1 chapter: articles show above that chapter's presentations. */
-const READING_HOME: Record<string, string> = {
-  "Combined Pathology and Imaging – Diagnostic Imaging & Interpretation": "Choosing & Interpreting Pathology",
-  "Combined Pathology and Imaging – Test Selection & Interpretation": "Choosing & Interpreting Pathology",
-  "Gynaecology & Obstetrics": "Gynaecology & Obstetrics", "Infections & Immunology": "Infections & Immunology",
-  "Blood & Bone Marrow": "Blood & Bone Marrow (incl. Myeloproliferative & Lymphomas)",
-  "Cannabis Medicine": "Cannabis Medicine", "Prescribing": "Prescribing & Medication Requests", "Teleconsultation": "Telehealth Consultations",
-  "Mental health": "Psychiatry & Mental Health", "Occupational & WorkCover": "Occupational Medicine", "Sports Medicine": "Sports Medicine & Injuries",
-  "Dermatology": "Skin", "Adolescent Health": "Paediatrics & Adolescents", "Forensic Medicine": "Miscellaneous",
-  "Insurance & Medicolegal": "Everyday Non-Clinical Scenarios", "Statutory & Disability Assessments": "Everyday Non-Clinical Scenarios",
-};
+
 function readingFor(chapter: string) { return CHAT_GUIDES.filter((g) => !g.hidden && READING_HOME[g.group] === chapter); }

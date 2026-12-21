@@ -1,4 +1,4 @@
-import { BackToChapter } from "@/components/BackToChapter";
+import { PageNavigation } from "@/components/PageNavigation";
 import { DiagnosticAccuracy } from "@/components/DiagnosticAccuracy";
 import { PictureBanner } from "@/components/PictureBanner";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
@@ -30,8 +30,10 @@ function Box({ title, color, children }: { title: string; color: string; childre
 function PosterPage() {
   const { system } = Route.useParams();
   const p = POSTERS[system]!;
+  const keys = Object.keys(POSTERS), idx = keys.indexOf(system), prev = keys[idx - 1], next = idx >= 0 ? keys[idx + 1] : undefined;
+  const nav = <PageNavigation chapter="/ref/posters" prev={prev ? { to: `/poster/${prev}` } : undefined} next={next ? { to: `/poster/${next}` } : undefined} />;
   return (
-    <main className="mx-auto max-w-[1500px] px-3 py-4"><BackToChapter className="no-print mb-2 inline-block rounded-md bg-navy px-3 py-1.5 text-sm font-bold text-primary-foreground" />
+    <main className="mx-auto max-w-[1500px] px-3 py-4">{nav}
       <Link to="/ref/$slug" params={{ slug: "posters" }} className="text-sm underline">← All system posters</Link>
       <h1 className="my-2 rounded-md bg-primary px-4 py-2 font-display text-2xl font-bold text-primary-foreground">{p.icon} {p.title} – Common History &amp; Examination Findings</h1>
       <div className="grid gap-3 lg:grid-cols-3">
@@ -82,6 +84,7 @@ function PosterPage() {
         <Box title="⚠ Red Flags – Urgent Assessment / Referral" color="red"><ul className="crosses">{p.redFlags.map((x) => <li key={x}><span>{x}</span></li>)}</ul></Box>
       </div>
       <p className="mt-2 text-xs text-muted-foreground">Sign pictures are illustrative teaching images. Numerical accuracy is displayed only with a test-specific study reference.</p>
+      {nav}
     </main>
   );
 }

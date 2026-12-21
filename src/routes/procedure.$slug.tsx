@@ -1,7 +1,7 @@
-import { BackToChapter } from "@/components/BackToChapter";
+import { PageNavigation } from "@/components/PageNavigation";
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import { PictureEditor } from "@/components/PictureEditor";
-import { PROCEDURE_IMAGES, type ProcedurePage } from "@/lib/procedurePages";
+import { PROCEDURE_IMAGES, PROCEDURE_PAGES, type ProcedurePage } from "@/lib/procedurePages";
 import { hiddenSheet } from "@/lib/hiddenSheets";
 import { useShowProcedures } from "@/lib/devPreview";
 import { ComingSoon } from "@/components/ComingSoon";
@@ -32,9 +32,12 @@ function Procedure() {
   const p = Route.useLoaderData();
   const show = useShowProcedures();
   if (!show || !p) return <ComingSoon part="Part 4 – Procedures" />;
+  const items = Object.entries(PROCEDURE_PAGES).map(([title, slug]) => ({ title, slug }));
+  const idx = items.findIndex((x) => x.slug === p.slug), prev = items[idx - 1], next = idx >= 0 ? items[idx + 1] : undefined;
+  const nav = <PageNavigation chapter="/procedures" prev={prev ? { to: `/procedure/${prev.slug}`, title: prev.title } : undefined} next={next ? { to: `/procedure/${next.slug}`, title: next.title } : undefined} />;
   const img = (k: string) => { const i = PROCEDURE_IMAGES[k]; return i ? <figure key={k} className="mt-4"><img src={i.src} alt={i.alt} loading="lazy" className="w-full rounded-md border bg-white" /><figcaption className="mt-1 text-xs text-muted-foreground">{i.alt}</figcaption><PictureEditor url={i.src} page={`/procedure/${p.slug}`} /></figure> : null; };
   return (
-    <main className="mx-auto max-w-5xl p-4 sm:p-6"><BackToChapter className="no-print mb-2 inline-block rounded-md bg-navy px-3 py-1.5 text-sm font-bold text-primary-foreground" />
+    <main className="mx-auto max-w-5xl p-4 sm:p-6">{nav}
       <Link to="/book" hash="procedures" className="text-sm text-muted-foreground hover:underline">← Part 4 Procedures</Link>
       <h1 className="mt-2 font-display text-3xl font-bold">{p.title}</h1>
       <EducationNotice procedures />
@@ -60,6 +63,7 @@ function Procedure() {
         <Box title="Aftercare & safety-netting" tab={4}><List items={p.aftercare} /></Box>
       </div>
       <section className="mt-4 text-[11px] text-muted-foreground"><h2 className="font-bold">References</h2><List items={p.references} /></section>
+      {nav}
     </main>
   );
 }

@@ -1,3 +1,4 @@
+import { BookPageReturns } from "@/components/BookPageReturns";
 import { SelectionToolbar } from "@/components/SelectionToolbar";
 import { PictureTools } from "@/components/PictureTools";
 import { HeadingPictureSpaces } from "@/components/PictureSpaces";
@@ -153,7 +154,7 @@ function RootComponent() {
       <OfflineGate>
       <SiteHeader />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <div id="main-content" tabIndex={-1} className="outline-hidden"><Outlet /></div>
+      <div id="main-content" tabIndex={-1} className="outline-hidden"><BookPageReturns /><Outlet /><BookPageReturns /></div>
       </OfflineGate>
       <p role="note" data-testid="accuracy-notice" className="border-t bg-secondary/60 px-4 py-3 pb-14 text-center text-xs text-muted-foreground print:hidden">
         ⚠ Please note: there may be inaccuracies in statistics, text, doses, images and other content. We are working on them continuously to provide correct information. Always check doses and clinical decisions against current guidelines.

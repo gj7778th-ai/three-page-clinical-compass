@@ -1,5 +1,5 @@
 import { AussieSourceLibrary } from "@/components/AussieSourceLibrary";
-import { BackToChapter } from "@/components/BackToChapter";
+import { PageNavigation } from "@/components/PageNavigation";
 import { createFileRoute, Link, notFound, redirect, type ErrorComponentProps } from "@tanstack/react-router";
 import { useShowProcedures } from "@/lib/devPreview";
 import { ComingSoon } from "@/components/ComingSoon";
@@ -7,10 +7,10 @@ import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { PictureEditor } from "@/components/PictureEditor";
-import { useIsOwner } from "@/lib/owner";
+import { useAllOverrides, useIsOwnerOnly, useIsOwner } from "@/lib/owner";
 import { EducationNotice } from "@/components/EducationNotice";
 import { hiddenSheet } from "@/lib/hiddenSheets";
-import { ATLAS_SECTIONS, atlasSlugOk, type AtlasSheet } from "@/lib/procedureAtlas";
+import { ATLAS_SECTIONS, atlasSlugOk, dedupeAtlas, procedureCategory, type AtlasEntry, type AtlasSheet } from "@/lib/procedureAtlas";
 
 export const Route = createFileRoute("/procedures/$slug")({
   loader: async ({ params }) => {
@@ -40,8 +40,18 @@ function SheetInner({ p }: { p: AtlasSheet }) {
   const sec = ATLAS_SECTIONS.find((s) => s.id === p.section);
   const [done, setDone] = useState<Record<number, boolean>>({});
   const editor = useIsOwner();
+  const owner = useIsOwnerOnly();
+  const { data: overrides } = useAllOverrides("procedure");
+  const [index, setIndex] = useState<AtlasEntry[]>([]);
+  useEffect(() => { let active = true; hiddenSheet<AtlasEntry[]>("procedure-atlas", "index").then((list) => { if (active) setIndex(list ?? []); }).catch(() => { if (active) setIndex([]); }); return () => { active = false; }; }, []);
+  const hidden = new Set((overrides ?? []).filter((x) => x.deleted && !owner).map((x) => x.key));
+  const category = procedureCategory(p);
+  const items = dedupeAtlas(index).filter((x) => x.slug === p.slug || (!hidden.has(x.slug) && procedureCategory(x) === category)).sort((a, b) => a.title.localeCompare(b.title));
+  const idx = items.findIndex((x) => x.slug === p.slug);
+  const prev = items[idx - 1], next = idx >= 0 ? items[idx + 1] : undefined;
+  const nav = <PageNavigation chapter={`/procedures#cat-${category}`} prev={prev ? { to: `/procedures/${prev.slug}`, title: prev.title } : undefined} next={next ? { to: `/procedures/${next.slug}`, title: next.title } : undefined} />;
   return (
-    <main className="mx-auto max-w-4xl p-4 sm:p-6"><BackToChapter className="no-print mb-2 inline-block rounded-md bg-navy px-3 py-1.5 text-sm font-bold text-primary-foreground" />
+    <main className="mx-auto max-w-4xl p-4 sm:p-6">{nav}
       <Link to="/procedures" className="text-sm text-muted-foreground hover:underline">← Procedures Atlas{sec ? ` · ${sec.label}` : ""}</Link>
       <p className="mt-2 font-mono text-xs text-muted-foreground">{p.code}{p.difficulty ? ` · ${p.difficulty}` : ""}</p>
       <h1 className="font-display text-3xl font-bold">{p.title}</h1>
@@ -72,6 +82,7 @@ function SheetInner({ p }: { p: AtlasSheet }) {
           <ul className="space-y-1">{p.checklist.map((c, i) => <li key={i}><label className="flex gap-2"><input type="checkbox" checked={!!done[i]} onChange={(e) => setDone({ ...done, [i]: e.target.checked })} /><span>{c}</span></label></li>)}</ul>
         </section>
       )}
+      {nav}
     </main>
   );
 }

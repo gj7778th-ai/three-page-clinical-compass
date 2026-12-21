@@ -1,4 +1,7 @@
-import { BackToChapter } from "@/components/BackToChapter";
+import { PageNavigation } from "@/components/PageNavigation";
+import { skills, procedures } from "@/lib/chapters";
+import { bookChapterTarget } from "@/lib/readingNavigation";
+import { topicIds } from "@/lib/topics";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { topicFiles, topicMeta } from "@/lib/topics";
 import { useShowProcedures } from "@/lib/devPreview";
@@ -35,16 +38,22 @@ function TopicPage() {
   const d = Route.useLoaderData();
   const { id } = Route.useParams();
   const showProc = useShowProcedures();
+  const isPr = id.startsWith("PR");
+  const chapter = (isPr ? procedures : skills).find((c) => c.name === d.chapter);
+  const items = (chapter?.topics ?? []).map((t) => ({ id: `${isPr ? "PR" : "S"}${t.seq}`, title: t.t })).filter((t) => t.id === id || topicIds.has(t.id));
+  const idx = items.findIndex((t) => t.id === id), prev = items[idx - 1], next = idx >= 0 ? items[idx + 1] : undefined;
+  const nav = <PageNavigation chapter={isPr ? "/book#procedures" : bookChapterTarget(d.chapter)} prev={prev ? { to: `/t/${prev.id}`, title: prev.title } : undefined} next={next ? { to: `/t/${next.id}`, title: next.title } : undefined} />;
   if ((id.startsWith("PR") && !showProc) || d.html === null) return (
     <ComingSoon part="Part 4 – Procedures" />
   );
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
-      <BackToChapter className="text-sm underline" />
+      {nav}
       <p className="mt-2 text-sm text-muted-foreground">{d.part} · {d.chapter} · {id}</p>
       <h1 className="font-display text-3xl font-bold text-primary">{d.title}</h1>
       <HlArticle html={d.html ?? ""} />
       <p className="mt-6 text-xs text-muted-foreground">Clinical reference only – verify against current RACGP, Therapeutic Guidelines and AMH.</p>
+      {nav}
     </main>
   );
 }

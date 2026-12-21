@@ -1,5 +1,5 @@
 import { ConditionPhoto } from "@/components/ConditionPhoto";
-import { BackToChapter } from "@/components/BackToChapter";
+import { PageNavigation } from "@/components/PageNavigation";
 import { DiagnosticAccuracy } from "@/components/DiagnosticAccuracy";
 import { splitDdx } from "@/lib/ddxTiers";
 import { GreenDrugs } from "@/components/GreenDrugs";
@@ -30,7 +30,7 @@ function SignPics({ texts }: { texts: string[] }) {
 }
 
 import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
-import { useIsOwner, useOverride, applyJsonOverride } from "@/lib/owner";
+import { useIsOwner, useOverride, useAllOverrides, applyJsonOverride } from "@/lib/owner";
 export const Route = createFileRoute("/c/$num")({
   loader: async ({ params }) => {
     const n = Number(params.num);
@@ -82,6 +82,12 @@ function ConditionPage({ base }: { base: ConditionSheet }) {
   const { data: ov } = useOverride("condition", String(base.n));
   const c = applyJsonOverride(base, ov);
   const conditions = useConditionCatalog();
+  const { data: allOverrides } = useAllOverrides("condition");
+  const hidden = new Set((allOverrides ?? []).filter((x) => x.deleted && !owner).map((x) => Number(x.key)));
+  const order = conditions.filter((x) => x.n === c.n || (!hidden.has(x.n) && x.sys === c.system)).map((x) => x.n).sort((a, b) => a - b);
+  const idx = order.indexOf(c.n);
+  const prev = order[idx - 1], next = idx >= 0 ? order[idx + 1] : undefined;
+  const nav = <PageNavigation chapter="/book#conditions" prev={prev != null ? { to: `/c/${prev}` } : undefined} next={next != null ? { to: `/c/${next}` } : undefined} />;
   const s = c.short, l = c.long, mc = c.mc;
   const [tab, setTab] = useState<(typeof TABS)[number]>("Short Notes");
   const definition = mc?.definition || l.definition || s.summary;
@@ -92,13 +98,7 @@ function ConditionPage({ base }: { base: ConditionSheet }) {
   return (
     <main className="mx-auto max-w-6xl px-4 py-6">
       <OwnerToolbar kind="condition" id={String(base.n)} source={base} />
-      <nav className="no-print mb-4 flex flex-wrap gap-2 sm:gap-4">
-        <BackToChapter className="underline" />
-        {(() => { const condOrder = conditions.map((x) => x.n).sort((a, b) => a - b); const i = condOrder.indexOf(c.n); const prev = condOrder[i - 1], next = condOrder[i + 1]; return (<span className="ml-auto flex gap-2">
-          {prev != null && <Link to="/c/$num" params={{ num: String(prev) }} className="rounded border px-3 py-1 font-semibold">‹ Previous</Link>}
-          {next != null && <Link to="/c/$num" params={{ num: String(next) }} className="rounded bg-sec-red px-3 py-1 font-semibold text-primary-foreground">Next ›</Link>}
-        </span>); })()}
-      </nav>
+      {nav}
 
       <header className="sheet-header mb-3">
         <span className="letter">C{c.n}</span>
@@ -238,6 +238,7 @@ function ConditionPage({ base }: { base: ConditionSheet }) {
           </section>
         )}
       </div>
+      {nav}
     </main>
   );
 }

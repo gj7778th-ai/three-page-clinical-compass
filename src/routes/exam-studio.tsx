@@ -113,15 +113,18 @@ function Studio() {
       <ExamResources />
       {idx && (<>
         <h2 className="studio-title mt-8 font-display text-xl font-bold">Choose a format</h2>
-        <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" role="tablist">
+        <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" role="tablist" aria-label="Exam practice tabs">
           {FORMATS.map((f) => { const s = idx.formats[f.id]; const n = f.id === "emq" ? s.cases : s.count; return (
-            <button key={f.id} role="tab" aria-selected={fmt === f.id} onClick={() => setFmt(f.id)} className={`rounded-xl border-2 p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${fmt === f.id ? "studio-panel border-transparent" : "bg-card hover:border-sec-green"}`}>
+            <button key={f.id} role="tab" aria-selected={!ccfpPractice && fmt === f.id} onClick={() => ccfpPractice ? update({ fmt: f.id, exam: "all", topic: "all", task: "all" }) : setFmt(f.id)} className={`rounded-xl border-2 p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${!ccfpPractice && fmt === f.id ? "studio-panel border-transparent" : "bg-card hover:border-sec-green"}`}>
               <div className="text-2xl" aria-hidden>{FMT_ICON[f.id] ?? "📝"}</div>
               <div className="mt-1 font-display font-bold">{f.id === "osce" ? "OSCE (clinical)" : f.label}</div>
               <div className="text-xs opacity-80">{FMT_FULL[f.id]}</div>
               <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full bg-sec-green" style={{ width: `${Math.min(100, Math.round((n / Math.max(1, TARGETS[f.id])) * 100))}%` }} /></div>
               <div className="mt-1 text-xs font-semibold opacity-80">{n.toLocaleString()} {f.id === "emq" ? `cases · ${s.count.toLocaleString()} sets` : "items"}</div>
             </button>); })}
+          <button role="tab" aria-selected={ccfpPractice} onClick={() => update({ exam: "ccfp", fmt: "cce", topic: "all", task: "all" })} className={`rounded-xl border-2 p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${ccfpPractice ? "studio-panel border-transparent" : "bg-card hover:border-sec-green"}`}>
+            <div className="text-2xl" aria-hidden>🍁</div><div className="mt-1 font-display font-bold">CCFP</div><div className="text-xs opacity-80">Simulated office orals and short-answer management problems</div><div className="mt-2 text-xs font-semibold opacity-80">SOO · SAMP practice</div>
+          </button>
           <Link to="/exam-studio/cbd" className="rounded-xl border-2 bg-card p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-sec-green hover:shadow-md"><div className="text-2xl" aria-hidden>🗂️</div><div className="mt-1 font-display font-bold">CBD</div><div className="text-xs opacity-80">Case-based discussion</div><div className="mt-2 text-xs font-semibold opacity-80">170 cases</div></Link>
           <Link to="/exam-studio/pesci" className="rounded-xl border-2 bg-card p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-sec-green hover:shadow-md"><div className="text-2xl" aria-hidden>🎙️</div><div className="mt-1 font-display font-bold">PESCI</div><div className="text-xs opacity-80">Pre-employment structured clinical interview</div><div className="mt-2 text-xs font-semibold opacity-80">100 interviews</div></Link>
         </div>

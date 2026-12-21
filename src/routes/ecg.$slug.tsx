@@ -1,11 +1,11 @@
-import { BackToChapter } from "@/components/BackToChapter";
+import { PageNavigation } from "@/components/PageNavigation";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { EcgStrip } from "@/components/Ecg";
 import { EcgChapterLinks } from "@/components/EcgChapterLinks";
 import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
 import { ReviewBox, CitationList } from "@/components/SheetReview";
-import { useIsOwner, useOverride, applyJsonOverride } from "@/lib/owner";
+import { useIsOwner, useOverride, useAllOverrides, applyJsonOverride } from "@/lib/owner";
 import { ecgTopics, type EcgTopic } from "@/lib/ecgTopics";
 import { qtc, qtcBand, axisQuadrant, rateFromLargeSquares } from "@/lib/ecgTools";
 import { HL, classify } from "@/lib/highlight";
@@ -36,8 +36,12 @@ function Page() {
   const [base, setBase] = useState<EcgTopic | null>(null);
   const [err, setErr] = useState(false);
   useEffect(() => { setBase(null); setErr(false); fetch(`/ecg/${slug}.json`).then((r) => { if (!r.ok) throw new Error(); return r.json(); }).then(setBase).catch(() => setErr(true)); }, [slug]);
-  const idx = ecgTopics.findIndex((t) => t.slug === slug);
-  const meta = ecgTopics[idx]!, prev = ecgTopics[idx - 1], next = ecgTopics[idx + 1];
+  const { data: allOverrides } = useAllOverrides("guide");
+  const hidden = new Set((allOverrides ?? []).filter((x) => x.deleted && !owner).map((x) => x.key));
+  const visible = ecgTopics.filter((x) => x.slug === slug || !hidden.has(`ecg-${x.slug}`));
+  const idx = visible.findIndex((t) => t.slug === slug);
+  const meta = visible[idx]!, prev = visible[idx - 1], next = visible[idx + 1];
+  const nav = <PageNavigation chapter="/ecg" prev={prev ? { to: `/ecg/${prev.slug}`, title: prev.t } : undefined} next={next ? { to: `/ecg/${next.slug}`, title: next.t } : undefined} />;
   if (ov?.deleted && !owner) return <Withdrawn />;
   const t = base ? applyJsonOverride(base, ov) : null;
   return (
@@ -49,7 +53,8 @@ function Page() {
       </nav>
       {base && <OwnerToolbar kind="guide" id={`ecg-${slug}`} source={base} />}
       <ReviewBox kind="guide" id={`ecg-${slug}`} />
-      <main className="mx-auto max-w-5xl px-4 py-6"><BackToChapter className="no-print mb-2 inline-block rounded-md bg-navy px-3 py-1.5 text-sm font-bold text-primary-foreground" />
+      {nav}
+      <main className="mx-auto max-w-5xl px-4 py-6">
         <p className="text-sm font-semibold text-primary">{meta.seq != null ? `S${meta.seq} · ` : ""}ECG Interpretation</p>
         <h1 className="font-display text-3xl font-bold">{meta.t}</h1>
         {err && <p className="mt-4 text-red-700">This topic could not be loaded. Please refresh the page.</p>}
@@ -94,6 +99,7 @@ function Page() {
           </section>
         </>}
       </main>
+      {nav}
       {t && <CitationList refs={t.refs} />}
     </div>
   );

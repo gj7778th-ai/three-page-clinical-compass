@@ -1,5 +1,11 @@
 # Open tasks (newest first)
 
+## Current navigation and History request — 21 Dec 08:58–09:03 UTC
+- [x] Restore History Taking (/p/1957) to chapter-style reading with the new banner; preserve all existing content and numbering.
+- [x] Standardise Previous/Next, Back to chapter and Back to Book on GP Atlas reader families and page returns on indexes/Exam Studio.
+- [x] Add a CCFP tab alongside other practice tabs in the main exam bank, retaining SOO/SAMP content.
+- [x] Desktop/phone checks and 33 focused tests passed; canonical Book destination review finding fixed. Audit: docs/audits/reading-navigation-history-ccfp-20261221.md. No publishing.
+
 ## Approved scope — 21 Dec 07:36 UTC
 - [ ] Fix presentation identifiers, mixed routing and collapsible Red/Green; move Amber to safety-netting.
 - [ ] Owner 07:53 UTC: audit all presentations for incomplete content and incorrect identifiers; repair source-supported structural defects and list clinical gaps.

@@ -1,4 +1,4 @@
-import { BackToChapter } from "@/components/BackToChapter";
+import { PageNavigation } from "@/components/PageNavigation";
 import { Fragment } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
@@ -129,9 +129,10 @@ function EmergencySheet() {
   const menuLink = (m: (typeof menu)[number]) => <a href={m.href} className={`block rounded px-2 py-1.5 hover:bg-secondary ${m.tone === "red" ? "font-bold text-destructive" : "text-primary"} ${FOCUS}`}>{m.label}</a>;
   const backToCategory = <Link to="/emergencies" search={{ cat: s.category }} hash="emergency-finder" className={`rounded border p-2 font-semibold text-primary hover:bg-secondary ${FOCUS}`}>↑ {s.category}</Link>;
 
+  const pageNav = <PageNavigation chapter="/emergencies" prev={previous ? { to: `/emergency/${previous.id}`, title: previous.title } : undefined} next={next ? { to: `/emergency/${next.id}`, title: next.title } : undefined} />;
   if (override?.deleted && !owner) return <Withdrawn />;
   return (
-    <main className="mx-auto max-w-6xl p-4 sm:p-6"><BackToChapter className="no-print mb-2 inline-block rounded-md bg-navy px-3 py-1.5 text-sm font-bold text-primary-foreground" />
+    <main className="mx-auto max-w-6xl p-4 sm:p-6">{pageNav}
       <Link to="/emergencies" className={`text-sm text-muted-foreground hover:underline ${FOCUS}`}>← Emergencies in Primary Care</Link>
       <h1 className="mt-2 font-display text-2xl font-bold sm:text-3xl"><span className="font-mono text-destructive">{s.id}</span> · {s.title}</h1>
       <p className="text-sm text-muted-foreground">{s.category}</p>
@@ -187,6 +188,7 @@ function EmergencySheet() {
         </div>
       </div>
       <OwnerToolbar kind="guide" id={`emergency-${s.id}`} source={base} />
+      {pageNav}
     </main>
   );
 }
