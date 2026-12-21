@@ -6,6 +6,18 @@ export type RecoveryTopic = {key:string;title:string;items:RecoveredEntry[];atla
  * Each archived draft keeps its original number, content, review flag and source chunk.
  */
 export const RECOVERY_RELATED_TOPICS: Readonly<Record<number,string>> = {
+  "7": "comp-007-paronychia-drainage",
+  "677": "comp-007-paronychia-drainage",
+  "496": "comp-496-total-nail-avulsion",
+  "118": "comp-118-acromioclavicular-joint-injection",
+  "98": "comp-098-olecranon-bursa-aspiration",
+  "324": "comp-098-olecranon-bursa-aspiration",
+  "619": "comp-098-olecranon-bursa-aspiration",
+  "99": "comp-099-trigger-finger-injection",
+  "369": "comp-369-auricular-haematoma-drainage",
+  "573": "comp-369-auricular-haematoma-drainage",
+  "376": "comp-376-head-impulse-test",
+  "374": "comp-374-lempert-barbecue-roll",
   "308": "comp-308-eclampsia-emergency-management",
   "58": "comp-058-postpartum-uterine-balloon-tamponade",
   "306": "comp-058-postpartum-uterine-balloon-tamponade",
