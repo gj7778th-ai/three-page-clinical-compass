@@ -6,6 +6,14 @@ export type RecoveryTopic = {key:string;title:string;items:RecoveredEntry[];atla
  * Each archived draft keeps its original number, content, review flag and source chunk.
  */
 export const RECOVERY_RELATED_TOPICS: Readonly<Record<number,string>> = {
+  "605": "comp-605-sulfonylurea-octreotide",
+  "603": "comp-603-cyanide-hydroxocobalamin",
+  "602": "comp-602-methaemoglobinaemia-methylene-blue",
+  "601": "comp-601-digoxin-immune-fab",
+  "598": "comp-598-factor-xa-inhibitor-reversal",
+  "597": "comp-597-dabigatran-idarucizumab",
+  "596": "comp-596-warfarin-reversal",
+  "595": "comp-595-fibrinogen-replacement",
   "479": "comp-479-incarcerated-hernia",
   "666": "comp-666-finger-buddy-taping",
   "533": "comp-532-compartment-syndrome-fasciotomy",
