@@ -51,6 +51,24 @@ export type Database = {
         }
         Relationships: []
       }
+      source_book_reviews: {
+        Row: {
+          id: string; kind: string; sheet_key: string; owner_id: string; source_metadata: Json;
+          approved_findings: Json; before_override: string | null; after_override: string;
+          applied_at: string; rolled_back_at: string | null;
+        }
+        Insert: {
+          id?: string; kind: string; sheet_key: string; owner_id: string; source_metadata: Json;
+          approved_findings: Json; before_override?: string | null; after_override: string;
+          applied_at: string; rolled_back_at?: string | null;
+        }
+        Update: {
+          id?: string; kind?: string; sheet_key?: string; owner_id?: string; source_metadata?: Json;
+          approved_findings?: Json; before_override?: string | null; after_override?: string;
+          applied_at?: string; rolled_back_at?: string | null;
+        }
+        Relationships: []
+      }
       content_overrides: {
         Row: {
           body: string | null
@@ -494,6 +512,8 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      apply_source_book_review: { Args: { _kind: string; _key: string; _expected_updated_at: string | null; _expected_body: string | null; _new_body: string; _metadata: Json; _findings: Json }; Returns: string }
+      undo_source_book_review: { Args: { _id: string }; Returns: undefined }
       add_editor: { Args: { _email: string }; Returns: undefined }
       cancel_access_code: { Args: { _id: string }; Returns: undefined }
       create_access_code: {

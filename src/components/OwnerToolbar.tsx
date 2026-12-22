@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { SourceBookReview } from "@/components/SourceBookReview";
+import { REVIEW_KINDS, type ReviewKind } from "@/lib/sourceBookReview";
 import { useIsOwner, useIsOwnerOnly, useOverride, useSaveOverride, type OverrideKind } from "@/lib/owner";
 
 /** Owner-only Review / Edit / Save / Delete bar. Visitors see only a withdrawn notice or a reviewed badge. */
@@ -8,6 +10,7 @@ export function OwnerToolbar({ kind, id, source, format = "json", ownerOnly = fa
   const { data: o } = useOverride(kind, id);
   const save = useSaveOverride(kind, id);
   const [editing, setEditing] = useState(false);
+  const [bookReviewOpen, setBookReviewOpen] = useState(false);
   const [text, setText] = useState("");
   const [note, setNote] = useState("");
   const [err, setErr] = useState<string | null>(null);
@@ -17,7 +20,7 @@ export function OwnerToolbar({ kind, id, source, format = "json", ownerOnly = fa
     if (o?.status === "reviewed") return <p className="no-print mx-auto my-2 max-w-5xl rounded-md border border-emerald-600 bg-emerald-50 px-3 py-1.5 text-sm text-emerald-900">✔ Reviewed by the GP Atlas clinical team</p>;
     return null;
   }
-  const original = format === "json" ? JSON.stringify(source, null, 2) : String(source ?? "");
+  const original = format === "json" ? (JSON.stringify(source, null, 2) ?? "") : String(source ?? "");
   const openEdit = () => { setText(o?.body ?? original); setNote(o?.review_note ?? ""); setErr(null); setEditing(true); };
   const doSave = () => {
     if (format === "json") { try { JSON.parse(text); } catch { setErr("The text is not valid sheet data — check brackets and quotes."); return; } }
@@ -33,11 +36,13 @@ export function OwnerToolbar({ kind, id, source, format = "json", ownerOnly = fa
         <button className={`${btn} bg-emerald-700 text-white`} onClick={() => save.mutate({ status: "reviewed", reviewed_at: new Date().toISOString() })}>✔ Mark reviewed</button>
         <button className={`${btn} bg-orange-700 text-white`} onClick={() => save.mutate({ status: "needs-work" })}>⚑ Needs work</button>
         <button className={`${btn} border bg-background`} onClick={openEdit}>✎ Edit</button>
+        {realOwner && REVIEW_KINDS.includes(kind as ReviewKind) && <button type="button" className={`${btn} border bg-background`} aria-expanded={bookReviewOpen} disabled={!original || o === undefined || !!o?.deleted} onClick={() => setBookReviewOpen(x => !x)}>📚 Verify with book</button>}
         {realOwner && (o?.deleted
           ? <button className={`${btn} border bg-background`} disabled={save.isPending} onClick={() => save.mutate({ deleted: false })}>Show</button>
           : <button className={`${btn} border bg-secondary text-secondary-foreground`} onClick={() => { if (confirm("Hide this page from readers while you edit? Your content and edits are preserved; use Show to make it available again.")) save.mutate({ deleted: true }); }} disabled={save.isPending}>Hide</button>)}
         {o?.body && <button className={`${btn} border bg-background`} onClick={() => save.mutate({ body: null })}>Revert to original</button>}
       </div>
+      {bookReviewOpen && realOwner && <SourceBookReview key={`${kind}:${id}`} kind={kind as ReviewKind} id={id} original={original} override={o} format={format} />}
       {o?.review_note && !editing && <p className="mt-2 text-sm"><b>Note:</b> {o.review_note}</p>}
       {editing && (
         <div className="mt-3 space-y-2">

@@ -6,6 +6,8 @@ import { hiddenSheet } from "@/lib/hiddenSheets";
 import { useShowProcedures } from "@/lib/devPreview";
 import { ComingSoon } from "@/components/ComingSoon";
 import { EducationNotice } from "@/components/EducationNotice";
+import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
+import { useOverride, useIsOwnerOnly, applyJsonOverride } from "@/lib/owner";
 import { PART4_CHAPTERS, chapterFor, part4Placement } from "@/lib/procedureCatalogue";
 
 export const Route = createFileRoute("/procedure/$slug")({
@@ -30,9 +32,19 @@ const Box = ({ title, tab, children }: { title: string; tab: number; children: R
 );
 
 function Procedure() {
-  const p = Route.useLoaderData();
+  const base = Route.useLoaderData();
   const show = useShowProcedures();
-  if (!show || !p) return <ComingSoon part="Part 4 – Procedures" />;
+  if (!show || !base) return <ComingSoon part="Part 4 – Procedures" />;
+  return <ProcedureInner base={base} />;
+}
+
+function ProcedureInner({ base }: { base: ProcedurePage }) {
+  const owner = useIsOwnerOnly();
+  // Legacy illustrated procedure pages and atlas sheets use distinct keys.
+  const key = "legacy-" + base.slug;
+  const { data: saved } = useOverride("procedure", key);
+  const p = { ...applyJsonOverride(base, saved), slug: base.slug, images: base.images };
+  if (saved?.deleted && !owner) return <Withdrawn />;
   const items = Object.entries(PROCEDURE_PAGES).map(([title, slug]) => ({ title, slug }));
   const idx = items.findIndex((x) => x.slug === p.slug), prev = items[idx - 1], next = idx >= 0 ? items[idx + 1] : undefined;
   const nav = <PageNavigation chapter="/procedures" prev={prev ? { to: `/procedure/${prev.slug}`, title: prev.title } : undefined} next={next ? { to: `/procedure/${next.slug}`, title: next.title } : undefined} />;
@@ -45,6 +57,7 @@ function Procedure() {
       <Link to="/procedures" hash={"cat-"+category.id} className="text-sm text-muted-foreground hover:underline">← Part 4 · 4.{chapterNumber}.{placement.sub+1} {category.sub[placement.sub]}</Link>
       <h1 className="mt-2 font-display text-3xl font-bold">{p.title}</h1>
       <EducationNotice procedures />
+      <OwnerToolbar kind="procedure" id={key} source={base} />
       <p className="mt-1 text-sm text-muted-foreground">Also known as: {p.synonyms.join(" · ")}</p>
       
       <p className="mt-3">{p.overview}</p>

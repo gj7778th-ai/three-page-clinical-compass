@@ -1,0 +1,42 @@
+name: Source book review checks
+on:
+  pull_request:
+    paths:
+      - 'src/lib/sourceBookReview*'
+      - 'src/components/SourceBookReview.tsx'
+      - 'src/components/OwnerToolbar.tsx'
+      - 'src/routes/procedure*.tsx'
+      - 'src/integrations/supabase/types.ts'
+      - 'drizzle/migrations/**'
+      - 'src/test/sourceBookReview.test.ts'
+      - 'src/test/roleAccess.integration.test.ts'
+      - '.github/workflows/source-book-review-checks.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'src/lib/sourceBookReview*'
+      - 'src/components/SourceBookReview.tsx'
+      - 'src/components/OwnerToolbar.tsx'
+      - 'src/routes/procedure*.tsx'
+      - 'src/integrations/supabase/types.ts'
+      - 'drizzle/migrations/**'
+      - 'src/test/sourceBookReview.test.ts'
+      - 'src/test/roleAccess.integration.test.ts'
+      - '.github/workflows/source-book-review-checks.yml'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: bun install --frozen-lockfile
+      - name: Patch, authorization and procedure regressions
+        run: bunx vitest run src/test/sourceBookReview.test.ts src/test/roleAccess.integration.test.ts src/test/procedureCatalogue.test.ts
+      - name: Build app
+        run: bun run build

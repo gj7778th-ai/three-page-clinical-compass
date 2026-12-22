@@ -48,3 +48,5 @@
 
 - Presentation identity is normalised from the opened catalogue record before saved-body rendering; assessmentPathway assembles missing display pathways only from that sheet’s authored actions or question links — why: legacy metadata and empty pathway arrays must not misroute sheets or borrow clinical content.
 - CCFP practice merges the preserved banks and the separately generated source-only additions by stable item/source-task identity inside the main bank; stationEvaluator is an inactive extension contract — why: preserve existing keys and make future AI optional without paid calls now.
+
+- Source-book verification (owner-requested 22 Dec 2026): only the signed-in owner may explicitly trigger a paid, bounded book comparison with a configured server-side provider. Ordinary readers and manual edits remain AI-free. Exact text corrections require individual approval, revision checks and a private transactional audit/rollback record (migration 0023); never replace images or certify clinical accuracy based on one source. See docs/source-book-verification.md.

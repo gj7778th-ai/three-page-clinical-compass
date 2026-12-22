@@ -7,7 +7,8 @@ import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { PictureEditor } from "@/components/PictureEditor";
-import { useAllOverrides, useIsOwnerOnly, useIsOwner } from "@/lib/owner";
+import { useAllOverrides, useIsOwnerOnly, useIsOwner, useOverride, applyJsonOverride } from "@/lib/owner";
+import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
 import { EducationNotice } from "@/components/EducationNotice";
 import { hiddenSheet } from "@/lib/hiddenSheets";
 import { atlasSlugOk, type AtlasEntry, type AtlasSheet } from "@/lib/procedureAtlas";
@@ -39,10 +40,14 @@ function Sheet() {
   return show && p ? <SheetInner p={p} /> : <ComingSoon part="Part 4 – Procedures" />;
 }
 
-function SheetInner({ p }: { p: AtlasSheet }) {
+function SheetInner({ p: base }: { p: AtlasSheet }) {
   const [done, setDone] = useState<Record<number, boolean>>({});
   const editor = useIsOwner();
   const owner = useIsOwnerOnly();
+  const { data: saved } = useOverride("procedure", base.slug);
+  const edited = applyJsonOverride(base, saved);
+  // Book/editor text overrides must not freeze separately maintained illustration attachments.
+  const p = { ...edited, slug: base.slug, code: base.code, section: base.section, plates: base.plates };
   const { data: overrides } = useAllOverrides("procedure");
   const [index, setIndex] = useState<AtlasEntry[]>([]);
   useEffect(() => { let active = true; hiddenSheet<AtlasEntry[]>("procedure-atlas", "index").then((list) => { if (active) setIndex(list ?? []); }).catch(() => { if (active) setIndex([]); }); return () => { active = false; }; }, []);
@@ -58,6 +63,7 @@ function SheetInner({ p }: { p: AtlasSheet }) {
   const prev = idx > 0 ? items[idx-1] : undefined, next = idx >= 0 ? items[idx+1] : undefined;
   const nav = <PageNavigation chapter={`/procedures#cat-${category}`} prev={prev ? { to: `/procedures/${prev.slug}`, title: prev.title } : undefined} next={next ? { to: `/procedures/${next.slug}`, title: next.title } : undefined} />;
   const sources = group ? [group.primary,...group.versions].filter(x => x.slug !== p.slug) : [];
+  if (saved?.deleted && !owner) return <Withdrawn />;
   return (
     <main className="mx-auto max-w-4xl p-4 sm:p-6">{nav}
       <Link to="/procedures" className="text-sm text-muted-foreground hover:underline">← Procedures Atlas · 4.{chapterNumber} {chapter.label}</Link>
@@ -66,6 +72,7 @@ function SheetInner({ p }: { p: AtlasSheet }) {
       <h1 className="font-display text-3xl font-bold">{p.title}</h1>
       <div className="mt-2 flex flex-wrap gap-1">{procedurePurposes(p.title,p.section).map(t=><span key={t} className="rounded-full border px-2 py-0.5 text-xs capitalize">{t}</span>)}</div>
       <EducationNotice procedures />
+      <OwnerToolbar kind="procedure" id={base.slug} source={base} />
       <Contents sections={p.sections} />
       <ProcedureSourceVersions key={p.slug} primary={p} sources={sources} />
       {editor && !group?.illustrated && p.plates.length === 0 && !p.sections.some((s) => s.md.includes("![")) && (

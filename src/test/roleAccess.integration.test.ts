@@ -159,3 +159,30 @@ describe("account data", () => {
     expect(await as(OWNER, "select 1 from public.hub_projects where title = 'Secret'")).toHaveLength(1);
   });
 });
+
+describe("source book review approval and rollback", () => {
+  const sheetKey = "book-review-test";
+  const applySql = (expectedStamp = "null", expectedBody = "null") => `select public.apply_source_book_review('procedure','${sheetKey}',${expectedStamp},${expectedBody},'{"text":"approved correction"}','{"title":"Test reference","scope":"Chapter one"}'::jsonb,'[{"page":"PDF page 1","before":"old","after":"new"}]'::jsonb) as id`;
+  it("rejects unauthorised reviewers and atomically logs approved owner edits", async () => {
+    await expect(as(EDITOR, applySql())).rejects.toThrow(/Owner only/);
+    await expect(as(USER, applySql())).rejects.toThrow(/Owner only/);
+    await expect(as(null, applySql())).rejects.toThrow(/permission denied/);
+    expect(await as(OWNER, "select * from public.source_book_reviews")).toHaveLength(0);
+    const [run] = await as<{ id: string }>(OWNER, applySql());
+    expect(run.id).toBeTruthy();
+    const [stored] = await as<{ body: string }>(OWNER, `select body from public.content_overrides where kind='procedure' and key='${sheetKey}'`);
+    expect(stored.body).toContain("approved correction");
+    expect(await as(EDITOR, "select * from public.source_book_reviews")).toHaveLength(0);
+    await expect(as(OWNER, applySql())).rejects.toThrow(/changed since comparison/);
+    await expect(as(EDITOR, `select public.undo_source_book_review('${run.id}')`)).rejects.toThrow(/Owner only/);
+    await as(OWNER, `select public.undo_source_book_review('${run.id}')`);
+    const [rolled] = await as<{ body: string | null }>(OWNER, `select body from public.content_overrides where kind='procedure' and key='${sheetKey}'`);
+    expect(rolled.body).toBeNull();
+  });
+  it("refuses rollback after a later manual edit", async () => {
+    const [row] = await as<{ updated_at: string }>(OWNER, `select updated_at::text from public.content_overrides where kind='procedure' and key='${sheetKey}'`);
+    const [run] = await as<{ id: string }>(OWNER, applySql(`'${row.updated_at}'`));
+    await as(OWNER, `update public.content_overrides set body='later edit', updated_at=clock_timestamp() where kind='procedure' and key='${sheetKey}'`);
+    await expect(as(OWNER, `select public.undo_source_book_review('${run.id}')`)).rejects.toThrow(/later edits/);
+  });
+});

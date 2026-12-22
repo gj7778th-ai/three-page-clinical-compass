@@ -54,6 +54,7 @@ function OwnerPage() {
               <Link key={to} to={to} className="rounded-lg border bg-card p-4 font-semibold hover:border-primary hover:bg-secondary">{label}</Link>
             ))}
           </div>
+          {role === "owner" && <div className="mt-4 rounded-lg border bg-card p-4"><h3 className="font-bold">📚 Source-book verification</h3><p className="mt-1 text-sm text-muted-foreground">Open the relevant chapter or procedure, select Verify with book in Owner tools, upload a reference, inspect cited findings and apply only your approved changes.</p><Link to="/book" className="mt-3 inline-block font-semibold text-primary underline">Choose a chapter</Link></div>}
           <div className="mt-6"><ReviewStatus /></div>
           <Link to="/picture-library" className="mt-4 block rounded border bg-card p-3 font-bold text-primary">🖼 Add pictures to chapter slots</Link>
           <PictureRequestsList />
