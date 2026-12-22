@@ -6,6 +6,10 @@ export type RecoveryTopic = {key:string;title:string;items:RecoveredEntry[];atla
  * Each archived draft keeps its original number, content, review flag and source chunk.
  */
 export const RECOVERY_RELATED_TOPICS: Readonly<Record<number,string>> = {
+  "262": "comp-262-infant-head-circumference",
+  "251": "comp-251-dermoscopy",
+  "254": "comp-254-woods-lamp",
+  "253": "comp-253-fungal-skin-scraping",
   "265": "pr-004-ankle-brachial-index",
   "553": "comp-553-brachial-plexus-blocks",
   "554": "comp-553-brachial-plexus-blocks",
