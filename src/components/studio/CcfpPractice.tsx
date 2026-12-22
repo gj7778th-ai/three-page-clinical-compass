@@ -3,6 +3,7 @@ import { Link } from '@tanstack/react-router';
 import { StationCaseTabs } from './StationCaseTabs';
 import { casePrompts, groupMaterials, missedAreas, sampHints, sooPoints } from '@/lib/caseMaterials';
 import { CascadingPrompts } from './CascadingPrompts';
+import { OPTION_MARK, OPTION_MARK_LABEL, OPTION_TONE, optionState } from '@/lib/optionTone';
 import { DictateButton } from './DictateButton';
 import { loadCcfpBank, scoreShortMenu, type CcfpBank, type CcfpItem } from '@/lib/ccfpPractice';
 
@@ -77,7 +78,7 @@ function PracticeItem({ item }: { item: CcfpItem }) {
       <p className="text-xs text-muted-foreground">SAMP is a written paper with no examiner prompts. These hints are for practice only and do not change the answer key or score.</p>
       <CascadingPrompts prompts={prompts} />
       <p className="text-sm">Answer limit: {item.answerCount}. Selecting more scores zero. Partial credit shown is GP Atlas practice feedback, not official CFPC scoring.</p>
-      <fieldset disabled={submitted} className="space-y-2"><legend className="sr-only">Short-menu options</legend>{item.options?.map((option, i) => <label key={i} className="flex items-start gap-2 rounded-md border p-2 text-sm"><input type="checkbox" checked={picked.includes(i)} onChange={() => setPicked(previous => previous.includes(i) ? previous.filter(value => value !== i) : [...previous, i])} className="mt-1" /><span>{option}</span></label>)}</fieldset>
+      <fieldset disabled={submitted} className="space-y-2"><legend className="sr-only">Short-menu options</legend>{item.options?.map((option, i) => { const state = optionState(i, picked, item.correctIndices ?? [], submitted); return <label key={i} data-state={state} className={`flex items-start gap-2 rounded-lg border p-2.5 text-sm leading-[1.6] ${OPTION_TONE[state]}`}><input type="checkbox" checked={picked.includes(i)} onChange={() => setPicked(previous => previous.includes(i) ? previous.filter(value => value !== i) : [...previous, i])} className="mt-1" /><span className="min-w-0 flex-1">{option}</span>{OPTION_MARK[state] && <span role="img" aria-label={OPTION_MARK_LABEL[state]} className="font-bold">{OPTION_MARK[state]}</span>}</label>; })}</fieldset>
     </>}
     <button disabled={submitted} onClick={() => setSubmitted(true)} className="rounded-md bg-primary px-4 py-2 font-semibold text-primary-foreground disabled:opacity-40">Submit practice</button>
     {review && <section aria-label="Practice feedback" className="space-y-2 rounded-md border bg-secondary p-3">

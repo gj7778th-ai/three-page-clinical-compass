@@ -1,4 +1,5 @@
 import { KfpQuestions } from "@/components/KfpQuestions";
+import { OptionButton } from "./OptionButton";
 import { useMemo, useState } from "react";
 import { asList, asNums, text, scoreKfpPick, LEVELS, type Item } from "@/lib/examStudio";
 import { drawPaper, recordAttempt, topicOf } from "@/lib/examPractice";
@@ -54,11 +55,7 @@ function Quiz({ items, onExit }: { items: Item[]; onExit: () => void }) {
   const opts = asList(it["options"]);
   const keyed = asNums(it["correct_indices"]);
   const score = scoreKfpPick(pick, keyed);
-  const btn = (i: number, letter: string) => {
-    const on = pick.includes(i);
-    const tone = checked ? (keyed.includes(i) ? "border-emerald-700 bg-emerald-50" : on ? "border-red-700 bg-red-50" : "bg-card") : on ? "border-primary bg-secondary font-semibold" : "bg-card";
-    return <button disabled={checked} aria-pressed={on} onClick={() => setPick(on ? pick.filter((x) => x !== i) : [...pick, i])} className={`w-full rounded-md border px-3 py-2 text-left text-sm ${tone}`}>{letter}. {opts[i]}</button>;
-  };
+  const btn = (i: number, letter: string) => <OptionButton i={i} letter={letter} label={opts[i] ?? ""} picked={pick} keyed={keyed} checked={checked} onPick={(x) => setPick(pick.includes(x) ? pick.filter((y) => y !== x) : [...pick, x])} />;
   const qs = it["questions"] as { info?: string; prompt: string; options?: number[] }[] | undefined;
   const check = () => { setChecked(true); setScores([...scores, score]); recordAttempt(it, "kfp", score); };
   const next = () => { setAt(at + 1); setPick([]); setChecked(false); };

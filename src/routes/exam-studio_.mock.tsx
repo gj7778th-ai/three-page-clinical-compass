@@ -1,3 +1,4 @@
+import { OPTION_MARK, OPTION_MARK_LABEL, OPTION_TONE, optionState } from "@/lib/optionTone";
 import { StationCaseTabs, practicePrompts } from '@/components/studio/StationCaseTabs';
 import { CascadingPrompts } from '@/components/studio/CascadingPrompts';
 import { StationExhibits, stationExhibitId } from '@/components/studio/StationExhibits';
@@ -165,8 +166,8 @@ function Results({ paper, items, scoreOf, answers, seconds, savedAt, onAgain }: 
         return (
           <li key={it.sid} className="rounded-md border bg-card p-3 text-sm">
             <p className="font-semibold">{n + 1}. {it.title ?? text(it["theme"])} <span className="font-normal text-muted-foreground">· {it.level} · score {Math.round((score(it) ?? 0) * 100)}%</span></p>
-            {it._fmt === "mcq" && <p className="mt-1">Your answer: {a?.pick?.[0] != null ? opts[a.pick[0]] : "none"} · Correct: <b>{opts[Number(it["correct_index"])]}</b></p>}
-            {it._fmt === "kfp" && <p className="mt-1">Your picks: {(a?.pick ?? []).map((i) => opts[i]).join("; ") || "none"} · Keyed: <b>{asNums(it["correct_indices"]).map((i) => opts[i]).join("; ")}</b></p>}
+            {(it._fmt === "mcq" || it._fmt === "kfp") && (() => { const keyed = it._fmt === "mcq" ? [Number(it["correct_index"])] : asNums(it["correct_indices"]); const pick = a?.pick ?? []; return (
+              <ul className="mt-2 space-y-1" aria-label="Options with your answer and the correct answer">{opts.map((o, i) => { const state = optionState(i, pick, keyed, true); return <li key={i} data-state={state} className={`flex items-start gap-2 rounded-md border px-2 py-1 ${OPTION_TONE[state]}`}><b>{String.fromCharCode(65 + i)}.</b><span className="min-w-0 flex-1">{o}</span>{OPTION_MARK[state] && <span role="img" aria-label={OPTION_MARK_LABEL[state]} className="font-bold">{OPTION_MARK[state]}</span>}</li>; })}{!pick.length && <li className="text-muted-foreground">No answer given.</li>}</ul>); })()}
             {it._fmt === "emq" && <ul className="mt-1 list-disc pl-5">{((it["vignettes"] as { stem: string; answer_index: number; brief_explanation?: string }[]) ?? []).map((v, i) => <li key={i}>{a?.emq?.[i] === v.answer_index ? "✓" : "✗"} {opts[v.answer_index]}{` — ${v.brief_explanation || "No explanation available for this item yet."}`}{(v as { nearest_miss?: string }).nearest_miss ? ` Nearest miss: ${(v as { nearest_miss?: string }).nearest_miss}` : ""}</li>)}</ul>}
             {!isCase(it) && <details className="mt-1"><summary className="cursor-pointer underline">Explanation</summary><p className="whitespace-pre-line">{(text(it["explanation"]) + " " + text(it["answer_explanation_brief"])).trim() || "No explanation available for this item yet."}</p>{asList(it["option_by_option_v4"]).length > 0 && <ul className="mt-1 list-disc pl-5">{asList(it["option_by_option_v4"]).map((x, i) => <li key={i}>{x}</li>)}</ul>}</details>}
             {isCase(it) && (<>
