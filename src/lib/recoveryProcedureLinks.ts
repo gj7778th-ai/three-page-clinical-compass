@@ -6,6 +6,16 @@ export type RecoveryTopic = {key:string;title:string;items:RecoveredEntry[];atla
  * Each archived draft keeps its original number, content, review flag and source chunk.
  */
 export const RECOVERY_RELATED_TOPICS: Readonly<Record<number,string>> = {
+  "479": "comp-479-incarcerated-hernia",
+  "666": "comp-666-finger-buddy-taping",
+  "533": "comp-532-compartment-syndrome-fasciotomy",
+  "532": "comp-532-compartment-syndrome-fasciotomy",
+  "534": "comp-534-circumferential-burn-escharotomy",
+  "439": "comp-439-button-battery-ingestion",
+  "384": "comp-384-retropharyngeal-abscess",
+  "575": "comp-383-ludwigs-angina",
+  "383": "comp-383-ludwigs-angina",
+  "370": "comp-370-auricular-perichondritis",
   "379": "procedure-031-nasal-trauma-and-septal-haematoma",
   "10": "comp-247-entrapped-ring-removal",
   "537": "comp-537-high-pressure-injection-injury",
