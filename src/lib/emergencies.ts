@@ -2,7 +2,7 @@
  * presentation sheets by title keywords. No new numbers: sheets keep their P identifiers. */
 import { catalogueItems } from "@/lib/chapters";
 
-export const EMERGENCY_MODULES = ["emergency-primary-survey", "emergency-life-support", "emergency-airway", "emergency-drugs", "emergency-handover", "emergency-ecg", "emergency-paeds-doses", "emergency-reception-triage", "emergency-drills", "emergency-rural-retrieval", "emergency-orthopaedic-care"] as const;
+export const EMERGENCY_MODULES = ["emergency-primary-survey", "emergency-life-support", "emergency-airway", "emergency-drugs", "emergency-handover", "emergency-ecg", "emergency-paeds-doses", "emergency-reception-triage", "emergency-drills", "emergency-rural-retrieval", "emergency-orthopaedic-care", "emergency-action-plans"] as const;
 
 export const EMERGENCY_CATEGORIES: { name: string; re: RegExp }[] = [
   { name: "Cardiac arrest & collapse", re: /collaps|cardiac arrest|unresponsive|faint|passed out|blackout|syncope/i },
