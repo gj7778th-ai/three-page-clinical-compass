@@ -9,6 +9,8 @@ export type Archetype =
   | "child" | "chronicReview" | "toxin" | "genetic" | "general" | "trauma" | "allergy";
 
 export const OPENING = "What brings you in to see us today?";
+/** Owner (23 Dec 2026): always the second question, before the chronology anchor. */
+export const TELL_ME_MORE = "Tell me more about it.";
 /** Owner template (13 Dec 2026) 2.1: open, patient-centred adaptive questions asked before any framework. */
 export const ADAPTIVE: [string, string][] = [
   ["Story", "Can you tell me more about what has been happening?"],

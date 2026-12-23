@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import type { Presentation } from "@/lib/presentations";
 import { HX, ICE } from "@/lib/historyTemplate";
-import { openingQuestions, ADAPTIVE } from "@/lib/complaintQuestions";
+import { openingQuestions, ADAPTIVE, TELL_ME_MORE } from "@/lib/complaintQuestions";
 import { isRequestPresentation } from "@/lib/nonClinical";
 import { chapterOfNumber } from "@/lib/chapterOf";
 import { mergeDiscriminatingQuestions, historyBucket } from "@/lib/discriminatingQuestions";
@@ -47,6 +47,7 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
         <p className="text-[9pt] mb-1 print:hidden"><Link to="/guide/$slug" params={{ slug: "history-beyond-socrates" }} className="underline text-emerald-800">Which questions fit which problem – history-taking beyond SOCRATES</Link></p>
         <Group t={req ? "1. Opening – reason for the request (no SOCRATES)" : "1. Opening & adaptive questions"}>
           <tr><td className="lbl">Open</td><td colSpan={2} className="history-question">What brings you in to see us today?</td></tr>
+          <tr><td className="lbl">Explore</td><td colSpan={2} className="history-question">{TELL_ME_MORE}</td></tr>
           <tr><td className="lbl">Chronology</td><td colSpan={2} className="history-question">{oq.chronology}</td></tr>
           {ADAPTIVE.map(([l, q], i) => <tr key={`a${i}`}><td className="lbl">{l}</td><td colSpan={2} className="history-question">{q}</td></tr>)}
         </Group>

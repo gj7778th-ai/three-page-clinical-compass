@@ -3,6 +3,7 @@ import { useHydrated } from "@tanstack/react-router";
 import formats from "@/data/refs/admin-formats.json";
 import type { Presentation } from "@/lib/presentations";
 import { mixedGroup, SAFEGUARDING_GROUP } from "@/lib/mixedSheets";
+import { isAssessmentVisit } from "@/lib/assessmentVisits";
 import { adminKind, type AdminKind } from "@/lib/nonClinical";
 import { presentationModules, substantive } from "@/lib/presentationClassification";
 import { highlightClinical, termsFromNames } from "@/lib/clinicalHighlight";
@@ -126,7 +127,7 @@ export function MixedSheet({ p }: { p: Presentation }) {
   };
 
   return <div ref={root} className="chest-pain-reference master-sheet mixed-sheet" data-testid="mixed-sheet" data-no-picture-tools={hydrated ? undefined : ""}>
-<PresentationBanner p={p} anchor="overview" visit={sg ? "Safeguarding consultation – clinical and protective" : "Mixed clinical and administrative consultation"}><span><b>Type:</b> {group}</span></PresentationBanner>
+<PresentationBanner p={p} anchor="overview" visit={sg ? "Safeguarding consultation – clinical and protective" : isAssessmentVisit(p.number) ? "Assessment visit – purpose, focused assessment, decision and advice" : "Mixed clinical and administrative consultation"}><span><b>Type:</b> {group}</span></PresentationBanner>
     <nav className="cp-navigation no-print" aria-label="Sheet sections">{NAV.filter(([, key]) => !present || present.has(key)).map(([name, key]) => <button key={key} onClick={() => jump(key)} aria-current={active === key ? "location" : undefined}>{name}</button>)}</nav>
     <FitSheet>
       {p.subtitle ? <p className="cp-prompt">{p.subtitle}</p> : null}

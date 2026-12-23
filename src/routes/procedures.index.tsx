@@ -58,7 +58,7 @@ const PR_REFERENCES: Record<string, string> = {
   "Wound suturing: simple, mattress, subcuticular": "Chapter 097",
   "Glue and steri-strips": "Companion 001",
 };
-const allPR: PRTopic[] = procedures.flatMap(c => c.topics.map(t => ({ ...t, chapter: c.name, slug: PROCEDURE_PAGES[t.t] })));
+const allPR: PRTopic[] = procedures.flatMap(c => c.topics.map(t => { const slug = PROCEDURE_PAGES[t.t]; return { ...t, chapter: c.name, ...(slug ? { slug } : {}) }; }));
 const groupPR = (g: ProcedureGroup) => allPR.filter(t => [g.primary, ...g.versions, ...g.aliases].some(e => e.code === PR_REFERENCES[t.t]));
 
 function AtlasInner({ all }: { all: AtlasEntry[] }) {

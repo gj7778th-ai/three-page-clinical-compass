@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useHydrated } from "@tanstack/react-router";
 import { clinicalMeaning, emptyColumns, effectiveChestHistory, type ChestHistoryItem } from "@/lib/chestPainFormatting";
 import { DeviceBrand } from "./DeviceBrand";
+import { chronologyQuestion, TELL_ME_MORE } from "@/lib/complaintQuestions";
 import { genericName, redesignFor, type Redesign, type HistoryAsk } from "@/lib/masterTemplate";
 import { highlightClinical, termsFromNames } from "@/lib/clinicalHighlight";
 import { CLINICAL_ICONS, historyIcon, systemIcons, investigationIcon } from "@/lib/clinicalIcons";
@@ -82,7 +83,8 @@ function History({ p, r }: { p: Sheet; r: Redesign }) {
     <Sec n="2A" title={`Adaptive and focused history – ${r.framework}`} color="green">
       <ol className="cp-opening">
         <li><p className="cp-question"><span className="cp-num">1</span>What brings you in today?</p><p className="cp-reply"><b>Patient:</b> “{r.patientReply}”</p></li>
-        <li><p className="cp-question"><span className="cp-num">2</span>{r.secondQuestion}</p></li>
+        <li><p className="cp-question"><span className="cp-num">2</span>{TELL_ME_MORE}</p></li>
+        <li><p className="cp-question"><span className="cp-num">3</span>{/tell me more/i.test(r.secondQuestion) ? chronologyQuestion(p.presentation) : r.secondQuestion}</p></li>
       </ol>
       {r.history.map((g) => <section className="cp-history-group" key={g.group}><h4 className="cp-group-h">{g.group === "Original focused respiratory questions" ? "Additional respiratory questions" : g.group}</h4><ol className="cp-asks">{g.items.map(ask)}</ol></section>)}
       {(r.actionCard || r.derived) && (p.openingQuestions?.length || p.discriminators?.length) ? <details className="cp-source-detail"><summary>Additional questions</summary>
@@ -90,7 +92,7 @@ function History({ p, r }: { p: Sheet; r: Redesign }) {
         {p.discriminators?.map((x, i) => <div className="cp-field" key={i}><strong>{x.cause}</strong><p>{x.question}</p><p className="cp-positive-finding" data-nohl="">{x.positive}</p><p>{x.followUp}</p></div>)}
       </details> : null}
     </Sec>
-    <Sec n="2B" title="Risk factors and other histories" color="teal">
+    <Sec n="2B" title="Risk factors and other histories" color="teal" className="cp-step2b">
       {p.riskFactors?.length ? <><Sub icon="riskFactors">Risk factors to ask about</Sub>
       <ul className="cp-list cp-two">{p.riskFactors.map((x, i) => <li key={`${x.group}-${i}`}><b>{x.group}:</b> {x.detail}</li>)}</ul></> : null}
       <Sub icon="history">Other histories</Sub>

@@ -23,7 +23,8 @@ import { domainScores } from "@/lib/examPractice";
 import { progressiveSteps, stepPrompt, missedForStep } from "@/lib/stationWorkingPad";
 import { stationModeChecks } from "@/lib/stationMode";
 import { DictateButton } from "@/components/studio/DictateButton";
-import { EMPTY_PAD_DRAFT, loadPadDraft, scoreStationChecklist } from "@/lib/exam-engine";
+import { EMPTY_PAD_DRAFT, scoreStationChecklist } from "@/lib/exam-engine";
+import { clearSaved } from "@/lib/answerAutosave";
 import type { AttemptRecord, CceStation, OsceStation, WorkingPadDraft } from "@/lib/exam-types";
 
 type CommonStationProps = {
@@ -75,7 +76,7 @@ export function StationPlayer({ format, item: sourceItem, itemNumber, totalCount
   const promptOpen = taskDraft[`${steps[step]?.key}-prompted`] === "1";
   const allAnswers = () => Object.entries(taskDraft).filter(([k]) => !k.startsWith("__") && !k.endsWith("-prompted") && !k.endsWith("-promptShown") && !/-mat-\d+$/.test(k) && !k.endsWith("-matShown") && !k.endsWith("-tab")).map(([, v]) => v).join(" ") + " " + Object.values(draft).join(" ");
   useEffect(() => {
-    try { setTaskDraft(JSON.parse(localStorage.getItem(`gp_atlas_task_pad_v1_${item.id}`) ?? "{}")); } catch { setTaskDraft({}); }
+    setTaskDraft({}); clearSaved(`gp_atlas_task_pad_v1_${item.id}`); clearSaved(`gp_atlas_pad_v1_${item.id}`);
     setLeft(null);
   }, [item.id]);
   useEffect(() => {
@@ -86,7 +87,6 @@ export function StationPlayer({ format, item: sourceItem, itemNumber, totalCount
   const updateMany = (patch: Record<string, string>) => {
     setTaskDraft((prev) => {
       const next = { ...prev, ...patch };
-      try { localStorage.setItem(`gp_atlas_task_pad_v1_${item.id}`, JSON.stringify(next)); } catch { /* storage unavailable */ }
       return next;
     });
   };
@@ -108,7 +108,7 @@ export function StationPlayer({ format, item: sourceItem, itemNumber, totalCount
   const restart = () => { window.__lovableEvents?.track?.("project.station_retried", { format, station_id: item.id }); setTaskDraft({}); try { localStorage.removeItem(`gp_atlas_task_pad_v1_${item.id}`); } catch { /* ignore */ } setSubmitted(false); setChecked([]); setLeft(null); };
 
   useEffect(() => {
-    setDraft(loadPadDraft(item.id));
+    setDraft({ ...EMPTY_PAD_DRAFT });
     setRevealedPrompts(0);
     setSubmitted(false);
     setChecked([]);

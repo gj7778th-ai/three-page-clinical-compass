@@ -5,6 +5,7 @@ import { isRequestPresentation, isRoutineMentalHealth } from "./nonClinical";
 import { chronologyQuestion } from "./complaintQuestions";
 import { patientWords } from "./sheetHeader";
 import { termIn } from "./termMatch";
+import { isAssessmentVisit } from "./assessmentVisits";
 import EXCLUDED from "@/data/refs/master-template-exclusions.json";
 
 /** Sheets with a hand-built `redesign` block. */
@@ -24,7 +25,7 @@ export type MasterSource = {
 /** Clinical (Type A) sheets only; non-clinical, request, mental-health-first and keep-original sheets keep their own layout. */
 export function masterEligible(p: MasterSource): boolean {
   const title = p.presentation || p.title || "";
-  if (HELD_BACK.has(p.number) || KEEP_ORIGINAL.has(p.number) || p.mentalHealthAssessment || p.professionalSections?.length) return false;
+  if (isAssessmentVisit(p.number) || HELD_BACK.has(p.number) || KEEP_ORIGINAL.has(p.number) || p.mentalHealthAssessment || p.professionalSections?.length) return false;
   if (classifyPresentation(p) !== "A" || isRequestPresentation(p.number, title) || isRoutineMentalHealth(p.number, title)) return false;
   return !!(p.triage?.abcde?.length && p.objectives?.length);
 }
