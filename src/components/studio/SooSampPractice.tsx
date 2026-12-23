@@ -13,7 +13,7 @@ export function SooSampPractice() {
  return <main className="mx-auto max-w-5xl space-y-4 px-4 py-8">
   <Link to="/exam-studio" className="font-semibold text-primary underline">← Exam Studio</Link>
   <h1 className="font-display text-3xl font-bold">SOO and SAMP practice</h1>
-  <p className="text-sm">A separate practice bank adapted from CCE, ISCE/OSCE, CBD and StAMPS source material. The original source banks remain unchanged.</p>
+  <p className="text-sm">A separate practice bank adapted from CCE, OSCE, CBD and StAMPS source material. The original source banks remain unchanged.</p>
   <EducationNotice/>
   {error&&<p role="alert" className="rounded-md bg-destructive/10 p-3 text-destructive">The practice bank could not load. Please refresh.</p>}
   {!bank&&!error&&<p>Loading practice bank…</p>}

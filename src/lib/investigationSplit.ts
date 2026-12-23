@@ -43,8 +43,13 @@ export function splitInvestigations<T extends { test: string }>(rows: readonly T
 const ECG_NAME = /\becg\b|electrocardiogra/i;
 export const isEcgTest = (test: string) => ECG_NAME.test(test) && placeOfTest(test) === "office";
 
-/** ECG tracings belong in Step 5 only when the sheet itself calls for an ECG: an ECG row, ECG findings or named patterns. */
-export function ecgIndicated(p: { investigations?: readonly { test: string }[]; positiveFindings?: { ecg?: unknown[] } | null; ecgPatterns?: unknown[] }): boolean {
+/** Owner 23 Dec 2026: an ECG belongs only on very unwell, chest pain and cardiac rhythm, fainting and collapse, poisoning and overdose or toxicity, drowning, hypothermia and hyperthermia, and electrolyte sheets. */
+const ECG_TOPIC = /chest (pain|tight|discomfort|pressure)|angina|heart attack|myocard|coronary|palpitat|arrhythm|fibrillat|\bflutter|tachycardi|bradycardi|heart (block|rate|beat|rhythm|racing|flutter|failure)|heart beats|irregular (pulse|heart)|racing heart|pacemaker|faint|syncop|collaps|black(ed|ing)?[ -]?out|passed out|loss of consciousness|unconscious(?! bias)|unresponsive|cardiac arrest|\bshock\b|very (unwell|ill|sick)|seriously (unwell|ill)|critically (unwell|ill)|poison|overdos|\btoxic|envenom|drown|submersion|hypotherm|hypertherm|heat ?stroke|heat exhaustion|heat illness|electrolyte|blood salts|potassium|hyperkal|hypokal|\bsodium\b|hyponatr|hypernatr|\bcalcium\b|hypercalc|hypocalc|magnesium|electric(al)? (shock|injur)|lightning/i;
+export const isEcgTopic = (title: string | undefined) => !!title && ECG_TOPIC.test(title);
+
+/** ECG tracings show in Step 5 only on an ECG topic whose sheet itself calls for an ECG: an ECG row, ECG findings or named patterns. Sheet text is never deleted; an ECG test row stays in the test table. */
+export function ecgIndicated(p: { title?: string; investigations?: readonly { test: string }[]; positiveFindings?: { ecg?: unknown[] } | null; ecgPatterns?: unknown[] }): boolean {
+  if (!isEcgTopic(p.title)) return false;
   return !!(p.positiveFindings?.ecg?.length || p.ecgPatterns?.length || (p.investigations ?? []).some((r) => r && typeof r.test === "string" && isEcgTest(r.test)));
 }
 

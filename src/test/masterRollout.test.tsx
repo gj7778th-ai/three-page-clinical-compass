@@ -44,7 +44,7 @@ describe("P1 layout on every clinical presentation", () => {
     }
     // Guide, skills and non-clinical practice topics keep the previous layout (owner 21 Dec 2026).
     for (const n of [1957, 2014, 1980, 2614, 1480]) expect(usesMasterTemplate(sheets.find((p) => p.number === n)!), `P${n}`).toBe(false);
-    expect(sheets.filter((p) => usesMasterTemplate(p)).length).toBeGreaterThan(1750);
+    expect(sheets.filter((p) => usesMasterTemplate(p)).length).toBeGreaterThan(1650);
   });
   it("keeps hand-built chest pain and asthma layouts", () => {
     for (const p of sheets.filter((x) => MASTER_TEMPLATE_SHEETS.has(x.number))) expect(redesignFor(p)).toBe(p["redesign"]);

@@ -49,8 +49,12 @@ describe("shared clinical investigation sequence", () => {
   });
   it("does not infer ECG exhibits merely from a cardiovascular title", () => {
     expect(ecgIndicated({investigations: [{test:"Serum lipase"}]})).toBe(false);
-    expect(ecgIndicated({investigations: [{test:"12-lead ECG"}]})).toBe(true);
-    expect(ecgIndicated({positiveFindings:{ecg:[{finding:"Source ECG finding"}]}})).toBe(true);
+    expect(ecgIndicated({title:"I have chest pain.", investigations: [{test:"12-lead ECG"}]})).toBe(true);
+    for (const title of ["Doctor, I fainted and passed out", "Doctor, I have collapsed.", "I may have swallowed a poisonous substance", "My family member took an overdose", "Doctor, I have symptoms of hypothermia after cold exposure", "Doctor, i have symptoms of heat exhaustion", "Doctor, the laboratory says my potassium is dangerously high", "My child nearly drowned", "I have palpitations."])
+      expect(ecgIndicated({title, investigations: [{test:"12-lead ECG"}]}), title).toBe(true);
+    for (const title of ["My nose keeps running.", "I have pain in my arm and hand.", "Doctor, I have an ulcer or sore in my mouth", "My toddler has delayed speech", "I am concerned that unconscious bias affected my care", "Centrelink medical certificate requests"])
+      expect(ecgIndicated({title, investigations: [{test:"12-lead ECG"}], ecgPatterns: ["af"]}), title).toBe(false);
+    expect(ecgIndicated({title:"Doctor, I have collapsed.", positiveFindings:{ecg:[{finding:"Source ECG finding"}]}})).toBe(true);
   });
   for (const [label, element, p] of [["chest master", <MasterSheet p={chest} />, chest], ["abdominal clinical", <SheetExam p={abdomen} />, abdomen]] as const) {
     it(`${label}: renders Steps 5–9 in order with actual rows and retains Step 10`, () => {

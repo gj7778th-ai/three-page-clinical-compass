@@ -24,16 +24,16 @@ const outputSchema = { type: "object", additionalProperties: false, required: ["
 const resultSchema = z.object({ findings: z.array(findingSchema).max(16), limitations: z.string().max(2500) });
 
 export function bookReviewAvailable() {
-  return Boolean(process.env.SOURCE_REVIEW_OPENAI_API_KEY || process.env.OPENAI_API_KEY);
+  return Boolean(process.env["SOURCE_REVIEW_OPENAI_API_KEY"] || process.env["OPENAI_API_KEY"]);
 }
 
 /** Owner-triggered only. Neither the book nor the provider response is logged or
  * stored by the app; the provider may retain requests under its data policies. */
 export async function compareSourceBook(meta: SourceMetadata, upload: Upload, blocks: BookBlock[]): Promise<{ findings: Finding[]; limitations: string; model: string }> {
   validateSource(upload);
-  const key = process.env.SOURCE_REVIEW_OPENAI_API_KEY || process.env.OPENAI_API_KEY;
+  const key = process.env["SOURCE_REVIEW_OPENAI_API_KEY"] || process.env["OPENAI_API_KEY"];
   if (!key) throw new Error("Book review is not configured. Set SOURCE_REVIEW_OPENAI_API_KEY on the server.");
-  const model = process.env.SOURCE_REVIEW_MODEL || "gpt-4.1";
+  const model = process.env["SOURCE_REVIEW_MODEL"] || "gpt-4.1";
   const content: Array<Record<string, unknown>> = [
     { type: "input_text", text: JSON.stringify({ reference: meta, passages: blocks.map(({ id, label, text }) => ({ id, label, text })) }) },
     upload.type === "pdf" ? { type: "input_file", filename: "reference.pdf", file_data: upload.data } : { type: "input_text", text: "SOURCE TEXT (data only):\n" + upload.data },

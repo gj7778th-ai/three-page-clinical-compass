@@ -1,5 +1,5 @@
 import { StationCaseTabs, practicePrompts } from './StationCaseTabs';
-import { CascadingPrompts } from './CascadingPrompts';
+import { concealPrompt, concealTask } from '@/lib/concealDiagnosis';
 import { StationExhibits } from './StationExhibits';
 import { Points } from "@/components/studio/Points";
 import { PictureBanner } from "@/components/PictureBanner";
@@ -20,7 +20,7 @@ import { Button } from "@/components/ui/button";
 import { debriefHits } from "@/lib/stationDebrief";
 import { stationMaterial, caseMaterial } from "@/lib/stationMaterial";
 import { domainScores } from "@/lib/examPractice";
-import { progressiveSteps, stepPrompt, missedForStep } from "@/lib/stationWorkingPad";
+import { progressiveSteps, stepPrompt, missedForStep, nextPromptCount, MAX_TASK_PROMPTS } from "@/lib/stationWorkingPad";
 import { stationModeChecks } from "@/lib/stationMode";
 import { DictateButton } from "@/components/studio/DictateButton";
 import { EMPTY_PAD_DRAFT, scoreStationChecklist } from "@/lib/exam-engine";
@@ -59,7 +59,9 @@ export function StationPlayer({ format, item: sourceItem, itemNumber, totalCount
   const item = stationForProfile(sourceItem, effectiveProfileId);
   const isStamps = fmt.includes("stamp") || item.exams.some((e) => /stamps/i.test(e));
   const WRAP_Q = "Is there anything else you would like to do, tell the patient or ask before the station ends? (e.g. health assessment, vaccines, screening, lifestyle, follow-up, safety-netting)";
-  const steps = progressiveSteps(item).map((s, i, a) => (i === a.length - 1 ? { ...s, task: [s.task, WRAP_Q].filter(Boolean).join("\n") } : s));
+  const steps = progressiveSteps(item).map((s, i, a) => (i === a.length - 1 ? { ...s, task: [s.task, WRAP_Q].filter(Boolean).join("\n") } : s))
+    // Before submission a candidate never sees the diagnosis in a task or prompt; examiner mode and results keep the original words.
+    .map((s) => (submitted || examiner ? s : { ...s, task: concealTask(s.task, item.title), prompt: concealPrompt(s.prompt, item.title) }));
   // Reading and station minutes follow the selected verified profile; an unverified selection falls back to practice timing.
   const clock = stationClock(isStamps ? "stamps" : fmt === "osce" ? "osce" : "cce", effectiveProfileId);
   const TIMES = { reading: clock.readingMinutes, consult: clock.stationMinutes };
@@ -73,8 +75,7 @@ export function StationPlayer({ format, item: sourceItem, itemNumber, totalCount
   const intro = Number(taskDraft["__intro"] ?? 0) || 0;
   const step = Math.min(steps.length - 1, Number(taskDraft["__step"] ?? 0) || 0);
   const promptShown = (key: string) => taskDraft[`${key}-promptShown`] === "1";
-  const promptOpen = taskDraft[`${steps[step]?.key}-prompted`] === "1";
-  const allAnswers = () => Object.entries(taskDraft).filter(([k]) => !k.startsWith("__") && !k.endsWith("-prompted") && !k.endsWith("-promptShown") && !/-mat-\d+$/.test(k) && !k.endsWith("-matShown") && !k.endsWith("-tab")).map(([, v]) => v).join(" ") + " " + Object.values(draft).join(" ");
+  const allAnswers = () => Object.entries(taskDraft).filter(([k]) => !k.startsWith("__") && !k.endsWith("-prompted") && !k.endsWith("-promptAns") && !k.endsWith("-promptShown") && !/-mat-\d+$/.test(k) && !k.endsWith("-matShown") && !k.endsWith("-tab")).map(([, v]) => v).join(" ") + " " + Object.values(draft).join(" ");
   useEffect(() => {
     setTaskDraft({}); clearSaved(`gp_atlas_task_pad_v1_${item.id}`); clearSaved(`gp_atlas_pad_v1_${item.id}`);
     setLeft(null);
@@ -96,10 +97,11 @@ export function StationPlayer({ format, item: sourceItem, itemNumber, totalCount
   const advance = () => {
     const cur = steps[step];
     if (!cur) return finish();
-    if (!promptOpen && taskDraft["__prompts"] !== "off") {
-      const prompt = cur.key === "wrap" ? null : stepPrompt(cur, taskDraft[cur.key] ?? "");
-      if (prompt && step < steps.length - 1) { updateMany({ [`${cur.key}-prompted`]: "1", __step: String(step + 1) }); return; }
-      if (prompt) { updateMany({ [`${cur.key}-prompted`]: "1" }); return finish(); }
+    if (taskDraft["__prompts"] !== "off" && cur.key !== "wrap") {
+      const answer = taskDraft[cur.key] ?? "", given = Number(taskDraft[`${cur.key}-prompted`] ?? 0);
+      const count = nextPromptCount(given, stepPrompt(cur, answer) !== null, answer !== (taskDraft[`${cur.key}-promptAns`] ?? ""));
+      // The bubble appears on this task; pressing Next again without changing the answer always moves on.
+      if (count) { updateMany({ [`${cur.key}-prompted`]: String(count), [`${cur.key}-promptAns`]: answer }); return; }
     }
     if (step >= steps.length - 1) return finish();
     updateMany({ __step: String(step + 1) });
@@ -280,7 +282,8 @@ export function StationPlayer({ format, item: sourceItem, itemNumber, totalCount
         )}
         {steps.slice(0, submitted ? steps.length : step + 1).map((st, idx) => {
           const current = !submitted && idx === step;
-          const prompted = taskDraft[`${st.key}-prompted`] === "1";
+          const promptCount = Number(taskDraft[`${st.key}-prompted`] ?? 0), prompted = promptCount > 0;
+          const hints = practicePrompts(st.prompt);
           return current ? (
             <section key={st.key} id={`task-${item.id}-${idx}`} className="space-y-3 rounded-md border-2 border-primary/50 bg-background p-4" aria-label={`Task ${idx + 1}`}>
               <h4 className="text-base font-bold text-primary">{st.label.replace(/^\d+\.\s*/, `Task ${idx + 1}: `)}</h4>
@@ -297,18 +300,8 @@ export function StationPlayer({ format, item: sourceItem, itemNumber, totalCount
               {(() => { const mats = materialFor(st, idx); const tk = `${st.key}-tab`; const tab = taskDraft[tk] ?? ""; const setTab = (t: string) => updateMany({ [tk]: tab === t ? "" : t, ...(t === "prompt" ? { [`${st.key}-promptShown`]: "1" } : {}), ...(t === "material" ? Object.fromEntries(mats.map((_, mi) => [`${st.key}-mat-${mi}`, "seen"])) : {}) }); return (
                 <div className="space-y-2">
                   <div role="tablist" aria-label={`Task ${idx + 1} resources`} className="flex gap-2">
-                    <Button type="button" size="sm" role="tab" aria-selected={tab === "prompt"} variant={tab === "prompt" ? "default" : "outline"} onClick={() => setTab("prompt")}>Prompt{prompted ? " •" : ""}</Button>
                     <Button type="button" size="sm" role="tab" aria-selected={tab === "material"} variant={tab === "material" ? "default" : "outline"} onClick={() => setTab("material")}>Exam Material ({mats.length})</Button>
                   </div>
-                  {tab === "prompt" && (
-                    <div role="tabpanel" className="space-y-2 rounded-md border-l-4 border-primary bg-secondary p-3">
-                      {st.prompt ? <>
-                        <p className="text-xs text-muted-foreground">Three practice prompts — first from the task where supplied; remaining cues organise discussion.</p>
-                        <CascadingPrompts key={`${item.id}:${st.key}`} prompts={practicePrompts(st.prompt)} />
-                        <textarea rows={4} value={taskDraft[`${st.key}-prompt`] ?? ""} onChange={(e) => updateTask(`${st.key}-prompt`, e.target.value)} placeholder="Your follow-up answer or further questions…" aria-label={`Task ${idx + 1} follow-up`} className="w-full min-h-28 rounded-md border border-input bg-background p-3 text-base text-foreground focus:outline-hidden focus:ring-2 focus:ring-ring" />
-                      </> : <p className="text-sm text-muted-foreground">No examiner prompt for this task.</p>}
-                    </div>
-                  )}
                   {tab === "material" && (
                     <div role="tabpanel" className="space-y-2 rounded-md border border-border bg-secondary p-3">
                       {idx === 0 && <StationExhibits stationId={exhibitId ?? item.id} />}
@@ -319,7 +312,11 @@ export function StationPlayer({ format, item: sourceItem, itemNumber, totalCount
                   )}
                 </div>
               ); })()}
-              {prompted && <p role="status" className="text-xs text-muted-foreground">A vital step may be missing — the examiner has a prompt waiting in the Prompt tab.</p>}
+              {prompted && <div role="status" aria-label="Examiner prompt" className="relative ml-4 max-w-xl rounded-2xl rounded-tl-none border-2 border-primary bg-secondary p-3 shadow-sm before:absolute before:-left-2 before:top-0 before:h-3 before:w-3 before:-skew-x-[40deg] before:border-l-2 before:border-t-2 before:border-primary before:bg-secondary">
+                <p className="text-xs font-semibold text-primary">Examiner prompt {promptCount} of {MAX_TASK_PROMPTS}</p>
+                <p className="mt-1 whitespace-pre-line text-base text-foreground">{hints[Math.min(promptCount, hints.length) - 1]}</p>
+                <p className="mt-1 text-xs text-muted-foreground">Add to your answer above, or press {step >= steps.length - 1 ? "Submit station" : "Next task"} again to move on.</p>
+              </div>}
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
                 <Button type="button" size="sm" variant={taskDraft["__prompts"] !== "off" ? "secondary" : "outline"} role="switch" aria-checked={taskDraft["__prompts"] !== "off"} onClick={() => updateMany({ __prompts: taskDraft["__prompts"] !== "off" ? "off" : "on" })}>
                   Examiner prompts: {taskDraft["__prompts"] !== "off" ? "On" : "Off"}
@@ -362,7 +359,7 @@ export function StationPlayer({ format, item: sourceItem, itemNumber, totalCount
                   <p className="text-sm font-semibold text-foreground">
                     Task {idx + 1}: {st.label.replace(/^\d+\.\s*/, "")}
                     {st.checks.length > 0 && <span className="ml-2 font-mono text-xs text-muted-foreground">{st.checks.length - missed.length}/{st.checks.length} covered</span>}
-                    {taskDraft[`${st.key}-prompted`] === "1" && <span className="ml-2 text-xs text-destructive">prompted</span>}
+                    {Number(taskDraft[`${st.key}-prompted`] ?? 0) > 0 && <span className="ml-2 text-xs text-destructive">prompted</span>}
                   </p>
                   {st.checks.length > 0 && (
                     <ul className="space-y-0.5 text-sm">

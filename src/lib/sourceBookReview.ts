@@ -48,8 +48,8 @@ export function reviewBlocks(body: string, format: ReviewFormat): BookBlock[] {
       const txt = match[0], start = match.index!;
       if (txt.startsWith("<")) {
         const tag = /^<\s*(\/?)(script|style|textarea|code|pre|svg|math)\b/i.exec(txt);
-        if (tag && !tag[1] && !/\/>$/.test(txt)) blocked = blocked ?? tag[2].toLowerCase();
-        if (tag && tag[1] && blocked === tag[2].toLowerCase()) blocked = null;
+        if (tag && !tag[1] && !/\/>$/.test(txt)) blocked = blocked ?? (tag[2] ?? "").toLowerCase();
+        if (tag && tag[1] && blocked === (tag[2] ?? "").toLowerCase()) blocked = null;
         continue;
       }
       if (!blocked && textLike(txt)) out.push({ id: "b" + out.length, label: "Text passage " + (out.length + 1), text: txt, start, end: start + txt.length });
@@ -89,6 +89,7 @@ function replaceAtPath(root: unknown, path: (string | number)[], updated: string
     if (!node || typeof node !== "object") throw new Error("Invalid edit location.");
   }
   const last = path[path.length - 1];
+  if (last === undefined) throw new Error("Invalid edit location.");
   if (typeof last === "string" && unsafeKey(last)) throw new Error("Invalid edit location.");
   if (typeof node[last] !== "string") throw new Error("Invalid edit location.");
   node[last] = updated;

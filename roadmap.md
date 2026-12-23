@@ -158,3 +158,21 @@ Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only
 - [x] Part 4: assign pictures to procedures (owner request 21 Dec; check which sheets have none and what pictures exist).
 - [ ] Part 4 pictures still open: 10 uploaded diagrams held back (Mantoux chart has reversed thresholds; 6 near-duplicates or screenshots; 3 sign atlases); about 300 procedures still have no picture and no matching upload exists.
 - [ ] History Taking chapter text still says "Always execute SOCRATES first", which conflicts with the pain-only SOCRATES rule; needs the owner's wording.
+
+## Owner orders 23 Dec 2026 (in progress)
+- [x] ECG only on very unwell, chest pain/rhythm, faint/collapse, poisoning/overdose, drowning, hypo/hyperthermia, electrolyte sheets
+- [x] ECG drawings redrawn without overwriting (sheet patterns, station strips, Emergencies strips)
+- [x] 14 more checked pictures linked to exam questions (shown after the answer); 5 held with reasons
+- [x] Exam pictures: no text or diagnosis visible before submit (captions, alt text, burned-in titles)
+- [x] Station prompts and tasks: indirect hints only, never the diagnosis or a list of problems
+- [x] Prompt bubble only after a save that missed a checklist item (up to three)
+- [ ] Crowded station tasks split; assessment layout for interview/questionnaire visits
+- [ ] Misplaced pictures, one home per article, merge chapters 54/55, Emergencies action plans
+- [x] Genetic counselling stations: pedigree or inheritance-pattern diagram per condition (Materials, no diagnosis label before submit)
+- [ ] Genetics chapter pedigree diagrams, EBM definitions, mnemonic one-line format
+- [ ] New logo at 7 mm top-left (waiting for the logo file)
+- [ ] Longer MCQ stories in batches
+- [x] Sharp pictures: viewer opens at sharp size; chapter pictures medium, tiny ones no longer stretched
+- [ ] Burned-in words on the 63 question illustrations not yet checked one by one
+- [ ] CBD, PESCI, SOO and SAMP still show prompts before answering (bubble rule applied to CCE/OSCE/StAMPS only)
+- [ ] Interview/questionnaire assessment layout (no examination, no differentials): sheets not yet listed

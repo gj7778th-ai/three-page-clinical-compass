@@ -34,6 +34,9 @@ export const Route = createFileRoute("/exam-studio")({
   component: () => <ExamLock><Studio /></ExamLock>,
 });
 
+/** Some generated items stored their writing brief as the topic; readers see only the topic words. */
+const topicLabel = (t: string) => { const m = /^this exam topic \([^)]*\):\s*(.*?)(?:\.\s*style:.*)?$/i.exec(t); const label = (m?.[1] ?? t).trim(); return label.charAt(0).toUpperCase() + label.slice(1); };
+const NEUTRAL_PICTURE = "Picture for this question";
 const PAGE = 20;
 const FMT_ICON: Record<string, string> = { mcq: "✅", emq: "🧩", kfp: "🔑", stamps: "🚑", cce: "🩺", osce: "👩‍⚕️", soo: "🍁", samp: "🍁", cbd: "🗂️", pesci: "🎙️" };
 const TAB_GROUPS = [
@@ -144,7 +147,7 @@ function Studio() {
           <input value={q} onChange={(e) => { update({ q: e.target.value }); }} placeholder="Search questions by topic or wording…" aria-label="Search questions" className="w-full rounded-lg border bg-background px-4 py-2.5" />
           <div className="mt-2 flex flex-wrap gap-2" aria-label="Filters">
             <select aria-label="Topic" value={topic} onChange={(e) => { update({ topic: e.target.value }); }} className="max-w-full rounded-full border bg-card px-3 py-1.5 text-sm capitalize">
-              <option value="all">Topic: all</option>{topics.map((t) => <option key={t} value={t}>{t}</option>)}
+              <option value="all">Topic: all</option>{topics.map((t) => <option key={t} value={t}>{topicLabel(t)}</option>)}
             </select>
             <select aria-label="Difficulty level" value={level} onChange={(e) => { update({ level: e.target.value }); }} className="max-w-full rounded-full border bg-card px-3 py-1.5 text-sm">
               <option value="all">Difficulty: all</option>{LEVELS.map((l) => <option key={l} value={l}>{l}</option>)}
@@ -195,7 +198,7 @@ function CardBody({ it, fmt }: { it: Item; fmt: Format }) {
     const toggle = (i: number) => !done && setPicked(multi ? (picked.includes(i) ? picked.filter((x) => x !== i) : [...picked, i]) : [i]);
     return (
       <article className="sec blue p-4 sm:p-5">{head}<p className="mt-3 whitespace-pre-line text-[1.05rem] leading-[1.6]">{stem}</p><Facts f={it["facts"]} />{fmt === "kfp" && <p className="mt-2 text-sm font-semibold">{text(it["task"])}</p>}
-        {Boolean(it['illustration']) && (() => { const image = it['illustration'] as { src: string; caption: string }; return <figure className="mt-3"><img src={image.src} alt={image.caption} className="w-full h-auto" /><figcaption className="text-sm text-muted-foreground">{image.caption}</figcaption></figure>; })()}
+        {Boolean(it['illustration']) && (() => { const image = it['illustration'] as { src: string; caption: string }; return <figure className="mt-3 max-w-xl"><img src={image.src} alt={done ? image.caption : NEUTRAL_PICTURE} className="h-auto w-full" /><figcaption className="text-sm text-muted-foreground">{done ? image.caption : NEUTRAL_PICTURE}</figcaption></figure>; })()}
         {(() => {
           const btn = (i: number, letter: string) => <OptionButton i={i} letter={letter} label={opts[i] ?? ""} picked={picked} keyed={keyed} checked={done} onPick={toggle} />;
           const qs = it["questions"] as { info?: string; prompt: string; options?: number[] }[] | undefined;
@@ -207,6 +210,7 @@ function CardBody({ it, fmt }: { it: Item; fmt: Format }) {
               <p className={`font-bold ${right ? "text-emerald-900" : "text-red-900"}`}>{multi ? `Score ${Math.round(scoreKfpPick(picked, keyed) * 100)}%` : right ? "✓ Correct" : "✗ Incorrect"}</p>
               <p className="mt-1 text-foreground">{(text(it["explanation"]) + " " + text(it["answer_explanation_brief"])).trim() || "No explanation available for this item yet."}</p>
             </div>); })()}
+        {done && Boolean(it['review_image']) && (() => { const image = it['review_image'] as { src: string; caption: string; credit?: string }; return <figure className="mt-3 max-w-xl"><img src={image.src} alt={image.caption} loading="lazy" className="h-auto w-full rounded border" /><figcaption className="mt-1 text-sm text-muted-foreground">{image.caption}{image.credit ? ` — ${image.credit}` : ""}</figcaption></figure>; })()}
         {done && Array.isArray(it['optionExplanations']) && <div className="mt-3 space-y-2 rounded-lg border bg-card p-3 text-sm leading-[1.6]">{(it['optionExplanations'] as string[]).map((explanation, i) => <p key={i} className={keyed.includes(i) ? "text-emerald-800" : ""}><b>{String.fromCharCode(65 + i)}.</b> {explanation}</p>)}{text(it['safetyNote']) && <p className="rounded-md border-l-4 border-destructive bg-destructive/10 p-2 font-semibold text-destructive">{text(it['safetyNote'])}</p>}<p className="text-sm text-muted-foreground">{text(it['references'])}</p></div>}
         {done && !Array.isArray(it['optionExplanations']) && Array.isArray(it['option_by_option_v4']) && <div className="mt-3 space-y-1 rounded-lg border bg-card p-3 text-sm leading-[1.6]" aria-label="Why each option is right or wrong">{(it['option_by_option_v4'] as string[]).map((note, i) => <p key={i} className={keyed.includes(i) ? "text-emerald-800" : ""}><b>{String.fromCharCode(65 + i)}.</b> {note}</p>)}</div>}
       </article>);
@@ -219,7 +223,7 @@ function CardBody({ it, fmt }: { it: Item; fmt: Format }) {
         <ol className="sticky top-0 z-10 mt-2 grid max-h-[40vh] gap-1 overflow-y-auto border-b bg-card py-1 text-sm sm:static sm:max-h-none sm:grid-cols-2 sm:text-base">{opts.map((o, i) => <li key={i}>{String.fromCharCode(65 + i)}. {o}</li>)}</ol>
         <p className="mt-2 text-xs text-muted-foreground">Choose the best option for each case. Each option may be used once, more than once or not at all.</p>
         <ol className="mt-2 list-decimal space-y-3 pl-5 text-base leading-relaxed">{caseOrder(String(it.sid), vs.length).map((n, position) => { const v = vs[n]!; const ok = emq[n] === v.answer_index; return (
-          <li key={n}>{v.stem}<Facts f={(v as { facts?: string[] }).facts} />{v.img && <img src={v.img} alt={v.caption ?? "Case image"} loading="lazy" className="mt-1 max-h-64 rounded border" />}
+          <li key={n}>{v.stem}<Facts f={(v as { facts?: string[] }).facts} />{v.img && <img src={v.img} alt={done ? v.caption ?? "Case picture" : "Case picture"} loading="lazy" className="mt-1 max-h-64 rounded border" />}
             <select aria-label={`Answer for case ${position + 1}`} disabled={done} value={emq[n] ?? ""} onChange={(e) => { const next = [...emq]; next[n] = e.target.value === "" ? undefined : Number(e.target.value); setEmq(next); }} className={`mt-1 block w-full max-w-md rounded border bg-card px-2 py-1 ${done ? (ok ? "border-emerald-700 bg-emerald-50" : "border-red-700 bg-red-50") : ""}`}>
               <option value="">Choose A–{String.fromCharCode(64 + opts.length)}</option>
               {opts.map((_, i) => <option key={i} value={i}>{String.fromCharCode(65 + i)}</option>)}

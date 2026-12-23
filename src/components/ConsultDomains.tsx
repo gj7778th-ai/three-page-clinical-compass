@@ -24,7 +24,7 @@ export function ConsultDomains({ p, carePlanVerified = true }: { p: Presentation
   const triggered = t.preferable.filter((r) => r.focused);
   return (
     <section className="sec teal cp-domains" data-sheet-section="Domains of General Practice" data-cp-anchor={v2 ? "domains" : undefined}>
-      <h3 className="sec-h">{v2 ? <><GraduationCap aria-hidden="true" className="mr-1 inline-block h-[1em] w-[1em] shrink-0" />Domains of General Practice</> : "20. GP Domains & Consultation Checklist"}</h3>
+      <h3 className="sec-h">{v2 ? <><GraduationCap aria-hidden="true" className="mr-1 inline-block h-[1em] w-[1em] shrink-0" />Domains of General Practice</> : "GP Domains & Consultation Checklist"}</h3>
       <div className="sec-b">
         {!nc && <div className="mb-[0.4mm] text-[0.85em] text-muted-foreground">{CASCADE.map((c, i) => `${i + 1}. ${c}`).join(" → ")}</div>}
         <div className="flex flex-wrap items-center gap-[0.8mm]">

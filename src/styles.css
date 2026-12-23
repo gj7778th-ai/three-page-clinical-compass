@@ -274,7 +274,11 @@
 .chat-guide h2 { font-size: 1.25rem; font-weight: 700; margin: 1.5rem 0 0.5rem; }
 .chat-guide p { margin: 0.5rem 0; }
 .chat-guide figure { min-width: 0; max-width: 100%; margin: 1rem 0; }
-.chat-guide img { display: block; max-width: 100%; max-height: 560px; width: auto; height: auto; object-fit: contain; margin-inline: auto; }
+/* Chapter pictures stay medium-sized and sharp (owner, 23 Dec 2026): never wider than 640px or taller than 440px, never stretched. */
+.chat-guide img { display: block; max-width: min(100%, 640px); max-height: 440px; width: auto; height: auto; object-fit: contain; margin-inline: auto; }
+/* Chapter files carry their own "width: 100%" picture rules, which stretched thumbnails into a blur; a picture is never drawn wider than its own pixels unless sizeGuidePictures doubles a very small one. */
+.chat-guide article img, .chat-guide figure img { width: auto !important; max-width: min(100%, 640px) !important; max-height: 440px; height: auto; }
+.chat-guide .eating-plate img, .chat-guide .guide-image-grid img, .chat-guide .cast-photo img { max-width: 100% !important; }
 .chat-guide svg { display: block; max-width: 100%; height: auto; margin-inline: auto; }
 .chat-guide figcaption { position: static; margin-top: 0.5rem; color: var(--muted-foreground); }
 .chat-guide .guide-image-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }

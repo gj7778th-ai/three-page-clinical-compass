@@ -7,7 +7,8 @@ def beat(t, amp=1, st=0, tw=1, qrs=0.04, p=True, pr=0.16):
     y = 0
     if p: y += 0.15*math.exp(-((t+pr)/0.03)**2)
     y += -0.1*math.exp(-((t+0.02)/0.008)**2)*amp + amp*math.exp(-(t/(qrs/4))**2) - 0.25*amp*math.exp(-((t-0.025)/0.01)**2)
-    if 0.04 < t < 0.3: y += st
+    # Smooth ST shift: rises off the J point and blends into the T wave, with no square steps.
+    if st: y += st/((1+math.exp(-(t-0.045)/0.006))*(1+math.exp((t-0.27)/0.02)))
     y += 0.3*tw*math.exp(-((t-0.28)/0.05)**2)
     return y
 def strip(fn, secs=6):

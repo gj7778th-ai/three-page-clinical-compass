@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { viewerOpenWidth } from "@/lib/pictureSize";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
-export const DEFAULT_ZOOM = 1.5, MIN_ZOOM = 0.5, MAX_ZOOM = 4, ZOOM_STEP = 0.25;
+export const DEFAULT_ZOOM = 1.5, MIN_ZOOM = 0.25, MAX_ZOOM = 4, ZOOM_STEP = 0.25;
 export const clampZoom = (z: number) => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Math.round(z * 100) / 100));
 
 /**
- * One enlarged-picture viewer for every page. 100% means "fits the window"; a picture opens at 150% (owner, 21 Dec 2026).
+ * One enlarged-picture viewer for every page. 100% means "fits the window"; a picture opens as large as it can stay sharp
+ * (its own pixels, small pictures doubled, never wider than the window) so it is not blurred (owner, 23 Dec 2026).
  * The picture's pixel width is set directly from its natural size, so − / + always resize it and the frame scrolls.
  */
 export function PictureLightbox({ src, caption, open, onClose, top, children }: { src: string; caption: string; open: boolean; onClose: () => void; top?: ReactNode; children?: ReactNode }) {
@@ -16,7 +18,9 @@ export function PictureLightbox({ src, caption, open, onClose, top, children }: 
   const measure = (img: HTMLImageElement) => {
     const box = frame.current;
     if (!box || !img.naturalWidth) return;
-    setFit(Math.min(box.clientWidth, (box.clientHeight || 1) * (img.naturalWidth / img.naturalHeight)));
+    const f = Math.min(box.clientWidth, (box.clientHeight || 1) * (img.naturalWidth / img.naturalHeight));
+    if (fit === null) setZoom(Math.max(MIN_ZOOM, Math.round((viewerOpenWidth(img.naturalWidth, f) / f) * 100) / 100));
+    setFit(f);
   };
   const btn = "rounded border bg-background px-3 py-1 font-semibold disabled:opacity-40";
   return <Dialog open={open} onOpenChange={(o) => { if (!o) onClose(); }}>

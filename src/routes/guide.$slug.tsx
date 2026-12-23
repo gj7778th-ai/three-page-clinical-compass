@@ -1,3 +1,4 @@
+import { sizeGuidePictures } from "@/lib/pictureSize";
 import { PageEditor } from "@/components/PageEditor";
 import { bannerImages } from "@/lib/pictureBanner";
 import { GuideDownloads } from "@/components/GuideDownloads";
@@ -49,6 +50,15 @@ function GuideSheet() {
   }, [slug]);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => { if (html && ref.current) { highlight(ref.current); bannerImages(ref.current); } }, [html]);
+  // The chapter body can be re-drawn after it loads (saved edits, owner tools), so pictures are sized again whenever it changes.
+  useEffect(() => {
+    const box = ref.current;
+    if (!html || !box) return;
+    sizeGuidePictures(box);
+    const observer = new MutationObserver(() => sizeGuidePictures(box));
+    observer.observe(box, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [html, ov?.body]);
   // A link such as /guide/<slug>#section arrives before the guide text has loaded, so move to the section once it is on the page.
   useEffect(() => {
     if (!html || !ref.current || window.location.hash.length < 2) return;

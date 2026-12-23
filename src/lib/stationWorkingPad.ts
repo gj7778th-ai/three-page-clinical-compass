@@ -103,3 +103,9 @@ export function stepPrompt(step: ProgressiveStep, answer: string): string | null
 export function autoDetected(item: CceStation | OsceStation, answer: string): number[] {
   return item.checklist.flatMap((c, i) => (coverage(c.criterion, answer) >= MET || coverage(`${c.criterion} ${c.detail ?? ""}`, answer) >= MET ? [i] : []));
 }
+
+/** Up to three examiner prompts per task (owner, 23 Dec 2026): a prompt is given only when a saved answer still misses a checklist step, one at a time, and a further one only after the candidate has changed the answer. Returns the new prompt count, or null to move on. */
+export const MAX_TASK_PROMPTS = 3;
+export function nextPromptCount(given: number, stillMissing: boolean, answerChanged: boolean): number | null {
+  return stillMissing && given < MAX_TASK_PROMPTS && (given === 0 || answerChanged) ? given + 1 : null;
+}

@@ -2,10 +2,16 @@ import { useEffect, useState } from 'react';
 import { PictureBanner } from '@/components/PictureBanner';
 
 export type StationExhibit = {
-  stationId: string; kind: 'ecg' | 'radiology'; src: string;
+  stationId: string; kind: 'ecg' | 'radiology' | 'pedigree'; src: string;
   width: number; height: number; reviewOnly: boolean;
   interpretation: string; caption: string; source: string;
   author: string; license: string; review: string;
+};
+/** Names shown after submission, and the neutral description used before it (never a diagnosis or pattern). */
+const EXHIBIT_NAME: Record<StationExhibit['kind'], { title: string; neutral: string }> = {
+  ecg: { title: 'ECG teaching exhibit', neutral: 'simulated lead II rhythm strip' },
+  radiology: { title: 'Reference CT example', neutral: 'reference scan' },
+  pedigree: { title: 'Inheritance pattern family tree', neutral: 'illustrative family tree' },
 };
 export function visibleStationExhibits(rows: StationExhibit[], stationId: string, reviewed: boolean) {
   return rows.filter(row => row.stationId === stationId && (reviewed || !row.reviewOnly));
@@ -34,8 +40,8 @@ export function StationExhibits({ stationId, reviewed = false }: { stationId: st
   if (!shown.length) return null;
   return <section aria-label="Station visual exhibits" className="min-w-0 space-y-4">
     {shown.map((row, index) => <figure key={row.src} className="min-w-0 overflow-hidden rounded-md border border-border bg-background p-3">
-      <PictureBanner title={reviewed ? row.kind === 'ecg' ? 'ECG teaching exhibit' : 'Reference CT example' : 'Exhibit'} hideTitle={!reviewed} />
-      <img src={row.src} alt={reviewed ? `${row.kind === 'ecg' ? 'ECG' : 'CT'} teaching exhibit ${index + 1}` : `Exhibit ${index + 1} — simulated lead II rhythm strip`} width={row.width} height={row.height} loading="lazy" className="max-h-96 w-full object-contain" />
+      <PictureBanner title={reviewed ? EXHIBIT_NAME[row.kind].title : 'Exhibit'} hideTitle={!reviewed} />
+      <img src={row.src} alt={reviewed ? `${row.kind === 'radiology' ? 'CT teaching exhibit' : EXHIBIT_NAME[row.kind].title} ${index + 1}` : `Exhibit ${index + 1} — ${EXHIBIT_NAME[row.kind].neutral}`} width={row.width} height={row.height} loading="lazy" className="max-h-96 w-full object-contain" />
       <figcaption className="mt-2 space-y-2 text-sm">
         <p>{row.caption}</p>
         {reviewed && <><p>{row.interpretation}</p><p className="text-xs text-muted-foreground">{row.review}. {row.author} · {row.license} · <a href={row.source} target="_blank" rel="noreferrer" className="underline">Source</a></p></>}
