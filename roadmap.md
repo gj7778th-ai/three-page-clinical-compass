@@ -180,5 +180,5 @@ Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only
 - [x] Chapters 54/55 (empty results chapters) merged into the main Pathology and Imaging chapter; old links open it
 - [x] Mnemonic letter and meaning on one line in chapters (display-time)
 - [x] Empty picture boxes hidden from readers (radiology album; procedures and signs were already owner-only)
-- [ ] Crowded station tasks: owner chose one job at a time inside the 4–5 tasks (each job its own answer box)
-- [ ] Exam questions that need a picture but have none: owner-only placeholder with Upload and Build by Lovable, saved
+- [x] Crowded station tasks: one job at a time inside the 4–5 tasks (rule built and tested; no live station found on screen that triggers it — owner to name an example)
+- [x] Exam questions that need a picture but have none (170 MCQs): owner-only placeholder with Upload and Build by Lovable, saved; not yet in mock papers

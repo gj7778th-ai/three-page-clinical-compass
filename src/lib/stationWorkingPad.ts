@@ -109,3 +109,24 @@ export const MAX_TASK_PROMPTS = 3;
 export function nextPromptCount(given: number, stillMissing: boolean, answerChanged: boolean): number | null {
   return stillMissing && given < MAX_TASK_PROMPTS && (given === 0 || answerChanged) ? given + 1 : null;
 }
+
+/**
+ * A task holding five or more jobs is worked one job at a time, each with its own answer box (owner, 23 Dec 2026).
+ * The station keeps its 4–5 tasks; words, order and marking are unchanged. Returns null for an ordinary task.
+ */
+export const CROWDED_TASK_JOBS = 5;
+/** "Discuss history, examination, differentials, management and follow-up." is five jobs under one verb: each keeps the verb and its own words. Sentences with case facts (a colon or a number) are never split. */
+function listJobs(sentence: string): string[] {
+  const m = /^([A-Z][a-z]+)\s+(.+?)[.?!]?$/.exec(sentence);
+  if (!m || /[:;\d(]/.test(sentence)) return [sentence];
+  const parts = m[2]!.split(/,\s+(?:and\s+)?|\s+and\s+/).map((x) => x.trim()).filter(Boolean);
+  return parts.length >= CROWDED_TASK_JOBS && parts.every((x) => x.split(/\s+/).length <= 5) ? parts.map((x) => `${m[1]} ${x}.`) : [sentence];
+}
+export function taskJobs(task: string): string[] | null {
+  const jobs = task.split(/\n+|(?<=[.?!])\s+(?=[A-Z])/).map((x) => x.trim()).filter(Boolean).flatMap(listJobs);
+  return jobs.length >= CROWDED_TASK_JOBS ? jobs : null;
+}
+/** The task's single marked answer: each job's answer in order, so checklist marking and prompts work as before. */
+export function joinJobAnswers(answers: readonly string[]): string {
+  return answers.map((a) => a.trim()).filter(Boolean).join("\n");
+}

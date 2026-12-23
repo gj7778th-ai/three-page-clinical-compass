@@ -20,7 +20,7 @@ import { Button } from "@/components/ui/button";
 import { debriefHits } from "@/lib/stationDebrief";
 import { stationMaterial, caseMaterial } from "@/lib/stationMaterial";
 import { domainScores } from "@/lib/examPractice";
-import { progressiveSteps, stepPrompt, missedForStep, nextPromptCount, MAX_TASK_PROMPTS } from "@/lib/stationWorkingPad";
+import { progressiveSteps, stepPrompt, missedForStep, nextPromptCount, MAX_TASK_PROMPTS, taskJobs, joinJobAnswers } from "@/lib/stationWorkingPad";
 import { stationModeChecks } from "@/lib/stationMode";
 import { DictateButton } from "@/components/studio/DictateButton";
 import { EMPTY_PAD_DRAFT, scoreStationChecklist } from "@/lib/exam-engine";
@@ -97,6 +97,9 @@ export function StationPlayer({ format, item: sourceItem, itemNumber, totalCount
   const advance = () => {
     const cur = steps[step];
     if (!cur) return finish();
+    // A crowded task is worked one job at a time: Next moves to its next job before anything else.
+    const jobs = taskJobs(cur.task), job = Number(taskDraft[`${cur.key}-job`] ?? 0);
+    if (jobs && job < jobs.length - 1) { updateMany({ [`${cur.key}-job`]: String(job + 1) }); return; }
     if (taskDraft["__prompts"] !== "off" && cur.key !== "wrap") {
       const answer = taskDraft[cur.key] ?? "", given = Number(taskDraft[`${cur.key}-prompted`] ?? 0);
       const count = nextPromptCount(given, stepPrompt(cur, answer) !== null, answer !== (taskDraft[`${cur.key}-promptAns`] ?? ""));
@@ -287,16 +290,28 @@ export function StationPlayer({ format, item: sourceItem, itemNumber, totalCount
           return current ? (
             <section key={st.key} id={`task-${item.id}-${idx}`} className="space-y-3 rounded-md border-2 border-primary/50 bg-background p-4" aria-label={`Task ${idx + 1}`}>
               <h4 className="text-base font-bold text-primary">{st.label.replace(/^\d+\.\s*/, `Task ${idx + 1}: `)}</h4>
-              {st.task && <Points text={st.task} className="text-base text-foreground" />}
-              <textarea
-                rows={6}
-                value={taskDraft[st.key] ?? ""}
-                onChange={(e) => updateTask(st.key, e.target.value)}
-                placeholder="Write or dictate your response or approach…"
-                aria-label={`Task ${idx + 1} response`}
-                className="w-full min-h-40 rounded-md border border-input bg-background p-3 text-base text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-ring"
-              />
-              <DictateButton onText={(t) => updateTask(st.key, `${taskDraft[st.key] ?? ""} ${t}`.trim())} />
+              {(() => {
+                const jobs = taskJobs(st.task);
+                const box = "w-full rounded-md border border-input bg-background p-3 text-base text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-ring";
+                if (!jobs) return <>
+                  {st.task && <Points text={st.task} className="text-base text-foreground" />}
+                  <textarea rows={6} value={taskDraft[st.key] ?? ""} onChange={(e) => updateTask(st.key, e.target.value)} placeholder="Write or dictate your response or approach…" aria-label={`Task ${idx + 1} response`} className={`${box} min-h-40`} />
+                  <DictateButton onText={(t) => updateTask(st.key, `${taskDraft[st.key] ?? ""} ${t}`.trim())} />
+                </>;
+                const job = Math.min(jobs.length - 1, Number(taskDraft[`${st.key}-job`] ?? 0));
+                const jobKey = (k: number) => `${st.key}-j${k}`;
+                const setJob = (value: string) => updateMany({ [jobKey(job)]: value, [st.key]: joinJobAnswers(jobs.map((_, k) => (k === job ? value : taskDraft[jobKey(k)] ?? ""))) });
+                return <>
+                  {jobs.slice(0, job).map((text, k) => <div key={k} className="rounded-md border bg-secondary p-2 text-sm"><p className="font-semibold text-foreground">Part {k + 1}: {text}</p><p className="mt-1 whitespace-pre-wrap text-muted-foreground">{taskDraft[jobKey(k)] || "No answer given."}</p></div>)}
+                  <p className="text-xs font-semibold uppercase tracking-wider text-primary">Part {job + 1} of {jobs.length}</p>
+                  <p className="text-base text-foreground">{jobs[job]}</p>
+                  <textarea rows={4} value={taskDraft[jobKey(job)] ?? ""} onChange={(e) => setJob(e.target.value)} placeholder="Write or dictate your response to this part…" aria-label={`Task ${idx + 1} part ${job + 1} response`} className={`${box} min-h-28`} />
+                  <div className="flex flex-wrap items-center gap-2">
+                    <DictateButton onText={(t) => setJob(`${taskDraft[jobKey(job)] ?? ""} ${t}`.trim())} />
+                    {job > 0 && <Button type="button" size="sm" variant="outline" onClick={() => updateMany({ [`${st.key}-job`]: String(job - 1) })}>← Previous part</Button>}
+                  </div>
+                </>;
+              })()}
               {(() => { const mats = materialFor(st, idx); const tk = `${st.key}-tab`; const tab = taskDraft[tk] ?? ""; const setTab = (t: string) => updateMany({ [tk]: tab === t ? "" : t, ...(t === "prompt" ? { [`${st.key}-promptShown`]: "1" } : {}), ...(t === "material" ? Object.fromEntries(mats.map((_, mi) => [`${st.key}-mat-${mi}`, "seen"])) : {}) }); return (
                 <div className="space-y-2">
                   <div role="tablist" aria-label={`Task ${idx + 1} resources`} className="flex gap-2">
@@ -324,7 +339,7 @@ export function StationPlayer({ format, item: sourceItem, itemNumber, totalCount
                 <div className="ml-auto flex gap-2">
                   {step > 0 && <Button type="button" variant="outline" onClick={() => updateMany({ __step: String(step - 1) })}><ChevronLeft className="h-4 w-4" /> Back</Button>}
                   <Button type="button" onClick={advance}>
-                    {step >= steps.length - 1 ? "Submit station" : "Next task"}
+                    {(() => { const cur = steps[step]; const jobs = cur ? taskJobs(cur.task) : null; return jobs && Number(taskDraft[`${cur!.key}-job`] ?? 0) < jobs.length - 1 ? "Next part" : step >= steps.length - 1 ? "Submit station" : "Next task"; })()}
                     <ChevronRight className="h-4 w-4" />
                   </Button>
                 </div>
