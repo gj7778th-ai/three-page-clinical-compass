@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { joinLoneLetters } from "@/lib/joinLoneLetters";
 import { useIsOwner, useOverride, useSaveOverride, type OverrideKind } from "@/lib/owner";
 
 /** Owner/editor in-place editor: shows the page normally; Edit makes it typeable, Save stores it as an override over the unchanged file. */
@@ -19,7 +20,7 @@ export function PageEditor({ kind, id, html, original, className }: { kind: Over
           {o?.body && <button className={b} onClick={() => { if (confirm("Restore the original text? Your saved edits will be removed.")) save.mutate({ body: null }); }}>↺ Restore original</button>}
         </div>
       )}
-      <article className={className} dangerouslySetInnerHTML={{ __html: html }} />
+      <article className={className} dangerouslySetInnerHTML={{ __html: joinLoneLetters(html) }} />
     </>
   );
   return (

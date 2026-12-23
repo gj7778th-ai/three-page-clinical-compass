@@ -51,3 +51,4 @@
 
 - Source-book verification (owner-requested 22 Dec 2026): only the signed-in owner may explicitly trigger a paid, bounded book comparison with a configured server-side provider. Ordinary readers and manual edits remain AI-free. Exact text corrections require individual approval, revision checks and a private transactional audit/rollback record (migration 0023); never replace images or certify clinical accuracy based on one source. See docs/source-book-verification.md.
 - ECG blocks render only when isEcgTopic(title) and the sheet has ECG content (src/lib/investigationSplit.ts); chapter pictures are sized by src/lib/pictureSize.ts plus the .chat-guide img cap — why: owner 23 Dec 2026, ECG only where indicated and no stretched pictures.
+- joinLoneLetters.ts joins a lone mnemonic letter to the following line at display time in PageEditor (not while editing) — why: owner 23 Dec 2026, chapter files and saved edits keep their bytes.

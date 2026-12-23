@@ -4,7 +4,8 @@ import { skills as NAV_S } from "@/lib/chapters";
 const NAV_R = NAV_S.flatMap((c) => (c.ref ? [{ slug: c.ref.slug, title: c.name }] : []));
 import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
 import { useIsOwner, useOverride } from "@/lib/owner";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
+import { chapterSlug } from "@/lib/chapterNav";
 import { useEffect, useState } from "react";
 import refFiles from "@/data/refs/ref-files.json";
 import cxrPneumonia from "@/assets/img-cxr-pneumonia.jpg";
@@ -90,6 +91,8 @@ const REFS: Record<string, { title: string; intro: string; pics: Pic[] }> = {
 
 export const Route = createFileRoute("/ref/$slug")({
   loader: ({ params }) => {
+    // Merged into the main Pathology & Imaging chapter (owner 23 Dec 2026): old links open that chapter instead of "page not found".
+    if (params.slug === "imaging-results" || params.slug === "pathology-results") throw redirect({ to: "/book", hash: `chapter-${chapterSlug("Choosing & Interpreting Pathology")}` });
     const r = REFS[params.slug];
     if (!r) throw notFound();
     return { title: r.title, intro: r.intro };

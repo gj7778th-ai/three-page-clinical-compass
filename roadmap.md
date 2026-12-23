@@ -177,3 +177,8 @@ Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only
 - [x] CBD, PESCI, SOO and SAMP: prompt bubble only after a save that missed a step (up to three)
 - [ ] Interview/questionnaire assessment layout (no examination, no differentials): sheets not yet listed
 - [x] Genetic counselling articles (clinical guides, 50 articles, 56 diagram pairs): labelled inheritance-pattern diagram and pedigree for each condition with a counselling article
+- [x] Chapters 54/55 (empty results chapters) merged into the main Pathology and Imaging chapter; old links open it
+- [x] Mnemonic letter and meaning on one line in chapters (display-time)
+- [x] Empty picture boxes hidden from readers (radiology album; procedures and signs were already owner-only)
+- [ ] Crowded station tasks: owner chose one job at a time inside the 4–5 tasks (each job its own answer box)
+- [ ] Exam questions that need a picture but have none: owner-only placeholder with Upload and Build by Lovable, saved

@@ -62,7 +62,9 @@ const ALT_PAGE = { "symptom-navigation": "/symptoms", "presentation-index": "/co
 const altOf = (slug?: string) => (slug && slug in ALT_PAGE ? ALT_PAGE[slug as keyof typeof ALT_PAGE] : undefined);
 // Old index chapters 3–4 removed from the Book (owner 9 Dec 2026); their presentations live in their system chapters; /symptoms and /contents stay.
 const REMOVED_INDEX = ["Symptom Assessment & Presentation Navigation", "Body-System Assessment & Presentations Index"];
-const TAIL = unhomed.filter((c) => !LEAD_NAMES.includes(c.name) && !REMOVED_INDEX.includes(c.name) && !HIDDEN_SKILLS.includes(c.name) && c.name !== IMAGING);
+// Results chapters that never had their own text are merged into the main Pathology & Imaging chapter (owner 23 Dec 2026); their old links open that chapter.
+const MERGED_RESULTS = ["Imaging Results: Patient-Friendly Interpretation & GP Action", "Pathology & Serology Results: Patient-Friendly Interpretation & GP Action"];
+const TAIL = unhomed.filter((c) => !LEAD_NAMES.includes(c.name) && !REMOVED_INDEX.includes(c.name) && !MERGED_RESULTS.includes(c.name) && !HIDDEN_SKILLS.includes(c.name) && c.name !== IMAGING);
 const EBM = GP_AIDS.filter((a) => a.slug.startsWith("ebm-"));
 
 function Placeholder({ label, t }: { label: string; t: string }) {
