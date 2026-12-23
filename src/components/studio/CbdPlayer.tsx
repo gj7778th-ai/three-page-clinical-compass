@@ -1,6 +1,8 @@
 import { StationCaseTabs } from './StationCaseTabs';
-import { CascadingPrompts } from './CascadingPrompts';
-import { caseFileMaterials, casePrompts, missedAreas } from '@/lib/caseMaterials';
+import { PromptBubble } from './PromptBubble';
+import { caseFileMaterials, casePrompts, missedPoints } from '@/lib/caseMaterials';
+import { nextPromptCount } from '@/lib/stationWorkingPad';
+import { concealPrompt, concealTask } from '@/lib/concealDiagnosis';
 import { clearSaved, loadSaved, saveNow } from "@/lib/answerAutosave";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -19,7 +21,7 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
   const [stage, setStage] = useState<"intro" | "tasks" | "results">("intro");
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<string[]>([]);
-  const [showPrompt, setShowPrompt] = useState<Record<number, boolean>>({});
+  const [prompts, setPrompts] = useState<Record<number, { count: number; answer: string }>>({});
   const [showMat, setShowMat] = useState<Record<number, boolean>>({});
   const [left, setLeft] = useState<number | null>(null);
   const [ticks, setTicks] = useState<Record<string, boolean>>({});
@@ -39,6 +41,15 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
     const auto = caseModeTicks(c.tasks, answers, examiner, ticks);
     setTicks(auto); setRatings(suggestRatings(c.tasks, auto)); setStage("results"); setLeft(null); window.scrollTo({ top: 0 });
   };
+  /** Next/Submit: a prompt bubble appears only when the saved answer misses a marking point; a second press without edits moves on. */
+  const advance = () => {
+    if (!c) return;
+    const t = c.tasks[step]; const answer = answers[step] ?? "";
+    const given = prompts[step];
+    const count = !t || examiner ? null : nextPromptCount(given?.count ?? 0, missedPoints(t.points, answer).length > 0, answer !== (given?.answer ?? ""));
+    if (count !== null) { setPrompts((x) => ({ ...x, [step]: { count, answer } })); return; }
+    if (step < c.tasks.length - 1) setStep(step + 1); else submit();
+  };
   const totalPoints = c ? c.tasks.reduce((n, t) => n + t.points.length, 0) : 0;
   const ticked = Object.values(ticks).filter(Boolean).length;
   const pct = cbdScore(ticked, totalPoints, ratings);
@@ -47,6 +58,7 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
   if (err) return <main className="mx-auto max-w-4xl px-4 py-8"><p role="alert" className="text-destructive">This case could not load.</p><button onClick={onExit} className="mt-2 underline">← Back to cases</button></main>;
   if (!c) return <main className="mx-auto max-w-4xl px-4 py-8 text-muted-foreground">Loading case…</main>;
   const num = String(c.num).padStart(3, "0");
+  const taskText = (q: string) => (examiner ? q : concealTask(q, c.title));
   const caseInfo = (
     <div className="grid gap-2 text-sm">
       <p><b>Setting:</b> {c.context}</p>
@@ -66,7 +78,7 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
       {stage !== "results" && <p role="status" className="mt-3 rounded border bg-secondary p-3 text-sm">{examiner ? "Examiner mode: use the marking points below to assess the candidate. Submission uses your ticks, not automatic word matching." : "Candidate mode: answer each task; marking points and model answers stay hidden until submission. Suggested ticks come from your written answers."}</p>}
 
       <div className="mt-4"><StationCaseTabs scenario={[c.context, c.patient, c.complaint].filter(Boolean).join('\n')} examiner={examiner} submitted={stage === 'results'}
-        candidateInstructions={c.tasks.map((t, i) => `Task ${i + 1}: ${i === c.tasks.length - 1 && t.q.startsWith('The case evolves') ? 'The case evolves — respond to new information' : t.q}`).join('\n')}
+        candidateInstructions={c.tasks.map((t, i) => `Task ${i + 1}: ${i === c.tasks.length - 1 && t.q.startsWith('The case evolves') ? 'The case evolves — respond to new information' : taskText(t.q)}`).join('\n')}
         groups={caseFileMaterials(c, stage === 'intro' ? -1 : stage === 'results' ? c.tasks.length : step)}
         narrative={c.summary} patientScript="No separate patient role-player script is supplied in this case." /></div>
       {stage === "intro" && (
@@ -74,8 +86,8 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
           <h2 className="font-bold">Case scenario</h2>
           <div className="mt-2">{caseInfo}</div>
           <h3 className="mt-4 font-bold">Your tasks</h3>
-          <ol className="mt-1 list-decimal space-y-1 pl-5 text-sm">{c.tasks.map((t, i) => <li key={i}>{i === c.tasks.length - 1 && t.q.startsWith("The case evolves") ? "The case evolves — respond to new information" : t.q}</li>)}</ol>
-          <p className="mt-3 text-xs text-muted-foreground">Prompts and exam material are available under each task. The timer starts when you proceed.</p>
+          <ol className="mt-1 list-decimal space-y-1 pl-5 text-sm">{c.tasks.map((t, i) => <li key={i}>{i === c.tasks.length - 1 && t.q.startsWith("The case evolves") ? "The case evolves — respond to new information" : taskText(t.q)}</li>)}</ol>
+          <p className="mt-3 text-xs text-muted-foreground">Exam material is available under each task. An examiner prompt appears only if a saved answer misses a step. The timer starts when you proceed.</p>
           {examiner && <section aria-label="Examiner checklist" className="mt-3 rounded border-2 border-primary p-3"><h3 className="font-bold">Examiner marking overview</h3>{c.tasks.map((t, i) => <div key={i} className="mt-2"><b>Task {i + 1}</b>{t.points.map((pt, k) => <label key={k} className="mt-1 flex items-start gap-2 text-sm"><input type="checkbox" checked={!!ticks[`${i}-${k}`]} onChange={(e) => setTicks((x) => ({ ...x, [`${i}-${k}`]: e.target.checked }))} /><span>{pt}</span></label>)}</div>)}</section>}
           <button onClick={() => { setStage("tasks"); setLeft(c.minutes * 60); }} className="mt-4 rounded-md bg-primary px-5 py-2 font-semibold text-primary-foreground">Proceed →</button>
         </section>
@@ -87,26 +99,24 @@ export function CbdPlayer({ id, onExit, bank = "cbd" }: { id: string; onExit: ()
           <div className="mt-3 flex flex-wrap gap-1" role="tablist">{c.tasks.map((_, i) => <button key={i} role="tab" aria-selected={i === step} onClick={() => setStep(i)} className={`rounded-md px-3 py-1 text-sm font-semibold ${i === step ? "bg-primary text-primary-foreground" : "border bg-card"}`}>Task {i + 1}{answers[i] ? " ✓" : ""}</button>)}</div>
           <section className="sec blue mt-3 p-4">
             <h2 className="font-bold">Task {step + 1} of {c.tasks.length}</h2>
-            <p className="mt-1 text-sm">{t.q}</p>
+            <p className="mt-1 text-sm">{taskText(t.q)}</p>
             <label className="mt-3 block text-sm font-semibold" htmlFor={`ans-${step}`}>Your answer</label>
             <textarea id={`ans-${step}`} value={answers[step] ?? ""} onChange={(e) => setAnswers((a) => a.map((v, i) => (i === step ? e.target.value : v)))} rows={8} className="mt-1 w-full rounded border bg-card p-2 text-sm" placeholder="Type or dictate your answer as you would say it to the examiner…" />
             <div className="mt-2 flex flex-wrap gap-2">
-              <span className="text-xs text-muted-foreground">{answers[step] ? "Saved on this device" : ""}</span>
-              {answers.some(Boolean) && <button onClick={() => { if (window.confirm("Clear all your answers for this case and start again?")) { clearSaved(`gp_atlas_cbd_answers_v1_${bank}_${id}`); setAnswers((a) => a.map(() => "")); setStep(0); } }} className="rounded-md border px-3 py-1 text-sm">↺ Clear answers</button>}
+              {answers.some(Boolean) && <button onClick={() => { if (window.confirm("Clear all your answers for this case and start again?")) { clearSaved(`gp_atlas_cbd_answers_v1_${bank}_${id}`); setAnswers((a) => a.map(() => "")); setPrompts({}); setStep(0); } }} className="rounded-md border px-3 py-1 text-sm">↺ Clear answers</button>}
               <DictateButton onText={(txt) => setAnswers((a) => a.map((v, i) => (i === step ? `${v ?? ""} ${txt}`.trim() : v)))} />
               <div role="tablist" aria-label={`Task ${step + 1} resources`} className="flex gap-2">
-              <button role="tab" aria-selected={!!showPrompt[step]} onClick={() => { setShowPrompt((s) => ({ ...s, [step]: !s[step] })); setShowMat((s) => ({ ...s, [step]: false })); }} className="rounded-md border px-3 py-1 text-sm">Prompt{!examiner && (answers[step] ?? '').trim() && missedAreas(t.points, answers[step] ?? '').length ? <span aria-label="Prompt suggested: part of the checklist is not yet covered" className="ml-1 text-destructive">●</span> : null}</button>
-              <button role="tab" aria-selected={!!showMat[step]} onClick={() => { setShowMat((s) => ({ ...s, [step]: !s[step] })); setShowPrompt((s) => ({ ...s, [step]: false })); }} className="rounded-md border px-3 py-1 text-sm">Exam Material</button></div>
+              <button role="tab" aria-selected={!!showMat[step]} onClick={() => { setShowMat((s) => ({ ...s, [step]: !s[step] })); }} className="rounded-md border px-3 py-1 text-sm">Exam Material</button></div>
             </div>
             {examiner && <div className="mt-3 rounded border-2 border-primary p-2 text-sm"><b className="text-primary">Examiner: tick each point the candidate covers</b>{t.points.map((pt, k) => <label key={k} className="mt-1 flex items-start gap-2"><input type="checkbox" className="mt-1" checked={!!ticks[`${step}-${k}`]} onChange={() => setTicks((x) => ({ ...x, [`${step}-${k}`]: !x[`${step}-${k}`] }))} /><span>{pt}</span></label>)}</div>}
-            {showPrompt[step] && <div role="tabpanel" className="mt-2 rounded bg-secondary p-3 text-sm"><p className="text-xs text-muted-foreground">Three examiner prompts, opened in order. They point to an area of the checklist without giving the answer.</p><CascadingPrompts key={`${c.id}:${step}`} prompts={casePrompts({ authored: [t.prompt], points: t.points, answer: answers[step] ?? '' })} /></div>}
+            {!examiner && prompts[step] && (() => { const pr = prompts[step]!; const list = casePrompts({ authored: t.prompt?.trim() ? [concealPrompt(t.prompt, c.title)] : [], points: t.points, answer: pr.answer }); return <PromptBubble count={pr.count} text={list[Math.min(pr.count, list.length) - 1] ?? ""} moveOn={step < c.tasks.length - 1 ? "Next task" : "Submit case"} />; })()}
             {showMat[step] && (t.material.length ? <div className="prose prose-sm mt-2 max-w-none rounded border p-2">{t.material.map((m, i) => <ReactMarkdown key={i}>{m}</ReactMarkdown>)}</div> : <p className="mt-2 rounded border p-2 text-sm text-muted-foreground">No exam materials or further information for this task.</p>)}
           </section>
           <div className="mt-3 flex flex-wrap justify-between gap-2">
             <button disabled={step === 0} onClick={() => setStep(step - 1)} className="rounded-full border px-4 py-1.5 text-sm disabled:opacity-40">← Previous task</button>
             {step < c.tasks.length - 1
-              ? <button onClick={() => setStep(step + 1)} className="rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-primary-foreground">Next task →</button>
-              : <button onClick={submit} className="rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-primary-foreground">Submit case</button>}
+              ? <button onClick={advance} className="rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-primary-foreground">Next task →</button>
+              : <button onClick={advance} className="rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-primary-foreground">Submit case</button>}
           </div>
         </>
       ); })()}

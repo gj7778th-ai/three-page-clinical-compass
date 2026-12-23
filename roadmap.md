@@ -170,9 +170,10 @@ Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only
 - [ ] Misplaced pictures, one home per article, merge chapters 54/55, Emergencies action plans
 - [x] Genetic counselling stations: pedigree or inheritance-pattern diagram per condition (Materials, no diagnosis label before submit)
 - [ ] Genetics chapter pedigree diagrams, EBM definitions, mnemonic one-line format
-- [ ] New logo at 7 mm top-left (waiting for the logo file)
+- [x] New logo at 7 mm top-left, front page, Atlas, Book and tab icon
 - [ ] Longer MCQ stories in batches
 - [x] Sharp pictures: viewer opens at sharp size; chapter pictures medium, tiny ones no longer stretched
 - [ ] Burned-in words on the 63 question illustrations not yet checked one by one
-- [ ] CBD, PESCI, SOO and SAMP still show prompts before answering (bubble rule applied to CCE/OSCE/StAMPS only)
+- [x] CBD, PESCI, SOO and SAMP: prompt bubble only after a save that missed a step (up to three)
 - [ ] Interview/questionnaire assessment layout (no examination, no differentials): sheets not yet listed
+- [x] Genetic counselling articles (clinical guides, 50 articles, 56 diagram pairs): labelled inheritance-pattern diagram and pedigree for each condition with a counselling article

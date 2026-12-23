@@ -3,6 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useIsOwner } from "@/lib/owner";
 import { useExamAccess } from "@/lib/examAccess";
+import emblem from "@/assets/vce-emblem.png.asset.json";
 
 const focus = "outline-hidden focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 const item = `rounded-md px-3 py-2 text-sm font-semibold text-navy hover:bg-secondary aria-[current=page]:bg-secondary aria-[current=page]:text-sec-teal ${focus}`;
@@ -43,10 +44,15 @@ export function SiteHeader() {
     <header data-testid="site-header" className="no-print border-b bg-card print:hidden">
       <a href="#main-content" className={`sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-navy focus:px-3 focus:py-2 focus:text-primary-foreground ${focus}`}>Skip to content</a>
       <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-2 lg:flex">
+        <div className="flex min-w-0 items-center gap-2">
+        <Link to="/" aria-label="Vita Clinical Education home" className={`shrink-0 rounded-md ${focus}`}>
+          <img data-testid="site-logo" src={emblem.url} alt="Vita Clinical Education" width={96} height={96} style={{ width: "7mm", height: "7mm" }} className="block object-contain" draggable={false} />
+        </Link>
         <Link to="/atlas" className={`flex min-w-0 items-baseline gap-2 rounded-md px-1 ${focus}`}>
           <span className="font-display text-2xl font-bold tracking-tight text-navy">GP Atlas</span>
           <span className="hidden truncate text-xs text-muted-foreground sm:inline">Vita Clinical Education</span>
         </Link>
+        </div>
         <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-1 lg:flex">{links}</nav>
         <div className="hidden items-center gap-2 lg:flex">{account}</div>
         <button type="button" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen((v) => !v)}

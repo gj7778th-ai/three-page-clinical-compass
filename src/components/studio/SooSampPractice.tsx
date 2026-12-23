@@ -24,7 +24,7 @@ export function SooSampPractice() {
     <button role="tab" aria-selected={format==='samp'} onClick={()=>setFormat('samp')} className={'rounded-md border px-4 py-2 font-semibold '+(format==='samp'?'bg-primary text-primary-foreground':'')}>SAMP questions ({bank.counts.samp})</button>
    </div>
    <label className="block text-sm font-semibold">Practice item
-    <select value={index} onChange={e=>setIndex(Number(e.target.value))} className="ml-2 max-w-full rounded-md border bg-card p-2">{items.map((x,i)=><option key={x.id} value={i}>{i+1}. {x.title||x.id}</option>)}</select>
+    <select value={index} onChange={e=>setIndex(Number(e.target.value))} className="ml-2 max-w-full rounded-md border bg-card p-2">{items.map((x,i)=><option key={x.id} value={i}>{i+1}. {x.id}</option>)}</select>
    </label>
    {item&&<PracticeItem key={item.id} item={item}/>}
    <div className="flex items-center justify-between gap-2"><button disabled={index===0} onClick={()=>setIndex(i=>i-1)} className="rounded-md border px-4 py-2 disabled:opacity-40">← Previous</button><span className="text-sm text-muted-foreground">{index+1} of {items.length}</span><button disabled={index>=items.length-1} onClick={()=>setIndex(i=>i+1)} className="rounded-md border px-4 py-2 disabled:opacity-40">Next →</button></div>
@@ -36,16 +36,14 @@ function PracticeItem({item}:{item:Item}) {
  const keys=item.correctIndices??[],limit=item.answerCount??0;
  const score=picked.length>limit||!keys.length?0:picked.filter(i=>keys.includes(i)).length/keys.length;
  return <article className="space-y-4 rounded-lg border bg-card p-4">
-  <div className="flex flex-wrap items-start justify-between gap-2"><h2 className="text-xl font-bold">{item.title}</h2>{item.source&&<span className="text-xs text-muted-foreground">Source: {item.source.format.toUpperCase()} · {item.source.sid}{item.source.part?' · Part '+item.source.part:''}</span>}</div>
+  <div className="flex flex-wrap items-start justify-between gap-2"><h2 className="text-xl font-bold">{examiner||submitted?item.title:item.id}</h2>{item.source&&<span className="text-xs text-muted-foreground">Source: {item.source.format.toUpperCase()} · {item.source.sid}{item.source.part?' · Part '+item.source.part:''}</span>}</div>
   <section className="space-y-2"><h3 className="font-semibold">Case scenario</h3><p className="whitespace-pre-line text-sm">{item.scenario}</p></section>
   {item.format==='soo'?<>
    <section className="space-y-2"><h3 className="font-semibold">Candidate instructions</h3><p className="whitespace-pre-line text-sm">{item.instructions}</p>{item.patientOpening&&<p className="rounded-md bg-secondary p-3 text-sm"><b>Patient opening:</b> {item.patientOpening}</p>}
-    {!!item.patientScript?.length&&<><h4 className="font-semibold text-sm">Patient / consultation prompts</h4><ul className="list-disc space-y-1 pl-5 text-sm">{item.patientScript.map((v,i)=><li key={i}>{v}</li>)}</ul></>}
-    {!!item.prompts?.length&&<><h4 className="font-semibold text-sm">Additional prompts</h4><ol className="list-decimal space-y-1 pl-5 text-sm">{item.prompts.map((v,i)=><li key={i}>{v}</li>)}</ol></>}
    </section>
    <label className="block text-sm font-semibold">Your consultation approach<textarea value={answer} onChange={e=>setAnswer(e.target.value)} rows={8} className="mt-1 w-full rounded-md border bg-background p-3 font-normal" placeholder="Structure your consultation, reasoning, management and safety-netting…"/></label>
    <button onClick={()=>setExaminer(v=>!v)} className="rounded-md border px-3 py-2 text-sm">{examiner?'Hide examiner material':'Show examiner material'}</button>
-   {examiner&&<section className="space-y-3 rounded-md border bg-secondary p-3"><h3 className="font-bold">Examiner narrative / source-derived model</h3><p className="whitespace-pre-line text-sm">{item.examinerNarrative||'No examiner narrative supplied.'}</p><h4 className="font-semibold">Checklist</h4><ul className="list-disc space-y-1 pl-5 text-sm">{(item.checklist??[]).map((v,i)=><li key={i}>{v}</li>)}</ul></section>}
+   {examiner&&<section className="space-y-3 rounded-md border bg-secondary p-3"><h3 className="font-bold">Examiner narrative / source-derived model</h3><p className="whitespace-pre-line text-sm">{item.examinerNarrative||'No examiner narrative supplied.'}</p>{!!item.patientScript?.length&&<><h4 className="font-semibold text-sm">Patient / consultation prompts</h4><ul className="list-disc space-y-1 pl-5 text-sm">{item.patientScript.map((v,i)=><li key={i}>{v}</li>)}</ul></>}{!!item.prompts?.length&&<><h4 className="font-semibold text-sm">Additional prompts</h4><ol className="list-decimal space-y-1 pl-5 text-sm">{item.prompts.map((v,i)=><li key={i}>{v}</li>)}</ol></>}<h4 className="font-semibold">Checklist</h4><ul className="list-disc space-y-1 pl-5 text-sm">{(item.checklist??[]).map((v,i)=><li key={i}>{v}</li>)}</ul></section>}
   </>:<>
    <p className="font-semibold">{item.task}</p><p className="text-sm text-muted-foreground">Select {limit} answer(s). Practice scoring uses the retained source answer key.</p>
    <fieldset disabled={submitted} className="space-y-2"><legend className="sr-only">Answer options</legend>{(item.options??[]).map((v,i)=><label key={i} className="flex items-start gap-2 rounded-md border p-3 text-sm"><input type="checkbox" checked={picked.includes(i)} onChange={()=>setPicked(old=>old.includes(i)?old.filter(n=>n!==i):[...old,i])} className="mt-1"/><span>{v}</span></label>)}</fieldset>

@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { StationCaseTabs } from './StationCaseTabs';
-import { casePrompts, groupMaterials, missedAreas, sampHints, sooPoints } from '@/lib/caseMaterials';
-import { CascadingPrompts } from './CascadingPrompts';
+import { casePrompts, groupMaterials, missedPoints, sampHints, sooPoints } from '@/lib/caseMaterials';
+import { PromptBubble } from './PromptBubble';
+import { nextPromptCount } from '@/lib/stationWorkingPad';
+import { concealPrompt, concealTask } from '@/lib/concealDiagnosis';
 import { OPTION_MARK, OPTION_MARK_LABEL, OPTION_TONE, optionState } from '@/lib/optionTone';
 import { DictateButton } from './DictateButton';
 import { loadCcfpBank, scoreShortMenu, type CcfpBank, type CcfpItem } from '@/lib/ccfpPractice';
@@ -54,33 +56,41 @@ function PracticeItem({ item }: { item: CcfpItem }) {
   const [picked, setPicked] = useState<number[]>([]);
   const review = submitted || examiner;
   const points = sooPoints(item.checklist);
+  const [prompted, setPrompted] = useState<{ count: number; state: string } | null>(null);
+  const state = item.format === 'soo' ? answer : [...picked].sort((a, b) => a - b).join(',');
   const prompts = item.format === 'soo'
-    ? casePrompts({ authored: item.prompts ?? [], points, answer, style: 'patient' })
+    ? casePrompts({ authored: (item.prompts ?? []).map(p => concealPrompt(p, item.title)), points, answer: prompted?.state ?? '', style: 'patient' })
     : sampHints(item.task ?? '', item.scenario, item.answerCount);
-  const missed = item.format === 'soo' && answer.trim() ? missedAreas(points, answer) : [];
+  /** Submit: a prompt bubble appears only when the saved answer misses something; a second press without edits submits. */
+  const submit = () => {
+    const stillMissing = item.format === 'soo'
+      ? missedPoints(points, answer).length > 0
+      : scoreShortMenu(picked, item.correctIndices ?? [], item.answerCount ?? 0) < 1;
+    const count = examiner ? null : nextPromptCount(prompted?.count ?? 0, stillMissing, state !== (prompted?.state ?? ''));
+    if (count !== null) { setPrompted({ count, state }); return; }
+    setSubmitted(true);
+  };
+  const text = (value: string) => (review ? value : concealTask(value, item.title));
   return <section aria-label="CCFP practice item" className="space-y-4 rounded-lg border bg-card p-4">
     <h2 className="text-xl font-bold">{review ? item.title : item.id}</h2>
     {item.format === 'soo' && <button role="switch" aria-checked={examiner} onClick={() => setExaminer(value => !value)} className="rounded-md border px-3 py-1.5">{examiner ? 'Examiner mode' : 'Candidate mode'}</button>}
     <StationCaseTabs scenario={item.scenario} examiner={examiner} submitted={submitted}
       groups={groupMaterials(item.scenario)}
-      candidateInstructions={item.instructions || item.task || ''}
+      candidateInstructions={text(item.instructions || item.task || '')}
       narrative={item.examinerNarrative ?? ''} patientScript={[item.patientOpening ?? '', ...(item.patientScript ?? [])].filter(Boolean).join('\n')} />
     {item.format === 'soo' ? <>
-      <p className="whitespace-pre-line text-sm">{item.instructions}</p>
-      <h3 className="font-semibold">Three consultation prompts{missed.length > 0 && !review && <span role="status" className="ml-2 text-sm font-normal text-destructive">● Prompt suggested: part of the checklist is not yet covered</span>}</h3>
-      <CascadingPrompts prompts={prompts} />
+      <p className="whitespace-pre-line text-sm">{text(item.instructions ?? '')}</p>
       <label className="block font-semibold" htmlFor="ccfp-answer">Your consultation approach</label>
       <textarea id="ccfp-answer" value={answer} onChange={e => setAnswer(e.target.value)} rows={7} className="w-full rounded-md border bg-background p-3" />
       <DictateButton onText={text => setAnswer(value => `${value} ${text}`.trim())} />
     </> : <>
-      <p className="whitespace-pre-line font-semibold">{item.task}</p>
-      <h3 className="font-semibold">Three study hints</h3>
-      <p className="text-xs text-muted-foreground">SAMP is a written paper with no examiner prompts. These hints are for practice only and do not change the answer key or score.</p>
-      <CascadingPrompts prompts={prompts} />
+      <p className="whitespace-pre-line font-semibold">{text(item.task ?? '')}</p>
       <p className="text-sm">Answer limit: {item.answerCount}. Selecting more scores zero. Partial credit shown is GP Atlas practice feedback, not official CFPC scoring.</p>
       <fieldset disabled={submitted} className="space-y-2"><legend className="sr-only">Short-menu options</legend>{item.options?.map((option, i) => { const state = optionState(i, picked, item.correctIndices ?? [], submitted); return <label key={i} data-state={state} className={`flex items-start gap-2 rounded-lg border p-2.5 text-sm leading-[1.6] ${OPTION_TONE[state]}`}><input type="checkbox" checked={picked.includes(i)} onChange={() => setPicked(previous => previous.includes(i) ? previous.filter(value => value !== i) : [...previous, i])} className="mt-1" /><span className="min-w-0 flex-1">{option}</span>{OPTION_MARK[state] && <span role="img" aria-label={OPTION_MARK_LABEL[state]} className="font-bold">{OPTION_MARK[state]}</span>}</label>; })}</fieldset>
     </>}
-    <button disabled={submitted} onClick={() => setSubmitted(true)} className="rounded-md bg-primary px-4 py-2 font-semibold text-primary-foreground disabled:opacity-40">Submit practice</button>
+    {!review && prompted && <PromptBubble count={prompted.count} label={item.format === 'soo' ? 'Prompt' : 'Study hint'} text={prompts[Math.min(prompted.count, prompts.length) - 1] ?? ''} moveOn="Submit practice" />}
+    {item.format === 'samp' && !review && <p className="text-xs text-muted-foreground">SAMP is a written paper with no examiner prompts. A study hint appears only if a submitted selection is not yet complete; it does not change the answer key or score.</p>}
+    <button disabled={submitted} onClick={submit} className="rounded-md bg-primary px-4 py-2 font-semibold text-primary-foreground disabled:opacity-40">Submit practice</button>
     {review && <section aria-label="Practice feedback" className="space-y-2 rounded-md border bg-secondary p-3">
       <h3 className="font-bold">Source-derived practice feedback</h3>
       {item.format === 'samp' ? <>
