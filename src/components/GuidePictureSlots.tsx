@@ -33,9 +33,9 @@ export function GuidePictureSlots({ slug, root, html }: { slug: string; root: HT
   return <>{targets.map(({slot,node})=> {
     const picture=pictures.data?.find((p)=>p.slot_id===slot.id);
     if(!picture && !editor) return null; // readers never see empty picture spaces
-    return createPortal(<ContentListItem kind="atlas-picture" id={`attachment:${slug}:${slot.id}`}><figure className="rounded-md border border-dashed bg-muted p-3">
+    return createPortal(<ContentListItem kind="atlas-picture" id={`attachment:${slug}:${slot.id}`}><figure className={picture ? "rounded-md border bg-muted p-3" : "no-print my-1"}>
       {picture ? <><PictureBanner title={picture.caption ?? ""} /><img src={picture.url} alt={picture.caption} loading="lazy" width={800} height={600} className="h-auto max-h-[600px] w-full object-contain"/><figcaption>{picture.caption}<br/><span className="text-xs">{picture.attribution}</span></figcaption></> : <p className="text-sm text-muted-foreground">Picture space: {slot.heading}</p>}
-      {editor && <Link to="/picture-library" search={{slot:slot.id}} className="text-sm font-bold text-primary underline">{picture ? 'Replace picture' : 'Upload picture here'}</Link>}
+      {editor && <Link to="/picture-library" search={{slot:slot.id}} className="text-sm font-bold text-primary underline">{picture ? 'Replace picture' : `+ Add picture: ${slot.heading}`}</Link>}
       {editor && <SlotReview slug={slug} slot={slot} />}
     </figure></ContentListItem>,node,slot.id);
   })}</>;

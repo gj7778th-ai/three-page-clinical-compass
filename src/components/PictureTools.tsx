@@ -147,8 +147,8 @@ export function PictureTools() {
       <div data-picture-tools className="no-print fixed z-[60] flex flex-wrap gap-1 rounded-md bg-slate-900/80 p-1" style={{ top: Math.max(4, rect.top + 4), left: Math.max(4, rect.left + 4), maxWidth: Math.max(180, rect.width - 8) }}
         onMouseLeave={(e) => { if (!hover.el.contains(e.relatedTarget as Node)) setHover(null); }}>
         <button type="button" className={btn} onClick={() => open("edit")}>✎ Edit</button>
-        <button type="button" className={btn} onClick={() => open("upload")}>⬆ Upload</button>
-        <button type="button" className={btn} onClick={() => open("draw")}>✏️ Draw</button>
+        <button type="button" className={btn} onClick={() => open("upload")}>⬆ Upload / paste</button>
+        <button type="button" className={btn} onClick={() => open("draw")}>✏️ Draw / label / erase</button>
         <button type="button" className={btn} onClick={() => open("build")}>✨ Build by Lovable</button>
         {owner && !isHidden && <button type="button" className={`${btn} text-primary`} onClick={() => { if (confirm("Hide this picture from readers? Its file, caption and replacement are preserved.")) upsert.mutate({ key: hover.key, action: "hide" }); }}>Hide</button>}
         {owner && isHidden && <button type="button" className={btn} onClick={() => show.mutate(hover.key)}>Show</button>}
@@ -159,7 +159,7 @@ export function PictureTools() {
       <div data-picture-tools role="dialog" aria-label="Picture tools" className="no-print fixed inset-0 z-[70] flex items-start justify-center overflow-auto bg-black/60 p-4" onClick={() => setMode(null)}>
         <div className="w-full max-w-4xl rounded-lg bg-background p-4 shadow-xl" onClick={(e) => e.stopPropagation()}>
           <div className="mb-3 flex items-center justify-between gap-2">
-            <h2 className="font-display text-lg font-bold">{mode === "edit" ? "Edit picture" : mode === "upload" ? "Upload a new picture" : mode === "draw" ? "Draw or label the picture" : "Build by Lovable"}</h2>
+            <h2 className="font-display text-lg font-bold">{mode === "edit" ? "Edit picture" : mode === "upload" ? "Upload or paste a new picture" : mode === "draw" ? "Edit, label or draw on the picture" : "Build by Lovable"}</h2>
             <button type="button" aria-label="Close" className="text-2xl" onClick={() => setMode(null)}>×</button>
           </div>
           {mode === "edit" && <EditPanel url={active.src ?? `${path}#${active.key}`} page={path} onDraw={() => setMode("draw")} />}
@@ -182,8 +182,17 @@ function EditPanel({ url, page, onDraw }: { url: string; page: string; onDraw: (
 }
 function UploadPanel({ onFile, busy }: { onFile: (f: File) => void; busy: boolean }) {
   const [err, setErr] = useState("");
+  // Ctrl+V while this panel is open uses the copied picture.
+  useEffect(() => {
+    const onPaste = (e: ClipboardEvent) => {
+      const f = Array.from(e.clipboardData?.items ?? []).find((i) => i.type.startsWith("image/"))?.getAsFile(); if (!f) return;
+      e.preventDefault(); const p = uploadProblem(f.type, f.size); setErr(p ?? ""); if (!p) onFile(f);
+    };
+    document.addEventListener("paste", onPaste);
+    return () => document.removeEventListener("paste", onPaste);
+  }, [onFile]);
   return (<div className="space-y-2 text-sm">
-    <p>Choose a PNG, JPEG or WebP picture (up to 10 MB), or drag one here. It replaces this picture for all readers; ↺ Original brings the old one back.</p>
+    <p>Choose a PNG, JPEG or WebP picture (up to 10 MB), drag one here, or copy a picture and press Ctrl+V to paste it. It replaces this picture for all readers; ↺ Original brings the old one back.</p>
     <label className="block cursor-pointer rounded-md border-2 border-dashed p-6 text-center" onDragOver={(e) => e.preventDefault()}
       onDrop={(e) => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) { const p = uploadProblem(f.type, f.size); setErr(p ?? ""); if (!p) onFile(f); } }}>
       {busy ? "Uploading…" : "Click to choose a picture, or drop it here"}

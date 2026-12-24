@@ -31,21 +31,21 @@ export const plateLinkKey = (n: string | number, sha: string) => `${Number(n)}:$
 export function asthmaToolPosters(removed: Set<string>): AutoPicture[] {
   return ASTHMA_TOOL_POSTERS.filter((p) => !removed.has(plateLinkKey(62, p.sha256)));
 }
+/** Owner (24 Dec 2026): presentation sheets carry no posters or large infographic plates, only ordinary small pictures. */
+export const isPosterTitle = (title: string) => /poster|infographic|\bguide\b|\batlas\b|\bapproach\b|at a glance|summary card|differential diagnos|quick.reference|overview|comprehensive|management|action plan|toolkit|flowchart|\bGP\b/i.test(title);
 export function autoPicturesFor(id: string | number | undefined, removed: Set<string>, section: AutoPicture["section"]): SheetPicture[] {
   const have = new Set(picturesFor(id).map((x) => x.src));
-  return (PLATE_LINKS[String(Number(id))] ?? []).filter((a) => a.section === section && !isFunctionalMedicinePicture(a.title) && !(Number(id) === 62 && ASTHMA_TOOL_IDS.has(a.sha256)) && !have.has(a.url) && !removed.has(plateLinkKey(id ?? 0, a.sha256))).map((a) => ({ src: a.url, sign: a.title, caption: a.title }));
+  return (PLATE_LINKS[String(Number(id))] ?? []).filter((a) => a.section === section && !isPosterTitle(a.title) && !isFunctionalMedicinePicture(a.title) && !(Number(id) === 62 && ASTHMA_TOOL_IDS.has(a.sha256)) && !have.has(a.url) && !removed.has(plateLinkKey(id ?? 0, a.sha256))).map((a) => ({ src: a.url, sign: a.title, caption: a.title }));
 }
 /** Conceptual functional-medicine diagrams belong in their chapter, not as exam findings. */
 export function isFunctionalMedicinePicture(title: string): boolean {
   return /\bfunctional medicine\b|\bgut[–— -]brain\b|\bmycotoxins?\b|\b(?:health|balance|relationships) (?:branch|root)\b|\bsleep disruption to health risks\b|\bstress management - from stress to disease\b|\bnutrition to disease\b/i.test(title);
 }
 
-import { PLATES } from "@/data/posters/extra";
 /** Breathlessness sheets (owner, 24 Dec 2026), hand-checked: the physical signs section opens with the respiratory and cardiovascular examination-findings plates; general approach posters move to the decision pathway. */
 export const BREATHLESS_SHEETS: ReadonlySet<number> = new Set([39, 40, 41, 60, 61, 64, 1839, 1986, 2514, 2780, 2835, 2836, 2839, 2866]);
 export const isApproachPoster = (title: string) => /\bapproach\b|\bguide\b|differential diagnos/i.test(title);
-export function examFindingPlates(id: string | number | undefined): SheetPicture[] {
-  if (!BREATHLESS_SHEETS.has(Number(id))) return [];
-  const first = (k: string) => (PLATES[k] ?? []).slice(0, 1).map((x) => ({ src: x.src, sign: x.caption, caption: x.caption }));
-  return [...first("resp"), ...first("cvs")];
+/** Owner (24 Dec 2026): these plates count as posters, so presentation sheets show none; they remain in the Physical Examination chapter. */
+export function examFindingPlates(_id: string | number | undefined): SheetPicture[] {
+  return [];
 }

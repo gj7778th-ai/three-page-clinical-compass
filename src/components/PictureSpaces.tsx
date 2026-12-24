@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { getPictureOverrides } from "@/lib/guidePictures.functions";
 import { useIsOwnerOnly } from "@/lib/owner";
 import { uploadProblem, visibleSpacePictures, canSwapPictures } from "@/lib/pictureKeys";
+import { DrawCanvas } from "@/components/DrawCanvas";
 
 type Ov = { key: string; action: "hide" | "replace"; caption: string | null; url: string | null };
 
@@ -70,7 +71,7 @@ export function SlotButtons({ slot, hasPicture, canHide, noCaption }: { slot: Re
 
 const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
 
-/** A picture space at the end of every section of presentations and articles: owner sees empty spaces with buttons; readers see only filled ones. */
+/** A picture space at the end of every section of presentations and articles: the owner sees a small "+ Add picture" button; readers see only filled ones. */
 export function HeadingPictureSpaces() {
   const path = useRouterState({ select: (s) => s.location.pathname });
   const owner = useIsOwnerOnly();
@@ -118,11 +119,21 @@ function useSpaceKeys(page: string, k: string) {
   return { rows, nextKey: (n: number) => (next + n === 0 ? k : `${k}#${next + n}`) };
 }
 
-function Space({ page, k, owner }: { page: string; k: string; owner: boolean }) {
+/** One picture space: readers see its saved pictures; the owner also gets a small button that opens the picture editor. */
+export function Space({ page, k, owner, addLabel, find }: { page: string; k: string; owner: boolean; addLabel?: string; find?: string }) {
   const { rows, nextKey } = useSpaceKeys(page, k);
-  const pics = visibleSpacePictures(rows, owner);
+  const shown = visibleSpacePictures(rows, owner);
+  const q = (find ?? "").trim().toLowerCase();
+  const pics = q ? shown.filter((r) => (r.caption ?? "").toLowerCase().includes(q)) : shown;
   const qc = useQueryClient();
   const [busy, setBusy] = useState(false), [err, setErr] = useState(""), [big, setBig] = useState<Ov | null>(null);
+  const [editor, setEditor] = useState(false), [ask, setAsk] = useState(""), [sent, setSent] = useState(false);
+  const request = async () => {
+    setErr("");
+    const { error } = await supabase.from("picture_edit_requests").insert({ picture_url: k, page_path: page, aspects: ["build-by-lovable"], instruction: ask.trim() });
+    if (error) { setErr("That request did not save. Please try again."); return; }
+    setSent(true); setAsk("");
+  };
   if (!pics.length && !owner) return null;
   const addMany = async (files: File[]) => {
     setBusy(true); setErr("");
@@ -141,11 +152,29 @@ function Space({ page, k, owner }: { page: string; k: string; owner: boolean }) 
   };
   const input = (label: string) => <label className={`${btn} cursor-pointer`}>{busy ? "Uploading…" : label}
     <input type="file" multiple accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={(e) => { const f = Array.from(e.target.files ?? []); if (f.length) void addMany(f); e.target.value = ""; }} /></label>;
-  return <figure data-no-picture-tools className={`my-3 rounded-md ${pics.length ? "" : "no-print border-2 border-dashed bg-muted p-3"}`}>
-    {pics.length ? <div className={`grid gap-3 ${pics.length > 1 ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" : "grid-cols-1"}`}>
+  return <figure data-no-picture-tools data-testid="picture-space" className={pics.length ? "my-3 rounded-md" : "no-print my-1"}>
+    {pics.length > 0 && <div className={`grid gap-3 ${pics.length > 1 ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" : "grid-cols-1"}`}>
       {pics.map((r, i) => <SpacePicture key={r.key} page={page} row={r} owner={owner} onOpen={() => setBig(r)} prev={pics[i - 1]} next={pics[i + 1]} />)}
-    </div> : <p className="text-sm text-muted-foreground">Empty picture space (only you can see this)</p>}
-    {owner && <div className="no-print mt-2 flex flex-wrap gap-2">{input(pics.length ? "+ Add another picture" : "⬆ Upload pictures")}</div>}
+    </div>}
+    {owner && <div className="no-print mt-1 flex flex-wrap items-center gap-2">
+      <button type="button" className={btn} onClick={() => { setEditor(true); setSent(false); }}>{addLabel ?? (pics.length ? "+ Add another picture" : "+ Add picture")}</button>
+      {input(busy ? "Uploading…" : "⬆ Upload several")}
+    </div>}
+    {editor && createPortal(<div data-picture-tools role="dialog" aria-label="Add a picture" className="no-print fixed inset-0 z-[70] flex items-start justify-center overflow-auto bg-black/60 p-4" onClick={() => setEditor(false)}>
+      <div className="w-full max-w-4xl space-y-4 rounded-lg bg-background p-4 text-left shadow-xl" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-center justify-between gap-2"><h2 className="font-display text-lg font-bold">Add a picture</h2><button type="button" aria-label="Close" className="text-2xl" onClick={() => setEditor(false)}>×</button></div>
+        <DrawCanvas background={null} busy={busy} onClose={() => setEditor(false)} saveLabel="💾 Save picture here"
+          onSave={(b) => { void addMany([new File([b], "picture.png", { type: "image/png" })]).then(() => setEditor(false)); }} />
+        <section className="space-y-2 border-t pt-3 text-sm">
+          <h3 className="font-bold">✨ Or have Lovable make the picture</h3>
+          <p className="text-muted-foreground">Describe what it should show, the style, labels and colours. It is made at the next update and placed in this space; the app itself makes no pictures.</p>
+          <textarea value={ask} onChange={(e) => setAsk(e.target.value)} rows={3} maxLength={4000} aria-label="Picture description" className="w-full rounded border bg-background p-2" placeholder="e.g. Realistic book-style drawing of the shoulder from the front, labels for the acromion, supraspinatus and long head of biceps." />
+          <button type="button" disabled={ask.trim().length < 5} onClick={() => void request()} className="rounded bg-primary px-3 py-1 font-semibold text-primary-foreground disabled:opacity-50">Send to Lovable</button>
+          {sent && <p role="status">Request saved for this space. It is listed under Picture change requests on the owner page.</p>}
+        </section>
+        {err && <p role="alert" className="text-sm text-destructive">{err}</p>}
+      </div>
+    </div>, document.body)}
     {err && <p role="alert" className="text-sm text-destructive">{err}</p>}
     {big?.url && <div role="dialog" aria-label="Enlarged picture" className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/85 p-4" onClick={() => setBig(null)}>
       <PictureBanner title={big.caption ?? "Teaching picture"} /><img src={big.url} alt={big.caption ?? "Teaching picture"} className="max-h-[85vh] max-w-full object-contain" />
@@ -158,6 +187,7 @@ function Space({ page, k, owner }: { page: string; k: string; owner: boolean }) 
 function SpacePicture({ page, row, owner, onOpen, prev, next }: { page: string; row: Ov; owner: boolean; onOpen: () => void; prev?: Ov | undefined; next?: Ov | undefined }) {
   const slot = usePictureSlot(page, row.key);
   const qc = useQueryClient();
+  const [drawing, setDrawing] = useState(false);
   // Swap this picture's saved file and caption with a neighbour's row.
   const swap = async (other: Ov) => {
     if (!canSwapPictures(row, other)) return;
@@ -169,7 +199,7 @@ function SpacePicture({ page, row, owner, onOpen, prev, next }: { page: string; 
   };
   return <div className={`min-w-0 ${row.action === 'hide' ? 'opacity-50' : ''}`}>
     {owner && row.action === 'hide' && <p className="text-xs font-semibold">Hidden from readers</p>}
-    <PictureBanner title={row.caption ?? "Teaching picture"} /><button type="button" className="block w-full" onClick={onOpen} aria-label="Enlarge picture"><img src={row.url ?? ""} alt={row.caption ?? "Teaching picture"} loading="lazy" className="h-auto max-h-[600px] w-full rounded object-contain" /></button>
+    <PictureBanner title={row.caption ?? "Teaching picture"} /><button type="button" className="block w-full" onClick={onOpen} aria-label="Enlarge picture"><img src={row.url ?? ""} alt={row.caption ?? "Teaching picture"} loading="lazy" className={`h-auto w-full rounded object-contain ${/^\/p\//.test(page) ? "max-h-48" : "max-h-[600px]"}`} /></button>
     {row.caption && <figcaption className="mt-1 text-sm">{row.caption}</figcaption>}
     {owner && <>
       {(prev || next) && <div className="no-print mt-2 flex gap-2">
@@ -177,6 +207,14 @@ function SpacePicture({ page, row, owner, onOpen, prev, next }: { page: string; 
         {next && <button type="button" className={btn} aria-label="Move picture right" disabled={!canSwapPictures(row, next)} onClick={() => void swap(next)}>→</button>}
       </div>}
       <SlotButtons slot={slot} hasPicture />
+      <button type="button" className={`${btn} no-print mt-2`} onClick={() => setDrawing(true)}>✏️ Edit, label or draw</button>
+      {drawing && createPortal(<div data-picture-tools role="dialog" aria-label="Edit picture" className="no-print fixed inset-0 z-[70] flex items-start justify-center overflow-auto bg-black/60 p-4" onClick={() => setDrawing(false)}>
+        <div className="w-full max-w-4xl rounded-lg bg-background p-4 text-left shadow-xl" onClick={(e) => e.stopPropagation()}>
+          <div className="mb-3 flex items-center justify-between gap-2"><h2 className="font-display text-lg font-bold">Edit picture</h2><button type="button" aria-label="Close" className="text-2xl" onClick={() => setDrawing(false)}>×</button></div>
+          <DrawCanvas background={row.url} busy={slot.upload.isPending} onClose={() => setDrawing(false)}
+            onSave={(b) => slot.upload.mutate(new File([b], "picture.png", { type: "image/png" }), { onSuccess: () => setDrawing(false) })} />
+        </div>
+      </div>, document.body)}
     </>}
   </div>;
 }

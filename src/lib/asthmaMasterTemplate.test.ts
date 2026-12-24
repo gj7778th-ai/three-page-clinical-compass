@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { ASTHMA_TOOL_POSTERS, autoPicturesFor, PLATE_LINKS, asthmaToolPosters, plateLinkKey } from "./presentationPictures";
+import { ASTHMA_TOOL_POSTERS, autoPicturesFor, PLATE_LINKS, asthmaToolPosters, plateLinkKey, isPosterTitle, isFunctionalMedicinePicture } from "./presentationPictures";
 import { MASTER_TEMPLATE_SHEETS, usesMasterTemplate } from "./masterTemplate";
 
 const asthma = () => JSON.parse(readFileSync("src/data/pres/0062.json", "utf8"));
@@ -15,7 +15,8 @@ describe("asthma-only P1 rollout", () => {
     expect(autoPicturesFor(62, new Set(), "examination").some((p) => tools.has(p.src))).toBe(false);
     for (const [id, rows] of Object.entries(PLATE_LINKS)) {
       if (id === "62") continue;
-      const expected = rows.filter((p) => p.section === "examination");
+      // Posters and concept diagrams are kept off presentation sheets (owner 24 Dec 2026); every other attachment stays.
+      const expected = rows.filter((p) => p.section === "examination" && !isPosterTitle(p.title) && !isFunctionalMedicinePicture(p.title));
       const displayed = autoPicturesFor(id, new Set(), "examination");
       for (const row of expected) expect(displayed.some((p) => p.src === row.url)).toBe(true);
     }

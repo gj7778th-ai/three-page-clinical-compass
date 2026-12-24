@@ -1,3 +1,6 @@
+import { linksForPathway } from "@/lib/pathwayLinks";
+import { catalogueItems } from "@/lib/chapters";
+import { useQuery } from "@tanstack/react-query";
 import { EcgStrip } from "@/components/Ecg";
 import { bannerImages } from "@/lib/pictureBanner";
 import { PATHWAY_ECGS } from "@/lib/ecgLinks";
@@ -62,6 +65,7 @@ function GuideSheet() {
         </div>
       </section>
       {PATHWAY_ECGS[p.slug] && <section aria-label="Related ECG chapters" className="mb-4 rounded-lg border bg-card p-4"><h2 className="font-bold text-primary">Full ECG chapters</h2><div className="mt-2 grid gap-2 sm:grid-cols-2">{ecgChapters.filter((c) => c.pathway === p.slug).map((c) => <Link key={c.slug} to="/ecg/$slug" params={{ slug: c.slug }} className="text-primary underline">{c.title}</Link>)}<Link to="/ecg" className="font-semibold text-primary underline">Browse all ECG chapters</Link></div></section>}
+      <PathwayBackLinks slug={slug} />
       <section aria-label="Related pathways" className="no-print mb-4 rounded-xl border bg-card p-4"><h2 className="font-bold text-primary">More in {p.system}</h2><div className="mt-2 grid gap-2 sm:grid-cols-2">{PATHWAYS.filter((x) => x.system === p.system && x.slug !== slug).sort((a,b) => Math.abs(a.n - p.n) - Math.abs(b.n - p.n)).slice(0, 6).map((x) => <Link key={x.slug} to="/pathways/$slug" params={{slug: x.slug}} className="rounded-lg border px-3 py-2 text-sm font-medium hover:bg-secondary">{x.title} →</Link>)}</div><Link to="/pathways" className="mt-3 inline-block text-sm font-semibold underline">Browse all pathways</Link></section>
       <OwnerToolbar kind="pathway" id={slug} source={html ?? ""} format="html" />
       <SheetNav items={NAV_P} slug={slug} route="/pathways/$slug" back="/pathways" backLabel="All pathways" />
@@ -146,5 +150,21 @@ function Cascade({ html, ecgs }: { html: string; ecgs?: string[] | undefined }) 
         <div className="no-print flex flex-wrap items-center gap-3 rounded-lg border bg-card p-3 text-sm"><BookOpen className="h-4 w-4" aria-hidden="true" /><Link to="/guide/$slug" params={{ slug: "clinical-syndromes" }} className="underline">Cardinal features of 270 syndromes</Link><Link to="/guide/$slug" params={{ slug: "clinical-dyads-triads" }} className="underline">Clinical dyads and triads</Link><a href="#pathway-top" className="ml-auto font-semibold underline">Back to top ↑</a></div>
       </div>
     </>
+  );
+}
+
+/** Presentation and emergency sheets that this pathway belongs with. */
+function PathwayBackLinks({ slug }: { slug: string }) {
+  const l = linksForPathway(slug);
+  const { data: index = [] } = useQuery({ queryKey: ["emergency-index"], enabled: l.e.length > 0, queryFn: async () => { const r = await fetch("/emergency/index.json"); if (!r.ok) throw new Error("Emergency index unavailable"); return (await r.json()) as { id: string; title: string; category: string; written: boolean }[]; }, staleTime: 600_000 });
+  const pres = l.p.map((n) => catalogueItems.find((c) => c.n === n)).filter((c) => !!c);
+  const emg = l.e.map((id) => index.find((e) => e.id === id)).filter((e) => !!e);
+  if (!pres.length && !l.e.length) return null;
+  const box = "block rounded-md border bg-background p-2 text-sm hover:bg-secondary";
+  return (
+    <section aria-label="Related sheets" data-testid="pathway-back-links" className="no-print mb-4 grid gap-4 rounded-xl border bg-card p-4 sm:grid-cols-2">
+      {pres.length > 0 && <div className="min-w-0"><h2 className="font-bold text-primary">Related presentations</h2><ul className="mt-2 space-y-2">{pres.map((c) => <li key={c.n}><Link to="/p/$num" params={{ num: String(c.n) }} className={box}>{c.t}</Link></li>)}</ul></div>}
+      {emg.length > 0 && <div className="min-w-0"><h2 className="font-bold text-destructive">Related emergency sheets</h2><ul className="mt-2 space-y-2">{emg.map((e) => <li key={e.id}><Link to="/emergency/$id" params={{ id: e.id }} className={box}><span className="font-mono text-destructive">{e.id}</span> · {e.title}</Link></li>)}</ul></div>}
+    </section>
   );
 }

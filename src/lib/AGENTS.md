@@ -54,3 +54,5 @@
 - joinLoneLetters.ts joins a lone mnemonic letter to the following line at display time in PageEditor (not while editing) — why: owner 23 Dec 2026, chapter files and saved edits keep their bytes.
 - Work-related sheets: src/lib/workInjury.ts lists hand-checked numbers by approach (initial → MasterSheet plus work history and certificate blocks; review/stress/bullying/certificate → MixedSheet three stages, mental-health kinds without ABCDE) and holds the Stage 2 prompts (stageTwo) and Stage 3 outcomes (decisionOptions) for every mixed sheet; prompts state no scheme rules or doses — why: owner 24 Dec 2026, one place, sheet JSON untouched.
 - Third opening question is adaptiveQuestion() in complaintQuestions.ts (by archetype), never a fixed timing question — why: owner 24 Dec 2026.
+
+- Pathway links: scripts/build-pathway-links.mjs (hand-written whole phrases per pathway, bracket-named condition and setting guards, ADD/DROP review lists) → src/data/refs/pathway-links.json, read via src/lib/pathwayLinks.ts; panels on presentation, emergency and pathway pages — why: both-way links without cross-topic matches or sheet edits.

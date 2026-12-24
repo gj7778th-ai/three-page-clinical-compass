@@ -1,3 +1,5 @@
+import { PathwayLinks } from "@/components/PathwayLinks";
+import { pathwaysForPresentation } from "@/lib/pathwayLinks";
 import { ReferenceChapter } from "@/components/ReferenceChapter";
 import { isReferenceChapter } from "@/lib/referenceChapters";
 import { StepControls } from "@/components/Sheets";
@@ -112,6 +114,7 @@ function Page() {
           </section>}
         </> : <PresentationBody p={p} />}
       </div>
+      <PathwayLinks pathways={pathwaysForPresentation(base.number)} />
       {cnav}
       <CitationList refs={p.references} />
       <OwnerToolbar kind="presentation" id={String(base.number)} source={base} />

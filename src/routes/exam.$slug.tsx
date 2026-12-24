@@ -6,7 +6,8 @@ import { PageEditor } from "@/components/PageEditor";
 import { SheetNav } from "@/components/SheetNav";
 import { EXAM_MODULES as NAV_E } from "@/lib/examModules";
 import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
-import { useIsOwner, useOverride } from "@/lib/owner";
+import { useIsOwner, useIsOwnerOnly, useOverride } from "@/lib/owner";
+import { Space } from "@/components/PictureSpaces";
 import { ClinicalPlates } from "@/components/ClinicalPlates";
 import { signGroupsForExam } from "@/lib/clinicalPlateGroups";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
@@ -33,6 +34,7 @@ export const Route = createFileRoute("/exam/$slug")({
 function ExamSheet() {
   const { slug } = Route.useParams();
   const owner = useIsOwner();
+  const ownerOnly = useIsOwnerOnly();
   const { data: ov } = useOverride(slug === "history" ? "history" : "exam", slug);
   const m = examModule(slug)!;
   const poster = m.poster ? POSTERS[m.poster] : undefined;
@@ -99,6 +101,8 @@ function ExamSheet() {
           </div>
         </section>
       )}
+      {/* Owner-added examination pictures: any number, shown to every reader once saved. */}
+      <div data-testid="added-exam-pictures"><Space page={`/exam/${slug}`} k="added:exam" owner={ownerOnly} addLabel="+ Add examination pictures" /></div>
       {poster && (
         <div className="grid gap-3 md:grid-cols-2">
           <section className="sec green"><h2 className="sec-h">Differentials to consider</h2><ul className="ml-6 list-disc p-2">{poster.ddx.map((x) => <li key={x}>{x}</li>)}</ul></section>

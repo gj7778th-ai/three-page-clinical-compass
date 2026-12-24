@@ -31,7 +31,7 @@ export function ExamPictureSpace({ itemId, pictureId, done }: { itemId: string; 
       {url
         ? <><img src={url} alt={done ? row?.caption ?? NEUTRAL : NEUTRAL} loading="lazy" className={`h-auto w-full rounded border ${row?.action === "hide" ? "opacity-50" : ""}`} />
           <figcaption className="mt-1 text-sm text-muted-foreground">{done ? row?.caption ?? NEUTRAL : NEUTRAL}{privileged && row?.action === "hide" ? " (hidden from candidates)" : ""}</figcaption></>
-        : <div className="rounded-md border-2 border-dashed bg-muted p-6 text-center text-sm text-muted-foreground">Picture needed for this question<span className="block text-xs">Picture number {pictureId} · only you can see this space</span></div>}
+        : <p className="no-print text-xs text-muted-foreground">Picture needed for this question (number {pictureId}) · only you can see this</p>}
       {privileged && <>
         <SlotButtons slot={slot} hasPicture={!!url} />
         <div className="no-print mt-2 space-y-2 text-sm">

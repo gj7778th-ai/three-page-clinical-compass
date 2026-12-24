@@ -1,5 +1,15 @@
 # Open tasks (newest first)
 
+## 24 Dec 2026 — approved plan 08:45 UTC (pathway links and one picture editor)
+- [x] Link the 200 clinical pathways to presentation and emergency sheets, both directions, hand-checked.
+- [x] One picture editor everywhere: upload, paste, draw, label, erase, crop/rotate, caption, save, hide, delete, Build by Lovable for empty spaces.
+- [x] Replace big empty picture boxes with a small "+ Add picture" button; remove leftover empty frames in packaged pages.
+- [x] "+ Add pictures" in imaging, pathology, picture atlas groups and physical examination chapters.
+- [ ] Diet/exercise/rehab pictures pushed by ChatGPT: re-checked 24 Dec 08:55 UTC — no new push in the code store beyond the 142 already shown in the chapter; waits on the owner pushing or uploading them again. Existing 137-px food photos are unlabelled, so none were copied into the four handbooks.
+- [x] Owner 08:45 UTC: no ChatGPT posters or big pictures on presentation sheets; small pictures only.
+- [x] Owner 08:55 UTC: breathlessness examination plates removed from presentation sheets (kept in Physical Examination chapter).
+- Parts 4 and 5 left as they are (owner 08:42 UTC).
+
 ## 24 Dec 2026
 - [x] Work injury / review / work stress / bullying layouts; three-stage mixed sheets; adaptive third history question; P845→P773 and modified duties→lifting restrictions merged; progress report and progress certificate kept separate (owner answer).
 - [x] Breathlessness sheets: examination-findings plates first; "How to draw a pedigree" section linked from every counselling article.

@@ -113,8 +113,9 @@ function Examination({ p, r }: { p: Sheet; r: Redesign }) {
   const removed = new Set((overrides.data ?? []).filter((o) => o.deleted).map((o) => o.key));
   const plates = examFindingPlates(p.number);
   const allSign = [...picturesFor(p.number), ...autoPicturesFor(p.number, removed, "examination"), ...findSignImagesFor((f?.exam ?? []).map((x) => `${x.sign} ${x.suggests}`))];
-  const approachPics = plates.length ? allSign.filter((x) => isApproachPoster(x.sign)) : [];
-  const signPics = [...plates, ...allSign.filter((x) => !approachPics.includes(x))];
+  // Owner (24 Dec 2026): no posters on presentation sheets, so approach posters are no longer shown anywhere on the sheet.
+  const approachPics: typeof allSign = [];
+  const signPics = [...plates, ...allSign.filter((x) => !isApproachPoster(x.sign))];
   const invPics = autoPicturesFor(p.number, removed, "investigations");
   const ecg = ecgKeys(p.ecgPatterns as unknown[] | undefined, ECG_PATTERNS);
   const { office, further, assessments } = splitInvestigations(p.investigations);

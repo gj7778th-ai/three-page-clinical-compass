@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { PictureLightbox } from "@/components/PictureLightbox";
 import { useIsOwner, useIsOwnerOnly, useOverride, useSaveOverride } from "@/lib/owner";
-import { usePictureSlot, SlotButtons } from "@/components/PictureSpaces";
+import { usePictureSlot, SlotButtons, Space } from "@/components/PictureSpaces";
 import { groupsForGuide, platesForGroups, plateAccent, plateTag, CLINICAL_PLATE_GROUPS, type ClinicalPlate } from "@/lib/clinicalPlateGroups";
 
 export function ClinicalPlates({ guide, groups }: { guide?: string; groups?: string[] }) {
@@ -13,6 +13,7 @@ export function ClinicalPlates({ guide, groups }: { guide?: string; groups?: str
     const r = await fetch("/data/uploaded-clinical-plates.json"); if (!r.ok) throw new Error("Plates unavailable"); return r.json();
   }, staleTime: 300_000 });
   const [limit, setLimit] = useState(12), [find, setFind] = useState("");
+  const owner = useIsOwnerOnly();
   if (!selection.length) return null;
   const all = platesForGroups(q.data ?? [], selection);
   const plates = find.trim() ? all.filter((p) => p.title.toLowerCase().includes(find.trim().toLowerCase())) : all;
@@ -28,6 +29,8 @@ export function ClinicalPlates({ guide, groups }: { guide?: string; groups?: str
     {all.length > 6 && <label className="mt-3 block text-sm font-semibold">Find a picture<input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Type a title word, e.g. melanoma" className="mt-1 w-full rounded-md border bg-background p-2 font-normal" /></label>}
     {q.isError && <p role="alert">The plates could not load. Please reload the page.</p>}
     <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{plates.slice(0, limit).map((p) => <PlateCard key={p.sha256} plate={p} />)}</div>
+    {/* Owner-added plates for these collections: shown to every reader, added to without limit. */}
+    {selection.map((g) => <div key={g} data-testid="added-plates"><Space page="/clinical-plates" k={`added:${g}`} owner={owner} addLabel={`+ Add pictures to ${CLINICAL_PLATE_GROUPS.find((x) => x.key === g)?.title ?? "this collection"}`} find={find} /></div>)}
     {limit < plates.length && <button type="button" onClick={() => setLimit((n) => n + 24)} className="mt-5 w-full rounded-md border-2 border-atlas-banner px-4 py-3 font-semibold text-atlas-banner hover:bg-atlas-banner hover:text-atlas-banner-foreground">Show {Math.min(24, plates.length - limit)} more of {plates.length - limit}</button>}
     {guide && <Link to="/clinical-plates" className="mt-4 block text-sm font-semibold text-primary underline">Browse plates by clinical chapter</Link>}
     </div></section>;

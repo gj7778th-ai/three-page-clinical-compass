@@ -1,3 +1,5 @@
+import { PathwayLinks } from "@/components/PathwayLinks";
+import { pathwaysForEmergency } from "@/lib/pathwayLinks";
 import { PageNavigation } from "@/components/PageNavigation";
 import { Fragment } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -183,6 +185,7 @@ function EmergencySheet() {
         </section></div>
         );
       })}
+      <PathwayLinks pathways={pathwaysForEmergency(String(s.id))} title="Related clinical pathways" />
       {related.length > 0 && <section className="no-print mt-6 rounded-md border bg-card p-4"><h2 className="font-bold text-primary">Related emergencies in {s.category}</h2><ul className="mt-2 grid gap-2 sm:grid-cols-2">{related.map(e => <li key={e.id}><Link to="/emergency/$id" params={{id:e.id}} className={`text-sm font-semibold text-primary hover:underline ${FOCUS}`}>{e.id} · {e.title}</Link></li>)}</ul></section>}
       <nav aria-label="End of emergency sheet" className="no-print mt-4 flex flex-wrap items-center gap-3 text-sm"><a href="#rapid-actions" className={`text-primary underline ${FOCUS}`}>Back to rapid actions</a>{backToCategory}{next && <Link to="/emergency/$id" params={{id:next.id}} className={`text-primary underline ${FOCUS}`}>Next: {next.title}</Link>}</nav>
         </div>
