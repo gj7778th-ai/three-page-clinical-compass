@@ -37,7 +37,13 @@ export function sheetChapter(route: string, slug: string, fallback: string): str
 }
 export function neighbours<T extends { slug: string; group?: string }>(items: T[], slug: string, hidden: ReadonlySet<string> = new Set()) {
   const current = items.find((x) => x.slug === slug);
-  const list = items.filter((x) => (!current?.group || x.group === current.group) && (x.slug === slug || !hidden.has(x.slug)));
+  if (!current) return { prev: undefined, next: undefined };
+  const visible = items.filter((x) => x.slug === slug || !hidden.has(x.slug));
+  const list = visible.filter((x) => !current.group || x.group === current.group);
   const i = list.findIndex((x) => x.slug === slug);
-  return { prev: i > 0 ? list[i - 1] : undefined, next: i >= 0 ? list[i + 1] : undefined };
+  // At the end of a group reading continues into the adjacent group, in list order (owner 24 Dec 2026).
+  const groups = [...new Set(visible.map((x) => x.group))];
+  const g = groups.indexOf(current.group);
+  const of = (k: number) => (k >= 0 && k < groups.length ? visible.filter((x) => x.group === groups[k]) : []);
+  return { prev: list[i - 1] ?? of(g - 1).at(-1), next: list[i + 1] ?? of(g + 1)[0] };
 }

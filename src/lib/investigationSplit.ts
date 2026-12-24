@@ -1,3 +1,4 @@
+import { presentationChapters } from "./chapters";
 /** Shared clinical Steps 5–9. Partition source rows without changing their words or objects. */
 export const STEP5_TITLE = "Immediate & Bedside Office Tests";
 export const STEP6_TITLE = "Clinical Risk Stratification & Scoring Tools";
@@ -47,9 +48,13 @@ export const isEcgTest = (test: string) => ECG_NAME.test(test) && placeOfTest(te
 const ECG_TOPIC = /chest (pain|tight|discomfort|pressure)|angina|heart attack|myocard|coronary|palpitat|arrhythm|fibrillat|\bflutter|tachycardi|bradycardi|heart (block|rate|beat|rhythm|racing|flutter|failure)|heart beats|irregular (pulse|heart)|racing heart|pacemaker|faint|syncop|collaps|black(ed|ing)?[ -]?out|passed out|loss of consciousness|unconscious(?! bias)|unresponsive|cardiac arrest|\bshock\b|very (unwell|ill|sick)|seriously (unwell|ill)|critically (unwell|ill)|poison|overdos|\btoxic|envenom|drown|submersion|hypotherm|hypertherm|heat ?stroke|heat exhaustion|heat illness|electrolyte|blood salts|potassium|hyperkal|hypokal|\bsodium\b|hyponatr|hypernatr|\bcalcium\b|hypercalc|hypocalc|magnesium|electric(al)? (shock|injur)|lightning/i;
 export const isEcgTopic = (title: string | undefined) => !!title && ECG_TOPIC.test(title);
 
-/** ECG tracings show in Step 5 only on an ECG topic whose sheet itself calls for an ECG: an ECG row, ECG findings or named patterns. Sheet text is never deleted; an ECG test row stays in the test table. */
-export function ecgIndicated(p: { title?: string; investigations?: readonly { test: string }[]; positiveFindings?: { ecg?: unknown[] } | null; ecgPatterns?: unknown[] }): boolean {
-  if (!isEcgTopic(p.title)) return false;
+/** Owner 24 Dec 2026: every sheet in the Cardiovascular System chapter shows the ECG that fits its symptom; membership comes from the chapter list, not title words. */
+const CARDIOVASCULAR = new Set((presentationChapters.find((c) => c.name === "Cardiovascular System")?.items ?? []).map((i) => i.n));
+export const isCardiovascularSheet = (n: number | undefined) => n !== undefined && CARDIOVASCULAR.has(n);
+
+/** ECG tracings show in Step 5 on an ECG topic or a Cardiovascular chapter sheet whose sheet itself holds ECG content: an ECG row, ECG findings or named patterns. Sheet text is never deleted; an ECG test row stays in the test table. */
+export function ecgIndicated(p: { number?: number; title?: string; investigations?: readonly { test: string }[]; positiveFindings?: { ecg?: unknown[] } | null; ecgPatterns?: unknown[] }): boolean {
+  if (!isEcgTopic(p.title) && !isCardiovascularSheet(p.number)) return false;
   return !!(p.positiveFindings?.ecg?.length || p.ecgPatterns?.length || (p.investigations ?? []).some((r) => r && typeof r.test === "string" && isEcgTest(r.test)));
 }
 

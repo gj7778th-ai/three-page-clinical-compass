@@ -9,7 +9,30 @@ const closing: ChapterSection[] = [
   { id: "key-points", heading: "Key points", parts: [{ path: "takeHome" }, { path: "template.pearls" }, { path: "recoveredNotes" }, { path: "reviewPoints", label: "Check before use" }] },
 ];
 
+/** Communication Skills, Interviewing, and Interviewing and history taking read as articles (owner 24 Dec 2026): plain headings, no steps, every sheet line kept. */
+const communicationArticle = (name: string): ReferenceChapterSpec => ({
+  name,
+  omit: ["history.mnemonic"],
+  sections: [
+    { id: "purpose", heading: "Purpose and principles", parts: [{ path: "objectives" }, { path: "pathway", label: "Sequence of the conversation" }] },
+    { id: "opening", heading: "Opening the conversation", parts: [{ path: "openingQuestions" }] },
+    { id: "questioning", heading: "Questioning and listening", parts: [{ path: "template.historyQuestions", label: "Questions and listening prompts" }, { path: "history.items", label: "Areas to explore" }, { path: "discriminators", label: "Questions that clarify" }, { path: "template.questionLinks", label: "What an answer tells you" }, { path: "systemsReview", label: "Checking nothing is missed" }] },
+    { id: "barriers", heading: "Barriers and what may lie behind them", parts: [{ path: "riskFactors" }, { path: "masquerades", label: "Easily missed" }, { path: "notToBeMissed", label: "Do not miss" }, { path: "differentials", label: "What a communication difficulty may represent" }, { path: "template.ddxRows", label: "Worked examples", expandable: true }] },
+    { id: "observing", heading: "Observing the patient", parts: [{ path: "examination" }, { path: "positiveFindings", label: "What you may notice" }] },
+    { id: "sensitive", heading: "Sensitive topics and medicines", parts: [{ path: "drugSexHistory" }, { path: "interactionAlerts", label: "Medicine history" }, { path: "conditionMgmt", label: "Responding to specific situations" }, { path: "drugs" }, { path: "template.medicines" }] },
+    { id: "patient-groups", heading: "Patient groups", parts: [{ path: "specialPopulations" }, { path: "variantDdx", label: "Adapting to the patient" }, { path: "template.ageSexVariants" }] },
+    { id: "unwell", heading: "When the patient is unwell or at risk", parts: [{ path: "triage.call000" }, { path: "triage.abcde", label: "Assess before continuing the conversation" }, { path: "riskTool", label: "Urgency checklist" }] },
+    { id: "tests", heading: "Tests and procedures", parts: [{ path: "investigations" }, { path: "template.investigationRationale" }, { path: "ecgPatterns" }, { path: "procedures" }] },
+    { id: "explaining", heading: "Explaining, agreeing and closing", parts: [{ path: "patientEducation", label: "Explaining and agreeing the plan" }, { path: "closingQuestions" }, { path: "homeCare" }, { path: "homeRemedies" }] },
+    { id: "follow-up", heading: "Follow-up, referral and safety-netting", parts: [{ path: "followUp" }, { path: "referral", label: "Referral" }, { path: "safetyNet", label: "Safety-netting" }, { path: "template.safetyNet" }] },
+    ...closing,
+  ],
+});
+
 export const REFERENCE_CHAPTERS: Record<number, ReferenceChapterSpec> = {
+  2008: communicationArticle("Communication Skills"),
+  2013: communicationArticle("Interviewing"),
+  2028: communicationArticle("Interviewing and history taking"),
   1957: {
     name: "History Taking",
     omit: ["history.mnemonic"],
@@ -50,7 +73,7 @@ export const REFERENCE_CHAPTERS: Record<number, ReferenceChapterSpec> = {
 };
 
 /** Fields that identify the sheet rather than teach. */
-export const CHAPTER_META = new Set(["id", "number", "n", "display", "chapter", "title", "shortTitle", "presentation", "subtitle", "references", "review", "aiDrafted"]);
+export const CHAPTER_META = new Set(["id", "number", "n", "display", "displayNumber", "chapter", "title", "shortTitle", "presentation", "subtitle", "references", "review", "aiDrafted"]);
 const SKIP_KEYS = new Set(["letter", "kind", "tier", "template", "evidence"]);
 
 /** Lines that only say a symptom-sheet field does not apply to a consultation skill. */

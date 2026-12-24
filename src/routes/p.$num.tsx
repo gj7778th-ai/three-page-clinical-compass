@@ -103,7 +103,7 @@ function Page() {
       <OwnerToolbar kind="presentation" id={String(base.number)} source={base} />
       {!master && !isReferenceChapter(p.number) && <PresentationNavigator scope={sheetScope} sheetKey={base.number} />}
       {!master && !isReferenceChapter(p.number) && <StepControls />}
-      <div ref={sheetScope} className="sheet-wrap presentation-sheet-wrap flex flex-col overflow-x-auto">
+      <div key={base.number} ref={sheetScope} className="sheet-wrap presentation-sheet-wrap flex flex-col overflow-x-auto">
         {p.mentalHealthAssessment ? <>
           <MentalHealthPresentation p={p} />
           {p.additionSheet && <section id="additional-sheet" aria-label="Additional sheet — previous consultation" className="flex scroll-mt-20 flex-col gap-6">
