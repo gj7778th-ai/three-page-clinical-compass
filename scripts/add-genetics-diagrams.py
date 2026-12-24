@@ -3,7 +3,7 @@
 article about a named condition or pattern (owner, 23 Dec 2026). Deterministic, zero AI, idempotent: the block sits
 between marker comments under the article heading and is replaced on rerun; no other byte of the article changes.
 Run after build-genetics-chapter.py, scripts/genetics/build-master-chapter.py and build-pedigree-pages.py.
-Each article's pattern below was hand-checked against the Centre for Genetics Education fact sheets (SOURCE)."""
+Patterns below are standard teaching; the Centre for Genetics Education fact sheets (SOURCE) are given as further reading and were not opened."""
 import re, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent / 'public' / 'chat-guides'
 SOURCE = 'https://www.genetics.edu.au/SitePages/Fact-sheets.aspx'
@@ -156,7 +156,7 @@ def block(entries):
         parts.append(f'<h3>{label}</h3><p><strong>Pattern: {name}.</strong> {rule}{" " + note if note else ""}</p><div class="gen-pair">'
                      f'<figure>{cross(kind)}<figcaption>Inheritance pattern: {name.lower()}. Teaching diagram, not a patient record.</figcaption></figure>'
                      f'<figure>{pedigree(kind)}<figcaption>Example three-generation pedigree for {name.lower()} inheritance. Teaching diagram; a real family tree is drawn from the patient\'s own history.</figcaption></figure></div>')
-    parts.append(f'<p class="gen-source">Pattern checked against the <a href="{SOURCE}" target="_blank" rel="noreferrer">Centre for Genetics Education fact sheets (NSW Health)</a>.</p></section>{END}')
+    parts.append(f'<p class="gen-source">To draw the tree for this family, see <a href="/guide/genetic-counselling#draw-pedigree">How to draw a pedigree – step by step</a>. Further reading: <a href="{SOURCE}" target="_blank" rel="noreferrer">Centre for Genetics Education fact sheets (NSW Health)</a>.</p></section>{END}')
     return ''.join(parts)
 
 def apply(html, entries):

@@ -1,5 +1,13 @@
 # Open tasks (newest first)
 
+## 24 Dec 2026
+- [x] Work injury / review / work stress / bullying layouts; three-stage mixed sheets; adaptive third history question; P845→P773 and modified duties→lifting restrictions merged; progress report and progress certificate kept separate (owner answer).
+- [x] Breathlessness sheets: examination-findings plates first; "How to draw a pedigree" section linked from every counselling article.
+- [ ] Owner uploads 08:18 UTC (no instruction given): GP_Atlas_Nutrition_Rehabilitation_2.pdf + .zip, Clinical_Therapeutic_Diets Volume 1, 2, 2A PDFs, GP_Atlas_Neurochemistry_Chapter_Full_1.zip — compare with the existing diet/exercise chapter, then add what is new (owner to confirm where).
+- [ ] Owner uploads 08:19 UTC (no instruction given): Reorganize_Genetics_and_EBM_Chapters.pdf (two copies) — read and apply; cough.jpg, seizure.jpg; Therapeutic_Diets_Physical_Fitness_Mindfulness_Rehabilitation_Exercises_-_GP_Atlas.pdf.
+- [ ] Owner 08:20 UTC: integrate all uploads; cough.jpg and seizure.jpg are samples only for condition pages (Part 5), not to be published as content.
+- [ ] Still open from earlier lists: EBM terms and calculations panels; interview/questionnaire assessment layout; Step 2B; picture moves and eye bars; one home per article; History Taking chapter changes; longer question stories; six new cardiovascular ECG blocks need a source check.
+
 ## Current navigation and History request — 21 Dec 08:58–09:03 UTC
 - [x] Restore History Taking (/p/1957) to chapter-style reading with the new banner; preserve all existing content and numbering.
 - [x] Standardise Previous/Next, Back to chapter and Back to Book on GP Atlas reader families and page returns on indexes/Exam Studio.

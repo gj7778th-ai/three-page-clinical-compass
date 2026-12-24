@@ -18,7 +18,7 @@ import { accuracyValues } from "@/lib/diagnosticAccuracy";
 import { EcgStrip, ECG_PATTERNS } from "./Ecg";
 import { ecgKeys } from "@/lib/ecgResolve";
 import { ZoomImage } from "./ZoomImage";
-import { picturesFor, autoPicturesFor } from "@/lib/presentationPictures";
+import { picturesFor, autoPicturesFor, examFindingPlates, isApproachPoster } from "@/lib/presentationPictures";
 import { findSignImagesFor } from "@/lib/signs";
 import { familyPattern } from "@/lib/gpAtlas";
 import { useAllOverrides } from "@/lib/owner";
@@ -111,7 +111,10 @@ function Examination({ p, r }: { p: Sheet; r: Redesign }) {
   const f = p.positiveFindings;
   const overrides = useAllOverrides("plate-link");
   const removed = new Set((overrides.data ?? []).filter((o) => o.deleted).map((o) => o.key));
-  const signPics = [...picturesFor(p.number), ...autoPicturesFor(p.number, removed, "examination"), ...findSignImagesFor((f?.exam ?? []).map((x) => `${x.sign} ${x.suggests}`))];
+  const plates = examFindingPlates(p.number);
+  const allSign = [...picturesFor(p.number), ...autoPicturesFor(p.number, removed, "examination"), ...findSignImagesFor((f?.exam ?? []).map((x) => `${x.sign} ${x.suggests}`))];
+  const approachPics = plates.length ? allSign.filter((x) => isApproachPoster(x.sign)) : [];
+  const signPics = [...plates, ...allSign.filter((x) => !approachPics.includes(x))];
   const invPics = autoPicturesFor(p.number, removed, "investigations");
   const ecg = ecgKeys(p.ecgPatterns as unknown[] | undefined, ECG_PATTERNS);
   const { office, further, assessments } = splitInvestigations(p.investigations);
@@ -163,7 +166,8 @@ function Examination({ p, r }: { p: Sheet; r: Redesign }) {
       <table className="grid-t cp-table" data-v2=""><thead><tr><th>Imaging</th><th>Positive sign</th><th>Significance</th><th>Accuracy</th></tr></thead><tbody>{f?.imaging?.map((x) => <tr key={x.modality}><td className="lbl" data-label="Imaging"><CLINICAL_ICONS.imaging aria-hidden="true" className="cp-sys" />{x.modality}</td><td data-label="Positive sign"><span className="cp-positive-finding" data-nohl="">{x.finding}</span></td><td data-label="Significance">{x.suggests}</td><td data-label="Accuracy">{accuracyValues(x).length ? <DiagnosticAccuracy claim={x} /> : <span className="cp-prompt">No individually sourced figure</span>}</td></tr>)}</tbody></table>
       {!f?.imaging?.length && <p className="cp-prompt">No positive imaging findings supplied in this sheet.</p>}
     </Sec>
-    {pathway.steps.length ? <Sec n="10" title="Lead-up to working diagnosis – decision pathway" color="blue">
+    {pathway.steps.length || approachPics.length ? <Sec n="10" title="Lead-up to working diagnosis – decision pathway" color="blue">
+      {approachPics.length ? <div className="cp-card-grid" data-testid="approach-posters">{approachPics.map((x, i) => <ZoomImage key={`${x.src}-${i}`} src={x.src} alt={x.sign} caption={x.caption} />)}</div> : null}
       {pathway.origin !== 'authored' && <p className="cp-prompt">{pathway.origin === 'assessment' ? "Assessment branches from this sheet’s existing questions and answer cues; not a validated decision rule." : "Assembled from this sheet’s existing actions and follow-up."}</p>}
       <ol className="cp-pathway">{pathway.steps.map((s, i) => <li key={`${i}-${s}`}><span>{i + 1}</span><div>{s}</div></li>)}</ol>
     </Sec> : null}

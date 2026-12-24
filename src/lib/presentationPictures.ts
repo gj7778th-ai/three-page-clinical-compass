@@ -39,3 +39,13 @@ export function autoPicturesFor(id: string | number | undefined, removed: Set<st
 export function isFunctionalMedicinePicture(title: string): boolean {
   return /\bfunctional medicine\b|\bgut[–— -]brain\b|\bmycotoxins?\b|\b(?:health|balance|relationships) (?:branch|root)\b|\bsleep disruption to health risks\b|\bstress management - from stress to disease\b|\bnutrition to disease\b/i.test(title);
 }
+
+import { PLATES } from "@/data/posters/extra";
+/** Breathlessness sheets (owner, 24 Dec 2026), hand-checked: the physical signs section opens with the respiratory and cardiovascular examination-findings plates; general approach posters move to the decision pathway. */
+export const BREATHLESS_SHEETS: ReadonlySet<number> = new Set([39, 40, 41, 60, 61, 64, 1839, 1986, 2514, 2780, 2835, 2836, 2839, 2866]);
+export const isApproachPoster = (title: string) => /\bapproach\b|\bguide\b|differential diagnos/i.test(title);
+export function examFindingPlates(id: string | number | undefined): SheetPicture[] {
+  if (!BREATHLESS_SHEETS.has(Number(id))) return [];
+  const first = (k: string) => (PLATES[k] ?? []).slice(0, 1).map((x) => ({ src: x.src, sign: x.caption, caption: x.caption }));
+  return [...first("resp"), ...first("cvs")];
+}
