@@ -196,6 +196,7 @@ export const CHAT_GUIDES: ChatGuide[] = [
   {slug: "illustrated-pathology", title: "Illustrated Pathology Atlas – laboratory and histopathology interpretation", group: "Combined Pathology and Imaging – Test Selection & Interpretation", owner: true},
   {slug: "clinical-syndromes", title: "Illustrated Atlas of Clinical Syndromes", group: "Atlas", owner: true},
   {slug: "neuropsychopharmacology", title: "Neuropsychopharmacology – how psychiatric medicines change brain function", group: "Mental health", owner: true},
+  { slug: "neurochemistry-behaviour", title: "Neurochemistry, Brain Function, Genetics and Behaviour in Psychiatric Disorders", group: "Mental health", owner: true },
   {slug: "infection-immunity-inflammation", title: "Infection, immune response and inflammation", group: "Infections & Immunology", owner: true},
   {slug: "pharmacology-megatables", title: "Mega Pharmacology and Therapeutics Tables", group: "Prescribing", owner: true},
   {slug: "allergy-immunology-atlas", title: "Illustrated Allergy and Clinical Immunology Atlas", group: "Infections & Immunology", owner: true},

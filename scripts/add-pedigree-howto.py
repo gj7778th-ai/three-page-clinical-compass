@@ -42,9 +42,10 @@ def build():
     parents = sq(70, 70) + ci(120, 70) + ln(84, 70, 106, 70) + ln(95, 70, 95, 105)
     s1 = gen(('II', 130)) + ci(130, 130) + arrow(130, 130)
     s2 = gen(('I', 70), ('II', 130)) + parents + sibs + arrow(130, 130)
-    grands = sq(50, 22) + ci(90, 22) + ln(64, 22, 76, 22) + ln(70, 22, 70, 56) + sq(110, 22) + ci(150, 22) + ln(124, 22, 136, 22) + ln(130, 22, 130, 40) + ln(130, 40, 120, 40) + ln(120, 40, 120, 56)
+    desc = ln(62, 22, 62, 40) + ln(62, 40, 70, 40) + ln(70, 40, 70, 56) + ln(134, 22, 134, 40) + ln(134, 40, 120, 40) + ln(120, 40, 120, 56)
+    grands = sq(44, 22) + ci(80, 22) + ln(58, 22, 66, 22) + sq(116, 22) + ci(152, 22) + ln(130, 22, 138, 22) + desc
     s3 = gen(('I', 22), ('II', 70), ('III', 130)) + grands + parents + sibs + arrow(130, 130)
-    s4 = gen(('I', 22), ('II', 70), ('III', 130)) + sq(50, 22) + ci(90, 22, RED) + ln(64, 22, 76, 22) + ln(70, 22, 70, 56) + sq(110, 22) + ci(150, 22) + ln(104, 30, 124, 10) + ln(124, 22, 136, 22) + ln(130, 22, 130, 40) + ln(130, 40, 120, 40) + ln(120, 40, 120, 56) + sq(70, 70, RED) + ci(120, 70) + ln(84, 70, 106, 70) + ln(95, 70, 95, 105) + ln(60, 105, 130, 105) + ln(60, 105, 60, 116) + ln(130, 105, 130, 116) + sq(60, 130, RED) + ci(130, 130) + arrow(130, 130) + tx(60, 162, '1', 'middle') + tx(130, 162, '2', 'middle') + tx(60, 178, 'dx 34 y', 'middle', 'font-size="11"')
+    s4 = gen(('I', 22), ('II', 70), ('III', 130)) + sq(44, 22) + ci(80, 22, RED) + ln(58, 22, 66, 22) + sq(116, 22) + ln(98, 40, 134, 4) + ci(152, 22) + ln(130, 22, 138, 22) + desc + sq(70, 70, RED) + ci(120, 70) + ln(84, 70, 106, 70) + ln(95, 70, 95, 105) + ln(60, 105, 130, 105) + ln(60, 105, 60, 116) + ln(130, 105, 130, 116) + sq(60, 130, RED) + ci(130, 130) + arrow(130, 130) + tx(60, 162, '1', 'middle') + tx(130, 162, '2', 'middle') + tx(60, 178, 'dx 34 y', 'middle', 'font-size="11"')
     return '<div style="display:flex;flex-wrap:wrap;gap:10px;margin:.6em 0">' + stage(1, 'Start with the person seeking advice and mark them with an arrow.', s1) + stage(2, 'Add brothers and sisters, oldest on the left, then the parents above.', s2) + stage(3, 'Add both sets of grandparents, then aunts, uncles and cousins.', s3) + stage(4, 'Shade who is affected, mark deaths, number each person and write age at diagnosis beneath.', s4) + '</div>'
 
 BLOCK = f'''{START}<section id="draw-pedigree" class="gen-diagrams">
