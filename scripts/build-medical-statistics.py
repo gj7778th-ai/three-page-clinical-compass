@@ -149,16 +149,15 @@ def deepen(src):
             out.append(part)
     assert len(DEEP) == 25
     return "".join(out)
-body = f"""<h1>Medical Statistics &amp; Evidence-Based Medicine</h1>
-<p>A GP-oriented summary for reading papers, explaining risk to patients and the AKT. Written in our own words; sources: NHMRC, GRADE, CONSORT/PRISMA/STARD, Cochrane Handbook, BMJ “Statistics at Square One”, Oxford CEBM.</p>
+body = f"""<article class="ebm25" id="ebm25-chapter">
+<h1>GP Atlas – Medical Statistics and Evidence-Based Medicine</h1>
+<p><strong>Consolidated master reference for Australian general practice, clinical decision-making and postgraduate examinations.</strong></p>
+<p>The complete 66-section owner-authored chapter, question book and answer explanations are assembled by the companion build script. A single searchable glossary and formula guide follows the main text. Interactive calculators are available in the EBM &amp; Statistics Atlas.</p>
 {CSS}
-{deepen(Path('drafts/chapter-sources/medical-statistics-explanations.html').read_text())}
-<h2>Diagrams</h2><div class="ms-fig">{"".join(f'<figure>{s}<figcaption>{e(c)}</figcaption></figure>' for s, c in FIGS)}</div>
-{Path('drafts/chapter-sources/medical-statistics-topic-cards.html').read_text()}
-<h2>Formula cards</h2><div class="ms-cards">{"".join(card(*c) for c in CARDS)}</div>
-{"".join(f'<h2>{e(t)}</h2>{h}' for t, h in SECTIONS)}
-<h2>Explaining risk to patients</h2><ul><li>Use absolute numbers and natural frequencies: “out of 100 people like you, 4 have a stroke in 5 years without the tablet and 3 with it”.</li><li>Give NNT and NNH together; use the same denominator and time frame; pictographs (100-person icon arrays) help.</li><li>Australian CVD risk calculator (AusCVDRisk) reports 5-year absolute risk.</li></ul>"""
-open(OUT, "w").write(body); print("wrote", OUT)
+<nav aria-label="Chapter overview"><h2>Chapter overview</h2><ol>
+<li>Foundations of evidence-based medicine and clinical questions</li><li>Medical statistics, data and distributions</li><li>Epidemiology, diagnostic accuracy and Bayesian reasoning</li><li>Treatment effects, risk communication and survival analysis</li><li>Study designs, bias, confounding and critical appraisal</li><li>Systematic reviews, meta-analysis, GRADE and screening</li><li>Clinical application, health economics and quality improvement</li><li>Formula reference, examination questions and glossary</li></ol></nav>
+</article>"""
+open(OUT, "w").write(body); print("wrote consolidated EBM chapter shell", OUT)
 
-# owner 9 Dec 2026: re-append full owner chapter after every rebuild
+# Build the single master chapter, owner question book and glossary.
 import subprocess; subprocess.run(["python3", "scripts/build-ebm-chapter.py"], check=True)
