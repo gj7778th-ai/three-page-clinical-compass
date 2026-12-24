@@ -15,3 +15,12 @@ describe("chapter picture sizes (owner, 23 Dec 2026)", () => {
     expect(viewerOpenWidth(800, 1100)).toBe(800); expect(viewerOpenWidth(3000, 1100)).toBe(1100); expect(viewerOpenWidth(200, 1100)).toBe(400);
   });
 });
+
+import { NO_ENLARGE_GUIDES } from "@/lib/pictureSize";
+describe("diet chapter pictures (owner, 24 Dec 2026)", () => {
+  it("shows small originals at their own size, never enlarged", () => {
+    expect(NO_ENLARGE_GUIDES.has("lifestyle-diet-exercise")).toBe(true);
+    expect(pictureDisplayWidth(137, 900, false)).toBe(137);
+    expect(pictureDisplayWidth(137, 900)).toBe(274);
+  });
+});

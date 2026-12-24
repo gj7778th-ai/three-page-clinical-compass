@@ -6,7 +6,7 @@
 - [x] Done 24 Dec (four handbook chapters + neurochemistry chapter; overview poster and panels 05/10/13 held back; large diet PDF is a print of the existing chapter, nothing new): GP_Atlas_Nutrition_Rehabilitation_2.pdf + .zip, Clinical_Therapeutic_Diets Volume 1, 2, 2A PDFs, GP_Atlas_Neurochemistry_Chapter_Full_1.zip — compare with the existing diet/exercise chapter, then add what is new (owner to confirm where).
 - [ ] Owner uploads 08:19 UTC (no instruction given): Reorganize_Genetics_and_EBM_Chapters.pdf (two copies) — read and apply; cough.jpg, seizure.jpg; Therapeutic_Diets_Physical_Fitness_Mindfulness_Rehabilitation_Exercises_-_GP_Atlas.pdf.
 - [ ] Owner 08:20 UTC: integrate all uploads; cough.jpg and seizure.jpg are samples only for condition pages (Part 5), not to be published as content.
-- [ ] Owner 08:27 UTC: diet chapter pictures — 57 of 101 are tiny originals that blur; waiting on the owner's choice (new pictures / show small / upload). GitHub pushes are already in; handbooks linked from the chapter.
+- [x] Owner 08:32 UTC: diet chapter small pictures shown at their own size, not enlarged. GitHub pushes are already in; handbooks linked from the chapter.
 - [x] EBM formulas and worked calculations added (older EBM wording checks in test_medical_statistics.py fail since the GitHub rewrite of the chapter — not repaired).
 - [ ] Still open from earlier lists: genetics chapter reorganisation per Reorganize_Genetics_and_EBM_Chapters.pdf (mostly already pushed from GitHub — verify duplicates); interview/questionnaire assessment layout; Step 2B; picture moves and eye bars; one home per article; History Taking chapter changes; longer question stories; six new cardiovascular ECG blocks need a source check.
 

@@ -1,4 +1,4 @@
-import { sizeGuidePictures } from "@/lib/pictureSize";
+import { sizeGuidePictures, NO_ENLARGE_GUIDES } from "@/lib/pictureSize";
 import { PageEditor } from "@/components/PageEditor";
 import { bannerImages } from "@/lib/pictureBanner";
 import { GuideDownloads } from "@/components/GuideDownloads";
@@ -54,8 +54,8 @@ function GuideSheet() {
   useEffect(() => {
     const box = ref.current;
     if (!html || !box) return;
-    sizeGuidePictures(box);
-    const observer = new MutationObserver(() => sizeGuidePictures(box));
+    sizeGuidePictures(box, !NO_ENLARGE_GUIDES.has(slug));
+    const observer = new MutationObserver(() => sizeGuidePictures(box, !NO_ENLARGE_GUIDES.has(slug)));
     observer.observe(box, { childList: true, subtree: true });
     return () => observer.disconnect();
   }, [html, ov?.body]);
