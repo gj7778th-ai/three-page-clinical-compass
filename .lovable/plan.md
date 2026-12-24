@@ -55,7 +55,26 @@ Existing owner and editor permissions stay as they are. Readers get no editing t
 - Added pictures appear with the existing plates, in the same banner style, searchable by caption.
 - Each physical examination chapter gets the same button in its "Examination Pictures" section.
 
-## 5. Checks before I report
+## 5. Diet, exercise and rehabilitation pictures pushed from ChatGPT
+
+What I found when I searched:
+
+- The code store holds 142 diet, exercise and rehabilitation pictures (pushed 21 Dec). All 142 are already shown in the Therapeutic Diets, Physical Fitness, Mindfulness and Rehabilitation chapter.
+- No newer picture push is visible here: the latest saved code has no added picture files, and the uploaded nutrition archive and handbook files contain text only, no pictures.
+- The four handbook chapters (Nutrition and Rehabilitation, Therapeutic Diets Volumes 1, 2 and 2A) currently show no pictures.
+
+What I will do:
+
+- Re-check the code store for a new push as the first step, and bring in every new diet, exercise or rehabilitation picture found, removing exact duplicates.
+- Place each picture in the matching section of the chapter and of the four handbooks (diet pattern, exercise type, body region), with a caption and the GP Atlas banner, shown sharp at natural size.
+- Reuse fitting pictures from the existing 142 in the four handbooks where they match a section.
+- If no new push has arrived, I will tell you exactly that, so the pictures can be pushed again or uploaded here.
+
+## 6. Parts 4 and 5
+
+Left as they are for now: no changes to Procedures or Conditions, and they stay "Coming soon" for the public.
+
+## 7. Checks before I report
 
 - Tests: link list points only to sheets that exist; no pathway links to an unrelated specialty; readers see no empty spaces or tools.
 - On screen, desktop and phone: open a linked presentation, emergency sheet and pathway; paste, draw, label, erase and save a picture in an empty space; add a plate in imaging, pathology and one examination chapter.
