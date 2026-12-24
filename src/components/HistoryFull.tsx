@@ -44,6 +44,8 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
     <section data-sheet-section="History and discriminating questions" data-step="2A" data-section-tone="green" className="sec green step">
       <h3 className="sec-h"><button type="button" data-step-toggle="" className="sheet-heading-toggle" onClick={() => setOpen((o) => !o)} aria-expanded={open}><ClipboardList aria-hidden="true" className="h-[1em] w-[1em] shrink-0" /><span>Step 2A.</span>History & discriminating questions – ask in this order (question → if yes means)<span aria-hidden className="no-print ml-auto pl-2">{open ? "▾" : "▸"}</span></button></h3>
       <div className={`sec-b history-flow ${open ? "" : "hidden print:block"}`}>
+        <div className="grid grid-cols-1 gap-[2mm] lg:grid-cols-[minmax(0,1fr)_42mm] print:grid-cols-[minmax(0,1fr)_42mm] print:items-start">
+          <div className="min-w-0">
         <p className="text-[9pt] mb-1 print:hidden"><Link to="/guide/$slug" params={{ slug: "history-beyond-socrates" }} className="underline text-emerald-800">Which questions fit which problem – history-taking beyond SOCRATES</Link></p>
         <Group t={req ? "1. Opening – reason for the request (no SOCRATES)" : "1. Opening & adaptive questions"}>
           <tr><td className="lbl">Open</td><td colSpan={2} className="history-question">What brings you in to see us today?</td></tr>
@@ -57,6 +59,32 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
         {own && ownBy("discriminator").length ? <Group t={ownName ? `Topic-specific questions – ${ownName}` : "Topic-specific questions"}>{ownBody(ownBy("discriminator"))}</Group> : null}
         {detailBy("discriminator").length ? <Group t="Detailed questions for this presentation" layout="detailed">{detailBody(detailBy("discriminator"))}</Group> : null}
         {by("discriminator").length ? <Group t="Discriminating questions (ask → possible condition → what a yes means)" layout="discriminator">{questionHead}{questionBody(by("discriminator"))}</Group> : null}
+        {!nc ? <div aria-label="Question formulation prompts" className="mt-[2mm] w-full rounded border border-slate-300 bg-white px-[2mm] py-[1.2mm] text-[7.5pt] leading-tight print:break-inside-avoid">
+          <span className="font-semibold text-navy">Question prompts:</span> What common cause would explain this? What less common or rare cause should I consider? What must I actively exclude? Could another condition be masquerading as this presentation?
+        </div> : null}
+          </div>
+        {!nc ? <aside aria-label="Possible causes of this presentation" className="min-w-0 self-start rounded border border-slate-300 bg-slate-50 p-[1.5mm] text-[7.5pt] leading-tight print:break-inside-avoid">
+            <h4 className="mb-[1mm] border-b border-slate-300 pb-[1mm] text-[8.5pt] font-bold text-navy">Possible causes of these symptoms</h4>
+            {[
+              { title: "Common", items: p.differentials?.common ?? [], tone: "text-emerald-800" },
+              { title: "Less common", items: p.differentials?.lessCommon ?? [], tone: "text-amber-800" },
+              { title: "Rare", items: p.differentials?.rare ?? [], tone: "text-violet-800" },
+            ].map((g) => g.items.length ? <section key={g.title} className="mb-[1.2mm]">
+              <h5 className={"mb-[0.5mm] font-bold " + g.tone}>{g.title}</h5>
+              <ul className="list-disc space-y-[0.35mm] pl-[3mm]">{g.items.map((x, i) => <li key={i}>{x}</li>)}</ul>
+            </section> : null)}
+            {p.notToBeMissed?.length ? <section className="mb-[1.2mm] border-t border-red-300 pt-[1mm]">
+              <h5 className="mb-[0.5mm] font-bold text-red-800">Not to be missed</h5>
+              <ul className="list-disc space-y-[0.6mm] pl-[3mm]">{p.notToBeMissed.map((x, i) => <li key={i}><b>{x.condition}</b>{x.why ? <span className="block text-slate-600">{x.why}</span> : null}</li>)}</ul>
+            </section> : null}
+            {p.masquerades?.length ? <section className="border-t border-sky-300 pt-[1mm]">
+              <h5 className="mb-[0.5mm] font-bold text-sky-800">Masquerades</h5>
+              <ul className="list-disc space-y-[0.6mm] pl-[3mm]">{p.masquerades.map((x, i) => <li key={i}><b>{x.masquerade}</b>{x.clue ? <span className="block text-slate-600">{x.clue}</span> : null}</li>)}</ul>
+            </section> : null}
+            {!p.differentials?.common?.length && !p.differentials?.lessCommon?.length && !p.differentials?.rare?.length && !p.notToBeMissed?.length && !p.masquerades?.length ? <p className="text-slate-600">No cause list has been entered for this presentation yet. Do not assume the list is exhaustive.</p> : null}
+          </aside> : null}
+
+        </div>
       </div>
     </section>
     <section data-sheet-section="Other histories" data-step="2B" data-section-tone="teal" className="sec teal step">
