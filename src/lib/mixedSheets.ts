@@ -4,6 +4,7 @@ import { KEEP_ORIGINAL } from "./keepOriginal";
 import { adminKind, SAFEGUARDING } from "./nonClinical";
 import { usesMasterTemplate, type MasterSource } from "./masterTemplate";
 import { assessmentGroup } from "./assessmentVisits";
+import { workKind, WORK_GROUP } from "./workInjury";
 
 /** Hand-checked catalogue numbers by group. Ethical dilemmas about certificates or reports are deliberately not listed; safeguarding sheets form their own group below. */
 export const MIXED_GROUPS: Record<string, readonly number[]> = {
@@ -26,6 +27,8 @@ export const SEMI_CLINICAL_GROUP = "Assessment, screening and advice";
 export function mixedGroup(p: MasterSource): string | null {
   const title = p.presentation || p.title || "";
   if (KEEP_ORIGINAL.has(p.number) || p.mentalHealthAssessment || usesMasterTemplate(p)) return null;
+  const work = workKind(p.number);
+  if (work && work !== "initial") return WORK_GROUP[work];
   const listed = LISTED.get(p.number) ?? assessmentGroup(p.number);
   if (listed) return listed;
   if (classifyPresentation(p) !== "B") return null;

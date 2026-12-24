@@ -71,6 +71,28 @@ export function chronologyQuestion(title: string): string {
   return isChronic(title) ? "How long have you had it?" : "When did it start?";
 }
 
+/**
+ * Third opening question (owner, 24 Dec 2026): adaptive to the kind of problem instead of a fixed timing question.
+ * Timing stays in the tailored questions below, where it fits.
+ */
+const THIRD: Partial<Record<Archetype, string>> = {
+  trauma: "Take me through exactly how it happened.",
+  collapse: "What do you remember from just before, during and after?",
+  toxin: "What was it, how much, and when?",
+  foreignBody: "What is the object, and how did it get there?",
+  allergy: "What were you in contact with just before it began?",
+  chronicReview: "How have things been since your last review?",
+  mental: "What has been happening in your life around this?",
+  child: "What have you noticed that worries you most?",
+  genetic: "Who in the family is affected, and what worries you most about it?",
+  request: "What do you need from today's visit, and who is it for?",
+  sexual: "What are you most worried this could be?",
+};
+export const ADAPTIVE_THIRD = "What has changed, or what concerns you most about this today?";
+export function adaptiveQuestion(title: string, request = false, chapter = ""): string {
+  return THIRD[archetypeFor(title, request, chapter)] ?? ADAPTIVE_THIRD;
+}
+
 const SETS: Record<Archetype, { name: string; q: [string, string][] }> = {
   trauma: { name: "Mechanism-based trauma history", q: [["Mechanism", "Exactly how did it happen – fall height, speed, twist, direct blow?"], ["Timing", "When did it happen and what have you done since?"], ["Force", "Could you carry on? Did you hear a pop or crack?"], ["Site", "Where exactly is the injury – does anywhere else hurt?"], ["Function lost", "Can you bear weight, use the limb, move normally?"], ["Neurovascular", "Any numbness, tingling, coldness, colour change or weakness beyond the injury?"], ["Head / spine", "Did you hit your head, black out, get neck pain? On blood thinners?"]] },
   allergy: { name: "SAMPLE + exposure", q: [["Signs / symptoms", "What happened – rash, lip or tongue swelling, wheeze, faintness, vomiting?"], ["Allergies", "Known allergies and previous reactions – how severe?"], ["Medicines", "New medicines? Adrenaline autoinjector or antihistamine used?"], ["Past history", "Asthma, eczema, previous anaphylaxis?"], ["Last intake", "What did you last eat or drink, and when?"], ["Events / exposure", "What were you exposed to – food, sting, latex, drug – and how soon did symptoms start?"]] },
@@ -115,7 +137,7 @@ const SETS: Record<Archetype, { name: string; q: [string, string][] }> = {
   general: { name: "DETAILS", q: [["Description", "Tell me more about it in your own words."], ["Effects", "How does it affect your day-to-day life?"], ["Triggers", "Anything that brings it on or eases it?"], ["Associated", "Any other symptoms with it?"], ["Investigations so far", "Any tests or treatments already?"]] },
 };
 
-export function openingQuestions(title: string, request = false, chapter = ""): { archetype: Archetype; name: string; chronology: string; clarifiers: [string, string][] } {
+export function openingQuestions(title: string, request = false, chapter = ""): { archetype: Archetype; name: string; chronology: string; third: string; clarifiers: [string, string][] } {
   const a = archetypeFor(title, request, chapter);
-  return { archetype: a, name: SETS[a].name, chronology: a === "request" ? "When was this condition diagnosed and last reviewed?" : chronologyQuestion(title), clarifiers: SETS[a].q };
+  return { archetype: a, name: SETS[a].name, chronology: a === "request" ? "When was this condition diagnosed and last reviewed?" : chronologyQuestion(title), third: THIRD[a] ?? ADAPTIVE_THIRD, clarifiers: SETS[a].q };
 }

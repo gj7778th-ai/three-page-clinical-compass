@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useHydrated } from "@tanstack/react-router";
 import { clinicalMeaning, emptyColumns, effectiveChestHistory, type ChestHistoryItem } from "@/lib/chestPainFormatting";
 import { DeviceBrand } from "./DeviceBrand";
-import { chronologyQuestion, TELL_ME_MORE } from "@/lib/complaintQuestions";
+import { adaptiveQuestion, TELL_ME_MORE } from "@/lib/complaintQuestions";
+import { workKind, workHistory, workExamination, workCertificate, workPlan, WORK_LINKS } from "@/lib/workInjury";
 import { genericName, redesignFor, type Redesign, type HistoryAsk } from "@/lib/masterTemplate";
 import { highlightClinical, termsFromNames } from "@/lib/clinicalHighlight";
 import { CLINICAL_ICONS, historyIcon, systemIcons, investigationIcon } from "@/lib/clinicalIcons";
@@ -84,7 +85,7 @@ function History({ p, r }: { p: Sheet; r: Redesign }) {
       <ol className="cp-opening">
         <li><p className="cp-question"><span className="cp-num">1</span>What brings you in today?</p><p className="cp-reply"><b>Patient:</b> “{r.patientReply}”</p></li>
         <li><p className="cp-question"><span className="cp-num">2</span>{TELL_ME_MORE}</p></li>
-        <li><p className="cp-question"><span className="cp-num">3</span>{/tell me more/i.test(r.secondQuestion) ? chronologyQuestion(p.presentation) : r.secondQuestion}</p></li>
+        <li><p className="cp-question"><span className="cp-num">3</span>{/tell me more|^when did .* (start|begin)\??$|^how long have you had/i.test(r.secondQuestion) ? adaptiveQuestion(p.presentation) : r.secondQuestion}</p></li>
       </ol>
       {r.history.map((g) => <section className="cp-history-group" key={g.group}><h4 className="cp-group-h">{g.group === "Original focused respiratory questions" ? "Additional respiratory questions" : g.group}</h4><ol className="cp-asks">{g.items.map(ask)}</ol></section>)}
       {(r.actionCard || r.derived) && (p.openingQuestions?.length || p.discriminators?.length) ? <details className="cp-source-detail"><summary>Additional questions</summary>
@@ -293,6 +294,7 @@ export function MasterSheet({ p }: { p: Presentation }) {
   };
   const raw = p.presentation ?? "";
   const ch = chapterOf.get(p.number);
+  const work = workKind(p.number) === "initial";
   return <div ref={root} className="chest-pain-reference master-sheet" data-testid="master-sheet" data-no-picture-tools={hydrated ? undefined : ""}>
     <SheetBanner anchor="overview" eyebrow={`GP ATLAS · THREE PAGE CLINICAL COMPASS · ${(ch?.name ?? "General practice").toUpperCase()} · P${ch?.seq ?? p.number}`} title={sheet.shortTitle || complaintOf(raw)} quote={patientWords(raw)}>
       <span><b>Visit:</b> Clinical presentation</span><span><b>Setting:</b> General practice · urgent care · telehealth</span>
@@ -329,8 +331,18 @@ export function MasterSheet({ p }: { p: Presentation }) {
       </div>
       {r.actionCard && !r.derived && <details className="cp-source-detail"><summary>Asthma consultation pearls and safety notes</summary><Bullets items={sheet.template?.["pearls"] as string[] | undefined} /></details>}
       <History p={sheet} r={r} />
+      {work ? <Sec title="Work injury – add to the history" color="orange" className="cp-work" >
+        <table className="grid-t cp-table cp-striped" data-v2="" data-testid="work-history"><thead><tr><th>Area</th><th>Ask</th><th>Why it matters</th></tr></thead>
+          <tbody>{workHistory("initial").map((x) => <tr key={x.area}><td className="lbl" data-label="Area">{x.area}</td><td data-label="Ask">{x.ask}</td><td data-label="Why it matters">{x.why}</td></tr>)}</tbody></table>
+        <Sub icon="clarification">Work injury – how to examine and record</Sub><Bullets items={workExamination("initial")} />
+      </Sec> : null}
     </FitSheet>
     <Examination p={sheet} r={r} /><Management p={sheet} r={r} /><Closing p={sheet} r={r} />
+    {work ? <FitSheet><Sec title="Workers compensation certificate – after the clinical assessment" color="green" className="cp-work">
+      <div data-testid="work-certificate"><Sub icon="clarification">Certificate of capacity</Sub><Bullets items={workCertificate("initial")} />
+      <Sub icon="clarification">Work-related plan</Sub><Bullets items={workPlan("initial")} />
+      <p className="cp-prompt no-print" data-nohl="">See also: <Link to="/p/$num" params={{ num: String(WORK_LINKS.certificate) }} className="underline">I need a workers compensation medical certificate</Link> · <Link to="/p/$num" params={{ num: String(WORK_LINKS.review) }} className="underline">progress certificate following a workplace injury</Link>.</p></div>
+    </Sec></FitSheet> : null}
     {r.reviewSources?.length ? <aside className="cp-reference-note"><strong>Action-card source cross-check — 20 December 2026:</strong><ul className="cp-list">{r.reviewSources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a></li>)}</ul><p>This targeted check does not validate every original medicine, dose, numerical claim or billing item.</p></aside> : null}
     <aside className="cp-reference-note"><strong>Clinical education and reference only.</strong> Not a substitute for individual assessment. Verify prescribing against current Australian references.</aside>
   </div>;

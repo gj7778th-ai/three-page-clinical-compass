@@ -17,6 +17,7 @@ import { ModifiedPresentation, ClinicalModules } from "@/components/ModifiedPres
 import { AdminSheets } from "@/components/AdminSheets";
 import { MIXED_GROUPS, SAFEGUARDING_GROUP, isMixedSheet, mixedGroup } from "@/lib/mixedSheets";
 import { usesMasterTemplate } from "@/lib/masterTemplate";
+import { isWorkMentalHealth } from "@/lib/workInjury";
 import { classifyPresentation } from "@/lib/presentationClassification";
 import { adminKind } from "@/lib/nonClinical";
 import { KEEP_ORIGINAL } from "@/lib/keepOriginal";
@@ -81,7 +82,7 @@ describe("mixed clinical and administrative sheets", () => {
       try { html = textOf(renderToStaticMarkup(<MixedSheet p={p} />)); } catch (e) { (failures[`render: ${(e as Error).message.slice(0, 90)}`] ??= []).push(p.number); failing.add(p.number); continue; }
       try { before = textOf(renderToStaticMarkup(previous(p))); } catch (e) { (failures[`old render: ${(e as Error).message.slice(0, 90)}`] ??= []).push(p.number); failing.add(p.number); continue; }
       const out: [string, string][] = []; leaves(p, "", out);
-      for (const [path, s] of out) { const k = norm(s); if (k.length < 8 || /(^|\.)activatedModules$|^triage\.abcde\.label$/.test(path)) continue; if (before.includes(k) && !html.includes(k)) { (failures[path] ??= []).push(p.number); failing.add(p.number); } }
+      for (const [path, s] of out) { const k = norm(s); if (k.length < 8 || /(^|\.)activatedModules$|^triage\.abcde\.label$/.test(path)) continue; if (isWorkMentalHealth(p.number) && path.startsWith("triage.abcde")) continue; /* owner rule: no ABCDE on mental health presentations */ if (before.includes(k) && !html.includes(k)) { (failures[path] ??= []).push(p.number); failing.add(p.number); } }
       const exam = (p.examination ?? []).map((e) => norm(e.detail ?? "")).filter((k) => k.length >= 8);
       for (const k of exam) expect(html.includes(k), `sheet ${p.number} examination shown`).toBe(true);
       if (exam.some((k) => !before.includes(k))) hiddenBefore += 1;

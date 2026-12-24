@@ -2,7 +2,8 @@
 import { classifyPresentation } from "./presentationClassification";
 import { KEEP_ORIGINAL } from "./keepOriginal";
 import { isRequestPresentation, isRoutineMentalHealth } from "./nonClinical";
-import { chronologyQuestion } from "./complaintQuestions";
+import { adaptiveQuestion } from "./complaintQuestions";
+import { isWorkThreeStage } from "./workInjury";
 import { patientWords } from "./sheetHeader";
 import { termIn } from "./termMatch";
 import { isAssessmentVisit } from "./assessmentVisits";
@@ -25,7 +26,7 @@ export type MasterSource = {
 /** Clinical (Type A) sheets only; non-clinical, request, mental-health-first and keep-original sheets keep their own layout. */
 export function masterEligible(p: MasterSource): boolean {
   const title = p.presentation || p.title || "";
-  if (isAssessmentVisit(p.number) || HELD_BACK.has(p.number) || KEEP_ORIGINAL.has(p.number) || p.mentalHealthAssessment || p.professionalSections?.length) return false;
+  if (isAssessmentVisit(p.number) || isWorkThreeStage(p.number) || HELD_BACK.has(p.number) || KEEP_ORIGINAL.has(p.number) || p.mentalHealthAssessment || p.professionalSections?.length) return false;
   if (classifyPresentation(p) !== "A" || isRequestPresentation(p.number, title) || isRoutineMentalHealth(p.number, title)) return false;
   return !!(p.triage?.abcde?.length && p.objectives?.length);
 }
@@ -44,7 +45,7 @@ export function deriveRedesign(p: MasterSource): Redesign {
   const card = sn && [sn.red, sn.amber, sn.green].every((x) => Array.isArray(x)) && (sn.red!.length || sn.amber!.length || sn.green!.length) ? { red: sn.red!, amber: sn.amber!, green: sn.green! } : undefined;
   return {
     version: "derived-v1", derived: true,
-    patientReply: patientWords(title) || title, secondQuestion: chronologyQuestion(title),
+    patientReply: patientWords(title) || title, secondQuestion: adaptiveQuestion(title),
     framework: p.history?.mnemonic || "focused questions",
     history,
     ...(card ? { actionCard: card } : {}),

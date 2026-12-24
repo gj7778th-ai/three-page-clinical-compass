@@ -80,7 +80,8 @@ export function chapterFor(i: CatItem): string {
   return CHAPTERS.find((c) => c.match?.test(i.t))?.name ?? "Miscellaneous";
 }
 /** Merged presentations: the old catalogue ID opens the sheet it was merged into (numbers kept). */
-export const MERGED_INTO: Record<number, number> = { 1980: 2029 };
+/** 1862 "I have workplace injury" and 525 "modified duties while recovering" duplicate 501 and 524 (owner, 24 Dec 2026). */
+export const MERGED_INTO: Record<number, number> = { 1980: 2029, 1862: 501, 525: 524 };
 const home = new Map<number, string>();
 for (const i of catalogueItems) if (!MERGED_INTO[i.n]) home.set(i.n, chapterFor(i));
 
