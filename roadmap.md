@@ -9,7 +9,8 @@
 - [x] Step 1 arrows (red level with RED box, green down under GREEN box).
 - [ ] Step 1A/1B pathway wording; three opening questions in Step 1A; adaptive question as question 4 in Step 2A.
 - [x] Domains box collapsed by default, arrow-only toggle.
-- [ ] Remaining "ISCE" / "AMC OSCE" wording and hidden tag.
+- [x] Owner 13:40 UTC: ISCE → OSCE in visible SOO/SAMP labels; exam domains vce → CCE. Hidden source identifiers retained to preserve all practice cases.
+- [ ] Remaining "AMC OSCE" wording (separate earlier task).
 - [ ] Saved uploads: Clinical Signs chapter with pictures, Genetics, EBM, diet links, DSP documents, foetal monitoring clean-up.
 - [ ] Treatment entries for every differential and not-to-be-missed condition on 1,876 Type A sheets (masquerades skipped), append-only, by chapter.
 
