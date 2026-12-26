@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import logoAsset from "@/assets/vce-emblem.png.asset.json";
 import { useHubProjects, type HubProject } from "@/lib/hubProjects";
+import { Foreword } from "@/components/Foreword";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 
 export const Route = createFileRoute("/")({
@@ -59,7 +61,11 @@ function Hub() {
         </div>
         <h1 className="font-display text-5xl font-bold tracking-tight text-navy sm:text-6xl">Vita Clinical Education</h1>
         <p className="mt-4 max-w-2xl text-lg text-muted-foreground">VitaClinEd — home of GP Atlas (gpatlas), clinical references and learning tools for general practitioners and health professionals.</p>
-        <div data-testid="hub-projects" className="mt-10 w-full space-y-10 text-left">
+        <Tabs defaultValue="home" className="mt-8 w-full">
+          <TabsList aria-label="Front page sections"><TabsTrigger value="home">Home</TabsTrigger><TabsTrigger value="foreword">Foreword</TabsTrigger></TabsList>
+          <TabsContent value="foreword" className="mt-6"><Foreword /></TabsContent>
+          <TabsContent value="home">
+        <div data-testid="hub-projects" className="mt-6 w-full space-y-10 text-left">
           {isLoading && <p className="text-center text-muted-foreground">Loading…</p>}
           {!isLoading && (<>
             <section aria-labelledby="plate-gp">
@@ -78,6 +84,8 @@ function Hub() {
             </section>
           </>)}
         </div>
+          </TabsContent>
+        </Tabs>
       </main>
       <footer className="p-6 text-center text-sm text-muted-foreground">© {new Date().getFullYear()} Vita Clinical Education · <Link to="/privacy" className="underline">Privacy</Link> · <Link to="/terms" className="underline">Terms</Link></footer>
     </div>

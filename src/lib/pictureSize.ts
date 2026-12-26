@@ -5,7 +5,7 @@
  */
 export const SMALL_PICTURE = 260, LARGE_PICTURE = 640, LARGE_SCALE = 0.45, LARGE_FLOOR = 480;
 /** Chapters whose small pictures are thumbnail originals: shown at their own size, never enlarged (owner, 24 Dec 2026). */
-export const NO_ENLARGE_GUIDES: ReadonlySet<string> = new Set(["lifestyle-diet-exercise"]);
+export const NO_ENLARGE_GUIDES: ReadonlySet<string> = new Set(["lifestyle-diet-exercise", "clinical-signs-compendium", "therapeutic-diets-booklet", "therapeutic-diets-clinical-guide", "therapeutic-diets-expanded-article", "therapeutic-diets-illustrated-article", "therapeutic-diets-volume-1", "therapeutic-diets-volume-2", "therapeutic-diets-volume-2a", "nutrition-rehabilitation-handbook"]);
 export function pictureDisplayWidth(natural: number, available: number, enlarge = true): number | null {
   if (!natural || natural < 60) return null;
   const wanted = natural <= SMALL_PICTURE ? natural * (enlarge ? 2 : 1) : natural <= LARGE_PICTURE ? natural : Math.max(LARGE_FLOOR, natural * LARGE_SCALE);

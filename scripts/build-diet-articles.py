@@ -43,7 +43,7 @@ FIG_STYLE = '<style>.dh figure.dp{margin:.6rem 0;max-width:260px}.dh figure.dp i
 def url(pic): return json.loads((PLATES / f'{pic}.jpg.asset.json').read_text())['url']
 def figure(pic):
     cap = PICS[pic][0]
-    return f'<figure class="dp" data-diet-plate="{pic}"><img src="{url(pic)}" alt="{e(cap)} (illustration)" width="318" height="289" loading="lazy"/><figcaption>{e(cap)} (illustration)</figcaption></figure>'
+    return f'<figure class="dp" data-diet-plate="{pic}"><img src="{url(pic)}" alt="{e(cap)} (illustration)" width="318" height="289" loading="lazy"/><figcaption>{e(cap)} — illustrative example, not a diet prescription.</figcaption></figure>'
 
 def runs(line):
     """words of one line -> html with bold runs kept"""
@@ -70,7 +70,7 @@ def convert(slug, pdf_path):
         want = PLACE[slug].get(str(page.page_number), [])
         assert len(imgs) == len(want), (slug, page.page_number, len(imgs), want)
         for im, pic in zip(imgs, want): els.append((im['top'], 'img', pic))
-        words = [w for w in page.extract_words(extra_attrs=['fontname', 'size'], use_text_flow=False) if w['top'] < 800]
+        words = page.extract_words(extra_attrs=['fontname', 'size'], use_text_flow=False)
         lines = []
         for w in sorted(words, key=lambda w: (round(w['top']), w['x0'])):
             mid = (w['top'] + w['bottom']) / 2
@@ -89,7 +89,9 @@ def convert(slug, pdf_path):
             if kind == 'img':
                 flush(); in_bullet = False
                 if re.search(PICS[x][1], head, re.I): out.append(figure(x))
-                else: omitted.append((page.page_number, x, head))
+                else:
+                    # Preserve every supplied picture, but never imply a mismatched meal is the prescription.
+                    out.append('<p><small>Illustration retained in its original source position; it is not a condition-specific food prescription.</small></p>' + figure(x))
                 continue
             w0 = x[0]; size = max(w['size'] for w in x); bold = 'Bold' in w0['fontname']; text = ' '.join(w['text'] for w in x)
             bottom = max(w['bottom'] for w in x); gap = (top - prev_bottom) if prev_bottom is not None else 99
@@ -117,6 +119,9 @@ def build(slug, name):
     contents = '<nav class="dh-toc"><b>Contents of this chapter</b><ol>' + ''.join(f'<li><a href="#dh{i+1}">{e(re.sub(r"^[0-9]+[.] ", "", t))}</a></li>' for i, t in enumerate(toc)) + '</ol></nav>'
     first = next(i for i, b in enumerate(out) if b.startswith('<h2'))
     page = '<!--owner-full-chapter-->' + STYLE + FIG_STYLE + '<div class="dh">' + '\n'.join(out[:first]) + contents + '\n'.join(out[first:]) + '</div>\n'
+    import subprocess
+    text = subprocess.check_output(['pdftotext', '-layout', str(SRC / name), '-'], text=True)
+    page += '<details class="dh"><summary>Complete supplied text — source transcript</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit">' + e(text) + '</pre></details>'
     (OUT / f'{slug}.html').write_text(page, encoding='utf-8')
     return page, toc, omitted
 

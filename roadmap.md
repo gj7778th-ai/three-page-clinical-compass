@@ -1,5 +1,18 @@
 # Open tasks (newest first)
 
+## 26 Dec 2026 — educational uploads and foreword
+- [ ] Preserve every uploaded text passage and repetition; remove only owner prompts.
+- [ ] Blue-dot close-up and uploaded pictures: owner confirmed copyright-free at 02:04 UTC; retain clinical findings and source context.
+- [ ] Expand EBM and Medical Statistics with all uploaded term definitions and existing calculations retained.
+- [ ] Front-page Foreword tab from the supplied text; retain the numbered sections and reader message.
+- [ ] Integrate every unique owner genetics, diet/exercise/rehabilitation document; preserve source text and tables.
+- [ ] Clinical signs chapter with uploaded catalogue material, matching pictures and blue dot sign.
+- [ ] Filled black rectangle/circle masking; saved masks flattened into pixels; owner tools unchanged.
+- [ ] Verify chapter completeness, desktop/phone display and masking.
+- [x] Three supplied pictures: owner confirmed copyright-free; original captions still need clinical matching.
+- [ ] Add AMC, GMC, Medical Council of Canada, RCGP, RNZCGP and CCFP to foreword, alongside RACGP and ACRRM.
+
+
 ## 24 Dec 2026 — approved plan 08:45 UTC (pathway links and one picture editor)
 - [x] Link the 200 clinical pathways to presentation and emergency sheets, both directions, hand-checked.
 - [x] One picture editor everywhere: upload, paste, draw, label, erase, crop/rotate, caption, save, hide, delete, Build by Lovable for empty spaces.

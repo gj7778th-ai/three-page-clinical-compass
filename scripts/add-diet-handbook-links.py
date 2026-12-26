@@ -9,6 +9,11 @@ LINKS = [
  ('therapeutic-diets-volume-1', 'Therapeutic Diets Handbook, Volume 1', 'Core dietary patterns and weight management: DASH, Mediterranean, low-carbohydrate and others, each with mechanisms, food tables, South Asian adaptation, example menus and monitoring.'),
  ('therapeutic-diets-volume-2', 'Therapeutic Diets Handbook, Volume 2', 'Disease-specific nutrition: kidney, gut, liver and gallbladder, gout, pregnancy and children, cancer and malnutrition, swallowing difficulty and nutrition support.'),
  ('therapeutic-diets-volume-2a', 'Therapeutic Diets Handbook, Volume 2A', 'Practical protocols: the prescribing workflow, how to read nutrient targets, seven-day menu frameworks, recipes and monitoring tools.'),
+ ('therapeutic-diets-booklet', 'Comprehensive Therapeutic Diets Booklet', 'Complete supplied article, tables and illustrations.'),
+ ('therapeutic-diets-clinical-guide', 'Therapeutic Diets Clinical Guide', 'Complete clinical guide with all supplied illustrations.'),
+ ('therapeutic-diets-expanded-article', 'Expanded Therapeutic Diets Article', 'Complete expanded article and illustrations.'),
+ ('therapeutic-diets-illustrated-article', 'Illustrated Therapeutic Diets Article', 'Complete illustrated article.'),
+ ('lifestyle-complete-upload', 'Diet, Fitness, Mindfulness and Rehabilitation — full supplied chapter', 'Complete text supplement alongside the existing illustrated chapter.'),
 ]
 BLOCK = S + '<section style="border:1px solid #1f6b4a55;border-left:5px solid #1f6b4a;border-radius:8px;padding:.7rem 1rem;margin:.8rem 0;background:#f4f7f5"><h3 style="margin:.1rem 0 .4rem">Handbooks that go with this chapter</h3><ul>' + ''.join(f'<li><a href="/guide/{s}"><b>{t}</b></a> – {d}</li>' for s, t, d in LINKS) + '</ul></section>' + E
 s = F.read_text(encoding='utf-8')

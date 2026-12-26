@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { uploadProblem } from "@/lib/pictureKeys";
 
-type Tool = "pen" | "line" | "arrow" | "box" | "circle" | "text" | "eraser" | "move" | "remove" | "crop";
-type Shape = { tool: Tool; color: string; width: number; pts: [number, number][]; text?: string };
+type Tool = "pen" | "line" | "arrow" | "box" | "circle" | "mask-box" | "mask-circle" | "text" | "eraser" | "move" | "remove" | "crop";
+export type Shape = { tool: Tool; color: string; width: number; pts: [number, number][]; text?: string };
 const BLANK: [number, number] = [1200, 800];
 const LONG_SIDE = 1600;
 const fit = (w: number, h: number): [number, number] => { const s = Math.min(1, LONG_SIDE / Math.max(w, h, 1)); return [Math.max(1, Math.round(w * s)), Math.max(1, Math.round(h * s))]; };
@@ -71,7 +71,9 @@ export function DrawCanvas({ background, onSave, onClose, busy, saveLabel }: { b
   const render = (g: CanvasRenderingContext2D, list: Shape[]) => {
     g.fillStyle = "#ffffff"; g.fillRect(0, 0, W, H);
     if (useBg && bg) g.drawImage(bg, 0, 0, W, H);
-    for (const sh of list) drawShape(g, sh);
+    // Privacy masks always render last, so later labels and erasing cannot expose masked pixels.
+    for (const sh of list.filter((s) => !s.tool.startsWith("mask-"))) drawShape(g, sh);
+    for (const sh of list.filter((s) => s.tool.startsWith("mask-"))) drawShape(g, sh);
   };
   const paint = (extra?: Shape | null) => { const g = ref.current?.getContext("2d"); if (g) render(g, extra ? [...shapes, extra] : shapes); };
   useEffect(() => { paint(); }); // repaint after every change
@@ -128,8 +130,8 @@ export function DrawCanvas({ background, onSave, onClose, busy, saveLabel }: { b
     catch { setNote("This picture cannot be saved from here. Untick “Show the picture” and save again, or open your own copy."); }
   };
   const btn = (on: boolean) => `rounded border px-2 py-1 text-sm font-semibold disabled:opacity-40 ${on ? "bg-primary text-primary-foreground" : "bg-card hover:bg-secondary"}`;
-  const TOOLS: [Tool, string][] = [["pen", "✏️ Pen"], ["line", "／ Line"], ["arrow", "➜ Arrow"], ["box", "▭ Box"], ["circle", "◯ Circle"], ["text", "T Label"], ["move", "✥ Move"], ["remove", "✕ Remove mark"], ["eraser", "⌫ Erase"], ["crop", "⛶ Crop"]];
-  const HINT: Partial<Record<Tool, string>> = { text: "Tap where the label should go, then drag it into place.", move: "Drag a label or mark to move it.", remove: "Tap a label or mark to remove it.", eraser: "Rub over part of the picture to paint it out.", crop: "Drag a box around the part to keep." };
+  const TOOLS: [Tool, string][] = [["pen", "✏️ Pen"], ["line", "／ Line"], ["arrow", "➜ Arrow"], ["box", "▭ Box"], ["circle", "◯ Circle"], ["mask-box", "Black rectangle"], ["mask-circle", "Black circle"], ["text", "T Label"], ["move", "✥ Move"], ["remove", "✕ Remove mark"], ["eraser", "⌫ Erase"], ["crop", "⛶ Crop"]];
+  const HINT: Partial<Record<Tool, string>> = { "mask-box": "Drag over identifying details. The solid black mask is flattened into the saved picture.", "mask-circle": "Drag around identifying details. Keep the clinical finding visible.", text: "Tap where the label should go, then drag it into place.", move: "Drag a label or mark to move it.", remove: "Tap a label or mark to remove it.", eraser: "Rub over part of the picture to paint it out.", crop: "Drag a box around the part to keep." };
   return (
     <div className="space-y-2" data-testid="picture-editor">
       <div className="flex flex-wrap items-center gap-1">
@@ -150,6 +152,7 @@ export function DrawCanvas({ background, onSave, onClose, busy, saveLabel }: { b
         <button type="button" className={btn(false)} disabled={!shapes.length} onClick={() => { if (confirm("Clear all your marks?")) { setShapes([]); setRedo([]); } }}>Clear marks</button>
       </div>
       <p role="status" className="min-h-5 text-sm text-muted-foreground">{note || HINT[tool] || "Copy a picture anywhere and press Ctrl+V to paste it here."}</p>
+      <p className="text-xs text-muted-foreground">Black masks permanently cover pixels in the saved copy. Check all identifying details; masking does not replace consent or permission to reuse a photograph.</p>
       <canvas ref={ref} width={W} height={H} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} aria-label="Picture editing board"
         className="mx-auto block max-h-[70vh] max-w-full touch-none rounded border bg-white" style={{ aspectRatio: `${W} / ${H}`, cursor: tool === "move" ? "move" : tool === "remove" ? "pointer" : "crosshair" }} />
       <div className="flex justify-end gap-2">
@@ -160,7 +163,7 @@ export function DrawCanvas({ background, onSave, onClose, busy, saveLabel }: { b
   );
 }
 
-function drawShape(g: CanvasRenderingContext2D, s: Shape) {
+export function drawShape(g: CanvasRenderingContext2D, s: Shape) {
   g.save(); g.strokeStyle = s.tool === "eraser" ? "#ffffff" : s.color; g.fillStyle = s.color; g.lineWidth = s.tool === "eraser" ? s.width * 4 : s.width; g.lineCap = "round"; g.lineJoin = "round";
   const [a, b] = [s.pts[0], s.pts[1] ?? s.pts[0]]; if (!a || !b) { g.restore(); return; }
   g.beginPath();
@@ -168,7 +171,9 @@ function drawShape(g: CanvasRenderingContext2D, s: Shape) {
   else if (s.tool === "line" || s.tool === "arrow") {
     g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
     if (s.tool === "arrow") { const ang = Math.atan2(b[1] - a[1], b[0] - a[0]); const L = 12 + s.width * 3; g.beginPath(); g.moveTo(b[0], b[1]); g.lineTo(b[0] - L * Math.cos(ang - 0.45), b[1] - L * Math.sin(ang - 0.45)); g.lineTo(b[0] - L * Math.cos(ang + 0.45), b[1] - L * Math.sin(ang + 0.45)); g.closePath(); g.fill(); }
-  } else if (s.tool === "box") g.strokeRect(a[0], a[1], b[0] - a[0], b[1] - a[1]);
+  } else if (s.tool === "mask-box") { g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.fillStyle = "#000000"; g.fillRect(a[0], a[1], b[0] - a[0], b[1] - a[1]); }
+  else if (s.tool === "mask-circle") { g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.fillStyle = "#000000"; g.ellipse((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.abs(b[0] - a[0]) / 2, Math.abs(b[1] - a[1]) / 2, 0, 0, Math.PI * 2); g.fill(); }
+  else if (s.tool === "box") g.strokeRect(a[0], a[1], b[0] - a[0], b[1] - a[1]);
   else if (s.tool === "crop") { g.setLineDash([8, 6]); g.lineWidth = 2; g.strokeStyle = "#111827"; g.strokeRect(a[0], a[1], b[0] - a[0], b[1] - a[1]); }
   else if (s.tool === "circle") { g.ellipse((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.abs(b[0] - a[0]) / 2, Math.abs(b[1] - a[1]) / 2, 0, 0, Math.PI * 2); g.stroke(); }
   else if (s.tool === "text" && s.text) { g.font = fontOf(s); g.lineWidth = 4; g.strokeStyle = "#ffffff"; g.strokeText(s.text, a[0], a[1]); g.fillText(s.text, a[0], a[1]); }

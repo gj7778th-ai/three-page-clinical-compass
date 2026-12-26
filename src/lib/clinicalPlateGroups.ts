@@ -6,7 +6,7 @@ export const CLINICAL_PLATE_GROUPS = [
   { key: "05_Ophthalmology_and_ENT", title: "Ophthalmology and ENT", guides: [], home: "exam" },
   { key: "06_Genetics", title: "Genetics", guides: ["genetics-master", "genetic-counselling", "genetics-genomics-practice"], home: "genetics" },
   { key: "07_Pathology_and_Laboratory_Medicine", title: "Pathology and laboratory medicine", guides: ["pathology-test-selection"], home: "atlas" },
-  { key: "08_Clinical_Examination_and_Signs", title: "Clinical examination and signs", guides: [], home: "exam" },
+  { key: "08_Clinical_Examination_and_Signs", title: "Clinical examination and signs", guides: ["clinical-signs-compendium"], home: "exam" },
   { key: "09_Mental_Health_and_Telehealth", title: "Mental health and telehealth", guides: ["teleconsultation"], home: "atlas" },
   { key: "10_Functional_Medicine_and_Nutrition", title: "Functional medicine and nutrition", guides: ["functional-integrative-medicine"], home: "functional" },
   { key: "11_Cardiovascular_and_Respiratory", title: "Cardiovascular and respiratory", guides: ["emergency-ecg"], home: "exam" },

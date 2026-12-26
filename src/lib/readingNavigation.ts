@@ -3,6 +3,8 @@ import { presentationChapters, skills, GUIDE_HOME } from "./chapters";
 import { CHAT_GUIDES } from "./chatGuides";
 
 export const READING_HOME: Record<string, string> = {
+  "Genetics, Genomics & Genetic Counselling": "Genetics, Genomics & Genetic Counselling",
+  "Lifestyle & Rehabilitation": "Preventive Care: Health Checks, Care Plans, Immunisation & Screening",
   "Combined Pathology and Imaging – Diagnostic Imaging & Interpretation": "Choosing & Interpreting Pathology",
   "Combined Pathology and Imaging – Test Selection & Interpretation": "Choosing & Interpreting Pathology",
   "Gynaecology & Obstetrics": "Gynaecology & Obstetrics", "Infections & Immunology": "Infections & Immunology",
