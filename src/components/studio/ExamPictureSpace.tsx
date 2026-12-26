@@ -18,7 +18,7 @@ export function ExamPictureSpace({ itemId, pictureId, done }: { itemId: string; 
   const [asking, setAsking] = useState(false), [text, setText] = useState(""), [sent, setSent] = useState(false);
   const request = useMutation({
     mutationFn: async () => {
-      const { error } = await supabase.from("picture_edit_requests").insert({ picture_url: examPictureKey(itemId), page_path: EXAM_PICTURE_PAGE, aspects: ["build-by-lovable"], instruction: `Question ${itemId}, picture ${pictureId}: ${text.trim()}` });
+      const { error } = await supabase.from("picture_edit_requests").insert({ picture_url: examPictureKey(itemId), page_path: EXAM_PICTURE_PAGE, aspects: ["build-by-lovable"], instruction: `Question ${itemId}${pictureId ? `, picture ${pictureId}` : ""}: ${text.trim()}` });
       if (error) throw error;
     },
     onSuccess: () => { setSent(true); setAsking(false); setText(""); },
@@ -31,7 +31,7 @@ export function ExamPictureSpace({ itemId, pictureId, done }: { itemId: string; 
       {url
         ? <><img src={url} alt={done ? row?.caption ?? NEUTRAL : NEUTRAL} loading="lazy" className={`h-auto w-full rounded border ${row?.action === "hide" ? "opacity-50" : ""}`} />
           <figcaption className="mt-1 text-sm text-muted-foreground">{done ? row?.caption ?? NEUTRAL : NEUTRAL}{privileged && row?.action === "hide" ? " (hidden from candidates)" : ""}</figcaption></>
-        : <p className="no-print text-xs text-muted-foreground">Picture needed for this question (number {pictureId}) · only you can see this</p>}
+        : pictureId ? <p className="no-print text-xs text-muted-foreground">Picture needed for this question (number {pictureId}) · only you can see this</p> : null}
       {privileged && <>
         <SlotButtons slot={slot} hasPicture={!!url} />
         <div className="no-print mt-2 space-y-2 text-sm">

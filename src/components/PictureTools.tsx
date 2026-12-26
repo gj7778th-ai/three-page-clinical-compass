@@ -46,6 +46,8 @@ export function PictureTools() {
   const [active, setActive] = useState<Pic | null>(null);
   const [mode, setMode] = useState<Mode>(null);
   const [tick, setTick] = useState(0);
+  // Always-visible "Edit picture" tabs, so the tools open by tap on phones and tablets where nothing hovers.
+  const [tabs, setTabs] = useState<{ pic: Pic; top: number; left: number }[]>([]);
 
   // Re-apply when the page content changes (pages load their text after the first render).
   useEffect(() => {
@@ -91,6 +93,27 @@ export function PictureTools() {
     document.addEventListener("mouseover", over); window.addEventListener("scroll", reflow, true);
     return () => { document.removeEventListener("mouseover", over); window.removeEventListener("scroll", reflow, true); };
   }, [editor, hover]);
+
+  useEffect(() => {
+    if (!editor) { setTabs([]); return; }
+    let raf = 0;
+    const place = () => {
+      raf = 0;
+      const next: { pic: Pic; top: number; left: number }[] = [];
+      for (const el of pictures()) {
+        if (el.style.display === "none") continue;
+        const r = el.getBoundingClientRect();
+        if (!isPictureSize(r.width, r.height) || r.bottom < 40 || r.top > window.innerHeight - 20 || r.right < 40 || r.left > window.innerWidth - 20) continue;
+        const key = keyOf(el); if (!key) continue;
+        next.push({ pic: { el, key, src: el instanceof HTMLImageElement ? el.src : null }, top: Math.max(4, r.top + 4), left: Math.max(4, r.left + 4) });
+      }
+      setTabs((old) => (old.length === next.length && old.every((o, i) => { const n = next[i]; return !!n && o.pic.el === n.pic.el && o.top === n.top && o.left === n.left; }) ? old : next));
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(place); };
+    queue();
+    window.addEventListener("scroll", queue, true); window.addEventListener("resize", queue); window.addEventListener("load", queue, true);
+    return () => { if (raf) cancelAnimationFrame(raf); window.removeEventListener("scroll", queue, true); window.removeEventListener("resize", queue); window.removeEventListener("load", queue, true); };
+  }, [editor, tick, path, ov.data]);
 
   const current = active ? (ov.data ?? []).find((o) => o.key === active.key) : undefined;
   const upsert = useMutation({
@@ -143,21 +166,27 @@ export function PictureTools() {
   const isHidden = hover ? (ov.data ?? []).some((o) => o.key === hover.key && o.action === "hide") : false;
   const isChanged = hover ? (ov.data ?? []).some((o) => o.key === hover.key) : false;
   return createPortal(<>
+    {!mode && tabs.filter((t) => t.pic.el !== hover?.el).map((t) => (
+      <button key={`${t.pic.key}-${t.top}-${t.left}`} type="button" data-picture-tools data-testid="edit-picture-tab" className="no-print fixed z-[55] rounded bg-slate-900/85 px-1.5 py-0.5 text-xs font-semibold text-white shadow" style={{ top: t.top, left: t.left }}
+        onClick={(e) => { e.preventDefault(); e.stopPropagation(); setHover(t.pic); setRect(t.pic.el.getBoundingClientRect()); }}>✎ Edit picture</button>
+    ))}
     {hover && rect && !mode && (
       <div data-picture-tools className="no-print fixed z-[60] flex flex-wrap gap-1 rounded-md bg-slate-900/80 p-1" style={{ top: Math.max(4, rect.top + 4), left: Math.max(4, rect.left + 4), maxWidth: Math.max(180, rect.width - 8) }}
         onMouseLeave={(e) => { if (!hover.el.contains(e.relatedTarget as Node)) setHover(null); }}>
         <button type="button" className={btn} onClick={() => open("edit")}>✎ Edit</button>
-        <button type="button" className={btn} onClick={() => open("upload")}>⬆ Upload / paste</button>
+        <button type="button" className={btn} onClick={() => open("upload")}>⬆ Replace</button>
         <button type="button" className={btn} onClick={() => open("draw")}>✏️ Draw / label / erase</button>
         <button type="button" className={btn} onClick={() => open("build")}>✨ Build by Lovable</button>
         {owner && !isHidden && <button type="button" className={`${btn} text-primary`} onClick={() => { if (confirm("Hide this picture from readers? Its file, caption and replacement are preserved.")) upsert.mutate({ key: hover.key, action: "hide" }); }}>Hide</button>}
         {owner && isHidden && <button type="button" className={btn} onClick={() => show.mutate(hover.key)}>Show</button>}
+        {owner && !isHidden && <button type="button" className={`${btn} text-red-700`} onClick={() => { if (confirm("Delete this picture from the page? Readers will no longer see it. You can bring it back later with Show.")) upsert.mutate({ key: hover.key, action: "hide" }); }}>🗑 Delete</button>}
         {isChanged && !isHidden && <button type="button" className={btn} onClick={() => { if (confirm("Go back to the original picture?")) restore.mutate(hover.key); }}>↺ Original</button>}
+        <button type="button" className={btn} aria-label="Close picture tools" onClick={() => setHover(null)}>×</button>
       </div>
     )}
     {active && mode && (
-      <div data-picture-tools role="dialog" aria-label="Picture tools" className="no-print fixed inset-0 z-[70] flex items-start justify-center overflow-auto bg-black/60 p-4" onClick={() => setMode(null)}>
-        <div className="w-full max-w-4xl rounded-lg bg-background p-4 shadow-xl" onClick={(e) => e.stopPropagation()}>
+      <div data-picture-tools role="dialog" aria-label="Picture tools" className="no-print fixed inset-0 z-[70] flex items-start justify-center overflow-auto bg-black/60 p-1 sm:p-4" onClick={() => setMode(null)}>
+        <div className="w-full max-w-4xl rounded-lg bg-background p-2 shadow-xl sm:p-4" onClick={(e) => e.stopPropagation()}>
           <div className="mb-3 flex items-center justify-between gap-2">
             <h2 className="font-display text-lg font-bold">{mode === "edit" ? "Edit picture" : mode === "upload" ? "Upload or paste a new picture" : mode === "draw" ? "Edit, label or draw on the picture" : "Build by Lovable"}</h2>
             <button type="button" aria-label="Close" className="text-2xl" onClick={() => setMode(null)}>×</button>

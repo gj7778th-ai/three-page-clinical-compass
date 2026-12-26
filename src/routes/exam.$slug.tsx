@@ -110,7 +110,7 @@ function ExamSheet() {
           <section className="sec purple md:col-span-2 p-2"><Link to="/poster/$system" params={{ system: m.poster! }} className="underline">Open the {poster.title} history & examination poster →</Link></section>
         </div>
       )}
-      <ClinicalPlates key={slug} groups={signGroupsForExam(slug)} />
+      <ClinicalPlates key={slug} groups={signGroupsForExam(slug)} sheetPage={`/exam/${slug}`} />
       <SheetNav items={NAV_E} slug={slug} route="/exam/$slug" back="/exam" backLabel="All examination sheets" />
     </main>
   );

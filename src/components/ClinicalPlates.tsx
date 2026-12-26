@@ -7,7 +7,8 @@ import { useIsOwner, useIsOwnerOnly, useOverride, useSaveOverride } from "@/lib/
 import { usePictureSlot, SlotButtons, Space } from "@/components/PictureSpaces";
 import { groupsForGuide, platesForGroups, plateAccent, plateTag, CLINICAL_PLATE_GROUPS, type ClinicalPlate } from "@/lib/clinicalPlateGroups";
 
-export function ClinicalPlates({ guide, groups }: { guide?: string; groups?: string[] }) {
+/** sheetPage: on a single examination sheet the shared collections take no new pictures; the owner can move an added one to that sheet alone. */
+export function ClinicalPlates({ guide, groups, sheetPage }: { guide?: string; groups?: string[]; sheetPage?: string }) {
   const selection = groups ?? groupsForGuide(guide ?? "");
   const q = useQuery({ queryKey: ["uploaded-clinical-plates"], enabled: selection.length > 0, queryFn: async (): Promise<ClinicalPlate[]> => {
     const r = await fetch("/data/uploaded-clinical-plates.json"); if (!r.ok) throw new Error("Plates unavailable"); return r.json();
@@ -30,7 +31,7 @@ export function ClinicalPlates({ guide, groups }: { guide?: string; groups?: str
     {q.isError && <p role="alert">The plates could not load. Please reload the page.</p>}
     <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{plates.slice(0, limit).map((p) => <PlateCard key={p.sha256} plate={p} />)}</div>
     {/* Owner-added plates for these collections: shown to every reader, added to without limit. */}
-    {selection.map((g) => <div key={g} data-testid="added-plates"><Space page="/clinical-plates" k={`added:${g}`} owner={owner} addLabel={`+ Add pictures to ${CLINICAL_PLATE_GROUPS.find((x) => x.key === g)?.title ?? "this collection"}`} find={find} /></div>)}
+    {selection.map((g) => <div key={g} data-testid="added-plates"><Space page="/clinical-plates" k={`added:${g}`} owner={owner} noAdd={!!sheetPage} {...(sheetPage ? { moveTo: { page: sheetPage, k: "added:exam" } } : {})} addLabel={`+ Add pictures to ${CLINICAL_PLATE_GROUPS.find((x) => x.key === g)?.title ?? "this collection"}${guide ? " (shown on every page using this collection)" : ""}`} find={find} /></div>)}
     {limit < plates.length && <button type="button" onClick={() => setLimit((n) => n + 24)} className="mt-5 w-full rounded-md border-2 border-atlas-banner px-4 py-3 font-semibold text-atlas-banner hover:bg-atlas-banner hover:text-atlas-banner-foreground">Show {Math.min(24, plates.length - limit)} more of {plates.length - limit}</button>}
     {guide && <Link to="/clinical-plates" className="mt-4 block text-sm font-semibold text-primary underline">Browse plates by clinical chapter</Link>}
     </div></section>;
@@ -61,6 +62,7 @@ function PlateCard({ plate }: { plate: ClinicalPlate }) {
     {editor && <div data-no-picture-tools className="space-y-2 px-3 pb-3 text-sm">
       <div className="flex flex-wrap gap-2"><button type="button" onClick={() => { setTitle(caption); setEditing(!editing); }} className="rounded border px-2 py-1">Edit caption</button>
         {owner && <button type="button" disabled={save.isPending} onClick={() => save.mutate({ deleted: !ov?.deleted })} className="rounded border px-2 py-1 text-destructive">{ov?.deleted ? "Show" : "Hide"}</button>}
+        {owner && !ov?.deleted && <button type="button" disabled={save.isPending} onClick={() => { if (confirm("Delete this picture from every page that shows it? You can bring it back later with Show.")) save.mutate({ deleted: true }); }} className="rounded border px-2 py-1 text-destructive">🗑 Delete</button>}
       </div>
       {editing && <><label className="block">Picture caption<input value={title} onChange={(e) => setTitle(e.target.value)} className="mt-1 w-full rounded border bg-background p-2" /></label><button type="button" disabled={!title.trim() || save.isPending} onClick={() => save.mutate({ body: title.trim() }, { onSuccess: () => setEditing(false) })} className="rounded bg-primary px-3 py-1 text-primary-foreground">Save</button></>}
       {owner && <><SlotButtons slot={slot} hasPicture noCaption />{ov?.deleted && replaced && <button type="button" onClick={() => save.mutate({ deleted: false })} className="rounded border px-2 py-1">Show replacement to readers</button>}</>}

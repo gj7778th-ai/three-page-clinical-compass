@@ -28,3 +28,14 @@ export function visibleSpacePictures<T extends { action: 'hide' | 'replace'; url
 export function canSwapPictures(a: { action: 'hide' | 'replace' }, b: { action: 'hide' | 'replace' }): boolean {
   return a.action === b.action;
 }
+/** Key for a picture moved out of a shared collection onto one sheet: the sheet's own key with a numeric suffix, so it lists after the pictures already there. */
+export function movedPictureKey(k: string, stamp: number): string { return `${k}#${Math.max(1, Math.floor(stamp))}`; }
+/** Space key base for a presentation-sheet step. History, examination, investigations and office tests keep the names saved before every step got a space. */
+export function spaceBase(title: string, step?: string): string {
+  if (step === "5") return "office-tests";
+  if (/investigation/i.test(title)) return "investigations";
+  if (/examination/i.test(title)) return "examination";
+  if (/history/i.test(title)) return "history";
+  const slug = (step ? `step-${step}` : title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+  return slug || "section";
+}

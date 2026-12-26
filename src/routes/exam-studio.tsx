@@ -201,7 +201,7 @@ function CardBody({ it, fmt }: { it: Item; fmt: Format }) {
     return (
       <article className="sec blue p-4 sm:p-5">{head}<p className="mt-3 whitespace-pre-line text-[1.05rem] leading-[1.6]">{stem}</p><Facts f={it["facts"]} />{fmt === "kfp" && <p className="mt-2 text-sm font-semibold">{text(it["task"])}</p>}
         {Boolean(it['illustration']) && (() => { const image = it['illustration'] as { src: string; caption: string }; return <figure className="mt-3 max-w-xl"><img src={image.src} alt={done ? image.caption : NEUTRAL_PICTURE} className="h-auto w-full" /><figcaption className="text-sm text-muted-foreground">{done ? image.caption : NEUTRAL_PICTURE}</figcaption></figure>; })()}
-        {(() => { const need = missingPictureId(it); return need ? <ExamPictureSpace itemId={String(it['id'] ?? it['sid'] ?? need)} pictureId={need} done={done} /> : null; })()}
+        {(() => { const need = missingPictureId(it); return <ExamPictureSpace itemId={String(it['id'] ?? it['sid'] ?? need ?? "")} pictureId={need ?? ""} done={done} />; })()}
         {(() => {
           const btn = (i: number, letter: string) => <OptionButton i={i} letter={letter} label={opts[i] ?? ""} picked={picked} keyed={keyed} checked={done} onPick={toggle} />;
           const qs = it["questions"] as { info?: string; prompt: string; options?: number[] }[] | undefined;

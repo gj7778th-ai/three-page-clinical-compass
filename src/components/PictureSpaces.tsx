@@ -7,7 +7,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
 import { getPictureOverrides } from "@/lib/guidePictures.functions";
 import { useIsOwnerOnly } from "@/lib/owner";
-import { uploadProblem, visibleSpacePictures, canSwapPictures } from "@/lib/pictureKeys";
+import { uploadProblem, visibleSpacePictures, canSwapPictures, movedPictureKey, spaceBase } from "@/lib/pictureKeys";
 import { DrawCanvas } from "@/components/DrawCanvas";
 
 type Ov = { key: string; action: "hide" | "replace"; caption: string | null; url: string | null };
@@ -82,22 +82,24 @@ export function HeadingPictureSpaces() {
     const scan = () => {
       const skip = "nav,header,[data-no-picture-tools],[data-picture-space],dialog,[role=dialog]";
       // Presentation sheet sections (Step boxes) get a space at the end of their body; articles and history/examination chapters one per h2 section.
-      const secs = Array.from(document.querySelectorAll<HTMLElement>("section.sec")).filter((x) => !x.closest(skip) && !x.closest('[data-sheet-hydrated="false"]') && x.querySelector(":scope > .sec-b"));
+      const secs = Array.from(document.querySelectorAll<HTMLElement>("section.sec")).filter((x) => !x.closest(skip) && !x.closest('[data-sheet-hydrated="false"]') && (/^\/p\//.test(path) ? !!x.querySelector(":scope > .sec-b") : !x.parentElement?.closest("section.sec")));
       const hs = Array.from(document.querySelectorAll<HTMLElement>("main h2, article h2, .guide-html h2, .prose h2, section h2")).filter((h) => !h.closest(skip) && !h.closest("section.sec") && (h.textContent ?? "").trim());
       const title = (x: HTMLElement) => (x.matches("section.sec") ? x.querySelector(":scope > .sec-h")?.textContent : x.textContent) ?? "";
-      // Presentation sheets (owner 14 Dec 2026): spaces only in Physical Examination and Investigations, plus one owner plate at the end.
+      // Presentation sheets (owner 26 Dec 2026): a small space in every step, plus one owner plate at the end; saved keys for history, examination and investigations are unchanged.
       const sheet = /^\/p\//.test(path);
-      const all = sheet ? secs.filter((x) => /history|examination|investigation/i.test(title(x)) || x.dataset["step"] === "5") : [...secs, ...hs];
+      const all = sheet ? secs : [...secs, ...hs];
       const s = all.map(title).join("|"); if (s === sig) return; sig = s;
       nodes.forEach(({ node }) => node.remove());
       const seen = new Map<string, number>();
       nodes = all.map((h) => {
-        const base = sheet ? (h.dataset["step"] === "5" ? "office-tests" : /investigation/i.test(title(h)) ? "investigations" : /examination/i.test(title(h)) ? "examination" : "history") : slugify(title(h).replace(/[▾▸]/g, "")); const n = (seen.get(base) ?? 0) + 1; seen.set(base, n);
+        const base = sheet ? spaceBase(title(h), h.dataset["step"]) : slugify(title(h).replace(/[▾▸]/g, "")); const n = (seen.get(base) ?? 0) + 1; seen.set(base, n);
         const node = document.createElement("div"); node.dataset["pictureSpace"] = "1";
-        if (h.matches("section.sec")) h.querySelector(":scope > .sec-b")?.append(node);
+        if (h.matches("section.sec")) (h.querySelector(":scope > .sec-b") ?? h).append(node);
         else { let next = h.nextElementSibling; while (next && next.tagName !== "H2" && !next.querySelector?.("h2")) next = next.nextElementSibling; if (next) next.before(node); else h.parentElement?.append(node); }
         return { key: `space:${base}${n > 1 ? `-${n}` : ""}`, node };
       });
+      // Pages without section headings also get a space at the top of the content.
+      if (!sheet && !all.length) { const host = document.querySelector("main"); const h1 = host?.querySelector("h1"); if (host) { const node = document.createElement("div"); node.dataset["pictureSpace"] = "1"; if (h1 && !h1.closest(skip)) h1.after(node); else host.prepend(node); nodes.push({ key: "space:top", node }); } }
       if (!sheet) { const host = document.querySelector("main"); if (host) { const node = document.createElement("div"); node.dataset["pictureSpace"] = "1"; host.append(node); nodes.push({ key: "space:bulk", node }); } }
       if (sheet && owner) { const host = document.querySelector("main"); if (host) { const node = document.createElement("div"); node.dataset["pictureSpace"] = "1"; host.append(node); nodes.push({ key: "space:owner-plate", node }); } }
       setTargets(nodes);
@@ -120,7 +122,7 @@ function useSpaceKeys(page: string, k: string) {
 }
 
 /** One picture space: readers see its saved pictures; the owner also gets a small button that opens the picture editor. */
-export function Space({ page, k, owner, addLabel, find }: { page: string; k: string; owner: boolean; addLabel?: string; find?: string }) {
+export function Space({ page, k, owner, addLabel, find, noAdd, moveTo }: { page: string; k: string; owner: boolean; addLabel?: string; find?: string; noAdd?: boolean; moveTo?: { page: string; k: string } }) {
   const { rows, nextKey } = useSpaceKeys(page, k);
   const shown = visibleSpacePictures(rows, owner);
   const q = (find ?? "").trim().toLowerCase();
@@ -134,7 +136,7 @@ export function Space({ page, k, owner, addLabel, find }: { page: string; k: str
     if (error) { setErr("That request did not save. Please try again."); return; }
     setSent(true); setAsk("");
   };
-  if (!pics.length && !owner) return null;
+  if (!pics.length && (!owner || noAdd)) return null;
   const addMany = async (files: File[]) => {
     setBusy(true); setErr("");
     try {
@@ -154,9 +156,9 @@ export function Space({ page, k, owner, addLabel, find }: { page: string; k: str
     <input type="file" multiple accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={(e) => { const f = Array.from(e.target.files ?? []); if (f.length) void addMany(f); e.target.value = ""; }} /></label>;
   return <figure data-no-picture-tools data-testid="picture-space" className={pics.length ? "my-3 rounded-md" : "no-print my-1"}>
     {pics.length > 0 && <div className={`grid gap-3 ${pics.length > 1 ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" : "grid-cols-1"}`}>
-      {pics.map((r, i) => <SpacePicture key={r.key} page={page} row={r} owner={owner} onOpen={() => setBig(r)} prev={pics[i - 1]} next={pics[i + 1]} />)}
+      {pics.map((r, i) => <SpacePicture key={r.key} page={page} row={r} owner={owner} onOpen={() => setBig(r)} prev={pics[i - 1]} next={pics[i + 1]} {...(moveTo ? { moveTo } : {})} />)}
     </div>}
-    {owner && <div className="no-print mt-1 flex flex-wrap items-center gap-2">
+    {owner && !noAdd && <div className="no-print mt-1 flex flex-wrap items-center gap-2">
       <button type="button" className={btn} onClick={() => { setEditor(true); setSent(false); }}>{addLabel ?? (pics.length ? "+ Add another picture" : "+ Add picture")}</button>
       {input(busy ? "Uploading…" : "⬆ Upload several")}
     </div>}
@@ -184,7 +186,7 @@ export function Space({ page, k, owner, addLabel, find }: { page: string; k: str
   </figure>;
 }
 
-function SpacePicture({ page, row, owner, onOpen, prev, next }: { page: string; row: Ov; owner: boolean; onOpen: () => void; prev?: Ov | undefined; next?: Ov | undefined }) {
+function SpacePicture({ page, row, owner, onOpen, prev, next, moveTo }: { page: string; row: Ov; owner: boolean; onOpen: () => void; prev?: Ov | undefined; next?: Ov | undefined; moveTo?: { page: string; k: string } }) {
   const slot = usePictureSlot(page, row.key);
   const qc = useQueryClient();
   const [drawing, setDrawing] = useState(false);
@@ -197,6 +199,15 @@ function SpacePicture({ page, row, owner, onOpen, prev, next }: { page: string; 
     await supabase.from("picture_overrides").update({ object_path: a.object_path, caption: a.caption }).eq("page_path", page).eq("picture_key", other.key);
     qc.invalidateQueries({ queryKey: ["picture-overrides", page] });
   };
+  // Take a shared-collection picture out of the collection and keep it on one sheet only (same file and caption, re-keyed).
+  const [moveErr, setMoveErr] = useState("");
+  const move = async () => {
+    if (!moveTo || !confirm("Keep this picture on this sheet only? It will no longer show on the other sheets that share this collection.")) return;
+    const { data: u } = await supabase.auth.getUser();
+    const { error } = await supabase.from("picture_overrides").update({ page_path: moveTo.page, picture_key: movedPictureKey(moveTo.k, Date.now()), updated_by: u.user?.id ?? "", updated_at: new Date().toISOString() }).eq("page_path", page).eq("picture_key", row.key);
+    if (error) { setMoveErr("That did not move. Please try again."); return; }
+    qc.invalidateQueries({ queryKey: ["picture-overrides", page] }); qc.invalidateQueries({ queryKey: ["picture-overrides", moveTo.page] });
+  };
   return <div className={`min-w-0 ${row.action === 'hide' ? 'opacity-50' : ''}`}>
     {owner && row.action === 'hide' && <p className="text-xs font-semibold">Hidden from readers</p>}
     <PictureBanner title={row.caption ?? "Teaching picture"} /><button type="button" className="block w-full" onClick={onOpen} aria-label="Enlarge picture"><img src={row.url ?? ""} alt={row.caption ?? "Teaching picture"} loading="lazy" className={`h-auto w-full rounded object-contain ${/^\/p\//.test(page) ? "max-h-48" : "max-h-[600px]"}`} /></button>
@@ -208,6 +219,8 @@ function SpacePicture({ page, row, owner, onOpen, prev, next }: { page: string; 
       </div>}
       <SlotButtons slot={slot} hasPicture />
       <button type="button" className={`${btn} no-print mt-2`} onClick={() => setDrawing(true)}>✏️ Edit, label or draw</button>
+      {moveTo && <button type="button" className={`${btn} no-print ml-2 mt-2`} onClick={() => void move()}>↧ Move to this sheet only</button>}
+      {moveErr && <p role="alert" className="text-sm text-destructive">{moveErr}</p>}
       {drawing && createPortal(<div data-picture-tools role="dialog" aria-label="Edit picture" className="no-print fixed inset-0 z-[70] flex items-start justify-center overflow-auto bg-black/60 p-4" onClick={() => setDrawing(false)}>
         <div className="w-full max-w-4xl rounded-lg bg-background p-4 text-left shadow-xl" onClick={(e) => e.stopPropagation()}>
           <div className="mb-3 flex items-center justify-between gap-2"><h2 className="font-display text-lg font-bold">Edit picture</h2><button type="button" aria-label="Close" className="text-2xl" onClick={() => setDrawing(false)}>×</button></div>

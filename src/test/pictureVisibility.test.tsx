@@ -85,3 +85,28 @@ describe('reversible picture visibility', () => {
     expect(screen.getByRole('button', { name: 'Show' })).toBeVisible();
   });
 });
+import { movedPictureKey, spaceBase } from '@/lib/pictureKeys';
+import { Space } from '@/components/PictureSpaces';
+describe('one upload stays on one examination sheet', () => {
+  it('offers no shared-collection add button on a single sheet but lets the owner move a picture there', () => {
+    const client = new QueryClient();
+    client.setQueryData(['picture-overrides', '/clinical-plates'], [{ key: 'added:08_Clinical_Examination_and_Signs', action: 'replace', caption: 'Hip picture', url: '/hip.png' }]);
+    render(<QueryClientProvider client={client}><Space page="/clinical-plates" k="added:08_Clinical_Examination_and_Signs" owner noAdd moveTo={{ page: '/exam/hip', k: 'added:exam' }} addLabel="+ Add pictures to Clinical examination and signs" /></QueryClientProvider>);
+    expect(screen.queryByRole('button', { name: '+ Add pictures to Clinical examination and signs' })).toBeNull();
+    expect(screen.getByRole('button', { name: '↧ Move to this sheet only' })).toBeVisible();
+  });
+  it('keeps the add button on the shared collection page', () => {
+    const client = new QueryClient();
+    client.setQueryData(['picture-overrides', '/clinical-plates'], []);
+    render(<QueryClientProvider client={client}><Space page="/clinical-plates" k="added:x" owner addLabel="+ Add pictures to X" /></QueryClientProvider>);
+    expect(screen.getByRole('button', { name: '+ Add pictures to X' })).toBeVisible();
+  });
+  it('re-keys a moved picture under the sheet key and keeps saved step names', () => {
+    expect(movedPictureKey('added:exam', 1798290000000)).toBe('added:exam#1798290000000');
+    expect(spaceBase('Step 3 · Physical Examination', '3')).toBe('examination');
+    expect(spaceBase('Step 2A · History', '2A')).toBe('history');
+    expect(spaceBase('Bedside tests', '5')).toBe('office-tests');
+    expect(spaceBase('Step 8 · Investigations', '8')).toBe('investigations');
+    expect(spaceBase('Management', '12')).toBe('step-12');
+  });
+});

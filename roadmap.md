@@ -1,5 +1,16 @@
 # Open tasks (newest first)
 
+## 26 Dec 2026 — approved plan 13:07 UTC (picture tools everywhere, then queued fixes)
+- [x] Part 1: one upload = one examination sheet; Edit picture tab on phone; "+ Add picture" on every reading page and MCQ/KFP question; checked on phone and desktop as owner and signed out (station formats in Exam Studio not yet covered).
+- [x] Owner 13:11 UTC: Delete and Replace beside Edit and Hide on every picture and picture space.
+- [ ] Owner 13:12 UTC: add every uploaded signs picture, in full, to the Clinical Signs chapter.
+- [ ] Step 1 arrows (red level with RED box, green down under GREEN box).
+- [ ] Step 1A/1B pathway wording; three opening questions in Step 1A; adaptive question as question 4 in Step 2A.
+- [ ] Domains box collapsed by default, arrow-only toggle.
+- [ ] Remaining "ISCE" / "AMC OSCE" wording and hidden tag.
+- [ ] Saved uploads: Clinical Signs chapter with pictures, Genetics, EBM, diet links, DSP documents, foetal monitoring clean-up.
+- [ ] Treatment entries for every differential and not-to-be-missed condition on 1,876 Type A sheets (masquerades skipped), append-only, by chapter.
+
 ## 26 Dec 2026 — educational uploads and foreword
 - [ ] Preserve every uploaded text passage and repetition; remove only owner prompts.
 - [ ] Blue-dot close-up and uploaded pictures: owner confirmed copyright-free at 02:04 UTC; retain clinical findings and source context.
