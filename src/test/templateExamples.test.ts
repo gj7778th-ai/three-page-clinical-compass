@@ -14,7 +14,7 @@ describe("downloadable templates carry a worked example", () => {
   });
   it("keeps every blank template unchanged above its example and leaves no gap unfilled in the example", () => {
     for (const d of list.filter((x) => !x.file.endsWith(".docx"))) {
-      const [blank, example, ...rest] = readFileSync(dir + d.file, "utf8").split(MARK);
+      const [blank = "", example = "", ...rest] = readFileSync(dir + d.file, "utf8").split(MARK);
       expect(rest, d.file).toHaveLength(0);
       expect(createHash("sha256").update(blank).digest("hex"), d.file).toBe(blanks[d.file]);
       expect(example, d.file).toContain("Fictional example for teaching");
