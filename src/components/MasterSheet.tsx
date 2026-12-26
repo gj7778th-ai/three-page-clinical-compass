@@ -260,6 +260,18 @@ export function MasterSheet({ p }: { p: Presentation }) {
   const sheet = p as Sheet;
   const r = redesignFor(sheet);
   const root = useRef<HTMLDivElement>(null);
+  // The red arrow stays level with the RED box in Step 1A, whatever sits above it or however it folds.
+  const triage = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = triage.current; if (!el || typeof ResizeObserver === "undefined") return;
+    const place = () => {
+      const red = el.querySelector<HTMLElement>('.cp-1a [data-urgency="emergency"]'); if (!red) return;
+      const top = red.getBoundingClientRect().top - el.getBoundingClientRect().top + red.offsetHeight / 2 - (el.querySelector<HTMLElement>(".cp-arrow-red")?.offsetHeight ?? 30) / 2;
+      el.style.setProperty("--red-arrow-top", `${Math.max(0, Math.round(top))}px`);
+    };
+    const ro = new ResizeObserver(place); ro.observe(el); const a = el.querySelector(".cp-1a"); if (a) ro.observe(a); place();
+    return () => ro.disconnect();
+  }, []);
   const hydrated = useHydrated();
   const [active, setActive] = useState("overview");
   const [present, setPresent] = useState<Set<string> | null>(null);
@@ -308,7 +320,7 @@ export function MasterSheet({ p }: { p: Presentation }) {
     <nav className="cp-navigation no-print" aria-label="Sheet sections">{NAV.filter(([, key]) => !present || present.has(key)).map(([name, key]) => <button key={key} onClick={() => jump(key)} aria-current={active === key ? "location" : undefined}>{name}</button>)}</nav>
     <FitSheet>
       <Sec title="Key objectives" color="blue" className="cp-objectives-card"><ul className="cp-list cp-two">{(p.objectives ?? []).map((o, i) => <li key={`${i}-${o}`}>{o}</li>)}</ul></Sec>
-      <div className="cp-triage" data-action-card={r.actionCard ? "" : undefined}>
+      <div ref={triage} className="cp-triage" data-action-card={r.actionCard ? "" : undefined}>
         <Sec n="1A" title="Initial assessment – well or unwell?" color="green" className="cp-1a">
           {r.actionCard ? <div aria-label={r.derived ? "Clinical action card" : "Asthma clinical action card"}>
             <h4 className="cp-sub" data-nohl="">{r.derived ? sheet.shortTitle || complaintOf(raw) : "Asthma"} — red / green actions</h4>
@@ -318,8 +330,8 @@ export function MasterSheet({ p }: { p: Presentation }) {
             ] as const).filter(([, , items]) => items.length).map(([tone, title, items]) => <li data-urgency={tone} key={tone}><ActionDisclosure tone={tone} title={title} items={items} /></li>)}</ul>
             <p className="cp-prompt">Use the most urgent applicable action. Do not use the green pathway when red flags are present. {r.derived ? "These actions use this sheet's own safety-net wording." : "These actions retain the existing asthma safety-net wording."}</p>
           </div> : <ul className="cp-urgency">
-            <li data-urgency="well"><ActionDisclosure tone="well" title="GREEN — Well / stable" items={["Well / stable – go to Step 2A; reassess if anything changes."]} /></li>
             <li data-urgency="emergency"><ActionDisclosure tone="emergency" title="RED — Unwell / emergency" items={["Unwell – Step 1B now; do not delay transfer for tests.", r.derived ? "Emergency – call 000 and start ABCDE." : "Emergency – call 000, ABCDE, defibrillator ready."]} /></li>
+            <li data-urgency="well"><ActionDisclosure tone="well" title="GREEN — Well / stable" items={["Well / stable – go to Step 2A; reassess if anything changes."]} /></li>
           </ul>}
         </Sec>
         <button type="button" className="cp-arrow-red" data-testid="arrow-1b" onClick={() => jump("1B")} aria-label="Unwell or emergency: go to Step 1B now"><svg viewBox="0 0 46 30" aria-hidden="true"><path d="M0 10h28V0l18 15-18 15V20H0z" /></svg></button>

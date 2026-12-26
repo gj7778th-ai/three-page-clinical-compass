@@ -686,10 +686,6 @@ body.privileged, body.privileged .sheet, body.privileged .exam-module, body.priv
  .cp-two, .cp-histories, .cp-two-col, .cp-card-grid, .cp-pathway { columns: 1; grid-template-columns: minmax(0, 1fr); }
  .cp-ask[data-has-clarification] { grid-template-columns: minmax(0, 1fr); }
  .cp-clarify { margin-left: 29px; }
- .cp-triage { grid-template-columns: 44px minmax(0, 1fr); grid-template-rows: auto auto; gap: 0 6px; }
- .cp-1a { grid-column: 1 / -1; }
- .cp-arrow { grid-column: 1; grid-row: 2; margin-top: 4px; }
- .cp-1b { grid-column: 2; grid-row: 2; margin-top: 10px !important; }
  .cp-1b::before { display: none; }
  .cp-arrow-label { display: none; }
  .chest-pain-reference .cp-table { display: block; }
@@ -724,8 +720,8 @@ body.privileged, body.privileged .sheet, body.privileged .exam-module, body.priv
 .chest-pain-reference .s11-emph td:first-child { font-size: 15px; font-weight: 800; line-height: 1.25; }
 .cp-triage { column-gap: 52px; }
 .cp-arrow-red { grid-column: 1; grid-row: 1; justify-self: end; align-self: end; width: 46px; height: 30px; margin: 0 -49px 22px 0; padding: 0; z-index: 1; cursor: pointer; color: var(--sec-red); }
-/* The red arrow always sits beside the Step 1B heading: both are anchored to the top of the row, so Step 1A text length cannot move it. */
-@media (min-width: 801px) { .master-sheet .cp-triage .cp-arrow-red { align-self: start; margin-top: 27px; margin-bottom: 0; } }
+/* The red arrow sits level with the RED box of Step 1A (offset measured in MasterSheet); the green arrow drops from the GREEN box, which is always last in Step 1A. */
+@media (min-width: 801px) { .master-sheet .cp-triage .cp-arrow-red { align-self: start; margin-top: var(--red-arrow-top, 27px); margin-bottom: 0; } }
 .cp-arrow-red > svg { width: 100%; height: 100%; fill: currentColor; }
 .cp-arrow-red:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .cp-domains .sec-b { font-size: 11.5px; line-height: 1.2; padding: 4px 10px; }
@@ -738,9 +734,13 @@ body.privileged, body.privileged .sheet, body.privileged .exam-module, body.priv
 .cp-domains .pill { font-size: 11px; padding: 0 6px; line-height: 1.5; }
 @media (min-width: 801px) { .chest-pain-reference .s11-emph th:first-child, .chest-pain-reference .s11-emph td:first-child { width: 22%; min-width: 190px; } .chest-pain-reference .cp-condition { width: 20%; } }
 @media (max-width: 800px) {
- .cp-triage { column-gap: 6px; }
- .cp-arrow-red { grid-column: 2; grid-row: 2; justify-self: center; align-self: start; margin: 10px 0 0; transform: rotate(90deg); }
- .cp-1b { margin-top: 52px !important; }
+ /* Phone and tablet keep Step 1A beside Step 1B so the red arrow points right at Step 1B (owner 26 Dec 2026). */
+ .cp-triage { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 30px; }
+ .master-sheet .cp-triage .cp-arrow-red { width: 28px; height: 22px; margin: var(--red-arrow-top, 27px) -29px 0 0; align-self: start; }
+ .cp-triage .cp-1a .sec-h, .cp-triage .cp-1b .sec-h { font-size: 13px; }
+ .cp-arrow { min-height: 60px; }
+ .cp-triage .cp-1a .sheet-heading-toggle { flex-wrap: wrap; gap: 4px 6px; }
+ .cp-triage .cp-1a .sec-h { height: auto; }
  .cp-domains .cp-card-grid { columns: 1; }
 }
 .chest-pain-reference .sec[data-step="8"] :is(.hl-abn, .hl-num) { color: var(--sec-red); font-weight: 700; }

@@ -208,5 +208,13 @@ export const CHAT_GUIDES: ChatGuide[] = [
   {slug: "microbiology-parasitology-virology", title: "Illustrated Microbiology, Parasitology and Virology – diagnostic tests", group: "Infections & Immunology", owner: true},
   {slug: "drug-classification-prescribing", title: "Drug Classification and Prescribing Atlas – adult and paediatric doses", group: "Prescribing", owner: true},
   { slug: "medicolegal-ethics-international", title: "Medical Ethics & Law – Consent, Confidentiality, Safeguarding, Mandatory Reporting and Controlled Drugs", group: "Insurance & Medicolegal" },
+  // Clinical Signs chapter (owner uploads 26 Dec 2026): appended last so earlier G numbers stay unchanged.
+  { slug: "clinical-signs-compendium", title: "Clinical Signs — comprehensive chapter, uploaded catalogues and pictures", group: "Atlas", owner: true },
+  { slug: "clinical-signs-illustrated-atlas-pictures", title: "Illustrated Medical Signs Atlas – with pictures", group: "Atlas", owner: true },
+  { slug: "clinical-signs-volumes-pictures-1", title: "Grand Illustrated Atlas of Clinical Signs – volumes with pictures (1)", group: "Atlas", owner: true },
+  { slug: "clinical-signs-volumes-pictures-2", title: "Grand Illustrated Atlas of Clinical Signs – volumes with pictures (2)", group: "Atlas", owner: true },
+  { slug: "clinical-signs-master-catalogue", title: "Master Catalogue of Clinical, Radiological, Pathological and Specialty Signs", group: "Atlas", owner: true },
+  { slug: "clinical-signs-illustrated-upload", title: "Illustrated Medical Signs Atlas – source text", group: "Atlas", owner: true },
+  { slug: "clinical-signs-volume-8", title: "Grand Illustrated Atlas of Clinical Signs – Volume 8 – source text", group: "Atlas", owner: true },
 ];
 export const chatGuide = (slug: string) => CHAT_GUIDES.find((g) => g.slug === slug);

@@ -87,15 +87,18 @@ export function HeadingPictureSpaces() {
       const title = (x: HTMLElement) => (x.matches("section.sec") ? x.querySelector(":scope > .sec-h")?.textContent : x.textContent) ?? "";
       // Presentation sheets (owner 26 Dec 2026): a small space in every step, plus one owner plate at the end; saved keys for history, examination and investigations are unchanged.
       const sheet = /^\/p\//.test(path);
-      const all = sheet ? secs : [...secs, ...hs];
-      const s = all.map(title).join("|"); if (s === sig) return; sig = s;
+      // Chapters written with third-level headings only still get a space per section.
+      const h3s = hs.length ? [] : Array.from(document.querySelectorAll<HTMLElement>(".chat-guide h3, article h3, .guide-html h3, .prose h3")).filter((h) => !h.closest(skip) && !h.closest("section.sec") && (h.textContent ?? "").trim());
+      const all = sheet ? secs : [...secs, ...hs, ...h3s];
+      // Re-place the spaces when the headings change, and also when a page re-renders its text and drops the spaces already placed.
+      const s = `${all.length}:` + all.map(title).join("|"); if (s === sig && nodes.every(({ node }) => node.isConnected)) return; sig = s;
       nodes.forEach(({ node }) => node.remove());
       const seen = new Map<string, number>();
       nodes = all.map((h) => {
         const base = sheet ? spaceBase(title(h), h.dataset["step"]) : slugify(title(h).replace(/[▾▸]/g, "")); const n = (seen.get(base) ?? 0) + 1; seen.set(base, n);
         const node = document.createElement("div"); node.dataset["pictureSpace"] = "1";
         if (h.matches("section.sec")) (h.querySelector(":scope > .sec-b") ?? h).append(node);
-        else { let next = h.nextElementSibling; while (next && next.tagName !== "H2" && !next.querySelector?.("h2")) next = next.nextElementSibling; if (next) next.before(node); else h.parentElement?.append(node); }
+        else { let next = h.nextElementSibling; const tag = h.tagName.toLowerCase(); while (next && next.tagName !== h.tagName && next.tagName !== "H2" && !next.querySelector?.(tag)) next = next.nextElementSibling; if (next) next.before(node); else h.parentElement?.append(node); }
         return { key: `space:${base}${n > 1 ? `-${n}` : ""}`, node };
       });
       // Pages without section headings also get a space at the top of the content.

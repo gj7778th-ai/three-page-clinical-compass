@@ -18,14 +18,16 @@ export function ConsultDomains({ p, carePlanVerified = true }: { p: Presentation
   const t = tieredDomainRows(p.number);
   const [showAll, setShowAll] = useState(false);
   const [showEss, setShowEss] = useState(false);
+  // Collapsed until its arrow is pressed (owner 26 Dec 2026); always printed in full.
+  const [open, setOpen] = useState(false);
   const g = p.gpDomains;
   const gd = ([["Health checks", g?.healthChecks], ["Care plan", g?.carePlan], ["Immunisation", g?.immunisations], ["Screening", g?.screening], ["Population health & recall", g?.populationHealth], ["Depression screening", g?.depressionScreening]] as [string, string[] | undefined][])
     .filter(([, v]) => v?.length).map(([k, v]) => [k, v!.join("; ")] as [string, string]);
   const triggered = t.preferable.filter((r) => r.focused);
   return (
     <section className="sec teal cp-domains" data-sheet-section="Domains of General Practice" data-cp-anchor={v2 ? "domains" : undefined}>
-      <h3 className="sec-h">{v2 ? <><GraduationCap aria-hidden="true" className="mr-1 inline-block h-[1em] w-[1em] shrink-0" />Domains of General Practice</> : "GP Domains & Consultation Checklist"}</h3>
-      <div className="sec-b">
+      <h3 className="sec-h"><button type="button" data-step-toggle="" className="sheet-heading-toggle" onClick={() => setOpen((o) => !o)} aria-expanded={open}>{v2 ? <><GraduationCap aria-hidden="true" className="mr-1 inline-block h-[1em] w-[1em] shrink-0" />Domains of General Practice</> : "GP Domains & Consultation Checklist"}<span aria-hidden className="no-print ml-auto pl-2">{open ? "▾" : "▸"}</span></button></h3>
+      <div className={`sec-b ${open ? "" : "hidden print:block"}`}>
         {!nc && <div className="mb-[0.4mm] text-[0.85em] text-muted-foreground">{CASCADE.map((c, i) => `${i + 1}. ${c}`).join(" → ")}</div>}
         <div className="flex flex-wrap items-center gap-[0.8mm]">
           <b className="text-sec-teal">Essential (E1–E{t.essential.length}):</b>
