@@ -37,6 +37,15 @@ export function groupMaterials(text: string): MaterialGroup[] {
   return order.filter((h) => groups.has(h)).map((heading) => ({ heading, lines: groups.get(heading)! }));
 }
 
+/** One Case Materials table row: Type · Item · Detail. Splits "Label: text" only; wording is unchanged. */
+export type MaterialRow = { type: string; item: string; detail: string };
+export function materialRows(groups: { heading: string; lines: string[] }[]): MaterialRow[] {
+  return groups.flatMap((g) => g.lines.flatMap((raw) => raw.split(/\n+/)).map((l) => l.trim()).filter(Boolean).map((line, i) => {
+    const m = line.match(/^([A-Za-z][^:.]{1,38}):\s+(.+)$/s);
+    return m ? { type: g.heading, item: m[1]!.trim(), detail: m[2]!.trim() } : { type: g.heading, item: `${g.heading} ${i + 1}`, detail: line };
+  }));
+}
+
 export const hasEvidence = (groups: MaterialGroup[]) => groups.some((g) => EVIDENCE.has(g.heading) || g.heading.startsWith("Task "));
 
 /** CBD and PESCI: case facts first; a task's own material joins only once that task has been reached. */
@@ -114,7 +123,7 @@ export function sampHints(task: string, scenario: string, answerCount = 1): stri
   return [
     `Study hint: this task is about ${area.name}. Re-read the case for the facts that decide it.`,
     answerCount > 1 ? `Study hint: you may choose up to ${answerCount}. Rank the options and discard any that would delay care or not change what you do.` : "Study hint: one answer only. Discard options that belong to a later step or would delay care.",
-    obs ? "Study hint: check the observations in Materials. Do they change how urgent this is?" : "Study hint: check that your selection answers the task asked, not a later step.",
+    obs ? "Study hint: check the observations in Case Materials. Do they change how urgent this is?" : "Study hint: check that your selection answers the task asked, not a later step.",
   ];
 }
 
