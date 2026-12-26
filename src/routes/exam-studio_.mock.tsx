@@ -1,5 +1,6 @@
 import { OPTION_MARK, OPTION_MARK_LABEL, OPTION_TONE, optionState } from "@/lib/optionTone";
 import { StationCaseTabs, practicePrompts } from '@/components/studio/StationCaseTabs';
+import { groupMaterials } from '@/lib/caseMaterials';
 import { CascadingPrompts } from '@/components/studio/CascadingPrompts';
 import { StationExhibits, stationExhibitId } from '@/components/studio/StationExhibits';
 import { KfpQuestions } from "@/components/KfpQuestions";
@@ -107,7 +108,7 @@ function Mock() {
       <article className="sec blue p-4">
         <p className="text-xs text-muted-foreground">{section.label}{caseFmt ? ` · ${fmt.toUpperCase()}` : ""} · {it.level}</p>
         <h2 className="font-display text-lg font-bold">{fmt === "emq" ? text(it["theme"]) : `Question ${at + 1}`}</h2>
-        {caseFmt ? <StationCaseTabs scenario={text(it["scenario"] ?? it["brief"] ?? it["stem"] ?? it["instruction"])} candidateInstructions={["candidate_task", "candidate_tasks", "candidate_instructions", "tasks"].filter(k => it[k]).map(k => text(it[k])).join('\n')} /> : <p className="mt-2 whitespace-pre-line">{text(it["scenario"] ?? it["brief"] ?? it["stem"] ?? it["instruction"])}</p>}
+        {caseFmt ? <StationCaseTabs scenario={text(it["scenario"] ?? it["brief"] ?? it["stem"] ?? it["instruction"])} title={text(it["title"])} overview={[{ label: "Question", value: `${at + 1} of ${items.length}` }, { label: "Exam type", value: fmt.toUpperCase() }]} groups={groupMaterials(text(it["scenario"] ?? it["brief"] ?? it["stem"] ?? it["instruction"]))} candidateInstructions={["candidate_task", "candidate_tasks", "candidate_instructions", "tasks"].filter(k => it[k]).map(k => text(it[k])).join('\n')} /> : <p className="mt-2 whitespace-pre-line">{text(it["scenario"] ?? it["brief"] ?? it["stem"] ?? it["instruction"])}</p>}
         <Facts f={it["facts"]} />
         {fmt === "kfp" && <p className="mt-1 text-sm font-semibold">{text(it["task"])}</p>}
         {(fmt === "mcq" || fmt === "kfp") && (() => {
@@ -126,7 +127,7 @@ function Mock() {
               <option value="">Choose…</option>{opts.map((o, i) => <option key={i} value={i}>{String.fromCharCode(65 + i)}. {o}</option>)}</select></li>))}</ol>
         </>)}
         {caseFmt && (<>
-          <details className="mt-3"><summary className="cursor-pointer font-semibold">Visual exam material</summary><StationExhibits stationId={stationExhibitId(it)} /></details>
+          <details className="mt-3"><summary className="cursor-pointer font-semibold">Visual case materials</summary><StationExhibits stationId={stationExhibitId(it)} /></details>
           {["candidate_task", "candidate_tasks", "candidate_instructions", "tasks"].filter((k) => it[k]).map((k) => <p key={k} className="mt-1 text-sm"><b className="capitalize">{k.replace(/_/g, " ")}:</b> {asList(it[k]).join(" · ") || text(it[k])}</p>)}
           <details className="mt-3"><summary className="font-semibold">Three practice prompts</summary><CascadingPrompts key={it.sid} prompts={practicePrompts('')} /></details>
           <p className="mt-3 text-sm">Answer aloud or in writing, then rate yourself against the marking guide after you submit the paper.</p>
@@ -172,7 +173,9 @@ function Results({ paper, items, scoreOf, answers, seconds, savedAt, onAgain }: 
             {!isCase(it) && <details className="mt-1"><summary className="cursor-pointer underline">Explanation</summary><p className="whitespace-pre-line">{(text(it["explanation"]) + " " + text(it["answer_explanation_brief"])).trim() || "No explanation available for this item yet."}</p>{asList(it["option_by_option_v4"]).length > 0 && <ul className="mt-1 list-disc pl-5">{asList(it["option_by_option_v4"]).map((x, i) => <li key={i}>{x}</li>)}</ul>}</details>}
             {isCase(it) && (<>
               <StationExhibits stationId={stationExhibitId(it)} reviewed />
-              <StationCaseTabs scenario={text(it['scenario'] ?? it['brief'])} submitted
+              <StationCaseTabs scenario={text(it['scenario'] ?? it['brief'])} submitted groups={groupMaterials(text(it['scenario'] ?? it['brief']))}
+                markingPoints={["examiner_checklist", "examiner_rubric"].filter((k) => it[k]).flatMap((k) => text(it[k]).split('\n').map((l) => l.trim()).filter(Boolean))}
+                expected={text(it['model_answer'] ?? it['modelAnswer'] ?? it['model_answer_brief'])}
                 narrative={text(it['model_answer'] ?? it['modelAnswer'] ?? it['model_answer_brief'] ?? it['examiner_essentials'] ?? it['examinerEssentials'])}
                 patientScript={text(it['actor_prompts'] ?? it['patient_prompts'] ?? it['actorPrompts'] ?? it['patientPrompts'])} />
               <details className="mt-1"><summary className="cursor-pointer underline">Marking guide</summary>{["examiner_checklist", "examiner_essentials", "examiner_rubric", "model_answer", "model_answer_brief", "critical_errors", "critical_error"].filter((k) => it[k]).map((k) => <div key={k}><b className="capitalize">{k.replace(/_/g, " ")}:</b><p className="whitespace-pre-line">{text(it[k])}</p></div>)}</details>

@@ -13,7 +13,7 @@ const KINDS: [string, RegExp][] = [
   ["Letter / note", /\b(letter|referral|discharge|note|report from)\b/i],
   ["Examination findings", /\b(exam(ination)?|on examination|o\/e|findings?|palpat|auscult|inspect)\b/i],
 ];
-const SECRET = /role[- ]?player|actor|simulated patient|\bsp\b|examiner (note|instruction|only)|do not (volunteer|reveal)|if asked|patient (says|will|should)|marking|model answer/i;
+const SECRET = /role[- ]?player|(?<![a-z])actor(?![a-z])|simulated patient|\bsp\b|examiner (note|instruction|only)|do not (volunteer|reveal)|if asked|patient (says|will|should)|marking|model answer/i;
 export function stationMaterial(disclosure: string | undefined): Material[] {
   if (!disclosure?.trim()) return [];
   const parts = disclosure.split(/\n+|(?<=[.;])\s+(?=[A-Z][A-Za-z /&-]{2,30}:)/).map((p) => p.trim()).filter(Boolean);

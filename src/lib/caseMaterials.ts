@@ -3,7 +3,7 @@ import { pointCovered } from "./cbd";
 /** Candidate-visible case facts sorted under plain headings; every line is the case's own wording. */
 export type MaterialGroup = { heading: string; lines: string[] };
 
-const SECRET = /role[- ]?player|actor|simulated patient|examiner|do not (volunteer|reveal)|if asked|marking|model answer/i;
+const SECRET = /role[- ]?player|(?<![a-z])actor(?![a-z])|simulated patient|examiner|do not (volunteer|reveal)|if asked|marking|model answer/i;
 const W = (re: string, flags = "i") => new RegExp(`(?<![A-Za-z])(?:${re})(?![A-Za-z])`, flags);
 // Order matters: the first heading whose pattern matches takes the sentence.
 const HEADINGS: [string, RegExp, boolean?][] = [

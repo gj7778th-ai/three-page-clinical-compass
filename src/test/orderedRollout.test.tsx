@@ -68,11 +68,11 @@ describe('station resources and cascading prompts', () => {
   it('does not reveal examiner content before submission, even when the tab is opened', () => {
     const { rerender } = render(<StationCaseTabs scenario="Neutral case" candidateInstructions="Authored candidate task" narrative="PRIVATE examiner key" patientScript="PRIVATE role player" />);
     expect(screen.getByText(/Authored candidate task/)).toBeVisible();
-    fireEvent.click(screen.getByRole('tab', { name: 'Examiner Instructions' }));
+    expect(screen.queryByRole('tab', { name: 'Examiner Instructions' })).toBeNull();
     expect(screen.queryByText(/PRIVATE/)).toBeNull();
     rerender(<StationCaseTabs scenario="Neutral case" submitted narrative="PRIVATE examiner key" patientScript="PRIVATE role player" />);
+    fireEvent.click(screen.getByRole('tab', { name: 'Examiner Instructions' }));
     expect(screen.getByText('PRIVATE examiner key')).toBeVisible();
-    fireEvent.click(screen.getByRole('tab', { name: 'Patient / Role-player Scenario' }));
     expect(screen.getByText('PRIVATE role player')).toBeVisible();
   });
   it('leaves future AI inactive', () => expect(STATION_AI_ENABLED).toBe(false));

@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { mergeEmqBanks, mergeItemEdit, type Item } from '@/lib/examStudio';
 import { originalItem } from '@/lib/originalStudio';
-import { StationCaseTabs, practicePrompts, patientSummary } from '@/components/studio/StationCaseTabs';
+import { StationCaseTabs, practicePrompts } from '@/components/studio/StationCaseTabs';
 import { scoreShortMenu, type CcfpBank } from '@/lib/ccfpPractice';
 
 const row = (id: string, length: number, options = ['A', 'B']): Item => ({ id, sid: id, level: 'Difficult', theme: 'Shared theme', options,
@@ -49,27 +49,27 @@ describe('Complete EMQ selection', () => {
 
 describe('Station case tabs', () => {
   it('keeps examiner narrative and role-player material hidden from candidates', () => {
-    render(<StationCaseTabs scenario="Patient attends with discomfort." narrative="SECRET diagnosis key" patientScript="SECRET role-player" />);
-    fireEvent.click(screen.getByRole('tab', { name: 'Examiner Instructions' }));
-    expect(screen.getByRole('tabpanel')).toHaveTextContent('available after submission');
-    expect(screen.queryByText(/SECRET/)).toBeNull();
-    fireEvent.click(screen.getByRole('tab', { name: 'Materials' }));
-    expect(screen.getByRole('tabpanel')).toHaveTextContent('No additional student material');
+    render(<StationCaseTabs scenario="Patient attends with discomfort." narrative="SECRET diagnosis key" patientScript="SECRET role-player" expected="SECRET model" prompts={[{ prompt: 'SECRET prompt', tests: 'SECRET point' }]} markingPoints={['SECRET mark']} />);
+    expect(screen.queryByRole('tab', { name: 'Examiner Instructions' })).toBeNull();
+    expect(screen.getAllByRole('tab').map((t) => t.textContent)).toEqual(['Station Overview', 'Patient Summary', 'Case Materials', 'Station Tasks']);
+    for (const tab of screen.getAllByRole('tab')) { fireEvent.click(tab); expect(screen.queryByText(/SECRET/)).toBeNull(); }
+    fireEvent.click(screen.getByRole('tab', { name: 'Case Materials' }));
+    expect(screen.getByRole('tabpanel')).toHaveTextContent('No case materials');
     cleanup();
   });
-  it('makes authored patient and examiner material available in examiner mode', () => {
-    render(<StationCaseTabs scenario="Patient attends." examiner narrative="Authored narrative" patientScript="Authored patient script" />);
+  it('makes authored patient and examiner material available on the examiner side', () => {
+    render(<StationCaseTabs scenario="Patient attends." examiner narrative="Authored narrative" patientScript="Authored patient script" prompts={[{ prompt: 'Anything else?', tests: 'Asks about red flags' }]} />);
+    expect(screen.getAllByRole('tab').map((t) => t.textContent)).toEqual(['Station Overview', 'Patient Summary', 'Case Materials', 'Examiner Instructions', 'Examiner Prompts', 'Marking & Assessment', 'Expected Responses']);
     fireEvent.click(screen.getByRole('tab', { name: 'Examiner Instructions' }));
     expect(screen.getByRole('tabpanel')).toHaveTextContent('Authored narrative');
-    fireEvent.click(screen.getByRole('tab', { name: 'Patient / Role-player Scenario' }));
     expect(screen.getByRole('tabpanel')).toHaveTextContent('Authored patient script');
+    fireEvent.click(screen.getByRole('tab', { name: 'Examiner Prompts' }));
+    expect(screen.getByRole('tabpanel')).toHaveTextContent('Asks about red flags');
     cleanup();
   });
-  it('supplies three cues without inventing patient findings and marks absent summaries', () => {
+  it('supplies three cues without inventing patient findings', () => {
     expect(practicePrompts('Source prompt')[0]).toBe('Source prompt');
     expect(practicePrompts('')).toHaveLength(3);
-    expect(patientSummary('There is discomfort.')).toContain('No separate patient health summary');
-    expect(patientSummary('She lives alone. Her medicines are listed.')).toBe('She lives alone.\nHer medicines are listed.');
   });
 });
 

@@ -35,3 +35,12 @@ export function scoreShortMenu(picked: number[], keys: number[], limit: number):
   if (unique.length > limit || !keys.length) return 0;
   return unique.filter(index => keys.includes(index)).length / keys.length;
 }
+
+/** Questions 2–4 written for single-question SAMP cases (scripts/build-ccfp-samp4.mjs); absent file means none yet. */
+export async function loadSampExtras(): Promise<Record<string, { task: string; options: string[]; answerCount: number; correctIndices: number[]; explanation: string }[]>> {
+  try {
+    const response = await fetch('/exam-studio/ccfp-samp4.json');
+    if (!response.ok) return {};
+    return ((await response.json()) as { cases?: Record<string, never[]> }).cases ?? {};
+  } catch { return {}; }
+}
