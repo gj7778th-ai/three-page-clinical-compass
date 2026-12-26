@@ -12,7 +12,8 @@ import { useEffect, useRef, useState } from "react";
 import { highlight } from "@/lib/highlight";
 import { tabFor } from "@/lib/tabColors";
 import { CHAT_GUIDES } from "@/lib/chatGuides";
-import { chatGuide } from "@/lib/chatGuides";
+import { chatGuide, guideParts } from "@/lib/chatGuides";
+import { GuidePart, GuidePartsContents } from "@/components/GuideParts";
 import { AtlasViewer } from "@/components/AtlasViewer";
 import { ClinicalPlates } from "@/components/ClinicalPlates";
 
@@ -106,6 +107,7 @@ function GuideSheet() {
         {slug === "medical-statistics" && <a href="/tools/ebm-atlas.html" target="_blank" rel="noopener" className="mx-4 mb-3 inline-block rounded-md border bg-card px-3 py-2 text-sm font-semibold hover:bg-secondary">🧮 Open the EBM &amp; Statistics Atlas (calculators and practice)</a>}
       </div>
       <GuideDownloads slug={slug} />
+      <GuidePartsContents parts={guideParts(slug)} />
       <section className={`${tabFor(gi)} tab-card mb-3 rounded-md border bg-card`}>
         <div ref={ref} className="exam-module chat-guide [&_h2]:[color:var(--tab-c)] [&_h3]:[color:var(--tab-c)] p-3 text-[0.95rem] leading-relaxed">
           {state === "loading" && <p className="text-muted-foreground">Loading…</p>}
@@ -114,6 +116,7 @@ function GuideSheet() {
           {(ov?.body ?? html) && (atlas ? <AtlasViewer slug={slug} html={ov?.body ?? html ?? ""} /> : <PageEditor kind="guide" id={slug} html={ov?.body ?? html ?? ""} original={html ?? ""} />)}
         </div>
       </section>
+      {state === "ok" && <div className={tabFor(gi)}>{guideParts(slug).map((g) => <GuidePart key={g.slug} slug={g.slug} />)}</div>}
       {state === "ok" && slug === "clinical-picture-atlas" && <Link to="/signs" className="my-3 block rounded-md border bg-card p-3 font-medium hover:bg-secondary">S254 Physical Signs: Recognition &amp; Interpretation – picture cards (part of this atlas)</Link>}
       {state === "ok" && <GuidePictureSlots slug={slug} root={ref.current} html={ov?.body ?? html ?? ""} />}
       {state === "ok" && <ClinicalPlates key={slug} guide={slug} />}

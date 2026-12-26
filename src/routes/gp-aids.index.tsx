@@ -1,3 +1,4 @@
+import { ContentListItem } from "@/components/ContentListItem";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { GoodiesGrid } from "@/components/GoodiesGrid";
 import { GP_AIDS } from "@/lib/gpAids";
@@ -31,11 +32,11 @@ function AidsIndex() {
       <h1 className="my-2 rounded-md bg-primary px-4 py-2 font-display text-2xl font-bold text-primary-foreground">GP Aids: Calculators, Questionnaires &amp; Scores</h1>
       <p className="mb-3 text-sm text-muted-foreground">🧮 marks a calculator that works on this page. Check every result with clinical judgement.</p>
       <h2 className="mb-2 font-display text-lg font-bold text-primary">Guides</h2>
-      <div className="mb-3 grid gap-2 sm:grid-cols-2">{["autism-spectrum","developmental-delay"].map(slug=><Link key={slug} to="/guide/$slug" params={{slug}} className="rounded border bg-card p-3 font-semibold">{slug === "autism-spectrum" ? "Autism Spectrum: assessment guide" : "Developmental Delay: assessment guide"}</Link>)}</div>
+      <div className="mb-3 grid gap-2 sm:grid-cols-2">{["autism-spectrum","developmental-delay"].map(slug=><ContentListItem key={slug} kind="guide" id={slug}><Link key={slug} to="/guide/$slug" params={{slug}} className="rounded border bg-card p-3 font-semibold">{slug === "autism-spectrum" ? "Autism Spectrum: assessment guide" : "Developmental Delay: assessment guide"}</Link></ContentListItem>)}</div>
       <ul className="mb-5 grid gap-2 sm:grid-cols-2">{AID_GUIDES.map((g) => (
-        <li key={g.slug}><Link to="/guide/$slug" params={{ slug: g.slug }} className="tab-card block rounded-md border bg-card p-3 hover:bg-secondary">
+        <li key={g.slug}><ContentListItem kind="guide" id={g.slug}><Link to="/guide/$slug" params={{ slug: g.slug }} className="tab-card block rounded-md border bg-card p-3 hover:bg-secondary">
           <span className="font-medium">📖 {g.title}</span><span className="block text-xs text-muted-foreground">{g.what}</span>
-        </Link></li>
+        </Link></ContentListItem></li>
       ))}</ul>
       <section id="asthma-tools" aria-labelledby="asthma-tools-heading" className="mb-6 scroll-mt-20 rounded-lg border bg-card p-4">
         <h2 id="asthma-tools-heading" className="mb-3 font-display text-lg font-bold text-primary">Asthma action plans and inhaler tools</h2>
@@ -45,9 +46,9 @@ function AidsIndex() {
       <GoodiesGrid exclude={["/tools/ebm-atlas.html"]} />
       <h2 className="mb-2 font-display text-lg font-bold text-primary">Calculators, questionnaires &amp; scores</h2>
       <ul className="grid gap-2 sm:grid-cols-2">{GP_AIDS.filter((a) => !a.slug.startsWith("ebm-")).map((a, i) => (
-        <li key={a.slug} className={tabFor(i)}><Link to="/gp-aids/$slug" params={{ slug: a.slug }} className="tab-card block rounded-md border bg-card p-3 hover:bg-secondary">
+        <li key={a.slug} className={tabFor(i)}><ContentListItem kind="gp-aid" id={a.slug}><Link to="/gp-aids/$slug" params={{ slug: a.slug }} className="tab-card block rounded-md border bg-card p-3 hover:bg-secondary">
           <span className="font-medium">{a.items || a.formula ? "🧮 " : "📋 "}{a.title}</span><span className="block text-xs text-muted-foreground">{a.what}</span>
-        </Link></li>
+        </Link></ContentListItem></li>
       ))}</ul>
     </main>
   );

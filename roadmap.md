@@ -1,6 +1,9 @@
 # Open tasks (newest first)
 
 ## 26 Dec 2026 — approved plan 13:07 UTC (picture tools everywhere, then queued fixes)
+- [x] Owner 26 Dec 13:42 UTC: worked fictional example under every one of the 37 downloadable templates; both teleconsult handbooks shown inside the Teleconsultation chapter; Edit and Delete beside every article in Book, Guides, Pathways, GP Aids, Examination, Emergencies and ECG lists.
+- [ ] Care plan list and textbook topic (/t) cards have no Edit/Delete yet (their pages do not honour Delete).
+- [ ] NEXT (owner asked 13:44 and 13:55 UTC): fold Ebmmedstats, Medical Statistics Booklet and EBM booklet definitions into the EBM & Statistics chapter; then Type A treatment entries (item below).
 - [x] Part 1: one upload = one examination sheet; Edit picture tab on phone; "+ Add picture" on every reading page and MCQ/KFP question; checked on phone and desktop as owner and signed out (station formats in Exam Studio not yet covered).
 - [x] Owner 13:11 UTC: Delete and Replace beside Edit and Hide on every picture and picture space.
 - [x] Owner 13:12 UTC: 1,079 pictures from the three signs documents placed in three pictured pages plus a Clinical Signs front page (575 of 653 grid pictures captioned by column; 78 grid pictures and the volume pictures sit in page order without a caption of their own). Still open: Radiology_Signs_Images.zip (6 posters), facial/ocular and paediatric sign posters, missing-sign audit pictures.

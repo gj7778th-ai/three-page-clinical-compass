@@ -34,3 +34,5 @@ for pack,slug,title,group,files in packs:
 Path('drafts/chapter-sources/resources/guides.json').write_text(json.dumps(entries,indent=2))
 Path('public/downloads/templates.json').write_text(json.dumps(downloads,indent=2))
 print('Published',len(entries),'owner guides and',len(downloads),'downloads')
+# Owner 26 Dec 2026: every download carries a worked fictional example under its unchanged blank template.
+import subprocess, sys; subprocess.run([sys.executable,'scripts/add-template-examples.py'],check=True)

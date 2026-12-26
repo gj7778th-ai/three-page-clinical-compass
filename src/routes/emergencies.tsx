@@ -1,3 +1,4 @@
+import { ContentListItem } from "@/components/ContentListItem";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -333,7 +334,7 @@ function Emergencies() {
   const written = emg.filter((e) => e.written).length;
   const ready = !isPending && !isError;
   const SheetLink = ({ e }: { e: EmgEntry }) => e.written
-    ? <Link to="/emergency/$id" params={{ id: e.id }} className={`grid grid-cols-[4.6rem_minmax(0,1fr)] gap-2 rounded px-2 py-2 hover:bg-secondary ${FOCUS}`}><span className="font-mono text-sm font-bold text-destructive">{e.id}</span><span className="font-semibold text-primary">{e.title}</span></Link>
+    ? <ContentListItem kind="guide" id={`emergency-${e.id}`}><Link to="/emergency/$id" params={{ id: e.id }} className={`grid grid-cols-[4.6rem_minmax(0,1fr)] gap-2 rounded px-2 py-2 hover:bg-secondary ${FOCUS}`}><span className="font-mono text-sm font-bold text-destructive">{e.id}</span><span className="font-semibold text-primary">{e.title}</span></Link></ContentListItem>
     : <span className="grid grid-cols-[4.6rem_minmax(0,1fr)] gap-2 px-2 py-2 text-muted-foreground"><span className="font-mono text-sm">{e.id}</span><span>{e.title} (not yet available)</span></span>;
 
   return (

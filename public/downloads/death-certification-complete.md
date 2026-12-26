@@ -335,3 +335,58 @@ Errors can trigger coronial scrutiny, regulatory investigation or legal conseque
 - DOCUMENT — Preserve the reasoning for the decision.
 
 When in doubt, contact the coroner before signing. This chapter is intended for GP Atlas — Non-clinical, Administrative and Medicolegal Responsibilities in General Practice. It is not a substitute for official forms, legislation or case-specific advice.
+
+
+---
+
+## Worked example — Expected death at home under palliative care – verification and certification record
+
+*Fictional example for teaching – not a real patient, practice, insurer or claim number. Check every detail against your own patient before using this wording.*
+
+### Verification of death and certification assessment
+Patient name / DOB / patient ID: Mrs Edith Marlowe / 3 March 1937 / practice record 000321 (fictional)
+
+Place/address of death / date and time of attendance / persons present: her home, 5 Sample Crescent, Exampleville VIC 3999 / 14 March 2026, 7.50 am / daughter (Mrs Karen Doyle) and the community palliative care nurse
+
+Last known alive / time found unresponsive / witnessed or unwitnessed / expected or unexpected: breathing at 6.15 am, seen by her daughter / found not breathing at 6.40 am / unwitnessed / expected
+
+Source of history / preceding symptoms / resuscitation attempted or reason not undertaken: daughter, palliative care nurse and practice records / increasing drowsiness, no oral intake for three days, noisy breathing for 24 hours / not attempted – documented goals of care for comfort only, dated 20 February 2026
+
+Primary diagnoses / recent deterioration / recent admissions and procedures: metastatic carcinoma of the right breast (bone and liver), diagnosed 2022 / bed-bound for two weeks / no admissions or procedures in the last three months
+
+Current medications / recent falls, injuries or external factors / palliative involvement: subcutaneous infusion of comfort medicines managed by the palliative care team / no falls, injuries or external factors identified / community palliative care since January 2026
+
+Identity confirmed by: daughter, and known personally to me as her GP for 11 years
+- [x] Carotid pulse absent.
+- [x] Heart sounds absent for two minutes.
+- [x] Breath sounds absent for two minutes.
+- [x] Pupils fixed, dilated and non-reactive.
+- [x] No response to central stimulation.
+- [x] No withdrawal or facial grimace to painful stimulation.
+
+Additional findings / date and time verified / verifying practitioner and designation: no signs of injury; infusion site clean / 14 March 2026, 8.02 am / Dr Alex Morgan, general practitioner
+
+Reportable or reviewable? No. Details: expected natural death from a documented terminal illness; no injury, fall, procedure or unexpected feature; not in care or custody.
+
+Coroner contacted / officer / reference / advice: not contacted – not required
+
+Part I(a) / interval: Metastatic carcinoma of right breast (bone and liver) / 8 months
+
+Part I(b) / interval: Carcinoma of right breast / 4 years
+
+Part I(c) / interval: not used
+
+Part I(d) / interval: not used
+
+Part II contributing conditions / intervals: Type 2 diabetes mellitus / 20 years; chronic kidney disease / 6 years
+
+Evidence supporting probable cause: tissue diagnosis in 2022; scans of July 2025 showing bone and liver spread; oncologist's letter of 12 January 2026 ceasing active treatment; steady documented decline under palliative care.
+- [x] MCCD completed where appropriate.
+- [x] BDM notified.
+- [x] Funeral director provided required documentation.
+- [x] Next of kin informed; bereavement support offered.
+- [x] Relevant providers notified.
+
+Outstanding actions: cancel outstanding specialist appointments; bereavement telephone call to the daughter in two weeks.
+
+Practitioner name / registration or provider details / signature / actual date and time: Dr Alex Morgan / MED0000000000 (fictional) / (signed) / 14 March 2026, 8.30 am

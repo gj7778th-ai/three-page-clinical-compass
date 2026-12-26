@@ -149,3 +149,22 @@ Private and confidential. Patient identifiers; employer/recipient; reference and
 
 ## J. Twelve worked reports
 The following are fictional clinical examples. The detailed findings are suitable for teaching and authorised medical recipients. For employer-only communication, remove diagnoses, questionnaire scores and other unnecessary information unless their disclosure is specifically authorised and relevant.
+
+
+---
+
+## Worked example — Four filled certificates – full duties, modified duties, temporarily unfit, clearance deferred
+
+*Fictional example for teaching – not a real patient, practice, insurer or claim number. Check every detail against your own patient before using this wording.*
+
+### Full duties
+Patient / DOB / occupation / date assessed: Ms Hannah Reid / 14 July 1991 / primary school teacher / 16 March 2026. Based on today's assessment and the duties described, the patient is medically fit to resume the usual duties and hours from 17 March 2026, without identified medical restrictions related to the assessed condition. Opinion applies only to the duties considered. Practitioner / practice / date issued / signature: Dr Alex Morgan / Riverbend Family Practice / 16 March 2026 / (signed).
+
+### Modified duties
+Patient / DOB / occupation / date assessed: Mr Liam Foster / 27 September 1988 / warehouse storeperson / 9 March 2026. Capacity for suitable duties from 10 March 2026 to 6 April 2026. Hours/day 6; days/week 5; lifting/carrying up to 10 kg, waist height only; sitting/standing/walking change position at least every 30 minutes; bending/twisting occasional only, not repeated; driving/machinery/heights car driving permitted, no forklift, no work above ground level; other adjustments none. Progression subject to review and tolerance. Review 6 April 2026. Practitioner / signature / date: Dr Alex Morgan / (signed) / 9 March 2026.
+
+### Temporarily unfit
+Patient / DOB / date assessed: Mr Samuel Ortiz / 2 December 1979 / 11 March 2026. Due to a medical condition, currently unfit for all employment from 11 March 2026 to 18 March 2026 inclusive. Review on/before 18 March 2026. Practitioner / signature / date: Dr Alex Morgan / (signed) / 11 March 2026.
+
+### Clearance deferred
+Patient / occupation / date assessed: Mr Dean Fraser / crane operator / 12 March 2026. Fitness cannot be established because the cause of a single episode of collapse on 8 March 2026 has not yet been determined. Pending heart rhythm monitoring and cardiologist advice. Avoid crane operation, driving of work vehicles, work at heights and work alone. Permitted alternative duties ground-level stores and administrative work. Review when the cardiologist's report is received, and no later than 9 April 2026. Practitioner / signature / date: Dr Alex Morgan / (signed) / 12 March 2026.

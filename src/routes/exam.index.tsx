@@ -1,3 +1,4 @@
+import { ContentListItem } from "@/components/ContentListItem";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { EXAM_MODULES } from "@/lib/examModules";
 
@@ -11,10 +12,10 @@ function ExamIndex() {
   return (
     <main className="mx-auto max-w-[1100px] px-3 py-4">
       <h1 className="sheet-title mb-3 text-2xl">Physical Examination Sheets</h1>
-      <p className="mb-3"><Link to="/exam/$slug" params={{ slug: "history" }} className="underline">📋 All types of clinical histories</Link></p>
+      <div className="mb-3"><ContentListItem kind="history" id={"history"}><Link to="/exam/$slug" params={{ slug: "history" }} className="underline">📋 All types of clinical histories</Link></ContentListItem></div>
       {groups.map((g) => (
         <section key={g} className="mb-4"><h2 className="mb-2 text-lg font-bold">{g}</h2>
-          <ul className="grid gap-2 sm:grid-cols-2">{EXAM_MODULES.filter((m) => m.group === g).map((m) => <li key={m.slug}><Link to="/exam/$slug" params={{ slug: m.slug }} className="block rounded-md border bg-card p-3 hover:border-primary">{m.title}</Link></li>)}</ul>
+          <ul className="grid gap-2 sm:grid-cols-2">{EXAM_MODULES.filter((m) => m.group === g).map((m) => <li key={m.slug}><ContentListItem kind="exam" id={m.slug}><Link to="/exam/$slug" params={{ slug: m.slug }} className="block rounded-md border bg-card p-3 hover:border-primary">{m.title}</Link></ContentListItem></li>)}</ul>
         </section>
       ))}
     </main>

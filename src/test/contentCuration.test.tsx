@@ -43,7 +43,7 @@ describe("owner content curation", () => {
     state.owner = true;
     vi.spyOn(window, "confirm").mockReturnValueOnce(true);
     render(<ContentListItem kind="presentation" id="sample">Clinical topic</ContentListItem>);
-    fireEvent.click(screen.getByRole("button", { name: "Hide" }));
+    fireEvent.click(screen.getByRole("button", { name: "🗑 Delete" }));
     expect(state.mutate).toHaveBeenCalledWith({ deleted: true });
   });
   it("withdrawn atlas pictures are hidden for readers and restorable by the owner", async () => {

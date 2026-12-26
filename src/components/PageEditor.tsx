@@ -9,6 +9,8 @@ export function PageEditor({ kind, id, html, original, className }: { kind: Over
   const save = useSaveOverride(kind, id);
   const [editing, setEditing] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  // Arriving from an "Edit" button in a list (address ends in #edit) opens the editor straight away.
+  useEffect(() => { if (privileged && html && window.location.hash === "#edit") { setEditing(true); history.replaceState(null, "", window.location.pathname + window.location.search); } }, [privileged, html]);
   useEffect(() => { if (editing && ref.current) ref.current.innerHTML = html; }, [editing]); // eslint-disable-line react-hooks/exhaustive-deps
   const cmd = (c: string, v?: string) => { document.execCommand(c, false, v); ref.current?.focus(); };
   const b = "rounded border bg-card px-2 py-1 text-sm font-semibold hover:bg-secondary";

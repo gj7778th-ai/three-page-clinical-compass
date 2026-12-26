@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SourceBookReview } from "@/components/SourceBookReview";
 import { REVIEW_KINDS, type ReviewKind } from "@/lib/sourceBookReview";
 import { useIsOwner, useIsOwnerOnly, useOverride, useSaveOverride, type OverrideKind } from "@/lib/owner";
@@ -15,6 +15,14 @@ export function OwnerToolbar({ kind, id, source, format = "json", ownerOnly = fa
   const [note, setNote] = useState("");
   const [err, setErr] = useState<string | null>(null);
 
+  // Arriving from an "Edit" button in a list (address ends in #edit): sheets without an on-page editor open this editor once.
+  const bar = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!owner || format !== "json" || !source || o === undefined || (ownerOnly && !realOwner) || window.location.hash !== "#edit") return;
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+    setText(o?.body ?? JSON.stringify(source, null, 2)); setNote(o?.review_note ?? ""); setErr(null); setEditing(true);
+    bar.current?.scrollIntoView({ block: "start" });
+  }, [owner, realOwner, ownerOnly, format, source, o]);
   if (ownerOnly && !realOwner) return null;
   if (!owner) {
     if (o?.status === "reviewed") return <p className="no-print mx-auto my-2 max-w-5xl rounded-md border border-emerald-600 bg-emerald-50 px-3 py-1.5 text-sm text-emerald-900">✔ Reviewed by the GP Atlas clinical team</p>;
@@ -28,7 +36,7 @@ export function OwnerToolbar({ kind, id, source, format = "json", ownerOnly = fa
   };
   const btn = "rounded-md px-3 py-1.5 text-sm font-semibold shadow-sm";
   return (
-    <div className="no-print mx-auto my-3 max-w-5xl rounded-lg border-2 border-[oklch(0.42_0.1_160)] bg-card p-3" data-testid="owner-toolbar">
+    <div ref={bar} className="no-print mx-auto my-3 max-w-5xl rounded-lg border-2 border-[oklch(0.42_0.1_160)] bg-card p-3" data-testid="owner-toolbar">
       {save.error && <p role="alert" className="text-destructive">Could not save: {save.error.message}</p>}
       <div className="flex flex-wrap items-center gap-2">
         <span className="mr-2 font-bold text-[oklch(0.42_0.1_160)]">{realOwner ? "Owner tools" : "Editor tools"}</span>
@@ -39,7 +47,7 @@ export function OwnerToolbar({ kind, id, source, format = "json", ownerOnly = fa
         {realOwner && REVIEW_KINDS.includes(kind as ReviewKind) && <button type="button" className={`${btn} border bg-background`} aria-expanded={bookReviewOpen} disabled={!original || o === undefined || !!o?.deleted} onClick={() => setBookReviewOpen(x => !x)}>📚 Verify with book</button>}
         {realOwner && (o?.deleted
           ? <button className={`${btn} border bg-background`} disabled={save.isPending} onClick={() => save.mutate({ deleted: false })}>Show</button>
-          : <button className={`${btn} border bg-secondary text-secondary-foreground`} onClick={() => { if (confirm("Hide this page from readers while you edit? Your content and edits are preserved; use Show to make it available again.")) save.mutate({ deleted: true }); }} disabled={save.isPending}>Hide</button>)}
+          : <button className={`${btn} border bg-secondary text-secondary-foreground`} onClick={() => { if (confirm("Delete this page for readers? Your content and edits stay saved; use Show to bring it back.")) save.mutate({ deleted: true }); }} disabled={save.isPending}>🗑 Delete</button>)}
         {o?.body && <button className={`${btn} border bg-background`} onClick={() => save.mutate({ body: null })}>Revert to original</button>}
       </div>
       {bookReviewOpen && realOwner && <SourceBookReview key={`${kind}:${id}`} kind={kind as ReviewKind} id={id} original={original} override={o} format={format} />}

@@ -1,3 +1,4 @@
+import { ContentListItem } from "@/components/ContentListItem";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { Activity, ArrowRight, BookOpen, Search, X } from "lucide-react";
@@ -59,7 +60,7 @@ function PathwayIndex() {
       {systems.map((s) => { const gi = allSystems.indexOf(s); const matches = list.filter((p) => p.system === s); return (
         <section key={s} id={"grp-" + (gi + 1)} className={tabFor(gi) + " mb-5 scroll-mt-4 overflow-hidden rounded-xl border"}><h2 className="tab-head flex flex-wrap items-center justify-between gap-2 px-4 py-3 font-display text-lg font-bold"><span>Chapter {gi + 1}. {s}</span><span className="text-sm font-medium">{matches.length} pathways</span></h2>
           <ul className="grid gap-2 p-3 sm:grid-cols-2 lg:grid-cols-3">{matches.map((p) => (
-            <li key={p.slug}>{available(p.slug) ? <Link to="/pathways/$slug" params={{ slug: p.slug }} className="tab-card group flex h-full min-w-0 items-start gap-3 rounded-lg border bg-card p-3 hover:bg-secondary focus-visible:ring-2 focus-visible:ring-primary"><span className="tab-chip shrink-0 rounded px-1.5 py-1 font-mono text-xs font-bold">PW{numbers.get(p.slug)}</span><span className="min-w-0 flex-1 font-medium leading-snug">{p.title}</span><ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" /></Link> : <div className="flex gap-2 rounded-lg border bg-muted p-3 text-sm text-muted-foreground"><span>PW{numbers.get(p.slug)}</span><span>{p.title} · Not available</span></div>}</li>
+            <li key={p.slug}>{available(p.slug) ? <ContentListItem kind="pathway" id={p.slug}><Link to="/pathways/$slug" params={{ slug: p.slug }} className="tab-card group flex h-full min-w-0 items-start gap-3 rounded-lg border bg-card p-3 hover:bg-secondary focus-visible:ring-2 focus-visible:ring-primary"><span className="tab-chip shrink-0 rounded px-1.5 py-1 font-mono text-xs font-bold">PW{numbers.get(p.slug)}</span><span className="min-w-0 flex-1 font-medium leading-snug">{p.title}</span><ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" /></Link></ContentListItem> : <div className="flex gap-2 rounded-lg border bg-muted p-3 text-sm text-muted-foreground"><span>PW{numbers.get(p.slug)}</span><span>{p.title} · Not available</span></div>}</li>
           ))}</ul>
           <a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "auto" }); }} className="mx-3 mb-3 inline-block text-xs font-semibold underline">Back to search ↑</a>
         </section>

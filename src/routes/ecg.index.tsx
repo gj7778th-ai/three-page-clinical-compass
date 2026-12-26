@@ -1,3 +1,4 @@
+import { ContentListItem } from "@/components/ContentListItem";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { EcgChapterLinks } from "@/components/EcgChapterLinks";
 import { ecgTopics } from "@/lib/ecgTopics";
@@ -22,6 +23,6 @@ function EcgIndex() {
     <p className="mt-3 rounded-lg border-l-4 border-destructive bg-card p-3 text-sm">Teaching illustrations are not calibrated diagnostic recordings. Confirm findings on a properly recorded 12-lead ECG. Treat the patient and never delay emergency care.</p>
     <EcgChapterLinks />
     <h2 className="mt-8 text-xl font-bold">ECG interpretation syllabus</h2>
-    <div className="mt-3 grid gap-2 sm:grid-cols-2">{ecgTopics.filter((t) => t.seq != null).map((t) => <Link key={t.slug} to="/ecg/$slug" params={{ slug: t.slug }} className="rounded border p-3 text-primary">S{t.seq} · {t.t}</Link>)}</div>
+    <div className="mt-3 grid gap-2 sm:grid-cols-2">{ecgTopics.filter((t) => t.seq != null).map((t) => <ContentListItem key={t.slug} kind="guide" id={`ecg-${t.slug}`}><Link key={t.slug} to="/ecg/$slug" params={{ slug: t.slug }} className="rounded border p-3 text-primary">S{t.seq} · {t.t}</Link></ContentListItem>)}</div>
   </main>;
 }

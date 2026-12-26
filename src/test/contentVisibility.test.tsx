@@ -14,7 +14,7 @@ beforeEach(() => { state.owner = true; state.editor = true; state.hidden = false
 describe("owner Hide and Show", () => {
   it("hides without changing content or edits", () => {
     render(<OwnerToolbar kind="presentation" id="62" source={{ title: "Asthma" }} />);
-    fireEvent.click(screen.getByRole("button", { name: "Hide" }));
+    fireEvent.click(screen.getByRole("button", { name: "🗑 Delete" }));
     expect(state.mutate).toHaveBeenCalledWith({ deleted: true });
     expect(screen.getByRole("button", { name: "✎ Edit" })).toBeTruthy();
   });
@@ -27,13 +27,26 @@ describe("owner Hide and Show", () => {
   it("does not offer Hide to editors", () => {
     state.owner = false;
     render(<OwnerToolbar kind="guide" id="62" source="Guide" />);
-    expect(screen.queryByRole("button", { name: "Hide" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "🗑 Delete" })).toBeNull();
     expect(screen.getByRole("button", { name: "✎ Edit" })).toBeTruthy();
   });
   it("omits hidden list entries for readers", () => {
     state.hidden = true; state.owner = false; state.editor = false;
     render(<ContentListItem kind="reference" id="62">Chapter content</ContentListItem>);
     expect(screen.queryByText("Chapter content")).toBeNull();
+  });
+  it("gives the owner Edit and Delete beside an article, editors Edit only, readers nothing", () => {
+    const { unmount } = render(<ContentListItem kind="reference" id="7"><a href="/ref/x">Chapter</a></ContentListItem>);
+    expect(screen.getByRole("button", { name: "✎ Edit" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "🗑 Delete" }));
+    expect(state.mutate).toHaveBeenCalledWith({ deleted: true });
+    unmount(); state.owner = false;
+    const editorView = render(<ContentListItem kind="reference" id="7"><a href="/ref/x">Chapter</a></ContentListItem>);
+    expect(screen.getByRole("button", { name: "✎ Edit" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "🗑 Delete" })).toBeNull();
+    editorView.unmount(); state.editor = false;
+    render(<ContentListItem kind="reference" id="7"><a href="/ref/x">Chapter</a></ContentListItem>);
+    expect(screen.queryByRole("button", { name: "✎ Edit" })).toBeNull();
   });
   it("keeps hidden entries available for the owner to show", () => {
     state.hidden = true;

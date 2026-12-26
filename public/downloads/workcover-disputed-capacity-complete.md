@@ -385,3 +385,25 @@ Official certification and professional standards checked at packaging; other re
 10. Maintain independence from worker and insurer.
 
 **Bottom line:** Establish with reasonable medical confidence what the patient can safely and sustainably do, rather than attempting to prove that they are a malingerer. Victorian arrangements are jurisdiction-specific. Seek individual medical defence or legal advice when needed.
+
+
+---
+
+## Worked example — Asking for a functional capacity evaluation for a kitchen hand with wrist pain
+
+*Fictional example for teaching – not a real patient, practice, insurer or claim number. Check every detail against your own patient before using this wording.*
+
+Dear Occupational Rehabilitation Provider,
+
+**Re: Ms Mei Lin Zhou, DOB 9 April 1990 – claim EX-2025-000789 (fictional)**
+
+I would appreciate a comprehensive job-specific functional capacity evaluation following this patient's work-related injury. She is a kitchen hand who developed right wrist tendon pain in September 2025; she has been on suitable duties of four hours a day since November 2025. There is ongoing uncertainty about sustained capacity and readiness to increase hours and duties: she reports pain after 20 minutes of chopping, while the employer reports that she manages a full lunch service on some days.
+
+Please assess safe lifting and carrying, sitting/standing/walking tolerances, pushing/pulling/bending, repetitive movement, endurance, consistency, ability to undertake proposed modified and pre-injury duties, workplace adjustments and graduated return-to-work recommendations. The proposed next stage is six hours a day including dish-rack loading (racks of about 8 kg) and vegetable preparation.
+
+Please distinguish demonstrated abilities from reported limitations and explain limitations of interpretation. The objective is to establish safe and sustainable work capacity and guide rehabilitation.
+
+Enclosed: worker's signed authority, current Certificate of Capacity, hand therapist's report of 2 March 2026, employer's duty list.
+
+Yours sincerely,  
+Dr Alex Morgan, Riverbend Family Practice, (03) 5550 0100

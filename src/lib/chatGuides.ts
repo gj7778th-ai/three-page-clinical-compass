@@ -1,5 +1,5 @@
 /** Clinical guides recovered from chat (static HTML in public/chat-guides, written by scripts/recover-chat-content.py). */
-export type ChatGuide = { slug: string; title: string; group: string; owner?: true; hidden?: true }; // hidden: kept at its URL, listed on /pathways instead // owner: owner-supplied document, no AI-drafted banner
+export type ChatGuide = { slug: string; title: string; group: string; owner?: true; hidden?: true; partOf?: string }; // partOf: shown inside that chapter page and left out of article lists; own address and G number kept // hidden: kept at its URL, listed on /pathways instead // owner: owner-supplied document, no AI-drafted banner
 export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "exam-guide-overview", title: "Examination difficulty, question-bank design and national references", group: "Exam Preparation", owner: true },
   { slug: "exam-guide-mccqe", title: "Exam guide: MCCQE – Medical Council of Canada", group: "Exam Preparation", owner: true },
@@ -69,9 +69,9 @@ export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "not-to-be-missed-clues", title: "Not-to-Be-Missed Clinical Clues to Serious Diseases", group: "GP Aids – Diagnostic Clues", owner: true },
   { slug: "video-consultation-remote-examination", title: "Video & Telephone Consultations — Safe Remote Physical Examination, Triage, Results & ED Referral", group: "Teleconsultation" },
   { slug: "teleconsultation", title: "Teleconsultation – Conducting, History, Remote Examination & Suitable Consultations", group: "Teleconsultation", owner: true },
-  { slug: "teleconsultation-handbook", title: "Teleconsultation Handbook – Essential Tasks & Quick Steps", group: "Teleconsultation", owner: true },
+  { slug: "teleconsultation-handbook", title: "Teleconsultation Handbook – Essential Tasks & Quick Steps", group: "Teleconsultation", owner: true, partOf: "teleconsultation" },
   { slug: "teleconsult-shortcuts", title: "Teleconsultation Shortcuts", group: "Teleconsultation", owner: true },
-  { slug: "telehealth-clinical-reference", title: "Telehealth Clinical Reference Handbook", group: "Teleconsultation", owner: true },
+  { slug: "telehealth-clinical-reference", title: "Telehealth Clinical Reference Handbook", group: "Teleconsultation", owner: true, partOf: "teleconsultation" },
   { slug: "teleconsult-checklist-one-page", title: "Universal Teleconsultation Safety Checklist (one page)", group: "Teleconsultation", owner: true },
   { slug: "telehealth-workspace", title: "GP Telehealth Clinical Workspace (interactive)", group: "Teleconsultation", owner: true },
   { slug: "emergency-primary-survey", title: "Recognising the Sick Patient – (C)ABCDEFG Primary Survey", group: "Emergencies in Primary Care" },
@@ -218,3 +218,5 @@ export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "clinical-signs-volume-8", title: "Grand Illustrated Atlas of Clinical Signs – Volume 8 – source text", group: "Atlas", owner: true },
 ];
 export const chatGuide = (slug: string) => CHAT_GUIDES.find((g) => g.slug === slug);
+/** Handbooks displayed inside the given chapter page, in list order. */
+export const guideParts = (slug: string) => CHAT_GUIDES.filter((g) => g.partOf === slug);
