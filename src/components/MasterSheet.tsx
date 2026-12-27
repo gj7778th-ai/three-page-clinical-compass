@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useHydrated } from "@tanstack/react-router";
 import { clinicalMeaning, emptyColumns, effectiveChestHistory, type ChestHistoryItem } from "@/lib/chestPainFormatting";
 import { DeviceBrand } from "./DeviceBrand";
-import { adaptiveQuestion, TELL_ME_MORE } from "@/lib/complaintQuestions";
+import { adaptiveQuestion, AGENDA_QUESTION, TELL_ME_MORE } from "@/lib/complaintQuestions";
 import { workKind, workHistory, workExamination, workCertificate, workPlan, WORK_LINKS } from "@/lib/workInjury";
 import { genericName, redesignFor, type Redesign, type HistoryAsk } from "@/lib/masterTemplate";
 import { highlightClinical, termsFromNames } from "@/lib/clinicalHighlight";
@@ -85,7 +85,8 @@ function History({ p, r }: { p: Sheet; r: Redesign }) {
       <ol className="cp-opening">
         <li><p className="cp-question"><span className="cp-num">1</span>What brings you in today?</p><p className="cp-reply"><b>Patient:</b> “{r.patientReply}”</p></li>
         <li><p className="cp-question"><span className="cp-num">2</span>{TELL_ME_MORE}</p></li>
-        <li><p className="cp-question"><span className="cp-num">3</span>{/tell me more|^when did .* (start|begin)\??$|^how long have you had/i.test(r.secondQuestion) ? adaptiveQuestion(p.presentation) : r.secondQuestion}</p></li>
+        <li><p className="cp-question"><span className="cp-num">3</span>{AGENDA_QUESTION}</p></li>
+        <li><p className="cp-question"><span className="cp-num">4</span>{/tell me more|^when did .* (start|begin)\??$|^how long have you had/i.test(r.secondQuestion) ? adaptiveQuestion(p.presentation) : r.secondQuestion}</p></li>
       </ol>
       {r.history.map((g) => <section className="cp-history-group" key={g.group}><h4 className="cp-group-h">{g.group === "Original focused respiratory questions" ? "Additional respiratory questions" : g.group}</h4><ol className="cp-asks">{g.items.map(ask)}</ol></section>)}
       {(r.actionCard || r.derived) && (p.openingQuestions?.length || p.discriminators?.length) ? <details className="cp-source-detail"><summary>Additional questions</summary>

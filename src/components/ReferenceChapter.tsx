@@ -1,3 +1,4 @@
+import { ClinicalPlates } from "@/components/ClinicalPlates";
 import type { ReactNode } from "react";
 import type { Presentation } from "@/lib/presentations";
 import { presentationChapters } from "@/lib/chapters";
@@ -74,5 +75,6 @@ export function ReferenceChapter({ p }: { p: Presentation }) {
       <h2 className="mb-3 border-b pb-2 font-display text-xl font-bold text-primary">{i + 1}. {s.heading}</h2>
       <div className="space-y-4">{s.parts.map((part) => <div key={part.path} className="min-w-0">{part.label && <h3 className="mb-1 font-semibold text-navy">{part.label}</h3>}{part.expandable ? <Frameworks v={part.value} /> : <Value v={part.value} />}</div>)}</div>
     </section>)}
+    {p.number === 1957 && <ClinicalPlates groups={["14_History_Taking"]} />}
   </article>;
 }

@@ -82,11 +82,12 @@ export function HeadingPictureSpaces() {
     const scan = () => {
       const skip = "nav,header,[data-no-picture-tools],[data-picture-space],dialog,[role=dialog]";
       // Presentation sheet sections (Step boxes) get a space at the end of their body; articles and history/examination chapters one per h2 section.
-      const secs = Array.from(document.querySelectorAll<HTMLElement>("section.sec")).filter((x) => !x.closest(skip) && !x.closest('[data-sheet-hydrated="false"]') && (/^\/p\//.test(path) ? !!x.querySelector(":scope > .sec-b") : !x.parentElement?.closest("section.sec")));
+      // History Taking and Physical Examination open at a presentation address but are chapters: one space per numbered section, like articles.
+      const sheet = /^\/p\//.test(path) && !document.querySelector('[data-testid="reference-chapter"]');
+      const secs = Array.from(document.querySelectorAll<HTMLElement>("section.sec")).filter((x) => !x.closest(skip) && !x.closest('[data-sheet-hydrated="false"]') && (sheet ? !!x.querySelector(":scope > .sec-b") : !x.parentElement?.closest("section.sec")));
       const hs = Array.from(document.querySelectorAll<HTMLElement>("main h2, article h2, .guide-html h2, .prose h2, section h2")).filter((h) => !h.closest(skip) && !h.closest("section.sec") && (h.textContent ?? "").trim());
       const title = (x: HTMLElement) => (x.matches("section.sec") ? x.querySelector(":scope > .sec-h")?.textContent : x.textContent) ?? "";
       // Presentation sheets (owner 26 Dec 2026): a small space in every step, plus one owner plate at the end; saved keys for history, examination and investigations are unchanged.
-      const sheet = /^\/p\//.test(path);
       // Chapters written with third-level headings only still get a space per section.
       const h3s = hs.length ? [] : Array.from(document.querySelectorAll<HTMLElement>(".chat-guide h3, article h3, .guide-html h3, .prose h3")).filter((h) => !h.closest(skip) && !h.closest("section.sec") && (h.textContent ?? "").trim());
       const all = sheet ? secs : [...secs, ...hs, ...h3s];
