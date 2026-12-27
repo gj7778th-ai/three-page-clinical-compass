@@ -15,7 +15,7 @@ type El = HTMLElement | SVGSVGElement;
 type Pic = { el: El; key: string; src: string | null };
 type Mode = "edit" | "upload" | "draw" | "build" | null;
 
-const SKIP = "nav,header,[data-picture-tools],[data-no-picture-tools],button,a[role=button]";
+const SKIP = "nav,header,[data-picture-tools],[data-no-picture-tools],a[role=button]";
 /** The key a picture had before any replacement, so changes stay attached to the original. */
 function keyOf(el: Element): string | null {
   const saved = (el as El).dataset["picKey"]; if (saved) return saved;
@@ -179,8 +179,8 @@ export function PictureTools() {
         <button type="button" className={btn} onClick={() => open("build")}>✨ Build by Lovable</button>
         {owner && !isHidden && <button type="button" className={`${btn} text-primary`} onClick={() => { if (confirm("Hide this picture from readers? Its file, caption and replacement are preserved.")) upsert.mutate({ key: hover.key, action: "hide" }); }}>Hide</button>}
         {owner && isHidden && <button type="button" className={btn} onClick={() => show.mutate(hover.key)}>Show</button>}
-        {owner && !isHidden && <button type="button" className={`${btn} text-red-700`} onClick={() => { if (confirm("Delete this picture from the page? Readers will no longer see it. You can bring it back later with Show.")) upsert.mutate({ key: hover.key, action: "hide" }); }}>🗑 Delete</button>}
-        {isChanged && !isHidden && <button type="button" className={btn} onClick={() => { if (confirm("Go back to the original picture?")) restore.mutate(hover.key); }}>↺ Original</button>}
+        {owner && <button type="button" className={`${btn} text-red-700`} onClick={() => { if (confirm("Delete this picture from the page? Readers will no longer see it. You can bring it back later with Show.")) upsert.mutate({ key: hover.key, action: "hide" }); }}>🗑 Delete</button>}
+        {isChanged && <button type="button" className={btn} onClick={() => { if (confirm("Go back to the original picture?")) restore.mutate(hover.key); }}>↺ Original</button>}
         <button type="button" className={btn} aria-label="Close picture tools" onClick={() => setHover(null)}>×</button>
       </div>
     )}

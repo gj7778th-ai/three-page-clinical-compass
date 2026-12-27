@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { PictureLightbox } from "@/components/PictureLightbox";
 import { useIsOwner, useIsOwnerOnly, useOverride, useSaveOverride } from "@/lib/owner";
-import { usePictureSlot, SlotButtons, Space } from "@/components/PictureSpaces";
+import { usePictureSlot, PictureSlotControls, Space } from "@/components/PictureSpaces";
 import { groupsForGuide, platesForGroups, plateAccent, plateTag, CLINICAL_PLATE_GROUPS, type ClinicalPlate } from "@/lib/clinicalPlateGroups";
 
 /** sheetPage: on a single examination sheet the shared collections take no new pictures; the owner can move an added one to that sheet alone. */
@@ -61,11 +61,10 @@ function PlateCard({ plate }: { plate: ClinicalPlate }) {
     </figure>
     {editor && <div data-no-picture-tools className="space-y-2 px-3 pb-3 text-sm">
       <div className="flex flex-wrap gap-2"><button type="button" onClick={() => { setTitle(caption); setEditing(!editing); }} className="rounded border px-2 py-1">Edit caption</button>
-        {owner && <button type="button" disabled={save.isPending} onClick={() => save.mutate({ deleted: !ov?.deleted })} className="rounded border px-2 py-1 text-destructive">{ov?.deleted ? "Show" : "Hide"}</button>}
-        {owner && !ov?.deleted && <button type="button" disabled={save.isPending} onClick={() => { if (confirm("Delete this picture from every page that shows it? You can bring it back later with Show.")) save.mutate({ deleted: true }); }} className="rounded border px-2 py-1 text-destructive">🗑 Delete</button>}
+        {owner && ov?.deleted && <button type="button" disabled={save.isPending} onClick={() => { save.mutate({ deleted: false }); if (slotHidden) slot.show.mutate(); }} className="rounded border px-2 py-1 text-destructive">Show</button>}
       </div>
       {editing && <><label className="block">Picture caption<input value={title} onChange={(e) => setTitle(e.target.value)} className="mt-1 w-full rounded border bg-background p-2" /></label><button type="button" disabled={!title.trim() || save.isPending} onClick={() => save.mutate({ body: title.trim() }, { onSuccess: () => setEditing(false) })} className="rounded bg-primary px-3 py-1 text-primary-foreground">Save</button></>}
-      {owner && <><SlotButtons slot={slot} hasPicture noCaption />{ov?.deleted && replaced && <button type="button" onClick={() => save.mutate({ deleted: false })} className="rounded border px-2 py-1">Show replacement to readers</button>}</>}
+      <PictureSlotControls slot={slot} src={src} owner={owner} noCaption />
       <p className="text-xs text-muted-foreground">Use the picture tools for upload, drawing and replacement requests. Only the owner can hide or show pictures; the picture and saved edits are retained.</p>
       {save.isError && <p role="alert" className="text-destructive">Could not save the picture change.</p>}
     </div>}

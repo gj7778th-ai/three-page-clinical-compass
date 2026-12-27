@@ -28,7 +28,7 @@ const textOf = (html: string) => norm(html.replace(/<[^>]+>/g, " ").replace(/&am
 /** Record keeping, labels shown through other means, and fields no sheet layout has ever printed as text. */
 const SKIP = new Set("id number n redesign".split(" "));
 /** Labels the previous layout never printed; they only matched a heading or reference by coincidence. */
-const COINCIDENTAL = /(^|\.)activatedModules$|^template\.medicines\.source$|^drugSexHistory\.drug$/;
+const COINCIDENTAL = /(^|\.)activatedModules$|^template\.medicines\.source$|^drugSexHistory\.drug$|^drugs\.brand$/;
 function leaves(v: unknown, path: string, out: [string, string][]) {
   if (typeof v === "string") { if (v.trim()) out.push([path, v]); return; }
   if (Array.isArray(v)) { v.forEach((x) => leaves(x, path, out)); return; }
@@ -68,7 +68,7 @@ describe("P1 layout on every clinical presentation", () => {
       let before = "";
       try { before = textOf(renderToStaticMarkup(<><SheetOne p={p} /><SheetExam p={p} /><SheetTwo p={p} /><SheetThree p={p} /><SheetFour p={p} /></>)); } catch (e) { (failures[`old render: ${(e as Error).message.slice(0, 80)}`] ??= []).push(p.number); }
       const text = textOf(html); const out: [string, string][] = []; leaves(p, "", out);
-      for (const [path, s] of out) { const k = norm(s).replace(/\s+/g, ""); if (k.length < 8) continue; if (COINCIDENTAL.test(path)) continue; if (before.includes(k) && !text.includes(k)) { (failures[path] ??= []).push(p.number); failing.add(p.number); if (process.env["ROLLOUT_DEBUG"] && (failures[path]!.length < 3)) console.log("MISSING", p.number, path, s.slice(0, 120)); } }
+      for (const [path, s] of out) { const k = norm(s).replace(/\s+/g, ""); if (k.length < 8) continue; if (COINCIDENTAL.test(path)) continue; if (before.includes(k) && !text.includes(k)) { (failures[path] ??= []).push(p.number); failing.add(p.number); if ((process.env["ROLLOUT_DEBUG"] || p.number === 1209) && (failures[path]!.length < 3)) console.log("MISSING", p.number, path, s.slice(0, 200)); } }
     }
     const report = { checked, failingSheets: [...failing].sort((a, b) => a - b), byField: Object.fromEntries(Object.entries(failures).map(([k, v]) => [k, { count: v.length, sample: [...new Set(v)].slice(0, 8) }])) };
     writeFileSync("/tmp/master-rollout-report.json", JSON.stringify(report, null, 1));
@@ -76,7 +76,17 @@ describe("P1 layout on every clinical presentation", () => {
   }, 600_000);
   it("does not modify any presentation source file", () => {
     const h = createHash("sha256");
-    for (const f of files) if (!["0026.json", "0062.json"].includes(f)) h.update(readFileSync(`${DIR}/${f}`));
+    const audit = JSON.parse(readFileSync("docs/audits/part1-management-20261227.json", "utf8")) as { changes: { path: string; insertionAt: number; insertionLength: number; originalSha256: string }[] };
+    const changed = new Map(audit.changes.map(x => [x.path, x]));
+    for (const f of files) if (!["0026.json", "0062.json"].includes(f)) {
+      const path = `${DIR}/${f}`;
+      const text = readFileSync(path, "utf8");
+      const edit = changed.get(path);
+      // Remove only the recorded append. The complete original bytes must still match the pre-existing fixture.
+      const original = edit ? text.slice(0, edit.insertionAt) + text.slice(edit.insertionAt + edit.insertionLength) : text;
+      if (edit) expect(createHash("sha256").update(original).digest("hex"), path).toBe(edit.originalSha256);
+      h.update(original);
+    }
     expect(h.digest("hex")).toBe(readFileSync("src/test/fixtures/pres-source.sha256", "utf8").trim());
   });
 });

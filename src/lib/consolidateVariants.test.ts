@@ -7,7 +7,7 @@ describe("Step 11 variant consolidation", () => {
     const variant = { variant: "Adult woman", ddx: "Iron deficiency with or without anaemia", clue: "Ask about heavy bleeding.", kind: "age-sex" as const };
     const result = consolidateVariants([row], [variant, variant]);
     expect(result.rows[0]).toMatchObject(row);
-    expect(result.rows[0]?.variantContexts).toEqual([{ variant: variant.variant, clue: variant.clue, kind: variant.kind }]);
+    expect(result.rows[0]?.variantContexts).toEqual([{ variant: variant.variant, ddx: variant.ddx, clue: variant.clue, kind: variant.kind }]);
     expect(result.remaining).toEqual([]);
     expect(row).not.toHaveProperty("variantContexts");
   });

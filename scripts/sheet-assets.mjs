@@ -57,9 +57,11 @@ export function sheetAssetsPlugin() {
     name: 'gp-atlas-static-sheets',
     configResolved(config) { root = config.root; syncSheetAssets(root); syncRefAssets(root); },
     configureServer(server) {
+      // A clinical batch can change thousands of sheets. Coalesce notifications instead of rescanning all sheets per file.
+      let sheetTimer, refTimer;
       server.watcher.on('all', (_event, file) => {
-        if (/[\\/]src[\\/]data[\\/](cardio|pres|cond)[\\/]\d+\.json$/.test(file)) syncSheetAssets(root);
-        if (/[\\/]src[\\/]data[\\/]refs[\\/][\w-]+\.html$/.test(file)) syncRefAssets(root);
+        if (/[\\/]src[\\/]data[\\/](cardio|pres|cond)[\\/]\d+\.json$/.test(file)) { clearTimeout(sheetTimer); sheetTimer = setTimeout(() => syncSheetAssets(root), 100); }
+        if (/[\\/]src[\\/]data[\\/]refs[\\/][\w-]+\.html$/.test(file)) { clearTimeout(refTimer); refTimer = setTimeout(() => syncRefAssets(root), 100); }
       });
     },
   };

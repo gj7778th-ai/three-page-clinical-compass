@@ -69,12 +69,12 @@ function sectionSymbol(n: string | undefined, title: string) {
 }
 
 /** Stepladder plate: numbered steps join by a down arrow and fold open/closed (all open in print). */
-export function Sec({ n, title, color, children, className = "" }: { n?: string; title: string; color: Color; children: ReactNode; className?: string }) {
+export function Sec({ n, title, color, children, className = "", pictureStep, extraPictureStep }: { n?: string; title: string; color: Color; children: ReactNode; className?: string; pictureStep?: string; extraPictureStep?: string }) {
   const [open, setOpen] = useState(true);
-  const Symbol = sectionSymbol(n, title);
+  const Symbol = sectionSymbol(pictureStep ?? n, title);
   useEffect(() => { const f = (e: Event) => setOpen((e as CustomEvent<boolean>).detail); window.addEventListener("sheet-steps", f); return () => window.removeEventListener("sheet-steps", f); }, []);
   return (
-    <section data-sheet-section={title} data-step={n?.replace(/^Step\s*/i, "")} data-section-tone={color} className={`sec ${color} ${n ? "step" : ""} ${className}`}>
+    <section data-picture-step={pictureStep} data-extra-picture-step={extraPictureStep} data-sheet-section={title} data-step={n?.replace(/^Step\s*/i, "")} data-section-tone={color} className={`sec ${color} ${n ? "step" : ""} ${className}`}>
       <h3 className="sec-h"><button type="button" data-step-toggle="" className="sheet-heading-toggle" onClick={() => setOpen((o) => !o)} aria-expanded={open}><Symbol aria-hidden="true" className="inline-block h-[1em] w-[1em] shrink-0 align-[-0.12em] mr-1" />{n && <span>{n.startsWith("Step") ? n : `Step ${n}`}.</span>}{title}<span aria-hidden className="no-print ml-auto pl-2">{open ? "▾" : "▸"}</span></button></h3>
       <div className={`sec-b ${open ? "" : "hidden print:block"}`}>{children}</div>
     </section>

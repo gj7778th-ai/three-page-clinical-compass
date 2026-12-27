@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import type { Presentation } from "@/lib/presentations";
 import { HX, ICE } from "@/lib/historyTemplate";
-import { openingQuestions, ADAPTIVE, ADAPTIVE_THIRD, AGENDA_QUESTION, TELL_ME_MORE } from "@/lib/complaintQuestions";
+import { openingQuestions, ADAPTIVE, ADAPTIVE_THIRD, AGENDA_QUESTION, CLOSING_CONCERN, TELL_ME_MORE } from "@/lib/complaintQuestions";
 import { isRequestPresentation } from "@/lib/nonClinical";
 import { chapterOfNumber } from "@/lib/chapterOf";
 import { mergeDiscriminatingQuestions, historyBucket } from "@/lib/discriminatingQuestions";
@@ -46,7 +46,7 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
       <div className={`sec-b history-flow ${open ? "" : "hidden print:block"}`}>
         <p className="text-[9pt] mb-1 print:hidden"><Link to="/guide/$slug" params={{ slug: "history-beyond-socrates" }} className="underline text-emerald-800">Which questions fit which problem – history-taking beyond SOCRATES</Link></p>
         <Group t={req ? "1. Opening – reason for the request (no SOCRATES)" : "1. Opening & adaptive questions"}>
-          <tr><td className="lbl">Open</td><td colSpan={2} className="history-question">What brings you in to see us today?</td></tr>
+          <tr><td className="lbl">Open</td><td colSpan={2} className="history-question">What brings you in today?</td></tr>
           <tr><td className="lbl">Explore</td><td colSpan={2} className="history-question">{TELL_ME_MORE}</td></tr>
           <tr><td className="lbl">Agenda</td><td colSpan={2} className="history-question">{AGENDA_QUESTION}</td></tr>
           {oq.third === ADAPTIVE_THIRD ? null : <tr><td className="lbl">Adapt</td><td colSpan={2} className="history-question">{oq.third}</td></tr>}
@@ -58,6 +58,7 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
         {own && ownBy("discriminator").length ? <Group t={ownName ? `Topic-specific questions – ${ownName}` : "Topic-specific questions"}>{ownBody(ownBy("discriminator"))}</Group> : null}
         {detailBy("discriminator").length ? <Group t="Detailed questions for this presentation" layout="detailed">{detailBody(detailBy("discriminator"))}</Group> : null}
         {by("discriminator").length ? <Group t="Discriminating questions (ask → possible condition → what a yes means)" layout="discriminator">{questionHead}{questionBody(by("discriminator"))}</Group> : null}
+        <p className="history-question mt-2">{CLOSING_CONCERN}</p>
       </div>
     </section>
     <section data-sheet-section="Other histories" data-step="2B" data-section-tone="teal" className="sec teal step">

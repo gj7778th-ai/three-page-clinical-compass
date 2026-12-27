@@ -1,5 +1,5 @@
 export type VariantDdx = { variant: string; ddx: string; clue: string; kind?: "age-sex" };
-export type VariantContext = { variant: string; clue: string; kind?: "age-sex" };
+export type VariantContext = { variant: string; clue: string; ddx: string; kind?: "age-sex" };
 
 /** Conservative exact matching only. Never split a shared clue or infer a diagnosis,
  * urgency or treatment. Preserve unmatched and multi-cause patterns verbatim. */
@@ -17,7 +17,7 @@ export function consolidateVariants<T extends { condition: string }>(rows: reado
     const name = normalize(variant.ddx);
     const matches = mapped.filter(row => name && normalize(row.condition) === name);
     if (matches.length === 1) {
-      matches[0]!.variantContexts.push({ variant: variant.variant, clue: variant.clue, ...(variant.kind ? { kind: variant.kind } : {}) });
+      matches[0]!.variantContexts.push({ variant: variant.variant, ddx: variant.ddx, clue: variant.clue, ...(variant.kind ? { kind: variant.kind } : {}) });
     } else {
       remaining.push(variant);
     }

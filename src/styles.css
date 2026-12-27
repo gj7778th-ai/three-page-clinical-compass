@@ -669,6 +669,20 @@ body.privileged, body.privileged .sheet, body.privileged .exam-module, body.priv
 .cp-line { word-break: normal; overflow-wrap: normal; display: block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--hl-answer); }
 .chest-pain-reference .cp-dose { color: var(--hl-drug); font-weight: 650; width: 26%; }
 .chest-pain-reference .cp-contra { color: var(--hl-danger); }
+/* The combined diagnostic/management table keeps all nine labelled columns. */
+.chest-pain-reference .cp-merged-management { table-layout: fixed; width: 100%; }
+.chest-pain-reference .cp-merged-management th, .chest-pain-reference .cp-merged-management td { min-width: 0 !important; width: auto !important; overflow-wrap: anywhere; font-size: 12.5px; }
+.chest-pain-reference .cp-merged-management td:first-child { font-size: 14px; }
+.cp-treatment-detail + .cp-treatment-detail { margin-top: 6px; padding-top: 5px; border-top: 1px dashed var(--border); }
+.cp-treatment-detail p { margin: 2px 0; }
+@media print {
+ .chest-pain-reference .cp-merged-management { display: table; }
+ .chest-pain-reference .cp-merged-management thead { display: table-header-group; }
+ .chest-pain-reference .cp-merged-management tbody { display: table-row-group; }
+ .chest-pain-reference .cp-merged-management tr { display: table-row; break-inside: avoid; }
+ .chest-pain-reference .cp-merged-management td { display: table-cell; }
+ .chest-pain-reference .cp-merged-management td::before { display: none; }
+}
 .cp-serious { display: block; color: var(--hl-danger); }
 .cp-serious b { color: inherit; }
 .cp-evidence { font-style: italic; }

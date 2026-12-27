@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { SlotButtons, usePictureSlot } from '@/components/PictureSpaces';
@@ -43,7 +43,7 @@ describe('reversible picture visibility', () => {
     const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
     render(<QueryClientProvider client={client}><Harness /></QueryClientProvider>);
     // The existing replacement row is loaded before the owner changes its visibility.
-    await screen.findByRole('button', { name: '🗑 Delete' });
+    await screen.findByRole('button', { name: '↺ Original' });
     fireEvent.click(screen.getByRole('button', { name: 'Hide' }));
     await screen.findByRole('button', { name: 'Show' });
     expect(state.stored.object_path).toBe('teaching/retained-picture.png');
@@ -63,12 +63,11 @@ describe('reversible picture visibility', () => {
   it('edits a caption without discarding the replacement file', async () => {
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     render(<QueryClientProvider client={client}><Harness /></QueryClientProvider>);
-    await screen.findByRole('button', { name: '🗑 Delete' });
+    await screen.findByRole('button', { name: '↺ Original' });
     fireEvent.click(screen.getByRole('button', { name: '✎ Edit caption' }));
     fireEvent.change(screen.getByRole('textbox', { name: 'Picture caption' }), { target: { value: 'Revised caption' } });
     fireEvent.click(screen.getByRole('button', { name: 'Save' }));
-    await screen.findByRole('button', { name: 'Hide' });
-    expect(state.stored.caption).toBe('Revised caption');
+    await waitFor(() => expect(state.stored.caption).toBe('Revised caption'));
     expect(state.stored.object_path).toBe('teaching/retained-picture.png');
     expect(state.update.mock.calls[0]?.[0]).not.toHaveProperty('object_path');
   });
@@ -83,6 +82,19 @@ describe('reversible picture visibility', () => {
     rerender(<QueryClientProvider client={client}><ClinicalPlates guide="functional-integrative-medicine" /></QueryClientProvider>);
     expect(screen.getByRole('img', { name: 'Retained plate' })).toHaveAttribute('src', '/replacement.png');
     expect(screen.getByRole('button', { name: 'Show' })).toBeVisible();
+  });
+  it('keeps Delete and Replace on hidden slots and preserves the uploaded file when deleting', async () => {
+    state.stored.action = 'hide';
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(<QueryClientProvider client={client}><Harness /></QueryClientProvider>);
+    await screen.findByRole('button', { name: 'Show' });
+    expect(screen.getByRole('button', { name: '🗑 Delete' })).toBeVisible();
+    expect(screen.getByText('⬆ Replace picture')).toBeVisible();
+    expect(screen.getByRole('button', { name: '✎ Edit caption' })).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: '🗑 Delete' }));
+    await waitFor(() => expect(state.update).toHaveBeenCalled());
+    expect(state.stored.object_path).toBe('teaching/retained-picture.png');
+    expect(state.stored.caption).toBe('Retained caption');
   });
 });
 import { movedPictureKey, spaceBase } from '@/lib/pictureKeys';

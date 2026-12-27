@@ -3,9 +3,10 @@ import { Flag } from "lucide-react";
 import { consolidateVariants, type VariantDdx } from "@/lib/consolidateVariants";
 import { clinicalIdentity } from "@/lib/clinicalMatching";
 import { GreenDrugs } from "@/components/GreenDrugs";
+import type { ManagementDetail } from "@/lib/mergedManagement";
 // Step 11 decision matrix (owner standard, 14 Dec 2026): five coloured groups × five columns, rows never split across pages.
 import { Points } from "@/components/studio/Points";
-export type Row = { tier: string; condition: string; features?: string | undefined; discriminator?: string | undefined; tests?: string | undefined; expected?: string | undefined; management?: string | undefined; disposition?: string | undefined };
+export type Row = { tier: string; condition: string; features?: string | undefined; discriminator?: string | undefined; tests?: string | undefined; expected?: string | undefined; management?: string | undefined; disposition?: string | undefined; treatments?: ManagementDetail[]; additionalManagement?: boolean };
 
 const GROUPS: [string, string, string, string][] = [
   ["A", "A. Common and likely", "bg-sec-green", "text-sec-green"], ["B", "B. Uncommon but clinically important", "bg-sec-orange", "text-sec-orange"], ["C", "C. Rare and very rare", "bg-sec-purple", "text-sec-purple"],
@@ -43,7 +44,7 @@ export function groupOf(tier: string, fiveTier: boolean): string {
   return "B";
 }
 
-export function Step11Matrix({ rows, masquerades, variants, professional = false, emphasis = false }: { rows: Row[]; masquerades?: { masquerade: string; clue: string }[] | undefined; variants?: VariantDdx[] | undefined; professional?: boolean; emphasis?: boolean }) {
+export function Step11Matrix({ rows, masquerades, variants, professional = false, emphasis = false, merged = false }: { rows: Row[]; masquerades?: { masquerade: string; clue: string }[] | undefined; variants?: VariantDdx[] | undefined; professional?: boolean; emphasis?: boolean; merged?: boolean }) {
   const five = professional || rows.some((r) => r.disposition === DISPO[r.tier]) || rows.some((r) => r.tier === "uncommon" || r.tier === "masquerade");
   const all = [...rows];
   const professionalLabels: Record<string, string> = { A: "A. Common consultation situations", B: "B. Additional governance or authority issues", C: "C. Complex arrangements", D: "D. Urgent ethical or legal concerns", E: "E. Misunderstandings and alternative explanations" };
@@ -57,15 +58,16 @@ export function Step11Matrix({ rows, masquerades, variants, professional = false
         return (
           <div key={g} className="min-w-0 overflow-x-auto">
             <div className={`rounded-t-[1.5mm] px-[2mm] py-[0.6mm] text-[0.85em] font-bold text-primary-foreground ${bg}`}>{emphasis && g === "D" ? <Flag aria-hidden="true" className="mr-1 inline-block h-[1em] w-[1em] fill-current align-[-0.12em]" /> : null}{professional ? professionalLabels[g] : label}{emphasis && g === "D" ? " – RED FLAG" : ""}</div>
-            <table className={`grid-t w-full ${emphasis ? "s11-emph" : ""}`}>
-              <thead><tr><th>{professional ? "Issue / situation" : "Condition"}</th><th>{professional ? "Recognising the issue" : "Cardinal features and distinguishing clues"}</th><th>{professional ? "Verification → expected findings" : "Investigations → expected positive findings"}</th><th>{professional ? "Recommended action" : "Brief management"}</th><th>Disposition and follow-up</th></tr></thead>
+            <table className={`grid-t w-full ${emphasis ? "s11-emph" : ""} ${merged ? "cp-table cp-merged-management" : ""}`} data-v2={merged ? "" : undefined}>
+              <thead><tr><th>{professional ? "Issue / situation" : "Condition"}</th><th>{professional ? "Recognising the issue" : "Cardinal features and distinguishing clues"}</th><th>{professional ? "Verification → expected findings" : "Investigations → expected positive findings"}</th><th>{professional ? "Recommended action" : merged ? "Initial management" : "Brief management"}</th>{merged ? <><th>Medication</th><th>Adult dose</th><th>Common side effects</th><th>Contraindications and cautions</th></> : null}<th>Disposition and follow-up</th></tr></thead>
               <tbody>{list.map((r, i) => (
                 <tr key={i} className="break-inside-avoid">
-                  <td className={`lbl font-bold ${tc}`}>{emphasis && g === "D" ? <Flag aria-label="Red flag – not to be missed" className="mr-1 inline-block h-[1em] w-[1em] fill-current align-[-0.12em]" /> : null}{r.condition}</td>
-                  <td>{r.features ? <Points text={r.features} /> : "—"}{r.discriminator ? <><br /><b>Clue:</b> {r.discriminator}</> : null}{r.variantContexts.map((v, i) => <div key={i} className="mt-1 border-l-2 border-sec-orange pl-1"><b>{v.kind === "age-sex" ? "Patient group: " : "Pattern: "}{v.variant}</b>{v.clue ? <> — {v.clue}</> : null}</div>)}</td>
-                  <td>{r.tests ? <span><Points text={r.tests.replace(/,\s+(?![^()]*\))/g, "; ")} /></span> : null}{r.expected ? <> → <b>{r.expected}</b></> : null}</td>
-                  <td>{r.management ? <GreenDrugs text={r.management} /> : "See Step 12"}</td>
-                  <td>{r.disposition}</td>
+                  <td data-label="Condition" className={`lbl font-bold ${tc}`}>{emphasis && g === "D" ? <Flag aria-label="Red flag – not to be missed" className="mr-1 inline-block h-[1em] w-[1em] fill-current align-[-0.12em]" /> : null}{r.condition}{r.additionalManagement ? <span className="cp-prompt">Additional existing management entry; not linked to a differential by name.</span> : null}</td>
+                  <td data-label="Cardinal features and distinguishing clues">{r.features ? <Points text={r.features} /> : "—"}{r.discriminator ? <><br /><b>Clue:</b> {r.discriminator}</> : null}{r.variantContexts.map((v, i) => <div key={i} className="mt-1 border-l-2 border-sec-orange pl-1"><b>{v.kind === "age-sex" ? "Patient group: " : "Pattern: "}{v.variant}</b>{v.ddx !== r.condition ? <span className="cp-prompt">{v.ddx}</span> : null}{v.clue ? <> — {v.clue}</> : null}</div>)}</td>
+                  <td data-label="Investigations and expected positive findings">{r.tests ? <span><Points text={r.tests.replace(/,\s+(?![^()]*\))/g, "; ")} /></span> : null}{r.expected ? <> → <b>{r.expected}</b></> : null}</td>
+                  <td data-label="Initial management">{r.management ? <GreenDrugs text={r.management} /> : merged ? (r.treatments?.some(t => t.note) ? null : r.treatments?.length ? "See the condition’s medication regimen alongside." : r.tier === "masquerade" ? "Existing masquerade clue; no additional treatment supplied." : "Condition-specific management awaits verification.") : "Management not supplied in this sheet."}{merged ? r.treatments?.map((t, i) => <div key={i} className="cp-treatment-detail">{t.monitoring ? <p><b>Monitor:</b> {t.monitoring}</p> : null}{t.note && t.note !== r.management ? <p>{t.note}</p> : null}{t.evidence ? <p className="cp-evidence">{t.evidence}</p> : null}</div>) : null}</td>
+                  {merged ? <>{(["medication", "dose", "se", "caution"] as const).map(field => <td key={field} data-label={{ medication: "Medication", dose: "Adult dose", se: "Common side effects", caution: "Contraindications and cautions" }[field]} className={field === "dose" ? "cp-dose" : field === "caution" ? "cp-contra" : undefined}>{r.treatments?.length ? r.treatments.flatMap((t, ti) => t.rows.map((x, xi) => <div className="cp-treatment-detail" key={`${ti}-${xi}`}>{t.rows.length > 1 || (r.treatments?.length ?? 0) > 1 || t.condition !== r.condition ? <span className="cp-line">{t.condition} · option {xi + 1}</span> : null}{field === "medication" ? <><span className="cp-line">{x.line}</span><span className="hl-drug" data-nohl="">{x.drug || (x.dose ? "Medication and dosing retained together — see Adult dose" : "No medication specified in this entry")}</span></> : field === "dose" ? <GreenDrugs text={x.dose || "No dose specified in this entry"} /> : x[field] || "Not specified in the supplied entry."}</div>)) : <span className="cp-prompt">{r.tier === "masquerade" ? "No additional treatment entry." : "Not supplied; verify for this condition."}</span>}</td>)}</> : null}
+                  <td data-label="Disposition and follow-up">{r.disposition}</td>
                 </tr>
               ))}</tbody>
             </table>

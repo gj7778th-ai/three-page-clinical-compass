@@ -70,9 +70,9 @@ const EBM = GP_AIDS.filter((a) => a.slug.startsWith("ebm-"));
 function Placeholder({ label, t }: { label: string; t: string }) {
   const editor = useIsOwner();
   if (topicIds.has(label)) return (
-    <Link to="/t/$id" params={{ id: label }} className="flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">
+    <ContentListItem kind="reference" id={`topic:${label}`}><Link to="/t/$id" params={{ id: label }} className="flex gap-3 rounded-md border bg-card p-3 font-medium hover:border-primary hover:bg-secondary">
       <span className="letter">{label}</span><span><KeywordTitle t={t} /></span>
-    </Link>
+    </Link></ContentListItem>
   );
   const g = label.startsWith("P") && !label.startsWith("PR") ? guideFor(t) : undefined;
   if (g) return (

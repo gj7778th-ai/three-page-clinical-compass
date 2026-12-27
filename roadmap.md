@@ -1,19 +1,33 @@
 # Open tasks (newest first)
 
+## 27 Dec 2026 — owner 07:29 UTC
+- [x] Read all 81 requests from 25–27 Dec; findings and unfinished work recorded in docs/audits/three-day-request-audit-20261227.json. Reading the requests does not complete their clinical content.
+- [x] Fix hidden/inactive picture and empty-slot controls; desktop/phone Add-picture checks passed on the seven reported pages; real hidden plate and original Atlas tools checked. Empty guide slots now recover after a chapter redraw. Signed-out tools absent in tested guides and care plans.
+- [ ] Clinical completion is still blocked on source-specific verification: missing management, unmatched signs and paediatric pictures, blue-dot crop, foetal-monitoring and remaining document audits. No speculative treatment or unlicensed picture added.
+- [ ] Earlier EBM main-chapter preservation tests still fail (five failures, known from the pre-existing chapter rewrite); new four uploaded EBM parts and DSP parts pass their own tests. The old main chapter was not replaced to make the tests pass.
+
+
+## 27 Dec 2026 — Part 1 merged diagnosis and management
+- [x] Final owner priority 07:37 UTC: merged Step 11/12 nine-column table complete; full preservation test passed across 1,688 eligible sheets.
+- [x] Combine Step 12 columns into Step 11, renumber following steps and retain old section picture identities; chest pain, asthma, diarrhoea and sheet 100 checked at 1280 and 474 px as owner, and chest pain signed out. Full-volume preservation check passed.
+- [x] Persisted 16,839 same-sheet matrix actions on 1,605 sheets; every append checked against its original action, original-byte preservation passed. This does not complete missing medication data.
+- [ ] Complete remaining condition-specific management and medication details from verified Australian sources. Exact-name inventory: docs/audits/part1-management-20261227.json; structural coverage is not clinical verification. Part 5 and additional masquerade treatments excluded.
+- [x] Final Step 2A short opening/closing wording applied in both history layouts; Step 1A unchanged. Four complete uploaded EBM parts embedded with 50 pictures, 20 restored formulas and A–Z term links. Signs audit and older EBM source preservation remain open.
+
 ## 26 Dec 2026 — approved plan 13:07 UTC (picture tools everywhere, then queued fixes)
 - [x] Owner 26 Dec 13:42 UTC: worked fictional example under every one of the 37 downloadable templates; both teleconsult handbooks shown inside the Teleconsultation chapter; Edit and Delete beside every article in Book, Guides, Pathways, GP Aids, Examination, Emergencies and ECG lists.
-- [ ] Care plan list and textbook topic (/t) cards have no Edit/Delete yet (their pages do not honour Delete).
-- [ ] NEXT (owner asked 13:44 and 13:55 UTC): fold Ebmmedstats, Medical Statistics Booklet and EBM booklet definitions into the EBM & Statistics chapter; then Type A treatment entries (item below).
+- [x] Care-plan and textbook-topic list controls and direct page Edit/Delete added; care-plan editor opened in the browser.
+- [x] Four EBM/statistics upload parts incorporated in full, formulas and source fragments retained; tests and desktop/phone checks passed.
 - [x] Part 1: one upload = one examination sheet; Edit picture tab on phone; "+ Add picture" on every reading page and MCQ/KFP question; checked on phone and desktop as owner and signed out (station formats in Exam Studio not yet covered).
 - [x] Owner 13:11 UTC: Delete and Replace beside Edit and Hide on every picture and picture space.
 - [x] Owner 13:12 UTC: 1,079 pictures from the three signs documents placed in three pictured pages plus a Clinical Signs front page (575 of 653 grid pictures captioned by column; 78 grid pictures and the volume pictures sit in page order without a caption of their own). Still open: Radiology_Signs_Images.zip (6 posters), facial/ocular and paediatric sign posters, missing-sign audit pictures.
 - [x] Owner 13:22 UTC: add-picture buttons restored in Genetics chapters (dropped after the page reloaded its text; small-heading chapters had none); Medical Statistics showed 94 in the check.
 - [x] Owner 13:31 UTC: red arrow points right at Step 1B on phone and desktop, level with the RED box.
 - [x] Step 1 arrows (red level with RED box, green down under GREEN box).
-- [ ] Step 1A/1B pathway wording; three opening questions in Step 1A; adaptive question as question 4 in Step 2A.
+- [x] Superseded opening placement: Step 1A unchanged; Step 2A now has the three exact short questions and a closing worries/concerns question, followed by existing detailed history. Tests passed.
 - [x] Domains box collapsed by default, arrow-only toggle.
 - [x] Owner 13:40 UTC: ISCE → OSCE in visible SOO/SAMP labels; exam domains vce → CCE. Hidden source identifiers retained to preserve all practice cases.
-- [ ] Remaining "AMC OSCE" wording (separate earlier task).
+- [x] Remaining AMC topics source label changed to "AMC Clinical"; no topics or IDs changed.
 - [ ] Saved uploads: Clinical Signs chapter with pictures, Genetics, EBM, diet links, DSP documents, foetal monitoring clean-up.
 - [ ] Treatment entries for every differential and not-to-be-missed condition on 1,876 Type A sheets (masquerades skipped), append-only, by chapter.
 

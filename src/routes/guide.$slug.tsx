@@ -15,6 +15,7 @@ import { CHAT_GUIDES } from "@/lib/chatGuides";
 import { chatGuide, guideParts } from "@/lib/chatGuides";
 import { GuidePart, GuidePartsContents } from "@/components/GuideParts";
 import { AtlasViewer } from "@/components/AtlasViewer";
+import { EbmTermIndex } from "@/components/EbmTermIndex";
 import { ClinicalPlates } from "@/components/ClinicalPlates";
 
 export const Route = createFileRoute("/guide/$slug")({
@@ -108,6 +109,7 @@ function GuideSheet() {
       </div>
       <GuideDownloads slug={slug} />
       <GuidePartsContents parts={guideParts(slug)} />
+      {state === "ok" && slug === "medical-statistics" && <EbmTermIndex />}
       <section className={`${tabFor(gi)} tab-card mb-3 rounded-md border bg-card`}>
         <div ref={ref} className="exam-module chat-guide [&_h2]:[color:var(--tab-c)] [&_h3]:[color:var(--tab-c)] p-3 text-[0.95rem] leading-relaxed">
           {state === "loading" && <p className="text-muted-foreground">Loading…</p>}

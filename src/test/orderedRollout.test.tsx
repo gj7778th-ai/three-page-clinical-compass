@@ -29,11 +29,11 @@ describe('consulting-room actions', () => {
     expect(details.open).toBe(false);
     expect(screen.queryByText('Empty green')).toBeNull();
   });
-  it('keeps asthma Amber wording in Step 18, not Step 1A', () => {
+  it('keeps asthma Amber wording in renumbered Step 17, not Step 1A', () => {
     const p = read('src/data/pres/0062.json');
     const dom = new DOMParser().parseFromString(renderToStaticMarkup(<MasterSheet p={p} />), 'text/html');
     expect(dom.querySelector('[data-step="1A"]')?.textContent).not.toContain('AMBER');
-    const closing = dom.querySelector('[data-step="18"]')!;
+    const closing = dom.querySelector('[data-step="17"]')!;
     expect(closing.textContent).toContain('AMBER');
     for (const line of p.redesign.actionCard.amber) expect(closing.textContent).toContain(line);
   });

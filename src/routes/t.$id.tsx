@@ -9,6 +9,9 @@ import { ComingSoon } from "@/components/ComingSoon";
 import { hiddenSheet } from "@/lib/hiddenSheets";
 import { useEffect, useRef } from "react";
 import { highlight } from "@/lib/highlight";
+import { PageEditor } from "@/components/PageEditor";
+import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
+import { useIsOwnerOnly, useOverride } from "@/lib/owner";
 
 export const Route = createFileRoute("/t/$id")({
   loader: async ({ params }) => {
@@ -39,6 +42,8 @@ function TopicPage() {
   const { id } = Route.useParams();
   const showProc = useShowProcedures();
   const isPr = id.startsWith("PR");
+  const owner = useIsOwnerOnly();
+  const { data: override } = useOverride("reference", `topic:${id}`);
   const chapter = (isPr ? procedures : skills).find((c) => c.name === d.chapter);
   const items = (chapter?.topics ?? []).map((t) => ({ id: `${isPr ? "PR" : "S"}${t.seq}`, title: t.t })).filter((t) => t.id === id || topicIds.has(t.id));
   const idx = items.findIndex((t) => t.id === id), prev = items[idx - 1], next = idx >= 0 ? items[idx + 1] : undefined;
@@ -46,14 +51,17 @@ function TopicPage() {
   if ((id.startsWith("PR") && !showProc) || d.html === null) return (
     <ComingSoon part="Part 4 – Procedures" />
   );
+  if (override?.deleted && !owner) return <Withdrawn />;
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
       {nav}
       <p className="mt-2 text-sm text-muted-foreground">{d.part} · {d.chapter} · {id}</p>
       <h1 className="font-display text-3xl font-bold text-primary">{d.title}</h1>
-      <HlArticle html={d.html ?? ""} />
+      <OwnerToolbar kind="reference" id={`topic:${id}`} source={d.html ?? ""} format="html" />
+      <PageEditor kind="reference" id={`topic:${id}`} html={override?.body ?? d.html ?? ""} original={d.html ?? ""} className="ref-doc mt-4" />
       <p className="mt-6 text-xs text-muted-foreground">Clinical reference only – verify against current RACGP, Therapeutic Guidelines and AMH.</p>
       {nav}
+      <OwnerToolbar kind="reference" id={`topic:${id}`} source={d.html ?? ""} format="html" />
     </main>
   );
 }

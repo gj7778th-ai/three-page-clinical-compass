@@ -8,11 +8,12 @@ export type Archetype =
   | "fever" | "dizziness" | "collapse" | "neuro" | "cardioResp" | "mental" | "sexual"
   | "child" | "chronicReview" | "toxin" | "genetic" | "general" | "trauma" | "allergy";
 
-export const OPENING = "What brings you in to see us today?";
+export const OPENING = "What brings you in today?";
 /** Owner (23 Dec 2026): always the second question, before the chronology anchor. */
 export const TELL_ME_MORE = "Tell me more about it.";
 /** Owner (27 Dec 2026): the third Step 2A question defines the agenda; the adaptive question follows as the fourth. */
-export const AGENDA_QUESTION = "Is there anything else you would like to cover today, and what are you most hoping to sort out in this visit?";
+export const AGENDA_QUESTION = "Anything else to discuss?";
+export const CLOSING_CONCERN = "Any worries or concerns about this?";
 /** Owner template (13 Dec 2026) 2.1: open, patient-centred adaptive questions asked before any framework. */
 export const ADAPTIVE: [string, string][] = [
   ["Story", "Can you tell me more about what has been happening?"],

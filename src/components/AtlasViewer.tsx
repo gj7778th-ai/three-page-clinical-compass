@@ -5,11 +5,17 @@ import { PictureLightbox } from '@/components/PictureLightbox';
 import { formatAtlas } from '@/lib/atlasLayout';
 import { atlasPictureKey } from '@/lib/atlasPictures';
 import { useAllOverrides, useIsOwnerOnly, useSaveOverride } from '@/lib/owner';
+import { useIsOwner } from '@/lib/owner';
+import { useRouterState } from '@tanstack/react-router';
+import { usePictureSlot, PictureSlotControls } from '@/components/PictureSpaces';
+import { imageKey } from '@/lib/pictureKeys';
 
 export function AtlasViewer({ html, slug }: { html: string; slug: string }) {
   const root = useRef<HTMLDivElement>(null);
   const markup = useMemo(() => ({ __html: html }), [html]);
   const owner = useIsOwnerOnly();
+  const editor = useIsOwner();
+  const page = useRouterState({ select: s => s.location.pathname });
   const { data: overrides } = useAllOverrides('atlas-picture');
   const [targets, setTargets] = useState<{ image: HTMLImageElement; node: HTMLDivElement; key: string }[]>([]);
   const [picture, setPicture] = useState<{ src: string; caption: string } | null>(null);
@@ -74,23 +80,19 @@ export function AtlasViewer({ html, slug }: { html: string; slug: string }) {
     watch(el);
     return () => { observers.forEach((o) => o.disconnect()); cleanups.forEach((c) => c()); };
   }, [html, slug]);
-  useEffect(() => {
-    targets.forEach(({ image, key }) => { image.hidden = !owner && !!overrides?.find((o) => o.key === key)?.deleted; });
-  }, [targets, overrides, owner]);
   const enlarge = (target: EventTarget | null) => {
     if (!(target instanceof HTMLImageElement)) return;
     setPicture({ src: target.src, caption: target.alt || 'Clinical teaching plate' });
   };
   return <>
-    <div ref={root} className="atlas-content" dangerouslySetInnerHTML={markup}
+    <div ref={root} data-no-picture-tools className="atlas-content" dangerouslySetInnerHTML={markup}
       onClick={(e) => enlarge(e.target)}
       onKeyDown={(e) => { if (e.key === 'Enter') enlarge(e.target); }} />
     {targets.map(({ image, node, key }, i) => {
       const deleted = overrides?.find((o) => o.key === key)?.deleted ?? false;
-      if (deleted && !owner) return null;
-      return createPortal(<div className="no-print flex flex-wrap gap-2 text-sm">
+      return createPortal(<div data-no-picture-tools className="no-print flex flex-wrap gap-2 text-sm">
         <button type="button" className="rounded border px-2 py-1 font-semibold text-primary" onClick={() => setPicture({ src: image.src, caption: image.alt || 'Clinical teaching plate' })}>Enlarge</button>
-        {owner && <AtlasDelete id={key} deleted={deleted} />}
+        <AtlasPictureTools image={image} node={node} page={page} id={key} deleted={deleted} editor={editor} owner={owner} />
       </div>, node, `${key}:${i}`);
     })}
     <PictureLightbox src={picture?.src ?? ''} caption={picture?.caption ?? ''} open={!!picture} onClose={() => setPicture(null)} top={picture ? <PictureBanner title={picture.caption} /> : null}>
@@ -99,14 +101,25 @@ export function AtlasViewer({ html, slug }: { html: string; slug: string }) {
   </>;
 }
 
-function AtlasDelete({ id, deleted }: { id: string; deleted: boolean }) {
+function AtlasPictureTools({ image, node, page, id, deleted, editor, owner }: { image: HTMLImageElement; node: HTMLDivElement; page: string; id: string; deleted: boolean; editor: boolean; owner: boolean }) {
   const save = useSaveOverride('atlas-picture', id);
+  const [original] = useState(() => image.getAttribute('src') ?? image.src);
+  const slot = usePictureSlot(page, imageKey(original));
+  const src = slot.row?.url ?? original;
+  const hidden = deleted || slot.row?.action === 'hide';
+  useEffect(() => {
+    image.src = src;
+    image.dataset['picKey'] = imageKey(original);
+    image.hidden = hidden && !owner;
+    node.hidden = hidden && !owner;
+    image.style.opacity = hidden && owner ? '0.4' : '';
+    if (slot.row?.caption) image.alt = slot.row.caption;
+  }, [image, node, src, hidden, owner, original, slot.row?.caption]);
+  if (!editor) return null;
   return <>
-    <button type="button" className="rounded border px-2 py-1 font-semibold text-destructive" disabled={save.isPending}
-      onClick={() => { if (deleted || confirm('Hide this picture from readers? The original stays available to restore.')) save.mutate({ deleted: !deleted }); }}>
-      {save.isPending ? 'Saving…' : deleted ? '↺ Restore picture' : '🗑 Delete picture'}
-    </button>
-    {deleted && <span className="text-muted-foreground">Hidden from readers</span>}
+    <PictureSlotControls slot={slot} src={src} owner={owner} />
+    {owner && deleted && <button type="button" className="rounded border px-2 py-1 font-semibold text-primary" disabled={save.isPending} onClick={() => { save.mutate({ deleted: false }); if (slot.row?.action === 'hide') slot.show.mutate(); }}>↺ Restore picture</button>}
+    {hidden && owner && <span className="text-muted-foreground">Hidden from readers</span>}
     {save.error && <span role="alert" className="text-destructive">Could not save: {save.error.message}</span>}
   </>;
 }

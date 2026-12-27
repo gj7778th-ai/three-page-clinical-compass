@@ -53,20 +53,37 @@ export function usePictureSlot(page: string, key: string) {
 const btn = "rounded border bg-background px-2 py-1 text-xs font-semibold";
 
 /** Owner-only Upload / Edit / Delete buttons for one picture slot. */
-export function SlotButtons({ slot, hasPicture, canHide, noCaption }: { slot: ReturnType<typeof usePictureSlot>; hasPicture: boolean; canHide?: boolean; noCaption?: boolean }) {
+export function SlotButtons({ slot, hasPicture, canHide, noCaption, manageVisibility = true, onEdit }: { slot: ReturnType<typeof usePictureSlot>; hasPicture: boolean; canHide?: boolean; noCaption?: boolean; manageVisibility?: boolean; onEdit?: () => void }) {
   const [editing, setEditing] = useState(false), [text, setText] = useState("");
   const err = slot.upload.error ?? slot.caption.error ?? slot.hide.error ?? slot.show.error ?? slot.reset.error;
   return <div data-no-picture-tools className="no-print mt-2 space-y-2 text-sm">
     <div className="flex flex-wrap gap-2">
+      {onEdit && <button type="button" className={btn} onClick={onEdit}>✎ Edit picture</button>}
       <label className={`${btn} cursor-pointer`}>{slot.upload.isPending ? "Uploading…" : hasPicture ? "⬆ Replace picture" : "⬆ Upload picture"}
         <input type="file" accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; if (f) slot.upload.mutate(f); e.target.value = ""; }} /></label>
       {hasPicture && !noCaption && <button type="button" className={btn} onClick={() => { setText(slot.row?.caption ?? ""); setEditing(!editing); }}>✎ Edit caption</button>}
-      {(slot.row || canHide) && <button type="button" className={`${btn} text-destructive`} disabled={slot.hide.isPending || slot.show.isPending} onClick={() => { if (slot.row?.action === "hide") slot.show.mutate(); else if (confirm("Hide this picture from readers? Its file, caption and replacement are preserved.")) slot.hide.mutate(); }}>{slot.row?.action === "hide" ? "Show" : "Hide"}</button>}
-      {slot.row && <button type="button" className={`${btn} text-destructive`} onClick={() => { if (confirm("Delete this picture? You can upload another one afterwards.")) slot.reset.mutate(); }}>🗑 Delete</button>}
+      {manageVisibility && (slot.row || canHide) && <button type="button" className={`${btn} text-destructive`} disabled={slot.hide.isPending || slot.show.isPending} onClick={() => { if (slot.row?.action === "hide") slot.show.mutate(); else if (confirm("Hide this picture from readers? Its file, caption and replacement are preserved.")) slot.hide.mutate(); }}>{slot.row?.action === "hide" ? "Show" : "Hide"}</button>}
+      {manageVisibility && (slot.row || hasPicture || canHide) && <button type="button" className={`${btn} text-destructive`} onClick={() => { if (confirm("Delete this picture from readers? Its file and caption stay available; Show restores it.")) slot.hide.mutate(); }}>🗑 Delete</button>}
+      {manageVisibility && slot.row && <button type="button" className={btn} onClick={() => { if (confirm("Remove the saved replacement and return to the original picture?")) slot.reset.mutate(); }}>↺ Original</button>}
     </div>
     {editing && <div className="flex flex-wrap gap-2"><input aria-label="Picture caption" value={text} onChange={(e) => setText(e.target.value)} className="min-w-0 flex-1 rounded border bg-background p-1" /><button type="button" className={btn} onClick={() => slot.caption.mutate(text.trim(), { onSuccess: () => setEditing(false) })}>Save</button></div>}
     {err && <p role="alert" className="text-destructive">{err instanceof Error ? err.message : "That did not save. Please try again."}</p>}
   </div>;
+}
+
+/** The same tap-friendly editor works on original, replaced, hidden and empty picture slots. */
+export function PictureSlotControls({ slot, src, owner, noCaption = false }: { slot: ReturnType<typeof usePictureSlot>; src: string | null; owner: boolean; noCaption?: boolean }) {
+  const [editing, setEditing] = useState(false);
+  return <>
+    <SlotButtons slot={slot} hasPicture={!!src} canHide noCaption={noCaption} manageVisibility={owner} onEdit={() => setEditing(true)} />
+    {editing && createPortal(<div data-picture-tools role="dialog" aria-label="Edit picture" className="no-print fixed inset-0 z-[70] flex items-start justify-center overflow-auto bg-black/60 p-1 sm:p-4" onClick={() => setEditing(false)}>
+      <div className="w-full max-w-4xl rounded-lg bg-background p-2 text-left shadow-xl sm:p-4" onClick={e => e.stopPropagation()}>
+        <div className="mb-3 flex items-center justify-between gap-2"><h2 className="font-display text-lg font-bold">Edit picture</h2><button type="button" aria-label="Close picture editor" className="text-2xl" onClick={() => setEditing(false)}>×</button></div>
+        <DrawCanvas background={src} busy={slot.upload.isPending} onClose={() => setEditing(false)} onSave={b => slot.upload.mutate(new File([b], "picture.png", { type: "image/png" }), { onSuccess: () => setEditing(false) })} />
+        {slot.upload.error && <p role="alert">The picture could not be saved. Please try again.</p>}
+      </div>
+    </div>, document.body)}
+  </>;
 }
 
 const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
@@ -77,7 +94,7 @@ export function HeadingPictureSpaces() {
   const owner = useIsOwnerOnly();
   const [targets, setTargets] = useState<{ key: string; node: HTMLDivElement }[]>([]);
   useEffect(() => {
-    if (/^\/(owner|account|subscribe|exam-studio|picture-library|book|atlas|contents|symptoms|freebies)\b/.test(path) || path === "/") return;
+    if (/^\/(owner|account|subscribe|exam-studio|picture-library)\b/.test(path) || path === "/") return;
     let sig = "", nodes: { key: string; node: HTMLDivElement }[] = [], t: ReturnType<typeof setTimeout> | undefined;
     const scan = () => {
       const skip = "nav,header,[data-no-picture-tools],[data-picture-space],dialog,[role=dialog]";
@@ -95,12 +112,15 @@ export function HeadingPictureSpaces() {
       const s = `${all.length}:` + all.map(title).join("|"); if (s === sig && nodes.every(({ node }) => node.isConnected)) return; sig = s;
       nodes.forEach(({ node }) => node.remove());
       const seen = new Map<string, number>();
-      nodes = all.map((h) => {
-        const base = sheet ? spaceBase(title(h), h.dataset["step"]) : slugify(title(h).replace(/[▾▸]/g, "")); const n = (seen.get(base) ?? 0) + 1; seen.set(base, n);
+      nodes = all.flatMap((h) => {
+        const base = sheet ? spaceBase(title(h), h.dataset["pictureStep"] ?? h.dataset["step"]) : slugify(title(h).replace(/[▾▸]/g, "")); const n = (seen.get(base) ?? 0) + 1; seen.set(base, n);
         const node = document.createElement("div"); node.dataset["pictureSpace"] = "1";
         if (h.matches("section.sec")) (h.querySelector(":scope > .sec-b") ?? h).append(node);
         else { let next = h.nextElementSibling; const tag = h.tagName.toLowerCase(); while (next && next.tagName !== h.tagName && next.tagName !== "H2" && !next.querySelector?.(tag)) next = next.nextElementSibling; if (next) next.before(node); else h.parentElement?.append(node); }
-        return { key: `space:${base}${n > 1 ? `-${n}` : ""}`, node };
+        const targets = [{ key: `space:${base}${n > 1 ? `-${n}` : ""}`, node }];
+        const extra = h.dataset["extraPictureStep"];
+        if (sheet && extra) { const legacy = document.createElement("div"); legacy.dataset["pictureSpace"] = "1"; (h.querySelector(":scope > .sec-b") ?? h).append(legacy); targets.push({ key: `space:${spaceBase("Treatment and management", extra)}`, node: legacy }); }
+        return targets;
       });
       // Pages without section headings also get a space at the top of the content.
       if (!sheet && !all.length) { const host = document.querySelector("main"); const h1 = host?.querySelector("h1"); if (host) { const node = document.createElement("div"); node.dataset["pictureSpace"] = "1"; if (h1 && !h1.closest(skip)) h1.after(node); else host.prepend(node); nodes.push({ key: "space:top", node }); } }

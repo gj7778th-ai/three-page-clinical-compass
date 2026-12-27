@@ -23,11 +23,11 @@ Chest pain (catalogue 26, P1) is the model. Source instructions: owner's "MASTER
 - This sequence is shared with `SheetExam` and explicitly activated investigation modules on mixed/advisory sheets. It needs no mass JSON rewrite or `redesign` block on those sheets; other master-template features still require sheet-by-sheet rollout.
 - Empty applicable sections retain their number with a source-content notice, not invented tests/scores. Unrecognised/combined test names are retained and flagged for placement review.
 - Compact tables and existing pictures/controls preserved. New office picture slots use `space:office-tests`; existing `space:investigations` stays with Step 7.
-- Step 11: five-group matrix plus related-sheet links (no separate "similar conditions" card).
-- Step 12: Condition · Medication · Adult dose · Common side effects · Contraindications and cautions; other causes; key medication tables; special groups.
-- Step 13: Procedures | Home care, monitoring, self-care; verified PBS notes in indigo.
-- Step 14: Drug · Indication · Side effects · Interactions · Monitoring.
-- Steps 15–19 separate cards; Domains of General Practice without a number.
+- Step 11 (owner 27 Dec 2026): merged differential and treatment matrix: Condition · Cardinal features/clues · Investigations/expected findings · Initial management · Medication · Adult dose · Common side effects · Contraindications/cautions · Disposition/follow-up. Exact full-name or explicit authored `covers` matches only; unmatched treatment entries remain visible. Key medication tables and special-group notes stay here.
+- Step 12 (formerly 13): Procedures | Home care, monitoring, self-care; verified PBS notes in indigo.
+- Step 13 (formerly 14): Drug · Indication · Side effects · Interactions · Monitoring.
+- Steps 14–18 (formerly 15–19) remain separate cards; Domains of General Practice without a number.
+- Section picture storage identities retain old step numbers through `data-picture-step`; the merged Step 11 also retains its old Step 12 picture space. Visible step numbers and navigation use the new sequence.
 - Colours: `src/lib/clinicalHighlight.ts` (terms from the sheet's own conditions and medicines); icons: `src/lib/clinicalIcons.ts`.
 
 ## Chest pain audit notes

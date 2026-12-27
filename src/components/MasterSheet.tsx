@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useHydrated } from "@tanstack/react-router";
 import { clinicalMeaning, emptyColumns, effectiveChestHistory, type ChestHistoryItem } from "@/lib/chestPainFormatting";
 import { DeviceBrand } from "./DeviceBrand";
-import { adaptiveQuestion, AGENDA_QUESTION, TELL_ME_MORE } from "@/lib/complaintQuestions";
+import { adaptiveQuestion, AGENDA_QUESTION, CLOSING_CONCERN, TELL_ME_MORE } from "@/lib/complaintQuestions";
 import { workKind, workHistory, workExamination, workCertificate, workPlan, WORK_LINKS } from "@/lib/workInjury";
 import { genericName, redesignFor, type Redesign, type HistoryAsk } from "@/lib/masterTemplate";
 import { highlightClinical, termsFromNames } from "@/lib/clinicalHighlight";
@@ -23,6 +23,7 @@ import { findSignImagesFor } from "@/lib/signs";
 import { familyPattern } from "@/lib/gpAtlas";
 import { useAllOverrides } from "@/lib/owner";
 import { Step11Matrix, buildRows } from "./Step11Matrix";
+import { completeDiagnosticRows, mergeManagement } from "@/lib/mergedManagement";
 import { splitDdx } from "@/lib/ddxTiers";
 import { TemplateDetails } from "./TemplateDetails";
 import { ConsultDomains } from "./ConsultDomains";
@@ -38,7 +39,7 @@ import { assessmentPathway } from "@/lib/assessmentPathway";
 type Link5 = { q: string; answers: { answer: string; pointsTo: string; why: string }[] };
 type Sheet = Presentation & { redesign?: Redesign; chestPainHistory?: ChestHistoryItem[]; shortTitle?: string };
 const chapterOf = new Map(presentationChapters.flatMap((c) => c.items.map((i) => [i.n, { name: c.name, seq: i.seq }] as const)));
-const NAV = [["Overview", "overview"], ["Triage", "1A"], ["History", "2A"], ["Examination", "3"], ["Office tests", "5"], ["Risk assessment", "6"], ["Further tests", "7"], ["Pathology", "8"], ["Imaging", "9"], ["Differentials", "11"], ["Treatment", "12"], ["Medicines", "14"], ["Follow-up", "17"], ["Safety net", "18"], ["Domains", "domains"]] as const;
+const NAV = [["Overview", "overview"], ["Triage", "1A"], ["History", "2A"], ["Examination", "3"], ["Office tests", "5"], ["Risk assessment", "6"], ["Further tests", "7"], ["Pathology", "8"], ["Imaging", "9"], ["Diagnosis & management", "11"], ["Home care", "12"], ["Medicines", "13"], ["Follow-up", "16"], ["Safety net", "17"], ["Domains", "domains"]] as const;
 
 function Field({ name, children, tone }: { name: string; children: ReactNode; tone?: "limit" | "ask" }) {
   return <div className="cp-field" data-tone={tone}><strong>{name}</strong><div>{children}</div></div>;
@@ -58,7 +59,7 @@ function History({ p, r }: { p: Sheet; r: Redesign }) {
   const rows = effectiveChestHistory(p as Parameters<typeof effectiveChestHistory>[0]);
   const areas = new Map(rows.map((h) => [h.area, h]));
   const links = (p.template as { questionLinks?: Link5[] } | undefined)?.questionLinks;
-  let n = 2;
+  let n = 4;
   const ask = (item: HistoryAsk) => {
     const h = item.idx !== undefined ? rows[item.idx] : item.area ? areas.get(item.area) : undefined;
     const question = item.q ?? h?.question ?? "";
@@ -86,13 +87,15 @@ function History({ p, r }: { p: Sheet; r: Redesign }) {
         <li><p className="cp-question"><span className="cp-num">1</span>What brings you in today?</p><p className="cp-reply"><b>Patient:</b> “{r.patientReply}”</p></li>
         <li><p className="cp-question"><span className="cp-num">2</span>{TELL_ME_MORE}</p></li>
         <li><p className="cp-question"><span className="cp-num">3</span>{AGENDA_QUESTION}</p></li>
-        <li><p className="cp-question"><span className="cp-num">4</span>{/tell me more|^when did .* (start|begin)\??$|^how long have you had/i.test(r.secondQuestion) ? adaptiveQuestion(p.presentation) : r.secondQuestion}</p></li>
+        
       </ol>
+      <ol className="cp-asks"><li><p className="cp-question"><span className="cp-num">4</span>{/tell me more|^when did .* (start|begin)\??$|^how long have you had/i.test(r.secondQuestion) ? adaptiveQuestion(p.presentation) : r.secondQuestion}</p></li></ol>
       {r.history.map((g) => <section className="cp-history-group" key={g.group}><h4 className="cp-group-h">{g.group === "Original focused respiratory questions" ? "Additional respiratory questions" : g.group}</h4><ol className="cp-asks">{g.items.map(ask)}</ol></section>)}
       {(r.actionCard || r.derived) && (p.openingQuestions?.length || p.discriminators?.length) ? <details className="cp-source-detail"><summary>Additional questions</summary>
         {(p.openingQuestions as unknown as (string | { patientSays: string; ask: string; pointsTo: string })[] | undefined)?.map((x, i) => typeof x === "string" ? <p className="cp-question" key={i}>{x}</p> : <div className="cp-field" key={i}><strong>“{x.patientSays}”</strong><p>{x.ask}</p><p className="cp-prompt">{x.pointsTo}</p></div>)}
         {p.discriminators?.map((x, i) => <div className="cp-field" key={i}><strong>{x.cause}</strong><p>{x.question}</p><p className="cp-positive-finding" data-nohl="">{x.positive}</p><p>{x.followUp}</p></div>)}
       </details> : null}
+      <p className="cp-question cp-history-close">{CLOSING_CONCERN}</p>
     </Sec>
     <Sec n="2B" title="Risk factors and other histories" color="teal" className="cp-step2b">
       {p.riskFactors?.length ? <><Sub icon="riskFactors">Risk factors to ask about</Sub>
@@ -178,19 +181,22 @@ function Examination({ p, r }: { p: Sheet; r: Redesign }) {
 
 function Management({ p, r }: { p: Sheet; r: Redesign }) {
   const d = p.differentials ?? { common: [], lessCommon: [], rare: [] };
-  const rows = p.template?.ddxRows?.length ? p.template.ddxRows : buildRows(p as Parameters<typeof buildRows>[0], (l) => splitDdx(l));
+  // Authored redesigns deliberately replace some unsafe legacy regimens: never revive those through the differential-list path.
+  const rows = completeDiagnosticRows(p.template?.ddxRows ?? [], buildRows({ ...p, conditionMgmt: r.derived ? p.conditionMgmt : [] } as Parameters<typeof buildRows>[0], (l) => splitDdx(l)));
+  const treatment = r.treatment.map(t => { const src = t.source === undefined ? undefined : p.conditionMgmt?.[t.source]; const monitoring = t.monitoring ?? src?.monitoring; const evidence = t.evidence ?? src?.evidence; return { ...t, ...(monitoring ? { monitoring } : {}), ...(evidence ? { evidence } : {}) }; });
+  const merged = mergeManagement(rows, treatment);
   const covered = new Set(r.treatment.flatMap((t) => t.covers ?? []));
   const others = r.derived ? [] : (p.template?.ddxRows ?? []).filter((x) => !covered.has(x.condition));
   const own = !!(r.actionCard || r.derived);
   const asthma = !!r.actionCard && !r.derived;
-  const urgent = new Set((p.template?.ddxRows ?? []).filter((x) => x.tier === "mustNotMiss").map((x) => x.condition));
   const fam = familyPattern(p.presentation);
   const home = [["Home care and monitoring", "monitoring", p.homeCare], ["Home remedies and self-care", "homeCare", p.homeRemedies]] as const;
   const hasHome = home.some(([, , items]) => items?.length);
   return <FitSheet>
     {fam ? <Sec title={`Pattern → likely cause → action (${fam.name})`} color="purple"><Bullets items={fam.branches} /><p><b>Disposition:</b> {fam.mgmt}</p></Sec> : null}
-    <Sec n="11" title="Differential diagnoses – recognition, investigation and management" color="blue">
-      <Step11Matrix rows={rows} masquerades={p.masquerades} variants={p.variantDdx} emphasis />
+    <Sec n="11" pictureStep="11" extraPictureStep="12" title="Differential diagnoses, investigations and management" color="blue">
+      <Step11Matrix rows={merged.rows} masquerades={p.masquerades} variants={p.variantDdx} emphasis merged />
+      {merged.additional.length ? <><Sub icon="medicines">Additional existing management entries</Sub><Step11Matrix rows={merged.additional} emphasis merged /></> : null}
       {own && (d.common?.length || d.lessCommon?.length || d.rare?.length) ? <details className="cp-source-detail" open={asthma}><summary>Additional differential descriptions</summary>
         <div className="cp-card-grid">{([["Common", d.common], ["Less common", d.lessCommon], ["Rare", d.rare]] as const).filter(([, items]) => items?.length).map(([name, items]) => <div key={name}><h4 className="cp-sub">{name}</h4><Bullets items={items} /></div>)}</div>
       </details> : null}
@@ -199,21 +205,14 @@ function Management({ p, r }: { p: Sheet; r: Redesign }) {
         {p.masquerades?.length ? <div><Sub icon="differential">Masquerades to rule out</Sub><ul className="cp-list">{p.masquerades.map((m) => <li key={m.masquerade}><b>{m.masquerade}:</b> {m.clue}</li>)}</ul></div> : null}
         {p.notToBeMissed?.length ? <div><Sub icon="redFlag">Not to be missed – actively exclude</Sub><ul className="cp-list">{p.notToBeMissed.map((m) => <li key={m.condition}><Flagged /><b className="hl-warn">{m.condition}:</b> {m.why} <span className="cp-prompt">Exclude with: {m.ruleOut}</span></li>)}</ul></div> : null}
       </div> : null}
-    </Sec>
-    {r.treatment.length || others.length || r.keyMeds?.length ? <Sec n="12" title="Treatment and management – condition, medication, adult dose, side effects, cautions" color="blue">
-      <table className="grid-t cp-table cp-striped" data-v2=""><thead><tr><th>Condition</th>{r.derived ? <th>Medication and dose</th> : <><th>Medication</th><th>Adult dose</th></>}<th>Common side effects</th><th>Contraindications and cautions</th></tr></thead>
-        <tbody>{r.treatment.flatMap((t, ti) => { const src = t.source === undefined ? undefined : p.conditionMgmt?.[t.source]; const monitoring = t.monitoring ?? src?.monitoring; const evidence = t.evidence ?? src?.evidence; return t.rows.map((x, i) => <tr key={`${t.condition}-${i}`} data-band={ti % 2 ? "b" : "a"}>
-          {i === 0 ? <td className="lbl cp-condition" rowSpan={t.rows.length} data-label="Condition" data-urgent={t.covers?.some((c) => urgent.has(c)) ? "" : undefined}><span className="cp-cond" data-nohl="">{t.covers?.some((c) => urgent.has(c)) ? <Flagged /> : null}{t.condition}</span>{monitoring ? <span className="cp-prompt"><b>Monitor:</b> {monitoring}</span> : null}{t.note ? <span className="cp-prompt">{t.note}</span> : null}{evidence ? <span className="cp-prompt cp-evidence">{evidence}</span> : null}</td> : null}
-          {r.derived ? <td data-label="Medication and dose" className="cp-dose">{x.dose}</td> : <><td data-label="Medication"><span className="cp-line">{x.line}</span><span className="hl-drug" data-nohl="">{x.drug}</span></td>
-          <td data-label="Adult dose" className="cp-dose">{x.dose}</td></>}<td data-label="Common side effects">{x.se}</td><td data-label="Contraindications and cautions" className="cp-contra">{x.caution}</td></tr>); })}</tbody></table>
       {others.length ? <><Sub icon="referral">Other causes – medicines are not the first step</Sub>
         <table className="grid-t cp-table cp-striped" data-v2=""><thead><tr><th>Condition</th><th>Initial management</th><th>Disposition</th></tr></thead><tbody>{others.map((x) => <tr key={x.condition}><td className="lbl cp-condition" data-label="Condition" data-urgent={x.tier === "mustNotMiss" ? "" : undefined}><span className="cp-cond" data-nohl="">{x.tier === "mustNotMiss" ? <Flagged /> : null}{x.condition}</span></td><td data-label="Initial management">{x.management}</td><td data-label="Disposition">{x.disposition}</td></tr>)}</tbody></table></> : null}
       {r.keyMeds?.map((k) => <div key={k.indication}><Sub icon="medicines">Key medication table – {k.indication}</Sub>
         <table className="grid-t cp-table cp-striped cp-keymeds" data-v2=""><thead><tr><th>Drug class</th><th>All options and adult dose</th></tr></thead><tbody>{k.classes.map(([c, o]) => <tr key={c}><td className="lbl" data-label="Drug class">{c}</td><td data-label="All options and adult dose"><ul className="cp-inline">{o.split(" · ").map((x) => <li key={x}>{x}</li>)}</ul></td></tr>)}</tbody></table></div>)}
       {r.medNotes?.length ? <><Sub icon="caution">Dose adjustments and special groups</Sub><ul className="cp-list cp-two">{r.medNotes.map(([g, t]) => <li key={g}><b>{g}:</b> {t}</li>)}</ul></> : null}
       {r.medFootnote ? <p className="cp-prompt">{r.medFootnote}</p> : null}
-    </Sec> : null}
-    {p.procedures?.length || hasHome || r.pbs?.length ? <Sec n="13" title="Procedures, home care, monitoring and self-care" color="purple">
+    </Sec>
+    {p.procedures?.length || hasHome || r.pbs?.length ? <Sec n="12" pictureStep="13" title="Procedures, home care, monitoring and self-care" color="purple">
       <div className={p.procedures?.length && hasHome ? "cp-two-col" : undefined}>
         {p.procedures?.length ? <div><Sub icon="procedure">Procedures and clinical interventions</Sub>
           <ul className="cp-list">{p.procedures.map((x, i) => <li key={`${x.procedure}-${i}`}><b>{x.procedure}:</b> {x.indication}</li>)}</ul>
@@ -225,9 +224,9 @@ function Management({ p, r }: { p: Sheet; r: Redesign }) {
         <ul>{r.pbs.map((x) => <li key={x.drug}><b>{x.drug}:</b> {x.listing}. {x.note} <a href={x.url} target="_blank" rel="noreferrer">pbs.gov.au</a></li>)}</ul>
         <p>Checked {r.pbsChecked}. Subsidy rules are separate from clinical indication. {r.pbsUnverified}</p></div> : null}
     </Sec> : null}
-    {p.drugs?.length || r.drugRef?.length || p.interactionAlerts?.length || p.specialPopulations?.length ? <Sec n="14" title="Drug reference – indication, side effects, interactions, monitoring" color="purple">
+    {p.drugs?.length || r.drugRef?.length || p.interactionAlerts?.length || p.specialPopulations?.length ? <Sec n="13" pictureStep="14" title="Drug reference – indication, side effects, interactions, monitoring" color="purple">
       <table className="grid-t cp-table cp-striped" data-v2=""><thead><tr><th>Drug</th><th>Indication</th><th>Side effects</th><th>Interactions</th><th>Monitoring</th></tr></thead>
-        <tbody>{p.drugs?.map((x, i) => <tr key={`${x.drug}-${i}`}><td className="lbl" data-label="Drug"><span className="hl-drug" data-nohl="">{r.derived || isDeviceProduct(`${x.class} ${x.drug}`) ? x.drug : genericName(x.drug)}</span><DeviceBrand drug={x.drug} cls={x.class} dose={x.dose} /><span className="cp-prompt">{x.class}</span>{own && <>{x.dose ? <span className="cp-dose">{x.dose}</span> : null}{x.contraindications ? <span className="cp-contra"><b>Contraindications:</b> {x.contraindications}</span> : null}{x.pbs ? <span className="cp-prompt">{asthma ? "Original PBS label (not reverified)" : "PBS (as recorded – check the current listing)"}: {x.pbs}</span> : null}</>}</td><td data-label="Indication">{x.indication}</td><td data-label="Side effects">{x.sideEffects}</td><td data-label="Interactions" className="cp-contra">{x.interactions}</td><td data-label="Monitoring">{x.monitoring}</td></tr>)}
+        <tbody>{p.drugs?.map((x, i) => <tr key={`${x.drug}-${i}`}><td className="lbl" data-label="Drug"><span className="hl-drug" data-nohl="">{r.derived || isDeviceProduct(`${x.class} ${x.drug}`) ? x.drug : genericName(x.drug)}</span><DeviceBrand drug={x.drug} cls={x.class} dose={x.dose} />{x.brand && isDeviceProduct(`${x.class} ${x.drug}`) ? <span className="cp-prompt">Device names in supplied sheet: {x.brand}</span> : null}<span className="cp-prompt">{x.class}</span>{own && <>{x.dose ? <span className="cp-dose">{x.dose}</span> : null}{x.contraindications ? <span className="cp-contra"><b>Contraindications:</b> {x.contraindications}</span> : null}{x.pbs ? <span className="cp-prompt">{asthma ? "Original PBS label (not reverified)" : "PBS (as recorded – check the current listing)"}: {x.pbs}</span> : null}</>}</td><td data-label="Indication">{x.indication}</td><td data-label="Side effects">{x.sideEffects}</td><td data-label="Interactions" className="cp-contra">{x.interactions}</td><td data-label="Monitoring">{x.monitoring}</td></tr>)}
           {r.drugRef?.map((x) => <tr key={x.drug}><td className="lbl" data-label="Drug"><span className="hl-drug" data-nohl="">{x.drug}</span><span className="cp-prompt">{x.cls}</span></td><td data-label="Indication">{x.indication}</td><td data-label="Side effects">{x.se}<span className="cp-serious"><b>Serious:</b> {x.serious}</span></td><td data-label="Interactions" className="cp-contra">{x.interactions}</td><td data-label="Monitoring">{x.monitoring}</td></tr>)}</tbody></table>
       <div className="cp-two-col">
         {p.interactionAlerts?.length ? <div className="cp-warning"><Sub icon="contraindication">High-risk interactions</Sub><Bullets items={p.interactionAlerts} /></div> : null}
@@ -240,17 +239,17 @@ function Management({ p, r }: { p: Sheet; r: Redesign }) {
 
 function Closing({ p, r }: { p: Sheet; r: Redesign }) {
   return <FitSheet>
-    {p.chronicPrevention?.length ? <Sec n="15" title="Prevention and risk factors" color="green"><Bullets items={p.chronicPrevention} /></Sec> : null}
-    {p.patientEducation?.length ? <Sec n="16" title="Patient education" color="blue"><Bullets items={p.patientEducation} /></Sec> : null}
-    {p.followUp?.length || p.referral?.length ? <Sec n="17" title="Follow-up and referral" color="orange">
+    {p.chronicPrevention?.length ? <Sec n="14" pictureStep="15" title="Prevention and risk factors" color="green"><Bullets items={p.chronicPrevention} /></Sec> : null}
+    {p.patientEducation?.length ? <Sec n="15" pictureStep="16" title="Patient education" color="blue"><Bullets items={p.patientEducation} /></Sec> : null}
+    {p.followUp?.length || p.referral?.length ? <Sec n="16" pictureStep="17" title="Follow-up and referral" color="orange">
       <Bullets items={p.followUp} />
       {p.referral?.length ? <table className="grid-t cp-table cp-striped" data-v2=""><thead><tr><th>Refer to</th><th>When</th></tr></thead><tbody>{p.referral.map((x, i) => <tr key={`${x.specialist}-${i}`}><td className="lbl" data-label="Refer to"><span className="hl-refer" data-nohl="">{x.specialist}</span></td><td data-label="When">{x.when}</td></tr>)}</tbody></table> : null}
     </Sec> : null}
-    {p.safetyNet?.length || r.actionCard?.amber?.length ? <Sec n="18" title="Safety-netting" color="red">
+    {p.safetyNet?.length || r.actionCard?.amber?.length ? <Sec n="17" pictureStep="18" title="Safety-netting" color="red">
       <ActionDisclosure tone="unwell" title="AMBER — Safety-netting and review advice" items={r.actionCard?.amber ?? []} />
       <Bullets items={p.safetyNet} />
     </Sec> : null}
-    {p.takeHome?.length ? <Sec n="19" title="Key take-home points" color="green"><Bullets items={p.takeHome} /></Sec> : null}
+    {p.takeHome?.length ? <Sec n="18" pictureStep="19" title="Key take-home points" color="green"><Bullets items={p.takeHome} /></Sec> : null}
     <TemplateDetails t={p.template} />
     <ConsultDomains p={p} carePlanVerified={!r.actionCard && !r.derived} />
     {p.references?.length ? <p className="cp-prompt"><b>References:</b> {p.references.join(" · ")}</p> : null}

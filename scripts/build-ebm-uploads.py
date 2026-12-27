@@ -294,7 +294,8 @@ def build():
                 body.append(f'<li class="num">{fx(b[1])}</li>' if b[2] else f'<li>{fx(b[1])}</li>')
             elif t == 'math':
                 key = ' | '.join(x[2] for x in b[1])
-                if key in FORMULAS: body.append(f'<p class="formula">{E(FORMULAS[key])}</p>')
+                if key in FORMULAS:
+                    body.append(f'<p class="formula" data-restored-formula="">{E(FORMULAS[key])}</p><details class="formula-source"><summary>Original formula fragments (source typesetting)</summary><p>{E(key)}</p></details>')
                 elif len(b[1]) == 1: body.append(f'<p class="formula">{E(key)}</p>'); kept_words += len(key.split()); formula_words[0] -= len(key.split())
                 else: unknown.append(key); body.append(f'<p class="formula">{E(key)}</p>')
             elif t == 'table': body.append(fx(table_html([[E(c) for c in r] for r in b[1]])))
@@ -318,7 +319,7 @@ def build():
         (OUT / f'{slug}.html').write_text(f'<!--owner-full-chapter-->\n{style}<article class="edu"><p class="note">Owner-supplied teaching document, shown in full and in its original order.</p>{nav}<div data-source-body>{"".join(body)}</div></article>\n')
         src_words = kept_words + table_words - sum(len(k.split()) for k in [] )
         out_words += sum(len(html.unescape(m).split()) for m in re.findall(r'<p class="formula">(.*?)</p>', ''.join(body)) if html.unescape(m) not in FORMULAS.values())
-        audit.append({'slug': slug, 'source': name, 'sha256': layout['_sha256'][slug], 'source_words_kept': src_words, 'page_words': out_words, 'difference': out_words - src_words,
+        audit.append({'slug': slug, 'source': name, 'sha256': layout['_sha256'][slug], 'source_words_kept': src_words, 'page_words': out_words, 'difference': out_words - src_words, 'word_count_note': 'Position-extracted words and HTML words differ at bold runs and restored formula fragments; originals are retained under each restored formula. These counts are not an exact token-parity certification.', 'unresolved_formulas': unknown,
                       'lines_left_out': dropped, 'formulas_retyped': sum(1 for m in re.findall(r'<p class="formula">(.*?)</p>', ''.join(body)) if html.unescape(m) in FORMULAS.values()), 'pictures': n_img, 'pictures_missing_pointer': missing, 'headings': counter['n'], 'corrections': [{'from': a, 'to': b, 'why': w} for _, a, b, w in fixes]})
         print(slug, 'words', src_words, '->', out_words, 'pictures', n_img, 'missing', missing, 'left out', dropped, flush=True)
     # terms of the existing chapter, matched by heading text at display time
