@@ -26,13 +26,15 @@ export function completeDiagnosticRows(authored: readonly DiagnosticRow[], liste
   return result;
 }
 
-/** Preserve all treatment rows and all unmatched treatments; never infer treatment from a similar name. */
+/** Preserve all supplied treatment text; empty legacy options do not obscure a supplied regimen. */
 export function mergeManagement(rows: readonly DiagnosticRow[], treatments: readonly ManagementDetail[]): { rows: ManagedRow[]; additional: ManagedRow[]; missing: string[] } {
   const used = new Set<ManagementDetail>();
   const merged = rows.map(row => {
     const matches = treatments.filter(t => treatmentMatches(t, row.condition));
     matches.forEach(t => used.add(t));
-    return { ...row, treatments: matches };
+    const supplied = (x: ManagementDetail["rows"][number]) => [x.line, x.drug, x.dose, x.se, x.caution].some(value => value?.trim());
+    const hasRegimen = matches.some(t => t.rows.some(supplied));
+    return { ...row, treatments: hasRegimen ? matches.map(t => ({ ...t, rows: t.rows.filter(supplied) })) : matches };
   });
   const additional = treatments.filter(t => !used.has(t)).map(t => ({ tier: "common", condition: t.condition, treatments: [t], additionalManagement: true }));
   const missing = merged.filter(row => row.tier !== "masquerade" && !row.management?.trim() && !row.treatments.some(t => t.rows.some(x => x.dose.trim() || x.drug.trim()))).map(row => row.condition);

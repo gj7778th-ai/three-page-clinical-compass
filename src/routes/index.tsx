@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import logoAsset from "@/assets/vce-emblem.png.asset.json";
+import logoAsset from "@/assets/sea-green-vce-emblem.png.asset.json";
 import { useHubProjects, type HubProject } from "@/lib/hubProjects";
 import { Foreword } from "@/components/Foreword";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -57,7 +57,7 @@ function Hub() {
     <div className="flex min-h-screen flex-col bg-background">
       <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-6 py-12 text-center">
         <div className="mb-6 rounded-2xl bg-white p-2 shadow-sm ring-1 ring-border/70">
-          <img src={logoAsset.url} alt="Vita Clinical Education" width={96} height={96} style={{ width: "7mm", height: "7mm" }} className="shrink-0 object-contain" draggable={false} />
+          <img src={logoAsset.url} alt="Vita Clinical Education" width={96} height={96} style={{ width: "12mm", height: "12mm" }} className="shrink-0 object-contain" draggable={false} />
         </div>
         <h1 className="font-display text-5xl font-bold tracking-tight text-navy sm:text-6xl">Vita Clinical Education</h1>
         <p className="mt-4 max-w-2xl text-lg text-muted-foreground">VitaClinEd — home of GP Atlas (gpatlas), clinical references and learning tools for general practitioners and health professionals.</p>

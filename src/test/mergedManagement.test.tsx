@@ -38,6 +38,14 @@ describe("merged Part 1 management", () => {
     expect(result.additional[0]?.treatments).toEqual([c]);
     expect(result.additional[0]?.additionalManagement).toBe(true);
   });
+  it("keeps legacy management notes but removes empty option placeholders when a regimen is supplied", () => {
+    const legacy = { condition: "One", note: "Original non-drug action", rows: [{ line: "", drug: "", dose: "", se: "", caution: "" }] };
+    const result = mergeManagement([{ tier: "common", condition: "One" }], [legacy, tx("One")]);
+    expect(result.rows[0]?.treatments?.[0]?.note).toBe("Original non-drug action");
+    expect(result.rows[0]?.treatments?.[0]?.rows).toEqual([]);
+    expect(result.rows[0]?.treatments?.[1]?.rows).toEqual(tx("One").rows);
+    expect(legacy.rows).toHaveLength(1);
+  });
   it("reports missing management but excludes additional masquerade writing", () => {
     const result = mergeManagement([{ tier: "common", condition: "Missing" }, { tier: "mustNotMiss", condition: "Emergency", management: "Existing urgent action" }, { tier: "masquerade", condition: "Masquerade" }], []);
     expect(result.missing).toEqual(["Missing"]);

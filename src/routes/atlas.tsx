@@ -4,7 +4,7 @@ import { useState, type ReactNode } from "react";
 import { ArrowRight, GraduationCap, LifeBuoy, Search, Stethoscope } from "lucide-react";
 import { SearchSuggestions } from "@/components/SearchSuggestions";
 import { catalogueItems } from "@/lib/chapters";
-import logoAsset from "@/assets/vce-emblem.png.asset.json";
+import logoAsset from "@/assets/sea-green-vce-emblem.png.asset.json";
 import { useIsOwner } from "@/lib/owner";
 
 const PATHWAYS: [string, string, string][] = [
@@ -87,7 +87,7 @@ function Title() {
             </div>
           </div>
           <div className="hidden justify-self-end rounded-2xl bg-card p-2 shadow-xs ring-1 ring-border/70 md:block">
-            <img src={logoAsset.url} alt="Vita Clinical Education" width={96} height={96} style={{ width: "7mm", height: "7mm" }} className="shrink-0 object-contain" draggable={false} />
+            <img src={logoAsset.url} alt="Vita Clinical Education" width={96} height={96} style={{ width: "12mm", height: "12mm" }} className="shrink-0 object-contain" draggable={false} />
           </div>
         </section>
 

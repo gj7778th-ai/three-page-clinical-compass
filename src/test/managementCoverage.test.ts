@@ -1,0 +1,20 @@
+import { describe, expect, it } from "vitest";
+import { missingManagementColumns, suppliedClinicalText } from "@/lib/managementCoverage";
+import type { ManagedRow } from "@/lib/mergedManagement";
+
+describe("individual Step 11 column coverage", () => {
+  it("does not call a row complete just because management exists", () => {
+    expect(missingManagementColumns({ tier: "common", condition: "Example", management: "Existing action" })).toEqual(["features", "investigations", "drug", "dose", "se", "caution", "disposition"]);
+  });
+  it("counts placeholders as missing, not meaningful non-drug instructions", () => {
+    expect(suppliedClinicalText("Not reviewed. Check product information.")).toBe(false);
+    expect(suppliedClinicalText("No antibiotic indicated for uncomplicated viral disease.")).toBe(true);
+  });
+  it("requires every medication option to carry its own safety details", () => {
+    const row: ManagedRow = { tier: "common", condition: "Example", features: "Finding", tests: "Indicated test", management: "Action", disposition: "Specific review", treatments: [{ condition: "Example", rows: [{ line: "", drug: "One", dose: "One dose", se: "One effect", caution: "One precaution" }, { line: "", drug: "Two", dose: "Two dose", se: "", caution: "Two precaution" }] }] };
+    expect(missingManagementColumns(row)).toEqual(["se"]);
+  });
+  it("excludes additional masquerade writing", () => {
+    expect(missingManagementColumns({ tier: "masquerade", condition: "Existing clue" })).toEqual([]);
+  });
+});

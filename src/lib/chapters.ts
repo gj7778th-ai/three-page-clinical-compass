@@ -69,6 +69,8 @@ const CHAPTER_ALIASES: Record<string, string> = {
   "Choosing Pathology Tests": "Choosing & Interpreting Pathology",
 };
 export function chapterFor(i: CatItem): string {
+  // Owner-confirmed home for P318; do not move the other sports catalogue items.
+  if (i.n === 1168) return "Sports Medicine & Injuries";
   if (i.s.startsWith("@")) {
     const name = CHAPTER_ALIASES[i.s.slice(1)] ?? i.s.slice(1);
     return chapterNames.has(name) ? name : "Miscellaneous";

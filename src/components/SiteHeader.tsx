@@ -3,7 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useIsOwner } from "@/lib/owner";
 import { useExamAccess } from "@/lib/examAccess";
-import emblem from "@/assets/vce-emblem.png.asset.json";
+import emblem from "@/assets/sea-green-vce-emblem.png.asset.json";
 
 const focus = "outline-hidden focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 const item = `rounded-md px-3 py-2 text-sm font-semibold text-navy hover:bg-secondary aria-[current=page]:bg-secondary aria-[current=page]:text-sec-teal ${focus}`;
@@ -46,7 +46,7 @@ export function SiteHeader() {
       <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-2 lg:flex">
         <div className="flex min-w-0 items-center gap-2">
         <Link to="/" aria-label="Vita Clinical Education home" className={`shrink-0 rounded-md ${focus}`}>
-          <img data-testid="site-logo" src={emblem.url} alt="Vita Clinical Education" width={96} height={96} style={{ width: "7mm", height: "7mm" }} className="block object-contain" draggable={false} />
+          <img data-testid="site-logo" src={emblem.url} alt="Vita Clinical Education" width={96} height={96} style={{ width: "12mm", height: "12mm" }} className="block object-contain" draggable={false} />
         </Link>
         <Link to="/atlas" className={`flex min-w-0 items-baseline gap-2 rounded-md px-1 ${focus}`}>
           <span className="font-display text-2xl font-bold tracking-tight text-navy">GP Atlas</span>

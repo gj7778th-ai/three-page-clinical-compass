@@ -1,5 +1,14 @@
 # Open tasks (newest first)
 
+## 27 Dec 2026 — approved 22:49 UTC
+- [x] Supplied sea-green emblem at 12 mm on front page, shared header, Atlas and Book; matching browser icon; checked at 1280 and 474 px.
+- [x] Column-by-column packaged MasterSheet audit: 1,690 sheets / 37,933 pre-consolidation rows, excluding masquerades; no saved presentation bodies in current Cloud query. Audit distinguishes missing medication/dose/safety cells from management-only coverage.
+- [x] First source-checked batch: 8 append-only entries across catalogue 93, 1828, 1999, 2015, 2045; viral gastroenteritis and paediatric post-infectious lactose intolerance; original bytes preserved. Empty legacy option placeholders no longer obscure supplied regimens, original notes kept. Desktop/phone checks passed.
+- [ ] Full remaining Step 11 clinical completion: 37,925 rows have one or more coverage flags before consolidation; this includes combined legacy regimens without a separate drug field, not proof of absent treatment. Each requires exact-context source review; the limited batch is not full verification.
+- [x] Medication Reference first batch: loperamide and loperamide hydrochloride records receive source-linked Australian dosing, allergy, safety, special-population precautions and PBS snapshot; offline copy exactly synchronised, tests and desktop/phone detail checks passed. Full PBS clinical eligibility wording not retrieved.
+- [ ] Remaining Medication Reference: 2,787 index-only records and four source-linked drafts, none certified as a complete reviewed monograph; source-specific verification and remaining PBS criteria still open.
+- [x] P280 retained in Musculoskeletal; P318 moved to Sports Medicine through exact catalogue 1168 placement; P-prefixed routes and chapter links checked at both widths.
+
 ## 27 Dec 2026 — owner 22:21 UTC
 - [x] Add the 22:34 history notation upload to matching history, obstetric, gynaecology and correspondence chapters; expand acronyms and correct inconsistent examples.
 - [x] Remove the additional fourth Step 2 opening question; keep exactly three short opening questions and focused history.
@@ -9,7 +18,7 @@
 - [ ] Rare ECG patterns: individually verify the uploaded list and provide accurate lead-specific traces; no generic fallback or unverified diagnostic thresholds.
 - [ ] Part 1 management gaps: source-specific verification remains incomplete; previous /tmp/mgmt drafts are unavailable in this session.
 - [ ] Patient leaflets: four named topics need source-checked original leaflets; remaining 15 topics and requested mental-health/women’s-health changes are not specified.
-- [ ] P280/P318 placement: chapter destination unconfirmed; no guess or renumbering made.
+- [ ] P280/P318 placement confirmed: Musculoskeletal / Sports Medicine respectively; apply and verify without renumbering.
 - [ ] Signs/images: exact caption matching, Skin_signs composite and 22-image archive placement, and inaccessible OneDrive material remain unverified.
 - [x] Read all 37 requests from the past 24 hours; per-request status in docs/audits/24-hour-orders-20261227.json. Remaining source-dependent work is listed below, not marked complete.
 - [x] Complete and verify all 31 AMC short examination cards with numbered how-to procedures, preserving existing clinical notes.

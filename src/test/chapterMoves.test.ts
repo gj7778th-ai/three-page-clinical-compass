@@ -3,6 +3,14 @@ import { presentationChapters, catalogueIdForP } from "@/lib/chapters";
 import numbers from "@/data/presentation-numbers.json";
 const home = (n: number) => presentationChapters.find((c) => c.items.some((i) => i.n === n))?.name;
 describe("chapter moves", () => {
+  it("keeps P280 in musculoskeletal and P318 in sports medicine without renumbering", () => {
+    expect(home(164)).toBe("Musculoskeletal System & Spine");
+    expect(home(1168)).toBe("Sports Medicine & Injuries");
+    expect(catalogueIdForP("P280")).toBe(164);
+    expect(catalogueIdForP("P318")).toBe(1168);
+    expect(home(280)).toBe("Ears, Nose, Neck & Face");
+    expect(home(318)).toBe("Psychiatry & Mental Health");
+  });
   it("has no General & Undifferentiated chapter", () => {
     expect(presentationChapters.some((c) => c.name === "General & Undifferentiated")).toBe(false);
   });

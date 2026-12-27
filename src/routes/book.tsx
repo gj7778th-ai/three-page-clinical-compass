@@ -11,7 +11,7 @@ import { SearchSuggestions } from "@/components/SearchSuggestions";
 import { matchesSearch } from "@/lib/searchSuggestions";
 import NAV_DATA from "@/data/refs/contents.json";
 import TYPES from "@/data/refs/presentation-types.json";
-import emblem from "@/assets/vce-emblem.png.asset.json";
+import emblem from "@/assets/sea-green-vce-emblem.png.asset.json";
 import { topicIds } from "@/lib/topics";
 import { titleKeyword } from "@/lib/highlight";
 import { PART4_CHAPTERS } from "@/lib/procedureCatalogue";
@@ -177,7 +177,7 @@ function Index() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-8" onClickCapture={(e) => { const sec = (e.target as HTMLElement).closest?.("section[id^='chapter-']"); if (sec && (e.target as HTMLElement).closest("a")) rememberChapter(sec.id); }}>
       <header className="sheet-header mb-6">
-        <img src={emblem.url} alt="Vita Clinical Education" width={96} height={96} style={{ width: "7mm", height: "7mm" }} className="shrink-0 object-contain" draggable={false} />
+        <img src={emblem.url} alt="Vita Clinical Education" width={96} height={96} style={{ width: "12mm", height: "12mm" }} className="shrink-0 object-contain" draggable={false} />
         <div>
           <h1 className="sheet-title text-4xl">GP Desktop Reference</h1>
           <p className="font-display text-lg">
