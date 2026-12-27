@@ -1,11 +1,12 @@
 import { ContentListItem } from "@/components/ContentListItem";
+import { useAllOverrides, useIsOwnerOnly } from "@/lib/owner";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { chatGuide } from "@/lib/chatGuides";
 import { builtNumbers } from "@/lib/presentations";
 import { EMERGENCY_MODULES, emergencyItems } from "@/lib/emergencies";
-import { emergencySearch, RESUS_SHORTCUTS, type EmgEntry } from "@/lib/emergencySearch";
+import { emergencySearch, visibleEmergencies, RESUS_SHORTCUTS, type EmgEntry } from "@/lib/emergencySearch";
 import { EcgChapterLinks } from "@/components/EcgChapterLinks";
 
 export const Route = createFileRoute("/emergencies")({
@@ -320,7 +321,9 @@ function Emergencies() {
   const presentations = emergencyItems();
   const { q = "", cat = "" } = Route.useSearch();
   const navigate = Route.useNavigate();
-  const { data: emg = [], isPending, isError, refetch } = useQuery({ queryKey: ["emergency-index"], queryFn: async () => { const r = await fetch("/emergency/index.json"); if (!r.ok) throw new Error("Emergency index unavailable"); return (await r.json()) as EmgEntry[]; } });
+  const { data: allEmg = [], isPending, isError, refetch } = useQuery({ queryKey: ["emergency-index"], queryFn: async () => { const r = await fetch("/emergency/index.json"); if (!r.ok) throw new Error("Emergency index unavailable"); return (await r.json()) as EmgEntry[]; } });
+  const { data: overrides } = useAllOverrides("guide");
+  const emg = visibleEmergencies(allEmg, overrides, useIsOwnerOnly());
   const [showRelated, setShowRelated] = useState(false);
 
   const setFilter = (next: { q?: string; cat?: string }) => {

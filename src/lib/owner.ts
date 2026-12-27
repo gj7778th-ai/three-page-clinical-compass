@@ -18,7 +18,8 @@ export function pickRole(roles: readonly string[]): Role {
 export function useRole(): Role {
   const [uid, setUid] = useState<string | null>(null);
   useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => setUid(data.user?.id ?? null));
+    // Local session read: lists mount one of these per row, and a network user lookup per row was refused in bulk, leaving the owner without tools.
+    supabase.auth.getSession().then(({ data }) => setUid(data.session?.user.id ?? null));
     const { data } = supabase.auth.onAuthStateChange((_e, s) => setUid(s?.user?.id ?? null));
     return () => data.subscription.unsubscribe();
   }, []);

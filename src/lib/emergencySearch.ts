@@ -1,6 +1,13 @@
 /** Emergency finder search: matches the EMG number, title and category, and understands common bedside terms
  * and abbreviations (static list, no AI). Each typed word must match the entry, either directly or through an alias. */
-export type EmgEntry = { id: string; title: string; category: string; written: boolean };
+export type EmgEntry = { id: string; title: string; category: string; written: boolean; seeAlso?: string[] };
+
+/** Sheets the owner has hidden (saved page settings, key emergency-EMG-###) are left out for readers; the owner still sees them to bring them back. */
+export function visibleEmergencies<T extends { id: string }>(entries: T[], overrides: readonly { key: string; deleted: boolean }[] | undefined, owner: boolean): T[] {
+  if (owner || !overrides) return entries;
+  const hidden = new Set(overrides.filter((o) => o.deleted).map((o) => o.key));
+  return entries.filter((e) => !hidden.has(`emergency-${e.id}`));
+}
 
 /** Phrases typed by clinicians, rewritten to a single key before matching. */
 const PHRASES: [RegExp, string][] = [

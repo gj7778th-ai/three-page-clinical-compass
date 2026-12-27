@@ -69,7 +69,11 @@ async function writeOne([id, title, category]) {
 
 export function writeIndex() {
   const have = new Set(readdirSync(DIR).filter((f) => /^EMG-\d+\.json$/.test(f)).map((f) => f.slice(0, -5)));
-  writeFileSync(resolve(DIR, 'index.json'), JSON.stringify(TOPICS.map(([id, title, category]) => ({ id, title, category, written: have.has(id) })), null, 1));
+  // Topic list is re-read so list curation (scripts/curate-emergency-list.mjs) is reflected; seeAlso links sheets on the same emergency.
+  const topics = JSON.parse(readFileSync(resolve('scripts/emergency-topics.json'), 'utf8'));
+  const cur = existsSync(resolve('scripts/emergency-curation.json')) ? JSON.parse(readFileSync(resolve('scripts/emergency-curation.json'), 'utf8')) : { seeAlso: [] };
+  const also = (id) => [...new Set(cur.seeAlso.filter((g) => g.includes(id)).flat().filter((x) => x !== id))];
+  writeFileSync(resolve(DIR, 'index.json'), JSON.stringify(topics.map(([id, title, category]) => ({ id, title, category, written: have.has(id), ...(also(id).length ? { seeAlso: also(id) } : {}) })), null, 1));
 }
 
 /** Load development-authored JSON through the same gate and exclusive writer as the AI path; no model call. */

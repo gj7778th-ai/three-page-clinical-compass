@@ -6,7 +6,8 @@ import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import { fetchSheetAsset } from "@/lib/sheetAssets";
 import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
-import { useOverride, applyJsonOverride, useIsOwner } from "@/lib/owner";
+import { useOverride, applyJsonOverride, useIsOwner, useAllOverrides, useIsOwnerOnly } from "@/lib/owner";
+import { visibleEmergencies, type EmgEntry } from "@/lib/emergencySearch";
 import { EcgStrip } from "@/components/Ecg";
 import { EMERGENCY_ECGS } from "@/lib/ecgLinks";
 import { ecgChapters } from "@/lib/ecgTopics";
@@ -110,8 +111,11 @@ function EmergencySheet() {
   const s = applyJsonOverride(base, override);
   const meds = (Array.isArray(s["medications"]) ? s["medications"] : []).filter((m): m is Row => !!m && typeof m === "object");
   const drugNames = meds.map((m) => String(m["drug"] ?? "")).filter(Boolean);
-  const { data: index = [] } = useQuery({queryKey:["emergency-index"], queryFn: async () => {const r = await fetch("/emergency/index.json"); if (!r.ok) throw new Error("Emergency index unavailable"); return (await r.json()) as {id:string;title:string;category:string;written:boolean}[];}});
-  const sameCategory = index.filter(e => e.written && e.category === s.category);
+  const { data: index = [] } = useQuery({queryKey:["emergency-index"], queryFn: async () => {const r = await fetch("/emergency/index.json"); if (!r.ok) throw new Error("Emergency index unavailable"); return (await r.json()) as EmgEntry[];}});
+  const { data: overrides } = useAllOverrides("guide");
+  const listed = visibleEmergencies(index, overrides, useIsOwnerOnly());
+  const seeAlso = (index.find(e => e.id === s.id)?.seeAlso ?? []).map(id => listed.find(e => e.id === id && e.written)).filter((e): e is EmgEntry => !!e);
+  const sameCategory = listed.filter(e => e.written && e.category === s.category);
   const position = sameCategory.findIndex(e => e.id === s.id);
   const previous = position > 0 ? sameCategory[position-1] : undefined;
   const next = position >= 0 ? sameCategory[position+1] : undefined;
@@ -186,6 +190,7 @@ function EmergencySheet() {
         );
       })}
       <PathwayLinks pathways={pathwaysForEmergency(String(s.id))} title="Related clinical pathways" />
+      {seeAlso.length > 0 && <section data-testid="emergency-see-also" className="no-print mt-6 rounded-md border-l-4 border-primary bg-card p-4"><h2 className="font-bold text-primary">See also – sheets on the same emergency</h2><ul className="mt-2 space-y-1">{seeAlso.map(e => <li key={e.id}><Link to="/emergency/$id" params={{id:e.id}} className={`text-sm font-semibold text-primary hover:underline ${FOCUS}`}>{e.id} · {e.title}</Link></li>)}</ul></section>}
       {related.length > 0 && <section className="no-print mt-6 rounded-md border bg-card p-4"><h2 className="font-bold text-primary">Related emergencies in {s.category}</h2><ul className="mt-2 grid gap-2 sm:grid-cols-2">{related.map(e => <li key={e.id}><Link to="/emergency/$id" params={{id:e.id}} className={`text-sm font-semibold text-primary hover:underline ${FOCUS}`}>{e.id} · {e.title}</Link></li>)}</ul></section>}
       <nav aria-label="End of emergency sheet" className="no-print mt-4 flex flex-wrap items-center gap-3 text-sm"><a href="#rapid-actions" className={`text-primary underline ${FOCUS}`}>Back to rapid actions</a>{backToCategory}{next && <Link to="/emergency/$id" params={{id:next.id}} className={`text-primary underline ${FOCUS}`}>Next: {next.title}</Link>}</nav>
         </div>

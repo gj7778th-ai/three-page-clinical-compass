@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
-import { emergencySearch, RESUS_SHORTCUTS, type EmgEntry } from "@/lib/emergencySearch";
+import { emergencySearch, visibleEmergencies, RESUS_SHORTCUTS, type EmgEntry } from "@/lib/emergencySearch";
 
 const index = JSON.parse(readFileSync("public/emergency/index.json", "utf8")) as EmgEntry[];
 const ids = (q: string, c = "") => emergencySearch(index, q, c).map((e) => e.id);
 
 describe("emergency index (Part 2)", () => {
-  it("lists 213 sheets, EMG-001 to EMG-213, each with a packaged file", () => {
-    expect(index.length).toBe(213);
+  it("lists 255 sheets, EMG-001 to EMG-255, each with a packaged file", () => {
+    expect(index.length).toBe(255);
     index.forEach((e, i) => {
       expect(e.id).toBe(`EMG-${String(i + 1).padStart(3, "0")}`);
       expect(existsSync(`public/emergency/${e.id}.json`)).toBe(true);
@@ -22,6 +22,38 @@ describe("emergency index (Part 2)", () => {
   });
   it("every resuscitation shortcut points at a written sheet", () => {
     for (const s of RESUS_SHORTCUTS) expect(index.find((e) => e.id === s.id)?.written).toBe(true);
+  });
+});
+
+describe("owner final list, 27 Dec 2026", () => {
+  const cur = JSON.parse(readFileSync("scripts/emergency-curation.json", "utf8")) as { category: Record<string, string>; seeAlso: string[][] };
+  const HIDDEN = [234, 235, 236, 237, 240, 241, 242, 243, 244, 245, 246, 248, 249, 250, 251, 252, 253, 255].map((n) => `EMG-${n}`);
+  const KEPT = [...Array.from({ length: 20 }, (_, i) => `EMG-${214 + i}`), "EMG-238", "EMG-239", "EMG-247", "EMG-254"];
+  it("keeps 24 medicine-related sheets under existing headings and no new heading remains", () => {
+    const original = new Set(index.slice(0, 213).map((e) => e.category));
+    expect(original.size).toBe(22);
+    for (const e of index.slice(213)) expect(original.has(e.category)).toBe(true);
+    expect(KEPT.length).toBe(24);
+    expect(index.find((e) => e.id === "EMG-224")?.category).toBe("Toxicology & overdose");
+    expect(index.find((e) => e.id === "EMG-220")?.category).toBe("Diabetic & metabolic");
+    expect(index.find((e) => e.id === "EMG-233")?.category).toBe("Shock & bleeding");
+    expect(index.find((e) => e.id === "EMG-222")?.category).toBe("Stroke & neurological");
+    expect(index.find((e) => e.id === "EMG-239")?.category).toBe("Breathing difficulty");
+    expect(index.find((e) => e.id === "EMG-247")?.category).toBe("Chest pain & cardiac");
+  });
+  it("readers do not see the 18 hidden sheets; the owner sees all 255 and no file is removed", () => {
+    const overrides = HIDDEN.map((id) => ({ key: `emergency-${id}`, deleted: true }));
+    const reader = visibleEmergencies(index, overrides, false).map((e) => e.id);
+    expect(reader.length).toBe(237);
+    for (const id of HIDDEN) { expect(reader).not.toContain(id); expect(existsSync(`public/emergency/${id}.json`)).toBe(true); }
+    for (const id of KEPT) expect(reader).toContain(id);
+    expect(visibleEmergencies(index, overrides, true).length).toBe(255);
+  });
+  it("overlapping sheets link to each other in both directions and never to a hidden sheet", () => {
+    expect(index.find((e) => e.id === "EMG-224")?.seeAlso).toEqual(["EMG-037", "EMG-055"]);
+    expect(index.find((e) => e.id === "EMG-037")?.seeAlso).toContain("EMG-224");
+    expect(index.find((e) => e.id === "EMG-101")?.seeAlso).toEqual(["EMG-219"]);
+    for (const id of cur.seeAlso.flat()) expect(HIDDEN).not.toContain(id);
   });
 });
 

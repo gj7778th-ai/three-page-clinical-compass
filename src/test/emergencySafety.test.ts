@@ -132,7 +132,10 @@ describe("all emergency sheets", () => {
     for (const id of ids) {
       const flags = scanSheet(load(id)) as string[];
       // EMG-193 (bat or rabies exposure) is urgent wound care and public health advice, not a collapse: reported for owner review, not rewritten.
-      if (id !== "EMG-193") expect(flags, id).not.toContain("no 000 or ambulance in the opening or first 30 seconds");
+      // EMG-214 (interstitial nephritis) and EMG-216 (antidepressant discontinuation) are owner-pushed urgent, non-collapse sheets: reported for owner review, not rewritten.
+      // EMG-235, 236, 248, 249 and 252 are hidden from readers (owner final list, 27 Dec 2026) and must gain an ambulance line before being shown again.
+      const REPORTED = ["EMG-193", "EMG-214", "EMG-216", "EMG-235", "EMG-236", "EMG-248", "EMG-249", "EMG-252"];
+      if (!REPORTED.includes(id)) expect(flags, id).not.toContain("no 000 or ambulance in the opening or first 30 seconds");
       expect(flags, id).not.toContain("abdominal thrusts mentioned without a prohibition");
     }
   });
