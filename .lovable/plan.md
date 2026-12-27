@@ -5,6 +5,7 @@
 1. Complete the clinical content of Part 1 presentation Step 11, not merely its column layout.
 2. Expand Medication Reference using verified prescribing and PBS information.
 3. Keep P280 in **Musculoskeletal System & Spine** and place P318 in **Sports Medicine & Injuries**, preserving both numbers, content and links.
+4. Apply the sea-green VCE diamond emblem uploaded on 26 December at 04:10 UTC, keeping the existing 7 mm placement and matching browser tab icon.
 
 Preserve the existing GP Atlas design, all original sections, tables, medication details, picture identities, navigation, subscriptions and owner/editor permissions. Do not modify Part 5, unrelated course apps, examination banks or rare ECG chapters in this work. Preserve existing masquerade rows, but do not add new masquerade treatment text. Non-clinical presentations retain their own frameworks.
 
@@ -14,6 +15,12 @@ Preserve the existing GP Atlas design, all original sections, tables, medication
 - The fresh packaged-source dry run covers **1,876 sheets and 47,813 condition-row identities**, with **25,799 lacking management text**. These are repeated presentation-specific rows, not 25,799 distinct diseases. This audit does not count every missing medication cell or establish what saved owner edits display.
 - Medication Reference’s catalogue contains **2,791 records: 2,789 index-only and two source-linked drafts**. Its existing colours are not evidence that the records are clinically complete.
 - P280 is catalogue item 164, “I have muscle cramps”; P318 is item 1168, “I have muscle cramps during prolonged exercise.” Catalogue numbers 280 and 318 are different topics and must not be moved by mistake.
+
+## Apply the supplied logo as a small independent correction
+
+- The uploaded Sea-Green_VCE_Diamond_Emblem.png is available; the shared header, front page, Atlas and Book currently reference an emblem asset created on 23 December.
+- Replace that shared artwork with the supplied sea-green emblem, not a generated recreation. Preserve the existing 7 mm top-left placement and make the browser tab icon match.
+- Verify the front page, shared header, Atlas, Book and browser icon at desktop and phone sizes; do not redesign the pages. Complete this small correction independently of the clinical research batches.
 
 ## 1. Establish the effective, column-by-column baseline
 
