@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -78,12 +78,20 @@ describe("P1 layout on every clinical presentation", () => {
     const h = createHash("sha256");
     const audit = JSON.parse(readFileSync("docs/audits/part1-management-20261227.json", "utf8")) as { changes: { path: string; insertionAt: number; insertionLength: number; originalSha256: string }[] };
     const changed = new Map(audit.changes.map(x => [x.path, x]));
+    const stage2 = new Map<string, { insertionAt: number; insertionLength: number; preSha256: string }[]>();
+    if (existsSync("docs/audits/part1-management-stage2.json")) for (const x of (JSON.parse(readFileSync("docs/audits/part1-management-stage2.json", "utf8")) as { appends: { path: string; insertionAt: number; insertionLength: number; preSha256: string }[] }).appends) (stage2.get(x.path) ?? stage2.set(x.path, []).get(x.path)!).push(x);
     for (const f of files) if (!["0026.json", "0062.json"].includes(f)) {
       const path = `${DIR}/${f}`;
       const text = readFileSync(path, "utf8");
       const edit = changed.get(path);
       // Remove only the recorded append. The complete original bytes must still match the pre-existing fixture.
-      const original = edit ? text.slice(0, edit.insertionAt) + text.slice(edit.insertionAt + edit.insertionLength) : text;
+      // Second-stage appends (cross-sheet copies and development-time drafts) are undone first, newest first, each checked against its recorded hash.
+      let current = text;
+      for (const later of (stage2.get(path) ?? []).slice().reverse()) {
+        current = current.slice(0, later.insertionAt) + current.slice(later.insertionAt + later.insertionLength);
+        expect(createHash("sha256").update(current).digest("hex"), path).toBe(later.preSha256);
+      }
+      const original = edit ? current.slice(0, edit.insertionAt) + current.slice(edit.insertionAt + edit.insertionLength) : current;
       if (edit) expect(createHash("sha256").update(original).digest("hex"), path).toBe(edit.originalSha256);
       h.update(original);
     }

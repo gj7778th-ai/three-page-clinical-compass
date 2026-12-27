@@ -35,7 +35,7 @@ export interface Presentation {
   riskTool: { name: string; columns: string[]; rows: string[][]; actions: { band: string; action: string }[] };
   pathway: string[];
   differentials: { common: string[]; lessCommon: string[]; rare: string[] };
-  conditionMgmt: { condition: string; medicines: string; sideEffects: string; contraindications: string; monitoring: string; evidence?: string; initialManagement?: string; managementSource?: string }[];
+  conditionMgmt: { condition: string; medicines: string; sideEffects: string; contraindications: string; monitoring: string; evidence?: string; initialManagement?: string; medication?: string; managementSource?: string }[];
   chronicPrevention: string[];
   drugs: { drug: string; class: string; indication: string; dose: string; sideEffects: string; contraindications: string; interactions: string; monitoring: string; pbs: string; brand?: string }[];
   interactionAlerts: string[];

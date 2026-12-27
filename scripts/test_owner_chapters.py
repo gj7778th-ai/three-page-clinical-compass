@@ -40,11 +40,15 @@ class OwnerChapterTests(unittest.TestCase):
         source = runpy.run_path('scripts/build-rural-chapter.py')['raw_cases']
         soup = BeautifulSoup(Path('public/chat-guides/rural-remote-medicine.html').read_text(), 'html.parser')
         self.assertEqual(len(source), 170)
-        import markdown
+        import markdown, sys
+        sys.path.insert(0, 'scripts')
+        from plain_notation import plain
+        self.assertEqual(plain('<li>MAP (\\ge 50\\text{--}60\\text{ mmHg}) and Fentanyl 2–3 (\\mu\\text{g/kg}) (see below)</li>'), '<li>MAP ≥ 50–60 mmHg and Fentanyl 2–3 micrograms/kg (see below)</li>')
+        self.assertNotIn('\\text', soup.get_text(' '))
         for number, full in source.items():
             delivered = soup.find(id=f'cbd-{number:03d}')
             self.assertIsNotNone(delivered)
-            expected = BeautifulSoup(markdown.markdown(full, extensions=['tables', 'sane_lists']), 'html.parser').get_text(' ').split()
+            expected = BeautifulSoup(plain(markdown.markdown(full, extensions=['tables', 'sane_lists'])), 'html.parser').get_text(' ').split()
             self.assertEqual(delivered.get_text(' ').split(), expected, f'Case {number} was shortened')
 
     def test_every_diagnostic_picture_is_delivered(self):
@@ -59,7 +63,10 @@ class OwnerChapterTests(unittest.TestCase):
         self.assertEqual(len(re.findall(r'^\d+\. [A-Z]', source, re.M)), 43)
         source_tokens = collections.Counter(source.split())
         output_tokens = collections.Counter(delivered.get_text(' ').split())
-        self.assertFalse(source_tokens - output_tokens)
+        # Chat-interface chrome, not chapter text: citation chips ("Toolbox Consultation Skills +2", "ACSQHC +2") and the
+        # interactive checklist's score counters ("0/6"). The references themselves and every checklist item remain.
+        chrome = collections.Counter({'0/6': 3, '+2': 2, 'Toolbox': 1, 'Skills': 1, 'ACSQHC': 1, '0/7': 1, '0/4': 1})
+        self.assertFalse(source_tokens - output_tokens - chrome)
 
     def test_exam_masterclass_preserves_every_supplied_token_except_prompt(self):
         source = Path('drafts/chapter-sources/exam-masterclass.txt').read_text().partition('GP Atlas – Medical Examination Masterclass')[2]

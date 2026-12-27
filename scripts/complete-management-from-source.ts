@@ -21,6 +21,19 @@ export function sourceManagementAdditions(p: Presentation) {
   return result;
 }
 
+/** Every listed (non-masquerade) condition of a sheet, and those still without any management text. Exact clinical identity only. */
+export function managementGaps(effective: Presentation) {
+  const names = new Map<string, string>();
+  const tiers = new Map<string, string>();
+  const d = effective.differentials;
+  if (d && !Array.isArray(d)) for (const [tier, list] of [["common", d.common], ["uncommon", d.lessCommon], ["rare", d.rare]] as const) for (const c of list ?? []) { names.set(clinicalIdentity(c), c); tiers.set(clinicalIdentity(c), tier); }
+  for (const row of effective.notToBeMissed ?? []) { names.set(clinicalIdentity(row.condition), row.condition); tiers.set(clinicalIdentity(row.condition), "not to be missed"); }
+  for (const row of effective.template?.ddxRows ?? []) if (row.tier !== "masquerade") { names.set(clinicalIdentity(row.condition), row.condition); if (!tiers.has(clinicalIdentity(row.condition))) tiers.set(clinicalIdentity(row.condition), row.tier); }
+  names.delete(""); 
+  const uncovered = [...names].filter(([key]) => !(effective.conditionMgmt ?? []).some(t => clinicalIdentity(t.condition) === key && !!(t.medicines?.trim() || t.initialManagement?.trim())) && !(effective.template?.ddxRows ?? []).some(r => clinicalIdentity(r.condition) === key && !!r.management?.trim())).map(([, name]) => name);
+  return { names, uncovered, tiers };
+}
+
 /** Locate the existing array without reformatting the rest of the document. */
 export function appendManagementText(text: string, additions: Presentation["conditionMgmt"]) {
   const found = /"conditionMgmt"\s*:\s*\[/.exec(text);
@@ -69,12 +82,7 @@ export function run(write = false) {
       appended += additions.length;
     }
     const effective = write && edit ? JSON.parse(edit.output) as Presentation : p;
-    const names = new Map<string, string>();
-    const d = effective.differentials;
-    if (d && !Array.isArray(d)) for (const list of [d.common, d.lessCommon, d.rare]) for (const c of list ?? []) names.set(clinicalIdentity(c), c);
-    for (const row of effective.notToBeMissed ?? []) names.set(clinicalIdentity(row.condition), row.condition);
-    for (const row of effective.template?.ddxRows ?? []) if (row.tier !== "masquerade") names.set(clinicalIdentity(row.condition), row.condition);
-    const uncovered = [...names].filter(([key]) => !(effective.conditionMgmt ?? []).some(t => clinicalIdentity(t.condition) === key && !!(t.medicines?.trim() || t.initialManagement?.trim())) && !(effective.template?.ddxRows ?? []).some(r => clinicalIdentity(r.condition) === key && !!r.management?.trim())).map(([, name]) => name);
+    const { names, uncovered } = managementGaps(effective);
     total += names.size; missing += uncovered.length;
     sheets.push({ number: n, title: p.presentation, eligible, conditions: names.size, existingTreatmentEntries: (effective.conditionMgmt ?? []).length, proposedFromOwnMatrix: additions.length, missingManagement: uncovered });
   }

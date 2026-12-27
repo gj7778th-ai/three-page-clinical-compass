@@ -99,7 +99,7 @@ describe("merged Part 1 management", () => {
     let checked = 0;
     for (const edit of audit.changes) {
       const p = JSON.parse(readFileSync(edit.path, "utf8"));
-      const additions = p.conditionMgmt.slice(edit.originalCount);
+      const additions = p.conditionMgmt.slice(edit.originalCount, edit.originalCount + edit.added);
       expect(additions, edit.path).toHaveLength(edit.added);
       for (const t of additions) {
         const index = Number(/\[(\d+)\]/.exec(t.managementSource)?.[1]);
@@ -113,5 +113,45 @@ describe("merged Part 1 management", () => {
     }
     expect(checked).toBe(audit.changes.reduce((total, change) => total + change.added, 0));
     expect(checked).toBeGreaterThan(0);
+  });
+  it("second-stage entries are labelled copies or labelled drafts for the sheet’s own listed conditions, never masquerades or brands", () => {
+    const stage = JSON.parse(readFileSync("docs/audits/part1-management-stage2.json", "utf8")) as { appends: { path: string; kind: string; originalCount: number; added: number }[] };
+    const BRAND = /\b(Panadol|Nurofen|Ventolin|Lipitor|Crestor|Zoloft|Lexapro|Endone|OxyContin|Valium|Xanax|Augmentin|Keflex|Voltaren|Celebrex|Lyrica|Ozempic|Eliquis|Xarelto|Lasix|Nexium|Seroquel|Narcan|EpiPen|Clexane|Plavix)\b/;
+    const cache = new Map<string, { conditionMgmt: { condition: string; medicines: string; medication?: string; initialManagement?: string; sideEffects: string; contraindications: string; managementSource?: string }[]; differentials?: unknown; notToBeMissed?: { condition: string }[]; template?: { ddxRows?: { condition: string; tier: string }[] }; presentation?: string }>();
+    const load = (path: string) => cache.get(path) ?? cache.set(path, JSON.parse(readFileSync(path, "utf8"))).get(path)!;
+    const byNumber = (n: number) => { const f = String(n).padStart(4, "0"); try { return load(`src/data/pres/${f}.json`); } catch { return load(`src/data/cardio/${String(n).padStart(3, "0")}.json`); } };
+    let copies = 0, drafts = 0;
+    for (const edit of stage.appends) {
+      const p = load(edit.path);
+      const masquerades = new Set((p.template?.ddxRows ?? []).filter(r => r.tier === "masquerade").map(r => r.condition));
+      const listedOutsideMasquerades = new Set((p.template?.ddxRows ?? []).filter(r => r.tier !== "masquerade").map(r => r.condition));
+      for (const row of p.notToBeMissed ?? []) listedOutsideMasquerades.add(row.condition);
+      const d = p.differentials as { common?: string[]; lessCommon?: string[]; rare?: string[] } | undefined;
+      if (d && !Array.isArray(d)) for (const c of [...(d.common ?? []), ...(d.lessCommon ?? []), ...(d.rare ?? [])]) listedOutsideMasquerades.add(c);
+      const additions = p.conditionMgmt.slice(edit.originalCount, edit.originalCount + edit.added);
+      expect(additions, edit.path).toHaveLength(edit.added);
+      for (const t of additions) {
+        expect(listedOutsideMasquerades.has(t.condition), `${edit.path}: ${t.condition}`).toBe(true);
+        expect(masquerades.has(t.condition) && !listedOutsideMasquerades.has(t.condition)).toBe(false);
+        expect(Object.values(t).join(" ")).not.toMatch(BRAND);
+        if (edit.kind === "cross") {
+          const m = /^Copied unchanged from sheet (\d+) conditionMgmt\[(\d+)\] \(same condition name, same patient group\)$/.exec(t.managementSource ?? "");
+          expect(m, edit.path).not.toBeNull();
+          const source = byNumber(Number(m![1])).conditionMgmt[Number(m![2])]!;
+          expect(t.medicines).toBe(source.medicines);
+          expect(t.sideEffects).toBe(source.sideEffects ?? "");
+          expect(t.contraindications).toBe(source.contraindications ?? "");
+          copies++;
+        } else {
+          expect(edit.kind).toBe("drafted");
+          expect(t.managementSource).toMatch(/^AI-drafted, unreviewed \(/);
+          expect((t.initialManagement ?? "").length).toBeGreaterThanOrEqual(40);
+          if (t.medication) { expect(t.medicines).not.toBe(""); expect(t.sideEffects).not.toBe(""); expect(t.contraindications).not.toBe(""); }
+          drafts++;
+        }
+      }
+    }
+    expect(copies).toBe(415);
+    expect(copies + drafts).toBe(stage.appends.reduce((n, a) => n + a.added, 0));
   });
 });

@@ -5,6 +5,9 @@ import json, glob, html, collections
 import re
 from pathlib import Path
 import markdown
+import sys
+sys.path.insert(0, str(Path(__file__).parent))
+from plain_notation import plain
 raw_cases = {}
 for source in sorted(Path('drafts/chat-extracts/cbd/raw').glob('message-*.md'), key=lambda p: int(p.name.split('-')[1])):
     text = source.read_text()
@@ -23,7 +26,9 @@ if missing:
     raise ValueError(f'Missing full source cases: {missing}; refusing abridged output')
 cases = collections.OrderedDict()
 for f in sorted(glob.glob("public/exam-studio/cbd/CBD-*.json")):
-    d = json.loads(Path(f).read_text()); cases.setdefault(d["area"], []).append(d)
+    d = json.loads(Path(f).read_text())
+    if d["num"] in raw_cases:  # later practice-only CBD cases have no recovered chapter text and stay in Exam Studio
+        cases.setdefault(d["area"], []).append(d)
 
 FRAME = {
  "Aboriginal and Torres Strait Islander Health": ("Work with the Aboriginal Health Practitioner or Worker from the first minute; ask who the patient wants present; use Item 715 health checks and CTG scripts.", "ARF/RHD, chronic kidney disease, diabetes complications, otitis media with perforation, trachoma, skin sores and scabies, crusted scabies, HTLV-1.", "Point-of-care HbA1c, ACR and INR; ECG; urine dipstick; telehealth specialist review; echocardiography by visiting service.", "Suspected ARF with carditis, sepsis, diabetic foot infection with spreading cellulitis, eclampsia."),
@@ -60,7 +65,7 @@ for i, (area, lst) in enumerate(cases.items(), 1):
         out.append(f'<li><b>CBD {d["num"]}: {esc(d["title"])}.</b> {esc(d["summary"])}</li>')
     out.append('</ul><h3>Full original case text</h3><ol>' + ''.join(f'<li><a href="#cbd-{d["num"]:03d}">CBD {d["num"]:03d}: {esc(d["title"])}</a></li>' for d in lst) + '</ol>')
     for d in lst:
-        rendered = markdown.markdown(raw_cases[d['num']], extensions=['tables', 'sane_lists'])
+        rendered = plain(markdown.markdown(raw_cases[d['num']], extensions=['tables', 'sane_lists']))  # leftover typesetting code -> plain symbols
         out.append(f'<article class="rr-case" id="cbd-{d["num"]:03d}">{rendered}</article>')
     out.append('<p><a href="/exam-studio/cbd">Practise these cases in Exam Studio →</a> · <a href="/guide/emergency-rural-retrieval">Rural emergencies and retrieval →</a></p>')
 Path("public/chat-guides/rural-remote-medicine.html").write_text("\n".join(out) + "\n")

@@ -24,7 +24,7 @@ audit.feed(page)
 assert len(audit.ids) == len(set(audit.ids)), "duplicate IDs"
 assert set(audit.anchors) <= set(audit.ids), "broken local navigation"
 assert {f"gg-section-{n}" for n in range(1, 47)} <= set(audit.ids)
-svgs = re.findall(r"<svg\\b[\\s\\S]*?</svg>", page)
+svgs = re.findall(r"<svg\b[\s\S]*?</svg>", page)
 assert len(svgs) >= 17, "missing illustrations"
 for svg in svgs:
     root = ET.fromstring(svg)
