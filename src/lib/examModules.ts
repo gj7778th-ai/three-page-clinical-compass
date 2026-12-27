@@ -106,6 +106,7 @@ export const EXAM_MODULES: ExamModule[] = [
   { slug: "arterial", title: "Peripheral Arterial Examination", group: "Surgical", plates: [{ key: "cvs", match: /vas|arter/i }], },
   { slug: "foot-ulcers", title: "Foot Examination: Ulcers and Deformities", group: "Surgical", poster: "foot", plates: [{ key: "foot" }], },
   { slug: "amc-stations", title: "Miscellaneous Examination Stations – topic map", group: "Misc" },
+  { slug: "amc-physical-exam-cards", title: "AMC Physical Examination – Short Cards", group: "Misc" },
   { slug: "hand-wrist", title: "Hand and Wrist", group: "Misc", plates: [{ key: "msk", match: /wrist and hand/i }] },
   { slug: "elbow", title: "Elbow", group: "Misc", plates: [{ key: "msk", match: /^Elbow$/i }] },
   { slug: "tremor-parkinsonism", title: "Tremor and Parkinsonism", group: "Misc" },
