@@ -421,6 +421,46 @@ export type Database = {
         }
         Relationships: []
       }
+      source_book_reviews: {
+        Row: {
+          after_override: string
+          applied_at: string
+          approved_findings: NonNullable<Json>
+          before_override: string | null
+          id: string
+          kind: string
+          owner_id: string
+          rolled_back_at: string | null
+          sheet_key: string
+          source_metadata: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          after_override: string
+          applied_at: string
+          approved_findings: NonNullable<Json>
+          before_override?: string | null
+          id?: string
+          kind: string
+          owner_id: string
+          rolled_back_at?: string | null
+          sheet_key: string
+          source_metadata: NonNullable<Json>
+        }
+        Update: {
+          after_override?: string
+          applied_at?: string
+          approved_findings?: NonNullable<Json>
+          before_override?: string | null
+          id?: string
+          kind?: string
+          owner_id?: string
+          rolled_back_at?: string | null
+          sheet_key?: string
+          source_metadata?: NonNullable<Json>
+        }
+        Relationships: []
+      }
       subscriptions: {
         Row: {
           cancel_at_period_end: boolean | null
@@ -495,6 +535,18 @@ export type Database = {
     }
     Functions: {
       add_editor: { Args: { _email: string }; Returns: undefined }
+      apply_source_book_review: {
+        Args: {
+          _expected_body: string
+          _expected_updated_at: string
+          _findings: Json
+          _key: string
+          _kind: string
+          _metadata: Json
+          _new_body: string
+        }
+        Returns: string
+      }
       cancel_access_code: { Args: { _id: string }; Returns: undefined }
       create_access_code: {
         Args: { _months: number; _note: string }
@@ -517,6 +569,7 @@ export type Database = {
       }
       redeem_access_code: { Args: { _code: string }; Returns: string }
       remove_editor: { Args: { _uid: string }; Returns: undefined }
+      undo_source_book_review: { Args: { _id: string }; Returns: undefined }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"

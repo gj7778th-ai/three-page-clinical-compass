@@ -45,10 +45,12 @@ function PlateCard({ plate }: { plate: ClinicalPlate }) {
   // Owner replacements are shared on every page that shows this plate.
   const slot = usePictureSlot("/clinical-plates", `plate:${plate.sha256}`);
   const slotHidden = slot.row?.action === "hide";
+  const deleted = slot.row?.action === "delete";
   const replaced = slot.row?.url ?? null;
   const src = replaced ?? plate.url;
   const caption = ov?.body ?? plate.title;
-  if ((ov?.deleted || slotHidden) && !owner) return null;
+  if ((deleted || ov?.deleted || slotHidden) && !owner) return null;
+  if (deleted) return <article data-no-picture-tools className="no-print rounded border p-3"><p className="text-sm">Empty picture space</p><PictureSlotControls slot={slot} src={null} owner={owner} noCaption /></article>;
   const tag = plateTag(caption, plate.group), dark = plate.group.startsWith("01");
   return <article className={`min-w-0 overflow-hidden rounded-xl border bg-background shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${ov?.deleted || slotHidden ? "opacity-50" : ""}`}>
     {/* Bannered files carry the same GP ATLAS bar burned in; a replaced picture gets the web bar. */}

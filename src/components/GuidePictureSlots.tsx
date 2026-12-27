@@ -48,14 +48,15 @@ function GuideSlotPicture({ slug, slot, picture, editor, owner }: { slug: string
   const saved = usePictureSlot(`/guide/${slug}`, `attachment:${slot.id}`);
   const { data: legacy } = useOverride('atlas-picture', `attachment:${slug}:${slot.id}`);
   const restore = useSaveOverride('atlas-picture', `attachment:${slug}:${slot.id}`);
-  const src = saved.row?.url ?? picture?.url ?? null;
+  const deleted = saved.row?.action === "delete";
+  const src = deleted ? null : saved.row?.url ?? picture?.url ?? null;
   const caption = saved.row?.caption ?? picture?.caption ?? slot.heading;
-  const hidden = !!legacy?.deleted || saved.row?.action === 'hide';
+  const hidden = !deleted && (!!legacy?.deleted || saved.row?.action === 'hide');
   if ((hidden && !owner) || (!src && !editor)) return null;
   return <figure data-no-picture-tools className={`${src ? 'my-3 rounded-md border bg-muted p-3' : 'no-print my-1'} ${hidden ? 'opacity-50' : ''}`}>
     {src ? <><PictureBanner title={caption} /><img src={src} alt={caption} loading="lazy" width={800} height={600} className="h-auto max-h-[600px] w-full object-contain"/><figcaption>{caption}<br/><span className="text-xs">{picture?.attribution}</span></figcaption></> : <p className="text-sm text-muted-foreground">Picture space: {slot.heading}</p>}
     {hidden && owner && <p className="text-xs font-semibold">Hidden from readers</p>}
-    {editor && <><PictureSlotControls slot={saved} src={src} owner={owner} />{owner && legacy?.deleted && <button type="button" className="rounded border px-2 py-1" onClick={() => { restore.mutate({ deleted: false }); if (saved.row?.action === 'hide') saved.show.mutate(); }}>Restore picture</button>}<SlotReview slug={slug} slot={slot} /></>}
+    {editor && <><PictureSlotControls slot={saved} src={src} owner={owner} />{owner && !deleted && legacy?.deleted && <button type="button" className="rounded border px-2 py-1" onClick={() => { restore.mutate({ deleted: false }); if (saved.row?.action === 'hide') saved.show.mutate(); }}>Restore picture</button>}<SlotReview slug={slug} slot={slot} /></>}
   </figure>;
 }
 

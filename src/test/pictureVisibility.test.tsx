@@ -5,14 +5,15 @@ import type { ReactNode } from 'react';
 import { SlotButtons, usePictureSlot } from '@/components/PictureSpaces';
 import { visibleSpacePictures, canSwapPictures } from '@/lib/pictureKeys';
 import { ClinicalPlates } from '@/components/ClinicalPlates';
-const state = vi.hoisted(() => ({ owner: true, hidden: false, stored: { action: 'replace', object_path: 'teaching/retained-picture.png', caption: 'Retained caption' }, update: vi.fn() }));
+const state = vi.hoisted(() => ({ owner: true, hidden: false, stored: { action: 'replace', object_path: 'teaching/retained-picture.png' as string | null, caption: 'Retained caption' as string | null }, update: vi.fn() }));
 vi.mock('@tanstack/react-start', () => ({ useServerFn: (fn: unknown) => fn }));
 vi.mock('@tanstack/react-router', () => ({ Link: ({ children }: { children?: ReactNode }) => <a>{children}</a>, useRouterState: () => '/guide/example' }));
 vi.mock('@/lib/owner', () => ({ useIsOwnerOnly: () => state.owner, useIsOwner: () => state.owner,
   useOverride: () => ({ data: { deleted: state.hidden } }), useSaveOverride: () => ({ mutate: vi.fn(), isPending: false }) }));
-vi.mock('@/lib/guidePictures.functions', () => ({ getPictureOverrides: async () => [{ key: 'picture', action: state.stored.action, caption: state.stored.caption, url: '/retained-picture.png' }] }));
+vi.mock('@/lib/guidePictures.functions', () => ({ getPictureOverrides: async () => [{ key: 'picture', action: state.stored.action, caption: state.stored.caption, url: state.stored.action === 'delete' ? null : '/retained-picture.png' }] }));
 vi.mock('@/integrations/supabase/client', () => ({ supabase: {
-  from: () => ({ update: (patch: Partial<typeof state.stored>) => {
+  auth: { getUser: async () => ({ data: { user: { id: 'owner' } } }) },
+  from: () => ({ upsert: async (patch: Partial<typeof state.stored>) => { state.update(patch); Object.assign(state.stored, patch); return { error: null }; }, update: (patch: Partial<typeof state.stored>) => {
     state.update(patch); Object.assign(state.stored, patch);
     const query = { eq: () => query, then: (resolve: (v: { error: null }) => unknown) => resolve({ error: null }) };
     return query;
@@ -83,7 +84,7 @@ describe('reversible picture visibility', () => {
     expect(screen.getByRole('img', { name: 'Retained plate' })).toHaveAttribute('src', '/replacement.png');
     expect(screen.getByRole('button', { name: 'Show' })).toBeVisible();
   });
-  it('keeps Delete and Replace on hidden slots and preserves the uploaded file when deleting', async () => {
+  it('Delete clears a hidden picture instead of keeping its greyed-out file', async () => {
     state.stored.action = 'hide';
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     render(<QueryClientProvider client={client}><Harness /></QueryClientProvider>);
@@ -93,8 +94,17 @@ describe('reversible picture visibility', () => {
     expect(screen.getByRole('button', { name: '✎ Edit caption' })).toBeVisible();
     fireEvent.click(screen.getByRole('button', { name: '🗑 Delete' }));
     await waitFor(() => expect(state.update).toHaveBeenCalled());
-    expect(state.stored.object_path).toBe('teaching/retained-picture.png');
-    expect(state.stored.caption).toBe('Retained caption');
+    expect(state.stored.action).toBe('delete');
+    expect(state.stored.object_path).toBeNull();
+    expect(state.stored.caption).toBeNull();
+    await screen.findByText('⬆ Upload picture');
+    expect(screen.queryByRole('button', { name: 'Show' })).toBeNull();
+    expect(screen.queryByRole('button', { name: '↺ Original' })).toBeNull();
+  });
+  it('excludes deleted pictures for both owner and readers', () => {
+    const deleted = {action: 'delete' as const, url: '/old.png'};
+    expect(visibleSpacePictures([deleted], true)).toEqual([]);
+    expect(visibleSpacePictures([deleted], false)).toEqual([]);
   });
 });
 import { movedPictureKey, spaceBase } from '@/lib/pictureKeys';
@@ -120,5 +130,19 @@ describe('one upload stays on one examination sheet', () => {
     expect(spaceBase('Bedside tests', '5')).toBe('office-tests');
     expect(spaceBase('Step 8 · Investigations', '8')).toBe('investigations');
     expect(spaceBase('Management', '12')).toBe('step-12');
+  });
+});
+
+
+describe('deleted built-in plate slot', () => {
+  it('shows an empty upload slot, not the original image or restore controls', () => {
+    const client = new QueryClient();
+    client.setQueryData(['uploaded-clinical-plates'], [{ sha256: 'deleted-plate', title: 'Deleted original plate', group: '10_Functional_Medicine_and_Nutrition', width: 200, height: 200, url: '/original.png' }]);
+    client.setQueryData(['picture-overrides', '/clinical-plates'], [{ key: 'plate:deleted-plate', action: 'delete', caption: null, url: null }]);
+    render(<QueryClientProvider client={client}><ClinicalPlates guide="functional-integrative-medicine" /></QueryClientProvider>);
+    expect(screen.queryByRole('img', { name: 'Deleted original plate' })).toBeNull();
+    expect(screen.getByText('⬆ Upload picture')).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Show' })).toBeNull();
+    expect(screen.queryByRole('button', { name: '↺ Original' })).toBeNull();
   });
 });

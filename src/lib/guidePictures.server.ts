@@ -34,7 +34,7 @@ export async function readPictureOverrides(reader: SupabaseClient<Database>, sig
   const paths = rows.map(r => r.object_path).filter((p): p is string => !!p && /^teaching\/[a-zA-Z0-9-]+\.(png|jpg|jpeg|webp)$/.test(p));
   const links = paths.length ? (await signer.storage.from('guide-pictures').createSignedUrls(paths, 3600)).data ?? [] : [];
   return rows.map(r => ({
-    key: r.picture_key, action: r.action as 'hide' | 'replace', caption: r.caption,
+    key: r.picture_key, action: r.action as 'hide' | 'replace' | 'delete', caption: r.caption,
     url: r.object_path ? links.find(l => l.path === r.object_path && !l.error)?.signedUrl ?? null : null,
   }));
 }

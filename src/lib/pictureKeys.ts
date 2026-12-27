@@ -21,11 +21,11 @@ export function uploadProblem(type: string, size: number): string | null {
   return null;
 }
 /** Hidden section pictures remain available to the owner for restoration, never to readers. */
-export function visibleSpacePictures<T extends { action: 'hide' | 'replace'; url: string | null }>(rows: T[], owner: boolean): T[] {
-  return rows.filter(row => !!row.url && (row.action === 'replace' || owner));
+export function visibleSpacePictures<T extends { action: 'hide' | 'replace' | 'delete'; url: string | null }>(rows: T[], owner: boolean): T[] {
+  return rows.filter(row => row.action !== "delete" && !!row.url && (row.action === 'replace' || owner));
 }
 /** Moving across a hidden neighbour would put its file into a visible slot. */
-export function canSwapPictures(a: { action: 'hide' | 'replace' }, b: { action: 'hide' | 'replace' }): boolean {
+export function canSwapPictures(a: { action: 'hide' | 'replace' | 'delete' }, b: { action: 'hide' | 'replace' | 'delete' }): boolean {
   return a.action === b.action;
 }
 /** Key for a picture moved out of a shared collection onto one sheet: the sheet's own key with a numeric suffix, so it lists after the pictures already there. */

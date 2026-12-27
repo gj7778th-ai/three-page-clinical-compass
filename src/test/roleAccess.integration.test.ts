@@ -186,3 +186,14 @@ describe("source book review approval and rollback", () => {
     await expect(as(OWNER, `select public.undo_source_book_review('${run.id}')`)).rejects.toThrow(/later edits/);
   });
 });
+
+
+describe("distinct picture deletion", () => {
+  it("only the owner can clear a picture and neither file nor caption remains in the slot", async () => {
+    await as(OWNER, `insert into public.picture_overrides (page_path,picture_key,action,object_path,caption,updated_by) values ('/exam/knee','delete-test','replace','teaching/example.png','Old picture','${OWNER}')`);
+    await expect(as(EDITOR, `update public.picture_overrides set action='delete',object_path=null,caption=null,updated_by='${EDITOR}' where picture_key='delete-test'`)).rejects.toThrow(/row-level security/);
+    await as(OWNER, `update public.picture_overrides set action='delete',object_path=null,caption=null,updated_by='${OWNER}' where picture_key='delete-test'`);
+    expect(await as(OWNER, "select action,object_path,caption from public.picture_overrides where picture_key='delete-test'" )).toEqual([{action:'delete',object_path:null,caption:null}]);
+    await expect(as(OWNER, `update public.picture_overrides set caption='Retained' where picture_key='delete-test'`)).rejects.toThrow(/picture_delete_clears_slot/);
+  });
+});

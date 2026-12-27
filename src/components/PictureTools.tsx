@@ -10,7 +10,7 @@ import { imageKey, svgKey, isPictureSize, uploadProblem } from "@/lib/pictureKey
 import { PictureForm } from "./PictureEditor";
 import { DrawCanvas } from "./DrawCanvas";
 
-type Ov = { key: string; action: "hide" | "replace"; caption: string | null; url: string | null };
+type Ov = { key: string; action: "hide" | "replace" | "delete"; caption: string | null; url: string | null };
 type El = HTMLElement | SVGSVGElement;
 type Pic = { el: El; key: string; src: string | null };
 type Mode = "edit" | "upload" | "draw" | "build" | null;
@@ -62,6 +62,24 @@ export function PictureTools() {
     for (const el of pictures()) {
       const key = keyOf(el); const o = key ? list.find((x) => x.key === key) : undefined; if (!o || !key) continue;
       el.dataset["picKey"] = key;
+      const empty = el.nextElementSibling?.matches('[data-deleted-picture-slot]') ? el.nextElementSibling as HTMLElement : null;
+      if (o.action === "delete") {
+        el.style.display = "none"; el.dataset["picHidden"] = "1";
+        const caption = el.closest("figure")?.querySelector<HTMLElement>("figcaption");
+        if (caption) caption.hidden = true;
+        if (owner && !empty) {
+          const button = document.createElement("button"); button.type = "button";
+          button.dataset["deletedPictureSlot"] = "1"; button.dataset["noPictureTools"] = "1";
+          button.className = "no-print rounded border px-3 py-2 text-sm font-semibold";
+          button.textContent = "⬆ Upload picture";
+          button.onclick = () => { setActive({ el, key, src: null }); setMode("upload"); };
+          el.after(button);
+        } else if (!owner) empty?.remove();
+        continue;
+      }
+      empty?.remove();
+      const caption = el.closest("figure")?.querySelector<HTMLElement>("figcaption");
+      if (caption) caption.hidden = false;
       if (o.action === "hide") { el.dataset["picHidden"] = "1"; el.style.display = editor ? "" : "none"; el.style.opacity = editor ? "0.3" : ""; continue; }
       if (el.dataset["picHidden"]) { el.style.display = ""; el.style.opacity = ""; delete el.dataset["picHidden"]; }
       if (o.url) {
@@ -75,7 +93,7 @@ export function PictureTools() {
       }
       const cap = el.closest("figure")?.querySelector("figcaption"); if (o.caption && cap && cap.textContent !== o.caption) cap.textContent = o.caption;
     }
-  }, [ov.data, tick, editor]);
+  }, [ov.data, tick, editor, owner]);
 
   // Floating toolbar for owner/editors.
   useEffect(() => {
@@ -117,7 +135,7 @@ export function PictureTools() {
 
   const current = active ? (ov.data ?? []).find((o) => o.key === active.key) : undefined;
   const upsert = useMutation({
-    mutationFn: async (row: { action: "hide" | "replace"; object_path?: string | null; caption?: string | null; key: string }) => {
+    mutationFn: async (row: { action: "hide" | "replace" | "delete"; object_path?: string | null; caption?: string | null; key: string }) => {
       const { data: u } = await supabase.auth.getUser();
       if (row.action === "hide" && (ov.data ?? []).some(o => o.key === row.key)) {
         const { error } = await supabase.from("picture_overrides").update({ action: "hide", updated_by: u.user?.id ?? "", updated_at: new Date().toISOString() }).eq("page_path", path).eq("picture_key", row.key);
@@ -179,7 +197,7 @@ export function PictureTools() {
         <button type="button" className={btn} onClick={() => open("build")}>✨ Build by Lovable</button>
         {owner && !isHidden && <button type="button" className={`${btn} text-primary`} onClick={() => { if (confirm("Hide this picture from readers? Its file, caption and replacement are preserved.")) upsert.mutate({ key: hover.key, action: "hide" }); }}>Hide</button>}
         {owner && isHidden && <button type="button" className={btn} onClick={() => show.mutate(hover.key)}>Show</button>}
-        {owner && <button type="button" className={`${btn} text-red-700`} onClick={() => { if (confirm("Delete this picture from the page? Readers will no longer see it. You can bring it back later with Show.")) upsert.mutate({ key: hover.key, action: "hide" }); }}>🗑 Delete</button>}
+        {owner && <button type="button" className={`${btn} text-red-700`} onClick={() => { if (confirm("Delete this picture? It will disappear and leave an empty slot for a new upload.")) upsert.mutate({ key: hover.key, action: "delete" }, { onSuccess: () => setHover(null) }); }}>🗑 Delete</button>}
         {isChanged && <button type="button" className={btn} onClick={() => { if (confirm("Go back to the original picture?")) restore.mutate(hover.key); }}>↺ Original</button>}
         <button type="button" className={btn} aria-label="Close picture tools" onClick={() => setHover(null)}>×</button>
       </div>

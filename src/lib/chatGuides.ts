@@ -225,6 +225,12 @@ export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "medical-statistics-practical-booklet", title: "Medical Statistics — practical clinical booklet and 4 source pictures", group: "GP Aids & Evidence-Based Medicine", owner: true, partOf: "medical-statistics" },
   { slug: "centrelink-dsp-doctor-workbook", title: "DSP — full 2023 fifteen-table doctor assessment workbook", group: "Insurance & Medicolegal", owner: true, partOf: "centrelink-dsp-guide" },
   { slug: "centrelink-dsp-quick-scoring", title: "DSP — full impairment scoring quick table", group: "Insurance & Medicolegal", owner: true, partOf: "centrelink-dsp-guide" },
+  { slug: "emergency-upload-anticholinergic", title: "Anticholinergic toxidrome", group: "Emergencies in Primary Care", owner: true },
+  { slug: "emergency-upload-cholinergic", title: "Cholinergic crisis", group: "Emergencies in Primary Care", owner: true },
+  { slug: "emergency-upload-sympathomimetic", title: "Sympathomimetic toxidrome", group: "Emergencies in Primary Care", owner: true },
+  { slug: "emergency-upload-sjs-ten", title: "Stevens\u2013Johnson syndrome (SJS) and toxic epidermal necrolysis (TEN)", group: "Emergencies in Primary Care", owner: true },
+  { slug: "emergency-upload-dress", title: "DRESS syndrome \u2014 drug reaction with eosinophilia and systemic symptoms", group: "Emergencies in Primary Care", owner: true },
+  { slug: "emergency-upload-vancomycin", title: "Vancomycin infusion reaction (VIR)", group: "Emergencies in Primary Care", owner: true },
 ];
 export const chatGuide = (slug: string) => CHAT_GUIDES.find((g) => g.slug === slug);
 /** Handbooks displayed inside the given chapter page, in list order. */

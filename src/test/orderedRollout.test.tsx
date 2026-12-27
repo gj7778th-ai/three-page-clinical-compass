@@ -118,3 +118,14 @@ describe('functional-medicine picture isolation', () => {
     expect(autoPicturesFor(74, new Set(), 'examination').some(p => /Functional Medicine Root/.test(p.caption))).toBe(false);
   });
 });
+
+describe('three short Step 2 openings', () => {
+  it('shows three opening questions with no separate fourth, preserving focused history', () => {
+    const p = read('src/data/pres/0026.json');
+    const dom = new DOMParser().parseFromString(renderToStaticMarkup(<MasterSheet p={p} />), 'text/html');
+    const step = dom.querySelector('[data-step="2A"]')!;
+    expect(step.querySelectorAll('.cp-opening > li')).toHaveLength(3);
+    expect(step.querySelector('.cp-opening + .cp-asks')).toBeNull();
+    expect(step.querySelectorAll('.cp-history-group').length).toBeGreaterThan(0);
+  });
+});

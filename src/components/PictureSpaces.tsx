@@ -10,7 +10,7 @@ import { useIsOwnerOnly } from "@/lib/owner";
 import { uploadProblem, visibleSpacePictures, canSwapPictures, movedPictureKey, spaceBase } from "@/lib/pictureKeys";
 import { DrawCanvas } from "@/components/DrawCanvas";
 
-type Ov = { key: string; action: "hide" | "replace"; caption: string | null; url: string | null };
+type Ov = { key: string; action: "hide" | "replace" | "delete"; caption: string | null; url: string | null };
 
 /** One saved picture slot (picture_overrides row) on a page: upload, caption edit and delete, owner only. */
 export function usePictureSlot(page: string, key: string) {
@@ -19,7 +19,7 @@ export function usePictureSlot(page: string, key: string) {
   const qk = ["picture-overrides", page];
   const ov = useQuery({ queryKey: qk, queryFn: () => fetchOv({ data: { page } }) as Promise<Ov[]>, staleTime: 300_000 });
   const row = (ov.data ?? []).find((o) => o.key === key);
-  const save = async (r: { action: "hide" | "replace"; object_path?: string | null; caption?: string | null }) => {
+  const save = async (r: { action: "hide" | "replace" | "delete"; object_path?: string | null; caption?: string | null }) => {
     const { data: u } = await supabase.auth.getUser();
     const { error } = await supabase.from("picture_overrides").upsert({ page_path: page, picture_key: key, action: r.action, object_path: r.object_path ?? null, caption: r.caption ?? null, updated_by: u.user?.id ?? "", updated_at: new Date().toISOString() }, { onConflict: "page_path,picture_key" });
     if (error) throw error;
@@ -38,7 +38,7 @@ export function usePictureSlot(page: string, key: string) {
     const { error } = await supabase.from("picture_overrides").update({ caption: c, updated_at: new Date().toISOString() }).eq("page_path", page).eq("picture_key", key);
     if (error) throw error;
   }, ...done });
-  const visibility = async (action: "hide" | "replace") => {
+  const visibility = async (action: "hide" | "replace" | "delete") => {
     if (!row) return save({ action });
     // Update only visibility: replacing this row would discard the uploaded file and caption.
     const { error } = await supabase.from("picture_overrides").update({ action, updated_at: new Date().toISOString() }).eq("page_path", page).eq("picture_key", key);
@@ -47,24 +47,26 @@ export function usePictureSlot(page: string, key: string) {
   const hide = useMutation({ mutationFn: () => visibility("hide"), ...done });
   const show = useMutation({ mutationFn: () => visibility("replace"), ...done });
   const reset = useMutation({ mutationFn: async () => { const { error } = await supabase.from("picture_overrides").delete().eq("page_path", page).eq("picture_key", key); if (error) throw error; }, ...done });
-  return { row, upload, caption, hide, show, reset };
+  const remove = useMutation({ mutationFn: () => save({ action: "delete" }), ...done });
+  return { row, upload, caption, hide, show, reset, remove };
 }
 
 const btn = "rounded border bg-background px-2 py-1 text-xs font-semibold";
 
 /** Owner-only Upload / Edit / Delete buttons for one picture slot. */
-export function SlotButtons({ slot, hasPicture, canHide, noCaption, manageVisibility = true, onEdit }: { slot: ReturnType<typeof usePictureSlot>; hasPicture: boolean; canHide?: boolean; noCaption?: boolean; manageVisibility?: boolean; onEdit?: () => void }) {
+export function SlotButtons({ slot, hasPicture: suppliedPicture, canHide, noCaption, manageVisibility = true, onEdit }: { slot: ReturnType<typeof usePictureSlot>; hasPicture: boolean; canHide?: boolean; noCaption?: boolean; manageVisibility?: boolean; onEdit?: () => void }) {
+  const hasPicture = suppliedPicture && slot.row?.action !== "delete";
   const [editing, setEditing] = useState(false), [text, setText] = useState("");
-  const err = slot.upload.error ?? slot.caption.error ?? slot.hide.error ?? slot.show.error ?? slot.reset.error;
+  const err = slot.upload.error ?? slot.caption.error ?? slot.hide.error ?? slot.show.error ?? slot.reset.error ?? slot.remove.error;
   return <div data-no-picture-tools className="no-print mt-2 space-y-2 text-sm">
     <div className="flex flex-wrap gap-2">
       {onEdit && <button type="button" className={btn} onClick={onEdit}>✎ Edit picture</button>}
       <label className={`${btn} cursor-pointer`}>{slot.upload.isPending ? "Uploading…" : hasPicture ? "⬆ Replace picture" : "⬆ Upload picture"}
         <input type="file" accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; if (f) slot.upload.mutate(f); e.target.value = ""; }} /></label>
       {hasPicture && !noCaption && <button type="button" className={btn} onClick={() => { setText(slot.row?.caption ?? ""); setEditing(!editing); }}>✎ Edit caption</button>}
-      {manageVisibility && (slot.row || canHide) && <button type="button" className={`${btn} text-destructive`} disabled={slot.hide.isPending || slot.show.isPending} onClick={() => { if (slot.row?.action === "hide") slot.show.mutate(); else if (confirm("Hide this picture from readers? Its file, caption and replacement are preserved.")) slot.hide.mutate(); }}>{slot.row?.action === "hide" ? "Show" : "Hide"}</button>}
-      {manageVisibility && (slot.row || hasPicture || canHide) && <button type="button" className={`${btn} text-destructive`} onClick={() => { if (confirm("Delete this picture from readers? Its file and caption stay available; Show restores it.")) slot.hide.mutate(); }}>🗑 Delete</button>}
-      {manageVisibility && slot.row && <button type="button" className={btn} onClick={() => { if (confirm("Remove the saved replacement and return to the original picture?")) slot.reset.mutate(); }}>↺ Original</button>}
+      {manageVisibility && slot.row?.action !== "delete" && (slot.row || canHide) && <button type="button" className={`${btn} text-destructive`} disabled={slot.hide.isPending || slot.show.isPending} onClick={() => { if (slot.row?.action === "hide") slot.show.mutate(); else if (confirm("Hide this picture from readers? Its file, caption and replacement are preserved.")) slot.hide.mutate(); }}>{slot.row?.action === "hide" ? "Show" : "Hide"}</button>}
+      {manageVisibility && slot.row?.action !== "delete" && (slot.row || hasPicture || canHide) && <button type="button" className={`${btn} text-destructive`} onClick={() => { if (confirm("Delete this picture? It will disappear and the slot will be ready for a new upload.")) slot.remove.mutate(); }}>🗑 Delete</button>}
+      {manageVisibility && slot.row && slot.row.action !== "delete" && <button type="button" className={btn} onClick={() => { if (confirm("Remove the saved replacement and return to the original picture?")) slot.reset.mutate(); }}>↺ Original</button>}
     </div>
     {editing && <div className="flex flex-wrap gap-2"><input aria-label="Picture caption" value={text} onChange={(e) => setText(e.target.value)} className="min-w-0 flex-1 rounded border bg-background p-1" /><button type="button" className={btn} onClick={() => slot.caption.mutate(text.trim(), { onSuccess: () => setEditing(false) })}>Save</button></div>}
     {err && <p role="alert" className="text-destructive">{err instanceof Error ? err.message : "That did not save. Please try again."}</p>}
@@ -75,7 +77,7 @@ export function SlotButtons({ slot, hasPicture, canHide, noCaption, manageVisibi
 export function PictureSlotControls({ slot, src, owner, noCaption = false }: { slot: ReturnType<typeof usePictureSlot>; src: string | null; owner: boolean; noCaption?: boolean }) {
   const [editing, setEditing] = useState(false);
   return <>
-    <SlotButtons slot={slot} hasPicture={!!src} canHide noCaption={noCaption} manageVisibility={owner} onEdit={() => setEditing(true)} />
+    <SlotButtons slot={slot} hasPicture={!!src && slot.row?.action !== "delete"} canHide noCaption={noCaption} manageVisibility={owner} {...(slot.row?.action !== "delete" ? { onEdit: () => setEditing(true) } : {})} />
     {editing && createPortal(<div data-picture-tools role="dialog" aria-label="Edit picture" className="no-print fixed inset-0 z-[70] flex items-start justify-center overflow-auto bg-black/60 p-1 sm:p-4" onClick={() => setEditing(false)}>
       <div className="w-full max-w-4xl rounded-lg bg-background p-2 text-left shadow-xl sm:p-4" onClick={e => e.stopPropagation()}>
         <div className="mb-3 flex items-center justify-between gap-2"><h2 className="font-display text-lg font-bold">Edit picture</h2><button type="button" aria-label="Close picture editor" className="text-2xl" onClick={() => setEditing(false)}>×</button></div>
@@ -178,7 +180,7 @@ export function Space({ page, k, owner, addLabel, find, noAdd, moveTo }: { page:
   };
   const input = (label: string) => <label className={`${btn} cursor-pointer`}>{busy ? "Uploading…" : label}
     <input type="file" multiple accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={(e) => { const f = Array.from(e.target.files ?? []); if (f.length) void addMany(f); e.target.value = ""; }} /></label>;
-  return <figure data-no-picture-tools data-testid="picture-space" className={pics.length ? "my-3 rounded-md" : "no-print my-1"}>
+  return <figure data-no-picture-tools data-testid="picture-space" data-picture-space-key={k} className={pics.length ? "my-3 rounded-md" : "no-print my-1"}>
     {pics.length > 0 && <div className={`grid gap-3 ${pics.length > 1 ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" : "grid-cols-1"}`}>
       {pics.map((r, i) => <SpacePicture key={r.key} page={page} row={r} owner={owner} onOpen={() => setBig(r)} prev={pics[i - 1]} next={pics[i + 1]} {...(moveTo ? { moveTo } : {})} />)}
     </div>}

@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import type { Presentation } from "@/lib/presentations";
 import { HX, ICE } from "@/lib/historyTemplate";
-import { openingQuestions, ADAPTIVE, ADAPTIVE_THIRD, AGENDA_QUESTION, CLOSING_CONCERN, TELL_ME_MORE } from "@/lib/complaintQuestions";
+import { openingQuestions, AGENDA_QUESTION, CLOSING_CONCERN, TELL_ME_MORE } from "@/lib/complaintQuestions";
 import { isRequestPresentation } from "@/lib/nonClinical";
 import { chapterOfNumber } from "@/lib/chapterOf";
 import { mergeDiscriminatingQuestions, historyBucket } from "@/lib/discriminatingQuestions";
@@ -49,8 +49,6 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
           <tr><td className="lbl">Open</td><td colSpan={2} className="history-question">What brings you in today?</td></tr>
           <tr><td className="lbl">Explore</td><td colSpan={2} className="history-question">{TELL_ME_MORE}</td></tr>
           <tr><td className="lbl">Agenda</td><td colSpan={2} className="history-question">{AGENDA_QUESTION}</td></tr>
-          {oq.third === ADAPTIVE_THIRD ? null : <tr><td className="lbl">Adapt</td><td colSpan={2} className="history-question">{oq.third}</td></tr>}
-          {ADAPTIVE.map(([l, q], i) => <tr key={`a${i}`}><td className="lbl">{l}</td><td colSpan={2} className="history-question">{q}</td></tr>)}
         </Group>
         <Group t={`2. Framework for this presentation – ${oq.name}`}>
           {oq.clarifiers.map(([l, q], i) => <tr key={i}><td className="lbl"><span className="letter mr-1">{l[0]}</span>{l}</td><td colSpan={2} className="history-question">{q}</td></tr>)}

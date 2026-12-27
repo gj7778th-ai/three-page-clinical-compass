@@ -1,5 +1,20 @@
 # Open tasks (newest first)
 
+## 27 Dec 2026 — owner 22:21 UTC
+- [x] Add the 22:34 history notation upload to matching history, obstetric, gynaecology and correspondence chapters; expand acronyms and correct inconsistent examples.
+- [x] Remove the additional fourth Step 2 opening question; keep exactly three short opening questions and focused history.
+- [x] Separate picture Delete from reversible Hide; clear the owner’s slot for a new upload.
+- [x] Reorganise uploaded signs into three groups with 280 source entries and 24 intact Word tables; move exam guides to Exam Studio; apply five drug-reference colours. Individual picture matching and clinical source verification remain open.
+- [x] Six medication-emergency uploads included in full as supplementary guides, linked from Emergencies; five knee posters, CNS Plate II and statistics poster attached to exact matching pages.
+- [ ] Rare ECG patterns: individually verify the uploaded list and provide accurate lead-specific traces; no generic fallback or unverified diagnostic thresholds.
+- [ ] Part 1 management gaps: source-specific verification remains incomplete; previous /tmp/mgmt drafts are unavailable in this session.
+- [ ] Patient leaflets: four named topics need source-checked original leaflets; remaining 15 topics and requested mental-health/women’s-health changes are not specified.
+- [ ] P280/P318 placement: chapter destination unconfirmed; no guess or renumbering made.
+- [ ] Signs/images: exact caption matching, Skin_signs composite and 22-image archive placement, and inaccessible OneDrive material remain unverified.
+- [x] Read all 37 requests from the past 24 hours; per-request status in docs/audits/24-hour-orders-20261227.json. Remaining source-dependent work is listed below, not marked complete.
+- [x] Complete and verify all 31 AMC short examination cards with numbered how-to procedures, preserving existing clinical notes.
+
+
 ## 27 Dec 2026 — owner 07:29 UTC
 - [x] Read all 81 requests from 25–27 Dec; findings and unfinished work recorded in docs/audits/three-day-request-audit-20261227.json. Reading the requests does not complete their clinical content.
 - [x] Fix hidden/inactive picture and empty-slot controls; desktop/phone Add-picture checks passed on the seven reported pages; real hidden plate and original Atlas tools checked. Empty guide slots now recover after a chapter redraw. Signed-out tools absent in tested guides and care plans.

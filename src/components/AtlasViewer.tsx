@@ -106,20 +106,23 @@ function AtlasPictureTools({ image, node, page, id, deleted, editor, owner }: { 
   const [original] = useState(() => image.getAttribute('src') ?? image.src);
   const slot = usePictureSlot(page, imageKey(original));
   const src = slot.row?.url ?? original;
+  const cleared = slot.row?.action === "delete";
   const hidden = deleted || slot.row?.action === 'hide';
   useEffect(() => {
     image.src = src;
+    const enlarge = node.querySelector<HTMLButtonElement>("button"); if (enlarge) enlarge.hidden = cleared;
     image.dataset['picKey'] = imageKey(original);
-    image.hidden = hidden && !owner;
-    node.hidden = hidden && !owner;
-    image.style.opacity = hidden && owner ? '0.4' : '';
+    image.hidden = cleared || (hidden && !owner);
+    const caption = image.closest("figure")?.querySelector<HTMLElement>("figcaption"); if (caption) caption.hidden = cleared;
+    node.hidden = (cleared || hidden) && !owner;
+    image.style.opacity = !cleared && hidden && owner ? '0.4' : '';
     if (slot.row?.caption) image.alt = slot.row.caption;
-  }, [image, node, src, hidden, owner, original, slot.row?.caption]);
+  }, [image, node, src, hidden, cleared, owner, original, slot.row?.caption]);
   if (!editor) return null;
   return <>
-    <PictureSlotControls slot={slot} src={src} owner={owner} />
-    {owner && deleted && <button type="button" className="rounded border px-2 py-1 font-semibold text-primary" disabled={save.isPending} onClick={() => { save.mutate({ deleted: false }); if (slot.row?.action === 'hide') slot.show.mutate(); }}>↺ Restore picture</button>}
-    {hidden && owner && <span className="text-muted-foreground">Hidden from readers</span>}
+    <PictureSlotControls slot={slot} src={cleared ? null : src} owner={owner} />
+    {owner && !cleared && deleted && <button type="button" className="rounded border px-2 py-1 font-semibold text-primary" disabled={save.isPending} onClick={() => { save.mutate({ deleted: false }); if (slot.row?.action === 'hide') slot.show.mutate(); }}>↺ Restore picture</button>}
+    {hidden && !cleared && owner && <span className="text-muted-foreground">Hidden from readers</span>}
     {save.error && <span role="alert" className="text-destructive">Could not save: {save.error.message}</span>}
   </>;
 }
