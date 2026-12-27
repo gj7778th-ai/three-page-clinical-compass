@@ -209,6 +209,9 @@ export const CHAT_GUIDES: ChatGuide[] = [
   {slug: "drug-classification-prescribing", title: "Drug Classification and Prescribing Atlas – adult and paediatric doses", group: "Prescribing", owner: true},
   { slug: "medicolegal-ethics-international", title: "Medical Ethics & Law – Consent, Confidentiality, Safeguarding, Mandatory Reporting and Controlled Drugs", group: "Insurance & Medicolegal" },
   // Clinical Signs chapter (owner uploads 26 Dec 2026): appended last so earlier G numbers stay unchanged.
+  { slug: "clinical-signs-physical", title: "Physical and Clinical Signs – classified atlas", group: "Atlas", owner: true },
+  { slug: "clinical-signs-radiology", title: "Radiological Signs – classified atlas", group: "Atlas", owner: true },
+  { slug: "clinical-signs-pathology", title: "Pathology and Microscopy Signs – classified atlas", group: "Atlas", owner: true },
   { slug: "clinical-signs-compendium", title: "Clinical Signs — comprehensive chapter, uploaded catalogues and pictures", group: "Atlas", owner: true },
   { slug: "clinical-signs-illustrated-atlas-pictures", title: "Illustrated Medical Signs Atlas – with pictures", group: "Atlas", owner: true },
   { slug: "clinical-signs-volumes-pictures-1", title: "Grand Illustrated Atlas of Clinical Signs – volumes with pictures (1)", group: "Atlas", owner: true },
