@@ -38,6 +38,7 @@ Cause: on 27–28 December the three chapters were assembled from text extracts 
 - I check each chapter on desktop and phone before telling you it is done: pictures showing beside their signs, tables whole, no stray addresses, contents links working.
 - A written record lists every section, where it went, and any table I could not mend.
 - Nothing published.
+- This repair uses no AI writing credits: it only rearranges your own pages and pictures, so a credit shortage cannot stop it.
 
 ## Technical details
 
