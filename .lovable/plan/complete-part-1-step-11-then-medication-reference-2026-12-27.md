@@ -97,3 +97,12 @@ This is a substantial clinical-content task, not a single styling fix. Work in v
 - Metronidazole now records indication-specific prescribing caveats, the PI maximum daily dose, anaerobic spectrum limitation, important interactions (warfarin, lithium, disulfiram/alcohol, enzyme inducers, busulfan/QT risk), neurological/hepatic warnings and formulation-specific PBS notes. No universal paediatric regimen is asserted.
 - Catalogue and offline seed synchronised; regression tests added; audit saved at `docs/audits/medication-reference-doxycycline-metronidazole-20261228.json`.
 - Automated tests and app preview remain unverified. Both records are AI-drafted and unreviewed; consult current TG/AMH and exact brand PI before prescribing.
+
+
+## Medication Reference batch — trimethoprim and nitrofurantoin (2026-12-28)
+
+- Promoted both entries to **source-linked drafts** using Australian PI/CMI sources and the Queensland Primary Clinical Care Manual.
+- Trimethoprim now captures product-specific UTI dosing examples, renal limits, folate/bone-marrow suppression, hyperkalaemia, and major interactions with warfarin, methotrexate, RAAS blockers, potassium-sparing diuretics, phenytoin and digoxin. PBS remains explicitly not checked.
+- Nitrofurantoin now captures macrocrystal-specific dose examples, the lower-UTI-only tissue limitation, G6PD/term pregnancy cautions, pulmonary/hepatic/neurological toxicity, key interactions and the PI's conflicting renal thresholds. PBS remains explicitly not checked.
+- Catalogue and offline seed synchronised; targeted regression tests added; audit saved at `docs/audits/medication-reference-trimethoprim-nitrofurantoin-20261228.json`.
+- Both records remain AI-drafted/unreviewed. Automated tests and app preview were not run. Nitrofurantoin's product-specific renal threshold discrepancy and paediatric PI limitations are flagged rather than silently resolved.
