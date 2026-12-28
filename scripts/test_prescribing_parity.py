@@ -110,3 +110,25 @@ def test_metronidazole_source_linked_draft_has_indication_specific_regimen_warni
     assert 'warfarin' in record['interactions'][0].lower()
     assert record['pbsChecked'] == '2026-12-01'
     assert 'source-linked development record' in record['reviewNotes']
+
+def test_trimethoprim_source_linked_draft_captures_hyperkalaemia_and_antifolate_risks():
+    catalogue = json.loads(Path('public/tools/prescribing/catalogue.json').read_text())
+    record = next(item for item in catalogue if item['name'] == 'trimethoprim')
+    assert record['status'] == 'source-linked draft'
+    assert '300 mg orally once daily for 7 days' in record['adult']
+    assert 'severe hyperkalaemia' in record['interactions'][0]
+    assert 'methotrexate' in ' '.join(record['interactions']).lower()
+    assert 'CrCl 15–30 mL/min' in record['renal']
+    assert 'Not checked against the live PBS Schedule' in record['pbs']
+    assert 'AI-drafted source-linked development record' in record['reviewNotes']
+
+def test_nitrofurantoin_source_linked_draft_captures_renal_and_tissue_limitations():
+    catalogue = json.loads(Path('public/tools/prescribing/catalogue.json').read_text())
+    record = next(item for item in catalogue if item['name'] == 'nitrofurantoin')
+    assert record['status'] == 'source-linked draft'
+    assert '50–100 mg orally four times daily' in record['adult']
+    assert 'NOT use for pyelonephritis' in record['adult']
+    assert 'G6PD deficiency' in record['contraindications']
+    assert 'CrCl <60 mL/min' in record['renal']
+    assert 'Not checked against the live PBS Schedule' in record['pbs']
+    assert 'AI-drafted source-linked development record' in record['reviewNotes']
