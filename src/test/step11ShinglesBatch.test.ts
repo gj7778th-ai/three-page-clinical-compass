@@ -1,5 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { buildRows } from "@/components/Step11Matrix";
+import { splitDdx } from "@/lib/ddxTiers";
 
 const sheet = JSON.parse(readFileSync("src/data/pres/0845.json", "utf8"));
 const byCondition = (rows: { condition: string }[], condition: string) => rows.find((row) => row.condition === condition);
