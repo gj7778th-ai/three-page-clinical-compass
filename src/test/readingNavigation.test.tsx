@@ -6,6 +6,7 @@ import { ReferenceChapter } from "@/components/ReferenceChapter";
 import { REFERENCE_CHAPTERS, CHAPTER_META, PLACEHOLDER, chapterContent } from "@/lib/referenceChapters";
 import type { Presentation } from "@/lib/presentations";
 import { readFileSync } from "node:fs";
+vi.mock("@/components/ClinicalPlates", () => ({ ClinicalPlates: () => null })); // loads plates over HTTP with a query client the static render lacks
 vi.mock("@tanstack/react-router", () => ({ Link: ({ to, hash, children, title, className }: { to: string; hash?: string; children: React.ReactNode; title?: string; className?: string }) => <a href={`${to}${hash ? `#${hash}` : ""}`} title={title} className={className}>{children}</a> }));
 describe("reading navigation", () => {
   const items = [{ slug: "one", group: "A" }, { slug: "other", group: "B" }, { slug: "hidden", group: "A" }, { slug: "two", group: "A" }];

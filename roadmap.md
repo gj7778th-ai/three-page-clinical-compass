@@ -1,5 +1,18 @@
 # Open tasks (newest first)
 
+## 28 Dec 2026 — signs captions, statistics indications, Part 1 opening (owner 02:26–02:44 UTC)
+- [x] Shuttlecock Approach article and picture open Part 1 above The Art of Consultation; existing guide numbers unchanged.
+- [x] Emergency Orthopaedic Care guide: section 11 remote-clinic fracture and acute pain guidance (CARPA 8th edition), linked from EMG-046, 131, 132, 191.
+- [x] Uploaded references registered (docs/audits/reference-register-uploads-20261228.md).
+- [x] Sheet 845 shingles batch now shows on the reader page (reader copy refreshed); its test type errors fixed.
+- [x] Signs volume pages: 403 pictures bound to the caption below them (names were one step out); 23 grouped pictures labelled by section.
+- [x] Radiology interpretation: 10 pictures bound to their own caption; 271 grouped pictures labelled "section — picture n of m" because the uploaded text holds no individual caption.
+- [x] Classified signs pages: 41 owner pictures attached by exact name plus context.
+- [x] Medical Statistics: indications for each ratio, hypothesis testing and statistical test added.
+- [ ] Individual names for the 271 grouped radiology pictures and 23 grouped pathology pictures: needs a by-eye pass (many carry burned-in labels) or the owner's caption list.
+- [ ] Review by eye the 242 same-name sign pictures withheld by the strict matcher before attaching more.
+- [ ] Next source-checked Step 11 batch and Medication Reference batch (not started this session).
+
 ## 28 Dec 2026 — Medication Reference continuation (cefalexin)
 - [x] Enrich cefalexin as a source-linked development draft using Australian APO-Cephalexin, Cephalex and other formulation-specific product information; include adult/paediatric product-information dose examples, renal cautions, allergy warnings, interactions and adverse effects.
 - [x] Keep dose examples indication-specific and product-information-labelled; exact renal dose bands and PBS status remain explicitly unverified.
