@@ -80,3 +80,11 @@ Preserve the existing GP Atlas design, all original sections, tables, medication
 ## Limits and trade-offs
 
 This is a substantial clinical-content task, not a single styling fix. Work in verified chapter batches without claiming the whole atlas is finished from a sample. When accessible evidence cannot support a cell, retain an explicit unresolved entry and its reason rather than fabricate a dose or safety claim. Availability of reference material and clinician review remain separate from structural completeness.
+
+
+## Medication Reference batch — flucloxacillin (2026-12-28)
+
+- Promoted the existing flucloxacillin index entry to a **source-linked draft** with Australian PI/CMI, formulation/brand, adult PI example, paediatric limitations, allergy/hepatic contraindications, clinically important interactions (paracetamol/HAGMA, warfarin, methotrexate, probenecid, voriconazole), adverse effects, monitoring, pregnancy/lactation, renal/hepatic cautions and PBS provenance.
+- Synced `public/tools/prescribing/catalogue.json` and the embedded offline seed in `public/tools/prescribing/index.html`; added a targeted regression test and a batch audit at `docs/audits/medication-reference-flucloxacillin-20261228.json`.
+- Important unresolved items remain explicit: no numeric renal adjustment table; paediatric age-fraction statements are not weight-based dosing; current indication-specific regimen/duration must be checked in AMH/Therapeutic Guidelines; live PBS schedule must be checked before prescribing; current lactation guidance should supersede conservative older PI wording.
+- This is AI-drafted, unreviewed clinical content. Automated tests and app preview were not run/verified.
