@@ -1,5 +1,11 @@
 # Open tasks (newest first)
 
+## 28 Dec 2026 — Medication Reference continuation (cefalexin)
+- [x] Enrich cefalexin as a source-linked development draft using Australian APO-Cephalexin, Cephalex and other formulation-specific product information; include adult/paediatric product-information dose examples, renal cautions, allergy warnings, interactions and adverse effects.
+- [x] Keep dose examples indication-specific and product-information-labelled; exact renal dose bands and PBS status remain explicitly unverified.
+- [x] Synchronise offline reference seed and add source/dose caveat test.
+- [ ] Medication Reference now contains 2,783 index-only records and 8 source-linked drafts. Run tests/build and review clinically; PBS and renal dosing require separate verification.
+
 ## 28 Dec 2026 — Medication Reference continuation (amoxicillin)
 - [x] Enrich amoxicillin as a source-linked development draft using current Amoxil CMI/PI and Australian generic product-information sources; add adult and paediatric PI dosing examples, contraindications, interactions, adverse effects, monitoring and pregnancy/lactation notes.
 - [x] Keep adult/child doses explicitly labelled as product-information examples, not universal empiric regimens; retain neonatal and renal-dose limitations. PBS status explicitly remains **not checked**.
