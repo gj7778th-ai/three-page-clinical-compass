@@ -56,6 +56,6 @@ describe("Step 11 source-checked shingles batch", () => {
     const master = readFileSync("src/lib/masterTemplate.ts", "utf8");
     const matrix = readFileSync("src/components/Step11Matrix.tsx", "utf8");
     expect(master).toContain("c.monitoring");
-    expect(matrix).toContain("Verified alias of");
+    expect(matrix).toContain("Contextual alias in this differential");
   });
 });
