@@ -93,6 +93,7 @@ function Title() {
 
         <section aria-labelledby="start-h">
           <h2 id="start-h" className="font-display text-2xl font-bold text-navy">Start here</h2>
+          <a href="#how-to-use" className={`${quiet} mt-2 inline-block text-sm`}>How to Use GP Atlas</a>
           <div className="mt-3 grid gap-4 md:grid-cols-3">
             <Link to="/book" hash="presentations" className={`${card} border-l-4 border-l-navy`}>
               <Stethoscope aria-hidden="true" className="h-7 w-7 text-navy" />
@@ -136,6 +137,43 @@ function Title() {
           </div>
           <p className="mt-3 text-sm text-muted-foreground">Exam Studio is suitable for postgraduate primary-care and family-medicine exams worldwide (RACGP, ACRRM, AMC, MRCGP, CCFP, ABFM, RNZCGP, MCPS/FCPS and similar).</p>
         </section>
+
+        <article id="how-to-use" aria-labelledby="how-to-use-h" className="mt-10 scroll-mt-6 rounded-xl border bg-card p-5 text-base leading-relaxed sm:p-8">
+          <h2 id="how-to-use-h" className="font-display text-3xl font-bold text-navy">How to Use GP Atlas</h2>
+          <p className="mt-3">GP Atlas is designed to be read, explored and practised, not simply consulted. Whether you are a practising general practitioner, family physician, trainee, medical student or examination candidate, the different parts of the resource complement one another.</p>
+          <div className="mt-5 space-y-5">
+            <section>
+              <h3 className="font-display text-xl font-bold text-navy">1. Develop your clinical approach</h3>
+              <p className="mt-1">Begin with <Link to="/book" hash="presentations" className={quiet}>Part 1 – Patient Presentations</Link>. Work through the presenting complaint, relevant history, physical examination, differential diagnoses, investigations, management and safety-netting. Read the <Link to="/guide" className={quiet}>clinical guides</Link> and decision pathways alongside the presentation sheets to consolidate your clinical reasoning and consultation skills.</p>
+            </section>
+            <section>
+              <h3 className="font-display text-xl font-bold text-navy">2. Train your eyes to recognise clinical signs</h3>
+              <p className="mt-1">Explore the <Link to="/signs" className={quiet}>illustrated medical atlases</Link>, <Link to="/guide/$slug" params={{ slug: "clinical-picture-atlas" }} className={quiet}>clinical picture atlas</Link> and <Link to="/guide/$slug" params={{ slug: "radiology-album" }} className={quiet}>radiology album</Link>. Observe normal and abnormal findings, describe each image before reading its explanation, and learn to recognise clinical signs, skin lesions, syndromes, ECG patterns, imaging and pathology findings. Compare similar appearances and identify their distinguishing features.</p>
+            </section>
+            <section>
+              <h3 className="font-display text-xl font-bold text-navy">3. Practise examination questions, alone or in a group</h3>
+              <p className="mt-1">Use <Link to={examOpen ? "/exam-studio" : "/exam-studio/mock"} className={quiet}>Part 3 – Exam Studio</Link> to practise MCQs, EMQs, KFPs and clinical examination scenarios. Attempt each question before looking at the answer, review the explanations and revisit topics where you are less confident. In a study group, take turns as candidate, patient and examiner; practise consultations, clinical examinations and case discussions under timed conditions, then give each other constructive feedback.</p>
+            </section>
+            <section>
+              <h3 className="font-display text-xl font-bold text-navy">4. Deepen your knowledge of conditions</h3>
+              <p className="mt-1">When you need more in-depth knowledge, turn to {showCond ? <Link to="/book" hash="conditions" className={quiet}>Part 5 – Conditions by Specialty</Link> : <strong>Part 5 – Conditions by Specialty</strong>}. Study the clinical features, underlying mechanisms, differential diagnoses, investigations and management of each condition. Reinforce your understanding with topic-related MCQs, and return to the relevant presentation sheet to apply what you have learned.</p>
+            </section>
+            <section>
+              <h3 className="font-display text-xl font-bold text-navy">5. Polish your practical and procedural skills</h3>
+              <p className="mt-1">Use {showProc ? <Link to="/book" hash="procedures" className={quiet}>Part 4 – Practical Procedures</Link> : <strong>Part 4 – Practical Procedures</strong>} to revise indications, contraindications, equipment, anatomical landmarks, step-by-step techniques, complications, pitfalls and aftercare. Study the illustrations, rehearse with suitable simulation equipment and consolidate hands-on skills through supervised clinical practice.</p>
+            </section>
+            <section>
+              <h3 className="font-display text-xl font-bold text-navy">6. Stay prepared for emergencies</h3>
+              <p className="mt-1">Revisit <Link to="/emergencies" className={quiet}>Part 2 – Emergencies</Link> regularly and use <Link to="/gp-aids" className={quiet}>GP Aids</Link> as supplementary learning and consultation resources. Rehearse emergency scenarios with colleagues and keep your practical training up to date.</p>
+            </section>
+          </div>
+          <div className="mt-6 rounded-lg border bg-secondary p-4">
+            <h3 className="font-semibold text-navy">A suggested learning cycle</h3>
+            <p className="mt-1 font-medium text-navy">Read → Recognise → Reason → Practise → Review → Apply</p>
+            <p className="mt-2 text-sm">Choose a presentation, review its pictures and guides, study the associated conditions, attempt questions and rehearse relevant procedures. Revisit difficult topics at regular intervals.</p>
+          </div>
+          <p className="mt-4 text-sm text-muted-foreground">Use GP Atlas as an educational and clinical reference alongside current local guidelines, professional judgement and appropriate supervised training. Some sections may require a subscription or may not yet be available.</p>
+        </article>
 
         <section aria-labelledby="pathways-h" className="mt-10">
           <h2 id="pathways-h" className="font-display text-2xl font-bold text-navy">Career pathways</h2>
