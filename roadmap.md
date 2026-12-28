@@ -1,5 +1,14 @@
 # Open tasks (newest first)
 
+## 28 Dec 2026 — Part 1 Step 11 and Medication Reference
+- [x] Step 11 sheet 845: add sourced Herpes Zoster Ophthalmicus red-flag row and Coxsackievirus row explicitly labelled as an alias of Hand, Foot and Mouth Disease; preserve both identities and existing rows.
+- [x] Add structured treatment details for both conditions; retain the whole sheet as **AI-drafted, unreviewed**. No unsupported numeric paediatric analgesic dose or famciclovir dose added.
+- [x] Add explicit alias display and map structured monitoring notes into Step 11 treatment details.
+- [x] Medication Reference: enrich valaciclovir as a source-linked development draft; add adult indication-specific dosing, safety, interactions, monitoring, pregnancy/paediatric caveats and a dated PBS snapshot. Synchronise the offline reference seed.
+- [x] Add structural tests for the Step 11 batch and a prescribing-reference provenance test.
+- [ ] Run Vitest/Python test suites and app build; GitHub Actions returned no workflow runs for the commits and Lovable workspace credits are currently exhausted, so visual preview/build validation remains open.
+- [ ] Continue remaining Step 11 columns by chapter and complete the Medication Reference in source-checked batches. Medication Reference now contains 2,786 index-only records and 5 source-linked drafts; none are certified as a complete clinician-reviewed monograph. Valaciclovir renal dose bands remain untranscribed from the embedded product-information table; PBS criteria must be rechecked against the live official schedule.
+
 ## 27 Dec 2026 — approved 22:49 UTC
 - [x] Supplied sea-green emblem at 12 mm on front page, shared header, Atlas and Book; matching browser icon; checked at 1280 and 474 px.
 - [x] Column-by-column packaged MasterSheet audit: 1,690 sheets / 37,933 pre-consolidation rows, excluding masquerades; no saved presentation bodies in current Cloud query. Audit distinguishes missing medication/dose/safety cells from management-only coverage.
