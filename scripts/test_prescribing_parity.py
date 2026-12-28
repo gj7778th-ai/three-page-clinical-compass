@@ -66,4 +66,15 @@ def test_amoxicillin_source_linked_draft_preserves_product_specific_dose_caveats
     assert 'https://www.safetyandquality.gov.au/medicine-finder/amoxil-oral' in record['sources']
     assert 'Not checked against the current PBS Schedule' in record['pbs']
     assert 'No renal CrCl dose bands' in record['reviewNotes']
+def test_cefalexin_source_linked_draft_has_product_specific_dose_and_interaction_caveats():
+    catalogue = json.loads(Path('public/tools/prescribing/catalogue.json').read_text())
+    record = next(item for item in catalogue if item['name'] == 'cefalexin')
+    assert record['status'] == 'source-linked draft'
+    assert '250 mg orally every 6 hours' in record['adult']
+    assert '25–50 mg/kg/day' in record['paediatric']
+    assert '75–100 mg/kg/day' in record['paediatric']
+    assert 'metformin' in ' '.join(item['drug'] for item in record['interactions']).lower()
+    assert 'https://www.safetyandquality.gov.au/medicine-finder/apo-cephalexin-capsules' in record['sources']
+    assert 'Not checked against the current PBS Schedule' in record['pbs']
+    assert 'renal dose bands' in record['reviewNotes']
 
