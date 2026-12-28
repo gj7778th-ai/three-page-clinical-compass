@@ -80,8 +80,9 @@ export function gate(e: Entry, need: Need, group: string): { entry: Entry } | { 
       const d = e.dose.trim();
       const numeric = /\d/.test(d);
       const unit = /\d\s?(?:mg|micrograms?|g|mL|units?|%|mmol|puffs?|drops?|tablets?|capsules?|sprays?|L\b|international units)/i.test(d);
-      const how = /\b(oral|orally|by mouth|intraven|intramusc|subcut|topical|inhal|sublingual|rectal|nebulis|intranasal|eye|ear|vaginal|buccal|daily|twice|three times|four times|every|hourly|nightly|once|single dose|as needed|when required|weekly|monthly|stat)\b/i.test(d);
-      if (!d || (numeric ? !(unit && how) : !/specialist|hospital|Therapeutic Guidelines|Australian Medicines Handbook|product information|not stated/i.test(d))) out.dose = NO_DOSE;
+      const how = /\b(?:oral|by mouth|intraven|intramusc|subcut|topical|inhal|sublingual|rectal|nebulis|intranasal|eye|ear|vaginal|buccal|daily|twice|three times|four times|every|hourly|nightly|once|single dose|as needed|when required|weekly|monthly|stat\b|bolus|immediately|L\/min|per day|at night|in the morning|with meals|applied?)/i.test(d);
+      const stated = /specialist|hospital|Therapeutic Guidelines|Australian Medicines Handbook|product (?:information|directions)|not stated|protocol|Australian guidance/i.test(d);
+      if (!d || !(stated || (numeric && unit && how))) out.dose = NO_DOSE;
     }
   }
   return { entry: out };
