@@ -44,4 +44,15 @@ def test_valaciclovir_source_linked_draft_has_indication_safety_and_pbs_provenan
     assert '5962' in record['pbs'] and '5968' in record['pbs']
     assert 'renal dose table' in record['reviewNotes']
     assert 'No numeric' not in record['paediatric']
+def test_aciclovir_source_linked_draft_has_renal_and_pbs_status_caveats():
+    catalogue = json.loads(Path('public/tools/prescribing/catalogue.json').read_text())
+    record = next(item for item in catalogue if item['name'] == 'aciclovir')
+    assert record['status'] == 'source-linked draft'
+    assert '800 mg five times daily' in record['adult']
+    assert 'CrCl 10–25 mL/min/1.73 m²' in record['renal']
+    assert 'CrCl <10 mL/min/1.73 m²' in record['renal']
+    assert 'not been established' in record['paediatric']
+    assert 'https://www.safetyandquality.gov.au/medicine-finder/aciclovir-wgr' in record['sources']
+    assert 'Not checked against the current PBS Schedule' in record['pbs']
+    assert 'PBS listing/restrictions were not checked' in record['reviewNotes']
 
