@@ -78,3 +78,15 @@ def test_cefalexin_source_linked_draft_has_product_specific_dose_and_interaction
     assert 'Not checked against the current PBS Schedule' in record['pbs']
     assert 'renal dose bands' in record['reviewNotes']
 
+
+def test_flucloxacillin_source_linked_draft_has_safety_dosing_and_pbs_provenance():
+    catalogue = json.loads(Path('public/tools/prescribing/catalogue.json').read_text())
+    record = next(item for item in catalogue if item['name'] == 'flucloxacillin')
+    assert record['status'] == 'source-linked draft'
+    assert '250 mg, 6 hourly' in record['adult']
+    assert 'do not calculate' in record['paediatric']
+    assert 'high-anion-gap metabolic acidosis' in record['interactions'][0]
+    assert 'previous flucloxacillin-associated jaundice' in record['contraindications']
+    assert record['pbsChecked'] == '2026-12-01'
+    assert '17381' in record['pbs']
+    assert 'source-linked development draft' in record['reviewNotes']
