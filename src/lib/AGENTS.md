@@ -56,3 +56,4 @@
 - Step 2A opens with exactly What brings you in, TELL_ME_MORE and AGENDA_QUESTION; no fourth opening question in complaintQuestions.ts; Step 1A carries no questions — why: owner 27 Dec 2026.
 
 - Pathway links: scripts/build-pathway-links.mjs (hand-written whole phrases per pathway, bracket-named condition and setting guards, ADD/DROP review lists) → src/data/refs/pathway-links.json, read via src/lib/pathwayLinks.ts; panels on presentation, emergency and pathway pages — why: both-way links without cross-topic matches or sheet edits.
+- New guides are appended to CHAT_GUIDES (G numbers come from list order); reader placement and Previous/Next use GUIDE_READING_ORDER via READ_BEFORE in src/lib/chatGuides.ts — why: a guide can open a chapter without renumbering existing guides.

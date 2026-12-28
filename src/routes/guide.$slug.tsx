@@ -4,7 +4,7 @@ import { bannerImages } from "@/lib/pictureBanner";
 import { GuideDownloads } from "@/components/GuideDownloads";
 import { GuidePictureSlots } from "@/components/GuidePictureSlots";
 import { SheetNav } from "@/components/SheetNav";
-import { CHAT_GUIDES as NAV_G } from "@/lib/chatGuides";
+import { GUIDE_READING_ORDER as NAV_G } from "@/lib/chatGuides";
 import { OwnerToolbar, Withdrawn } from "@/components/OwnerToolbar";
 import { useIsOwner, useOverride } from "@/lib/owner";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";

@@ -231,7 +231,20 @@ export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "emergency-upload-sjs-ten", title: "Stevens\u2013Johnson syndrome (SJS) and toxic epidermal necrolysis (TEN)", group: "Emergencies in Primary Care", owner: true },
   { slug: "emergency-upload-dress", title: "DRESS syndrome \u2014 drug reaction with eosinophilia and systemic symptoms", group: "Emergencies in Primary Care", owner: true },
   { slug: "emergency-upload-vancomycin", title: "Vancomycin infusion reaction (VIR)", group: "Emergencies in Primary Care", owner: true },
+  { slug: "shuttlecock-approach", title: "The Shuttlecock Approach to Symptom Analysis in General Practice", group: "The Art of Consultation", owner: true },
 ];
 export const chatGuide = (slug: string) => CHAT_GUIDES.find((g) => g.slug === slug);
 /** Handbooks displayed inside the given chapter page, in list order. */
 export const guideParts = (slug: string) => CHAT_GUIDES.filter((g) => g.partOf === slug);
+/** Reading order for lists and Previous/Next. New guides are appended to CHAT_GUIDES so existing G numbers never move; READ_BEFORE places one ahead of another for readers. */
+const READ_BEFORE: Record<string, string> = { "shuttlecock-approach": "art-of-consultation" };
+export const GUIDE_READING_ORDER: ChatGuide[] = (() => {
+  const out = CHAT_GUIDES.filter((g) => !READ_BEFORE[g.slug]);
+  for (const g of CHAT_GUIDES) {
+    const before = READ_BEFORE[g.slug];
+    if (!before) continue;
+    const at = out.findIndex((x) => x.slug === before);
+    out.splice(at < 0 ? out.length : at, 0, g);
+  }
+  return out;
+})();

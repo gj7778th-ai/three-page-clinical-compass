@@ -209,6 +209,7 @@ function Index() {
           {["Presentations", "History Taking", "Physical Examination", "GP Aids", "Clinical Guides", "Decision Pathways", "Care Plans", "and more"].map((t) => <span key={t} className="part1-chip rounded-md px-3 py-1.5 font-semibold">{t}</span>)}
         </div>
       </section>
+      <ContentListItem kind="guide" id={String("shuttlecock-approach")}><Link to="/guide/$slug" params={{ slug: "shuttlecock-approach" }} className="mb-3 block rounded-md border-2 border-sec-purple bg-card p-4 text-sec-purple text-lg font-semibold hover:border-primary hover:bg-secondary">Introduction · The Shuttlecock Approach to Symptom Analysis</Link></ContentListItem>
       <ContentListItem kind="guide" id={String("art-of-consultation")}><Link to="/guide/$slug" params={{ slug: "art-of-consultation" }} className="mb-3 block rounded-md border-2 border-sec-purple bg-card p-4 text-sec-purple text-lg font-semibold hover:border-primary hover:bg-secondary">Opening chapter · The Art of Consultation in Medicine</Link></ContentListItem>
       {LEAD.map((c) => renderSkill(c, ++no))}
       {presentationChapters.map((c) => {

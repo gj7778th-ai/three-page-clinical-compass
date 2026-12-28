@@ -1,6 +1,6 @@
 import { ContentListItem } from "@/components/ContentListItem";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CHAT_GUIDES } from "@/lib/chatGuides";
+import { CHAT_GUIDES, GUIDE_READING_ORDER } from "@/lib/chatGuides";
 import { tabFor } from "@/lib/tabColors";
 
 export const Route = createFileRoute("/guide/")({
@@ -11,7 +11,7 @@ export const Route = createFileRoute("/guide/")({
 const GENERAL = /Medical Writing|Occupational|Statutory|Insurance|Art of Consultation|History Taking|Physical Examination|Examination & Investigations|Pathology|Prescribing|Teleconsultation|GP Aids|Exam Preparation|Atlas/;
 
 function GuideIndex() {
-  const LIST = CHAT_GUIDES.filter((g) => !g.hidden && g.group !== "Emergencies in Primary Care" && g.group !== "Exam Preparation" && g.slug !== "rural-remote-medicine" && !g.group.startsWith("GP Aids"));
+  const LIST = GUIDE_READING_ORDER.filter((g) => !g.hidden && g.group !== "Emergencies in Primary Care" && g.group !== "Exam Preparation" && g.slug !== "rural-remote-medicine" && !g.group.startsWith("GP Aids"));
   const all = [...new Set(LIST.map((g) => g.group))];
   // General guides first, then specialty guides (owner change order, 6 Dec 2026); G numbers keep list order.
   const groups = [...all.filter((g) => GENERAL.test(g)), ...all.filter((g) => !GENERAL.test(g))];

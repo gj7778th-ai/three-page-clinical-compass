@@ -297,13 +297,15 @@ HTML = r"""<!-- Written by scripts/build-emergency-orthopaedic-guide.py; origina
 
 <p><strong>Review boundaries:</strong> structural checks and targeted wording tests do not constitute clinician approval. Subtalar-specific reduction, detailed fifth-metatarsal/Lisfranc/talus/calcaneus definitive treatment, every region-specific splint indication and all medicine choices require clinician review against current local protocols.</p>
 </section>
+<!--CARPA_REMOTE-->
 <p><a href="#dislocations">↑ Back to dislocations</a> · <a href="/emergencies">Back to Emergencies in Primary Care</a></p>
 """
 
 from emergency_fracture_rows import SRC  # noqa: E402
 from emergency_casting_manual import manual  # noqa: E402
 from emergency_dislocation_gallery import gallery  # noqa: E402
-HTML = (HTML.replace("<!--CASTING_MANUAL-->", manual()).replace("<!--DISLOCATION_GALLERY-->", gallery()).replace("<!--UPPER_ROWS-->", render(UPPER)).replace("<!--LOWER_ROWS-->", render(LOWER))
+from emergency_carpa_remote import carpa  # noqa: E402
+HTML = (HTML.replace("<!--CARPA_REMOTE-->", carpa()).replace("<!--CASTING_MANUAL-->", manual()).replace("<!--DISLOCATION_GALLERY-->", gallery()).replace("<!--UPPER_ROWS-->", render(UPPER)).replace("<!--LOWER_ROWS-->", render(LOWER))
         .replace("<!--FX_REFS-->", "<ul>" + "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in SRC.values()) + "</ul>"))
 old = OUT.read_text() if OUT.exists() else None
 if old != HTML:
