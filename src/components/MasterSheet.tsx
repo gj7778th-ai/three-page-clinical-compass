@@ -194,8 +194,7 @@ function Management({ p, r }: { p: Sheet; r: Redesign }) {
   return <FitSheet>
     {fam ? <Sec title={`Pattern → likely cause → action (${fam.name})`} color="purple"><Bullets items={fam.branches} /><p><b>Disposition:</b> {fam.mgmt}</p></Sec> : null}
     <Sec n="11" pictureStep="11" extraPictureStep="12" title="Differential diagnoses, investigations and management" color="blue">
-      <Step11Matrix rows={merged.rows} masquerades={p.masquerades} variants={p.variantDdx} emphasis merged />
-      {merged.additional.length ? <><Sub icon="medicines">Additional existing management entries</Sub><Step11Matrix rows={merged.additional} emphasis merged /></> : null}
+      <Step11Matrix rows={merged.table} masquerades={p.masquerades} variants={p.variantDdx} emphasis merged />
       {own && (d.common?.length || d.lessCommon?.length || d.rare?.length) ? <details className="cp-source-detail" open={asthma}><summary>Additional differential descriptions</summary>
         <div className="cp-card-grid">{([["Common", d.common], ["Less common", d.lessCommon], ["Rare", d.rare]] as const).filter(([, items]) => items?.length).map(([name, items]) => <div key={name}><h4 className="cp-sub">{name}</h4><Bullets items={items} /></div>)}</div>
       </details> : null}

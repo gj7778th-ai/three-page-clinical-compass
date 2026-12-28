@@ -21,6 +21,8 @@ export const Route = createFileRoute("/gp-aids/")({
 const AID_GUIDES = [
   { slug: "clinical-dyads-triads", title: "Common Clinical Dyads, Triads, Tetrads, Pentads and Hexads", what: "200 classic combinations of signs, symptoms and findings, from dyads to hexads." },
   { slug: "not-to-be-missed-clues", title: "Not-to-Be-Missed Clinical Clues to Serious Diseases", what: "Alarm symptoms, night pain, night sweats, chronic diarrhoea, abnormal results and diagnostic pitfalls." },
+  { slug: "clinical-mimics-masqueraders", title: "Clinical Mimics and Masqueraders", what: "Conditions that mimic each other across 20 systems, with distinguishing features and urgent flags." },
+  { slug: "modern-disease-nomenclature", title: "Modern Disease Nomenclature – new and former names", what: "205 renamed diseases and syndromes by specialty, with the former name kept for searching." },
 ];
 
 function AidsIndex() {

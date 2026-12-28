@@ -232,6 +232,10 @@ export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "emergency-upload-dress", title: "DRESS syndrome \u2014 drug reaction with eosinophilia and systemic symptoms", group: "Emergencies in Primary Care", owner: true },
   { slug: "emergency-upload-vancomycin", title: "Vancomycin infusion reaction (VIR)", group: "Emergencies in Primary Care", owner: true },
   { slug: "shuttlecock-approach", title: "The Shuttlecock Approach to Symptom Analysis in General Practice", group: "The Art of Consultation", owner: true },
+  // Owner articles (28 Dec 2026), built by scripts/build-owner-articles-dec28.py; appended so earlier G numbers stay unchanged.
+  { slug: "drug-induced-nutritional-deficiencies", title: "Drug-Induced Nutritional Deficiencies – medicines that deplete vitamins, minerals and electrolytes", group: "Prescribing", owner: true },
+  { slug: "modern-disease-nomenclature", title: "Modern Disease Nomenclature – new and former names of diseases and syndromes", group: "Clinical Reasoning & Diagnostic Clues", owner: true },
+  { slug: "clinical-mimics-masqueraders", title: "Clinical Mimics and Masqueraders – conditions that mimic each other, with distinguishing features", group: "Clinical Reasoning & Diagnostic Clues", owner: true },
 ];
 export const chatGuide = (slug: string) => CHAT_GUIDES.find((g) => g.slug === slug);
 /** Handbooks displayed inside the given chapter page, in list order. */

@@ -41,17 +41,48 @@ export function applySupplement<T extends DiagnosticRow>(rows: readonly T[], sup
   });
 }
 
-/** Preserve all supplied treatment text; empty legacy options do not obscure a supplied regimen. */
-export function mergeManagement(rows: readonly DiagnosticRow[], treatments: readonly ManagementDetail[]): { rows: ManagedRow[]; additional: ManagedRow[]; missing: string[] } {
+const NEGATED = /\b(?:non|not|no|without|excluded?|pseudo|mimic|versus|vs|history|risk|screening|post|after|contacts?|exposure)\b/i;
+const unbracketed = (name: string) => clinicalIdentity(name.replace(/\s*[([][^)\]]*[)\]]\s*/g, " "));
+const alternatives = (name: string) => name.replace(/\s*[([][^)\]]*[)\]]\s*/g, " ").split(/\s*\/\s*|\s+or\s+|\s+and\s+|\s*,\s*/i).map(clinicalIdentity).filter(Boolean);
+/**
+ * Second pass for treatment entries whose name is not identical to a diagnosis (owner 28 Dec 2026: no separate table).
+ * A link is made only when exactly one non-masquerade diagnosis qualifies, and the entry keeps its own name in the cell:
+ * 1 same name once bracketed qualifiers are removed; 2 the entry is one whole alternative of a combined diagnosis ("A / B");
+ * 3 the entry names a more specific form that contains the whole diagnosis name (never the reverse, never a negated name).
+ */
+export function linkedDiagnosis<T extends DiagnosticRow>(treatment: ManagementDetail, rows: readonly T[]): T | undefined {
+  const candidates = rows.filter(r => r.tier !== "masquerade");
+  const name = unbracketed(treatment.condition);
+  if (!name) return undefined;
+  const same = candidates.filter(r => unbracketed(r.condition) === name);
+  if (same.length) return same.length === 1 ? same[0] : undefined;
+  const part = candidates.filter(r => { const alt = alternatives(r.condition); return alt.length > 1 && alt.includes(name); });
+  if (part.length) return part.length === 1 ? part[0] : undefined;
+  if (NEGATED.test(treatment.condition)) return undefined;
+  const inside = candidates.map(r => [r, unbracketed(r.condition)] as const).filter(([, n]) => n.length >= 5 && n !== name && ` ${name} `.includes(` ${n} `));
+  if (!inside.length) return undefined;
+  const longest = Math.max(...inside.map(([, n]) => n.length));
+  const best = inside.filter(([, n]) => n.length === longest);
+  return best.length === 1 ? best[0]![0] : undefined;
+}
+
+/** Preserve all supplied treatment text; empty legacy options do not obscure a supplied regimen. Unlinked entries stay in the same table as "scenario" rows. */
+export function mergeManagement(rows: readonly DiagnosticRow[], treatments: readonly ManagementDetail[]): { rows: ManagedRow[]; additional: ManagedRow[]; table: ManagedRow[]; missing: string[] } {
   const used = new Set<ManagementDetail>();
-  const merged = rows.map(row => {
-    const matches = treatments.filter(t => treatmentMatches(t, row.condition));
-    matches.forEach(t => used.add(t));
-    const supplied = (x: ManagementDetail["rows"][number]) => [x.line, x.drug, x.dose, x.se, x.caution].some(value => value?.trim());
+  const exact = rows.map(row => { const m = treatments.filter(t => treatmentMatches(t, row.condition)); m.forEach(t => used.add(t)); return m; });
+  for (const t of treatments) {
+    if (used.has(t)) continue;
+    const target = linkedDiagnosis(t, rows);
+    if (!target) continue;
+    exact[rows.indexOf(target)]!.push(t); used.add(t);
+  }
+  const supplied = (x: ManagementDetail["rows"][number]) => [x.line, x.drug, x.dose, x.se, x.caution].some(value => value?.trim());
+  const merged: ManagedRow[] = rows.map((row, i) => {
+    const matches = exact[i]!;
     const hasRegimen = matches.some(t => t.rows.some(supplied));
     return { ...row, treatments: hasRegimen ? matches.map(t => ({ ...t, rows: t.rows.filter(supplied) })) : matches };
   });
-  const additional = treatments.filter(t => !used.has(t)).map(t => ({ tier: "common", condition: t.condition, treatments: [t], additionalManagement: true }));
-  const missing = merged.filter(row => row.tier !== "masquerade" && !row.management?.trim() && !row.treatments.some(t => t.rows.some(x => x.dose.trim() || x.drug.trim()))).map(row => row.condition);
-  return { rows: merged, additional, missing };
+  const additional: ManagedRow[] = treatments.filter(t => !used.has(t)).map(t => ({ tier: "scenario", condition: t.condition, treatments: [t], additionalManagement: true }));
+  const missing = merged.filter(row => row.tier !== "masquerade" && !row.management?.trim() && !row.treatments?.some(t => t.rows.some(x => x.dose.trim() || x.drug.trim()))).map(row => row.condition);
+  return { rows: merged, additional, table: [...merged, ...additional], missing };
 }

@@ -46,6 +46,33 @@ describe("merged Part 1 management", () => {
     expect(result.rows[0]?.treatments?.[1]?.rows).toEqual(tx("One").rows);
     expect(legacy.rows).toHaveLength(1);
   });
+  it("joins a differently worded entry only to one whole, non-masquerade diagnosis and keeps the rest in the same table", () => {
+    const rows = [{ tier: "common", condition: "Iron deficiency" }, { tier: "uncommon", condition: "Influenza / COVID-19" }, { tier: "mustNotMiss", condition: "Deep vein thrombosis" }, { tier: "common", condition: "Stable angina" }, { tier: "masquerade", condition: "Depression" }, { tier: "uncommon", condition: "Primary aldosteronism: resistant hypertension or low potassium" }];
+    const entries = [tx("Iron Deficiency (Non-anaemic)"), tx("Influenza"), tx("Acute Lower Limb Deep Vein Thrombosis"), tx("Unstable angina"), tx("Depression (MDD)"), tx("Resistant hypertension"), tx("Non-cardiac chest pain"), tx("Levonorgestrel emergency contraception")];
+    const result = mergeManagement(rows, entries);
+    const names = (i: number) => result.rows[i]?.treatments?.map(t => t.condition);
+    expect(names(0)).toEqual(["Iron Deficiency (Non-anaemic)"]);
+    expect(names(1)).toEqual(["Influenza"]);
+    expect(names(2)).toEqual(["Acute Lower Limb Deep Vein Thrombosis"]);
+    expect(names(3)).toEqual([]);
+    expect(names(4)).toEqual([]);
+    expect(names(5)).toEqual([]);
+    expect(result.additional.map(r => r.condition)).toEqual(["Unstable angina", "Depression (MDD)", "Resistant hypertension", "Non-cardiac chest pain", "Levonorgestrel emergency contraception"]);
+    expect(result.table).toHaveLength(rows.length + 5);
+    expect(result.rows).toHaveLength(rows.length);
+    // two equally named diagnoses: never guess
+    expect(mergeManagement([{ tier: "common", condition: "Asthma" }, { tier: "mustNotMiss", condition: "Asthma (severe)" }], [tx("Asthma (Adult)")]).additional).toHaveLength(1);
+  });
+  it("shows scenario entries in the main table and starts rare causes and masquerades closed", () => {
+    const html = renderToStaticMarkup(<Step11Matrix merged emphasis rows={[{ tier: "common", condition: "One" }, { tier: "uncommon", condition: "Two" }, { tier: "rare", condition: "Three" }, { tier: "mustNotMiss", condition: "Four" }, { tier: "masquerade", condition: "Five" }, { tier: "scenario", condition: "Six", additionalManagement: true, treatments: [tx("Six")] }]} />);
+    const dom = new DOMParser().parseFromString(html, "text/html");
+    const closed = (g: string) => !!dom.querySelector(`[data-s11-group="${g}"] > div.hidden`);
+    expect(["A", "B", "D", "F"].map(closed)).toEqual([false, false, false, false]);
+    expect(["C", "E"].map(closed)).toEqual([true, true]);
+    expect(dom.querySelector('[data-s11-group="C"] button')?.getAttribute("aria-expanded")).toBe("false");
+    expect(dom.querySelector('[data-s11-group="F"]')?.textContent).toContain("F. Treatment by clinical scenario");
+    expect(html).not.toContain("Additional existing management entries");
+  });
   it("reports missing management but excludes additional masquerade writing", () => {
     const result = mergeManagement([{ tier: "common", condition: "Missing" }, { tier: "mustNotMiss", condition: "Emergency", management: "Existing urgent action" }, { tier: "masquerade", condition: "Masquerade" }], []);
     expect(result.missing).toEqual(["Missing"]);

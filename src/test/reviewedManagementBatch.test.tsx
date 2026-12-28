@@ -21,7 +21,8 @@ describe('source-checked first management batch',()=>{
    const p={...JSON.parse(readFileSync(record.path,'utf8')),number:Number(record.path.match(/(\d+)\.json$/)![1])};
    const dom=new DOMParser().parseFromString(renderToStaticMarkup(<MasterSheet p={p}/>),'text/html');
    const rows=[...dom.querySelectorAll('[data-step="11"] tr')];
-   const matching=rows.filter(row=>record.conditions.includes(row.querySelector('td')?.childNodes[0]?.textContent));
+   // An entry is shown in its own row, or inside the one diagnosis it is joined to under its own name (owner 28 Dec 2026: one Step 11 table).
+   const matching=rows.filter(row=>record.conditions.includes(row.querySelector('td')?.childNodes[0]?.textContent)||record.conditions.some((c:string)=>(row.textContent??'').includes(`${c} · option`)));
    expect(matching.length,record.path).toBeGreaterThan(0);
    const text=matching.map(row=>row.textContent).join(' ');
    if(p.number===1828){expect(text).toContain(batch.child.medication);expect(text).not.toContain('4 mg orally initially');}

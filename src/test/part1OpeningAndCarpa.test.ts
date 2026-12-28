@@ -11,7 +11,7 @@ describe("Part 1 opening", () => {
     expect(GUIDE_READING_ORDER).toHaveLength(CHAT_GUIDES.length);
     // Existing guide numbers come from CHAT_GUIDES order and must not move.
     expect(CHAT_GUIDES.findIndex((g) => g.slug === "art-of-consultation") + 1).toBe(18);
-    expect(CHAT_GUIDES[CHAT_GUIDES.length - 1]?.slug).toBe("shuttlecock-approach");
+    expect(CHAT_GUIDES.findIndex((g) => g.slug === "shuttlecock-approach")).toBeGreaterThan(CHAT_GUIDES.findIndex((g) => g.slug === "emergency-upload-vancomycin"));
     const book = read("src/routes/book.tsx");
     expect(book.indexOf('slug: "shuttlecock-approach"')).toBeGreaterThan(-1);
     expect(book.indexOf('slug: "shuttlecock-approach"')).toBeLessThan(book.indexOf('slug: "art-of-consultation"'));

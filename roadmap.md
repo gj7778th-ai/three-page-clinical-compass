@@ -315,3 +315,6 @@ Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only
 - [x] Empty picture boxes hidden from readers (radiology album; procedures and signs were already owner-only)
 - [x] Crowded station tasks: one job at a time inside the 4–5 tasks (rule built and tested; no live station found on screen that triggers it — owner to name an example)
 - [x] Exam questions that need a picture but have none (170 MCQs): owner-only placeholder with Upload and Build by Lovable, saved; not yet in mock papers
+
+- [x] Step 11: management entries merged into the one Step 11 table (1,368 joined to a diagnosis, 5,302 shown as scenario rows); Rare and Masquerades start closed (28 Dec). Open: owner to say what is wrong in Step 13.
+- [x] Three owner articles added to Clinical Guides (28 Dec)

@@ -57,3 +57,4 @@
 
 - Pathway links: scripts/build-pathway-links.mjs (hand-written whole phrases per pathway, bracket-named condition and setting guards, ADD/DROP review lists) → src/data/refs/pathway-links.json, read via src/lib/pathwayLinks.ts; panels on presentation, emergency and pathway pages — why: both-way links without cross-topic matches or sheet edits.
 - New guides are appended to CHAT_GUIDES (G numbers come from list order); reader placement and Previous/Next use GUIDE_READING_ORDER via READ_BEFORE in src/lib/chatGuides.ts — why: a guide can open a chapter without renumbering existing guides.
+- Owner articles of 28 Dec 2026 (drug-induced deficiencies, disease nomenclature, clinical mimics): scripts/build-owner-articles-dec28.py from drafts/chapter-sources/owner-dec28, with explicit drop lists for prompts, chat remarks and web-search captions and a completeness check — why: pasted chat text reaches readers whole but without chat residue.
