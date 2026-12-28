@@ -32,3 +32,16 @@ def test_sync_preserves_surrounding_html_and_escapes_script_tags(tmp_path, monke
     page.write_text(text + '<script id="seed" type="application/json">[]</script>')
     with pytest.raises(ValueError, match='exactly one'):
         module.synchronise(True)
+
+def test_valaciclovir_source_linked_draft_has_indication_safety_and_pbs_provenance():
+    catalogue = json.loads(Path('public/tools/prescribing/catalogue.json').read_text())
+    record = next(item for item in catalogue if item['name'] == 'valaciclovir')
+    assert record['status'] == 'source-linked draft'
+    assert '1 g orally three times daily for 7 days' in record['adult']
+    assert 'not been established' in record['paediatric']
+    assert 'https://www.safetyandquality.gov.au/medicine-finder/apx-valaciclovir' in record['sources']
+    assert record['pbsChecked'] == '2026-12-01'
+    assert '5962' in record['pbs'] and '5968' in record['pbs']
+    assert 'renal dose table' in record['reviewNotes']
+    assert 'No numeric' not in record['paediatric']
+
