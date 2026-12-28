@@ -88,3 +88,12 @@ This is a substantial clinical-content task, not a single styling fix. Work in v
 - Synced `public/tools/prescribing/catalogue.json` and the embedded offline seed in `public/tools/prescribing/index.html`; added a targeted regression test and a batch audit at `docs/audits/medication-reference-flucloxacillin-20261228.json`.
 - Important unresolved items remain explicit: no numeric renal adjustment table; paediatric age-fraction statements are not weight-based dosing; current indication-specific regimen/duration must be checked in AMH/Therapeutic Guidelines; live PBS schedule must be checked before prescribing; current lactation guidance should supersede conservative older PI wording.
 - This is AI-drafted, unreviewed clinical content. Automated tests and app preview were not run/verified.
+
+
+## Medication Reference batch — doxycycline and metronidazole (2026-12-28)
+
+- Promoted both catalogue entries to **source-linked drafts** using Australian product information/CMI and PBS schedule evidence.
+- Doxycycline now records product-leaflet adult examples, tetracycline age/pregnancy/lactation cautions, intracranial hypertension and photosensitivity risks, key interactions, hepatic safety updates, and formulation-specific PBS restrictions. General paediatric dosing is intentionally unresolved.
+- Metronidazole now records indication-specific prescribing caveats, the PI maximum daily dose, anaerobic spectrum limitation, important interactions (warfarin, lithium, disulfiram/alcohol, enzyme inducers, busulfan/QT risk), neurological/hepatic warnings and formulation-specific PBS notes. No universal paediatric regimen is asserted.
+- Catalogue and offline seed synchronised; regression tests added; audit saved at `docs/audits/medication-reference-doxycycline-metronidazole-20261228.json`.
+- Automated tests and app preview remain unverified. Both records are AI-drafted and unreviewed; consult current TG/AMH and exact brand PI before prescribing.
