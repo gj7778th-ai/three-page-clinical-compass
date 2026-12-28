@@ -1,7 +1,7 @@
 import { clinicalIdentity } from "./clinicalMatching";
 import type { Redesign } from "./masterTemplate";
 
-export type DiagnosticRow = { tier: string; condition: string; features?: string | undefined; discriminator?: string | undefined; tests?: string | undefined; expected?: string | undefined; management?: string | undefined; disposition?: string | undefined };
+export type DiagnosticRow = { tier: string; condition: string; aliasOf?: string | undefined; features?: string | undefined; discriminator?: string | undefined; tests?: string | undefined; expected?: string | undefined; management?: string | undefined; disposition?: string | undefined };
 export type ManagementDetail = Redesign["treatment"][number];
 export type ManagedRow = DiagnosticRow & { treatments?: ManagementDetail[]; additionalManagement?: boolean };
 
