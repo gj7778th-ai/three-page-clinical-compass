@@ -15,10 +15,12 @@ const GROUPS: [string, string, string, string][] = [
 
 const key = clinicalIdentity;
 const DISPO: Record<string, string> = { common: "Manage in general practice; review in 1–2 weeks or sooner if worse", uncommon: "Confirm with targeted tests; refer if confirmed or not improving", rare: "Specialist referral when suspected", mustNotMiss: "Same-day emergency assessment or urgent referral", masquerade: "Treat the underlying cause; review when results return" };
-type Src = { differentials?: { common?: string[]; lessCommon?: string[]; rare?: string[] }; notToBeMissed?: { condition: string; why?: string; ruleOut?: string }[]; conditionMgmt?: { condition: string; medicines?: string }[] };
+type Src = { differentials?: { common?: string[]; lessCommon?: string[]; rare?: string[] }; notToBeMissed?: { condition: string; why?: string; ruleOut?: string }[]; template?: { ddxRows?: { condition: string }[] }; conditionMgmt?: { condition: string; medicines?: string }[] };
 /** Zero-credit five-group rows from data already on every sheet (owner 15 Dec 2026). Management only when the condition name matches exactly on its full name. */
 export function buildRows(p: Src, split: (l?: string[]) => { other: string[]; mustNotMiss: string[] }): Row[] {
   const m = (c: string) => {
+    // Authored matrix rows carry their own initial-management text; do not append the same regimen again from conditionMgmt.
+    if (p.template?.ddxRows?.some(row => key(row.condition) === key(c))) return undefined;
     const matches = (p.conditionMgmt ?? []).filter(row => key(row.condition) === key(c));
     return matches.length === 1 ? matches[0]?.medicines || undefined : undefined;
   };
