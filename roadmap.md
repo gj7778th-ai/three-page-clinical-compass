@@ -1,5 +1,9 @@
 # Open tasks (newest first)
 
+## 28 Dec 2026 — foreword cleanup
+- [x] Replace broken opening with approved three-paragraph introduction; remove exact imported search/chat debris; preserve ten sections and relocate substantive opening prose.
+- [x] Regeneration/source-preservation check passes; Foreword page and home tab checked at 1280/474 px, ten contents links work, no overflow or page errors; no publishing.
+
 ## 28 Dec 2026 — broader prescribing sources
 - [x] Permit authoritative British doses; AMH inclusion is not required. Preserve country labels and separate Australian PBS verification.
 - [x] Sheet 845 / P487: one exact Step 11 row receives 5 medicine-detail fields plus dated provenance; 38 targeted tests pass, original bytes and Step 13 doses preserved, desktop/mobile checks pass. Audit: uk-shingles-batch-20261228.json.
