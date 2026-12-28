@@ -106,3 +106,13 @@ This is a substantial clinical-content task, not a single styling fix. Work in v
 - Nitrofurantoin now captures macrocrystal-specific dose examples, the lower-UTI-only tissue limitation, G6PD/term pregnancy cautions, pulmonary/hepatic/neurological toxicity, key interactions and the PI's conflicting renal thresholds. PBS remains explicitly not checked.
 - Catalogue and offline seed synchronised; targeted regression tests added; audit saved at `docs/audits/medication-reference-trimethoprim-nitrofurantoin-20261228.json`.
 - Both records remain AI-drafted/unreviewed. Automated tests and app preview were not run. Nitrofurantoin's product-specific renal threshold discrepancy and paediatric PI limitations are flagged rather than silently resolved.
+
+
+## Medication Reference batch — azithromycin and clarithromycin (2026-12-28)
+
+- Promoted both antibacterial index entries to **AI-drafted, source-linked development drafts** using Australian product information/CMI and TGA safety material.
+- Azithromycin includes PI adult and paediatric examples, QT-prolongation/cardiovascular safety warning, interaction and special-population cautions. TGA advises considering a screening ECG in patients at high risk of prolonged QTc.
+- Clarithromycin includes Klacid immediate-release adult/paediatric PI examples, renal dose reduction at CrCl <30 mL/min, QT risk and major CYP3A4/P-glycoprotein interactions.
+- PBS status for both medicines remains explicitly **not checked**. Doses are product-information examples, not universal empiric regimens; modified-release clarithromycin requires separate product-specific checking.
+- Catalogue and embedded offline seed updated; targeted regression tests added; audit saved at `docs/audits/medication-reference-azithromycin-clarithromycin-20261228.json`.
+- Tests, independent post-write parity read, build and app preview were not run/verified. Both records remain unreviewed and require clinician/pharmacist review before clinical use.
