@@ -132,3 +132,24 @@ def test_nitrofurantoin_source_linked_draft_captures_renal_and_tissue_limitation
     assert 'CrCl <60 mL/min' in record['renal']
     assert 'Not checked against the live PBS Schedule' in record['pbs']
     assert 'AI-drafted source-linked development record' in record['reviewNotes']
+
+ 
+def test_azithromycin_source_linked_draft_captures_qt_and_tga_safety():
+    catalogue = json.loads(Path('public/tools/prescribing/catalogue.json').read_text())
+    record = next(item for item in catalogue if item['name'] == 'azithromycin')
+    assert record['status'] == 'source-linked draft'
+    assert '500 mg once daily on day 1' in record['adult']
+    assert '10 mg/kg or 20 mg/kg' in record['paediatric']
+    assert 'QT prolongation' in record['effects']
+    assert 'Not checked against the live PBS Schedule' in record['pbs']
+    assert 'azithromycin-and-rare-risk-cardiovascular-death' in ' '.join(record['sources'])
+
+def test_clarithromycin_source_linked_draft_captures_cyp3a4_and_renal_adjustment():
+    catalogue = json.loads(Path('public/tools/prescribing/catalogue.json').read_text())
+    record = next(item for item in catalogue if item['name'] == 'clarithromycin')
+    assert record['status'] == 'source-linked draft'
+    assert '250 mg orally twice daily' in record['adult']
+    assert '7.5 mg/kg orally twice daily' in record['paediatric']
+    assert 'CrCl <30 mL/min' in record['renal']
+    assert 'Simvastatin or lovastatin' in ' '.join(item['drug'] for item in record['interactions'])
+    assert 'Not checked against the live PBS Schedule' in record['pbs']
