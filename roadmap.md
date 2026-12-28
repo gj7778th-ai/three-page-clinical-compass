@@ -1,5 +1,10 @@
 # Open tasks (newest first)
 
+## 28 Dec 2026 — Step 11 fill and sign pictures without context (owner 02:54–02:59 UTC)
+- [ ] Fill empty Step 11 cells on Part 1 sheets (scripts/fill-step11.ts: draft → gate → append-only apply; audit docs/audits/step11-fill-20261228.json).
+- [ ] Medication Reference: enrich medicines used by Part 1 sheets first.
+- [x] Signs pages: 217 same-name pictures and 294 uncaptioned pictures listed at the end of the three signs pages; Caption button added to the picture tools beside Hide and Delete.
+
 ## 28 Dec 2026 — signs captions, statistics indications, Part 1 opening (owner 02:26–02:44 UTC)
 - [x] Shuttlecock Approach article and picture open Part 1 above The Art of Consultation; existing guide numbers unchanged.
 - [x] Emergency Orthopaedic Care guide: section 11 remote-clinic fracture and acute pain guidance (CARPA 8th edition), linked from EMG-046, 131, 132, 191.

@@ -91,7 +91,12 @@ export function PictureTools() {
           }
         }
       }
-      const cap = el.closest("figure")?.querySelector("figcaption"); if (o.caption && cap && cap.textContent !== o.caption) cap.textContent = o.caption;
+      if (o.caption) {
+        // Owner caption: use the figure's own caption line, or add one under a picture that has none.
+        let cap = el.closest("figure")?.querySelector<HTMLElement>("figcaption") ?? (el.nextElementSibling?.matches("[data-owner-caption]") ? el.nextElementSibling as HTMLElement : null);
+        if (!cap) { cap = document.createElement("span"); cap.dataset["ownerCaption"] = "1"; cap.className = "block text-sm font-semibold"; el.after(cap); }
+        if (cap.textContent !== o.caption) cap.textContent = o.caption;
+      }
     }
   }, [ov.data, tick, editor, owner]);
 
@@ -147,6 +152,17 @@ export function PictureTools() {
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ovKey }),
   });
+  const setCaption = useMutation({
+    mutationFn: async ({ key, caption }: { key: string; caption: string }) => {
+      const { data: u } = await supabase.auth.getUser();
+      const stamp = { caption, updated_by: u.user?.id ?? "", updated_at: new Date().toISOString() };
+      // A caption never changes whether the picture is hidden, deleted or replaced.
+      if ((ov.data ?? []).some(o => o.key === key)) { const { error } = await supabase.from("picture_overrides").update(stamp).eq("page_path", path).eq("picture_key", key); if (error) throw error; return; }
+      const { error } = await supabase.from("picture_overrides").insert({ page_path: path, picture_key: key, action: "replace", object_path: null, ...stamp });
+      if (error) throw error;
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ovKey }),
+  });
   const show = useMutation({
     mutationFn: async (key: string) => {
       const { error } = await supabase.from("picture_overrides").update({ action: "replace", updated_at: new Date().toISOString() }).eq("page_path", path).eq("picture_key", key);
@@ -195,6 +211,7 @@ export function PictureTools() {
         <button type="button" className={btn} onClick={() => open("upload")}>⬆ Replace</button>
         <button type="button" className={btn} onClick={() => open("draw")}>✏️ Draw / label / erase</button>
         <button type="button" className={btn} onClick={() => open("build")}>✨ Build by Lovable</button>
+        <button type="button" className={btn} onClick={() => { const now = (ov.data ?? []).find(o => o.key === hover.key)?.caption ?? hover.el.closest("figure")?.querySelector("figcaption")?.textContent?.trim() ?? ""; const text = prompt("Caption for this picture (shown to all readers):", now); if (text !== null && text.trim()) setCaption.mutate({ key: hover.key, caption: text.trim().slice(0, 500) }); }}>🏷 Caption</button>
         {owner && !isHidden && <button type="button" className={`${btn} text-primary`} onClick={() => { if (confirm("Hide this picture from readers? Its file, caption and replacement are preserved.")) upsert.mutate({ key: hover.key, action: "hide" }); }}>Hide</button>}
         {owner && isHidden && <button type="button" className={btn} onClick={() => show.mutate(hover.key)}>Show</button>}
         {owner && <button type="button" className={`${btn} text-red-700`} onClick={() => { if (confirm("Delete this picture? It will disappear and leave an empty slot for a new upload.")) upsert.mutate({ key: hover.key, action: "delete" }, { onSuccess: () => setHover(null) }); }}>🗑 Delete</button>}
@@ -214,7 +231,7 @@ export function PictureTools() {
           {mode === "draw" && <DrawCanvas busy={replaceWith.isPending} onClose={() => setMode(null)} onSave={(b) => replaceWith.mutate({ blob: b, ext: "png" })}
             background={active.el instanceof HTMLImageElement ? active.el.src : `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(active.el))}`} />}
           {mode === "build" && <BuildPanel url={active.src ?? `${path}#${active.key}`} page={path} onDone={() => setMode(null)} />}
-          {(upsert.error || replaceWith.error) && <p role="alert" className="mt-2 text-sm text-destructive">Could not save the picture. Please try again.</p>}
+          {(upsert.error || replaceWith.error || setCaption.error) && <p role="alert" className="mt-2 text-sm text-destructive">Could not save the picture. Please try again.</p>}
         </div>
       </div>
     )}

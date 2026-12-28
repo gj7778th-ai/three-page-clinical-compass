@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { redesignFor } from "../src/lib/masterTemplate";
 import { buildRows } from "../src/components/Step11Matrix";
 import { splitDdx } from "../src/lib/ddxTiers";
-import { completeDiagnosticRows, mergeManagement } from "../src/lib/mergedManagement";
+import { applySupplement, completeDiagnosticRows, mergeManagement } from "../src/lib/mergedManagement";
 import { suppliedClinicalText as has } from "../src/lib/managementCoverage";
 import type { Presentation } from "../src/lib/presentations";
 
@@ -24,7 +24,7 @@ for (const [number, path] of [...paths].sort((a, b) => a[0] - b[0])) {
   const r = redesignFor(p);
   if (!r) continue;
   sheets++;
-  const diagnostic = completeDiagnosticRows(p.template?.ddxRows ?? [], buildRows({ ...p, conditionMgmt: r.derived ? p.conditionMgmt : [] } as Parameters<typeof buildRows>[0], splitDdx));
+  const diagnostic = applySupplement(completeDiagnosticRows(p.template?.ddxRows ?? [], buildRows({ ...p, conditionMgmt: r.derived ? p.conditionMgmt : [] } as Parameters<typeof buildRows>[0], splitDdx)), p.ddxSupplement);
   const sheet = { number, title: p.presentation, rows: 0, emptyCells: {} as Record<string, number>, medicine: {} as Record<string, number> };
   for (const row of mergeManagement(diagnostic, r.treatment).rows) {
     if (row.tier === "masquerade") continue;
@@ -47,6 +47,6 @@ for (const [number, path] of [...paths].sort((a, b) => a[0] - b[0])) {
   perSheet.push(sheet);
 }
 const summary = { date: "2026-12-27", scope: "Part 1 master-layout sheets, packaged merged rows as rendered; masquerades excluded", sheets, rows, emptyDiagnosticCells: cells, emptyDiagnosticCellsByTier: byTier, medicineColumns: medicine, note: "Presence is not clinical verification. 'legacy-combined-text' rows show treatment on the page; only the separate Medication cell is empty. Not-applicable is a keyword-based flag for review, not a clinical judgement." };
-if (process.argv.includes("--write")) writeFileSync("docs/audits/step11-classified-20261227.json", JSON.stringify({ ...summary, perSheet, inventory }, null, 1) + "\n");
+if (process.argv.includes("--write")) writeFileSync(process.argv.includes("--out") ? process.argv[process.argv.indexOf("--out") + 1]! : "docs/audits/step11-classified-20261227.json", JSON.stringify({ ...summary, perSheet, inventory }, null, 1) + "\n");
 console.log(JSON.stringify(summary, null, 1));
 if (process.argv.includes("--small")) console.log(JSON.stringify(perSheet.filter(s => s.rows <= 14 && Object.values(s.emptyCells).reduce((a, b) => a + b, 0) > 0).sort((a, b) => Object.values(a.emptyCells).reduce((x, y) => x + y, 0) - Object.values(b.emptyCells).reduce((x, y) => x + y, 0)).slice(0, 25)));

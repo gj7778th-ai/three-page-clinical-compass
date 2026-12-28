@@ -2,6 +2,7 @@ import { clinicalIdentity } from "./clinicalMatching";
 import type { Redesign } from "./masterTemplate";
 
 export type DiagnosticRow = { tier: string; condition: string; aliasOf?: string | undefined; features?: string | undefined; discriminator?: string | undefined; tests?: string | undefined; expected?: string | undefined; management?: string | undefined; disposition?: string | undefined };
+export type DdxSupplement = { condition: string; features?: string; discriminator?: string; tests?: string; expected?: string; source?: string };
 export type ManagementDetail = Redesign["treatment"][number];
 export type ManagedRow = DiagnosticRow & { treatments?: ManagementDetail[]; additionalManagement?: boolean };
 
@@ -24,6 +25,20 @@ export function completeDiagnosticRows(authored: readonly DiagnosticRow[], liste
     }
   }
   return result;
+}
+
+const blank = (value?: string) => !value?.trim() || /^(?:—|-)$/.test(value.trim());
+/** Development-time additions fill only cells that are still empty; authored wording always wins. */
+export function applySupplement<T extends DiagnosticRow>(rows: readonly T[], supplement: readonly DdxSupplement[] | undefined): T[] {
+  if (!supplement?.length) return [...rows];
+  const byName = new Map(supplement.map(s => [clinicalIdentity(s.condition), s]));
+  return rows.map(row => {
+    const extra = byName.get(clinicalIdentity(row.condition));
+    if (!extra || row.tier === "masquerade") return row;
+    const next = { ...row };
+    for (const field of ["features", "discriminator", "tests", "expected"] as const) if (blank(next[field]) && extra[field]?.trim()) next[field] = extra[field];
+    return next;
+  });
 }
 
 /** Preserve all supplied treatment text; empty legacy options do not obscure a supplied regimen. */

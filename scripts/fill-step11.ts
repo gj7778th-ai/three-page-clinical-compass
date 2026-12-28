@@ -1,0 +1,215 @@
+// DEVELOPMENT ONLY (owner plan 28 Dec 2026). Fills EMPTY Step 11 cells on Part 1 master-layout sheets, row by row as rendered.
+//   --draft --out DIR [--limit N] [--concurrency 8] [--shard k/n]   write drafts with the Lovable AI Gateway (DIR outside the project while running)
+//   --apply DIR [--write]                                          gate every entry, then fill only empty cells:
+//        diagnostic cells -> sheet "ddxSupplement" (read by applySupplement, empty cells only)
+//        management/medicine cells -> appended "conditionMgmt" entry named exactly as the rendered row
+// Nothing existing is rewritten; every append is recorded in docs/audits/step11-fill-20261228.json. Structural gates are not clinical verification.
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { redesignFor, MASTER_TEMPLATE_SHEETS } from "../src/lib/masterTemplate";
+import { buildRows } from "../src/components/Step11Matrix";
+import { splitDdx } from "../src/lib/ddxTiers";
+import { applySupplement, completeDiagnosticRows, mergeManagement, type DdxSupplement } from "../src/lib/mergedManagement";
+import { suppliedClinicalText as has } from "../src/lib/managementCoverage";
+import { clinicalIdentity } from "../src/lib/clinicalMatching";
+import type { Presentation } from "../src/lib/presentations";
+// @ts-expect-error plain module
+import { patientGroup, MODEL } from "./generate-management.mjs";
+
+export const AUDIT = "docs/audits/step11-fill-20261228.json";
+export const SOURCE = `AI-drafted, unreviewed (${MODEL}, development time, 28 Dec 2026); structural checks only — verify against Therapeutic Guidelines and the Australian Medicines Handbook`;
+export const NO_DOSE = "Dose: see current Australian Medicines Handbook";
+const BRANDS = /\b(Panadol|Panadeine|Nurofen|Ventolin|Seretide|Symbicort|Lipitor|Crestor|Zoloft|Lexapro|Endone|OxyContin|Valium|Xanax|Augmentin|Keflex|Voltaren|Celebrex|Lyrica|Ozempic|Mounjaro|Wegovy|Saxenda|Duromine|Eliquis|Xarelto|Pradaxa|Lasix|Nexium|Somac|Seroquel|Zyprexa|Risperdal|Tramal|Targin|Palexia|Narcan|EpiPen|Stemetil|Maxolon|Zofran|Clexane|Plavix|Coumadin|Marevan|Tegretol|Epilim|Keppra|Lamictal|Diabex|Jardiance|Forxiga|Lantus|NovoRapid|Flagyl|Bactrim|Zithromax|Valtrex|Zovirax|Diflucan|Prednefrin|Chlorsig)\b/;
+const GENETIC = /genetic|hereditary|heredit|familial|inherit|congenital|syndrome|dystrophy|chromosom|mutation|thalassaemia|sickle|haemophilia|cystic fibrosis|huntington|marfan|ehlers|polycystic kidney|haemochromatosis|neurofibromatosis|brca|lynch|wilson|porphyria|metabolic disorder|storage disease|ataxia|cardiomyopathy|long qt|brugada|muscular|trisomy|turner|klinefelter|fragile|deficiency/i;
+const CHILD = /child|infant|baby|neonat|newborn|paediatric|juvenile|adolescen|toddler|kawasaki|croup|bronchiolitis|intussusception|pyloric|perthes|slipped|congenital|febrile convulsion|school/i;
+const DIAG = ["features", "discriminator", "tests", "expected"] as const;
+type Field = (typeof DIAG)[number] | "management" | "medicine";
+export type Need = { condition: string; tier: string; need: Field[] };
+export type Entry = { condition: string; features: string; discriminator: string; tests: string; expected: string; initialManagement: string; medication: string; noMedicineReason: string; dose: string; sideEffects: string; contraindications: string; monitoring: string };
+
+function sheets() {
+  const paths = new Map<number, string>(), out: { n: number; path: string; text: string; p: Presentation }[] = [];
+  for (const dir of ["cardio", "pres"]) for (const f of readdirSync(`src/data/${dir}`).sort()) if (/^\d+\.json$/.test(f)) paths.set(Number(f.slice(0, -5)), `src/data/${dir}/${f}`);
+  for (const [n, path] of [...paths].sort((a, b) => a[0] - b[0])) {
+    if (MASTER_TEMPLATE_SHEETS.has(n)) continue;  // authored redesigns keep their own reviewed treatment tables
+    const text = readFileSync(path, "utf8"), p = { ...JSON.parse(text), number: n } as Presentation;
+    const r = redesignFor(p); if (!r?.derived) continue;
+    out.push({ n, path, text, p });
+  }
+  return out;
+}
+/** What each rendered row still lacks. Legacy combined regimens and partial rows already show treatment and are left alone. */
+export function needs(p: Presentation): Need[] {
+  const r = redesignFor(p); if (!r) return [];
+  const diagnostic = applySupplement(completeDiagnosticRows(p.template?.ddxRows ?? [], buildRows({ ...p, conditionMgmt: r.derived ? p.conditionMgmt : [] } as Parameters<typeof buildRows>[0], splitDdx)), p.ddxSupplement);
+  const seen = new Set<string>(), out: Need[] = [];
+  for (const row of mergeManagement(diagnostic, r.treatment).rows) {
+    const key = clinicalIdentity(row.condition);
+    if (row.tier === "masquerade" || !key || seen.has(key)) continue;
+    seen.add(key);
+    const need: Field[] = DIAG.filter(f => !has(row[f]));
+    if (!has(row.management) && !row.treatments?.some(t => has(t.note))) need.push("management");
+    const options = row.treatments?.flatMap(t => t.rows) ?? [];
+    if (!options.some(o => has(o.drug) || has(o.dose) || has(o.se) || has(o.caution))) need.push("medicine");
+    if (need.length) out.push({ condition: row.condition, tier: row.tier, need });
+  }
+  return out;
+}
+
+/** Structural gate. Returns the usable entry (dose possibly replaced by NO_DOSE) or a rejection reason. */
+export function gate(e: Entry, need: Need, group: string): { entry: Entry } | { reject: string } {
+  for (const k of ["condition", "features", "discriminator", "tests", "expected", "initialManagement", "medication", "noMedicineReason", "dose", "sideEffects", "contraindications", "monitoring"] as const) if (typeof e[k] !== "string") return { reject: `${k} is not text` };
+  if (clinicalIdentity(e.condition) !== clinicalIdentity(need.condition)) return { reject: "condition name does not match the row" };
+  const all = Object.values(e).join(" ");
+  const brand = all.match(BRANDS); if (brand) return { reject: `brand name ${brand[1]}` };
+  if (/as an ai|i cannot|language model/i.test(all)) return { reject: "not sheet text" };
+  if (/\bet al\b|doi\.org|\(\s*(?:19|20)\d{2}\s*\)/i.test(all)) return { reject: "citation-like text" };
+  if (all.length > 6000) return { reject: "entry too long" };
+  if (/genetic counsel/i.test(all) && !GENETIC.test(`${e.condition} ${e.features}`)) return { reject: "genetic counselling on a condition not marked inherited" };
+  if (group === "adult" && /paediatric(?:ian)?\s+(?:referral|review|team|assessment)|refer to (?:a )?paediatric/i.test(all) && !CHILD.test(e.condition)) return { reject: "paediatric referral on an adult sheet" };
+  for (const f of DIAG) if (need.need.includes(f) && e[f].trim().length < 8) return { reject: `${f} missing or too short` };
+  if (need.need.includes("management") && e.initialManagement.trim().length < 40) return { reject: "initial management too short" };
+  const out = { ...e };
+  if (need.need.includes("medicine")) {
+    const drug = e.medication.trim();
+    if (!drug) {
+      if (e.noMedicineReason.trim().length < 12) return { reject: "no medicine and no reason given" };
+      if (/\d\s?(mg|micrograms?|g|mL|units?)\b/.test(e.dose)) return { reject: "dose given without a named medicine" };
+    } else {
+      if (!e.sideEffects.trim() || !e.contraindications.trim()) return { reject: "medicine without side effects or cautions" };
+      const d = e.dose.trim();
+      const numeric = /\d/.test(d);
+      const unit = /\d\s?(?:mg|micrograms?|g|mL|units?|%|mmol|puffs?|drops?|tablets?|capsules?|sprays?|L\b|international units)/i.test(d);
+      const how = /\b(oral|orally|by mouth|intraven|intramusc|subcut|topical|inhal|sublingual|rectal|nebulis|intranasal|eye|ear|vaginal|buccal|daily|twice|three times|four times|every|hourly|nightly|once|single dose|as needed|when required|weekly|monthly|stat)\b/i.test(d);
+      if (!d || (numeric ? !(unit && how) : !/specialist|hospital|Therapeutic Guidelines|Australian Medicines Handbook|product information|not stated/i.test(d))) out.dose = NO_DOSE;
+    }
+  }
+  return { entry: out };
+}
+
+const RULES = `You complete empty cells of the differential-diagnosis table in an Australian general practice desk reference. For EACH row given, write the listed missing cells for THAT condition as it appears in a patient with the stated presenting complaint.
+Rules:
+- Australia first: Therapeutic Guidelines, Australian Medicines Handbook, RACGP, state emergency guidelines, Royal Children's Hospital guidelines for children. Australian spelling. Write abbreviations in full on first use. Do not cite sources, years or authors in the text.
+- "condition": copy the given row name exactly, character for character. One entry per row, same order. Never merge, rename or add rows.
+- Write ONLY the cells listed as missing for the row; return "" for every other cell.
+- "features": the cardinal symptoms and signs of this condition in this presentation, 12-35 words, semicolon separated.
+- "discriminator": the single most useful clue that separates this condition from the other causes of this complaint, 8-25 words.
+- "tests": the targeted investigations a GP arranges for this condition (bedside, pathology, imaging), semicolon separated; say "Clinical diagnosis; no routine tests" when that is true.
+- "expected": the positive findings those investigations show in this condition, 6-25 words.
+- "initialManagement" (cell "management"): what the GP does first: immediate actions, key non-drug measures and disposition (ambulance/emergency department, same-day specialist, routine referral, or GP follow-up with interval). 25-70 words, specific to the condition.
+- Cell "medicine" covers five fields:
+  "medication": ALL medicine classes and agents used for this condition (first-line, alternatives, add-ons), generic names only, semicolon separated. No trade names (vaccines and device products excepted). "" when medicines are not part of GP management.
+  "noMedicineReason": only when "medication" is "": a short reason, e.g. "urgent surgical referral; analgesia only as needed" or "self-limiting; supportive care".
+  "dose": adult dose, route, frequency, duration and maximum for the named medicines; child (per kg) or pregnancy dosing when the complaint concerns a child or pregnancy. State only doses you are confident match current Australian references. If unsure, or the medicine is hospital- or specialist-initiated, say so in words ("specialist-initiated; dose not stated here") rather than guessing.
+  "sideEffects": common AND serious adverse effects of the named medicines.
+  "contraindications": contraindications, important interactions, renal/hepatic/pregnancy cautions.
+  "monitoring": what to monitor and when to review; may be brief.
+- Never attach an unrelated treatment or a feature of a different condition. Acquired, non-genetic conditions never get genetic counselling. Adult conditions never get paediatric referral. Malignancy: urgent referral pathway and symptom control, not chemotherapy doses. Life-threatening conditions: call 000 / transfer first, then only the pre-hospital medicines a GP gives.
+Return JSON only.`;
+const KEYS = ["condition", "features", "discriminator", "tests", "expected", "initialManagement", "medication", "noMedicineReason", "dose", "sideEffects", "contraindications", "monitoring"];
+const SCHEMA = { type: "object", additionalProperties: false, required: ["entries"], properties: { entries: { type: "array", items: { type: "object", additionalProperties: false, required: KEYS, properties: Object.fromEntries(KEYS.map(k => [k, { type: "string" }])) } } } };
+const CHUNK = 10;
+
+async function draft(out: string, limit: number, concurrency: number, shard: string, reverse = false) {
+  const { generateResponse, PaymentRequiredError, PermissionDeniedError } = await import("@lovable.dev/ai-gateway");
+  mkdirSync(out, { recursive: true });
+  const [k, n] = shard.split("/").map(Number) as [number, number];
+  const jobs: { file: string; n: number; title: string; rows: Need[] }[] = [];
+  for (const s of sheets().filter(s => s.n % n === k)) {
+    const list = needs(s.p);
+    // Not-to-be-missed first, then common, uncommon, rare.
+    const order = ["mustNotMiss", "common", "uncommon", "rare", "veryRare"];
+    list.sort((a, b) => order.indexOf(a.tier) - order.indexOf(b.tier));
+    for (let i = 0; i < list.length; i += CHUNK) jobs.push({ file: resolve(out, `${s.n}-${i / CHUNK}.json`), n: s.n, title: s.p.presentation ?? "", rows: list.slice(i, i + CHUNK) });
+  }
+  if (reverse) jobs.reverse();  // a second run can work from the last sheet
+  const todo = jobs.filter(j => !existsSync(j.file)).slice(0, limit);
+  let done = 0, failed = 0, stop: unknown = null;
+  const one = async (j: (typeof todo)[number]) => {
+    const list = j.rows.map(r => `- ${r.condition} [group: ${r.tier}; missing cells: ${r.need.join(", ")}]`).join("\n");
+    const r = await generateResponse({ model: MODEL, instructions: RULES, input: [{ role: "user", content: `Return JSON. Presenting complaint: "${j.title}" (patient group: ${patientGroup(j.title)}).\nWrite one entry for each of these ${j.rows.length} rows (the bracket is not part of the name):\n${list}` }], text: { format: { type: "json_schema", name: "step11", schema: SCHEMA, strict: true } } } as never) as { output?: { content?: { type: string; text: string }[] }[] };
+    const text = (r.output ?? []).flatMap(o => o.content ?? []).filter(c => c.type === "output_text").map(c => c.text).join("");
+    writeFileSync(j.file, JSON.stringify({ number: j.n, asked: j.rows, entries: JSON.parse(text).entries }));
+  };
+  const queue = [...todo];
+  await Promise.all(Array.from({ length: concurrency }, async () => {
+    for (let j; !stop && (j = queue.shift());) { if (existsSync(j.file)) continue; for (let attempt = 0; attempt < 2; attempt++) {
+      try { await one(j); if (++done % 50 === 0) console.log(`${done}/${todo.length}`); break; }
+      catch (e) { if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { stop = e; break; } if (!(e instanceof SyntaxError) || attempt) { failed++; console.log(j.n, "failed", String((e as Error).message).slice(0, 160)); break; } }
+    } }
+  }));
+  console.log(JSON.stringify({ step: "draft", jobs: jobs.length, done, failed, remaining: queue.length, stopped: stop ? String((stop as Error).message).slice(0, 200) : null }));
+}
+
+/** Append items to a top-level array without reformatting the document; creates the array before the final brace when absent. */
+export function appendToArray(text: string, key: string, items: unknown[]): string {
+  if (!items.length) return text;
+  const body = items.map(x => JSON.stringify(x, null, 1)).join(",\n");
+  const found = new RegExp(`\\n "${key}"\\s*:\\s*\\[`).exec(text);
+  let out: string;
+  if (!found) { const end = text.lastIndexOf("}"); out = `${text.slice(0, end).replace(/\s*$/, "")},\n "${key}": [\n${body}\n]\n}${text.slice(end + 1)}`; }
+  else {
+    const start = found.index + found[0].length - 1; let depth = 0, quoted = false, escaped = false, end = -1;
+    for (let i = start; i < text.length; i++) { const c = text[i]; if (quoted) { if (escaped) escaped = false; else if (c === "\\") escaped = true; else if (c === '"') quoted = false; continue; } if (c === '"') quoted = true; else if (c === "[") depth++; else if (c === "]" && --depth === 0) { end = i; break; } }
+    if (end < 0) throw new Error(`Missing closing ${key} array`);
+    const empty = !text.slice(start + 1, end).trim();
+    out = `${text.slice(0, end).replace(/\s*$/, "")}${empty ? "" : ","}\n${body}\n${text.slice(end)}`;
+  }
+  JSON.parse(out);
+  return out;
+}
+
+/** Turn one gated entry into the two append records; only the cells the row lacks. */
+export function additionsFor(e: Entry, need: Need): { supplement?: DdxSupplement; mgmt?: Record<string, string> } {
+  const out: { supplement?: DdxSupplement; mgmt?: Record<string, string> } = {};
+  const diag = DIAG.filter(f => need.need.includes(f));
+  if (diag.length) out.supplement = { condition: need.condition, ...Object.fromEntries(diag.map(f => [f, e[f].trim()])), source: SOURCE };
+  const m = need.need.includes("management"), med = need.need.includes("medicine");
+  if (m || med) {
+    const drug = e.medication.trim();
+    out.mgmt = { condition: need.condition, initialManagement: m ? e.initialManagement.trim() : "", medication: med ? (drug || `No medicine indicated — ${e.noMedicineReason.trim().replace(/\.$/, "")}`) : "", medicines: med ? (drug ? e.dose.trim() : "Not applicable") : "", sideEffects: med ? (drug ? e.sideEffects.trim() : "Not applicable") : "", contraindications: med ? (drug ? e.contraindications.trim() : "Not applicable") : "", monitoring: med || m ? e.monitoring.trim() : "", managementSource: SOURCE };
+  }
+  return out;
+}
+
+function apply(dir: string, write: boolean) {
+  const audit = existsSync(AUDIT) ? JSON.parse(readFileSync(AUDIT, "utf8")) : { note: "Append-only fills of empty Step 11 cells on Part 1 master-layout sheets. Entries are AI-drafted at development time and passed structural gates only; they are not clinician-verified. Existing wording is never changed.", totals: { cells: 0, rows: 0, doseWithheld: 0 }, sheets: {} as Record<string, unknown>, rejected: {} as Record<string, number> };
+  const byN = new Map(sheets().map(s => [s.n, s]));
+  const files = new Map<number, string[]>();
+  for (const f of readdirSync(dir).filter(x => /^\d+-\d+\.json$/.test(x))) { const n = parseInt(f); (files.get(n) ?? files.set(n, []).get(n)!).push(f); }
+  let cells = 0, rows = 0, changed = 0, rejected = 0, withheld = 0; const reasons: Record<string, number> = {};
+  for (const [n, list] of [...files].sort((a, b) => a[0] - b[0])) {
+    const s = byN.get(n); if (!s) continue;
+    const group = patientGroup(s.p.presentation ?? "") as string;
+    const wanted = new Map(needs(s.p).map(x => [clinicalIdentity(x.condition), x]));
+    const supplements: DdxSupplement[] = [], mgmt: Record<string, string>[] = [], log: { condition: string; cells: string[] }[] = [];
+    for (const f of list.sort((a, b) => Number(a.split("-")[1]!.slice(0, -5)) - Number(b.split("-")[1]!.slice(0, -5)))) for (const e of (JSON.parse(readFileSync(resolve(dir, f), "utf8")).entries ?? []) as Entry[]) {
+      const need = wanted.get(clinicalIdentity(e?.condition ?? "")); if (!need) continue;  // already filled or not a row
+      const g = gate(e, need, group);
+      if ("reject" in g) { rejected++; reasons[g.reject] = (reasons[g.reject] ?? 0) + 1; continue; }
+      wanted.delete(clinicalIdentity(need.condition));
+      if (g.entry.dose === NO_DOSE && e.dose !== NO_DOSE) withheld++;
+      const a = additionsFor(g.entry, need);
+      if (a.supplement) supplements.push(a.supplement);
+      if (a.mgmt) mgmt.push(a.mgmt);
+      log.push({ condition: need.condition, cells: need.need }); cells += need.need.length; rows++;
+    }
+    if (!log.length) continue;
+    changed++;
+    if (write) {
+      const output = appendToArray(appendToArray(s.text, "conditionMgmt", mgmt), "ddxSupplement", supplements);
+      if (!output.startsWith(s.text.slice(0, s.text.lastIndexOf("}")).replace(/\s*$/, "").slice(0, 200))) throw new Error(`Unexpected rewrite ${s.path}`);
+      writeFileSync(s.path, output);
+      (audit.sheets[n] ??= []).push(...log);
+    }
+  }
+  if (write) { audit.totals.cells += cells; audit.totals.rows += rows; audit.totals.doseWithheld += withheld; for (const [k, v] of Object.entries(reasons)) audit.rejected[k] = (audit.rejected[k] ?? 0) + v; writeFileSync(AUDIT, JSON.stringify(audit) + "\n"); }
+  console.log(JSON.stringify({ step: "apply", mode: write ? "write" : "dry-run", changedSheets: changed, rows, cells, doseWithheld: withheld, rejected, reasons }));
+}
+
+if (import.meta.main) {
+  const a = process.argv, arg = (k: string, d: string) => (a.includes(k) ? a[a.indexOf(k) + 1]! : d);
+  if (a.includes("--draft")) await draft(arg("--out", "/tmp/s11"), Number(arg("--limit", "Infinity")), Number(arg("--concurrency", "8")), arg("--shard", "0/1"), a.includes("--reverse"));
+  else if (a.includes("--apply")) apply(arg("--apply", "/tmp/s11"), a.includes("--write"));
+  else { const all = sheets().map(s => needs(s.p)); const c: Record<string, number> = {}; for (const l of all) for (const r of l) for (const f of r.need) c[f] = (c[f] ?? 0) + 1; console.log(JSON.stringify({ sheets: all.length, rowsNeeding: all.reduce((x, l) => x + l.length, 0), cells: c })); }
+}

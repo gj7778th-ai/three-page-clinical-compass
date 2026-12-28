@@ -14,6 +14,7 @@ export interface Presentation {
   activatedModules?: PresentationModule[];
   clinicalEmergency?: boolean;
   /** Author-supplied Step 11 rows with explicit recognition, tests, management and disposition. */
+  ddxSupplement?: import("./mergedManagement").DdxSupplement[];
   template?: { ddxRows?: { tier: string; condition: string; aliasOf?: string; features?: string; discriminator?: string; tests?: string; expected?: string; management?: string; disposition?: string }[]; [key: string]: unknown };
   professionalSections?: { title: string; items: string[] }[];
   /** Structured mental health opening; the previous consultation remains a reading addition. */
