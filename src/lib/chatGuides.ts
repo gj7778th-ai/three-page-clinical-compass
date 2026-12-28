@@ -219,7 +219,7 @@ export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "clinical-signs-master-catalogue", title: "Master Catalogue of Clinical, Radiological, Pathological and Specialty Signs", group: "Atlas", owner: true },
   { slug: "clinical-signs-illustrated-upload", title: "Illustrated Medical Signs Atlas – source text", group: "Atlas", owner: true },
   { slug: "clinical-signs-volume-8", title: "Grand Illustrated Atlas of Clinical Signs – Volume 8 – source text", group: "Atlas", owner: true },
-  { slug: "ebm-statistics-definitions-upload", title: "Ebmmedstats — full definitions, explanations and 30 source pictures", group: "GP Aids & Evidence-Based Medicine", owner: true, partOf: "medical-statistics" },
+  { slug: "ebm-statistics-definitions-upload", title: "Evidence-Based Medicine and Medical Statistics — full definitions, explanations and 30 source pictures", group: "GP Aids & Evidence-Based Medicine", owner: true, partOf: "medical-statistics" },
   { slug: "ebm-practical-booklet-upload", title: "Evidence-Based Medicine — full practical booklet", group: "GP Aids & Evidence-Based Medicine", owner: true, partOf: "medical-statistics" },
   { slug: "medical-statistics-textbook-upload", title: "Medical Statistics — full article and 16 source pictures", group: "GP Aids & Evidence-Based Medicine", owner: true, partOf: "medical-statistics" },
   { slug: "medical-statistics-practical-booklet", title: "Medical Statistics — practical clinical booklet and 4 source pictures", group: "GP Aids & Evidence-Based Medicine", owner: true, partOf: "medical-statistics" },

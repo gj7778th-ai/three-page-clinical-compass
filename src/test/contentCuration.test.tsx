@@ -13,6 +13,9 @@ vi.mock("@/lib/owner", () => ({
   useOverride: () => ({ data: { deleted: state.deleted } }),
   useSaveOverride: () => ({ mutate: state.mutate, isPending: false, error: null }),
 }));
+vi.mock("@tanstack/react-router", async (original) => ({ ...(await original<typeof import("@tanstack/react-router")>()), useRouterState: () => "/atlas" }));
+// The owner's replace/caption slot needs the live backend; this check is about hiding and restoring only.
+vi.mock("@/components/PictureSpaces", async (original) => ({ ...(await original<typeof import("@/components/PictureSpaces")>()), usePictureSlot: () => ({ row: undefined, show: { mutate: vi.fn() } }), PictureSlotControls: () => null }));
 afterEach(() => { cleanup(); state.owner = false; state.editor = false; state.deleted = false; state.mutate.mockClear(); });
 
 describe("owner content curation", () => {

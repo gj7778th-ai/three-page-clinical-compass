@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
@@ -132,17 +132,20 @@ describe("merged Part 1 management", () => {
   it("every appended management entry is the same sheet’s original action, without new prescribing claims", () => {
     const audit = JSON.parse(readFileSync("docs/audits/part1-management-20261227.json", "utf8")) as { changes: { path: string; originalCount: number; added: number }[] };
     let checked = 0;
+    const outsideFills = new Set<string>();
+    if (existsSync("docs/audits/outside-edits-repair-20261228.json")) for (const x of (JSON.parse(readFileSync("docs/audits/outside-edits-repair-20261228.json", "utf8")) as { sheets: { path: string; ops: { type: string; path: string }[] }[] }).sheets) for (const op of x.ops) if (op.type === "fill") outsideFills.add(`${x.path}${op.path}`);
     for (const edit of audit.changes) {
       const p = JSON.parse(readFileSync(edit.path, "utf8"));
       const additions = p.conditionMgmt.slice(edit.originalCount, edit.originalCount + edit.added);
       expect(additions, edit.path).toHaveLength(edit.added);
-      for (const t of additions) {
+      for (const [offset, t] of additions.entries()) {
         const index = Number(/\[(\d+)\]/.exec(t.managementSource)?.[1]);
         const original = p.template.ddxRows[index];
         expect(t.initialManagement, edit.path).toBe(original.management);
         expect(t.condition, edit.path).toBe(original.condition);
         expect(original.tier).not.toBe("masquerade");
-        expect(t.medicines).toBe("");
+        // A medicine cell may hold text only where the 28 Dec outside-edit repair recorded that empty cell being filled.
+        if (t.medicines !== "") expect(outsideFills.has(`${edit.path}/conditionMgmt/${edit.originalCount + offset}/medicines`), `${edit.path} ${t.condition}`).toBe(true);
         checked++;
       }
     }

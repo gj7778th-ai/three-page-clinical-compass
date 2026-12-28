@@ -1,5 +1,13 @@
 # Open tasks (newest first)
 
+## 28 Dec 2026 — repair outside edits, fix checks, Steps 11 and 13 (plan approved 11:58 UTC)
+- [x] Restore 432 overwritten cells on P27–P52 etc.; audit file; gate added cells; relabel comparator sources; P42 brand; standard layout; rebuild reader copies.
+- [x] Fix the failing Part 1–3 checks at their cause (owner 12:06–12:08 UTC: build Parts 1, 2, 3 only; Part 4 and Part 5 checks left open).
+- [x] Step 13: show dose, class, contraindications, PBS; list Step 11 medicines.
+- [ ] Step 11: gap audit refreshed (docs/audits/step11-classified-20261228.json); drafts being written to /tmp/s11 — apply with `bun scripts/fill-step11.ts --apply /tmp/s11 --write`, then syncSheetAssets.
+- [x] Rename the EBM / medical statistics chapter to "Evidence-Based Medicine and Medical Statistics" (owner 12:03 UTC).
+- [x] Guard check for sheet layout / overwritten cells.
+
 ## 28 Dec 2026 — Step 11 fill and sign pictures without context (owner 02:54–02:59 UTC)
 - [ ] Fill empty Step 11 cells on Part 1 sheets (scripts/fill-step11.ts: draft → gate → append-only apply; audit docs/audits/step11-fill-20261228.json).
 - [ ] Medication Reference: enrich medicines used by Part 1 sheets first.

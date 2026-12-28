@@ -93,3 +93,5 @@
 
 - Step 11 fill: scripts/fill-step11.ts drafts only empty cells per rendered row (dev time, gpt-6.1-terra), gates them, then appends to conditionMgmt and ddxSupplement (read by applySupplement, empty cells only); audit docs/audits/step11-fill-20261228.json — why: owner 28 Dec 2026, existing wording never changes.
 - list-withheld-sign-pictures.py (after attach-sign-pictures.py) lists unmatched and uncaptioned sign pictures at the end of the three classified signs pages — why: owner captions, hides or deletes them; no guessed matches.
+
+- Sheet JSON in src/data changes only through project scripts that record byte-level insertions/fills in docs/audits (outside edits repaired by scripts/repair-outside-edits-20261228.ts; masterRollout test enforces) — why: direct pushes overwrote 432 filled cells on 28 Dec 2026.

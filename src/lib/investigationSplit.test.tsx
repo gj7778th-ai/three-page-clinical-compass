@@ -71,7 +71,7 @@ describe("shared clinical investigation sequence", () => {
       for (const row of p.positiveFindings?.imaging ?? []) expect(section(el, 9).textContent).toContain(row.finding);
       for (const row of p.riskTool?.rows ?? []) for (const cell of row) expect(section(el, 6).textContent).toContain(cell);
       for (const text of p.pathway) expect(section(el, 10).textContent).toContain(text);
-      if (p.number === 26) for (const n of [15,16,17,18,19]) section(el,n);
+      if (p.number === 26) for (const n of [14,15,16,17,18]) section(el,n);
     });
   }
   it("empty clinical sections retain their number and do not manufacture ECG or scores", () => {

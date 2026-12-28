@@ -82,6 +82,8 @@ describe("P1 layout on every clinical presentation", () => {
     if (existsSync("docs/audits/part1-management-stage2.json")) for (const x of (JSON.parse(readFileSync("docs/audits/part1-management-stage2.json", "utf8")) as { appends: { path: string; insertionAt: number; insertionLength: number; preSha256: string }[] }).appends) (stage2.get(x.path) ?? stage2.set(x.path, []).get(x.path)!).push(x);
     const reviewedBatch = new Map<string, { insertionAt: number; insertionLength: number; originalSha256: string }>();
     if (existsSync("docs/audits/management-reviewed-batch1-20261227.json")) for (const x of (JSON.parse(readFileSync("docs/audits/management-reviewed-batch1-20261227.json", "utf8")) as { changes: { path: string; insertionAt: number; insertionLength: number; originalSha256: string }[] }).changes) reviewedBatch.set(x.path, x);
+    const outsideRepair = new Map<string, { originalSha256: string; ops: { at: number; length: number; original: string; path: string }[] }>();
+    if (existsSync("docs/audits/outside-edits-repair-20261228.json")) for (const x of (JSON.parse(readFileSync("docs/audits/outside-edits-repair-20261228.json", "utf8")) as { sheets: { path: string; originalSha256: string; ops: { at: number; length: number; original: string; path: string }[] }[] }).sheets) outsideRepair.set(x.path, x);
     for (const f of files) if (!["0026.json", "0062.json"].includes(f)) {
       const path = `${DIR}/${f}`;
       const text = readFileSync(path, "utf8");
@@ -89,6 +91,13 @@ describe("P1 layout on every clinical presentation", () => {
       // Remove only the recorded append. The complete original bytes must still match the pre-existing fixture.
       // Second-stage appends (cross-sheet copies and development-time drafts) are undone first, newest first, each checked against its recorded hash.
       let current = text;
+      // 28 Dec outside-edit repair: recorded insertions and fills of empty cells are undone first; nothing else may differ from the earlier bytes.
+      const repaired = outsideRepair.get(path);
+      if (repaired) {
+        for (const op of repaired.ops) expect(["", '""', '"—"', '"-"', "[]", "{}", "null"], `${path}${op.path}`).toContain(op.original);
+        for (const op of repaired.ops.slice().reverse()) current = current.slice(0, op.at) + op.original + current.slice(op.at + op.length);
+        expect(createHash("sha256").update(current).digest("hex"), path).toBe(repaired.originalSha256);
+      }
       const reviewed = reviewedBatch.get(path);
       if (reviewed) {
         current = current.slice(0, reviewed.insertionAt) + current.slice(reviewed.insertionAt + reviewed.insertionLength);

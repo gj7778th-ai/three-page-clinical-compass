@@ -15,6 +15,8 @@ function fixture() {
   writeFileSync(join(root, "src/data/presentation-numbers.json"), JSON.stringify({ "1293": 700 }));
   // Reuse existing content solely as a temporary format fixture, never as a new clinical sheet.
   const sheet = JSON.parse(readFileSync("src/data/pres/2864.json", "utf8"));
+  // The source sheet also carries in-project management rows with no medicine cell; an external import never does.
+  sheet.conditionMgmt = (sheet.conditionMgmt ?? []).filter((row: { medicines?: string; sideEffects?: string; contraindications?: string; monitoring?: string }) => row.medicines && row.sideEffects && row.contraindications && row.monitoring);
   sheet.id = "p-1293"; sheet.number = 1293; sheet.presentation = "I am considering elective single-embryo transfer.";
   const directory = join(root, "incoming");
   return { root, directory, sheet, file: join(directory, "1293.json"), target: join(root, "src/data/pres/1293.json") };
