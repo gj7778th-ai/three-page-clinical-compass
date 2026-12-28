@@ -90,3 +90,23 @@ def test_flucloxacillin_source_linked_draft_has_safety_dosing_and_pbs_provenance
     assert record['pbsChecked'] == '2026-12-01'
     assert '17381' in record['pbs']
     assert 'source-linked development draft' in record['reviewNotes']
+
+def test_doxycycline_source_linked_draft_has_age_interaction_and_pbs_caveats():
+    catalogue = json.loads(Path('public/tools/prescribing/catalogue.json').read_text())
+    record = next(item for item in catalogue if item['name'] == 'doxycycline')
+    assert record['status'] == 'source-linked draft'
+    assert '200 mg on the first day' in record['adult']
+    assert 'No general paediatric dose entered' in record['paediatric']
+    assert 'Methoxyflurane' in ' '.join(record['interactions'])
+    assert record['pbsChecked'] == '2026-12-01'
+    assert 'source-linked development record' in record['reviewNotes']
+
+def test_metronidazole_source_linked_draft_has_indication_specific_regimen_warning():
+    catalogue = json.loads(Path('public/tools/prescribing/catalogue.json').read_text())
+    record = next(item for item in catalogue if item['name'] == 'metronidazole')
+    assert record['status'] == 'source-linked draft'
+    assert 'maximum of 4 g in 24 hours' in record['adult']
+    assert 'Paediatric weight-based dosing not entered' in record['reviewNotes']
+    assert 'warfarin' in record['interactions'][0].lower()
+    assert record['pbsChecked'] == '2026-12-01'
+    assert 'source-linked development record' in record['reviewNotes']
