@@ -1,5 +1,11 @@
 # Open tasks (newest first)
 
+## 28 Dec 2026 — Medication Reference continuation
+- [x] Enrich aciclovir as a source-linked draft using current Australian tablet product information and the Victorian shingles protocol; add oral adult indications, exact oral renal adjustments, interactions, pregnancy/lactation precautions and serious adverse effects.
+- [x] Keep paediatric oral dosing unfilled because the cited product information does not establish safety/effectiveness in children; PBS status remains explicitly **not checked**, not labelled as non-listed.
+- [x] Synchronise the offline prescribing seed and add a provenance/renal-safety test.
+- [ ] Medication Reference now contains 2,785 index-only records and 6 source-linked drafts. All remain development records; no complete clinician/pharmacist review has been claimed. Aciclovir PBS status and remaining index-only records still need source-specific verification.
+
 ## 28 Dec 2026 — Part 1 Step 11 and Medication Reference
 - [x] Step 11 sheet 845: add sourced Herpes Zoster Ophthalmicus red-flag row and Coxsackievirus row explicitly labelled as an alias of Hand, Foot and Mouth Disease; preserve both identities and existing rows.
 - [x] Add structured treatment details for both conditions; retain the whole sheet as **AI-drafted, unreviewed**. No unsupported numeric paediatric analgesic dose or famciclovir dose added.
