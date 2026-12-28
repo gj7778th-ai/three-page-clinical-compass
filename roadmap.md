@@ -1,5 +1,11 @@
 # Open tasks (newest first)
 
+## 28 Dec 2026 — broader prescribing sources
+- [x] Permit authoritative British doses; AMH inclusion is not required. Preserve country labels and separate Australian PBS verification.
+- [x] Sheet 845 / P487: one exact Step 11 row receives 5 medicine-detail fields plus dated provenance; 38 targeted tests pass, original bytes and Step 13 doses preserved, desktop/mobile checks pass. Audit: uk-shingles-batch-20261228.json.
+- [ ] Wider Step 11 / Step 13 / Medication Reference completion remains source-specific work; no broad application authorised by this clarification.
+
+
 ## 28 Dec 2026 — repair outside edits, fix checks, Steps 11 and 13 (plan approved 11:58 UTC)
 - [x] Restore 432 overwritten cells on P27–P52 etc.; audit file; gate added cells; relabel comparator sources; P42 brand; standard layout; rebuild reader copies.
 - [x] Fix the failing Part 1–3 checks at their cause (owner 12:06–12:08 UTC: build Parts 1, 2, 3 only; Part 4 and Part 5 checks left open).

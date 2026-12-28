@@ -32,6 +32,19 @@ describe("Step 11 fill gates", () => {
     expect(a.mgmt).toBeUndefined();
     expect(Object.keys(a.supplement!).sort()).toEqual(["condition", "discriminator", "source"]);
   });
+  it("accepts authoritative UK guidance without requiring AMH and keeps unsupported doses unverified", () => {
+    const base = { medication: "Valaciclovir", sideEffects: "Nausea; headache", contraindications: "Valaciclovir or aciclovir hypersensitivity" };
+    for (const dose of ["UK guidance: see NICE prescribing information", "UK product information: valaciclovir 1 g orally three times daily for 7 days"]) {
+      const result = gate(entry({ ...base, dose }), need(["medicine"]), "adult");
+      if (!("entry" in result)) throw new Error("UK guidance rejected");
+      expect(result.entry.dose).toBe(dose);
+    }
+    const result = gate(entry({ ...base, dose: "Valaciclovir 1000" }), need(["medicine"]), "adult");
+    if (!("entry" in result)) throw new Error("Entry rejected");
+    expect(result.entry.dose).toBe(NO_DOSE);
+    expect(NO_DOSE).toContain("not verified");
+    expect(NO_DOSE).toContain("UK");
+  });
   it("never overwrites authored wording", () => {
     const rows = applySupplement([{ tier: "common", condition: "Acute appendicitis", features: "Owner wording" }], [{ condition: "acute appendicitis", features: "Drafted", tests: "Ultrasound" }]);
     expect(rows[0]).toMatchObject({ features: "Owner wording", tests: "Ultrasound" });

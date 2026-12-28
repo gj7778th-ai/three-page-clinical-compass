@@ -11,17 +11,17 @@ const CAT = 'public/tools/prescribing/catalogue.json';
 export const AUDIT = 'docs/audits/medication-reference-drafted-20261228.json';
 export const STATUS = 'development draft — not source-checked';  // shown on the page; AI provenance is kept in reviewNotes
 export const PBS = 'Not checked against the current PBS Schedule. This is not a statement about listing; check the live PBS Schedule for the exact product, formulation, indication and restriction before prescribing.';
-const NOTE = `AI-drafted at development time (${MODEL}, 28 Dec 2026); structural checks only. Not verified against product information; clinician/pharmacist review required. Confirm every dose in the Australian Medicines Handbook or current product information before use.`;
+const NOTE = `AI-drafted at development time (${MODEL}, 28 Dec 2026); structural checks only. Not verified against product information; clinician/pharmacist review required. Confirm every dose against current Australian or explicitly labelled authoritative UK prescribing guidance and the exact product information before use. AMH inclusion is not required; UK guidance does not establish Australian PBS status.`;
 const TEXT = ['medicineClass', 'indications', 'adult', 'paediatric', 'age', 'contraindications', 'effects', 'seriousEffects', 'monitoring', 'pregnancy', 'renal', 'hepatic', 'hypersensitivity'];
 const PENDING = 'International index — classification pending';
 
 const RULES = `You write concise medicine monographs for an Australian general practice prescribing reference. For EACH generic medicine named, write one record.
 Rules:
-- Australia first: Australian Medicines Handbook, Therapeutic Guidelines, Australian product information, Australian categorisation of medicines in pregnancy. Australian spelling and Australian approved names. Do not cite sources, years or authors. No trade names.
+- Australia first: Australian Medicines Handbook, Therapeutic Guidelines, Australian product information, Australian categorisation of medicines in pregnancy. Medicines need not appear in the Australian Medicines Handbook. Authoritative British dosing guidance (NICE, NHS, BNF/BNFc where accessible, UK product information) is permitted; label UK regimens and distinguish material Australian differences. Australian spelling and Australian approved names. Do not cite sources, years or authors. No trade names.
 - "name": copy the given name exactly.
 - "medicineClass": pharmacological class.
 - "indications": main approved or accepted indications, semicolon separated.
-- "adult": usual adult dose by indication: dose, route, frequency, duration and maximum where applicable. State only doses you are confident match current Australian references. If the medicine is hospital-only, specialist-initiated, not marketed in Australia, or you are unsure of a figure, say so in words (for example "specialist-initiated; dose not stated here") rather than guessing.
+- "adult": usual adult dose by indication: dose, route, frequency, duration and maximum where applicable. State only doses supported by current Australian or authoritative British references, explicitly labelling British regimens as UK guidance. Do not infer Australian availability or PBS status from UK guidance. If the medicine is hospital-only, specialist-initiated, not marketed in Australia, or you are unsure of a figure, say so in words (for example "specialist-initiated; dose not stated here") rather than guessing.
 - "paediatric": usual child dose (per kg, with maximum) where established; otherwise say it is not established or is specialist-directed. Never extrapolate an adult dose.
 - "age": age limits and older-adult cautions.
 - "contraindications": contraindications and key precautions.

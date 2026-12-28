@@ -91,6 +91,13 @@ describe("P1 layout on every clinical presentation", () => {
       // Remove only the recorded append. The complete original bytes must still match the pre-existing fixture.
       // Second-stage appends (cross-sheet copies and development-time drafts) are undone first, newest first, each checked against its recorded hash.
       let current = text;
+      if (existsSync("docs/audits/uk-shingles-batch-20261228.json")) {
+        const batch = JSON.parse(readFileSync("docs/audits/uk-shingles-batch-20261228.json", "utf8")) as { changes: { path: string; insertionAt: number; insertionLength: number; originalSha256: string }[] };
+        for (const added of batch.changes.filter(x => x.path === path).slice().reverse()) {
+          current = current.slice(0, added.insertionAt) + current.slice(added.insertionAt + added.insertionLength);
+          expect(createHash("sha256").update(current).digest("hex"), path).toBe(added.originalSha256);
+        }
+      }
       // 28 Dec outside-edit repair: recorded insertions and fills of empty cells are undone first; nothing else may differ from the earlier bytes.
       const repaired = outsideRepair.get(path);
       if (repaired) {

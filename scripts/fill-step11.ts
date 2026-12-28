@@ -17,8 +17,8 @@ import type { Presentation } from "../src/lib/presentations";
 import { patientGroup, MODEL } from "./generate-management.mjs";
 
 export const AUDIT = "docs/audits/step11-fill-20261228.json";
-export const SOURCE = `AI-drafted, unreviewed (${MODEL}, development time, 28 Dec 2026); structural checks only — verify against Therapeutic Guidelines and the Australian Medicines Handbook`;
-export const NO_DOSE = "Dose: see current Australian Medicines Handbook";
+export const SOURCE = `AI-drafted, unreviewed (${MODEL}, development time, 28 Dec 2026); structural checks only — verify against current Australian guidance or explicitly labelled authoritative UK guidance and product information`;
+export const NO_DOSE = "Dose not verified here: consult current Australian or authoritative UK prescribing guidance and the exact product information";
 const BRANDS = /\b(Panadol|Panadeine|Nurofen|Ventolin|Seretide|Symbicort|Lipitor|Crestor|Zoloft|Lexapro|Endone|OxyContin|Valium|Xanax|Augmentin|Keflex|Voltaren|Celebrex|Lyrica|Ozempic|Mounjaro|Wegovy|Saxenda|Duromine|Eliquis|Xarelto|Pradaxa|Lasix|Nexium|Somac|Seroquel|Zyprexa|Risperdal|Tramal|Targin|Palexia|Narcan|EpiPen|Stemetil|Maxolon|Zofran|Clexane|Plavix|Coumadin|Marevan|Tegretol|Epilim|Keppra|Lamictal|Diabex|Jardiance|Forxiga|Lantus|NovoRapid|Flagyl|Bactrim|Zithromax|Valtrex|Zovirax|Diflucan|Prednefrin|Chlorsig)\b/;
 const GENETIC = /genetic|hereditary|heredit|familial|inherit|congenital|syndrome|dystrophy|chromosom|mutation|thalassaemia|sickle|haemophilia|cystic fibrosis|huntington|marfan|ehlers|polycystic kidney|haemochromatosis|neurofibromatosis|brca|lynch|wilson|porphyria|metabolic disorder|storage disease|ataxia|cardiomyopathy|long qt|brugada|muscular|trisomy|turner|klinefelter|fragile|deficiency/i;
 const CHILD = /child|infant|baby|neonat|newborn|paediatric|juvenile|adolescen|toddler|kawasaki|croup|bronchiolitis|intussusception|pyloric|perthes|slipped|congenital|febrile convulsion|school/i;
@@ -81,7 +81,7 @@ export function gate(e: Entry, need: Need, group: string): { entry: Entry } | { 
       const numeric = /\d/.test(d);
       const unit = /\d\s?(?:mg|micrograms?|g|mL|units?|%|mmol|puffs?|drops?|tablets?|capsules?|sprays?|L\b|international units)/i.test(d);
       const how = /\b(?:oral|by mouth|intraven|intramusc|subcut|topical|inhal|sublingual|rectal|nebulis|intranasal|eye|ear|vaginal|buccal|daily|twice|three times|four times|every|hourly|nightly|once|single dose|as needed|when required|weekly|monthly|stat\b|bolus|immediately|L\/min|per day|at night|in the morning|with meals|applied?)/i.test(d);
-      const stated = /specialist|hospital|Therapeutic Guidelines|Australian Medicines Handbook|product (?:information|directions)|not stated|protocol|Australian guidance/i.test(d);
+      const stated = /specialist|hospital|Therapeutic Guidelines|Australian Medicines Handbook|product (?:information|directions)|not stated|protocol|Australian guidance|NICE|BNF(?:c)?|NHS|UK (?:guidance|product information)/i.test(d);
       if (!d || !(stated || (numeric && unit && how))) out.dose = NO_DOSE;
     }
   }
@@ -90,7 +90,7 @@ export function gate(e: Entry, need: Need, group: string): { entry: Entry } | { 
 
 const RULES = `You complete empty cells of the differential-diagnosis table in an Australian general practice desk reference. For EACH row given, write the listed missing cells for THAT condition as it appears in a patient with the stated presenting complaint.
 Rules:
-- Australia first: Therapeutic Guidelines, Australian Medicines Handbook, RACGP, state emergency guidelines, Royal Children's Hospital guidelines for children. Australian spelling. Write abbreviations in full on first use. Do not cite sources, years or authors in the text.
+- Australia first: Therapeutic Guidelines, Australian Medicines Handbook, RACGP, state emergency guidelines, Royal Children's Hospital guidelines for children. Medicines need not appear in the Australian Medicines Handbook. Authoritative British dosing guidance (NICE, NHS, BNF/BNFc where accessible, UK product information) is also permitted; label UK regimens and do not silently combine country-specific differences. Australian spelling. Write abbreviations in full on first use. Do not cite sources, years or authors in the text.
 - "condition": copy the given row name exactly, character for character. One entry per row, same order. Never merge, rename or add rows.
 - Write ONLY the cells listed as missing for the row; return "" for every other cell.
 - "features": the cardinal symptoms and signs of this condition in this presentation, 12-35 words, semicolon separated.
@@ -101,7 +101,7 @@ Rules:
 - Cell "medicine" covers five fields:
   "medication": ALL medicine classes and agents used for this condition (first-line, alternatives, add-ons), generic names only, semicolon separated. No trade names (vaccines and device products excepted). "" when medicines are not part of GP management.
   "noMedicineReason": only when "medication" is "": a short reason, e.g. "urgent surgical referral; analgesia only as needed" or "self-limiting; supportive care".
-  "dose": adult dose, route, frequency, duration and maximum for the named medicines; child (per kg) or pregnancy dosing when the complaint concerns a child or pregnancy. State only doses you are confident match current Australian references. If unsure, or the medicine is hospital- or specialist-initiated, say so in words ("specialist-initiated; dose not stated here") rather than guessing.
+  "dose": adult dose, route, frequency, duration and maximum for the named medicines; child (per kg) or pregnancy dosing when the complaint concerns a child or pregnancy. State only doses supported by current Australian or authoritative British references; explicitly label British regimens as UK guidance. Never infer Australian PBS status or availability from UK guidance. If unsure, or the medicine is hospital- or specialist-initiated, say so in words ("specialist-initiated; dose not stated here") rather than guessing.
   "sideEffects": common AND serious adverse effects of the named medicines.
   "contraindications": contraindications, important interactions, renal/hepatic/pregnancy cautions.
   "monitoring": what to monitor and when to review; may be brief.
