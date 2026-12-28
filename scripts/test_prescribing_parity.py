@@ -55,4 +55,15 @@ def test_aciclovir_source_linked_draft_has_renal_and_pbs_status_caveats():
     assert 'https://www.safetyandquality.gov.au/medicine-finder/aciclovir-wgr' in record['sources']
     assert 'Not checked against the current PBS Schedule' in record['pbs']
     assert 'PBS listing/restrictions were not checked' in record['reviewNotes']
+def test_amoxicillin_source_linked_draft_preserves_product_specific_dose_caveats():
+    catalogue = json.loads(Path('public/tools/prescribing/catalogue.json').read_text())
+    record = next(item for item in catalogue if item['name'] == 'amoxicillin')
+    assert record['status'] == 'source-linked draft'
+    assert '250 mg orally every 8 hours' in record['adult']
+    assert '20 mg/kg/day' in record['paediatric']
+    assert 'not a universal empiric prescribing regimen' in record['adult']
+    assert 'No oral recommendation for neonates' in record['paediatric']
+    assert 'https://www.safetyandquality.gov.au/medicine-finder/amoxil-oral' in record['sources']
+    assert 'Not checked against the current PBS Schedule' in record['pbs']
+    assert 'No renal CrCl dose bands' in record['reviewNotes']
 
