@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-28",
+  "project": "Three Page Clinical Compass",
+  "part": "1 — Presentations",
+  "sheet": 845,
+  "title": "I have shingles.",
+  "scope": "Small source-checked Step 11 completion batch. Existing rows retained; no catalogue IDs or ordering changed.",
+  "addedDiagnosticRows": [
+    {
+      "condition": "Herpes Zoster Ophthalmicus",
+      "tier": "mustNotMiss",
+      "fields": [
+        "features",
+        "discriminator",
+        "tests",
+        "expected",
+        "management",
+        "disposition"
+      ],
+      "clinicalRationale": "Separate urgent ophthalmic complication row, not merged with the broader herpes zoster presentation."
+    },
+    {
+      "condition": "Coxsackievirus",
+      "tier": "uncommon",
+      "aliasOf": "Hand, foot and mouth disease",
+      "fields": [
+        "features",
+        "discriminator",
+        "tests",
+        "expected",
+        "management",
+        "disposition"
+      ],
+      "clinicalRationale": "Explicit alias supported by RCH source stating HFMD is caused by Coxsackievirus; original differential row retained and visibly labelled."
+    }
+  ],
+  "addedManagementRecords": [
+    {
+      "condition": "Herpes Zoster Ophthalmicus",
+      "fields": [
+        "initialManagement",
+        "medication",
+        "medicines",
+        "sideEffects",
+        "contraindications",
+        "monitoring",
+        "managementSource"
+      ],
+      "keySafety": "Adult valaciclovir regimen only; renal adjustment and hydration; no unsourced famciclovir dose; topical ocular steroids only under ophthalmology direction."
+    },
+    {
+      "condition": "Coxsackievirus",
+      "fields": [
+        "initialManagement",
+        "medication",
+        "medicines",
+        "sideEffects",
+        "contraindications",
+        "monitoring",
+        "managementSource"
+      ],
+      "keySafety": "No numeric paediatric analgesic dose added because the cited RCH source does not provide one; no antiviral/antibiotic; avoid aspirin in children."
+    }
+  ],
+  "sources": [
+    "Victorian Department of Health / Safer Care Victoria. Protocol for Management of Herpes Zoster (Shingles), February 2024. https://www.health.vic.gov.au/sites/default/files/2026-02/protocol-for-management-of-herpes-zoster-shingles.pdf",
+    "Australian Commission on Safety and Quality in Health Care. APX-Valaciclovir product information / Medicine Finder; MIMS revision 1 August 2026. https://www.safetyandquality.gov.au/medicine-finder/apx-valaciclovir",
+    "Australian Prescriber. Herpes zoster: epidemiology, clinical features, treatment and prevention. https://australianprescriber.tg.org.au/articles/herpes-zoster-epidemiology-clinical-features-treatment-and-prevention.html",
+    "Royal Children's Hospital Melbourne. Kids Health Info: Hand, foot and mouth disease. Reviewed May 2025; updated July 2025. https://www.rch.org.au/kidsinfo/fact_sheets/Hand_foot_and_mouth_disease/"
+  ],
+  "reviewStatus": "AI-drafted, unreviewed",
+  "aiDrafted": [
+    "specialPopulations",
+    "template",
+    "conditionMgmt"
+  ],
+  "validation": {
+    "jsonParse": "passed after each data update",
+    "structuralCheck": "both new diagnostic rows have all six Step 11 diagnostic fields; both treatment entries have all seven structured fields",
+    "automatedVitest": "not run in this environment",
+    "visualRender": "not yet verified in Lovable preview"
+  },
+  "limitations": [
+    "No alias consolidation/removal was performed; Coxsackievirus remains as its own row with an explicit verified alias label.",
+    "The separate HZO row is retained because it is a not-to-be-missed complication with distinct urgency and assessment requirements.",
+    "No general Medication Reference records were edited in this batch.",
+    "Clinical content remains AI-drafted and requires clinician review."
+  ],
+  "commits": [
+    "743cf6228cb5d7ed86e076b4a4410ece75a7faca",
+    "af3456637fddf3d4298b8b07bbcfc9cda25a6d66",
+    "c872ca20b6234c48462ac19021255ba8ba301320",
+    "03c5a3e00130a3f11e27b34ed0469012ad427033",
+    "70ec787e7eb1af243f5b2556233be0630fd05f01",
+    "75611b934e028ad203971c3e40316b5f0c9bae08",
+    "2677b27be474df4815a8d41803de743ee166189f"
+  ]
+}
