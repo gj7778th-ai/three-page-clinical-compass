@@ -1,5 +1,11 @@
 # Open tasks (newest first)
 
+## 28 Dec 2026 — Medication Reference continuation (amoxicillin)
+- [x] Enrich amoxicillin as a source-linked development draft using current Amoxil CMI/PI and Australian generic product-information sources; add adult and paediatric PI dosing examples, contraindications, interactions, adverse effects, monitoring and pregnancy/lactation notes.
+- [x] Keep adult/child doses explicitly labelled as product-information examples, not universal empiric regimens; retain neonatal and renal-dose limitations. PBS status explicitly remains **not checked**.
+- [x] Synchronise the offline prescribing seed and add provenance/dosing-caveat tests.
+- [ ] Medication Reference now contains 2,784 index-only records and 7 source-linked drafts. Run tests/build and review the batch clinically; continue remaining medicines only with product-specific sources.
+
 ## 28 Dec 2026 — Medication Reference continuation
 - [x] Enrich aciclovir as a source-linked draft using current Australian tablet product information and the Victorian shingles protocol; add oral adult indications, exact oral renal adjustments, interactions, pregnancy/lactation precautions and serious adverse effects.
 - [x] Keep paediatric oral dosing unfilled because the cited product information does not establish safety/effectiveness in children; PBS status remains explicitly **not checked**, not labelled as non-listed.
