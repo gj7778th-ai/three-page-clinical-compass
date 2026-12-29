@@ -1,7 +1,7 @@
 import { clinicalIdentity } from "./clinicalMatching";
 import type { Redesign } from "./masterTemplate";
 
-export type DiagnosticRow = { tier: string; condition: string; aliasOf?: string | undefined; features?: string | undefined; discriminator?: string | undefined; tests?: string | undefined; expected?: string | undefined; management?: string | undefined; disposition?: string | undefined };
+export type DiagnosticRow = { tier: string; condition: string; listedMasquerade?: boolean; addedDifferential?: boolean; aliasOf?: string | undefined; features?: string | undefined; discriminator?: string | undefined; tests?: string | undefined; expected?: string | undefined; management?: string | undefined; disposition?: string | undefined };
 export type DdxSupplement = { condition: string; features?: string; discriminator?: string; tests?: string; expected?: string; source?: string };
 export type ManagementDetail = Redesign["treatment"][number];
 export type ManagedRow = DiagnosticRow & { treatments?: ManagementDetail[]; additionalManagement?: boolean };
@@ -34,11 +34,37 @@ export function applySupplement<T extends DiagnosticRow>(rows: readonly T[], sup
   const byName = new Map(supplement.map(s => [clinicalIdentity(s.condition), s]));
   return rows.map(row => {
     const extra = byName.get(clinicalIdentity(row.condition));
-    if (!extra || row.tier === "masquerade") return row;
+    if (!extra) return row;
     const next = { ...row };
     for (const field of ["features", "discriminator", "tests", "expected"] as const) if (blank(next[field]) && extra[field]?.trim()) next[field] = extra[field];
     return next;
   });
+}
+
+export const MASQUERADE_DISPOSITION = "Treat the underlying cause; review when results return";
+export type AddedDifferential = { tier: string; condition: string; features?: string; discriminator?: string; tests?: string; expected?: string; source?: string };
+const TIERS = new Set(["common", "uncommon", "rare", "mustNotMiss", "masquerade"]);
+/** The sheet's listed masquerades as table rows (name and clue exactly as listed), unless the authored matrix already has masquerade rows. */
+export function withMasquerades<T extends DiagnosticRow>(rows: readonly T[], masquerades: readonly { masquerade: string; clue: string }[] | undefined): (T | DiagnosticRow)[] {
+  if (!masquerades?.length || rows.some(r => r.tier === "masquerade")) return [...rows];
+  return [...rows, ...masquerades.map(m => ({ tier: "masquerade", condition: m.masquerade, features: m.clue, disposition: MASQUERADE_DISPOSITION, listedMasquerade: true }))];
+}
+/** Development-time differentials missing from the sheet's own list: appended after every existing row, never replacing or renaming one. */
+export function addMissingDifferentials<T extends DiagnosticRow>(rows: readonly T[], added: readonly AddedDifferential[] | undefined): (T | DiagnosticRow)[] {
+  if (!added?.length) return [...rows];
+  const seen = new Set(rows.map(r => clinicalIdentity(r.condition)));
+  const out: (T | DiagnosticRow)[] = [...rows];
+  for (const a of added) {
+    const id = clinicalIdentity(a.condition);
+    if (!id || seen.has(id) || !TIERS.has(a.tier)) continue;
+    seen.add(id);
+    out.push({ tier: a.tier, condition: a.condition, features: a.features, discriminator: a.discriminator, tests: a.tests, expected: a.expected, addedDifferential: true, ...(a.tier === "masquerade" ? { disposition: MASQUERADE_DISPOSITION, listedMasquerade: true } : {}) });
+  }
+  return out;
+}
+/** Every Step 11 reader finishes its diagnostic rows the same way: listed masquerades, then added differentials, then empty-cell supplements. */
+export function finishDiagnosticRows(rows: readonly DiagnosticRow[], p: { masquerades?: { masquerade: string; clue: string }[] | undefined; ddxSupplement?: DdxSupplement[] | undefined; ddxAdded?: AddedDifferential[] | undefined }): DiagnosticRow[] {
+  return applySupplement(addMissingDifferentials(withMasquerades(rows, p.masquerades), p.ddxAdded), p.ddxSupplement);
 }
 
 const NEGATED = /\b(?:non|not|no|without|excluded?|pseudo|mimic|versus|vs|history|risk|screening|post|after|contacts?|exposure)\b/i;
@@ -69,7 +95,8 @@ export function linkedDiagnosis<T extends DiagnosticRow>(treatment: ManagementDe
 /** Preserve all supplied treatment text; empty legacy options do not obscure a supplied regimen. Unlinked entries stay in the same table as "scenario" rows. */
 export function mergeManagement(rows: readonly DiagnosticRow[], treatments: readonly ManagementDetail[]): { rows: ManagedRow[]; additional: ManagedRow[]; table: ManagedRow[]; missing: string[] } {
   const used = new Set<ManagementDetail>();
-  const exact = rows.map(row => { const m = treatments.filter(t => treatmentMatches(t, row.condition)); m.forEach(t => used.add(t)); return m; });
+  // Listed masquerades never take a treatment entry (owner rule: no new masquerade treatment); such entries stay in the scenario group as before.
+  const exact = rows.map(row => { const m = row.listedMasquerade ? [] : treatments.filter(t => treatmentMatches(t, row.condition)); m.forEach(t => used.add(t)); return m; });
   for (const t of treatments) {
     if (used.has(t)) continue;
     const target = linkedDiagnosis(t, rows);

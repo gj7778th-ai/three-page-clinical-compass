@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { redesignFor } from "../src/lib/masterTemplate";
 import { buildRows } from "../src/components/Step11Matrix";
 import { splitDdx } from "../src/lib/ddxTiers";
-import { applySupplement, completeDiagnosticRows, mergeManagement } from "../src/lib/mergedManagement";
+import { finishDiagnosticRows, completeDiagnosticRows, mergeManagement } from "../src/lib/mergedManagement";
 import { suppliedClinicalText as has } from "../src/lib/managementCoverage";
 import type { Presentation } from "../src/lib/presentations";
 
@@ -24,7 +24,7 @@ for (const [number, path] of [...paths].sort((a, b) => a[0] - b[0])) {
   const r = redesignFor(p);
   if (!r) continue;
   sheets++;
-  const diagnostic = applySupplement(completeDiagnosticRows(p.template?.ddxRows ?? [], buildRows({ ...p, conditionMgmt: r.derived ? p.conditionMgmt : [] } as Parameters<typeof buildRows>[0], splitDdx)), p.ddxSupplement);
+  const diagnostic = finishDiagnosticRows(completeDiagnosticRows(p.template?.ddxRows ?? [], buildRows({ ...p, conditionMgmt: r.derived ? p.conditionMgmt : [] } as Parameters<typeof buildRows>[0], splitDdx)), p);
   const sheet = { number, title: p.presentation, rows: 0, emptyCells: {} as Record<string, number>, medicine: {} as Record<string, number> };
   for (const row of mergeManagement(diagnostic, r.treatment).rows) {
     if (row.tier === "masquerade") continue;

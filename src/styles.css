@@ -775,3 +775,7 @@ body:not(.privileged) .ra-empty { display: none; }
 .case-table thead th { background: var(--primary); color: var(--primary-foreground); font-weight: 700; }
 .case-table tbody th { background: color-mix(in oklch, var(--primary) 9%, transparent); font-weight: 700; width: 11rem; }
 @media (max-width: 480px) { .case-table tbody th { width: 7rem; } }
+
+/* Signs chapters, owner filter: only sections and pictures that still lack a caption. */
+.signs-only-uncaptioned section[id^="block-"]:not(:has(figure[data-needs-caption])) { display: none; }
+.signs-only-uncaptioned section[id^="block-"] figure:not([data-needs-caption]) { display: none; }

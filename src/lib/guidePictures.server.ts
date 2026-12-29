@@ -27,10 +27,16 @@ export async function readAttachedGuidePictures(
 }
 /** Picture changes for one page: hidden pictures, and replacements with short-lived links. */
 export async function readPictureOverrides(reader: SupabaseClient<Database>, signer: SupabaseClient<Database>, page: string) {
-  const { data, error } = await reader.from('picture_overrides')
-    .select('picture_key,action,object_path,caption').eq('page_path', page).limit(500);
-  if (error) throw new Error('Picture changes unavailable');
-  const rows = data ?? [];
+  // Long chapters (the signs chapters hold over a thousand pictures) can carry more saved captions than one response returns.
+  type Saved = { picture_key: string; action: string; object_path: string | null; caption: string | null };
+  const rows: Saved[] = [];
+  for (let from = 0; from < 5000; from += 1000) {
+    const { data, error } = await reader.from('picture_overrides')
+      .select('picture_key,action,object_path,caption').eq('page_path', page).order('picture_key').range(from, from + 999);
+    if (error) throw new Error('Picture changes unavailable');
+    rows.push(...(data ?? []));
+    if ((data ?? []).length < 1000) break;
+  }
   const paths = rows.map(r => r.object_path).filter((p): p is string => !!p && /^teaching\/[a-zA-Z0-9-]+\.(png|jpg|jpeg|webp)$/.test(p));
   const links = paths.length ? (await signer.storage.from('guide-pictures').createSignedUrls(paths, 3600)).data ?? [] : [];
   return rows.map(r => ({

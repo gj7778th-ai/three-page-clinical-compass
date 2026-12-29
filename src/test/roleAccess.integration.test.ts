@@ -196,4 +196,22 @@ describe("distinct picture deletion", () => {
     expect(await as(OWNER, "select action,object_path,caption from public.picture_overrides where picture_key='delete-test'" )).toEqual([{action:'delete',object_path:null,caption:null}]);
     await expect(as(OWNER, `update public.picture_overrides set caption='Retained' where picture_key='delete-test'`)).rejects.toThrow(/picture_delete_clears_slot/);
   });
+  it("added signs: everyone reads visible ones, editors add and hide, only the owner deletes", async () => {
+    const row = (by: string, name: string) => `insert into public.sign_additions (page_slug,section_id,name,created_by) values ('clinical-signs-physical','block-test','${name}','${by}')`;
+    await expect(as(USER, row(USER, "Reader sign"))).rejects.toThrow(/row-level security/);
+    await expect(as(null, row(OWNER, "Visitor sign"))).rejects.toThrow(/permission denied/);
+    await expect(as(EDITOR, row(OWNER, "Wrong author"))).rejects.toThrow(/row-level security/);
+    await as(EDITOR, row(EDITOR, "Editor sign"));
+    await as(OWNER, row(OWNER, "Owner sign"));
+    expect(await as(null, "select name from public.sign_additions order by name")).toEqual([{ name: "Editor sign" }, { name: "Owner sign" }]);
+    await as(USER, "update public.sign_additions set name='Changed' where name='Owner sign'");
+    await as(EDITOR, "update public.sign_additions set hidden=true where name='Owner sign'");
+    expect(await as(null, "select name from public.sign_additions")).toEqual([{ name: "Editor sign" }]);
+    expect(await as(USER, "select name from public.sign_additions")).toEqual([{ name: "Editor sign" }]);
+    expect(await as(EDITOR, "select name from public.sign_additions order by name")).toEqual([{ name: "Editor sign" }, { name: "Owner sign" }]);
+    await as(EDITOR, "delete from public.sign_additions where name='Editor sign'");
+    expect(await as(OWNER, "select count(*)::int as n from public.sign_additions")).toEqual([{ n: 2 }]);
+    await as(OWNER, "delete from public.sign_additions where name='Editor sign'");
+    expect(await as(OWNER, "select name from public.sign_additions")).toEqual([{ name: "Owner sign" }]);
+  });
 });

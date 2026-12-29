@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { additionsFor, appendToArray, gate, NO_DOSE, type Entry, type Need } from "../../scripts/fill-step11";
-import { applySupplement } from "@/lib/mergedManagement";
+import { additionsFor, appendToArray, gate, gateMissing, NO_DOSE, type Entry, type Missing, type Need } from "../../scripts/fill-step11";
+import { addMissingDifferentials, applySupplement, finishDiagnosticRows, mergeManagement, withMasquerades } from "@/lib/mergedManagement";
 
 const entry = (over: Partial<Entry> = {}): Entry => ({ condition: "Acute appendicitis", features: "Migratory right iliac fossa pain; anorexia; low-grade fever", discriminator: "Pain migrating from the umbilicus to the right iliac fossa", tests: "Full blood count; C-reactive protein; ultrasound", expected: "Raised white cell count and inflamed non-compressible appendix", initialManagement: "Keep nil by mouth, give analgesia and arrange same-day surgical assessment in the emergency department.", medication: "", noMedicineReason: "urgent surgical referral", dose: "", sideEffects: "", contraindications: "", monitoring: "", ...over });
 const need = (n: Need["need"]): Need => ({ condition: "Acute appendicitis", tier: "mustNotMiss", need: n });
@@ -56,5 +56,44 @@ describe("Step 11 fill gates", () => {
     expect(doc.conditionMgmt.map((x: { condition: string }) => x.condition)).toEqual(["A", "B"]);
     expect(doc.ddxSupplement).toHaveLength(1);
     expect(out.startsWith('{\n "presentation": "x",\n "conditionMgmt": [\n {\n  "condition": "A"\n }')).toBe(true);
+  });
+});
+describe("Step 11 masquerades and missing differentials (owner 29 Dec 2026)", () => {
+  const listedRows = [{ tier: "common", condition: "Tension-type headache" }, { tier: "mustNotMiss", condition: "Subarachnoid haemorrhage" }];
+  it("shows listed masquerades as rows, fills only their diagnostic cells and never attaches treatment to them", () => {
+    const rows = finishDiagnosticRows(listedRows, { masquerades: [{ masquerade: "Depression", clue: "Low mood and early waking" }], ddxSupplement: [{ condition: "Depression", features: "Should not replace the clue", discriminator: "Headache tracks mood, not posture", tests: "Clinical diagnosis; no routine tests", expected: "Positive screening questions" }] });
+    const m = rows.find(r => r.condition === "Depression")!;
+    expect(m).toMatchObject({ tier: "masquerade", features: "Low mood and early waking", discriminator: "Headache tracks mood, not posture", tests: "Clinical diagnosis; no routine tests", expected: "Positive screening questions" });
+    const treatment = { condition: "Depression", note: "", rows: [{ line: "First line", drug: "Selective serotonin reuptake inhibitor: sertraline", dose: "50 mg orally daily", se: "Nausea", caution: "Bipolar disorder" }] } as never;
+    const merged = mergeManagement(rows, [treatment]);
+    expect(merged.rows.find(r => r.condition === "Depression")?.treatments).toEqual([]);
+    expect(merged.additional.map(r => r.condition)).toEqual(["Depression"]);
+    expect(merged.missing).not.toContain("Depression");
+  });
+  it("keeps authored masquerade rows instead of adding the list a second time", () => {
+    const authored = [{ tier: "masquerade", condition: "Authored masquerade" }];
+    expect(withMasquerades(authored, [{ masquerade: "Depression", clue: "x" }])).toEqual(authored);
+  });
+  it("appends a missing differential after every existing row and never duplicates or renames one", () => {
+    const rows = addMissingDifferentials(listedRows, [{ tier: "uncommon", condition: "Medication-overuse headache", features: "Daily headache with frequent analgesic use" }, { tier: "common", condition: "Tension-type headache", features: "Should be ignored" }, { tier: "invented", condition: "Bad group" }]);
+    expect(rows.map(r => r.condition)).toEqual(["Tension-type headache", "Subarachnoid haemorrhage", "Medication-overuse headache"]);
+    expect(rows[0]).toEqual(listedRows[0]);
+  });
+  const proposal = (over: Partial<Missing> = {}): Missing => ({ ...entry({ condition: "Giant cell arteritis (temporal arteritis)", initialManagement: "Arrange same-day inflammatory markers and urgent specialist review; begin treatment as directed without waiting for biopsy; safety-net for visual symptoms." , medication: "Corticosteroid: prednisolone", noMedicineReason: "", dose: "Prednisolone 40 mg orally daily, dose as directed by current guidance", sideEffects: "Hyperglycaemia; osteoporosis; infection", contraindications: "Systemic infection; caution in diabetes" }), tier: "mustNotMiss", ...over });
+  it("refuses a proposed differential that is already listed, also as a bracketed synonym or a more specific form", () => {
+    expect(gateMissing(proposal({ condition: "Subarachnoid haemorrhage" }), listedRows, "adult")).toEqual({ reject: "already listed" });
+    expect(gateMissing(proposal({ condition: "Subarachnoid haemorrhage (aneurysmal bleed)" }), listedRows, "adult")).toEqual({ reject: "already listed" });
+    expect(gateMissing(proposal({ condition: "Chronic tension-type headache" }), listedRows, "adult")).toEqual({ reject: "already listed" });
+    expect(gateMissing(proposal({ tier: "possible" }), listedRows, "adult")).toEqual({ reject: "unknown group" });
+  });
+  it("accepts a new not-to-be-missed cause with management, and a new masquerade with diagnostic detail only", () => {
+    const serious = gateMissing(proposal(), listedRows, "adult");
+    if (!("added" in serious)) throw new Error(serious.reject);
+    expect(serious.added).toMatchObject({ tier: "mustNotMiss", condition: "Giant cell arteritis (temporal arteritis)" });
+    expect(serious.mgmt?.["medication"]).toBe("Corticosteroid: prednisolone");
+    const masquerade = gateMissing(proposal({ tier: "masquerade", condition: "Depression" }), listedRows, "adult");
+    if (!("added" in masquerade)) throw new Error(masquerade.reject);
+    expect(masquerade.mgmt).toBeUndefined();
+    expect(Object.keys(masquerade.added).sort()).toEqual(["condition", "discriminator", "expected", "features", "source", "tests", "tier"]);
   });
 });

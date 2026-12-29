@@ -1,5 +1,10 @@
 # Open tasks (newest first)
 
+## 29 Dec 2026 — captions, added signs, Step 11 completion, AMC cards (plan approved 06:47 UTC; Parts 4 and 5 untouched)
+- [ ] Signs chapters: "＋ Add caption" under every uncaptioned picture, filter for uncaptioned pictures, "＋ Add a sign" per section (table sign_additions), pictures via existing spaces.
+- [ ] Step 11: fill empty cells incl. masquerade diagnostic detail (no masquerade treatment); add missing differentials (ddxAdded); drafts in /tmp/s11 → drafts/ai-generated/step11; apply, sync, audit docs/audits/step11-fill-20261229.json.
+- [ ] AMC physical exam cards (/exam/amc-physical-exam-cards): numbered steps and dot points, no inline run-on lines (owner 06:51 UTC).
+
 ## 29 Dec 2026 — signs layout repair, new uploads, statistics explanations (plan approved 06:27 UTC)
 - [x] Three signs chapters rebuilt from whole illustrated sections (scripts/rebuild-signs-chapters.py --write): 230 original sections, 1,079 pictures, 598 captions kept; 83 table cells/rows mended, 10 fragments held in marked rows; audit docs/audits/signs-rebuild-20261229.json. Replaces the picture-only versions pushed from outside on 29 Dec (a15a48ed, 14264c93, 6cdeb64c).
 - [x] Three owner uploads (Clinical and Physical Signs, Illustrated Signs 2, Paediatric Signs) included in full with pictures.

@@ -24,7 +24,7 @@ import { familyPattern } from "@/lib/gpAtlas";
 import { useAllOverrides } from "@/lib/owner";
 import { Step11Matrix, buildRows } from "./Step11Matrix";
 import { namedInStep11Only } from "@/lib/step13Named";
-import { applySupplement, completeDiagnosticRows, mergeManagement } from "@/lib/mergedManagement";
+import { finishDiagnosticRows, completeDiagnosticRows, mergeManagement } from "@/lib/mergedManagement";
 import { splitDdx } from "@/lib/ddxTiers";
 import { TemplateDetails } from "./TemplateDetails";
 import { ConsultDomains } from "./ConsultDomains";
@@ -182,7 +182,7 @@ function Examination({ p, r }: { p: Sheet; r: Redesign }) {
 function Management({ p, r }: { p: Sheet; r: Redesign }) {
   const d = p.differentials ?? { common: [], lessCommon: [], rare: [] };
   // Authored redesigns deliberately replace some unsafe legacy regimens: never revive those through the differential-list path.
-  const rows = applySupplement(completeDiagnosticRows(p.template?.ddxRows ?? [], buildRows({ ...p, conditionMgmt: r.derived ? p.conditionMgmt : [] } as Parameters<typeof buildRows>[0], (l) => splitDdx(l))), p.ddxSupplement);
+  const rows = finishDiagnosticRows(completeDiagnosticRows(p.template?.ddxRows ?? [], buildRows({ ...p, conditionMgmt: r.derived ? p.conditionMgmt : [] } as Parameters<typeof buildRows>[0], (l) => splitDdx(l))), p);
   const treatment = r.treatment.map(t => { const src = t.source === undefined ? undefined : p.conditionMgmt?.[t.source]; const monitoring = t.monitoring ?? src?.monitoring; const evidence = t.evidence ?? src?.evidence; return { ...t, ...(monitoring ? { monitoring } : {}), ...(evidence ? { evidence } : {}) }; });
   const merged = mergeManagement(rows, treatment);
   const covered = new Set(r.treatment.flatMap((t) => t.covers ?? []));

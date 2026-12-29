@@ -1,5 +1,6 @@
 // DEVELOPMENT ONLY (owner plan 28 Dec 2026). Fills EMPTY Step 11 cells on Part 1 master-layout sheets, row by row as rendered.
 //   --draft --out DIR [--limit N] [--concurrency 8] [--shard k/n]   write drafts with the Lovable AI Gateway (DIR outside the project while running)
+//   --draft-missing --out DIR / --apply-missing DIR [--write]      differentials missing from a sheet (owner 29 Dec 2026) -> sheet "ddxAdded" (+ conditionMgmt), appended after existing rows
 //   --apply DIR [--write]                                          gate every entry, then fill only empty cells:
 //        diagnostic cells -> sheet "ddxSupplement" (read by applySupplement, empty cells only)
 //        management/medicine cells -> appended "conditionMgmt" entry named exactly as the rendered row
@@ -9,15 +10,15 @@ import { resolve } from "node:path";
 import { redesignFor, MASTER_TEMPLATE_SHEETS } from "../src/lib/masterTemplate";
 import { buildRows } from "../src/components/Step11Matrix";
 import { splitDdx } from "../src/lib/ddxTiers";
-import { applySupplement, completeDiagnosticRows, mergeManagement, type DdxSupplement } from "../src/lib/mergedManagement";
+import { finishDiagnosticRows, completeDiagnosticRows, mergeManagement, type AddedDifferential, type DdxSupplement } from "../src/lib/mergedManagement";
 import { suppliedClinicalText as has } from "../src/lib/managementCoverage";
 import { clinicalIdentity } from "../src/lib/clinicalMatching";
 import type { Presentation } from "../src/lib/presentations";
 // @ts-expect-error plain module
 import { patientGroup, MODEL } from "./generate-management.mjs";
 
-export const AUDIT = "docs/audits/step11-fill-20261228.json";
-export const SOURCE = `AI-drafted, unreviewed (${MODEL}, development time, 28 Dec 2026); structural checks only — verify against current Australian guidance or explicitly labelled authoritative UK guidance and product information`;
+export const AUDIT = "docs/audits/step11-fill-20261229.json";
+export const SOURCE = `AI-drafted, unreviewed (${MODEL}, development time, 29 Dec 2026); structural checks only — verify against current Australian guidance or explicitly labelled authoritative UK guidance and product information`;
 export const NO_DOSE = "Dose not verified here: consult current Australian or authoritative UK prescribing guidance and the exact product information";
 const BRANDS = /\b(Panadol|Panadeine|Nurofen|Ventolin|Seretide|Symbicort|Lipitor|Crestor|Zoloft|Lexapro|Endone|OxyContin|Valium|Xanax|Augmentin|Keflex|Voltaren|Celebrex|Lyrica|Ozempic|Mounjaro|Wegovy|Saxenda|Duromine|Eliquis|Xarelto|Pradaxa|Lasix|Nexium|Somac|Seroquel|Zyprexa|Risperdal|Tramal|Targin|Palexia|Narcan|EpiPen|Stemetil|Maxolon|Zofran|Clexane|Plavix|Coumadin|Marevan|Tegretol|Epilim|Keppra|Lamictal|Diabex|Jardiance|Forxiga|Lantus|NovoRapid|Flagyl|Bactrim|Zithromax|Valtrex|Zovirax|Diflucan|Prednefrin|Chlorsig)\b/;
 const GENETIC = /genetic|hereditary|heredit|familial|inherit|congenital|syndrome|dystrophy|chromosom|mutation|thalassaemia|sickle|haemophilia|cystic fibrosis|huntington|marfan|ehlers|polycystic kidney|haemochromatosis|neurofibromatosis|brca|lynch|wilson|porphyria|metabolic disorder|storage disease|ataxia|cardiomyopathy|long qt|brugada|muscular|trisomy|turner|klinefelter|fragile|deficiency/i;
@@ -41,13 +42,15 @@ function sheets() {
 /** What each rendered row still lacks. Legacy combined regimens and partial rows already show treatment and are left alone. */
 export function needs(p: Presentation): Need[] {
   const r = redesignFor(p); if (!r) return [];
-  const diagnostic = applySupplement(completeDiagnosticRows(p.template?.ddxRows ?? [], buildRows({ ...p, conditionMgmt: r.derived ? p.conditionMgmt : [] } as Parameters<typeof buildRows>[0], splitDdx)), p.ddxSupplement);
+  const diagnostic = finishDiagnosticRows(completeDiagnosticRows(p.template?.ddxRows ?? [], buildRows({ ...p, conditionMgmt: r.derived ? p.conditionMgmt : [] } as Parameters<typeof buildRows>[0], splitDdx)), p);
   const seen = new Set<string>(), out: Need[] = [];
   for (const row of mergeManagement(diagnostic, r.treatment).rows) {
     const key = clinicalIdentity(row.condition);
-    if (row.tier === "masquerade" || !key || seen.has(key)) continue;
+    if (!key || seen.has(key)) continue;
     seen.add(key);
     const need: Field[] = DIAG.filter(f => !has(row[f]));
+    // Masquerades (owner 29 Dec 2026): diagnostic detail only; treatment stays with the underlying condition's own row or sheet.
+    if (row.tier === "masquerade") { if (need.length) out.push({ condition: row.condition, tier: row.tier, need }); continue; }
     if (!has(row.management) && !row.treatments?.some(t => has(t.note))) need.push("management");
     const options = row.treatments?.flatMap(t => t.rows) ?? [];
     if (!options.some(o => has(o.drug) || has(o.dose) || has(o.se) || has(o.caution))) need.push("medicine");
@@ -105,6 +108,7 @@ Rules:
   "sideEffects": common AND serious adverse effects of the named medicines.
   "contraindications": contraindications, important interactions, renal/hepatic/pregnancy cautions.
   "monitoring": what to monitor and when to review; may be brief.
+- Rows in group "masquerade" are conditions that can hide behind this complaint: write how each one presents AS this complaint, the clue that unmasks it, the tests that confirm it and their expected results. Never write treatment for a masquerade row.
 - Never attach an unrelated treatment or a feature of a different condition. Acquired, non-genetic conditions never get genetic counselling. Adult conditions never get paediatric referral. Malignancy: urgent referral pathway and symptom control, not chemotherapy doses. Life-threatening conditions: call 000 / transfer first, then only the pre-hospital medicines a GP gives.
 Return JSON only.`;
 const KEYS = ["condition", "features", "discriminator", "tests", "expected", "initialManagement", "medication", "noMedicineReason", "dose", "sideEffects", "contraindications", "monitoring"];
@@ -119,7 +123,7 @@ async function draft(out: string, limit: number, concurrency: number, shard: str
   for (const s of sheets().filter(s => s.n % n === k)) {
     const list = needs(s.p);
     // Not-to-be-missed first, then common, uncommon, rare.
-    const order = ["mustNotMiss", "common", "uncommon", "rare", "veryRare"];
+    const order = ["mustNotMiss", "common", "uncommon", "rare", "veryRare", "masquerade"];
     list.sort((a, b) => order.indexOf(a.tier) - order.indexOf(b.tier));
     for (let i = 0; i < list.length; i += CHUNK) jobs.push({ file: resolve(out, `${s.n}-${i / CHUNK}.json`), n: s.n, title: s.p.presentation ?? "", rows: list.slice(i, i + CHUNK) });
   }
@@ -140,6 +144,88 @@ async function draft(out: string, limit: number, concurrency: number, shard: str
     } }
   }));
   console.log(JSON.stringify({ step: "draft", jobs: jobs.length, done, failed, remaining: queue.length, stopped: stop ? String((stop as Error).message).slice(0, 200) : null }));
+}
+
+const TIER_LIST = ["common", "uncommon", "rare", "mustNotMiss", "masquerade"] as const;
+export type Missing = Entry & { tier: string };
+const MISSING_RULES = `${RULES}
+
+THIS TASK IS DIFFERENT: you are given the differential diagnoses already listed for a presenting complaint. Return ONLY recognised causes of this complaint that are MISSING from the list, so that the table covers all possible causes: common, uncommon, rare, serious not-to-be-missed, and masquerades (systemic or hidden conditions presenting as this complaint: e.g. depression, diabetes mellitus, drugs and medicines, anaemia, thyroid disease, spinal dysfunction, urinary tract infection, malignancy, HIV, connective tissue disease, where genuinely relevant).
+- "tier": one of common, uncommon, rare, mustNotMiss, masquerade.
+- Never repeat, rename, split or re-word a listed diagnosis or its synonym or eponym. Never list a symptom, a risk factor or a normal variant as a diagnosis. Every entry must be a condition a standard general practice or internal medicine reference recognises as a cause of this complaint.
+- Give the usual name followed by other names or eponyms in brackets where they exist.
+- Write EVERY cell for each new row (features, discriminator, tests, expected, initialManagement and the medicine fields). For tier "masquerade" leave initialManagement and all medicine fields "".
+- At most 12 entries. Return an empty list when nothing clinically relevant is missing. For non-illness consultations (forms, results, requests) return an empty list.`;
+const MISSING_SCHEMA = { type: "object", additionalProperties: false, required: ["entries"], properties: { entries: { type: "array", items: { type: "object", additionalProperties: false, required: ["tier", ...KEYS], properties: { tier: { type: "string", enum: [...TIER_LIST] }, ...Object.fromEntries(KEYS.map(k => [k, { type: "string" }])) } } } } };
+const ALL_CELLS: Field[] = ["features", "discriminator", "tests", "expected", "management", "medicine"];
+const DIAG_CELLS: Field[] = ["features", "discriminator", "tests", "expected"];
+/** Rows a sheet shows now, by group, for the missing-differential prompt and the duplicate check. */
+export function listed(p: Presentation): { tier: string; condition: string }[] {
+  const r = redesignFor(p); if (!r) return [];
+  return finishDiagnosticRows(completeDiagnosticRows(p.template?.ddxRows ?? [], buildRows({ ...p, conditionMgmt: [] } as Parameters<typeof buildRows>[0], splitDdx)), p).map(x => ({ tier: x.tier, condition: x.condition }));
+}
+const bare = (name: string) => clinicalIdentity(name.replace(/\s*[([][^)\]]*[)\]]\s*/g, " "));
+/** Gate one proposed missing differential against the sheet's rows; returns the append records or a rejection reason. */
+export function gateMissing(e: Missing, rows: readonly { tier: string; condition: string }[], group: string): { added: AddedDifferential; mgmt?: Record<string, string> } | { reject: string } {
+  if (!(TIER_LIST as readonly string[]).includes(e?.tier)) return { reject: "unknown group" };
+  const name = (e.condition ?? "").trim();
+  if (name.length < 3 || name.length > 140) return { reject: "name missing or too long" };
+  const id = clinicalIdentity(name), short = bare(name);
+  if (!id || !short) return { reject: "name missing or too long" };
+  for (const r of rows) { const rid = clinicalIdentity(r.condition), rshort = bare(r.condition); if (rid === id || rshort === short || (short.length >= 5 && ` ${rshort} `.includes(` ${short} `)) || (rshort.length >= 5 && ` ${short} `.includes(` ${rshort} `))) return { reject: "already listed" }; }
+  const masq = e.tier === "masquerade";
+  const g = gate(masq ? { ...e, initialManagement: "", medication: "", noMedicineReason: "", dose: "", sideEffects: "", contraindications: "", monitoring: "" } : e, { condition: name, tier: e.tier, need: masq ? DIAG_CELLS : ALL_CELLS }, group);
+  if ("reject" in g) return g;
+  const a = additionsFor(g.entry, { condition: name, tier: e.tier, need: masq ? DIAG_CELLS : ALL_CELLS });
+  return { added: { tier: e.tier, condition: name, features: g.entry.features.trim(), discriminator: g.entry.discriminator.trim(), tests: g.entry.tests.trim(), expected: g.entry.expected.trim(), source: SOURCE }, ...(a.mgmt ? { mgmt: a.mgmt } : {}) };
+}
+
+async function draftMissing(out: string, limit: number, concurrency: number, shard: string) {
+  const { generateResponse, PaymentRequiredError, PermissionDeniedError } = await import("@lovable.dev/ai-gateway");
+  mkdirSync(out, { recursive: true });
+  const [k, n] = shard.split("/").map(Number) as [number, number];
+  const todo = sheets().filter(s => s.n % n === k && !existsSync(resolve(out, `${s.n}-missing.json`))).slice(0, limit);
+  let done = 0, failed = 0, stop: unknown = null; const queue = [...todo];
+  const one = async (s: (typeof todo)[number]) => {
+    const rows = listed(s.p);
+    const list = TIER_LIST.map(t => `${t}: ${rows.filter(r => r.tier === t || (t === "rare" && r.tier === "veryRare")).map(r => r.condition).join(" | ") || "(none listed)"}`).join("\n");
+    const r = await generateResponse({ model: MODEL, instructions: MISSING_RULES, input: [{ role: "user", content: `Return JSON. Presenting complaint: "${s.p.presentation}" (patient group: ${patientGroup(s.p.presentation ?? "")}).\nDifferential diagnoses already listed, by group:\n${list}\nReturn only the missing ones.` }], text: { format: { type: "json_schema", name: "step11missing", schema: MISSING_SCHEMA, strict: true } } } as never) as { output?: { content?: { type: string; text: string }[] }[] };
+    const text = (r.output ?? []).flatMap(o => o.content ?? []).filter(c => c.type === "output_text").map(c => c.text).join("");
+    writeFileSync(resolve(out, `${s.n}-missing.json`), JSON.stringify({ number: s.n, listed: rows.length, entries: JSON.parse(text).entries }));
+  };
+  await Promise.all(Array.from({ length: concurrency }, async () => {
+    for (let s; !stop && (s = queue.shift());) for (let attempt = 0; attempt < 2; attempt++) {
+      try { await one(s); if (++done % 50 === 0) console.log(`${done}/${todo.length}`); break; }
+      catch (e) { if (e instanceof PaymentRequiredError || e instanceof PermissionDeniedError) { stop = e; break; } if (!(e instanceof SyntaxError) || attempt) { failed++; console.log(s.n, "failed", String((e as Error).message).slice(0, 160)); break; } }
+    }
+  }));
+  console.log(JSON.stringify({ step: "draft-missing", done, failed, remaining: queue.length, stopped: stop ? String((stop as Error).message).slice(0, 200) : null }));
+}
+
+function applyMissing(dir: string, write: boolean) {
+  const audit = existsSync(AUDIT) ? JSON.parse(readFileSync(AUDIT, "utf8")) : { note: "Append-only fills of empty Step 11 cells on Part 1 master-layout sheets. Entries are AI-drafted at development time and passed structural gates only; they are not clinician-verified. Existing wording is never changed.", totals: { cells: 0, rows: 0, doseWithheld: 0 }, sheets: {} as Record<string, unknown>, rejected: {} as Record<string, number> };
+  audit.addedDifferentials ??= { rows: 0, sheets: {} as Record<string, string[]>, rejected: {} as Record<string, number> };
+  const byN = new Map(sheets().map(s => [s.n, s]));
+  let rowsAdded = 0, changed = 0, rejected = 0; const reasons: Record<string, number> = {}, byTier: Record<string, number> = {};
+  for (const f of readdirSync(dir).filter(x => /^\d+-missing\.json$/.test(x)).sort((a, b) => parseInt(a) - parseInt(b))) {
+    const s = byN.get(parseInt(f)); if (!s) continue;
+    const group = patientGroup(s.p.presentation ?? "") as string;
+    const rows = listed(s.p), added: AddedDifferential[] = [], mgmt: Record<string, string>[] = [];
+    for (const e of (JSON.parse(readFileSync(resolve(dir, f), "utf8")).entries ?? []) as Missing[]) {
+      const g = gateMissing(e, rows, group);
+      if ("reject" in g) { rejected++; reasons[g.reject] = (reasons[g.reject] ?? 0) + 1; continue; }
+      rows.push({ tier: g.added.tier, condition: g.added.condition }); added.push(g.added); if (g.mgmt) mgmt.push(g.mgmt);
+      byTier[g.added.tier] = (byTier[g.added.tier] ?? 0) + 1;
+    }
+    if (!added.length) continue;
+    changed++; rowsAdded += added.length;
+    if (write) {
+      writeFileSync(s.path, appendToArray(appendToArray(s.text, "conditionMgmt", mgmt), "ddxAdded", added));
+      (audit.addedDifferentials.sheets[s.n] ??= []).push(...added.map(a => `${a.tier}: ${a.condition}`));
+    }
+  }
+  if (write) { audit.addedDifferentials.rows += rowsAdded; for (const [k, v] of Object.entries(reasons)) audit.addedDifferentials.rejected[k] = (audit.addedDifferentials.rejected[k] ?? 0) + v; writeFileSync(AUDIT, JSON.stringify(audit) + "\n"); }
+  console.log(JSON.stringify({ step: "apply-missing", mode: write ? "write" : "dry-run", changedSheets: changed, rowsAdded, byTier, rejected, reasons }));
 }
 
 /** Append items to a top-level array without reformatting the document; creates the array before the final brace when absent. */
@@ -211,6 +297,8 @@ function apply(dir: string, write: boolean) {
 if (import.meta.main) {
   const a = process.argv, arg = (k: string, d: string) => (a.includes(k) ? a[a.indexOf(k) + 1]! : d);
   if (a.includes("--draft")) await draft(arg("--out", "/tmp/s11"), Number(arg("--limit", "Infinity")), Number(arg("--concurrency", "8")), arg("--shard", "0/1"), a.includes("--reverse"));
+  else if (a.includes("--draft-missing")) await draftMissing(arg("--out", "/tmp/s11"), Number(arg("--limit", "Infinity")), Number(arg("--concurrency", "8")), arg("--shard", "0/1"));
+  else if (a.includes("--apply-missing")) applyMissing(arg("--apply-missing", "/tmp/s11"), a.includes("--write"));
   else if (a.includes("--apply")) apply(arg("--apply", "/tmp/s11"), a.includes("--write"));
   else { const all = sheets().map(s => needs(s.p)); const c: Record<string, number> = {}; for (const l of all) for (const r of l) for (const f of r.need) c[f] = (c[f] ?? 0) + 1; console.log(JSON.stringify({ sheets: all.length, rowsNeeding: all.reduce((x, l) => x + l.length, 0), cells: c })); }
 }

@@ -399,6 +399,46 @@ export type Database = {
         }
         Relationships: []
       }
+      sign_additions: {
+        Row: {
+          appearance: string
+          created_at: string
+          created_by: string
+          hidden: boolean
+          id: string
+          meaning: string
+          name: string
+          page_slug: string
+          section_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          appearance?: string
+          created_at?: string
+          created_by: string
+          hidden?: boolean
+          id?: string
+          meaning?: string
+          name: string
+          page_slug: string
+          section_id: string
+          updated_at?: string
+        }
+        Update: {
+          appearance?: string
+          created_at?: string
+          created_by?: string
+          hidden?: boolean
+          id?: string
+          meaning?: string
+          name?: string
+          page_slug?: string
+          section_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       site_status: {
         Row: {
           id: string
