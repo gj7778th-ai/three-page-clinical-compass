@@ -1,3 +1,4 @@
+import json
 import importlib.util
 from pathlib import Path
 import re
@@ -26,7 +27,13 @@ def test_all_short_cards_are_structured_and_keep_original_notes():
  old=subprocess.check_output(['git','show','HEAD:public/exam-modules/amc-physical-exam-cards.html'],text=True)
  without=re.sub(r'<!-- amc-procedure:[^>]+ -->.*?<!-- /amc-procedure -->','',t,flags=re.S)
  without=re.sub(r'<!-- amc-card-style -->.*?<!-- /amc-card-style -->','',without,flags=re.S)
- assert without==old
+ # Owner 29 Dec 2026: card notes are dot points, so the guarantee is the original words in the original order, not identical markup.
+ import html as _h
+ words=lambda x:re.findall(r'[a-z0-9]+',_h.unescape(re.sub(r'<[^>]+>',' ',x)).lower())
+ original=json.loads(Path('scripts/amc-short-card-original-words.json').read_text()) if Path('scripts/amc-short-card-original-words.json').exists() else words(old)
+ assert words(without)==original
+ assert '<p>' not in ''.join(re.findall(r'<section id=.*?</section>',t,flags=re.S))
+ assert len(dom_points:=re.findall(r'<ul class="amc-notes">',t))==31
  dom=BeautifulSoup(t,'html.parser')
  assert len(dom.select('.amc-procedure'))==31
  assert len(dom.select('.amc-procedure h4'))==128

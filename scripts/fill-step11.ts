@@ -7,6 +7,7 @@
 // Nothing existing is rewritten; every append is recorded in docs/audits/step11-fill-20261228.json. Structural gates are not clinical verification.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { createHash } from "node:crypto";
 import { redesignFor, MASTER_TEMPLATE_SHEETS } from "../src/lib/masterTemplate";
 import { buildRows } from "../src/components/Step11Matrix";
 import { splitDdx } from "../src/lib/ddxTiers";
@@ -220,7 +221,9 @@ function applyMissing(dir: string, write: boolean) {
     if (!added.length) continue;
     changed++; rowsAdded += added.length;
     if (write) {
-      writeFileSync(s.path, appendToArray(appendToArray(s.text, "conditionMgmt", mgmt), "ddxAdded", added));
+      const output = recordedAppends(s.text, [["conditionMgmt", mgmt], ["ddxAdded", added]]);
+      writeFileSync(s.path, output.text);
+      (audit.writes ??= []).push({ path: s.path, preSha256: sha(s.text), ops: output.ops });
       (audit.addedDifferentials.sheets[s.n] ??= []).push(...added.map(a => `${a.tier}: ${a.condition}`));
     }
   }
@@ -245,6 +248,23 @@ export function appendToArray(text: string, key: string, items: unknown[]): stri
   JSON.parse(out);
   return out;
 }
+
+export type WriteOp = { at: number; length: number; original: string };
+/** The single insertion that turns `before` into `after`; anything it displaced must be whitespace, so the earlier bytes can be restored exactly. */
+export function insertionOp(before: string, after: string): WriteOp {
+  let a = 0; while (a < before.length && before[a] === after[a]) a++;
+  let z = 0; while (z < before.length - a && before[before.length - 1 - z] === after[after.length - 1 - z]) z++;
+  const original = before.slice(a, before.length - z);
+  if (original.trim()) throw new Error("append displaced existing text");
+  return { at: a, length: after.length - a - z, original };
+}
+/** Appends in order, returning the new text and the reversible operations (undo newest first). */
+export function recordedAppends(text: string, appends: [string, unknown[]][]): { text: string; ops: WriteOp[] } {
+  const ops: WriteOp[] = []; let current = text;
+  for (const [key, items] of appends) { if (!items.length) continue; const next = appendToArray(current, key, items); ops.push(insertionOp(current, next)); current = next; }
+  return { text: current, ops };
+}
+const sha = (t: string) => createHash("sha256").update(t).digest("hex");
 
 /** Turn one gated entry into the two append records; only the cells the row lacks. */
 export function additionsFor(e: Entry, need: Need): { supplement?: DdxSupplement; mgmt?: Record<string, string> } {
@@ -284,9 +304,9 @@ function apply(dir: string, write: boolean) {
     if (!log.length) continue;
     changed++;
     if (write) {
-      const output = appendToArray(appendToArray(s.text, "conditionMgmt", mgmt), "ddxSupplement", supplements);
-      if (!output.startsWith(s.text.slice(0, s.text.lastIndexOf("}")).replace(/\s*$/, "").slice(0, 200))) throw new Error(`Unexpected rewrite ${s.path}`);
-      writeFileSync(s.path, output);
+      const output = recordedAppends(s.text, [["conditionMgmt", mgmt], ["ddxSupplement", supplements]]);
+      writeFileSync(s.path, output.text);
+      (audit.writes ??= []).push({ path: s.path, preSha256: sha(s.text), ops: output.ops });
       (audit.sheets[n] ??= []).push(...log);
     }
   }

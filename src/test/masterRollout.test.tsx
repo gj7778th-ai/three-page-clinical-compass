@@ -84,6 +84,8 @@ describe("P1 layout on every clinical presentation", () => {
     if (existsSync("docs/audits/management-reviewed-batch1-20261227.json")) for (const x of (JSON.parse(readFileSync("docs/audits/management-reviewed-batch1-20261227.json", "utf8")) as { changes: { path: string; insertionAt: number; insertionLength: number; originalSha256: string }[] }).changes) reviewedBatch.set(x.path, x);
     const outsideRepair = new Map<string, { originalSha256: string; ops: { at: number; length: number; original: string; path: string }[] }>();
     if (existsSync("docs/audits/outside-edits-repair-20261228.json")) for (const x of (JSON.parse(readFileSync("docs/audits/outside-edits-repair-20261228.json", "utf8")) as { sheets: { path: string; originalSha256: string; ops: { at: number; length: number; original: string; path: string }[] }[] }).sheets) outsideRepair.set(x.path, x);
+    const step11Writes = new Map<string, { preSha256: string; ops: { at: number; length: number; original: string }[] }[]>();
+    if (existsSync("docs/audits/step11-fill-20261229.json")) for (const x of ((JSON.parse(readFileSync("docs/audits/step11-fill-20261229.json", "utf8")) as { writes?: { path: string; preSha256: string; ops: { at: number; length: number; original: string }[] }[] }).writes ?? [])) (step11Writes.get(x.path) ?? step11Writes.set(x.path, []).get(x.path)!).push(x);
     for (const f of files) if (!["0026.json", "0062.json"].includes(f)) {
       const path = `${DIR}/${f}`;
       const text = readFileSync(path, "utf8");
@@ -91,6 +93,11 @@ describe("P1 layout on every clinical presentation", () => {
       // Remove only the recorded append. The complete original bytes must still match the pre-existing fixture.
       // Second-stage appends (cross-sheet copies and development-time drafts) are undone first, newest first, each checked against its recorded hash.
       let current = text;
+      // 29 Dec Step 11 fills and added differentials: whitespace-only displacement, undone newest first, each write checked against its recorded hash.
+      for (const write of (step11Writes.get(path) ?? []).slice().reverse()) {
+        for (const op of write.ops.slice().reverse()) { expect(op.original.trim(), path).toBe(""); current = current.slice(0, op.at) + op.original + current.slice(op.at + op.length); }
+        expect(createHash("sha256").update(current).digest("hex"), path).toBe(write.preSha256);
+      }
       if (existsSync("docs/audits/uk-shingles-batch-20261228.json")) {
         const batch = JSON.parse(readFileSync("docs/audits/uk-shingles-batch-20261228.json", "utf8")) as { changes: { path: string; insertionAt: number; insertionLength: number; originalSha256: string }[] };
         for (const added of batch.changes.filter(x => x.path === path).slice().reverse()) {

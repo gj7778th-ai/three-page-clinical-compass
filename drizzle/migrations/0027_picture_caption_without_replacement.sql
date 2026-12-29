@@ -1,0 +1,2 @@
+ALTER TABLE public.picture_overrides DROP CONSTRAINT picture_overrides_check;
+ALTER TABLE public.picture_overrides ADD CONSTRAINT picture_overrides_check CHECK (action <> 'replace' OR object_path IS NOT NULL OR caption IS NOT NULL);
