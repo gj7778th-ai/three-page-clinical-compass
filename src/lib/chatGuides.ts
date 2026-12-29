@@ -18,6 +18,8 @@ export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "exam-guide-nzrex", title: "Exam guide: NZREX Clinical – format, stations, marking, topics", group: "Exam Preparation" },
   { slug: "exam-guide-frnzcgp", title: "Exam guide: FRNZCGP – format, stations, marking, topics", group: "Exam Preparation" },
   { slug: "imaging-pathways", title: "Imaging Pathways in General Practice – which test first", group: "Combined Pathology and Imaging – Diagnostic Imaging & Interpretation" },
+  { slug: "pathology-results", title: "Pathology & Serology Results – Patient-Friendly Interpretation & GP Action", group: "Combined Pathology and Imaging – Test Results & Interpretation", owner: true },
+  { slug: "imaging-results", title: "Imaging Results – Patient-Friendly Interpretation & GP Action", group: "Combined Pathology and Imaging – Test Results & Interpretation", owner: true },
   { slug: "art-of-consultation", title: "The Art of Consultation in Medicine", group: "The Art of Consultation" },
   { slug: "functional-assessment-injured-worker", title: "Functional assessment of an injured worker – GP guide", group: "Occupational & WorkCover", owner: true },
   { slug: "centrelink-dsp-guide", title: "Centrelink Disability Support Pension – assessing disability applications", group: "Insurance & Medicolegal", owner: true },
