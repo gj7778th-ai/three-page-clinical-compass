@@ -48,3 +48,24 @@ bun scripts/import-conditions.mjs /path/to/external-conditions --write
 ```
 
 The first command validates without writing; the second writes `src/data/cond/<4-digit n>.json` only when the whole batch passes, never overwrites an existing sheet, preserves bytes, and refreshes the packaged manifest.
+
+
+## Part 2: emergency sheets and clinical pathways
+
+Part 2 contains the emergency presentation sheets in `public/emergency/` and decision pathways in `public/pathways/`. Run the structural audits and create the four offline export ZIPs from the repository root:
+
+```sh
+node scripts/audit-emergency-sheets.mjs
+node scripts/audit-pathways.mjs
+python3 scripts/export-part2.py
+```
+
+The export script writes four ZIP files under `dist/part2/`:
+- `emergencies-full.zip`
+- `emergencies-3-page-summaries.zip`
+- `clinical-pathways-full.zip`
+- `clinical-pathways-3-page-summaries.zip`
+
+Each archive is checked by the script and the build fails if it reaches 20 MB. The GitHub Actions workflow `.github/workflows/part2-audit-export.yml` runs the audits and publishes the ZIPs and audit reports as downloadable workflow artifacts.
+
+**Audit limitation:** these automated audits check file integrity, structure and basic content coverage. They do not verify clinical correctness, medication doses or local guideline compliance. Existing review labels remain unchanged; no clinician approval is implied.
