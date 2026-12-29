@@ -20,7 +20,7 @@ on:
       - '.github/workflows/part2-audit-export.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   audit-and-export:
@@ -28,6 +28,10 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+      - name: Apply existing guarded, source-linked emergency corrections
+        run: bun scripts/emergency-corrections.mjs
       - name: Run emergency structural audit
         run: node scripts/audit-emergency-sheets.mjs
       - name: Run pathway structural audit
@@ -43,6 +47,16 @@ jobs:
             drafts/pathway-audit.json
           if-no-files-found: error
           retention-days: 30
+      - name: Commit source-checked emergency corrections and refreshed audit reports
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/emergency drafts/emergency-review drafts/emergency-audit.json drafts/pathway-audit.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Apply guarded Part 2 emergency corrections and refresh audits"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
       - name: Upload Part 2 ZIP packages
         uses: actions/upload-artifact@v4
         with:
