@@ -1,0 +1,26 @@
+name: Build Part 2 offline exports
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'public/emergency/**'
+      - 'public/pathways/**'
+      - 'scripts/export-part2.mjs'
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build four Part 2 ZIP archives
+        run: node scripts/export-part2.mjs
+      - name: Upload ZIP archives
+        uses: actions/upload-artifact@v4
+        with:
+          name: gp-atlas-part2-offline-packs
+          path: dist/part2-export/*.zip
+          if-no-files-found: error
+          retention-days: 30
