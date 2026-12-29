@@ -1,7 +1,8 @@
 // Audit every indexed EMG sheet: required sections, thin text, category membership and duplicate IDs.
 // Read-only with respect to clinical sheets; writes a transparent structural audit report.
 import fs from 'node:fs';
-import { SECTIONS, SHORT_SECTIONS } from './generate-emergency-sheets.mjs';
+const SECTIONS = ['initialNotification','similarPresentations','urgency','first30Seconds','first5Minutes','teamDelegation','primarySurvey','discriminatingQuestions','focusedHistory','examination','investigations','differentials','management','medications','procedures','specialPopulations','reassessment','disposition','isbar','documentation','safetyNetting','criticalErrors','checklist','references'];
+const SHORT_SECTIONS = ['initialNotification','urgency','first30Seconds','first5Minutes','primarySurvey','discriminatingQuestions','investigations','differentials','management','medications','disposition','safetyNetting','criticalErrors','references'];
 
 const idx = JSON.parse(fs.readFileSync('public/emergency/index.json', 'utf8'));
 const cats = [...fs.readFileSync('src/lib/emergencies.ts', 'utf8').matchAll(/name: "([^"]+)"/g)].map((m) => m[1]);
