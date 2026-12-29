@@ -1,23 +1,30 @@
 name: Presentation template checks
+# Do not path-filter this check: data-only and large batch PRs must be tested too.
 on:
   pull_request:
-    paths:
-      - 'src/components/**'
-      - 'src/lib/**'
-      - 'src/styles.css'
-      - '.github/workflows/presentation-template-checks.yml'
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: oven-sh/setup-bun@v2
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Test and check sheet packaging (ephemeral runner, no paid calls)
+        run: |
+          node --test scripts/audit-sheet-delivery.test.mjs
+          node --input-type=module -e 'import { syncSheetAssets } from "./scripts/sheet-assets.mjs"; syncSheetAssets();'
+          node scripts/audit-sheet-delivery.mjs
       - run: bun install --frozen-lockfile
       - run: bun run test
       - run: bun run build
