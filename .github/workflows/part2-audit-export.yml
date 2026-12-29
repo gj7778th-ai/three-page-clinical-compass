@@ -28,13 +28,6 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-      - name: Set up Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
       - name: Run emergency structural audit
         run: node scripts/audit-emergency-sheets.mjs
       - name: Run pathway structural audit
