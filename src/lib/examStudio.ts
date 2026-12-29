@@ -82,19 +82,28 @@ export function mergeEmqBanks(original: Item[], generated: Item[]): Item[] {
   });
   return [...selected, ...generated.filter((item) => !originalIds.has(item['id']))];
 }
+/** Shared packaged-bank selection. Originals retain their saved-progress aliases; an eligible
+ * complete EMQ twin replaces a short original as a whole. Generated includes main then college. */
+export function selectExamPool(f: Format, original: Item[], generated: Item[]): Item[] {
+  const originalIds = new Set(original.map((item) => item['id']));
+  const byId = new Map(generated.map((item) => [item['id'], item]));
+  const originalsWithMarking = original.map((item) => {
+    const twin = byId.get(item['id']);
+    return twin ? { ...item, generatedSource: twin } : { ...item };
+  });
+  return f === 'emq'
+    ? mergeEmqBanks(originalsWithMarking, generated)
+    : [...originalsWithMarking, ...generated.filter((item) => !originalIds.has(item['id']))];
+}
 const cache = new Map<string, Item[]>();
 export async function loadFormat(f: Format, chunks: number): Promise<Item[]> {
   const hit = cache.get(f); if (hit) return hit;
   const parts = await Promise.all(Array.from({ length: chunks }, (_, i) =>
     fetch(`/exam-studio/${f}-${String(i + 1).padStart(3, "0")}.json`).then((r) => { if (!r.ok) throw new Error(f); return r.json() as Promise<{ items: Item[] }>; })));
   const original = await loadOriginalFormat(f);
-  const originalIds = new Set(original.map((item) => item['id']));
   const generated = [...parts.flatMap((p) => p.items), ...await loadCollege(f)];
-  const byId = new Map(generated.map((item) => [item['id'], item]));
-  // Original rows that duplicate a generated station keep their wording; the generated copy only supplies marking detail.
-  for (const item of original) { const twin = byId.get(item['id']); if (twin) item['generatedSource'] = twin; }
+  const selected = selectExamPool(f, original, generated);
   // Owner 9 Dec 2026: anonymous patients ("a 45-year-old man") get stable names for display; stored items are unchanged.
-  const selected = f === 'emq' ? mergeEmqBanks(original, generated) : [...original, ...generated.filter((item) => !originalIds.has(item['id']))];
   await applyItemEdits(f, selected);
   const all = dropDuplicateScenarios(selected).map((item) => namePatients(item, String(item['id'] ?? item.sid))); cache.set(f, all); return all;
 }
