@@ -33,9 +33,9 @@ for(const item of emergencyIndex){
  write(path.join(OUT,'emergencies-3-page',s.id+'.html'),doc(s.id+' — '+s.title+' — three-page summary',summaries));
 }
 function pathwaySections(html){
- const matches=[...html.matchAll(/<h([1-4])\\b[^>]*>([\\s\\S]*?)<\\/h\\1>/gi)];
+ const matches=[...html.matchAll(/<h([1-4])\b[^>]*>([\s\S]*?)<\/h\1>/gi)];
  if(!matches.length) return [{title:'Pathway content',text:html.replace(/<[^>]*>/g,' ')}];
- return matches.map((m,i)=>({title:m[2].replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').trim(),text:html.slice(m.index+m[0].length,matches[i+1]?.index??html.length).replace(/<script[\\s\\S]*?<\\/script>/gi,'').replace(/<style[\\s\\S]*?<\\/style>/gi,'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\\s+/g,' ').trim()}));
+ return matches.map((m,i)=>({title:m[2].replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').trim(),text:html.slice(m.index+m[0].length,matches[i+1]?.index??html.length).replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<style[\s\S]*?<\/style>/gi,'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim()}));
 }
 let pathwayCount=0;
 for(const slug of pathwayIndex){
