@@ -1,5 +1,11 @@
 # Open tasks (newest first)
 
+## 29 Dec 2026 — signs layout repair and new uploads
+- [ ] Rebuild the three signs chapters from whole illustrated sections, preserving all pictures, captions and tables; mend only unambiguous broken table cells.
+- [ ] Inspect and incorporate GP_Atlas_Illustrated_Signs_2.zip, GP_Atlas_Clinical_and_Physical_Signs_1.docx and GP_Atlas_Paediatric_Signs.docx without deleting existing content.
+- [ ] Preserve owner picture edits and tools; verify original and additional content counts and desktop/phone pages; no publishing.
+
+
 ## 28 Dec 2026 — foreword cleanup
 - [x] Replace broken opening with approved three-paragraph introduction; remove exact imported search/chat debris; preserve ten sections and relocate substantive opening prose.
 - [x] Regeneration/source-preservation check passes; Foreword page and home tab checked at 1280/474 px, ten contents links work, no overflow or page errors; no publishing.
