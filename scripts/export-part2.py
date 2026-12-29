@@ -59,17 +59,29 @@ def strip_html(raw):
     return re.sub(r"[ \t]+"," ",raw).strip()
 
 def pathway_summary(slug, raw):
-    # Retain the complete source text and divide it into three readable review pages.
-    text = strip_html(raw)
-    chunks = [text[i::3] for i in range(3)] if False else []
-    words = text.split()
-    step = max(1, (len(words)+2)//3)
-    chunks = [" ".join(words[i:i+step]) for i in range(0,len(words),step)]
-    chunks = (chunks+["",""])[:3]
-    pages=[]
-    for i,chunk in enumerate(chunks,1):
-        pages.append(f'<div class="page"><p class="meta">{esc(slug)} · QUICK SUMMARY · PAGE {i}/3</p><h2>Page {i}</h2><p>{esc(chunk)}</p></div>')
-    return page(slug,"".join(pages)+"<p class=\"warn\">Quick summary generated from the pathway text. Consult the complete pathway and current local guidance before decisions.</p>")
+    # Keep complete pathway wording, grouping whole heading sections across three pages.
+    matches = list(re.finditer(r"(?is)<h([1-4])\\b[^>]*>(.*?)</h\\1>", raw))
+    parts = []
+    if matches:
+        for i, match in enumerate(matches):
+            heading = strip_html(match.group(2))
+            end = matches[i+1].start() if i+1 < len(matches) else len(raw)
+            body = strip_html(raw[match.end():end])
+            parts.append((heading, body))
+    else:
+        parts = [("Pathway content", strip_html(raw))]
+    buckets = [[], [], []]
+    weights = [0, 0, 0]
+    for heading, body in parts:
+        target = min(range(3), key=lambda i: weights[i])
+        buckets[target].append((heading, body))
+        weights[target] += len(heading) + len(body)
+    pages = []
+    for i, bucket in enumerate(buckets, 1):
+        body = "".join("<h3>"+esc(heading)+"</h3><p>"+esc(text)+"</p>" for heading, text in bucket)
+        pages.append(f'<div class="page"><p class="meta">{esc(slug)} · QUICK SUMMARY · PAGE {i}/3</p>{body}</div>')
+    pages[-1] += '<p class="warn">Quick summary generated from the pathway text. Consult the complete pathway and current local guidance before decisions.</p>'
+    return page(slug, "".join(pages))
 
 def make_zip(name, files):
     target=OUT/name
