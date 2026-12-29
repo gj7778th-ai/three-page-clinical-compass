@@ -60,7 +60,7 @@ def strip_html(raw):
 
 def pathway_summary(slug, raw):
     # Keep complete pathway wording, grouping whole heading sections across three pages.
-    matches = list(re.finditer(r"(?is)<h([1-4])\\b[^>]*>(.*?)</h\\1>", raw))
+    matches = list(re.finditer(r"(?is)<h([1-4])\b[^>]*>(.*?)</h\1>", raw))
     parts = []
     if matches:
         for i, match in enumerate(matches):
