@@ -20,10 +20,10 @@ for (const e of idx) {
   if (!cats.includes(e.category)) issues.push({ id: e.id, problem: `category not in chapter: ${e.category}` });
   const f = `public/emergency/${e.id}.json`;
   if (!fs.existsSync(f)) { issues.push({ id: e.id, problem: 'file missing' }); continue; }
-  present++;
   let s;
   try { s = JSON.parse(fs.readFileSync(f, 'utf8')); }
   catch { issues.push({ id: e.id, problem: 'invalid JSON' }); continue; }
+  present++;
   for (const k of isShort(e.id) ? SHORT_SECTIONS : SECTIONS) {
     const l = s[k] == null ? 0 : JSON.stringify(s[k]).length;
     if (l < (MIN[k] ?? 40)) issues.push({ id: e.id, problem: `thin ${k} (${l} chars)` });
