@@ -35,7 +35,7 @@
 
 ## Still open afterwards (not part of this step)
 
-- Step 11 empty columns: the earlier background drafts were never applied and the temporary draft folder needs checking; this writing needs credits.
+- Step 11 empty columns: the earlier background drafts were never applied and the temporary draft folder is now empty, so that writing must be run again; it needs credits.
 - Medication Reference enrichment.
 - Individual names for grouped radiology pictures.
 
