@@ -1,9 +1,13 @@
 # Open tasks (newest first)
 
-## 29 Dec 2026 — signs layout repair and new uploads
-- [ ] Rebuild the three signs chapters from whole illustrated sections, preserving all pictures, captions and tables; mend only unambiguous broken table cells.
-- [ ] Inspect and incorporate GP_Atlas_Illustrated_Signs_2.zip, GP_Atlas_Clinical_and_Physical_Signs_1.docx and GP_Atlas_Paediatric_Signs.docx without deleting existing content.
-- [ ] Preserve owner picture edits and tools; verify original and additional content counts and desktop/phone pages; no publishing.
+## 29 Dec 2026 — signs layout repair, new uploads, statistics explanations (plan approved 06:27 UTC)
+- [x] Three signs chapters rebuilt from whole illustrated sections (scripts/rebuild-signs-chapters.py --write): 230 original sections, 1,079 pictures, 598 captions kept; 83 table cells/rows mended, 10 fragments held in marked rows; audit docs/audits/signs-rebuild-20261229.json. Replaces the picture-only versions pushed from outside on 29 Dec (a15a48ed, 14264c93, 6cdeb64c).
+- [x] Three owner uploads (Clinical and Physical Signs, Illustrated Signs 2, Paediatric Signs) included in full with pictures.
+- [x] Medical Statistics: "What it is" explanations for 24 measures, 13 hypothesis-testing terms, 26 tests (scripts/add-stats-definitions.py), above the indications.
+- [x] 30 sheets P27–P52, P63, P64, P67, P68: byte-identical to the originals (3f7f8d94) after the outside revert 1fadd3fb; no original cell lost; the 1,906 added cells kept on 28 Dec are no longer present — not put back, awaiting the owner.
+- [x] Desktop/phone checks on the three chapters, Master Catalogue and Medical Statistics; radiology phone overflow fixed. Nothing published.
+- [ ] Part 4 and Part 5 checks still failing (4 tests) — left by owner instruction.
+- [ ] Step 11 drafts in /tmp/s11 were lost with the temporary folder; the drafting run must be restarted (needs credits).
 
 
 ## 28 Dec 2026 — foreword cleanup

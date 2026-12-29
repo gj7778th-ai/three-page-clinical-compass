@@ -23,16 +23,20 @@ describe("sign picture captions come from the owner's text", () => {
     expect(v2).toContain('alt="9. Syphilis serology — picture 1 of 9" data-uncaptioned="1"');
   });
 
-  it("attaches owner pictures to classified entries only with a matching name and context", () => {
-    const report = JSON.parse(fs.readFileSync("docs/audits/sign-picture-attachment-20261228.json", "utf8")) as { pages: Record<string, { picturesAttached: number; attached: string[]; sameNameButContextNotConfirmed: string[] }> };
-    for (const slug of ["clinical-signs-physical", "clinical-signs-radiology", "clinical-signs-pathology"]) {
-      const page = report.pages[slug];
-      expect(page, slug).toBeDefined();
-      expect((read(slug).match(/data-sign-picture>/g) ?? []).length, slug).toBe(page?.picturesAttached);
+  it("keeps every original illustrated section, picture and caption in the rebuilt signs chapters", () => {
+    const audit = JSON.parse(fs.readFileSync("docs/audits/signs-rebuild-20261229.json", "utf8")) as { preservation: { originalSections: number; originalPictures: number; originalCaptions: number; pictureAndCaptionIdentityParity: boolean }; } & Record<string, { pictures: number; rows: number } | undefined>;
+    expect(audit.preservation).toEqual({ originalSections: 230, originalPictures: 1079, originalCaptions: 598, pictureAndCaptionIdentityParity: true });
+    const src = (h: string) => new Set([...h.matchAll(/<img[^>]*src="([^"]+)"/g)].map((m) => m[1] ?? ""));
+    const rebuilt = new Set(["physical", "radiology", "pathology"].flatMap((k) => [...src(read(`clinical-signs-${k}`))]));
+    for (const slug of ["clinical-signs-illustrated-atlas-pictures", "clinical-signs-volumes-pictures-1", "clinical-signs-volumes-pictures-2"]) {
+      for (const picture of src(read(slug))) expect(rebuilt.has(picture), `${slug} ${picture}`).toBe(true);
     }
-    // The catalogue's target sign is intussusception; an uncaptioned same-name picture must not be attached.
-    expect(report.pages["clinical-signs-radiology"]?.sameNameButContextNotConfirmed).toContain("Target sign");
-    expect(report.pages["clinical-signs-radiology"]?.attached).not.toContain("Target sign");
+    for (const k of ["physical", "radiology", "pathology"]) {
+      const html = read(`clinical-signs-${k}`);
+      expect((html.match(/<img/g) ?? []).length, k).toBe(audit[k]?.pictures);
+      expect(html, k).not.toContain("Illustrated signs source · View full size");
+      expect(html, k).not.toContain("data-withheld-sign");
+    }
   });
 });
 
@@ -48,5 +52,11 @@ describe("Medical Statistics indications", () => {
   it("states the rare-outcome limit for odds ratios and the small-cell rule for chi-square", () => {
     expect(section).toMatch(/outcome is rare \(under about 10%\)/);
     expect(section).toMatch(/expected cell count is below 5/);
+  });
+  it("explains what each ratio, hypothesis-testing term and test is, once, above the indications", () => {
+    expect(html.match(/data-stats-definitions/g)).toHaveLength(1);
+    expect(html.indexOf('id="stats-definitions"')).toBeLessThan(html.indexOf('id="stats-indications"'));
+    const defs = html.slice(html.indexOf('id="stats-definitions"'), html.indexOf('id="stats-indications"'));
+    for (const t of ["What each ratio and effect measure is", "What hypothesis testing is", "What each statistical test is", "1 ÷ absolute risk reduction", "Sensitivity ÷ (1 − specificity)", "It is not the probability that the null hypothesis is true", "Type II error", "Power = 1 − beta", "Fisher exact test", "Kaplan–Meier curve", "Cox proportional hazards regression"]) expect(defs, t).toContain(t);
   });
 });

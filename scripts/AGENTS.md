@@ -95,3 +95,5 @@
 - list-withheld-sign-pictures.py (after attach-sign-pictures.py) lists unmatched and uncaptioned sign pictures at the end of the three classified signs pages — why: owner captions, hides or deletes them; no guessed matches.
 
 - Sheet JSON in src/data changes only through project scripts that record byte-level insertions/fills in docs/audits (outside edits repaired by scripts/repair-outside-edits-20261228.ts; masterRollout test enforces) — why: direct pushes overwrote 432 filled cells on 28 Dec 2026.
+- Signs chapters: rebuild-signs-chapters.py (dry-run default, --write) builds clinical-signs-{physical,radiology,pathology} from whole sections of the illustrated pages plus drafts/chapter-sources/signs-dec29 (import-signs-docx.py), refusing to save unless every original section, picture and caption is present; supersedes reorganise-signs.py, attach-sign-pictures.py and list-withheld-sign-pictures.py — why: text-first builds separated signs from their pictures.
+- Medical Statistics: run add-stats-definitions.py after add-stats-indications.py — why: idempotent "what it is" tables sit above the indications.
