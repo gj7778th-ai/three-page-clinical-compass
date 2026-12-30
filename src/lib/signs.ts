@@ -40,25 +40,25 @@ export const SIGN_IMAGES: SignImage[] = [
     sign: "Osler nodes",
     keywords: ["osler"],
     src: oslerNode,
-    caption: "Osler nodes — tender, raised nodules on the finger pads. Immune-complex deposition in infective endocarditis.",
+    caption: "Osler nodes — tender, raised nodules on the finger pads. Associated with infective endocarditis; not diagnostic in isolation.",
   },
   {
     sign: "Janeway lesions",
     keywords: ["janeway"],
     src: janewayLesions,
-    caption: "Janeway lesions — painless flat red-purple macules on the palms and soles. Septic emboli in endocarditis.",
+    caption: "Janeway lesions — painless flat red-purple macules on the palms and soles. Associated with infective endocarditis; not diagnostic in isolation.",
   },
   {
     sign: "Finger clubbing",
     keywords: ["clubbing", "schamroth", "lovibond"],
     src: fingerClubbing,
-    caption: "Finger clubbing — loss of the nail-bed angle with bulbous fingertips. Lung cancer, suppuration, cyanotic heart disease, IBD, liver disease.",
+    caption: "Finger clubbing — increased nail-fold angle (often >180°), loss of the Schamroth window with bulbous fingertips. Lung cancer, suppuration, cyanotic heart disease, IBD, liver disease.",
   },
   {
     sign: "Conjunctival pallor",
     keywords: ["conjunctival pallor", "conjunctival pail", "pallor of the conj"],
     src: conjunctivalPallor,
-    caption: "Conjunctival pallor — pale lower palpebral conjunctiva. Suggests anaemia; confirm with FBC and ferritin.",
+    caption: "Conjunctival pallor — pale lower palpebral conjunctiva. Suggests anaemia; confirm anaemia with FBC; investigate the cause, including iron studies when indicated.",
   },
   {
     sign: "Scleral icterus",
@@ -80,7 +80,7 @@ export const SIGN_IMAGES: SignImage[] = [
   },
   {
     sign: "Xanthelasma",
-    keywords: ["xanthelasma", "xanthom", "tendon xanthoma"],
+    keywords: ["xanthelasma"],
     src: xanthelasma,
     caption: "Xanthelasma — yellow lipid plaques on the eyelids. Check lipids; tendon xanthomas suggest familial hypercholesterolaemia.",
   },
@@ -106,7 +106,7 @@ export const SIGN_IMAGES: SignImage[] = [
     sign: "Gottron papules",
     keywords: ["gottron"],
     src: gottronPapules,
-    caption: "Gottron papules — violaceous scaly papules over the knuckles. Pathognomonic of dermatomyositis.",
+    caption: "Gottron papules — violaceous scaly papules over the knuckles. Highly characteristic of dermatomyositis; assess for muscle weakness and systemic involvement.",
   },
   {
     sign: "Heliotrope rash",
@@ -140,9 +140,9 @@ export const SIGN_IMAGES: SignImage[] = [
   },
   {
     sign: "Target lesions",
-    keywords: ["target lesion", "erythema multiforme", "bull's-eye", "bulls-eye"],
+    keywords: ["target lesion", "erythema multiforme"],
     src: targetLesions,
-    caption: "Target lesions — dusky centre, pale ring, outer red ring. Erythema multiforme (usually HSV or drugs).",
+    caption: "Target lesions — dusky centre, pale ring, outer red ring. Erythema multiforme, commonly triggered by HSV; distinguish from atypical targets with mucosal erosions or skin pain requiring urgent assessment.",
   },
   {
     sign: "Honey-coloured crusting",
@@ -180,10 +180,11 @@ export function findSignImagesFor(texts: string[]): SignImage[] {
   const seen = new Set<string>();
   const out: SignImage[] = [];
   for (const t of texts) {
-    const hit = findSignImages(t);
-    if (hit && !seen.has(hit.src)) {
-      seen.add(hit.src);
-      out.push(hit);
+    for (const hit of SIGN_IMAGES) {
+      if (!seen.has(hit.src) && hit.keywords.some((k) => signKeyword(k).test(t || ""))) {
+        seen.add(hit.src);
+        out.push(hit);
+      }
     }
   }
   return out;
