@@ -8,40 +8,43 @@ OUT = ROOT / "dist" / "part2"
 OUT.mkdir(parents=True, exist_ok=True)
 
 CSS = """
-:root{--ink:#20313d;--muted:#60717d;--navy:#183b56;--teal:#267b78;--line:#dce5e9;--wash:#f3f7f8;--alert:#fff5e8;--alert-line:#c78335}
+:root{--ink:#26343d;--muted:#65737b;--navy:#203f57;--teal:#356f70;--rule:#d9e0e3;--soft:#f5f7f7;--alert:#fbf5ed;--alert-rule:#b47a42}
 *{box-sizing:border-box}
-html{background:#edf1f3}
-body{font-family:Inter,"Segoe UI",Aptos,Arial,sans-serif;font-size:11pt;line-height:1.58;color:var(--ink);max-width:920px;margin:30px auto;padding:42px 54px;background:#fff;box-shadow:0 8px 32px rgba(25,45,58,.08)}
-.masthead{display:flex;justify-content:space-between;gap:20px;align-items:center;border-bottom:1px solid var(--line);padding:0 0 13px;margin-bottom:28px;color:var(--muted);font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase}
-.brand{font-weight:750;color:var(--navy);letter-spacing:.12em}
-h1{font-size:25pt;line-height:1.16;letter-spacing:-.025em;color:var(--navy);font-weight:720;margin:0 0 13px}
-h2{font-size:15pt;line-height:1.25;color:var(--teal);font-weight:700;margin:28px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--line)}
-h3{font-size:11.5pt;line-height:1.3;color:var(--navy);font-weight:700;margin:17px 0 6px}
-p{margin:0 0 10px}
-.meta{font-size:8.5pt;line-height:1.45;color:var(--muted);margin:0 0 18px}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 22px}
-.chip{font-size:8pt;color:#365766;background:var(--wash);border:1px solid var(--line);border-radius:4px;padding:4px 8px}
-section{margin:0 0 19px;break-inside:avoid}
-ul,ol{padding-left:22px;margin:7px 0 12px}
-li{padding-left:3px;margin:0 0 6px}
-.card{background:#f8fafb;border:1px solid var(--line);border-radius:6px;padding:12px 15px;margin:8px 0 12px;break-inside:avoid}
+html{background:#eef1f2}
+body{font-family:"Source Sans 3","Segoe UI",Arial,sans-serif;font-size:10.5pt;line-height:1.48;color:var(--ink);max-width:850px;margin:24px auto;padding:38px 48px;background:#fff}
+.masthead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--rule);padding:0 0 9px;margin-bottom:23px;color:var(--muted);font-size:8pt;letter-spacing:.04em}
+.brand{font-weight:700;color:var(--navy);letter-spacing:.09em}
+h1{font-size:23pt;line-height:1.13;letter-spacing:-.02em;color:var(--navy);font-weight:700;margin:0 0 10px}
+h2{font-size:13pt;line-height:1.22;color:var(--teal);font-weight:650;margin:22px 0 8px;padding:0 0 5px;border-bottom:1px solid var(--rule)}
+h3{font-size:10.5pt;line-height:1.25;color:var(--navy);font-weight:700;margin:13px 0 4px}
+p{margin:0 0 7px}
+.meta{font-size:8.5pt;line-height:1.4;color:var(--muted);margin:0 0 13px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 17px}
+.chip{font-size:7.7pt;color:#465b65;background:var(--soft);border:1px solid var(--rule);border-radius:2px;padding:3px 7px}
+section{margin:0 0 14px;break-inside:avoid}
+ul,ol{padding-left:19px;margin:5px 0 9px}
+li{padding-left:2px;margin:0 0 4px}
+.card{background:var(--soft);border-left:2px solid #b9c9ca;padding:8px 11px;margin:6px 0 8px;break-inside:avoid}
+.card p{margin:0 0 4px}
+.card p:last-child{margin-bottom:0}
 .card strong,.card b{color:var(--navy)}
-dl{display:grid;grid-template-columns:minmax(125px, .32fr) 1fr;gap:7px 14px;margin:8px 0 13px}
-dt{font-weight:700;color:var(--navy)}dd{margin:0}
-.callout{background:var(--alert);border-left:3px solid var(--alert-line);padding:12px 15px;margin:22px 0;color:#51402c}
-.safety{font-size:9pt;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:26px}
+dl{display:grid;grid-template-columns:minmax(112px,.30fr) 1fr;gap:5px 12px;margin:6px 0 10px}
+dt{font-weight:700;color:var(--navy)}
+dd{margin:0}
+.callout{background:var(--alert);border-left:3px solid var(--alert-rule);padding:9px 12px;margin:17px 0;color:#514638}
+.safety{font-size:8.2pt;color:var(--muted);border-top:1px solid var(--rule);padding-top:9px;margin-top:20px}
 .page{break-after:page;page-break-after:always;min-height:245mm}
 .page:last-child{break-after:auto;page-break-after:auto}
-.page-kicker{font-size:8pt;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 8px}
-.summary-section{margin:0 0 14px;break-inside:avoid}
-.summary-section h3{margin:0 0 5px}
-.summary-section ul{margin-top:5px}
-table{width:100%;border-collapse:collapse;margin:9px 0 14px;font-size:9.5pt}
-th{text-align:left;background:var(--wash);color:var(--navy);font-weight:700}
-th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
-@page{size:A4;margin:17mm}
-@media print{html{background:#fff}body{max-width:none;margin:0;padding:0;box-shadow:none;font-size:10.5pt}.page{min-height:260mm}a{color:inherit;text-decoration:none}}
-@media(max-width:700px){body{margin:0;padding:24px 20px}h1{font-size:21pt}dl{grid-template-columns:1fr;gap:2px}dd{margin:0 0 8px}}
+.page-kicker{font-size:7.7pt;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 6px}
+.summary-section{margin:0 0 10px;break-inside:avoid}
+.summary-section h3{margin:0 0 3px}
+.summary-section ul{margin-top:3px}
+table{width:100%;border-collapse:collapse;margin:7px 0 11px;font-size:9.2pt}
+th{text-align:left;background:var(--soft);color:var(--navy);font-weight:700}
+th,td{border:1px solid var(--rule);padding:6px 8px;vertical-align:top}
+@page{size:A4;margin:16mm}
+@media print{html{background:#fff}body{max-width:none;margin:0;padding:0;font-size:10pt}.page{min-height:265mm}a{color:inherit;text-decoration:none}}
+@media(max-width:700px){body{margin:0;padding:22px 18px}h1{font-size:20pt}dl{grid-template-columns:1fr;gap:1px}dd{margin:0 0 6px}}
 """
 
 def esc(x):
@@ -56,6 +59,10 @@ def page(title, body, subtitle="GP Atlas · PART 2"):
 <footer class="safety">Educational clinical reference · Check current local guidance, scope of practice and emergency protocols. This material does not replace clinical judgement.</footer>
 </body></html>"""
 
+def label(key):
+    """Turn camelCase and snake_case schema keys into readable headings."""
+    return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", str(key)).replace("_", " ").strip().capitalize()
+
 def render_value(v):
     if isinstance(v, list):
         if not v: return ""
@@ -64,12 +71,12 @@ def render_value(v):
             for item in v:
                 fields=[]
                 for k,val in item.items():
-                    fields.append(f"<p><strong>{esc(k.replace('_',' ').capitalize())}:</strong> {esc(val)}</p>")
+                    fields.append(f"<p><strong>{esc(label(k))}:</strong> {esc(val)}</p>")
                 chunks.append('<div class="card">'+"".join(fields)+"</div>")
             return "".join(chunks)
         return "<ul>" + "".join("<li>"+esc(x)+"</li>" for x in v) + "</ul>"
     if isinstance(v, dict):
-        return "<dl>" + "".join("<dt>"+esc(k.replace('_',' ').capitalize())+"</dt><dd>"+esc(val)+"</dd>" for k,val in v.items()) + "</dl>"
+        return "<dl>" + "".join("<dt>"+esc(label(k))+"</dt><dd>"+esc(val)+"</dd>" for k,val in v.items()) + "</dl>"
     return "<p>"+esc(v)+"</p>"
 
 def metadata(s):
@@ -81,7 +88,7 @@ def emergency_html(s):
     sections=[(k,v) for k,v in s.items() if k not in excluded and v not in (None,"",[],{})]
     body=f'<p class="page-kicker">Emergency presentation · {esc(s.get("id"))}</p><h1>{esc(s.get("title",s.get("id","Emergency")))}</h1>{metadata(s)}'
     for k,v in sections:
-        body+=f'<section><h2>{esc(k.replace("_"," ").title())}</h2>{render_value(v)}</section>'
+        body+=f'<section><h2>{esc(label(k))}</h2>{render_value(v)}</section>'
     body+='<div class="callout"><strong>Safety reminder</strong><br>Follow current local emergency protocols, scope of practice and receiving-service advice.</div>'
     return page(s.get("title",s.get("id","Emergency")),body)
 
@@ -96,7 +103,7 @@ def emergency_summary(s):
         body=f'<div class="page"><p class="page-kicker">{esc(s.get("id"))} · QUICK REFERENCE</p><h1>{esc(s.get("title",s.get("id","Emergency")))}</h1>{metadata(s)}<h2>{heading}</h2>'
         for k in keys:
             if k in s and s[k] not in (None,"",[],{}):
-                body+=f'<section class="summary-section"><h3>{esc(k.replace("_"," ").title())}</h3>{render_value(s[k])}</section>'
+                body+=f'<section class="summary-section"><h3>{esc(label(k))}</h3>{render_value(s[k])}</section>'
         body+='</div>'
         pages.append(body)
     pages[-1]=pages[-1].rsplit('</div>',1)[0]+'<div class="callout"><strong>Use with the full sheet.</strong> Verify doses, contraindications and formulations against current authoritative local guidance.</div></div>'
