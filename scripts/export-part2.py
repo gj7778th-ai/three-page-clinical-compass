@@ -117,29 +117,32 @@ def strip_html(raw):
     return re.sub(r"[ \t]+"," ",raw).strip()
 
 def pathway_summary(slug,raw):
-    matches=list(re.finditer(r"(?is)<h([1-4])\b[^>]*>(.*?)</h\1>",raw))
+    matches=list(re.finditer(r'(?is)<h([1-4])\\b[^>]*>(.*?)</h\\1>',raw))
     parts=[]
     if matches:
         for i,m in enumerate(matches):
             end=matches[i+1].start() if i+1<len(matches) else len(raw)
-            parts.append((strip_html(m.group(2)),strip_html(raw[m.end():end])))
-    else: parts=[("Pathway content",strip_html(raw))]
-    # Preserve original reading order and split into three contiguous, similarly sized groups.
-    total=sum(len(h)+len(b) for h,b in parts); target=max(1,total/3)
+            heading=strip_html(m.group(2))
+            fragment=raw[m.end():end].strip()
+            parts.append((heading,fragment,len(heading)+len(strip_html(fragment))))
+    else:
+        parts=[('Pathway content',raw.strip(),len(strip_html(raw)))]
+    # Keep original lists, emphasis, links and tables; divide only at heading boundaries.
+    total=sum(p[2] for p in parts); target=max(1,total/3)
     buckets=[[],[],[]]; current=0; used=0
     for idx,part in enumerate(parts):
-        remaining_parts=len(parts)-idx
-        if current<2 and used>=target and remaining_parts>2-current:
+        remaining=len(parts)-idx
+        if current<2 and used>=target and remaining>2-current:
             current+=1; used=0
-        buckets[current].append(part); used+=len(part[0])+len(part[1])
+        buckets[current].append(part); used+=part[2]
     pages=[]
     for i,bucket in enumerate(buckets,1):
         body=f'<div class="page"><p class="page-kicker">CLINICAL DECISION PATHWAY · PAGE {i}/3</p><h1>{esc(slug.replace("-"," ").title())}</h1>'
-        for heading,txt in bucket:
-            body+=f'<section class="summary-section"><h2>{esc(heading)}</h2><p>{esc(txt)}</p></section>'
-        if i==3: body+='<div class="callout">Quick summary generated from the pathway text. Consult the complete pathway and current local guidance before clinical decisions.</div>'
+        for heading,fragment,_ in bucket:
+            body+=f'<section class="summary-section"><h2>{esc(heading)}</h2>{fragment}</section>'
+        if i==3: body+='<div class="callout">Quick reference derived from the complete pathway. Consult the full pathway and current local guidance before clinical decisions.</div>'
         pages.append(body+'</div>')
-    return page(slug,"".join(pages),"GP Atlas · PART 2 · THREE-PAGE QUICK REFERENCE")
+    return page(slug,''.join(pages),'GP Atlas · PART 2 · THREE-PAGE QUICK REFERENCE')
 
 def make_zip(name,files):
     target=OUT/name
@@ -166,8 +169,11 @@ path_full=[]; path_summary=[]
 for slug in path_index.get("written",[]):
     f=ROOT/"public/pathways"/(slug+".html")
     if not f.exists(): continue
-    path_full.append((slug+".html",f))
-    q=OUT/(slug+"-3-page.html"); q.write_text(pathway_summary(slug,f.read_text(encoding="utf-8")),encoding="utf-8")
+    raw=f.read_text(encoding="utf-8")
+    full_body=f'<p class="page-kicker">CLINICAL DECISION PATHWAY</p><h1>{esc(slug.replace("-"," ").title())}</h1>{raw}'
+    h=OUT/(slug+"-full.html"); h.write_text(page(slug,full_body,"GP Atlas · PART 2 · FULL CLINICAL PATHWAY"),encoding="utf-8")
+    path_full.append((slug+".html",h))
+    q=OUT/(slug+"-3-page.html"); q.write_text(pathway_summary(slug,raw),encoding="utf-8")
     path_summary.append((slug+"-3-page.html",q))
 
 make_zip("emergencies-full.zip",emg_full)
