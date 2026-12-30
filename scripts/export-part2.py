@@ -117,7 +117,7 @@ def strip_html(raw):
     return re.sub(r"[ \t]+"," ",raw).strip()
 
 def pathway_summary(slug,raw):
-    matches=list(re.finditer(r'(?is)<h([1-4])\\b[^>]*>(.*?)</h\\1>',raw))
+    matches=list(re.finditer(r'(?is)<h([1-4])\b[^>]*>(.*?)</h\1>',raw))
     parts=[]
     if matches:
         for i,m in enumerate(matches):
