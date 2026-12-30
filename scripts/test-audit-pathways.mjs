@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {HEADINGS,inspectPathway} from './audit-pathways.mjs';
+const good=HEADINGS.map(h=>'<h2>'+h+'</h2>'+ (h==='Decision chart'?'<ol class="flow"><li>If X, then Y.</li></ol>':'<p>'+('Clinical reference text. '.repeat(20))+'</p>')).join('')+'<p><a href="https://example.org">Reference</a></p>';
+assert.deepEqual(inspectPathway(good).issues,[]);
+assert.equal(inspectPathway(good).directSourceURL,true);
+assert.ok(inspectPathway(good.replace('<h2>Medicines</h2>','')).issues.some(x=>x.includes('headings')));
+assert.ok(inspectPathway(good.replace('class="flow"','')).issues.includes('missing numbered decision flow'));
+assert.ok(inspectPathway(good+'<script>alert(1)</script>').issues.includes('potentially unsafe markup'));
+assert.ok(inspectPathway(good.replace(/(<h2>Medicines<\/h2>)<p>[^<]*<\/p>/,'$1')).issues.includes('empty section: Medicines'));
+assert.equal(inspectPathway(good.replace('https://example.org','')).directSourceURL,false);
+console.log('6 pathway audit fixture assertions passed');

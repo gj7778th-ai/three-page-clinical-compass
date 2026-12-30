@@ -1,8 +1,11 @@
 # Emergencies in Primary Care — clinical review batch, 15 December 2026
 
-**Status: AI comparison against published sources. Not clinician approved.** Every sheet keeps the internal review record "AI-drafted, unreviewed". The structural audit (drafts/emergency-audit.json) only checks that sections exist.
+**Status: AI comparison against published sources. Not clinician approved.** Every sheet keeps the internal review record "AI-drafted, unreviewed". The structural audit only checks structure and text presence; it is not a clinical safety assessment.
 
-- Sheets in Part 2: 213
+- Current emergency index: 255 sheets.
+- Sheets included in this historical review batch: 213 (the 15 December 2026 report predates the current 255-sheet index).
+- Additional sheets not covered by this historical review batch: 42.
+- Sheets in Part 2 at the time of this historical review: 213
 - Compared field-by-field with a source and corrected: 45
 - Minor wording fix only (explicit call 000), no source comparison: 29
 - Pattern scan only: 168
