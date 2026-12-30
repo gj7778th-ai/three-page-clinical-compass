@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build four offline Part 2 ZIPs: full sheets and three-page quick summaries."""
+"""Build polished, print-friendly Part 2 HTML and ZIP exports."""
 import html, json, re, zipfile
 from pathlib import Path
 
@@ -7,90 +7,139 @@ ROOT = Path(".")
 OUT = ROOT / "dist" / "part2"
 OUT.mkdir(parents=True, exist_ok=True)
 
+CSS = """
+:root{--ink:#20313d;--muted:#60717d;--navy:#183b56;--teal:#267b78;--line:#dce5e9;--wash:#f3f7f8;--alert:#fff5e8;--alert-line:#c78335}
+*{box-sizing:border-box}
+html{background:#edf1f3}
+body{font-family:Inter,"Segoe UI",Aptos,Arial,sans-serif;font-size:11pt;line-height:1.58;color:var(--ink);max-width:920px;margin:30px auto;padding:42px 54px;background:#fff;box-shadow:0 8px 32px rgba(25,45,58,.08)}
+.masthead{display:flex;justify-content:space-between;gap:20px;align-items:center;border-bottom:1px solid var(--line);padding:0 0 13px;margin-bottom:28px;color:var(--muted);font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase}
+.brand{font-weight:750;color:var(--navy);letter-spacing:.12em}
+h1{font-size:25pt;line-height:1.16;letter-spacing:-.025em;color:var(--navy);font-weight:720;margin:0 0 13px}
+h2{font-size:15pt;line-height:1.25;color:var(--teal);font-weight:700;margin:28px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+h3{font-size:11.5pt;line-height:1.3;color:var(--navy);font-weight:700;margin:17px 0 6px}
+p{margin:0 0 10px}
+.meta{font-size:8.5pt;line-height:1.45;color:var(--muted);margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 22px}
+.chip{font-size:8pt;color:#365766;background:var(--wash);border:1px solid var(--line);border-radius:4px;padding:4px 8px}
+section{margin:0 0 19px;break-inside:avoid}
+ul,ol{padding-left:22px;margin:7px 0 12px}
+li{padding-left:3px;margin:0 0 6px}
+.card{background:#f8fafb;border:1px solid var(--line);border-radius:6px;padding:12px 15px;margin:8px 0 12px;break-inside:avoid}
+.card strong,.card b{color:var(--navy)}
+dl{display:grid;grid-template-columns:minmax(125px, .32fr) 1fr;gap:7px 14px;margin:8px 0 13px}
+dt{font-weight:700;color:var(--navy)}dd{margin:0}
+.callout{background:var(--alert);border-left:3px solid var(--alert-line);padding:12px 15px;margin:22px 0;color:#51402c}
+.safety{font-size:9pt;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:26px}
+.page{break-after:page;page-break-after:always;min-height:245mm}
+.page:last-child{break-after:auto;page-break-after:auto}
+.page-kicker{font-size:8pt;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 8px}
+.summary-section{margin:0 0 14px;break-inside:avoid}
+.summary-section h3{margin:0 0 5px}
+.summary-section ul{margin-top:5px}
+table{width:100%;border-collapse:collapse;margin:9px 0 14px;font-size:9.5pt}
+th{text-align:left;background:var(--wash);color:var(--navy);font-weight:700}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+@page{size:A4;margin:17mm}
+@media print{html{background:#fff}body{max-width:none;margin:0;padding:0;box-shadow:none;font-size:10.5pt}.page{min-height:260mm}a{color:inherit;text-decoration:none}}
+@media(max-width:700px){body{margin:0;padding:24px 20px}h1{font-size:21pt}dl{grid-template-columns:1fr;gap:2px}dd{margin:0 0 8px}}
+"""
+
 def esc(x):
     if isinstance(x, (dict, list)):
         x = json.dumps(x, ensure_ascii=False, indent=2)
     return html.escape(str(x if x is not None else ""))
 
-def page(title, body, subtitle="GP Atlas · Part 2"):
-    return f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>{esc(title)}</title>
-<style>
-@page{{size:A4;margin:15mm}}body{{font:10.5pt/1.45 Arial,sans-serif;color:#18313c;max-width:900px;margin:24px auto;padding:0 18px}}
-h1{{font-size:22pt;color:#174f60;border-bottom:3px solid #4c8790;padding-bottom:8px}}h2{{font-size:14pt;color:#176579;margin:16px 0 5px}}
-h3{{font-size:11pt;margin:10px 0 3px}}.meta{{color:#536b73;font-size:9pt}}.warn{{background:#fff1df;border-left:4px solid #b46d23;padding:8px}}
-section{{break-inside:avoid}}.page{{break-after:page;min-height:255mm}}.page:last-child{{break-after:auto}}li{{margin:3px 0}}pre{{white-space:pre-wrap;overflow-wrap:anywhere;font:9pt/1.35 Arial}}
-</style><body><div class="meta">{esc(subtitle)}</div><h1>{esc(title)}</h1>{body}</body></html>"""
+def page(title, body, subtitle="GP Atlas · PART 2"):
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>{esc(title)}</title><style>{CSS}</style></head><body>
+<header class="masthead"><span class="brand">GP ATLAS</span><span>{esc(subtitle)}</span></header>
+{body}
+<footer class="safety">Educational clinical reference · Check current local guidance, scope of practice and emergency protocols. This material does not replace clinical judgement.</footer>
+</body></html>"""
 
 def render_value(v):
     if isinstance(v, list):
+        if not v: return ""
+        if all(isinstance(x, dict) for x in v):
+            chunks=[]
+            for item in v:
+                fields=[]
+                for k,val in item.items():
+                    fields.append(f"<p><strong>{esc(k.replace('_',' ').capitalize())}:</strong> {esc(val)}</p>")
+                chunks.append('<div class="card">'+"".join(fields)+"</div>")
+            return "".join(chunks)
         return "<ul>" + "".join("<li>"+esc(x)+"</li>" for x in v) + "</ul>"
     if isinstance(v, dict):
-        return "<dl>" + "".join("<dt><b>"+esc(k)+"</b></dt><dd>"+esc(x)+"</dd>" for k,x in v.items()) + "</dl>"
+        return "<dl>" + "".join("<dt>"+esc(k.replace('_',' ').capitalize())+"</dt><dd>"+esc(val)+"</dd>" for k,val in v.items()) + "</dl>"
     return "<p>"+esc(v)+"</p>"
 
+def metadata(s):
+    bits=[s.get("id"),s.get("category"),s.get("region"),s.get("review","AI-drafted, unreviewed")]
+    return '<div class="chips">'+"".join('<span class="chip">'+esc(x)+'</span>' for x in bits if x)+ '</div>'
+
 def emergency_html(s):
-    sections = [(k,v) for k,v in s.items() if k not in {"id","title","category","review","reviewDate","region"}]
-    body = f'<p class="meta">{esc(s.get("id"))} · {esc(s.get("category"))} · {esc(s.get("region",""))} · {esc(s.get("review","AI-drafted, unreviewed"))}</p>'
-    body += "".join(f"<section><h2>{esc(k)}</h2>{render_value(v)}</section>" for k,v in sections)
-    body += '<p class="warn"><b>Use safely:</b> Follow current local emergency protocols, scope of practice and receiving-service advice. This educational resource does not replace clinical judgement.</p>'
+    excluded={"id","title","category","review","reviewDate","region","targetedReviewNotes"}
+    sections=[(k,v) for k,v in s.items() if k not in excluded and v not in (None,"",[],{})]
+    body=f'<p class="page-kicker">Emergency presentation · {esc(s.get("id"))}</p><h1>{esc(s.get("title",s.get("id","Emergency")))}</h1>{metadata(s)}'
+    for k,v in sections:
+        body+=f'<section><h2>{esc(k.replace("_"," ").title())}</h2>{render_value(v)}</section>'
+    body+='<div class="callout"><strong>Safety reminder</strong><br>Follow current local emergency protocols, scope of practice and receiving-service advice.</div>'
     return page(s.get("title",s.get("id","Emergency")),body)
 
 def emergency_summary(s):
-    groups = [
-      ("PAGE 1 · RECOGNISE & RESPOND", ["initialNotification","urgency","first30Seconds","first5Minutes","teamDelegation","primarySurvey"]),
-      ("PAGE 2 · ASSESS & DECIDE", ["discriminatingQuestions","focusedHistory","examination","investigations","differentials","specialPopulations"]),
-      ("PAGE 3 · TREAT & TRANSFER", ["management","medications","procedures","reassessment","disposition","isbar","documentation","safetyNetting","criticalErrors","checklist","references"]),
+    groups=[
+      ("01 · Recognise and respond",["initialNotification","urgency","first30Seconds","first5Minutes","teamDelegation","primarySurvey"]),
+      ("02 · Assess and decide",["discriminatingQuestions","focusedHistory","examination","investigations","differentials","specialPopulations"]),
+      ("03 · Treat, transfer and safety-net",["management","medications","procedures","reassessment","disposition","isbar","documentation","safetyNetting","criticalErrors","checklist","references"]),
     ]
     pages=[]
-    for heading, keys in groups:
-        body=f'<p class="meta">{esc(s.get("id"))} · {esc(s.get("category"))} · {esc(s.get("review","AI-drafted, unreviewed"))}</p><h2>{heading}</h2>'
+    for heading,keys in groups:
+        body=f'<div class="page"><p class="page-kicker">{esc(s.get("id"))} · QUICK REFERENCE</p><h1>{esc(s.get("title",s.get("id","Emergency")))}</h1>{metadata(s)}<h2>{heading}</h2>'
         for k in keys:
             if k in s and s[k] not in (None,"",[],{}):
-                body += f"<section><h3>{esc(k)}</h3>{render_value(s[k])}</section>"
-        pages.append('<div class="page">'+body+'</div>')
-    pages.append('<p class="warn"><b>Clinical safety:</b> this is a rapid-reference summary, not a substitute for the complete sheet, current local guidelines, emergency services or clinical judgement. Check doses, contraindications and formulations against an authoritative current source.</p>')
-    return page(s.get("title",s.get("id","Emergency")),"".join(pages))
+                body+=f'<section class="summary-section"><h3>{esc(k.replace("_"," ").title())}</h3>{render_value(s[k])}</section>'
+        body+='</div>'
+        pages.append(body)
+    pages[-1]=pages[-1].replace('</div>','<div class="callout"><strong>Use with the full sheet.</strong> Verify doses, contraindications and formulations against current authoritative local guidance.</div></div>')
+    return page(s.get("title",s.get("id","Emergency")),"".join(pages),"GP Atlas · PART 2 · THREE-PAGE QUICK REFERENCE")
 
 def strip_html(raw):
-    raw = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", raw)
-    raw = re.sub(r"(?i)<br\s*/?>|</(p|li|h[1-6]|div|tr)>", "\n", raw)
-    raw = re.sub(r"<[^>]+>", " ", raw)
+    raw=re.sub(r"(?is)<(script|style)\b.*?</\1>"," ",raw)
+    raw=re.sub(r"(?i)<br\s*/?>|</(p|li|h[1-6]|div|tr)>","\n",raw)
+    raw=re.sub(r"<[^>]+>"," ",raw)
     for a,b in (("&amp;","&"),("&lt;","<"),("&gt;",">"),("&nbsp;"," "),("&quot;",'"'),("&#39;","'")): raw=raw.replace(a,b)
     return re.sub(r"[ \t]+"," ",raw).strip()
 
-def pathway_summary(slug, raw):
-    # Keep complete pathway wording, grouping whole heading sections across three pages.
-    matches = list(re.finditer(r"(?is)<h([1-4])\b[^>]*>(.*?)</h\1>", raw))
-    parts = []
+def pathway_summary(slug,raw):
+    matches=list(re.finditer(r"(?is)<h([1-4])\b[^>]*>(.*?)</h\1>",raw))
+    parts=[]
     if matches:
-        for i, match in enumerate(matches):
-            heading = strip_html(match.group(2))
-            end = matches[i+1].start() if i+1 < len(matches) else len(raw)
-            body = strip_html(raw[match.end():end])
-            parts.append((heading, body))
-    else:
-        parts = [("Pathway content", strip_html(raw))]
-    buckets = [[], [], []]
-    weights = [0, 0, 0]
-    for heading, body in parts:
-        target = min(range(3), key=lambda i: weights[i])
-        buckets[target].append((heading, body))
-        weights[target] += len(heading) + len(body)
-    pages = []
-    for i, bucket in enumerate(buckets, 1):
-        body = "".join("<h3>"+esc(heading)+"</h3><p>"+esc(text)+"</p>" for heading, text in bucket)
-        pages.append(f'<div class="page"><p class="meta">{esc(slug)} · QUICK SUMMARY · PAGE {i}/3</p>{body}</div>')
-    pages[-1] += '<p class="warn">Quick summary generated from the pathway text. Consult the complete pathway and current local guidance before decisions.</p>'
-    return page(slug, "".join(pages))
+        for i,m in enumerate(matches):
+            end=matches[i+1].start() if i+1<len(matches) else len(raw)
+            parts.append((strip_html(m.group(2)),strip_html(raw[m.end():end])))
+    else: parts=[("Pathway content",strip_html(raw))]
+    # Preserve original reading order and split into three contiguous, similarly sized groups.
+    total=sum(len(h)+len(b) for h,b in parts); target=max(1,total/3)
+    buckets=[[],[],[]]; current=0; used=0
+    for idx,part in enumerate(parts):
+        remaining_parts=len(parts)-idx
+        if current<2 and used>=target and remaining_parts>2-current:
+            current+=1; used=0
+        buckets[current].append(part); used+=len(part[0])+len(part[1])
+    pages=[]
+    for i,bucket in enumerate(buckets,1):
+        body=f'<div class="page"><p class="page-kicker">CLINICAL DECISION PATHWAY · PAGE {i}/3</p><h1>{esc(slug.replace("-"," ").title())}</h1>'
+        for heading,txt in bucket:
+            body+=f'<section class="summary-section"><h2>{esc(heading)}</h2><p>{esc(txt)}</p></section>'
+        if i==3: body+='<div class="callout">Quick summary generated from the pathway text. Consult the complete pathway and current local guidance before clinical decisions.</div>'
+        pages.append(body+'</div>')
+    return page(slug,"".join(pages),"GP Atlas · PART 2 · THREE-PAGE QUICK REFERENCE")
 
-def make_zip(name, files):
+def make_zip(name,files):
     target=OUT/name
     with zipfile.ZipFile(target,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
-        for arc,src in files:
-            z.write(src,arcname=arc)
+        for arc,src in files: z.write(src,arcname=arc)
     size=target.stat().st_size
-    if size >= 20*1024*1024:
-        raise SystemExit(f"{name} is {size} bytes; exceeds 20 MB")
+    if size>=20*1024*1024: raise SystemExit(f"{name} is {size} bytes; exceeds 20 MB")
     print(f"{target}: {size} bytes")
 
 emergency_index=json.loads((ROOT/"public/emergency/index.json").read_text())
