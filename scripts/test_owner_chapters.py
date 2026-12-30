@@ -33,7 +33,8 @@ class OwnerChapterTests(unittest.TestCase):
         delivered = {image.get('src') for image in soup.find_all('img')}
         self.assertEqual(len(mapping), 140)
         self.assertTrue(set(mapping.values()).issubset(delivered))
-        self.assertEqual(len(soup.find_all('img')), 141)  # 140 raster pictures + original vector plate crop
+        legacy = [im for im in soup.find_all('img') if not (im.get('src') or '').startswith('/images/lifestyle-rehab/')]
+        self.assertEqual(len(legacy), 141)  # 140 raster pictures + original vector plate crop; additions separate
 
     def test_all_170_rural_cases_have_complete_original_bodies(self):
         import runpy

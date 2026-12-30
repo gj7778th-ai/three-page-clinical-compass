@@ -236,6 +236,12 @@ export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "drug-induced-nutritional-deficiencies", title: "Drug-Induced Nutritional Deficiencies – medicines that deplete vitamins, minerals and electrolytes", group: "Prescribing", owner: true },
   { slug: "modern-disease-nomenclature", title: "Modern Disease Nomenclature – new and former names of diseases and syndromes", group: "Clinical Reasoning & Diagnostic Clues", owner: true },
   { slug: "clinical-mimics-masqueraders", title: "Clinical Mimics and Masqueraders – conditions that mimic each other, with distinguishing features", group: "Clinical Reasoning & Diagnostic Clues", owner: true },
+  // Lifestyle editorial pass: append only, preserve all existing G numbers.
+  { slug: "therapeutic-diets-booklet", title: "Comprehensive Therapeutic Diets Booklet", group: "Lifestyle & Rehabilitation", owner: true },
+  { slug: "therapeutic-diets-clinical-guide", title: "Therapeutic Diets Clinical Guide", group: "Lifestyle & Rehabilitation", owner: true },
+  { slug: "therapeutic-diets-expanded-article", title: "Expanded Therapeutic Diets Article", group: "Lifestyle & Rehabilitation", owner: true },
+  { slug: "therapeutic-diets-illustrated-article", title: "Illustrated Therapeutic Diets Article", group: "Lifestyle & Rehabilitation", owner: true },
+  { slug: "lifestyle-illustrated-gallery", title: "Labelled Picture Atlas: diet, fitness and rehabilitation", group: "Lifestyle & Rehabilitation" },
 ];
 export const chatGuide = (slug: string) => CHAT_GUIDES.find((g) => g.slug === slug);
 /** Handbooks displayed inside the given chapter page, in list order. */
