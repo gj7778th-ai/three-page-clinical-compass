@@ -5,6 +5,13 @@ export function suppliedClinicalText(value?: string): boolean {
   return !!value?.trim() && !/^(?:—|-|not (?:supplied|specified|reviewed|entered|established)|unknown|pending|condition-specific management awaits|see step\s*12)/i.test(value.trim());
 }
 
+/** Audit the cells the reader actually sees, including initial-management treatment notes. */
+export function emptyDiagnosticColumns(row: ManagedRow): string[] {
+  return (["features", "discriminator", "tests", "expected", "management", "disposition"] as const).filter(field =>
+    !suppliedClinicalText(row[field]) && !(field === "management" && row.treatments?.some(t => suppliedClinicalText(t.note)))
+  );
+}
+
 export function missingManagementColumns(row: ManagedRow): string[] {
   if (row.tier === "masquerade") return [];
   const missing: string[] = [];

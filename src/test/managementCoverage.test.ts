@@ -1,8 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { missingManagementColumns, suppliedClinicalText } from "@/lib/managementCoverage";
+import { emptyDiagnosticColumns, missingManagementColumns, suppliedClinicalText } from "@/lib/managementCoverage";
 import type { ManagedRow } from "@/lib/mergedManagement";
 
 describe("individual Step 11 column coverage", () => {
+  it("counts an existing displayed treatment note as management, not as diagnostic or disposition detail", () => {
+    const row: ManagedRow = { tier: "common", condition: "Example", treatments: [{ condition: "Example", note: "Arrange urgent specialist assessment", rows: [] }] };
+    expect(emptyDiagnosticColumns(row)).toEqual(["features", "discriminator", "tests", "expected", "disposition"]);
+    expect(emptyDiagnosticColumns({ ...row, treatments: [{ condition: "Example", note: "Not supplied", rows: [] }] })).toContain("management");
+  });
   it("does not call a row complete just because management exists", () => {
     expect(missingManagementColumns({ tier: "common", condition: "Example", management: "Existing action" })).toEqual(["features", "investigations", "drug", "dose", "se", "caution", "disposition"]);
   });
