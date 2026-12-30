@@ -55,6 +55,14 @@ function OwnerPage() {
             ))}
           </div>
           {role === "owner" && <div className="mt-4 rounded-lg border bg-card p-4"><h3 className="font-bold">📚 Source-book verification</h3><p className="mt-1 text-sm text-muted-foreground">Open the relevant chapter or procedure, select Verify with book in Owner tools, upload a reference, inspect cited findings and apply only your approved changes.</p><Link to="/book" className="mt-3 inline-block font-semibold text-primary underline">Choose a chapter</Link></div>}
+          <section aria-label="December 2026 compiled GP Atlas book" className="mt-4 rounded-lg border bg-card p-4">
+            <h3 className="font-bold">Compiled GP Atlas book · December 2026</h3>
+            <p className="mt-1 text-sm text-muted-foreground">The complete indexed clinical reference: 16 content volumes, 2,388 presentations in both editions, 66 examination modules in both editions, 255 emergency pathways, and illustrated clinical signs. Source-preserving review edition.</p>
+            <div className="mt-3 flex flex-wrap gap-3">
+              <a href="https://github.com/gj7778th-ai/three-page-clinical-compass/tree/main/docs/gp-atlas-book-2026-12" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline">Book archive and reconstruction instructions</a>
+              <a href="https://github.com/gj7778th-ai/three-page-clinical-compass/blob/main/docs/gp-atlas-book-2026-12/GP_Atlas_Master_Contents_and_Index.pdf" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline">Master contents and index</a>
+            </div>
+          </section>
           <div className="mt-6"><ReviewStatus /></div>
           <Link to="/picture-library" className="mt-4 block rounded border bg-card p-3 font-bold text-primary">🖼 Add pictures to chapter slots</Link>
           <PictureRequestsList />
