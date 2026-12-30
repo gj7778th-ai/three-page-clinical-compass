@@ -68,6 +68,16 @@ function Page() {
         <span className="block font-semibold">Family Medicine Radiology Album — X-ray, CT, MRI, ultrasound &amp; nuclear medicine ›</span>
         <span className="block text-sm text-muted-foreground">352 clinical image targets, 12 source-checked examples and a separate normal CT anatomy appendix. Online source-linked edition; original images are not bundled.</span>
       </a>
+      <nav aria-label="Signs reference catalogues" className="mb-6 grid gap-2 sm:grid-cols-2">
+        {[
+          ["Clinical signs compendium", "clinical-signs-compendium"],
+          ["Radiological signs", "clinical-signs-radiology"],
+          ["Pathological signs", "clinical-signs-pathology"],
+          ["Master signs catalogue", "clinical-signs-master-catalogue"],
+        ].map(([title, slug]) => (
+          <a key={slug} href={`/chat-guides/${slug}.html`} className="rounded-lg border bg-card p-3 font-semibold underline">{title}</a>
+        ))}
+      </nav>
       <details id="volume-vi" className="mb-6 scroll-mt-4 rounded-lg border bg-card p-3">
         <summary className="cursor-pointer rounded-md bg-primary px-4 py-3 font-display text-lg font-bold text-primary-foreground">
           Grand Illustrated Medical Atlas of Signs — Volume VI · Chapters 126–150
@@ -81,7 +91,7 @@ function Page() {
         </div>
       </details>
       <section aria-label="Find a sign" className="mb-6 grid gap-3 rounded-lg border bg-card p-4 sm:grid-cols-3">
-        <div className="sm:col-span-3"><label htmlFor="sign-q" className="text-sm font-medium">Search signs or conditions</label><input id="sign-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. endocarditis, lupus, tympanic membrane" className="mt-1 w-full rounded-md border bg-background px-3 py-2" /></div>
+        <div className="sm:col-span-3"><label htmlFor="sign-q" className="text-sm font-medium">Search physical and ENT signs or associated conditions</label><input id="sign-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. endocarditis, lupus, tympanic membrane" className="mt-1 w-full rounded-md border bg-background px-3 py-2" /></div>
         <div><label htmlFor="sign-sys" className="text-sm font-medium">Body system</label><select id="sign-sys" value={system} onChange={(e) => setSystem(e.target.value)} className="mt-1 w-full rounded-md border bg-background px-3 py-2"><option value="">All systems</option>{SYSTEMS.map(([n]) => <option key={n}>{n}</option>)}</select></div>
         <div><label htmlFor="sign-mod" className="text-sm font-medium">Imaging / modality</label><select id="sign-mod" value={modality} onChange={(e) => setModality(e.target.value)} className="mt-1 w-full rounded-md border bg-background px-3 py-2"><option value="">All modalities</option>{MODALITIES.map(([n]) => <option key={n}>{n}</option>)}</select></div>
         <div className="flex items-end gap-2">{filtering && <button onClick={() => { setQ(""); setSystem(""); setModality(""); }} className="rounded-md border px-3 py-2 text-sm">Clear filters</button>}<Link to="/guide/$slug" params={{ slug: "diagnostic-imaging" }} className="text-sm underline">X-ray, CT, MRI &amp; ultrasound pictures ›</Link></div>
@@ -89,15 +99,15 @@ function Page() {
       {filtering && (
         <section aria-label="Search results" className="mb-8">
           <p className="mb-3 font-semibold">{hits.length} sign{hits.length === 1 ? "" : "s"} found</p>
-          {!hits.length && <p className="text-sm text-muted-foreground">No signs match. Try another word, or open the disease pictures and imaging guides above.</p>}
-          <div className="grid grid-cols-2 gap-3">{hits.map((h) => (
+          {!hits.length && <p className="text-sm text-muted-foreground">No matches in the physical and ENT sign index. The separate clinical, radiology and pathology catalogues may contain additional signs.</p>}
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{hits.map((h) => (
             <figure key={h.key} className="sec teal">
               {h.image ? <><PictureBanner title={h.title} /><img src={h.image} alt={h.title} loading="lazy" className="atlas-thumbnail" /></> : !editor ? null : <div className="m-3 rounded-md border border-dashed bg-muted p-3 text-center text-xs text-muted-foreground">Picture to come</div>}
               <figcaption className="p-3 text-sm"><span className="font-semibold">{h.num ? `${h.num} · ` : ""}{h.title}</span><span className="block text-muted-foreground">{h.text}</span>{h.alerts?.map((a) => <span key={a} className="mt-1 block font-semibold text-destructive">⚠ {a}</span>)}</figcaption>
             </figure>))}</div>
         </section>
       )}
-      <div className={filtering ? "hidden" : "grid grid-cols-2 gap-3"}>
+      <div className={filtering ? "hidden" : "grid grid-cols-1 gap-3 sm:grid-cols-2"}>
         {SIGN_IMAGES.map((s) => (
           <figure key={s.src} className="sec teal">
             <PictureBanner title={s.sign ?? ""} /><img src={s.src} alt={s.sign} loading="lazy" width={928} height={720} className="atlas-thumbnail" />
@@ -132,7 +142,7 @@ function EntAtlas() {
       {d.sections.map((s) => (
         <div key={s.n} id={`ent-${s.n}`} className={`tab-${s.n} mb-6 scroll-mt-4 overflow-hidden rounded-lg border`}>
           <h3 className="tab-head px-4 py-2 font-display text-lg font-bold">{s.n}. {s.title}</h3>
-          <div className="grid grid-cols-2 gap-3 p-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 p-3">
             {s.entries.map((e) => (
               <article key={e.num ?? e.title} className="rounded-md border bg-card p-3">
                 <h4 className="font-bold"><span className="tab-chip mr-2 rounded px-1.5 py-0.5 font-mono text-xs">{e.num ?? "Plate"}</span>{e.title}</h4>
