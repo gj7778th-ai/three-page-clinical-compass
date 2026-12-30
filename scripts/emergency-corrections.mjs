@@ -6,6 +6,7 @@ import fs from 'node:fs';
 
 export const CHECKED = '15 December 2026';
 export const SRC = {
+  ACS2025: { title: 'Australian clinical guideline for diagnosing and managing acute coronary syndromes', org: 'Heart Foundation and CSANZ', version: '2025; checked 30 December 2026', url: "https://www.csanz.edu.au/Common/Uploaded%20files/Smart%20Suite/Smart%20Library/27eaa826-3ee2-4eae-a5a4-1da05ca08eed/NHFA-CSANZ-Comprehensive%20Australian%20Clinical%20Guideline%20for%20Diagnosing-Managing%20Acute%20Coronary%20Syndromes%202025%20%28April%202025%29.pdf" },
   ASCIA: { title: 'ASCIA Guidelines – Acute Management of Anaphylaxis', org: 'Australasian Society of Clinical Immunology and Allergy', version: '2026 (web page updated December 2026)', url: 'https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/' },
   ASCIA_INITIAL: { title: 'ASCIA Initial Management of Anaphylaxis flowchart', org: 'ASCIA', version: '2026', url: 'https://allergy.org.au/wp-content/uploads/ASCIA_HP_Initial_Anaphylaxis_Management_Flowchart_2026.pdf' },
   ASCIA_REFRACTORY: { title: 'ASCIA Management of Refractory Anaphylaxis flowchart', org: 'ASCIA', version: '2026 v2', url: 'https://allergy.org.au/wp-content/uploads/ASCIA_HP_Refractory_Anaphylaxis_Management_Flowchart_2026_v2.pdf' },
@@ -215,6 +216,130 @@ export const EDITS = [
   ['EMG-192', 'ref', null, R.ACI_LIMB, 'Adult Australian limb-injury source added', ['ACI_LIMB']],
 ];
 
+// Targeted comparison on 30 December 2026, specified fields only.
+EDITS.push(...[
+  [
+    "EMG-236",
+    "set",
+    [
+      "first30Seconds",
+      2
+    ],
+    "Position appropriately (usually lying flat with legs elevated if tolerated; allow sitting if severe breathing difficulty), assess ABC and give IM adrenaline promptly according to Australian anaphylaxis guidance.",
+    "Lay flat; elevate legs if circulation is compromised. If breathing is difficult, allow sitting with legs outstretched, never standing or walking. If unconscious and breathing or pregnant, use side positioning (left side in pregnancy). Assess ABC and give IM adrenaline promptly.",
+    "30 Dec 2026: Clarify positioning and movement precautions",
+    [
+      "ASCIA",
+      "ASCIA_INITIAL"
+    ]
+  ],
+  [
+    "EMG-236",
+    "set",
+    [
+      "first5Minutes",
+      1
+    ],
+    "Give IM adrenaline into the anterolateral thigh and repeat at 5-minute intervals if airway, breathing or circulation problems persist, following current Australian dose guidance.",
+    "Give IM adrenaline in the anterolateral thigh and repeat at 5-minute intervals for persistent airway, breathing or circulatory compromise. If not improving after two doses, urgently seek critical-care help and continue IM doses while arranging an expert-led monitored infusion.",
+    "30 Dec 2026: Refractory anaphylaxis escalation",
+    [
+      "ASCIA_INITIAL",
+      "ASCIA_REFRACTORY"
+    ]
+  ],
+  [
+    "EMG-236",
+    "set",
+    [
+      "management",
+      3
+    ],
+    "Arrange urgent ED/hospital transfer and observation appropriate to severity and response; prolonged/recurrent symptoms may require extended monitoring.",
+    "Arrange emergency hospital assessment and observation for at least four hours after the last adrenaline dose. Overnight observation is strongly recommended after severe or refractory reactions, repeated doses or IV fluids, prior severe or biphasic reactions, major comorbidity, late presentation or limited access to care.",
+    "30 Dec 2026: Observation and higher-risk disposition",
+    [
+      "ASCIA"
+    ]
+  ],
+  [
+    "EMG-236",
+    "ref",
+    null,
+    "ASCIA. Acute management of anaphylaxis (2026). Consulted 30 December 2026. https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/",
+    "30 Dec 2026: Direct primary source for updated fields",
+    [
+      "ASCIA"
+    ]
+  ],
+  [
+    "EMG-247",
+    "set",
+    [
+      "first5Minutes",
+      0
+    ],
+    "Obtain and interpret 12-lead ECG as early as possible; repeat if symptoms persist or initial ECG is non-diagnostic. A normal ECG does not exclude ACS.",
+    "Record and assess a 12-lead ECG within 10 minutes of first clinical contact when feasible without delaying ambulance activation. Repeat for ongoing, changing or recurring symptoms or diagnostic uncertainty; consider right-sided or posterior leads for persistent ischaemic symptoms with inconclusive standard leads. A normal ECG does not exclude ACS.",
+    "30 Dec 2026: Initial ECG timing and serial leads",
+    [
+      "ACS2025"
+    ]
+  ],
+  [
+    "EMG-247",
+    "set",
+    [
+      "first5Minutes",
+      2
+    ],
+    "ST elevation or an equivalent pattern with compatible symptoms requires immediate STEMI/reperfusion activation; communicate symptom onset, ECG findings, medicines and allergies.",
+    "Suspected acute coronary occlusion myocardial infarction (ACOMI), including STEMI and other occlusion ECG patterns, requires immediate reperfusion-pathway activation; communicate symptom onset, ECG findings, medicines and allergies. Do not wait for troponin or a risk score.",
+    "30 Dec 2026: 2025 ACOMI framework",
+    [
+      "ACS2025"
+    ]
+  ],
+  [
+    "EMG-247",
+    "set",
+    [
+      "medications",
+      0
+    ],
+    "Aspirin is generally given early for suspected ACS unless contraindicated; follow current local protocol and check allergy/bleeding risk.",
+    "For an adult with suspected ACS, give aspirin 300 mg orally, chewed or dissolved, unless contraindicated. Check allergy and major bleeding risk; withhold antithrombotic treatment when aortic dissection is suspected and seek urgent expert advice.",
+    "30 Dec 2026: Specify initial adult aspirin dose; retain contraindications",
+    [
+      "ACS2025"
+    ]
+  ],
+  [
+    "EMG-247",
+    "set",
+    [
+      "medications",
+      2
+    ],
+    "Oxygen only for hypoxaemia (commonly SpO₂ below 90% or respiratory distress), titrated to target; routine oxygen in normoxia is not recommended.",
+    "For suspected ACS alone, do not give routine oxygen when SpO₂ is 90% or higher. If supplemental oxygen is indicated, titrate without exceeding 96%; apply the appropriate protocol for concurrent respiratory disease or other indications.",
+    "30 Dec 2026: ACS-specific oxygen threshold and ceiling",
+    [
+      "ACS2025"
+    ]
+  ],
+  [
+    "EMG-247",
+    "ref",
+    null,
+    "Heart Foundation and CSANZ. Australian clinical guideline for diagnosing and managing acute coronary syndromes (2025), section 2.2 and summary recommendations. Consulted 30 December 2026. https://www.csanz.edu.au/Common/Uploaded%20files/Smart%20Suite/Smart%20Library/27eaa826-3ee2-4eae-a5a4-1da05ca08eed/NHFA-CSANZ-Comprehensive%20Australian%20Clinical%20Guideline%20for%20Diagnosing-Managing%20Acute%20Coronary%20Syndromes%202025%20%28April%202025%29.pdf",
+    "30 Dec 2026: Direct primary source for updated fields",
+    [
+      "ACS2025"
+    ]
+  ]
+]);
+
 // Preserve targeted AI review provenance without presenting a review date as clinician approval.
 const TARGETED = {
   resuscitation: [1,2,3,4,52,53,54,55], respiratory: [9,10,11,63,65,66],
@@ -284,7 +409,7 @@ export function applyEdits(load) {
   }
   for (const [id, s] of sheets) {
     const used = [...new Set(EDITS.filter((e) => e[0] === id).flatMap((e) => e.at(-1)))].map((k) => SRC[k].url);
-    const check = { date: '2026-12-15', status: 'Compared with the listed sources by AI. Not clinician approved.', sources: used };
+    const check = { date: ['EMG-236', 'EMG-247'].includes(id) ? '2026-12-30' : '2026-12-15', status: 'Compared with the listed sources by AI. Not clinician approved.', sources: used };
     if (!used.length) continue;
     if (!same(s.sourceCheck, check)) { s.sourceCheck = check; if (!changes.some((c) => c.id === id)) changes.push({ id, field: 'sourceCheck', before: null, after: check, reason: 'Source-check record', sources: used }); }
   }

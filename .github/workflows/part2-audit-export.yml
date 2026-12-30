@@ -9,6 +9,9 @@ on:
       - 'public/emergency/**'
       - 'public/pathways/**'
       - 'scripts/audit-*.mjs'
+      - 'scripts/test-audit-pathways.mjs'
+      - 'scripts/emergency-corrections.mjs'
+      - 'scripts/repair-pathway-anaphylaxis-20261230.mjs'
       - 'scripts/export-part2.py'
       - '.github/workflows/part2-audit-export.yml'
   pull_request:
@@ -16,6 +19,9 @@ on:
       - 'public/emergency/**'
       - 'public/pathways/**'
       - 'scripts/audit-*.mjs'
+      - 'scripts/test-audit-pathways.mjs'
+      - 'scripts/emergency-corrections.mjs'
+      - 'scripts/repair-pathway-anaphylaxis-20261230.mjs'
       - 'scripts/export-part2.py'
       - '.github/workflows/part2-audit-export.yml'
 
@@ -34,6 +40,10 @@ jobs:
         run: bun scripts/emergency-corrections.mjs
       - name: Run emergency structural audit
         run: node scripts/audit-emergency-sheets.mjs
+      - name: Test stricter pathway audit
+        run: node scripts/test-audit-pathways.mjs
+      - name: Verify guarded anaphylaxis pathway changes are present
+        run: node scripts/repair-pathway-anaphylaxis-20261230.mjs --check
       - name: Run pathway structural audit
         run: node scripts/audit-pathways.mjs
       - name: Build four Part 2 ZIP packages
