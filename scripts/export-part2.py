@@ -99,7 +99,7 @@ def emergency_summary(s):
                 body+=f'<section class="summary-section"><h3>{esc(k.replace("_"," ").title())}</h3>{render_value(s[k])}</section>'
         body+='</div>'
         pages.append(body)
-    pages[-1]=pages[-1].replace('</div>','<div class="callout"><strong>Use with the full sheet.</strong> Verify doses, contraindications and formulations against current authoritative local guidance.</div></div>')
+    pages[-1]=pages[-1].rsplit('</div>',1)[0]+'<div class="callout"><strong>Use with the full sheet.</strong> Verify doses, contraindications and formulations against current authoritative local guidance.</div></div>'
     return page(s.get("title",s.get("id","Emergency")),"".join(pages),"GP Atlas · PART 2 · THREE-PAGE QUICK REFERENCE")
 
 def strip_html(raw):
