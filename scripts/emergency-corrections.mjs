@@ -6,6 +6,7 @@ import fs from 'node:fs';
 
 export const CHECKED = '15 December 2026';
 export const SRC = {
+  ANZCOR119: { title: 'ANZCOR Guideline 11.9 – Managing acute dysrhythmias', org: 'ANZCOR', version: 'Checked 30 December 2026', url: "https://www.anzcor.org/home/adult-advanced-life-support/guideline-11-9-managing-acute-dysrhythmias" },
   ACS2025: { title: 'Australian clinical guideline for diagnosing and managing acute coronary syndromes', org: 'Heart Foundation and CSANZ', version: '2025; checked 30 December 2026', url: "https://www.csanz.edu.au/Common/Uploaded%20files/Smart%20Suite/Smart%20Library/27eaa826-3ee2-4eae-a5a4-1da05ca08eed/NHFA-CSANZ-Comprehensive%20Australian%20Clinical%20Guideline%20for%20Diagnosing-Managing%20Acute%20Coronary%20Syndromes%202025%20%28April%202025%29.pdf" },
   ASCIA: { title: 'ASCIA Guidelines – Acute Management of Anaphylaxis', org: 'Australasian Society of Clinical Immunology and Allergy', version: '2026 (web page updated December 2026)', url: 'https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/' },
   ASCIA_INITIAL: { title: 'ASCIA Initial Management of Anaphylaxis flowchart', org: 'ASCIA', version: '2026', url: 'https://allergy.org.au/wp-content/uploads/ASCIA_HP_Initial_Anaphylaxis_Management_Flowchart_2026.pdf' },
@@ -340,6 +341,250 @@ EDITS.push(...[
   ]
 ]);
 
+// Correct two misplaced section sequences and add targeted ANZCOR updates.
+EDITS.push(...[
+  [
+    "EMG-248",
+    "set-exact",
+    [
+      "discriminatingQuestions"
+    ],
+    [
+      "Differentiate narrow vs wide complex and regular vs irregular rhythm; assess whether tachycardia is causing instability or is a response to sepsis, hypovolaemia, hypoxia or pain.",
+      "Synchronised cardioversion is indicated for unstable tachyarrhythmia with a pulse; sedation if feasible, but do not delay lifesaving shock in a deteriorating patient.",
+      "Polymorphic VT or a rhythm where synchronisation is not possible, and pulseless VT/VF, require unsynchronised defibrillation according to resuscitation algorithm.",
+      "Correct reversible causes: hypoxia, ischaemia, electrolyte disturbance, drug toxicity, sepsis, dehydration and thyrotoxicosis.",
+      "Seek expert/ambulance support; recurrent or refractory arrhythmia requires advanced life support and hospital care."
+    ],
+    [
+      "Palpitations, chest pain, dyspnoea, dizziness, syncope or sudden onset/termination?",
+      "Known AF, SVT, ischaemic/structural heart disease, heart failure, cardiomyopathy or previous arrhythmia?",
+      "Recent stimulant use, alcohol binge, infection, dehydration, vomiting/diarrhoea or medication changes?",
+      "Medicines that prolong QT or affect conduction; digoxin, antiarrhythmics, beta-blockers, calcium-channel blockers or overdose?",
+      "Any shock, hypotension, altered consciousness, acute heart failure or ongoing ischaemia?"
+    ],
+    "30 Dec 2026: restore correct clinical section; retain original text",
+    []
+  ],
+  [
+    "EMG-248",
+    "set-exact",
+    [
+      "investigations"
+    ],
+    [
+      "Palpitations, chest pain, dyspnoea, dizziness, syncope or sudden onset/termination?",
+      "Known AF, SVT, ischaemic/structural heart disease, heart failure, cardiomyopathy or previous arrhythmia?",
+      "Recent stimulant use, alcohol binge, infection, dehydration, vomiting/diarrhoea or medication changes?",
+      "Medicines that prolong QT or affect conduction; digoxin, antiarrhythmics, beta-blockers, calcium-channel blockers or overdose?",
+      "Any shock, hypotension, altered consciousness, acute heart failure or ongoing ischaemia?"
+    ],
+    [
+      "Continuous cardiac monitor and 12-lead ECG if it does not delay cardioversion/resuscitation.",
+      "Check glucose, electrolytes including potassium/magnesium/calcium, renal function, FBC and troponin when indicated.",
+      "Blood gas, toxicology/drug levels, thyroid testing, infection work-up or echocardiography according to suspected cause.",
+      "Look for reversible triggers and evidence of myocardial ischaemia, heart failure or structural heart disease."
+    ],
+    "30 Dec 2026: restore correct clinical section; retain original text",
+    []
+  ],
+  [
+    "EMG-248",
+    "set-exact",
+    [
+      "differentials"
+    ],
+    [
+      "Continuous cardiac monitor and 12-lead ECG if it does not delay cardioversion/resuscitation.",
+      "Check glucose, electrolytes including potassium/magnesium/calcium, renal function, FBC and troponin when indicated.",
+      "Blood gas, toxicology/drug levels, thyroid testing, infection work-up or echocardiography according to suspected cause.",
+      "Look for reversible triggers and evidence of myocardial ischaemia, heart failure or structural heart disease."
+    ],
+    [
+      "Sinus tachycardia secondary to sepsis, hypovolaemia, hypoxia, pain or fever; SVT, AF/flutter with rapid ventricular response, VT, torsades de pointes."
+    ],
+    "30 Dec 2026: restore correct clinical section; retain original text",
+    []
+  ],
+  [
+    "EMG-248",
+    "set-exact",
+    [
+      "management"
+    ],
+    [
+      "Sinus tachycardia secondary to sepsis, hypovolaemia, hypoxia, pain or fever; SVT, AF/flutter with rapid ventricular response, VT, torsades de pointes."
+    ],
+    [
+      "Differentiate narrow vs wide complex and regular vs irregular rhythm; assess whether tachycardia is causing instability or is a response to sepsis, hypovolaemia, hypoxia or pain.",
+      "Synchronised cardioversion is indicated for unstable tachyarrhythmia with a pulse; sedation if feasible, but do not delay lifesaving shock in a deteriorating patient.",
+      "Polymorphic VT or a rhythm where synchronisation is not possible, and pulseless VT/VF, require unsynchronised defibrillation according to resuscitation algorithm.",
+      "Correct reversible causes: hypoxia, ischaemia, electrolyte disturbance, drug toxicity, sepsis, dehydration and thyrotoxicosis.",
+      "Seek expert/ambulance support; recurrent or refractory arrhythmia requires advanced life support and hospital care."
+    ],
+    "30 Dec 2026: restore correct clinical section; retain original text",
+    []
+  ],
+  [
+    "EMG-248",
+    "set",
+    [
+      "medications",
+      2
+    ],
+    "If unstable with a pulse, urgent synchronised cardioversion by trained clinicians; sedation only if feasible without delaying shock.",
+    "If unstable with a pulse due to a rhythm amenable to synchronisation, arrange urgent synchronised cardioversion by trained clinicians; sedation only if feasible without delaying shock. For polymorphic VT or a rhythm that cannot be synchronised, follow the appropriate ALS shock pathway.",
+    "30 Dec 2026: align with ANZCOR 11.9",
+    [
+      "ANZCOR119"
+    ]
+  ],
+  [
+    "EMG-248",
+    "set",
+    [
+      "medications",
+      3
+    ],
+    "If stable, rhythm-specific treatment requires ECG diagnosis and clinician expertise; do not give empirical AV-nodal blockers for an undifferentiated wide-complex tachycardia or irregular broad-complex rhythm.",
+    "Stable rhythm-specific treatment requires ECG diagnosis and clinician expertise. Avoid empirical AV-nodal blockade for an undifferentiated broad-complex rhythm; in suspected pre-excited AF/flutter, avoid adenosine, digoxin, verapamil and diltiazem and seek expert help.",
+    "30 Dec 2026: align with ANZCOR 11.9",
+    [
+      "ANZCOR119"
+    ]
+  ],
+  [
+    "EMG-248",
+    "ref",
+    null,
+    "ANZCOR Guideline 11.9 – Managing acute dysrhythmias; consulted 30 December 2026. https://www.anzcor.org/home/adult-advanced-life-support/guideline-11-9-managing-acute-dysrhythmias",
+    "30 Dec 2026: add direct ANZCOR guideline link",
+    [
+      "ANZCOR119"
+    ]
+  ],
+  [
+    "EMG-249",
+    "set-exact",
+    [
+      "discriminatingQuestions"
+    ],
+    [
+      "Identify reversible causes: myocardial ischaemia/infarction, hypoxia, hyperkalaemia, hypothermia, hypothyroidism, drug toxicity and infection.",
+      "Urgent expert/ED management. Atropine may be attempted in selected symptomatic bradycardia, but may be ineffective in infranodal block and must not delay pacing.",
+      "Transcutaneous pacing is a bridge for unstable bradycardia; analgesia/sedation may be required if conscious and haemodynamically feasible.",
+      "Prepare for transvenous pacing and cardiology review for persistent instability, Mobitz II, high-grade or complete heart block.",
+      "Withhold potentially causative rate-limiting medicines pending urgent specialist review; assess overdose/toxicity and treat cause."
+    ],
+    [
+      "Presyncope/syncope, dizziness, fatigue, confusion, dyspnoea, chest pain or reduced exercise tolerance?",
+      "Known conduction disease, previous MI, structural heart disease, cardiac surgery or pacemaker malfunction?",
+      "Beta-blocker, verapamil/diltiazem, digoxin, antiarrhythmic or other rate-slowing medicine; recent dose change or overdose?",
+      "Recent infection, tick exposure/travel where relevant, hypothermia, renal failure or symptoms of electrolyte disturbance?",
+      "Any hypotension, shock, pulmonary oedema, ongoing ischaemia or recurrent episodes?"
+    ],
+    "30 Dec 2026: restore correct clinical section; retain original text",
+    []
+  ],
+  [
+    "EMG-249",
+    "set-exact",
+    [
+      "investigations"
+    ],
+    [
+      "Presyncope/syncope, dizziness, fatigue, confusion, dyspnoea, chest pain or reduced exercise tolerance?",
+      "Known conduction disease, previous MI, structural heart disease, cardiac surgery or pacemaker malfunction?",
+      "Beta-blocker, verapamil/diltiazem, digoxin, antiarrhythmic or other rate-slowing medicine; recent dose change or overdose?",
+      "Recent infection, tick exposure/travel where relevant, hypothermia, renal failure or symptoms of electrolyte disturbance?",
+      "Any hypotension, shock, pulmonary oedema, ongoing ischaemia or recurrent episodes?"
+    ],
+    [
+      "12-lead ECG to identify sinus bradycardia, junctional rhythm, AV block, QRS width and ischaemic changes.",
+      "Continuous monitoring and serial observations; check glucose, electrolytes (especially potassium), renal function, FBC and blood gas when indicated.",
+      "Troponin and ACS work-up if ischaemia suspected; drug levels/toxicology for suspected digoxin or other medication toxicity.",
+      "Consider thyroid function, infection investigations, echocardiography and device interrogation according to context."
+    ],
+    "30 Dec 2026: restore correct clinical section; retain original text",
+    []
+  ],
+  [
+    "EMG-249",
+    "set-exact",
+    [
+      "differentials"
+    ],
+    [
+      "12-lead ECG to identify sinus bradycardia, junctional rhythm, AV block, QRS width and ischaemic changes.",
+      "Continuous monitoring and serial observations; check glucose, electrolytes (especially potassium), renal function, FBC and blood gas when indicated.",
+      "Troponin and ACS work-up if ischaemia suspected; drug levels/toxicology for suspected digoxin or other medication toxicity.",
+      "Consider thyroid function, infection investigations, echocardiography and device interrogation according to context."
+    ],
+    [
+      "Vasovagal episode, athletic/physiological bradycardia, medication effect/toxicity, hyperkalaemia, acute MI, hypothermia, raised intracranial pressure, sinus node dysfunction."
+    ],
+    "30 Dec 2026: restore correct clinical section; retain original text",
+    []
+  ],
+  [
+    "EMG-249",
+    "set-exact",
+    [
+      "management"
+    ],
+    [
+      "Vasovagal episode, athletic/physiological bradycardia, medication effect/toxicity, hyperkalaemia, acute MI, hypothermia, raised intracranial pressure, sinus node dysfunction."
+    ],
+    [
+      "Identify reversible causes: myocardial ischaemia/infarction, hypoxia, hyperkalaemia, hypothermia, hypothyroidism, drug toxicity and infection.",
+      "Urgent expert/ED management. Atropine may be attempted in selected symptomatic bradycardia, but may be ineffective in infranodal block and must not delay pacing.",
+      "Transcutaneous pacing is a bridge for unstable bradycardia; analgesia/sedation may be required if conscious and haemodynamically feasible.",
+      "Prepare for transvenous pacing and cardiology review for persistent instability, Mobitz II, high-grade or complete heart block.",
+      "Withhold potentially causative rate-limiting medicines pending urgent specialist review; assess overdose/toxicity and treat cause."
+    ],
+    "30 Dec 2026: restore correct clinical section; retain original text",
+    []
+  ],
+  [
+    "EMG-249",
+    "set",
+    [
+      "medications",
+      2
+    ],
+    "Atropine may be used in selected cases under current ALS protocol, but do not rely on it for Mobitz II, high-grade or complete heart block, especially with a broad QRS.",
+    "Atropine can be used for selected symptomatic adult bradycardia by appropriately trained clinicians following the monitored ALS protocol (ANZCOR: IV 500–600 micrograms, repeated at 3–5 minute intervals if needed, maximum total 3 mg). Do not give it to cardiac-transplant recipients or rely on it to treat suspected infranodal/high-grade block; do not delay pacing.",
+    "30 Dec 2026: align with ANZCOR 11.9",
+    [
+      "ANZCOR119"
+    ]
+  ],
+  [
+    "EMG-249",
+    "set",
+    [
+      "medications",
+      3
+    ],
+    "Urgent transcutaneous pacing for unstable bradycardia while arranging expert care; transvenous pacing may be required.",
+    "Prepare urgent transcutaneous pacing when unstable, drug treatment fails, or there is high risk of asystole (recent asystole, Mobitz II, complete AV block especially with a broad QRS or very slow escape, or ventricular pauses over three seconds). Arrange expert care and possible transvenous pacing.",
+    "30 Dec 2026: align with ANZCOR 11.9",
+    [
+      "ANZCOR119"
+    ]
+  ],
+  [
+    "EMG-249",
+    "ref",
+    null,
+    "ANZCOR Guideline 11.9 – Managing acute dysrhythmias; consulted 30 December 2026. https://www.anzcor.org/home/adult-advanced-life-support/guideline-11-9-managing-acute-dysrhythmias",
+    "30 Dec 2026: add direct ANZCOR guideline link",
+    [
+      "ANZCOR119"
+    ]
+  ]
+]);
+
 // Preserve targeted AI review provenance without presenting a review date as clinician approval.
 const TARGETED = {
   resuscitation: [1,2,3,4,52,53,54,55], respiratory: [9,10,11,63,65,66],
@@ -383,7 +628,13 @@ export function applyEdits(load) {
     if (!sheets.has(id)) sheets.set(id, load(id));
     const s = sheets.get(id);
     const src = e.at(-1).map((k) => SRC[k].url);
-    if (op === 'set') {
+    if (op === 'set-exact') {
+      const [, , path, expect, value, reason] = e;
+      const cur = get(s, path);
+      if (same(cur, value)) continue;
+      if (!same(cur, expect)) { problems.push(id+' '+path.join('.')+': expected exact content not found'); continue; }
+      put(s, path, value); changes.push({ id, field:path.join('.'),before:cur,after:value,reason,sources:src });
+    } else if (op === 'set') {
       const [, , path, expect, value, reason] = e;
       const cur = get(s, path);
       if (same(cur, value)) continue;
@@ -409,7 +660,7 @@ export function applyEdits(load) {
   }
   for (const [id, s] of sheets) {
     const used = [...new Set(EDITS.filter((e) => e[0] === id).flatMap((e) => e.at(-1)))].map((k) => SRC[k].url);
-    const check = { date: ['EMG-236', 'EMG-247'].includes(id) ? '2026-12-30' : '2026-12-15', status: 'Compared with the listed sources by AI. Not clinician approved.', sources: used };
+    const check = { date: ['EMG-236', 'EMG-247', 'EMG-248', 'EMG-249'].includes(id) ? '2026-12-30' : '2026-12-15', status: 'Compared with the listed sources by AI. Not clinician approved.', sources: used };
     if (!used.length) continue;
     if (!same(s.sourceCheck, check)) { s.sourceCheck = check; if (!changes.some((c) => c.id === id)) changes.push({ id, field: 'sourceCheck', before: null, after: check, reason: 'Source-check record', sources: used }); }
   }
