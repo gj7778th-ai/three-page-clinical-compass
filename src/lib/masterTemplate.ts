@@ -20,7 +20,7 @@ export type MasterSource = {
   objectives?: string[]; triage?: { abcde?: unknown[] };
   history?: { mnemonic?: string; items?: { letter?: string; label?: string; question?: string; detail?: string }[] };
   template?: { historyQuestions?: { area?: string; q: string }[]; safetyNet?: unknown; [key: string]: unknown };
-  conditionMgmt?: { condition: string; medicines: string; sideEffects: string; contraindications: string; initialManagement?: string; medication?: string; monitoring?: string; managementSource?: string }[];
+  conditionMgmt?: { condition: string; rowKey?: string; medicines: string; sideEffects: string; contraindications: string; initialManagement?: string; medication?: string; monitoring?: string; managementSource?: string }[];
 };
 
 /** Clinical (Type A) sheets only; non-clinical, request, mental-health-first and keep-original sheets keep their own layout. */
@@ -49,7 +49,7 @@ export function deriveRedesign(p: MasterSource): Redesign {
     framework: p.history?.mnemonic || "focused questions",
     history,
     ...(card ? { actionCard: card } : {}),
-    treatment: (p.conditionMgmt ?? []).map((c, source) => ({ c, source })).filter(({ c }) => c.condition?.trim()).map(({ c, source }) => ({ condition: c.condition, source, ...(c.initialManagement ? { note: c.initialManagement } : {}), ...(c.monitoring ? { monitoring: c.monitoring } : {}), rows: [{ line: "", drug: c.medication ?? "", dose: c.medicines, se: c.sideEffects, caution: c.contraindications }] })),
+    treatment: (p.conditionMgmt ?? []).map((c, source) => ({ c, source })).filter(({ c }) => c.condition?.trim()).map(({ c, source }) => ({ condition: c.condition, source, ...(c.rowKey ? { rowKey: c.rowKey } : {}), ...(c.initialManagement ? { note: c.initialManagement } : {}), ...(c.monitoring ? { monitoring: c.monitoring } : {}), rows: [{ line: "", drug: c.medication ?? "", dose: c.medicines, se: c.sideEffects, caution: c.contraindications }] })),
   };
 }
 
@@ -71,7 +71,7 @@ export type Redesign = {
   history: { group: string; items: HistoryAsk[] }[];
   examLinks?: number[][]; examLimits?: string[]; ecgNormal?: string;
   ddxLinks?: { number: number; label: string; with: string }[];
-  treatment: { condition: string; source?: number; covers?: string[]; note?: string; monitoring?: string; evidence?: string; rows: TreatmentRow[] }[];
+  treatment: { condition: string; rowKey?: string; source?: number; covers?: string[]; note?: string; monitoring?: string; evidence?: string; rows: TreatmentRow[] }[];
   keyMeds?: { indication: string; classes: [string, string][] }[];
   medNotes?: [string, string][]; medFootnote?: string;
   pbs?: { drug: string; listing: string; note: string; url: string }[]; pbsChecked?: string; pbsUnverified?: string;

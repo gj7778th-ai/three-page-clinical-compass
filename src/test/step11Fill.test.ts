@@ -3,7 +3,7 @@ import { additionsFor, appendToArray, gate, gateMissing, NO_DOSE, type Entry, ty
 import { addMissingDifferentials, applySupplement, finishDiagnosticRows, mergeManagement, withMasquerades } from "@/lib/mergedManagement";
 
 const entry = (over: Partial<Entry> = {}): Entry => ({ condition: "Acute appendicitis", features: "Migratory right iliac fossa pain; anorexia; low-grade fever", discriminator: "Pain migrating from the umbilicus to the right iliac fossa", tests: "Full blood count; C-reactive protein; ultrasound", expected: "Raised white cell count and inflamed non-compressible appendix", initialManagement: "Keep nil by mouth, give analgesia and arrange same-day surgical assessment in the emergency department.", medication: "", noMedicineReason: "urgent surgical referral", dose: "", sideEffects: "", contraindications: "", monitoring: "", ...over });
-const need = (n: Need["need"]): Need => ({ condition: "Acute appendicitis", tier: "mustNotMiss", need: n });
+const need = (n: Need["need"]): Need => ({ condition: "Acute appendicitis", rowKey: "acute appendicitis#1", tier: "mustNotMiss", need: n });
 
 describe("Step 11 fill gates", () => {
   it("rejects an entry written for another condition", () => {
@@ -30,7 +30,7 @@ describe("Step 11 fill gates", () => {
   it("only writes the cells the row lacks", () => {
     const a = additionsFor(entry(), need(["discriminator"]));
     expect(a.mgmt).toBeUndefined();
-    expect(Object.keys(a.supplement!).sort()).toEqual(["condition", "discriminator", "source"]);
+    expect(Object.keys(a.supplement!).sort()).toEqual(["condition", "discriminator", "rowKey", "source"]);
   });
   it("accepts authoritative UK guidance without requiring AMH and keeps unsupported doses unverified", () => {
     const base = { medication: "Valaciclovir", sideEffects: "Nausea; headache", contraindications: "Valaciclovir or aciclovir hypersensitivity" };
@@ -44,6 +44,17 @@ describe("Step 11 fill gates", () => {
     expect(result.entry.dose).toBe(NO_DOSE);
     expect(NO_DOSE).toContain("not verified");
     expect(NO_DOSE).toContain("UK");
+  });
+  it("rejects a cross-reference instead of accepting it as cell content", () => {
+    expect(gate(entry({ features: "See investigations" }), need(["features"]), "adult")).toEqual({ reject: "features contains a cross-reference" });
+    expect(gate(entry({ expected: "As above" }), need(["expected"]), "adult")).toEqual({ reject: "expected contains a cross-reference" });
+    expect(gate(entry({ dose: "UK guidance: see NICE prescribing information", medication: "Valaciclovir", sideEffects: "Nausea", contraindications: "Hypersensitivity" }), need(["medicine"]), "adult")).toHaveProperty("entry");
+  });
+  it("fills only the targeted occurrence when two rows share a condition name", () => {
+    const rows = applySupplement([{ tier: "common", condition: "Repeated" }, { tier: "uncommon", condition: "Repeated" }], [{ condition: "Repeated", rowKey: "repeated#2", features: "Second row wording" }]);
+    expect(rows[0]?.features).toBeUndefined();
+    expect(rows[1]?.features).toBe("Second row wording");
+    expect(rows.map(r => r.rowKey)).toEqual(["repeated#1", "repeated#2"]);
   });
   it("never overwrites authored wording", () => {
     const rows = applySupplement([{ tier: "common", condition: "Acute appendicitis", features: "Owner wording" }], [{ condition: "acute appendicitis", features: "Drafted", tests: "Ultrasound" }]);

@@ -12,7 +12,7 @@ import { redesignFor, MASTER_TEMPLATE_SHEETS } from "../src/lib/masterTemplate";
 import { buildRows } from "../src/components/Step11Matrix";
 import { splitDdx } from "../src/lib/ddxTiers";
 import { finishDiagnosticRows, completeDiagnosticRows, mergeManagement, type AddedDifferential, type DdxSupplement } from "../src/lib/mergedManagement";
-import { suppliedClinicalText as has } from "../src/lib/managementCoverage";
+import { suppliedClinicalText as has, crossReferenceText } from "../src/lib/managementCoverage";
 import { clinicalIdentity } from "../src/lib/clinicalMatching";
 import type { Presentation } from "../src/lib/presentations";
 // @ts-expect-error plain module
@@ -26,7 +26,7 @@ const GENETIC = /genetic|hereditary|heredit|familial|inherit|congenital|syndrome
 const CHILD = /child|infant|baby|neonat|newborn|paediatric|juvenile|adolescen|toddler|kawasaki|croup|bronchiolitis|intussusception|pyloric|perthes|slipped|congenital|febrile convulsion|school/i;
 const DIAG = ["features", "discriminator", "tests", "expected"] as const;
 type Field = (typeof DIAG)[number] | "management" | "medicine";
-export type Need = { condition: string; tier: string; need: Field[] };
+export type Need = { condition: string; rowKey: string; tier: string; need: Field[] };
 export type Entry = { condition: string; features: string; discriminator: string; tests: string; expected: string; initialManagement: string; medication: string; noMedicineReason: string; dose: string; sideEffects: string; contraindications: string; monitoring: string };
 
 function sheets() {
@@ -44,18 +44,17 @@ function sheets() {
 export function needs(p: Presentation): Need[] {
   const r = redesignFor(p); if (!r) return [];
   const diagnostic = finishDiagnosticRows(completeDiagnosticRows(p.template?.ddxRows ?? [], buildRows({ ...p, conditionMgmt: r.derived ? p.conditionMgmt : [] } as Parameters<typeof buildRows>[0], splitDdx)), p);
-  const seen = new Set<string>(), out: Need[] = [];
+  const out: Need[] = [];
   for (const row of mergeManagement(diagnostic, r.treatment).rows) {
-    const key = clinicalIdentity(row.condition);
-    if (!key || seen.has(key)) continue;
-    seen.add(key);
+    const key = row.rowKey;
+    if (!key) continue;
     const need: Field[] = DIAG.filter(f => !has(row[f]));
     // Masquerades (owner 29 Dec 2026): diagnostic detail only; treatment stays with the underlying condition's own row or sheet.
-    if (row.tier === "masquerade") { if (need.length) out.push({ condition: row.condition, tier: row.tier, need }); continue; }
+    if (row.tier === "masquerade") { if (need.length) out.push({ condition: row.condition, rowKey: key, tier: row.tier, need }); continue; }
     if (!has(row.management) && !row.treatments?.some(t => has(t.note))) need.push("management");
     const options = row.treatments?.flatMap(t => t.rows) ?? [];
     if (!options.some(o => has(o.drug) || has(o.dose) || has(o.se) || has(o.caution))) need.push("medicine");
-    if (need.length) out.push({ condition: row.condition, tier: row.tier, need });
+    if (need.length) out.push({ condition: row.condition, rowKey: key, tier: row.tier, need });
   }
   return out;
 }
@@ -64,6 +63,7 @@ export function needs(p: Presentation): Need[] {
 export function gate(e: Entry, need: Need, group: string): { entry: Entry } | { reject: string } {
   for (const k of ["condition", "features", "discriminator", "tests", "expected", "initialManagement", "medication", "noMedicineReason", "dose", "sideEffects", "contraindications", "monitoring"] as const) if (typeof e[k] !== "string") return { reject: `${k} is not text` };
   if (clinicalIdentity(e.condition) !== clinicalIdentity(need.condition)) return { reject: "condition name does not match the row" };
+  for (const field of ["features", "discriminator", "tests", "expected", "initialManagement", "medication", "noMedicineReason", "dose", "sideEffects", "contraindications", "monitoring"] as const) if (crossReferenceText(e[field])) return { reject: `${field} contains a cross-reference` };
   const all = Object.values(e).join(" ");
   const brand = all.match(BRANDS); if (brand) return { reject: `brand name ${brand[1]}` };
   if (/as an ai|i cannot|language model/i.test(all)) return { reject: "not sheet text" };
@@ -175,9 +175,9 @@ export function gateMissing(e: Missing, rows: readonly { tier: string; condition
   if (!id || !short) return { reject: "name missing or too long" };
   for (const r of rows) { const rid = clinicalIdentity(r.condition), rshort = bare(r.condition); if (rid === id || rshort === short || (short.length >= 5 && ` ${rshort} `.includes(` ${short} `)) || (rshort.length >= 5 && ` ${short} `.includes(` ${rshort} `))) return { reject: "already listed" }; }
   const masq = e.tier === "masquerade";
-  const g = gate(masq ? { ...e, initialManagement: "", medication: "", noMedicineReason: "", dose: "", sideEffects: "", contraindications: "", monitoring: "" } : e, { condition: name, tier: e.tier, need: masq ? DIAG_CELLS : ALL_CELLS }, group);
+  const g = gate(masq ? { ...e, initialManagement: "", medication: "", noMedicineReason: "", dose: "", sideEffects: "", contraindications: "", monitoring: "" } : e, { condition: name, rowKey: "", tier: e.tier, need: masq ? DIAG_CELLS : ALL_CELLS }, group);
   if ("reject" in g) return g;
-  const a = additionsFor(g.entry, { condition: name, tier: e.tier, need: masq ? DIAG_CELLS : ALL_CELLS });
+  const a = additionsFor(g.entry, { condition: name, rowKey: "", tier: e.tier, need: masq ? DIAG_CELLS : ALL_CELLS });
   return { added: { tier: e.tier, condition: name, features: g.entry.features.trim(), discriminator: g.entry.discriminator.trim(), tests: g.entry.tests.trim(), expected: g.entry.expected.trim(), source: SOURCE }, ...(a.mgmt ? { mgmt: a.mgmt } : {}) };
 }
 
@@ -270,11 +270,11 @@ const sha = (t: string) => createHash("sha256").update(t).digest("hex");
 export function additionsFor(e: Entry, need: Need): { supplement?: DdxSupplement; mgmt?: Record<string, string> } {
   const out: { supplement?: DdxSupplement; mgmt?: Record<string, string> } = {};
   const diag = DIAG.filter(f => need.need.includes(f));
-  if (diag.length) out.supplement = { condition: need.condition, ...Object.fromEntries(diag.map(f => [f, e[f].trim()])), source: SOURCE };
+  if (diag.length) out.supplement = { condition: need.condition, ...(need.rowKey ? { rowKey: need.rowKey } : {}), ...Object.fromEntries(diag.map(f => [f, e[f].trim()])), source: SOURCE };
   const m = need.need.includes("management"), med = need.need.includes("medicine");
   if (m || med) {
     const drug = e.medication.trim();
-    out.mgmt = { condition: need.condition, initialManagement: m ? e.initialManagement.trim() : "", medication: med ? (drug || `No medicine indicated — ${e.noMedicineReason.trim().replace(/\.$/, "")}`) : "", medicines: med ? (drug ? e.dose.trim() : "Not applicable") : "", sideEffects: med ? (drug ? e.sideEffects.trim() : "Not applicable") : "", contraindications: med ? (drug ? e.contraindications.trim() : "Not applicable") : "", monitoring: med || m ? e.monitoring.trim() : "", managementSource: SOURCE };
+    out.mgmt = { condition: need.condition, ...(need.rowKey ? { rowKey: need.rowKey } : {}), initialManagement: m ? e.initialManagement.trim() : "", medication: med ? (drug || `No medicine indicated — ${e.noMedicineReason.trim().replace(/\.$/, "")}`) : "", medicines: med ? (drug ? e.dose.trim() : "Not applicable") : "", sideEffects: med ? (drug ? e.sideEffects.trim() : "Not applicable") : "", contraindications: med ? (drug ? e.contraindications.trim() : "Not applicable") : "", monitoring: med || m ? e.monitoring.trim() : "", managementSource: SOURCE };
   }
   return out;
 }
@@ -288,18 +288,24 @@ function apply(dir: string, write: boolean) {
   for (const [n, list] of [...files].sort((a, b) => a[0] - b[0])) {
     const s = byN.get(n); if (!s) continue;
     const group = patientGroup(s.p.presentation ?? "") as string;
-    const wanted = new Map(needs(s.p).map(x => [clinicalIdentity(x.condition), x]));
-    const supplements: DdxSupplement[] = [], mgmt: Record<string, string>[] = [], log: { condition: string; cells: string[] }[] = [];
-    for (const f of list.sort((a, b) => Number(a.split("-")[1]!.slice(0, -5)) - Number(b.split("-")[1]!.slice(0, -5)))) for (const e of (JSON.parse(readFileSync(resolve(dir, f), "utf8")).entries ?? []) as Entry[]) {
-      const need = wanted.get(clinicalIdentity(e?.condition ?? "")); if (!need) continue;  // already filled or not a row
+    const wanted = new Map(needs(s.p).map(x => [x.rowKey, x]));
+    const supplements: DdxSupplement[] = [], mgmt: Record<string, string>[] = [], log: { condition: string; rowKey: string; cells: string[] }[] = [];
+    for (const f of list.sort((a, b) => Number(a.split("-")[1]!.slice(0, -5)) - Number(b.split("-")[1]!.slice(0, -5)))) {
+      const doc = JSON.parse(readFileSync(resolve(dir, f), "utf8")) as { entries?: Entry[]; asked?: Need[] };
+      for (const [index, e] of (doc.entries ?? []).entries()) {
+      const asked = doc.asked?.[index];
+      // New drafts carry the exact occurrence in `asked`; legacy drafts without it use the first still-empty matching row.
+      const need = asked?.rowKey ? wanted.get(asked.rowKey) : [...wanted.values()].find(x => clinicalIdentity(x.condition) === clinicalIdentity(e?.condition ?? ""));
+      if (!need) continue;  // already filled or not a row
       const g = gate(e, need, group);
       if ("reject" in g) { rejected++; reasons[g.reject] = (reasons[g.reject] ?? 0) + 1; continue; }
-      wanted.delete(clinicalIdentity(need.condition));
+      wanted.delete(need.rowKey);
       if (g.entry.dose === NO_DOSE && e.dose !== NO_DOSE) withheld++;
       const a = additionsFor(g.entry, need);
       if (a.supplement) supplements.push(a.supplement);
       if (a.mgmt) mgmt.push(a.mgmt);
-      log.push({ condition: need.condition, cells: need.need }); cells += need.need.length; rows++;
+      log.push({ condition: need.condition, rowKey: need.rowKey, cells: need.need }); cells += need.need.length; rows++;
+      }
     }
     if (!log.length) continue;
     changed++;

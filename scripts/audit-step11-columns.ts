@@ -3,7 +3,7 @@ import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { redesignFor } from "../src/lib/masterTemplate";
 import { buildRows } from "../src/components/Step11Matrix";
 import { splitDdx } from "../src/lib/ddxTiers";
-import { completeDiagnosticRows, mergeManagement } from "../src/lib/mergedManagement";
+import { completeDiagnosticRows, finishDiagnosticRows, mergeManagement } from "../src/lib/mergedManagement";
 import { missingManagementColumns } from "../src/lib/managementCoverage";
 import type { Presentation } from "../src/lib/presentations";
 
@@ -17,7 +17,7 @@ for (const [number, path] of paths) {
   const r = redesignFor(p);
   if (!r) continue;
   sheets++;
-  const diagnostic = completeDiagnosticRows(p.template?.ddxRows ?? [], buildRows({ ...p, conditionMgmt: r.derived ? p.conditionMgmt : [] } as Parameters<typeof buildRows>[0], splitDdx));
+  const diagnostic = finishDiagnosticRows(completeDiagnosticRows(p.template?.ddxRows ?? [], buildRows({ ...p, conditionMgmt: r.derived ? p.conditionMgmt : [] } as Parameters<typeof buildRows>[0], splitDdx)), p);
   const merged = mergeManagement(diagnostic, r.treatment);
   for (const row of merged.rows) {
     if (row.tier === "masquerade") continue;

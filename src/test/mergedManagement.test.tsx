@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 vi.mock("@tanstack/react-router", () => ({ Link: ({ children }: { children?: ReactNode }) => <a>{children}</a>, useHydrated: () => true }));
 vi.mock("@/lib/owner", () => ({ useAllOverrides: () => ({ data: [] }) }));
-import { completeDiagnosticRows, mergeManagement, treatmentMatches } from "@/lib/mergedManagement";
+import { completeDiagnosticRows, keyDiagnosticRows, mergeManagement, treatmentMatches } from "@/lib/mergedManagement";
 import { MasterSheet } from "@/components/MasterSheet";
 import { Step11Matrix } from "@/components/Step11Matrix";
 import type { Redesign } from "@/lib/masterTemplate";
@@ -37,6 +37,14 @@ describe("merged Part 1 management", () => {
     expect(result.rows[0]?.treatments).toEqual([a, b]);
     expect(result.additional[0]?.treatments).toEqual([c]);
     expect(result.additional[0]?.additionalManagement).toBe(true);
+  });
+  it("attaches a row-specific treatment to only that occurrence of a duplicate name", () => {
+    const rows = keyDiagnosticRows([{ tier: "common", condition: "One" }, { tier: "uncommon", condition: "One" }]);
+    const treatment = { ...tx("One", "first row only"), rowKey: rows[0]!.rowKey };
+    const result = mergeManagement(rows, [treatment]);
+    expect(result.rows[0]?.treatments).toEqual([treatment]);
+    expect(result.rows[1]?.treatments).toEqual([]);
+    expect(result.additional).toEqual([]);
   });
   it("keeps legacy management notes but removes empty option placeholders when a regimen is supplied", () => {
     const legacy = { condition: "One", note: "Original non-drug action", rows: [{ line: "", drug: "", dose: "", se: "", caution: "" }] };
@@ -72,6 +80,7 @@ describe("merged Part 1 management", () => {
     expect(dom.querySelector('[data-s11-group="C"] button')?.getAttribute("aria-expanded")).toBe("false");
     expect(dom.querySelector('[data-s11-group="F"]')?.textContent).toContain("F. Treatment by clinical scenario");
     expect(html).not.toContain("Additional existing management entries");
+    expect(html).not.toMatch(/See the (?:related diagnosis|condition’s medication|medication columns)/);
   });
   it("reports missing management but excludes additional masquerade writing", () => {
     const result = mergeManagement([{ tier: "common", condition: "Missing" }, { tier: "mustNotMiss", condition: "Emergency", management: "Existing urgent action" }, { tier: "masquerade", condition: "Masquerade" }], []);

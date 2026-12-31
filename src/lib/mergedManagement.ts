@@ -1,10 +1,21 @@
 import { clinicalIdentity } from "./clinicalMatching";
 import type { Redesign } from "./masterTemplate";
 
-export type DiagnosticRow = { tier: string; condition: string; listedMasquerade?: boolean; addedDifferential?: boolean; aliasOf?: string | undefined; features?: string | undefined; discriminator?: string | undefined; tests?: string | undefined; expected?: string | undefined; management?: string | undefined; disposition?: string | undefined };
-export type DdxSupplement = { condition: string; features?: string; discriminator?: string; tests?: string; expected?: string; source?: string };
+export type DiagnosticRow = { tier: string; condition: string; rowKey?: string; listedMasquerade?: boolean; addedDifferential?: boolean; aliasOf?: string | undefined; features?: string | undefined; discriminator?: string | undefined; tests?: string | undefined; expected?: string | undefined; management?: string | undefined; disposition?: string | undefined };
+export type DdxSupplement = { condition: string; rowKey?: string; features?: string; discriminator?: string; tests?: string; expected?: string; source?: string };
 export type ManagementDetail = Redesign["treatment"][number];
 export type ManagedRow = DiagnosticRow & { treatments?: ManagementDetail[]; additionalManagement?: boolean };
+
+/** Stable within the existing row order; the occurrence number keeps same-name rows independent. */
+export function keyDiagnosticRows<T extends DiagnosticRow>(rows: readonly T[]): (T & { rowKey: string })[] {
+  const occurrences = new Map<string, number>();
+  return rows.map((row, index) => {
+    const base = clinicalIdentity(row.condition) || row.condition.trim().toLowerCase() || `row-${index + 1}`;
+    const occurrence = (occurrences.get(base) ?? 0) + 1;
+    occurrences.set(base, occurrence);
+    return { ...row, rowKey: `${base}#${occurrence}` };
+  });
+}
 
 /** Only a full clinical identity or an author's explicit covers mapping can join treatment to a diagnosis. */
 export function treatmentMatches(treatment: ManagementDetail, condition: string): boolean {
@@ -30,10 +41,16 @@ export function completeDiagnosticRows(authored: readonly DiagnosticRow[], liste
 const blank = (value?: string) => !value?.trim() || /^(?:—|-)$/.test(value.trim());
 /** Development-time additions fill only cells that are still empty; authored wording always wins. */
 export function applySupplement<T extends DiagnosticRow>(rows: readonly T[], supplement: readonly DdxSupplement[] | undefined): T[] {
-  if (!supplement?.length) return [...rows];
-  const byName = new Map(supplement.map(s => [clinicalIdentity(s.condition), s]));
-  return rows.map(row => {
-    const extra = byName.get(clinicalIdentity(row.condition));
+  const keyed = keyDiagnosticRows(rows);
+  if (!supplement?.length) return keyed;
+  const byKey = new Map<string, DdxSupplement>(), byName = new Map<string, DdxSupplement>();
+  for (const item of supplement) {
+    if (item.rowKey) { if (!byKey.has(item.rowKey)) byKey.set(item.rowKey, item); }
+    else if (!byName.has(clinicalIdentity(item.condition))) byName.set(clinicalIdentity(item.condition), item);
+  }
+  return keyed.map(row => {
+    // New supplements are occurrence-specific. Legacy name-only supplements remain readable without filling new duplicate rows by reference.
+    const extra = byKey.get(row.rowKey) ?? byName.get(clinicalIdentity(row.condition));
     if (!extra) return row;
     const next = { ...row };
     for (const field of ["features", "discriminator", "tests", "expected"] as const) if (blank(next[field]) && extra[field]?.trim()) next[field] = extra[field];
@@ -96,9 +113,9 @@ export function linkedDiagnosis<T extends DiagnosticRow>(treatment: ManagementDe
 export function mergeManagement(rows: readonly DiagnosticRow[], treatments: readonly ManagementDetail[]): { rows: ManagedRow[]; additional: ManagedRow[]; table: ManagedRow[]; missing: string[] } {
   const used = new Set<ManagementDetail>();
   // Listed masquerades never take a treatment entry (owner rule: no new masquerade treatment); such entries stay in the scenario group as before.
-  const exact = rows.map(row => { const m = row.listedMasquerade ? [] : treatments.filter(t => treatmentMatches(t, row.condition)); m.forEach(t => used.add(t)); return m; });
+  const exact = rows.map(row => { const m = row.listedMasquerade ? [] : treatments.filter(t => t.rowKey ? t.rowKey === row.rowKey : treatmentMatches(t, row.condition)); m.forEach(t => used.add(t)); return m; });
   for (const t of treatments) {
-    if (used.has(t)) continue;
+    if (used.has(t) || t.rowKey) continue;
     const target = linkedDiagnosis(t, rows);
     if (!target) continue;
     exact[rows.indexOf(target)]!.push(t); used.add(t);
