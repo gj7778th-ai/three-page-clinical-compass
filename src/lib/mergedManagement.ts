@@ -40,7 +40,7 @@ export function completeDiagnosticRows(authored: readonly DiagnosticRow[], liste
 
 const blank = (value?: string) => !value?.trim() || /^(?:—|-)$/.test(value.trim());
 /** Development-time additions fill only cells that are still empty; authored wording always wins. */
-export function applySupplement<T extends DiagnosticRow>(rows: readonly T[], supplement: readonly DdxSupplement[] | undefined): T[] {
+export function applySupplement<T extends DiagnosticRow>(rows: readonly T[], supplement: readonly DdxSupplement[] | undefined): (T & { rowKey: string })[] {
   const keyed = keyDiagnosticRows(rows);
   if (!supplement?.length) return keyed;
   const byKey = new Map<string, DdxSupplement>(), byName = new Map<string, DdxSupplement>();
@@ -48,9 +48,13 @@ export function applySupplement<T extends DiagnosticRow>(rows: readonly T[], sup
     if (item.rowKey) { if (!byKey.has(item.rowKey)) byKey.set(item.rowKey, item); }
     else if (!byName.has(clinicalIdentity(item.condition))) byName.set(clinicalIdentity(item.condition), item);
   }
+  const nameUsed = new Set<string>();
   return keyed.map(row => {
-    // New supplements are occurrence-specific. Legacy name-only supplements remain readable without filling new duplicate rows by reference.
-    const extra = byKey.get(row.rowKey) ?? byName.get(clinicalIdentity(row.condition));
+    // New supplements are occurrence-specific. A legacy name-only supplement fills the first row of that name only, so same-name rows never share wording.
+    const id = clinicalIdentity(row.condition);
+    const first = !nameUsed.has(id);
+    nameUsed.add(id);
+    const extra = byKey.get(row.rowKey) ?? (first ? byName.get(id) : undefined);
     if (!extra) return row;
     const next = { ...row };
     for (const field of ["features", "discriminator", "tests", "expected"] as const) if (blank(next[field]) && extra[field]?.trim()) next[field] = extra[field];
@@ -113,7 +117,8 @@ export function linkedDiagnosis<T extends DiagnosticRow>(treatment: ManagementDe
 export function mergeManagement(rows: readonly DiagnosticRow[], treatments: readonly ManagementDetail[]): { rows: ManagedRow[]; additional: ManagedRow[]; table: ManagedRow[]; missing: string[] } {
   const used = new Set<ManagementDetail>();
   // Listed masquerades never take a treatment entry (owner rule: no new masquerade treatment); such entries stay in the scenario group as before.
-  const exact = rows.map(row => { const m = row.listedMasquerade ? [] : treatments.filter(t => t.rowKey ? t.rowKey === row.rowKey : treatmentMatches(t, row.condition)); m.forEach(t => used.add(t)); return m; });
+  // A name-only treatment entry joins the first row of that name only (owner 31 Dec 2026: every row filled independently); later same-name rows need their own rowKey entry.
+  const exact = rows.map(row => { const m = row.listedMasquerade ? [] : treatments.filter(t => t.rowKey ? t.rowKey === row.rowKey : !used.has(t) && treatmentMatches(t, row.condition)); m.forEach(t => used.add(t)); return m; });
   for (const t of treatments) {
     if (used.has(t) || t.rowKey) continue;
     const target = linkedDiagnosis(t, rows);

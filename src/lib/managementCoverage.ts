@@ -3,7 +3,7 @@ import type { ManagedRow } from "./mergedManagement";
 /** A reference to another row or column is not clinical content for this cell. */
 export function crossReferenceText(value?: string): boolean {
   const text = value?.trim() ?? "";
-  return /^(?:↑|↓|↔|→)$/.test(text) || /\b(?:as above|as below|as per above|as per below|same as above|same as below|ditto)\b|\b(?:see|refer to)\s+(?:the\s+)?(?:row|column|condition|management|investigations?|expected findings?|cardinal features?|adult dose|medication|step\s*\d+|above|below)\b/i.test(text);
+  return /^(?:↑|↓|↔|→)$/.test(text) || /\b(?:as above|as below|as per above|as per below|same as above|same as below|ditto)\b|\b(?:see|refer to)\s+(?:the\s+)?(?:row|column|condition|management|investigations?|expected findings?|cardinal features?|adult dose|medication|step\s*\d+|above|below)\b|\b(?:see|refer to)\s+(?:the\s+)?(?:(?:cardinal\s+)?features?|discriminat\w+(?:\s+clues?)?|distinguishing\s+clues?|tests?|treatment|disposition)\s*(?:columns?\s*)?(?:$|[.;,)])/i.test(text);
 }
 
 /** Presence is not clinical verification; placeholders and cross-references never count as complete. */

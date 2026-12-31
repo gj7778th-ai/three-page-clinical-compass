@@ -13,7 +13,11 @@ describe("small sourced Step 11 batch, 30 December", () => {
   const p = { ...JSON.parse(text), number: 3053 } as Presentation;
   const audit = JSON.parse(readFileSync("docs/audits/step11-source-batch-20261230.json", "utf8"));
   it("preserves every original byte through reversible append operations", () => {
+    // Later batches appended after this one: undo them first, newest first, checking each recorded starting hash.
+    const later = JSON.parse(readFileSync("docs/audits/step11-source-batch-20261231.json", "utf8"));
     let original = text;
+    for (const op of [...later.preservation.ops].reverse()) original = original.slice(0, op.at) + op.original + original.slice(op.at + op.length);
+    expect(createHash("sha256").update(original).digest("hex")).toBe(later.preservation.preSha256);
     for (const op of [...audit.preservation.ops].reverse()) original = original.slice(0, op.at) + op.original + original.slice(op.at + op.length);
     expect(createHash("sha256").update(original).digest("hex")).toBe(audit.preservation.preSha256);
   });
@@ -33,6 +37,14 @@ describe("small sourced Step 11 batch, 30 December", () => {
       expect(change.sources.every((s: { accessed: string; url: string }) => s.accessed === "2026-12-30" && s.url.startsWith("https://"))).toBe(true);
     });
   }
+  it("fills the cardiac amyloidosis row by its own row identity, 31 December", () => {
+    const row = rows.find(x => x.rowKey === "cardiac amyloidosis or treatable storage disease#1")!;
+    expect(emptyDiagnosticColumns(row)).toEqual([]);
+    expect(row.discriminator).toContain("carpal tunnel");
+    expect(row.expected).toContain("bone scintigraphy");
+    expect(row.treatments?.some(t => t.note?.includes("urgent haematology review"))).toBe(true);
+    expect(row.treatments?.flatMap(t => t.rows).some(x => x.drug || x.dose)).toBe(false);
+  });
   it("does not turn specialist-directed treatment into no medicine indicated", () => {
     expect(p.conditionMgmt?.filter(x => x.condition === "Fabry disease" || x.condition === "Pompe disease").every(x => !x.medication && !x.medicines)).toBe(true);
   });

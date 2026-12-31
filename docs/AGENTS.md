@@ -1,0 +1,1 @@
+- Future enhancement work consults docs/master-platform-enhancement-instructions.md (owner upload 31 Dec 2026, verbatim) with docs/master-platform-enhancement-differences.md; existing owner rules win where they differ — why: saved for later phases without overriding current rules.

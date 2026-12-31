@@ -1,5 +1,12 @@
 # Open tasks (newest first)
 
+## 31 Dec 2026 — requests since 29 Dec 7:30 pm (plan approved 09:02 UTC; Parts 4 and 5 untouched)
+- [x] Step 11 build errors fixed (applySupplement return type, typed test rows).
+- [x] Independent rows: name-only supplements and treatment entries fill the first same-name row only; audit docs/audits/step11-classified-20261231.json (0 cross-referencing cells; 1 row lost a shared treatment).
+- [x] Sheet 3053 cardiac amyloidosis row: discriminator, expected findings, management (docs/audits/step11-source-batch-20261231.json).
+- [x] Master Platform Enhancement document saved to docs/ with a differences note.
+- [ ] Bulk Step 11 writing and Medication Reference enrichment: waits on AI credits.
+
 ## 29 Dec 2026 — captions, added signs, Step 11 completion, AMC cards (plan approved 06:47 UTC; Parts 4 and 5 untouched)
 - [ ] Signs chapters: "＋ Add caption" under every uncaptioned picture, filter for uncaptioned pictures, "＋ Add a sign" per section (table sign_additions), pictures via existing spaces.
 - [ ] Step 11: fill empty cells incl. masquerade diagnostic detail (no masquerade treatment); add missing differentials (ddxAdded); drafts in /tmp/s11 → drafts/ai-generated/step11; apply, sync, audit docs/audits/step11-fill-20261229.json.

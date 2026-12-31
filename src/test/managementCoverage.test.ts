@@ -20,9 +20,10 @@ describe("individual Step 11 column coverage", () => {
     expect(missingManagementColumns(row)).toEqual(["discriminator", "expected", "drug", "dose", "se", "caution"]);
     expect(suppliedClinicalText("See management")).toBe(false);
     expect(suppliedClinicalText("See NICE prescribing information")).toBe(true);
+    expect(suppliedClinicalText("See features of raised intracranial pressure on fundoscopy")).toBe(true);
   });
   it("requires every medication option to carry its own safety details", () => {
-    const row: ManagedRow = { tier: "common", condition: "Example", features: "Finding", tests: "Indicated test", management: "Action", disposition: "Specific review", treatments: [{ condition: "Example", rows: [{ line: "", drug: "One", dose: "One dose", se: "One effect", caution: "One precaution" }, { line: "", drug: "Two", dose: "Two dose", se: "", caution: "Two precaution" }] }] };
+    const row: ManagedRow = { tier: "common", condition: "Example", features: "Finding", discriminator: "Clue", tests: "Indicated test", expected: "Result", management: "Action", disposition: "Specific review", treatments: [{ condition: "Example", rows: [{ line: "", drug: "One", dose: "One dose", se: "One effect", caution: "One precaution" }, { line: "", drug: "Two", dose: "Two dose", se: "", caution: "Two precaution" }] }] };
     expect(missingManagementColumns(row)).toEqual(["se"]);
   });
   it("excludes additional masquerade writing", () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { additionsFor, appendToArray, gate, gateMissing, NO_DOSE, type Entry, type Missing, type Need } from "../../scripts/fill-step11";
-import { addMissingDifferentials, applySupplement, finishDiagnosticRows, mergeManagement, withMasquerades } from "@/lib/mergedManagement";
+import { addMissingDifferentials, applySupplement, finishDiagnosticRows, mergeManagement, withMasquerades, type DiagnosticRow, type ManagementDetail } from "@/lib/mergedManagement";
 
 const entry = (over: Partial<Entry> = {}): Entry => ({ condition: "Acute appendicitis", features: "Migratory right iliac fossa pain; anorexia; low-grade fever", discriminator: "Pain migrating from the umbilicus to the right iliac fossa", tests: "Full blood count; C-reactive protein; ultrasound", expected: "Raised white cell count and inflamed non-compressible appendix", initialManagement: "Keep nil by mouth, give analgesia and arrange same-day surgical assessment in the emergency department.", medication: "", noMedicineReason: "urgent surgical referral", dose: "", sideEffects: "", contraindications: "", monitoring: "", ...over });
 const need = (n: Need["need"]): Need => ({ condition: "Acute appendicitis", rowKey: "acute appendicitis#1", tier: "mustNotMiss", need: n });
@@ -51,10 +51,18 @@ describe("Step 11 fill gates", () => {
     expect(gate(entry({ dose: "UK guidance: see NICE prescribing information", medication: "Valaciclovir", sideEffects: "Nausea", contraindications: "Hypersensitivity" }), need(["medicine"]), "adult")).toHaveProperty("entry");
   });
   it("fills only the targeted occurrence when two rows share a condition name", () => {
-    const rows = applySupplement([{ tier: "common", condition: "Repeated" }, { tier: "uncommon", condition: "Repeated" }], [{ condition: "Repeated", rowKey: "repeated#2", features: "Second row wording" }]);
+    const twins: DiagnosticRow[] = [{ tier: "common", condition: "Repeated" }, { tier: "uncommon", condition: "Repeated" }];
+    const rows = applySupplement(twins, [{ condition: "Repeated", rowKey: "repeated#2", features: "Second row wording" }]);
     expect(rows[0]?.features).toBeUndefined();
     expect(rows[1]?.features).toBe("Second row wording");
     expect(rows.map(r => r.rowKey)).toEqual(["repeated#1", "repeated#2"]);
+  });
+  it("gives a name-only supplement and treatment entry to the first same-name row only", () => {
+    const input: DiagnosticRow[] = [{ tier: "common", condition: "Repeated" }, { tier: "uncommon", condition: "Repeated" }];
+    const rows = applySupplement(input, [{ condition: "Repeated", features: "Legacy wording" }]);
+    expect(rows.map(r => r.features)).toEqual(["Legacy wording", undefined]);
+    const merged = mergeManagement(rows, [{ condition: "Repeated", rows: [{ line: "First line", drug: "Paracetamol", dose: "1 g", se: "", caution: "" }] } as ManagementDetail]);
+    expect(merged.rows.map(r => r.treatments?.length ?? 0)).toEqual([1, 0]);
   });
   it("never overwrites authored wording", () => {
     const rows = applySupplement([{ tier: "common", condition: "Acute appendicitis", features: "Owner wording" }], [{ condition: "acute appendicitis", features: "Drafted", tests: "Ultrasound" }]);
