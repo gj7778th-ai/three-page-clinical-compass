@@ -75,3 +75,31 @@ The bulk of Step 11 (about 16,800 rows without management) and the Medication Re
 - Pictures: perceptual-hash dedupe against `src/assets/signs*`, `signs-dec29` and uploaded-plate pointers; `lovable-assets create --batch`; pointers under `src/assets/signs-dec31/`; register merged into the sign-picture manifest; queue rendered through the existing withheld-picture list and `PictureTools`.
 - Tests: importer never overwrites, row independence, no brand names, masquerade rows diagnostic-only; picture register parity (every non-duplicate picture placed exactly once).
 - Checks: focused tests, build log, desktop and phone view of sheet 3053, one Batch 05 sheet and the three sign chapters.
+
+## Later uploads (added 31 Dec, 21:05)
+
+### What they contain (checked)
+- Picture archives named "1000 Images", "50 Sign Illustrations" and "100 Individual Sign Illustrations" arrived many times; identical copies are counted once. The 100-illustration set (numbered from 1201, with its own picture-to-sign list) starts with the same pictures as the 50 set.
+- The two Word documents (Paediatric Signs, Clinical and Physical Signs) are byte-for-byte the files already imported on 29 December. They are not imported again.
+- Signs volumes 01–04, Histopathology, Musculoskeletal and Paediatric image collection: "source reconstruction" pages with original sign numbers kept (25 paediatric, 150 radiology, 50 pathology entries). They state that pictures were carried over by position and that the match to each sign needs checking. Two still contain pasted chat remarks.
+- Signs page archives: only Part 09 (pages 254–282) and Part 10 (pages 283–319) arrived; Parts 01–08 did not.
+- Reference Book (1,187 pages): the same six sign sections plus Preventive Care and Fitness to Fly; its cover calls it a partial compilation, not validated.
+- Final Full, Final Three Page, Final AMC and Physical Examinations Revised archives: one PDF per examination module (PE-01 to PE-66) and 31 AMC cards, made from a snapshot of the app. Full part 04 (PE-45 to PE-60 apart from Part 06) did not arrive.
+- Preventive Care: 61 existing sheets (P1458 onwards) as full and three-page PDFs made from the app, plus a 30-page "Revised" file of new short sheets (PC01 onwards) marked "educational draft, eligibility and intervals require verification".
+- Fitness to Fly: full and three-page PDFs for sheet P2272, one of the nine sheets the outside tool rebuilt because it could not read the original.
+
+### Work
+1. Signs: use the numbered sign lists (1201 onwards paediatric, 1501 onwards pathology and optical, 2301 onwards bone, joint and vascular) to attach each numbered picture to the sign entry of the same number or name. Entries the app lacks are added whole, with heading, finding, interpretation and picture kept together. Pasted chat remarks are left out. Pictures whose match is doubtful go to the owner and editor queue rather than onto a sign.
+2. Examination modules: compare the module PDFs and 31 AMC cards with the app's examination sheets; add missing sections, special tests and pictures in full, replace nothing. The AMC cards supply the layout for the numbered-step rewrite.
+3. Preventive Care: the 61 sheets already exist in the app, so they are compared, not re-imported. The new PC short sheets are checked against the RACGP Red Book, Australian Immunisation Handbook and the NACCHO–RACGP National Guide before any wording is added to the matching sheet.
+4. Fitness to Fly: compare with the app's own sheet P2272 and add only checked material that is missing; the rebuilt version does not replace the original.
+5. Reference Book: cross-check only, since it repeats the files above.
+
+## Order of work
+1. Step 11 importer and the 110 same-row cells, then the checked draft cells.
+2. Picture and sign import with the owner and editor queue, including the caption-saving fix.
+3. Examination modules and AMC card layout.
+4. Preventive Care and Fitness to Fly comparison.
+5. Register check and report.
+
+Each stage is saved and reported separately with exact counts. Nothing is published.
