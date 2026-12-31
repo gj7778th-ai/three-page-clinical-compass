@@ -20,6 +20,10 @@ So these uploads do not fill Step 11. They add about 640 draft cells on 173 shee
 - Additional 500 set: 90 with a sign name, 124 with a caption guessed by text recognition, 246 with only a topic and no identified finding, 40 computer-made (the 40-cell teaching grid cut into single pictures).
 - No picture in either register is linked to an existing sign entry, and each register says to confirm the picture matches before use.
 
+### History and Physical Examination PDF (F0)
+- 418 pages, 66 modules (PE-01 All Types of Clinical Histories to PE-66 Cardiac Devices), 198 pictures. Its cover says it is a "source-preserving" compilation that has not been independently audited.
+- Its module list matches the examination sheets the app already has, including the AMC short cards (PE-44).
+
 ## Step 11 work
 
 1. Build one importer for these table files that writes only into cells that are still empty in the app, one row at a time by row position and full condition name, never across rows or columns, and never over existing or owner-saved wording.
@@ -39,6 +43,13 @@ So these uploads do not fill Step 11. They add about 640 draft cells on 173 shee
 5. Computer-made pictures (140): owner and editor queue only, labelled as illustrations, not shown to readers as patient findings until accepted. The 40-cell grid itself is not added as a poster.
 6. Pathology pictures follow the existing rule (main Atlas page). Existing Edit, Replace, Hide, Delete and Caption tools apply to every added picture.
 7. Pictures are stored as hosted picture links, not inside the app's code.
+
+## History and Physical Examination PDF work
+
+1. Compare each of the 66 modules with the matching examination sheet in the app, text and pictures.
+2. Where the PDF holds a module, section or picture the app lacks, add it to that sheet in full; where the app already has it, change nothing. No sheet is replaced or shortened.
+3. Report module by module: identical, added to, or differing (with what differs) so you can decide on any conflicting wording.
+4. Rewrite the AMC physical examination cards as numbered steps and dot points in the same pass, since PE-44 is that sheet.
 
 ## Not touched
 Parts 4 and 5, existing sheet numbers and links, existing wording, publishing.
