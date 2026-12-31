@@ -14,6 +14,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { examModule, examPlates } from "@/lib/examModules";
 import { POSTERS } from "@/data/posters";
+import { SheetSummary } from "@/components/SheetSummary";
 
 export const Route = createFileRoute("/exam/$slug")({
   loader: ({ params }) => {
@@ -55,6 +56,7 @@ function ExamSheet() {
       <SheetNav items={NAV_E} slug={slug} route="/exam/$slug" back="/exam" backLabel="All examination sheets" />
       <OwnerToolbar kind={(slug === "history" ? "history" : "exam")} id={slug} source={html ?? ""} format="html" />
       <h1 className="my-2 rounded-md bg-primary px-4 py-2 font-display text-2xl font-bold text-primary-foreground">{m.title} – Examination Sheet</h1>
+      <SheetSummary kind="exam" id={slug} />
       {steps && <section className="sec teal mb-3" aria-labelledby="illustrated-exam-heading">
         <h2 id="illustrated-exam-heading" className="sec-h">Illustrated examination sequence</h2>
         <p className="p-3 text-sm">Explain the examination, obtain consent, check pain and offer an appropriate chaperone when indicated. Choose only the manoeuvres needed. A positive finding supports a differential, but rarely establishes it alone. Stop and escalate if unsafe.</p>

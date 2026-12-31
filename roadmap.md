@@ -368,3 +368,8 @@ Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only
 - [ ] Telehealth 26 sheets: apply sourced amendments after checking each link
 - [ ] Preventive Care PC short sheets and Fitness to Fly: compare and add checked material
 - [ ] Register check: 2,716 listed items open in the app
+- [ ] Owner rule 31 Dec 21:16: uploads are information only, never copied in; add 2–3 page summaries to presentations, physical examination chapters and AMC sheets (plan: .lovable/plan/plan-use-the-uploaded-files-as-information-…)
+- [ ] Signs PDFs received 21:19 (Neurological, Peripheral nerve, Paediatric signs, Histopathology, Musculoskeletal, Radiology, Pathology): use as information for sign entries in the signs stage
+- [x] Summary panel (closed by default, prints alone) on 64 physical examination chapters, from the three-page edition; AMC short cards already are numbered steps with dot points, so they get no separate panel
+- [ ] Summaries for the 2,388 presentations (volumes Q1–Q6), chapter by chapter, with the check that withholds lines disagreeing with the current sheet
+- [ ] Cardiovascular examination summary: the three tables on its second page (signs, murmurs, manoeuvres) could not be read reliably and are left out
