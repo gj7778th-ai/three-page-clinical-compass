@@ -24,6 +24,11 @@ So these uploads do not fill Step 11. They add about 640 draft cells on 173 shee
 - 418 pages, 66 modules (PE-01 All Types of Clinical Histories to PE-66 Cardiac Devices), 198 pictures. Its cover says it is a "source-preserving" compilation that has not been independently audited.
 - Its module list matches the examination sheets the app already has, including the AMC short cards (PE-44).
 
+### Book volume PDFs (F1–F6, Q0, Q1, Master Contents and Index)
+- These are printed copies of the app's own sheets: each page is stamped "Source export, 30 Dec 2026" and the covers say the content has not been independently audited. F1 alone is 6,112 pages; Q1 is the three-page edition of the same 400 sheets (1,227 pages).
+- The Master Index (146 pages) lists 2,388 presentations, 66 examination modules, 255 emergency pathways and six sign sections across 16 volumes. Nine volumes arrived; Q2–Q6 and the emergency and atlas volumes did not.
+- They hold no new clinical text for Step 11; the empty cells in the app are empty in these pages too.
+
 ## Step 11 work
 
 1. Build one importer for these table files that writes only into cells that are still empty in the app, one row at a time by row position and full condition name, never across rows or columns, and never over existing or owner-saved wording.
@@ -50,6 +55,12 @@ So these uploads do not fill Step 11. They add about 640 draft cells on 173 shee
 2. Where the PDF holds a module, section or picture the app lacks, add it to that sheet in full; where the app already has it, change nothing. No sheet is replaced or shortened.
 3. Report module by module: identical, added to, or differing (with what differs) so you can decide on any conflicting wording.
 4. Rewrite the AMC physical examination cards as numbered steps and dot points in the same pass, since PE-44 is that sheet.
+
+## Book volume PDF work
+
+1. Do not import the volumes back into the app, because that would copy the app onto itself and could undo corrections made since 30 December.
+2. Use the Master Index as a checklist: confirm every listed presentation, examination module and emergency pathway opens in the app, and report any that are listed but missing.
+3. Optional, only if you say so: keep the volumes as an owner-only download shelf (not public, not for subscribers). They total about 330 MB, so they would be stored once as hosted files, with no duplicate copies.
 
 ## Not touched
 Parts 4 and 5, existing sheet numbers and links, existing wording, publishing.
