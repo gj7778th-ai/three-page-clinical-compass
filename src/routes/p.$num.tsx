@@ -24,6 +24,7 @@ import { useIsOwner, useOverride, useAllOverrides, applyJsonOverride } from "@/l
 import { AdminSheets } from "@/components/AdminSheets";
 import { adminKind, isRequestPresentation } from "@/lib/nonClinical";
 import { QuickLookCard } from "@/components/QuickLookCard";
+import { SheetSummary } from "@/components/SheetSummary";
 import { ReviewBox, CitationList } from "@/components/SheetReview";
 import { SheetOne, SheetExam, SheetTwo, SheetThree, SheetFour } from "@/components/Sheets";
 import { ModifiedPresentation, ClinicalModules } from "@/components/ModifiedPresentation";
@@ -86,8 +87,9 @@ function Page() {
   const ctx = chapterContext(p.number, (n) => builtNumbers.has(n) && !hidden.has(n));
   const prev = ctx?.prev, next = ctx?.next;
   const cnav = ctx && <ChapterNav name={ctx.name} slug={ctx.slug} prev={prev} next={next} />;
+  const teleconsultation = (base.number >= 2613 && base.number <= 2637) || base.number === 3121;
   return (
-    <div className={master ? "chest-pain-page" : undefined}>
+    <div className={master ? "chest-pain-page" : teleconsultation ? "teleconsultation-page" : undefined}>
       {!isReferenceChapter(p.number) && (
       <nav aria-label="Presentation quick navigation" className="no-print sticky top-0 z-10 flex flex-wrap items-center gap-2 bg-navy px-2 py-2 sm:gap-3 sm:px-4 text-primary-foreground">
         <Link to="/book" hash={ctx ? `chapter-${ctx.slug}` : ""} className="shrink-0 font-display text-lg font-bold">← <span className="hidden sm:inline">Back to chapter</span><span className="sm:hidden">Chapter</span></Link>
@@ -103,6 +105,8 @@ function Page() {
         <p className="no-print mx-auto mt-3 max-w-5xl rounded-md border bg-card px-3 py-2 text-sm">Skin presentation: follow the <Link to="/ref/$slug" params={{ slug: "dermatology-scheme" }} className="font-semibold underline">dermatology consultation scheme</Link> (describe the lesion, pattern, pathways, biopsy and dermoscopy).</p>
       )}
       <OwnerToolbar kind="presentation" id={String(base.number)} source={base} />
+      {!ov?.body && <div className="mx-auto w-full max-w-5xl px-3 pt-3"><SheetSummary kind="pres" id={String(base.number)} /></div>}
+      {!ov?.body && teleconsultation && <div className="mx-auto w-full max-w-5xl px-3"><SheetSummary kind="teleconsult" id={String(base.number)} /></div>}
       {!master && !isReferenceChapter(p.number) && <PresentationNavigator scope={sheetScope} sheetKey={base.number} />}
       {!master && !isReferenceChapter(p.number) && <StepControls />}
       <div key={base.number} ref={sheetScope} className="sheet-wrap presentation-sheet-wrap flex flex-col overflow-x-auto">

@@ -5,6 +5,11 @@ import { decide, doseCore, pairs, parseCsv } from "../../scripts/import-step11-u
 import type { Presentation } from "@/lib/presentations";
 
 const audit = JSON.parse(readFileSync("docs/audits/step11-upload-import-20261231.json", "utf8")) as { totals: { rowsFilled: number; cellsFilled: number }; sheets: Record<string, { path: string; preSha256: string; ops: { at: number; length: number; original: string }[]; added: { condition: string; rowKey: string; medication: string; dose: string }[] }> };
+const safetyAudit = JSON.parse(readFileSync("docs/audits/step11-upload-safety-20261231.json", "utf8")) as { sheets: Record<string, { ops: { at: number; length: number; original: string }[] }> };
+const beforeSafety = (n: string, text: string) => {
+  for (const op of [...(safetyAudit.sheets[n]?.ops ?? [])].reverse()) text = text.slice(0, op.at) + op.original + text.slice(op.at + op.length);
+  return text;
+};
 
 describe("Step 11 upload import, 31 December", () => {
   it("reads quoted cells with commas", () => {
@@ -13,8 +18,8 @@ describe("Step 11 upload import, 31 December", () => {
     expect(doseCore("1 g orally every 4–6 hours, maximum 4 g/day in adults")).toBe("1 g orally every 4-6 hours, maximum 4 g/day");
   });
   it("keeps every original byte: each sheet reverses to its recorded starting hash", () => {
-    for (const s of Object.values(audit.sheets)) {
-      let text = readFileSync(s.path, "utf8");
+    for (const [n, s] of Object.entries(audit.sheets)) {
+      let text = beforeSafety(n, readFileSync(s.path, "utf8"));
       for (const op of [...s.ops].reverse()) text = text.slice(0, op.at) + op.original + text.slice(op.at + op.length);
       expect(createHash("sha256").update(text).digest("hex")).toBe(s.preSha256);
     }
@@ -37,7 +42,7 @@ describe("Step 11 upload import, 31 December", () => {
   });
   it("refuses a dose that is not in the row's own management wording", () => {
     const [n, s] = Object.entries(audit.sheets)[0]!;
-    let text = readFileSync(s.path, "utf8");
+    let text = beforeSafety(n, readFileSync(s.path, "utf8"));
     for (const op of [...s.ops].reverse()) text = text.slice(0, op.at) + op.original + text.slice(op.at + op.length);
     const p = { ...JSON.parse(text), number: Number(n) } as Presentation, a = s.added[0]!;
     expect(decide(p, { number: Number(n), condition: a.condition, medication: a.medication, dose: a.dose })).toEqual({ rowKey: a.rowKey });

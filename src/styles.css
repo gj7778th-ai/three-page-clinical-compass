@@ -430,6 +430,15 @@ body.privileged, body.privileged .sheet, body.privileged .exam-module, body.priv
 /* GP Atlas presentation density and wayfinding. No fixed blank screen pages. */
 .presentation-sheet-wrap { gap: 10px; padding-block: 8px; }
 .presentation-sheet-wrap .sheet { gap: 1mm; padding: 2.5mm; border-radius: 8px; }
+@media screen {
+  .teleconsultation-page { min-width: 0; max-width: 100%; }
+  .teleconsultation-page .sheet { width: min(100%, 297mm); min-width: 0; }
+  .teleconsultation-page .sheet table { width: 100%; table-layout: fixed; overflow-wrap: anywhere; }
+  .teleconsultation-page .sheet .sheet-folio { flex-wrap: wrap; }
+}
+@media screen and (max-width: 640px) {
+  .teleconsultation-page .sheet .ticks { grid-template-columns: minmax(0, 1fr); }
+}
 .presentation-sheet-wrap .sec { border-width: 1px; border-left-width: 3px; border-radius: 1.8mm; }
 .presentation-sheet-wrap .sec-h { color: var(--primary-foreground); padding: 0.7mm 1.4mm; background: linear-gradient(105deg, color-mix(in oklch,var(--c) 92%,black), var(--c)); }
 .presentation-sheet-wrap .sec.orange .sec-h { background: linear-gradient(105deg,#93400b,#a94c0c); }
@@ -783,8 +792,8 @@ body:not(.privileged) .ra-empty { display: none; }
 /* Short summary panel: print it alone as two to three pages (owner 31 Dec 2026). */
 @media print {
   body.print-summary-only * { visibility: hidden; }
-  body.print-summary-only .sheet-summary, body.print-summary-only .sheet-summary * { visibility: visible; }
-  body.print-summary-only .sheet-summary { position: absolute; inset: 0 auto auto 0; width: 100%; font-size: 9.5pt; }
+  body.print-summary-only .summary-print-active, body.print-summary-only .summary-print-active * { visibility: visible; }
+  body.print-summary-only .summary-print-active { position: absolute; inset: 0 auto auto 0; width: 100%; font-size: 9.5pt; }
   body.print-summary-only .sheet-summary .no-print { display: none; }
   .sheet-summary .summary-part { break-inside: auto; }
 }

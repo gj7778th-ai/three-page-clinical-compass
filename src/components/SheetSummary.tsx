@@ -2,29 +2,37 @@ import { useEffect, useRef, useState } from "react";
 import { highlight } from "@/lib/highlight";
 
 export type SummaryBlock = { h?: string; items: string[] };
-export type SummaryDoc = { title: string; parts: { title: string; sections: { no: string; title: string; blocks: SummaryBlock[] }[] }[] };
+export type SummaryDoc = { title: string; sources?: { title: string; url: string }[]; parts: { title: string; sections: { no: string; title: string; blocks: SummaryBlock[] }[] }[] };
 const TONES = ["purple", "blue", "green"] as const;
 
 /** Short summary panel (owner 31 Dec 2026): closed by default; absent when no summary file exists. */
-export function SheetSummary({ kind, id }: { kind: "exam" | "pres"; id: string }) {
+export function SheetSummary({ kind, id }: { kind: "exam" | "pres" | "teleconsult"; id: string }) {
   const [doc, setDoc] = useState<SummaryDoc | null>(null);
   const body = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let live = true; setDoc(null);
-    fetch(`/summaries/${kind}/${id}.json`).then(r => (r.ok && r.headers.get("content-type")?.includes("json") ? r.json() : null)).then(d => { if (live && d?.parts) setDoc(d as SummaryDoc); }).catch(() => undefined);
+    fetch(`/summaries/${kind}/index.json`)
+      .then(r => (r.ok && r.headers.get("content-type")?.includes("json") ? r.json() : null))
+      .then((ids: unknown) => {
+        if (!Array.isArray(ids) || !ids.some(value => String(value) === id)) return null;
+        return fetch(`/summaries/${kind}/${id}.json`).then(r => (r.ok && r.headers.get("content-type")?.includes("json") ? r.json() : null));
+      })
+      .then(d => { if (live && d?.parts) setDoc(d as SummaryDoc); }).catch(() => undefined);
     return () => { live = false; };
   }, [kind, id]);
   useEffect(() => { if (doc && body.current) highlight(body.current); }, [doc]);
   if (!doc) return null;
   const print = () => {
+    const panel = body.current?.closest("details");
+    panel?.classList.add("summary-print-active");
     document.body.classList.add("print-summary-only");
-    const done = () => { document.body.classList.remove("print-summary-only"); window.removeEventListener("afterprint", done); };
+    const done = () => { panel?.classList.remove("summary-print-active"); document.body.classList.remove("print-summary-only"); window.removeEventListener("afterprint", done); };
     window.addEventListener("afterprint", done);
     window.print();
   };
   return (
     <details className="sheet-summary sec purple mb-3" data-testid="sheet-summary">
-      <summary className="sec-h cursor-pointer select-none">Summary – {doc.title}</summary>
+      <summary className="sec-h cursor-pointer select-none">{kind === "teleconsult" ? "Teleconsultation revision" : "Summary"} – {doc.title}</summary>
       <div ref={body} className="p-3 text-[0.95rem] leading-relaxed">
         <p className="no-print mb-2"><button type="button" onClick={print} className="rounded border border-primary px-3 py-1.5 text-sm font-semibold text-primary">Print summary</button></p>
         <div className="grid gap-3">
@@ -47,6 +55,7 @@ export function SheetSummary({ kind, id }: { kind: "exam" | "pres"; id: string }
             </section>
           ))}
         </div>
+        {doc.sources?.length ? <p className="mt-3 text-sm">Sources: {doc.sources.map(source => <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer" className="mr-2 underline">{source.title}</a>)}</p> : null}
       </div>
     </details>
   );
