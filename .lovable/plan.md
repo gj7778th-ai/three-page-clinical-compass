@@ -103,3 +103,19 @@ The bulk of Step 11 (about 16,800 rows without management) and the Medication Re
 5. Register check and report.
 
 Each stage is saved and reported separately with exact counts. Nothing is published.
+
+## Uploads at 21:09 (missing presentations, telehealth, examination parts)
+
+### What they contain (checked)
+- Eleven presentations in the app's list have no sheet behind them: vasectomy, care after female genital cutting, fitness to fly, dementia and driving, blood film abnormalities, abnormal blood count, breathing test results, colostomy care, vaginal birth after caesarean, post-term pregnancy and induction, abnormal newborn screening. The "Missing 10" archive plus Fitness to Fly cover exactly these eleven.
+- Of the ten, two (breathing test results, vaginal birth after caesarean) are the app's own earlier drafts recovered in full (10–11 pages each). The other eight, and Fitness to Fly, are new three-page write-ups by the outside tool, described in its own note as "newly authored reconstructions, not original restorations", with no unverified doses or billing claims inserted.
+- Telehealth: 26 existing sheets (P1635–P1659 and P2372) revised, with a per-sheet list of amendments and source links (Medical Board telehealth guidance, Medicare item notes, Department of Health, Australian Digital Health Agency). Its note says old dose tables were deliberately left out and that it is not a full clinical, legal or billing review.
+- Physical examination archives: full and short editions per module, many sent several times; identical copies counted once. With these, modules PE-01 to PE-66 are all present in at least one edition.
+
+### Work
+1. Missing eleven sheets, first priority after the Step 11 importer because readers currently reach an empty page:
+   - Load the two recovered originals through the standard presentation importer, unchanged.
+   - For the other nine, load the supplied write-ups through the same importer after checking each against current Australian sources; any statement that cannot be confirmed is left out and listed. They keep their existing numbers and places in their chapters.
+   - Step 11 for these sheets is filled row by row under the same independent-cell rule.
+2. Telehealth: apply the listed amendments to the 26 existing sheets as additions and corrections with their source links, after confirming each Medicare and Medical Board statement against the linked page as it reads today. Existing wording is kept unless an amendment corrects it, and each such correction is reported with before and after. The "old dose tables not imported" choice of the outside tool is not followed: existing medicine details in the app stay.
+3. Physical examination modules: as already planned, compare and add only what the app lacks.
