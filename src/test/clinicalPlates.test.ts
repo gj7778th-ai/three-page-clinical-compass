@@ -73,12 +73,13 @@ describe("radiology and ultrasound plates keep the owner's originals", () => {
   });
   it("retains every radiology plate present before the restoration, including the six replacement posters", async () => {
     const all = await load(), shown = platesForGroups(all, [RAD]);
-    expect(shown.length).toBe(80);
-    expect(all.filter((p) => p.group === RAD).length).toBe(74);
+    expect(shown.length).toBe(81);
+    expect(all.filter((p) => p.group === RAD).length).toBe(75);
     expect(shown.filter((p) => /^Radiology Signs – Poster [1-6]:/.test(p.title)).length).toBe(6);
     for (const id of ["0ad15a52", "53b076ad", "0c1a918c", "ebc40d47", "95bf83e0", "f44c1fff", "048baa8e", "73ce8cfd", "8e621857", "3dd6f62c", "f900283a"]) expect(shown.some((p) => p.sha256.startsWith(id)), id).toBe(true);
     expect(new Set(all.map((p) => p.sha256)).size).toBe(all.length);
-    expect(platesForGroups(all, groupsForGuide("radiology-album")).length).toBe(80);
-    expect(platesForGroups(all, groupsForGuide("diagnostic-imaging")).length).toBe(80);
+    expect(platesForGroups(all, groupsForGuide("radiology-album")).length).toBe(81);
+    expect(shown.filter((p) => p.title.startsWith("Adenoids and Epiglottitis X-ray Guide")).map((p) => p.sha256.slice(0, 8))).toEqual(["6aab3bab", "1a1a9f62"]);
+    expect(platesForGroups(all, groupsForGuide("diagnostic-imaging")).length).toBe(81);
   });
 });

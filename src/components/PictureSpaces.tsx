@@ -48,13 +48,33 @@ export function usePictureSlot(page: string, key: string) {
   const show = useMutation({ mutationFn: () => visibility("replace"), ...done });
   const reset = useMutation({ mutationFn: async () => { const { error } = await supabase.from("picture_overrides").delete().eq("page_path", page).eq("picture_key", key); if (error) throw error; }, ...done });
   const remove = useMutation({ mutationFn: () => save({ action: "delete" }), ...done });
-  return { row, upload, caption, hide, show, reset, remove };
+  return { row, upload, caption, hide, show, reset, remove, page, key };
 }
 
 const btn = "rounded border bg-background px-2 py-1 text-xs font-semibold";
 
+/** "Create with Lovable": saves a picture request for one exact picture place; the picture is made at the next update, never by the app. */
+export function CreateWithLovable({ page, target, label = "✨ Create with Lovable" }: { page: string; target: string; label?: string }) {
+  const [open, setOpen] = useState(false), [text, setText] = useState(""), [state, setState] = useState<"" | "saving" | "sent" | "failed">("");
+  const send = async () => {
+    setState("saving");
+    const { error } = await supabase.from("picture_edit_requests").insert({ picture_url: target, page_path: page, aspects: ["build-by-lovable"], instruction: text.trim() });
+    setState(error ? "failed" : "sent"); if (!error) setText("");
+  };
+  return <>
+    <button type="button" data-testid="create-with-lovable" className={btn} onClick={() => { setOpen(!open); setState(""); }}>{label}</button>
+    {open && <div data-no-picture-tools className="no-print mt-1 w-full space-y-2 rounded border bg-card p-2 text-left text-sm">
+      <p className="text-muted-foreground">Describe what the picture should show, its style, labels and colours. Lovable makes it at the next update and places it here.</p>
+      <textarea value={text} onChange={(e) => setText(e.target.value)} rows={3} maxLength={4000} aria-label="Picture description" className="w-full rounded border bg-background p-2" />
+      <div className="flex flex-wrap gap-2"><button type="button" disabled={text.trim().length < 5 || state === "saving"} onClick={() => void send()} className="rounded bg-primary px-3 py-1 font-semibold text-primary-foreground disabled:opacity-50">Send to Lovable</button><button type="button" className={btn} onClick={() => setOpen(false)}>Close</button></div>
+      {state === "sent" && <p role="status">Request saved. It is listed under Picture change requests on the owner page.</p>}
+      {state === "failed" && <p role="alert" className="text-destructive">That request did not save. Please try again.</p>}
+    </div>}
+  </>;
+}
+
 /** Owner-only Upload / Edit / Delete buttons for one picture slot. */
-export function SlotButtons({ slot, hasPicture: suppliedPicture, canHide, noCaption, manageVisibility = true, onEdit }: { slot: ReturnType<typeof usePictureSlot>; hasPicture: boolean; canHide?: boolean; noCaption?: boolean; manageVisibility?: boolean; onEdit?: () => void }) {
+export function SlotButtons({ slot, hasPicture: suppliedPicture, canHide, noCaption, manageVisibility = true, onEdit, noCreate }: { slot: ReturnType<typeof usePictureSlot>; hasPicture: boolean; canHide?: boolean; noCaption?: boolean; manageVisibility?: boolean; onEdit?: () => void; noCreate?: boolean }) {
   const hasPicture = suppliedPicture && slot.row?.action !== "delete";
   const [editing, setEditing] = useState(false), [text, setText] = useState("");
   const err = slot.upload.error ?? slot.caption.error ?? slot.hide.error ?? slot.show.error ?? slot.reset.error ?? slot.remove.error;
@@ -67,6 +87,7 @@ export function SlotButtons({ slot, hasPicture: suppliedPicture, canHide, noCapt
       {manageVisibility && slot.row?.action !== "delete" && (slot.row || canHide) && <button type="button" className={`${btn} text-destructive`} disabled={slot.hide.isPending || slot.show.isPending} onClick={() => { if (slot.row?.action === "hide") slot.show.mutate(); else if (confirm("Hide this picture from readers? Its file, caption and replacement are preserved.")) slot.hide.mutate(); }}>{slot.row?.action === "hide" ? "Show" : "Hide"}</button>}
       {manageVisibility && slot.row?.action !== "delete" && (slot.row || hasPicture || canHide) && <button type="button" className={`${btn} text-destructive`} onClick={() => { if (confirm("Delete this picture? It will disappear and the slot will be ready for a new upload.")) slot.remove.mutate(); }}>🗑 Delete</button>}
       {manageVisibility && slot.row && slot.row.action !== "delete" && <button type="button" className={btn} onClick={() => { if (confirm("Remove the saved replacement and return to the original picture?")) slot.reset.mutate(); }}>↺ Original</button>}
+      {!noCreate && <CreateWithLovable page={slot.page} target={slot.key} />}
     </div>
     {editing && <div className="flex flex-wrap gap-2"><input aria-label="Picture caption" value={text} onChange={(e) => setText(e.target.value)} className="min-w-0 flex-1 rounded border bg-background p-1" /><button type="button" className={btn} onClick={() => slot.caption.mutate(text.trim(), { onSuccess: () => setEditing(false) })}>Save</button></div>}
     {err && <p role="alert" className="text-destructive">{err instanceof Error ? err.message : "That did not save. Please try again."}</p>}
@@ -187,6 +208,7 @@ export function Space({ page, k, owner, addLabel, find, noAdd, moveTo }: { page:
     {owner && !noAdd && <div className="no-print mt-1 flex flex-wrap items-center gap-2">
       <button type="button" className={btn} onClick={() => { setEditor(true); setSent(false); }}>{addLabel ?? (pics.length ? "+ Add another picture" : "+ Add picture")}</button>
       {input(busy ? "Uploading…" : "⬆ Upload several")}
+      <CreateWithLovable page={page} target={k} />
     </div>}
     {editor && createPortal(<div data-picture-tools role="dialog" aria-label="Add a picture" className="no-print fixed inset-0 z-[70] flex items-start justify-center overflow-auto bg-black/60 p-4" onClick={() => setEditor(false)}>
       <div className="w-full max-w-4xl space-y-4 rounded-lg bg-background p-4 text-left shadow-xl" onClick={(e) => e.stopPropagation()}>

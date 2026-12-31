@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 import { VolumeVIAtlas } from "@/components/VolumeVIAtlas";
 import { SIGN_IMAGES } from "@/lib/signs";
 import { useIsOwner } from "@/lib/owner";
+import { Space } from "@/components/PictureSpaces";
+import { signCardKey } from "@/lib/signAdditions";
 import { SYSTEMS, MODALITIES, filterSigns, type SignItem } from "@/lib/signFilter";
 import { PictureLightbox } from "@/components/PictureLightbox";
 
@@ -102,7 +104,7 @@ function Page() {
           {!hits.length && <p className="text-sm text-muted-foreground">No matches in the physical and ENT sign index. The separate clinical, radiology and pathology catalogues may contain additional signs.</p>}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{hits.map((h) => (
             <figure key={h.key} className="sec teal">
-              {h.image ? <><PictureBanner title={h.title} /><img src={h.image} alt={h.title} loading="lazy" className="atlas-thumbnail" /></> : !editor ? null : <div className="m-3 rounded-md border border-dashed bg-muted p-3 text-center text-xs text-muted-foreground">Picture to come</div>}
+              {h.image ? <><PictureBanner title={h.title} /><img src={h.image} alt={h.title} loading="lazy" className="atlas-thumbnail" /></> : <div className="m-3" data-picture-space="1"><Space page="/signs" k={signCardKey(h.num, h.title)} owner={editor} addLabel="＋ Add picture to this sign" /></div>}
               <figcaption className="p-3 text-sm"><span className="font-semibold">{h.num ? `${h.num} · ` : ""}{h.title}</span><span className="block text-muted-foreground">{h.text}</span>{h.alerts?.map((a) => <span key={a} className="mt-1 block font-semibold text-destructive">⚠ {a}</span>)}</figcaption>
             </figure>))}</div>
         </section>
@@ -147,7 +149,7 @@ function EntAtlas() {
               <article key={e.num ?? e.title} className="rounded-md border bg-card p-3">
                 <h4 className="font-bold"><span className="tab-chip mr-2 rounded px-1.5 py-0.5 font-mono text-xs">{e.num ?? "Plate"}</span>{e.title}</h4>
                 {e.image ? <><PictureBanner title={e.title} /><img src={e.image} alt={e.title} loading="lazy" className="atlas-thumbnail" /></>
-                  : !editor ? null : <div className="mt-2 rounded-md border border-dashed bg-muted p-3 text-center text-xs text-muted-foreground">Picture to come</div>}
+                  : <div className="mt-2" data-picture-space="1"><Space page="/signs" k={signCardKey(e.num, e.title)} owner={editor} addLabel="＋ Add picture to this sign" /></div>}
                 <p className="mt-2 text-sm"><b>Characteristic findings:</b> {e.findings.join(" ")}</p>
                 {e.alerts.map((a) => <p key={a} className="mt-2 rounded-md border-l-4 border-destructive bg-destructive/10 p-2 text-sm font-semibold">⚠ {a}</p>)}
               </article>

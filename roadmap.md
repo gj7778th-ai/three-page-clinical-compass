@@ -386,3 +386,11 @@ Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only
 - [x] Summary panel (closed by default, prints alone) on 64 physical examination chapters, from the three-page edition; AMC short cards already are numbered steps with dot points, so they get no separate panel
 - [ ] Summaries for the 2,388 presentations (volumes Q1–Q6), chapter by chapter, with the check that withholds lines disagreeing with the current sheet
 - [ ] Cardiovascular examination summary: the three tables on its second page (signs, murmurs, manoeuvres) could not be read reliably and are left out
+
+## Picture tools on every sign (owner, 31 Dec 2026)
+- [x] Adenoids and Epiglottitis X-ray Guide(1) added to Radiology and ultrasound (81 pictures)
+- [x] Add / Create with Lovable on every pictureless sign row (physical 518, radiology 101, pathology 171), 337 Radiology Album tiles, examination findings and Physical Signs cards
+- [x] Create with Lovable beside Replace on plates, guide slots, Atlas pictures and emptied slots
+- [ ] Grid-style sign tables (names across a row) share their section's picture space; per-sign spaces there need the tables restructured – owner decision
+- [ ] Procedure sheets (Part 4) "Picture to come" boxes have no tools – on hold with Part 4
+- [ ] Six cross-listed imaging posters stay hidden from readers until the owner presses Show

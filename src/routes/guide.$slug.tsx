@@ -18,7 +18,8 @@ import { AtlasViewer } from "@/components/AtlasViewer";
 import { EbmTermIndex } from "@/components/EbmTermIndex";
 import { ClinicalPlates } from "@/components/ClinicalPlates";
 import { SignAdditions } from "@/components/SignAdditions";
-import { SIGN_PAGES } from "@/lib/signAdditions";
+import { SIGN_PAGES, ROW_PICTURE_PAGES } from "@/lib/signAdditions";
+import { RowPictureSpaces } from "@/components/RowPictureSpaces";
 
 export const Route = createFileRoute("/guide/$slug")({
   loader: ({ params }) => {
@@ -128,6 +129,7 @@ function GuideSheet() {
       {state === "ok" && <div className={tabFor(gi)}>{guideParts(slug).map((g) => <GuidePart key={g.slug} slug={g.slug} />)}</div>}
       {state === "ok" && slug === "clinical-picture-atlas" && <Link to="/signs" className="my-3 block rounded-md border bg-card p-3 font-medium hover:bg-secondary">S254 Physical Signs: Recognition &amp; Interpretation – picture cards (part of this atlas)</Link>}
       {state === "ok" && SIGN_PAGES.has(slug) && <SignAdditions slug={slug} root={ref.current} html={ov?.body ?? html ?? ""} />}
+      {state === "ok" && ROW_PICTURE_PAGES.has(slug) && <RowPictureSpaces slug={slug} root={ref.current} html={ov?.body ?? html ?? ""} />}
       {state === "ok" && <GuidePictureSlots slug={slug} root={ref.current} html={ov?.body ?? html ?? ""} />}
       {state === "ok" && <ClinicalPlates key={slug} guide={slug} />}
       <OwnerToolbar kind="guide" id={slug} source={html ?? ""} format="html" ownerOnly={p.group === "Genetics, Genomics & Genetic Counselling"} />

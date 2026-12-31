@@ -74,9 +74,19 @@ export function PictureTools() {
           button.textContent = "⬆ Upload picture";
           button.onclick = () => { setActive({ el, key, src: null }); setMode("upload"); };
           el.after(button);
-        } else if (!owner) empty?.remove();
+          // The emptied slot also takes a picture made by Lovable.
+          if (!button.nextElementSibling?.matches("[data-deleted-picture-create]")) {
+            const create = document.createElement("button"); create.type = "button";
+            create.dataset["deletedPictureCreate"] = "1"; create.dataset["noPictureTools"] = "1";
+            create.className = "no-print ml-2 rounded border px-3 py-2 text-sm font-semibold";
+            create.textContent = "✨ Create with Lovable";
+            create.onclick = () => { setActive({ el, key, src: null }); setMode("build"); };
+            button.after(create);
+          }
+        } else if (!owner) { empty?.nextElementSibling?.matches("[data-deleted-picture-create]") && empty.nextElementSibling.remove(); empty?.remove(); }
         continue;
       }
+      if (empty?.nextElementSibling?.matches("[data-deleted-picture-create]")) empty.nextElementSibling.remove();
       empty?.remove();
       const caption = el.closest("figure")?.querySelector<HTMLElement>("figcaption");
       if (caption) caption.hidden = false;

@@ -88,7 +88,7 @@ function ExamSheet() {
       {findings.length > 0 && (
         <section className="sec teal mb-3"><h2 className="sec-h">Findings & interpretation</h2>
           <div className="overflow-x-auto p-2"><table className="grid-t w-full"><thead><tr><th>Finding</th><th>Interpretation</th></tr></thead>
-            <tbody>{findings.map((f) => <tr key={f.f}><td className="lbl">{f.f}</td><td>{f.sig}</td></tr>)}</tbody></table></div>
+            <tbody>{findings.map((f) => <tr key={f.f}><td className="lbl">{f.f}<div data-picture-space="1" data-no-picture-tools><Space page={`/exam/${slug}`} k={`finding:${f.f.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60)}`} owner={ownerOnly} addLabel="＋ Add picture to this finding" /></div></td><td>{f.sig}</td></tr>)}</tbody></table></div>
         </section>
       )}
       {plates.length > 0 && (

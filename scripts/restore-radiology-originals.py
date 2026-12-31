@@ -15,6 +15,8 @@ ORIGINALS = [
     ("102cceb7f8e9cf68a574778758ca2fb23de62be5be0d8ed498626594f5cfa3b2", "Illustrated Radiology Signs Atlas(1)"),
     ("e9ea4016cf8569d0f0fc0c90ca12ecd5dbb48300e508c128ce5a77b0d7ce847d", "Radiology Signs Illustrated Clinical Atlas"),
 ]
+# Owner 31 Dec 2026: second copy of the adenoids and epiglottitis guide, listed after its first copy.
+EXTRA = [("1a1a9f62eeb984b0edcf0d6d27d92cc93064dc65a3ada780419c832b284fb2bb", "Adenoids and Epiglottitis X-ray Guide(1)", "png", "Adenoids and Epiglottitis X-ray Guide")]
 plates = json.loads(P.read_text()); have = {r["sha256"] for r in plates}; add = []
 for sha, title in ORIGINALS:
     if sha in have: continue
@@ -25,6 +27,13 @@ if add:
     at = max((i for i, r in enumerate(plates) if r["group"] == GROUP and r["title"].startswith("Radiology Signs – Poster ")), default=-1) + 1
     plates[at:at] = add
     P.write_text(json.dumps(plates, ensure_ascii=False))
+extra = 0
+for sha, title, ext, after in EXTRA:
+    if any(r["sha256"] == sha for r in plates): continue
+    pointer = json.loads((ROOT / "src/assets/clinical-plates" / GROUP / f"{sha[:16]}.{ext}.asset.json").read_text())
+    at = next((i for i, r in enumerate(plates) if r["group"] == GROUP and r["title"] == after), len(plates) - 1) + 1
+    plates.insert(at, {"sha256": sha, "title": title, "group": GROUP, "width": 1536, "height": 1024, "url": pointer["url"], "bannered": False}); extra += 1
+if extra: P.write_text(json.dumps(plates, ensure_ascii=False))
 print(f"{len(add)} original radiology posters restored; {len(plates)} plates")
 if "--no-regroup" not in sys.argv:
     subprocess.run([sys.executable, str(ROOT / "scripts/regroup-uploaded-plates.py")], check=True)

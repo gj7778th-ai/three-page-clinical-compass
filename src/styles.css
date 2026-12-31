@@ -775,6 +775,9 @@ body.privileged, body.privileged .sheet, body.privileged .exam-module, body.priv
 .device-brand { font-weight: 600; color: var(--navy, inherit); white-space: normal; }
 /* Readers never see an empty picture box (owner 23 Dec 2026); owner and editors keep it as a reminder. */
 body:not(.privileged) .ra-empty { display: none; }
+/* An album tile filled by the owner shows its picture in place of the placeholder; picture spaces inside table cells stay compact. */
+.ra-tile:has([data-row-picture] img) .ra-empty { display: none; }
+[data-row-picture] img { max-height: 16rem; object-fit: contain; }
 
 /* Exam Studio sides (owner 25 Dec 2026): Candidate blue, Examiner purple. Everything inside takes the side colour. */
 .side-candidate { --primary: var(--sec-blue); --ring: var(--sec-blue); }

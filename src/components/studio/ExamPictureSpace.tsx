@@ -33,7 +33,7 @@ export function ExamPictureSpace({ itemId, pictureId, done }: { itemId: string; 
           <figcaption className="mt-1 text-sm text-muted-foreground">{done ? row?.caption ?? NEUTRAL : NEUTRAL}{privileged && row?.action === "hide" ? " (hidden from candidates)" : ""}</figcaption></>
         : pictureId ? <p className="no-print text-xs text-muted-foreground">Picture needed for this question (number {pictureId}) · only you can see this</p> : null}
       {privileged && <>
-        <SlotButtons slot={slot} hasPicture={!!url} />
+        <SlotButtons slot={slot} hasPicture={!!url} noCreate />
         <div className="no-print mt-2 space-y-2 text-sm">
           <button type="button" className="rounded border bg-background px-2 py-1 text-xs font-semibold" onClick={() => setAsking((v) => !v)}>✨ Build by Lovable</button>
           {asking && <div className="space-y-2">

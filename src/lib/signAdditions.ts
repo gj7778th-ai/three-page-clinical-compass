@@ -27,3 +27,26 @@ export function additionsBySection(rows: readonly SignAddition[], editor: boolea
   }
   return out;
 }
+
+/** Guides whose individual entries (sign rows, album tiles) each take their own picture. */
+export const ROW_PICTURE_PAGES: ReadonlySet<string> = new Set([...SIGN_PAGES, "radiology-album"]);
+
+const keySlug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+
+/** A table lists one sign per row when its heading row starts with a sign-type column and has at least two columns. */
+export function isSignTableHeader(cells: readonly string[]): boolean {
+  return cells.length >= 2 && /^(clinical |additional |\w+ )?(sign|finding|pattern)s?\b/i.test((cells[0] ?? "").trim());
+}
+
+/** Stable picture-space key for one sign or tile: the row's own anchor when it has one, otherwise its name, numbered when repeated on the page. */
+export function rowPictureKey(kind: "sign" | "tile", anchor: string, name: string, seen: Map<string, number>): string | null {
+  const base = anchor.trim() ? keySlug(anchor) : keySlug(name);
+  if (!base) return null;
+  const n = (seen.get(base) ?? 0) + 1; seen.set(base, n);
+  return `${kind}:${base}${n > 1 ? `-${n}` : ""}`;
+}
+
+/** Picture-space key for a card on the Physical Signs page: its plate number when it has one, otherwise its title. */
+export function signCardKey(num: string | number | null | undefined, title: string): string {
+  return `sign:${keySlug(num != null && String(num).trim() ? String(num) : title) || "untitled"}`;
+}
