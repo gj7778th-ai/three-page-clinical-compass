@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 
 /** Static file(s) each withdrawable kind publishes, relative to the client output folder. */
 export function withdrawnPaths(kind, key, refFiles = loadRefFiles()) {
+  if (kind === 'guide' && /^care-plan:[\w-]+$/.test(key)) return [`care-plans/${key.slice(10)}.html`];
   if (!/^[\w-]+$/.test(key)) return [];
   switch (kind) {
     case 'presentation': return [`data/pres/${key}.json`, `data/cardio/${key}.json`];

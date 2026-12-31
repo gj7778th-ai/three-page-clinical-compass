@@ -32,10 +32,12 @@ const STEP_COLORS = ["bg-sec-red", "bg-sec-orange", "bg-sec-green", "bg-sec-blue
 function Page() {
   const { slug } = Route.useParams();
   const owner = useIsOwner();
-  const { data: ov } = useOverride("guide", `ecg-${slug}`);
+  const { data: ov, isLoading: checking } = useOverride("guide", `ecg-${slug}`);
+  // A withdrawn sheet is not requested for readers; its file is also left out of the published site.
+  const withheld = checking || (!!ov?.deleted && !owner);
   const [base, setBase] = useState<EcgTopic | null>(null);
   const [err, setErr] = useState(false);
-  useEffect(() => { setBase(null); setErr(false); fetch(`/ecg/${slug}.json`).then((r) => { if (!r.ok) throw new Error(); return r.json(); }).then(setBase).catch(() => setErr(true)); }, [slug]);
+  useEffect(() => { setBase(null); setErr(false); if (withheld) return; fetch(`/ecg/${slug}.json`).then((r) => { if (!r.ok) throw new Error(); return r.json(); }).then(setBase).catch(() => setErr(true)); }, [slug, withheld]);
   const { data: allOverrides } = useAllOverrides("guide");
   const hidden = new Set((allOverrides ?? []).filter((x) => x.deleted && !owner).map((x) => x.key));
   const visible = ecgTopics.filter((x) => x.slug === slug || !hidden.has(`ecg-${x.slug}`));

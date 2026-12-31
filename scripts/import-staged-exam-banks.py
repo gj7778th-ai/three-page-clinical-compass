@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""College exam bank drafts (exam-bank-staging/banks/<exam>/*.json) -> public/exam-studio/college/.
+"""College exam bank drafts (exam-bank-staging/banks/<exam>/*.json) -> exam-bank/exam-studio/college/.
 
 Deterministic, no AI. Dry run by default; --write saves. Items keep their own ids (used as sid), so the main
-bank (public/exam-studio/*.json, public/studio-original) is never renumbered or rewritten. Whole-batch checks:
+bank (exam-bank/exam-studio/*.json, exam-bank/studio-original) is never renumbered or rewritten. Whole-batch checks:
 items failing a gate are held and listed in drafts/exam-bank-held.json, never loaded.
 Levels are practice labels shared by exam group (owner 16 Dec 2026): licensing 50/50/0, postgraduate 20/40/40.
 """
 import json, glob, os, re, sys, hashlib, collections
 
-SRC = "exam-bank-staging/banks"; OUT = "public/exam-studio/college"; HELD = "drafts/exam-bank-held.json"; CHUNK = 500
+SRC = "exam-bank-staging/banks"; OUT = "exam-bank/exam-studio/college"; HELD = "drafts/exam-bank-held.json"; CHUNK = 500
 LEVELS = ["Moderate", "Difficult", "Very difficult"]
 TAGS = {"fracgp": ["fracgp"], "acrrm": ["facrrm"], "amc": ["amc"], "plab": ["plab2"], "mrcgp": ["mrcgp"], "mccqe": ["mccqe"], "ccfp": ["ccfp"], "nzrex": ["nzrex", "frnzcgp"]}
 LICENSING = {"amc", "plab", "mccqe", "nzrex"}
@@ -44,7 +44,7 @@ def topic_of(q):
 
 def live_keys():
     keys = set()
-    for f in glob.glob("public/exam-studio/mcq-*.json") + ["public/studio-original/mcq.json"]:
+    for f in glob.glob("exam-bank/exam-studio/mcq-*.json") + ["exam-bank/studio-original/mcq.json"]:
         d = json.load(open(f)); rows = d if isinstance(d, list) else d.get("items", [])
         for it in rows: keys.add(norm(it.get("scenario") or it.get("stem") or "")[:220])
     return keys

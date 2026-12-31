@@ -46,7 +46,7 @@ def duplicate(s):
         union=len(sig)+len(sigs[i])-v
         if union and v/union>=0.82:return True
     return False
-live=sorted((ROOT/'public/exam-studio').glob('mcq-*.json'))+sorted((ROOT/'public/studio-original').glob('mcq*.json'))
+live=sorted((ROOT/'exam-bank/exam-studio').glob('mcq-*.json'))+sorted((ROOT/'exam-bank/studio-original').glob('mcq*.json'))
 if not live:raise SystemExit('No existing MCQ snapshot found')
 staged=sorted((BASE/'banks').glob('*/batch-*.json'))
 for p in live+staged:

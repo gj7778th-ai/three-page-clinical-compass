@@ -292,7 +292,7 @@ Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only
 - Open: cross-link list for the 81 linked topics is in reconcile.json but not shown inside specialty chapters; doses unverified; owner sign-in check of /c pages not done by the agent; 7 unrelated test failures from GitHub edits (emergency review wording, EMG-003, exam level balance, trade names in 7 presentation sheets, thenar atrophy).
 
 ## Exam Studio college bank (16 Dec 2026)
-- [x] Load checked college bank questions (972 MCQ, 34 EMQ sets) into public/exam-studio/college; curated per-exam lists; 22 pictures attached.
+- [x] Load checked college bank questions (972 MCQ, 34 EMQ sets) into exam-bank/exam-studio/college; curated per-exam lists; 22 pictures attached.
 - [ ] 1,767 held items in drafts/exam-bank-held.json: rewrite unequal or give-away answer choices, turn 750 clue-matching drafts into full cases, restructure 9 KFP/CCE/OSCE drafts.
 - [ ] 858 loaded short stems to lengthen to 45–95 words.
 - [ ] Pictures: 4 held in drafts/exam-bank-pictures/register.json (wrong match or unverified ECG); ~100 picture questions still without a located, licensed picture; non-Commons sources (PMC, DermNet, CDC) not checked.

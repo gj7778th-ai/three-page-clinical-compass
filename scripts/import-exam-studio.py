@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """DEVELOPMENT ONLY. Deterministically merge every uploaded Exam Studio batch (question_bank*.json)
-plus drafts/ai-generated/exam/*.json into public/exam-studio/: de-duplicate by normalised stem,
+plus drafts/ai-generated/exam/*.json into exam-bank/exam-studio/: de-duplicate by normalised stem,
 seeded option shuffle, 40/40/20 difficulty levels, chunked files + index.json. No AI calls.
 Usage: python3 scripts/import-exam-studio.py <dir-with-extracted-batches> [more dirs]"""
 import json, glob, os, re, sys, random, hashlib
 FMT = ["mcq", "emq", "kfp", "stamps", "cce", "osce"]
 LEVELS = ["Moderate", "Difficult", "Very difficult"]
-OUT = os.environ.get("EXAM_OUT", "public/exam-studio"); CHUNK = 250  # EXAM_OUT: rebuild into a scratch folder for comparison
+OUT = os.environ.get("EXAM_OUT", "exam-bank/exam-studio"); CHUNK = 250  # EXAM_OUT: rebuild into a scratch folder for comparison
 REPORT_ONLY = False
 
 RESULTS = re.compile(r"""\d\s*(mmol|µmol|umol|mg|g/L|g/dL|U/L|IU|%|x\s?10|×\s?10|mL/min|ng|pmol|mIU|kPa)|\b(CT|MRI|ECG|X-ray|x-ray|CXR|ultrasound|scan|biopsy|culture|serology|blood tests?|bloods|FBC|LFTs?|eGFR|HbA1c|TSH|CRP|ESR|troponin|INR|urinalysis|dipstick|swab|PCR|spirometry|FEV1)\b[^.]{0,40}\b(shows?|showed|reveals?|revealed|demonstrates?|is|are|was|were|returns?|positive|negative|normal|raised|elevated|low|high)\b""", re.I)
@@ -153,7 +153,7 @@ def apply_explanations(pools):
 
 def apply_rewrites(pools):
     """Rewritten StAMPS stations and expanded KFP/CCE/OSCE briefs (rewrite-*.json, owner 11 Dec 2026); keys, options and marking untouched.
-    Returns overlays for original StAMPS rows (key orig:<id>), which stay byte-preserved in public/studio-original."""
+    Returns overlays for original StAMPS rows (key orig:<id>), which stay byte-preserved in exam-bank/studio-original."""
     rw = {}
     for f in sorted(glob.glob("drafts/ai-generated/exam/rewrite-*-*.json")):
         if "-done" in f or "-tries" in f: continue
@@ -370,7 +370,7 @@ def main(dirs):
         g = groups.get(str(it.get("id") or it.get("title")))
         if it.get("questions") and g and len(g) == len(it["questions"]):
             for q, gi in zip(it["questions"], g): q["options"] = gi
-    _moved = {x["id"] for x in json.load(open("public/studio-original/mcq.json")) if x.get("fromKfp")}
+    _moved = {x["id"] for x in json.load(open("exam-bank/studio-original/mcq.json")) if x.get("fromKfp")}
     for k in [k for k, it in pools["kfp"].items() if it.get("id") in _moved]: pools["kfp"].pop(k)  # their original became an MCQ
     # Owner (6 Dec 2026): single-answer KFP cases are MCQs; move them (stem = case + task, 5 options keeping the key).
     for k in [k for k, it in pools["kfp"].items() if not it.get("questions") and len(it.get("correct_indices") or []) == 1]:

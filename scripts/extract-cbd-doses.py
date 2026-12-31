@@ -16,7 +16,7 @@ CHECKS = [
 ]
 out = ["# CBD 1–170: doses and thresholds to verify", "", "Every dose or numeric threshold found in model answers, marking points and fail gates, with automatic flags (⚠) where it conflicts with standard Australian dosing. Automatic flags are a starting point, not a clinical review.", ""]
 flag_total = 0; rows_total = 0
-for f in sorted(glob.glob("public/exam-studio/cbd/CBD-*.json")):
+for f in sorted(glob.glob("exam-bank/exam-studio/cbd/CBD-*.json")):
     c = json.load(open(f)); rows = []
     parts = [("Fail gate", c.get("fail_gate", ""))] + [(f"Task {i+1}", t["model"] + " " + " ".join(t["points"])) for i, t in enumerate(c["tasks"])]
     for where, txt in parts:

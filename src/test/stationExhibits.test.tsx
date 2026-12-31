@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import { StationExhibits, stationExhibitId, visibleStationExhibits, type StationExhibit } from '@/components/studio/StationExhibits';
 
-const rows: StationExhibit[] = JSON.parse(readFileSync('public/exam-studio/exhibits/index.json', 'utf8'));
+const rows: StationExhibit[] = JSON.parse(readFileSync('exam-bank/exam-studio/exhibits/index.json', 'utf8'));
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 describe('explicit station teaching exhibits', () => {
   it('uses the original station’s explicit generated twin in practice and mock without changing progress IDs', () => {

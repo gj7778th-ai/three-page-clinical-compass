@@ -10,7 +10,7 @@ Used two ways:
 """
 import json, glob, re, sys, os, datetime
 
-OUT = "public/exam-studio"
+OUT = "exam-bank/exam-studio"
 LOG = "drafts/exam-studio-src/quality-repairs/changelog.json"
 MANUAL_FILE = "drafts/exam-studio-src/quality-repairs/manual-fixes.json"   # hand-checked single-item repairs, guarded by `expect`
 EMQ_STEMS = "drafts/exam-studio-src/quality-repairs/emq-original-stems.json"  # stage sentences for original EMQ sets that repeat a case
@@ -198,7 +198,7 @@ def write_overlays(out_dir=OUT):
                 if old.get(sid, {}).get("stems", {}).get(i) != v["stem"]:
                     changes.append({"format": "emq", "sid": f"ORIGINAL-{sid}", "id": sid, "repair_key": None, "field": f"vignettes[{i}].stem", "before": v["before"], "after": v["stem"], "rule": "emq-original-stage-sentence",
                         "reason": "The set used this case twice, word for word, with two different keyed actions, so neither case had one best answer. One sentence fixing the stage of the case is added to each copy; original wording, options, keys and explanations are unchanged.",
-                        "evidence": "The set's own two keys and explanations for the repeated case (public/studio-original/emq.json, byte-preserved)."})
+                        "evidence": "The set's own two keys and explanations for the repeated case (exam-bank/studio-original/emq.json, byte-preserved)."})
         if new != old: json.dump(new, open(path, "w"), ensure_ascii=False)
     if os.path.exists(STAMPS_VIVA):
         path = f"{out_dir}/stamps-original-rewrite.json"

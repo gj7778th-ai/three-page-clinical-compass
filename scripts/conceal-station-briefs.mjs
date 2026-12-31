@@ -11,13 +11,13 @@ const done = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : { conceal
 const FIELD = { cce: 'brief', osce: 'scenario', stamps: 'scenario' };
 const rows = [];
 if (FIELD[fmt]) {
-  for (const f of readdirSync('public/exam-studio').filter((x) => x.startsWith(fmt + '-')).sort())
-    for (const it of JSON.parse(readFileSync(`public/exam-studio/${f}`, 'utf8')).items) {
+  for (const f of readdirSync('exam-bank/exam-studio').filter((x) => x.startsWith(fmt + '-')).sort())
+    for (const it of JSON.parse(readFileSync(`exam-bank/exam-studio/${f}`, 'utf8')).items) {
       const t = String(it.original_brief ?? it[FIELD[fmt]] ?? ''); if (t) rows.push({ key: `${fmt}|${t.slice(0, 160)}`, title: it.title, text: t });
     }
 } else {
-  for (const f of readdirSync(`public/exam-studio/${fmt}`).sort()) {
-    const c = JSON.parse(readFileSync(`public/exam-studio/${fmt}/${f}`, 'utf8'));
+  for (const f of readdirSync(`exam-bank/exam-studio/${fmt}`).sort()) {
+    const c = JSON.parse(readFileSync(`exam-bank/exam-studio/${fmt}/${f}`, 'utf8'));
     const t = String(c['original_' + CF] ?? c[CF] ?? ''); if (t) rows.push({ key: `${fmt}|${t.slice(0, 160)}`, title: c.title, text: t });
   }
 }

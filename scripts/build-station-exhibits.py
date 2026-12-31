@@ -34,10 +34,10 @@ def trace(kind, rate, seed):
 
 items={}
 for fmt in ['cce','osce','stamps']:
- for p in sorted(Path('public/exam-studio').glob(fmt+'-[0-9]*.json')):
+ for p in sorted(Path('exam-bank/exam-studio').glob(fmt+'-[0-9]*.json')):
   for row in json.loads(p.read_text())['items']:items[row['sid']]=row
 scans={r['id']:r for r in json.loads(Path('drafts/radiology-album/sourced-images.json').read_text())}
-output=Path('public/exam-studio/exhibits');output.mkdir(exist_ok=True)
+output=Path('exam-bank/exam-studio/exhibits');output.mkdir(exist_ok=True)
 rows=[]
 for sid,(kind,rate) in ECG.items():
  row=items[sid];title=row['title'].lower()

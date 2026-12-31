@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { generateResponse } from '@lovable.dev/ai-gateway';
 const MODEL = 'openai/gpt-6.1-terra';
 const textOf = (r) => r.output_text ?? r.output?.flatMap((o) => o.content ?? []).map((c) => c.text ?? '').join('') ?? '';
-const load = (f) => readdirSync('public/exam-studio').filter((n) => n.startsWith(f + '-')).sort().flatMap((n) => JSON.parse(readFileSync('public/exam-studio/' + n, 'utf8')).items ?? []);
+const load = (f) => readdirSync('exam-bank/exam-studio').filter((n) => n.startsWith(f + '-')).sort().flatMap((n) => JSON.parse(readFileSync('exam-bank/exam-studio/' + n, 'utf8')).items ?? []);
 const RULES = 'You write Australian general practice fellowship exam material (RACGP KFP/AKT style). Generic medicine names only. Distractors must be plausible, homogeneous with the keyed answers in kind and length, and never absurd. Return strict JSON.';
 const ask = async (content) => JSON.parse(textOf(await generateResponse({ model: MODEL, instructions: RULES, input: [{ role: 'user', content }], text: { format: { type: 'json_object' } } })));
 const pool = async (jobs, n, fn) => { const out = []; let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < jobs.length) { const j = jobs[i++]; try { out.push(...(await fn(j))); } catch (e) { console.error('fail', e.message); } } })); return out; };

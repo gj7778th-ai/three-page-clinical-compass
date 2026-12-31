@@ -28,7 +28,7 @@ def answer(it):
     o, ci = it.get("options") or [], it.get("correct_index")
     return str(o[ci]).strip() if isinstance(ci, int) and 0 <= ci < len(o) else None
 
-def snapshot(out_dir="public/exam-studio"):
+def snapshot(out_dir="exam-bank/exam-studio"):
     snap = {}
     for f in sorted(glob.glob(f"{out_dir}/mcq-*.json")):
         for it in json.load(open(f))["items"]:

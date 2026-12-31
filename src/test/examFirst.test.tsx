@@ -34,9 +34,9 @@ describe('Complete EMQ selection', () => {
     expect(selected.sid).toBe('E1');
   });
   it('extends exactly 203 actual originals with no duplicate twin rows', () => {
-    const originals = (JSON.parse(readFileSync('public/studio-original/emq.json', 'utf8')) as Record<string, unknown>[]).map(item => originalItem(item, 'emq'));
-    const generated = readdirSync('public/exam-studio').filter(file => /^emq-\d+\.json$/.test(file)).sort()
-      .flatMap(file => (JSON.parse(readFileSync(`public/exam-studio/${file}`, 'utf8')) as { items: Item[] }).items);
+    const originals = (JSON.parse(readFileSync('exam-bank/studio-original/emq.json', 'utf8')) as Record<string, unknown>[]).map(item => originalItem(item, 'emq'));
+    const generated = readdirSync('exam-bank/exam-studio').filter(file => /^emq-\d+\.json$/.test(file)).sort()
+      .flatMap(file => (JSON.parse(readFileSync(`exam-bank/exam-studio/${file}`, 'utf8')) as { items: Item[] }).items);
     const selected = mergeEmqBanks(originals, generated);
     expect(selected.filter(item => item['extendedSourceSid'])).toHaveLength(203);
     expect(selected).toHaveLength(682);
@@ -74,7 +74,7 @@ describe('Station case tabs', () => {
 });
 
 describe('CCFP source adaptations', () => {
-  const bank = JSON.parse(readFileSync('public/exam-studio/ccfp-practice.json', 'utf8')) as CcfpBank;
+  const bank = JSON.parse(readFileSync('exam-bank/exam-studio/ccfp-practice.json', 'utf8')) as CcfpBank;
   it('preserves the expanded 400-item bank from both CCE/OSCE and KFP sources', () => {
     expect(bank.counts).toEqual({ soo: 200, samp: 200 });
     expect(new Set(bank.items.map(item => item.id)).size).toBe(400);
@@ -84,7 +84,7 @@ describe('CCFP source adaptations', () => {
   it('preserves every source scenario, option and key and has three SOO prompts', () => {
     for (const item of bank.items) {
       const file = item.source.file!;
-      const payload = JSON.parse(readFileSync(file.startsWith('public/') ? file : `public/exam-studio/${file}`, 'utf8')) as { items: Item[] } | Item[];
+      const payload = JSON.parse(readFileSync(file.startsWith('public/') ? file.replace(/^public\//, 'exam-bank/') : `exam-bank/exam-studio/${file}`, 'utf8')) as { items: Item[] } | Item[];
       const source = (Array.isArray(payload) ? payload : payload.items).find(row => (row['id'] === item.source.sid || row.sid === item.source.sid))!;
       expect(item.scenario).toBe(source['scenario']);
       if (item.format === 'samp') {
@@ -104,9 +104,9 @@ describe('CCFP source adaptations', () => {
     expect(bank.items.find(item => item.id === 'CCFP-SOO-CCE-00037')?.checklist).toContain('marks: 3');
   });
   it('rebuilds the additional source cases deterministically without rewriting the expanded bank', () => {
-    const before = readFileSync('public/exam-studio/ccfp-practice.json', 'utf8');
+    const before = readFileSync('exam-bank/exam-studio/ccfp-practice.json', 'utf8');
     expect(execFileSync('bun', ['scripts/build-ccfp-additional.mjs', '--check'], { encoding: 'utf8' })).toContain('"total":100');
-    expect(readFileSync('public/exam-studio/ccfp-practice.json', 'utf8')).toBe(before);
+    expect(readFileSync('exam-bank/exam-studio/ccfp-practice.json', 'utf8')).toBe(before);
   });
   it('scores over-selection zero and ordinary partial selections proportionally', () => {
     expect(scoreShortMenu([0, 1, 2], [0, 1], 2)).toBe(0);

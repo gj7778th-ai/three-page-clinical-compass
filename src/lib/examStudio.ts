@@ -1,6 +1,7 @@
 import { loadOriginalFormat } from './originalStudio';
+import { examFetch } from './examVault';
 import { namePatients } from './patientNames';
-// Static Exam Studio data in public/exam-studio (fetched on demand, never bundled).
+// Static Exam Studio data in exam-bank/exam-studio (fetched on demand, never bundled).
 export const FORMATS = [
   { id: "mcq", label: "MCQ" }, { id: "emq", label: "EMQ" }, { id: "kfp", label: "KFP" },
   { id: "cce", label: "CCE" }, { id: "osce", label: "OSCE" }, { id: "stamps", label: "StAMPS" },
@@ -43,7 +44,7 @@ const collegeIndex = (): Promise<CollegeIndex> => (collegeIdx ??= fetch("/exam-s
   .then(async (r): Promise<CollegeIndex> => (r.ok ? ((await r.json()) as { formats: CollegeIndex }).formats : {})).catch((): CollegeIndex => ({})));
 async function loadCollege(f: Format): Promise<Item[]> {
   const n = (await collegeIndex())[f]?.chunks ?? 0;
-  const parts = await Promise.all(Array.from({ length: n }, (_, i) => fetch(`/exam-studio/college/${f}-${String(i + 1).padStart(3, "0")}.json`).then((r) => (r.ok ? r.json() as Promise<{ items: Item[] }> : { items: [] })).catch(() => ({ items: [] as Item[] }))));
+  const parts = await Promise.all(Array.from({ length: n }, (_, i) => examFetch(`/exam-studio/college/${f}-${String(i + 1).padStart(3, "0")}.json`).then((r) => (r.ok ? r.json() as Promise<{ items: Item[] }> : { items: [] })).catch(() => ({ items: [] as Item[] }))));
   return parts.flatMap((p) => p.items);
 }
 /** Owner 15 Dec 2026: only true duplicates show once (first, original-first copy wins). The key is the WHOLE case wording plus its task
@@ -86,7 +87,7 @@ const cache = new Map<string, Item[]>();
 export async function loadFormat(f: Format, chunks: number): Promise<Item[]> {
   const hit = cache.get(f); if (hit) return hit;
   const parts = await Promise.all(Array.from({ length: chunks }, (_, i) =>
-    fetch(`/exam-studio/${f}-${String(i + 1).padStart(3, "0")}.json`).then((r) => { if (!r.ok) throw new Error(f); return r.json() as Promise<{ items: Item[] }>; })));
+    examFetch(`/exam-studio/${f}-${String(i + 1).padStart(3, "0")}.json`).then((r) => { if (!r.ok) throw new Error(f); return r.json() as Promise<{ items: Item[] }>; })));
   const original = await loadOriginalFormat(f);
   const originalIds = new Set(original.map((item) => item['id']));
   const generated = [...parts.flatMap((p) => p.items), ...await loadCollege(f)];
@@ -97,6 +98,19 @@ export async function loadFormat(f: Format, chunks: number): Promise<Item[]> {
   const selected = f === 'emq' ? mergeEmqBanks(original, generated) : [...original, ...generated.filter((item) => !originalIds.has(item['id']))];
   await applyItemEdits(f, selected);
   const all = dropDuplicateScenarios(selected).map((item) => namePatients(item, String(item['id'] ?? item.sid))); cache.set(f, all); return all;
+}
+/** The free practice paper draws from this fixed public sample (scripts/build-free-exam-pool.ts); the full bank stays with subscribers. */
+export async function loadFreePool(): Promise<Partial<Record<Format, Item[]>>> {
+  const r = await fetch("/exam-free/pool.json");
+  if (!r.ok) throw new Error("free pool");
+  const pool = (await r.json()) as { formats: Partial<Record<Format, Item[]>> };
+  const out: Partial<Record<Format, Item[]>> = {};
+  for (const { id } of FORMATS) {
+    const items = pool.formats[id] ?? [];
+    await applyItemEdits(id, items);
+    out[id] = items.map((item) => namePatients(item, String(item['id'] ?? item.sid)));
+  }
+  return out;
 }
 /** Key for owner/editor edits of one exam item (content_overrides kind "exam-item"). */
 export function itemEditKey(f: Format, item: Item): string { return `${f}:${String(item['id'] ?? item.sid)}`; }

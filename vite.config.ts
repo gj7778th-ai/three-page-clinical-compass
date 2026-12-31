@@ -7,9 +7,10 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { sheetAssetsPlugin } from "./scripts/sheet-assets.mjs";
 import { withdrawnAssetsPlugin } from "./scripts/withdrawn-assets.mjs";
+import { examBankAssetsPlugin } from "./scripts/exam-bank-assets.mjs";
 
 export default defineConfig({
-  vite: { plugins: [sheetAssetsPlugin(), withdrawnAssetsPlugin()] },
+  vite: { plugins: [sheetAssetsPlugin(), withdrawnAssetsPlugin(), examBankAssetsPlugin()] },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

@@ -43,8 +43,8 @@ for (const pl of JSON.parse(readFileSync("public/data/uploaded-clinical-plates.j
   docs.push({ k: "pl", t: pl.title.replace(/\(\d+\)$/, "").trim(), l: pl.group, x: low([pl.title, pl.group.replace(/_/g, " ")]) });
 // Exam Studio: neutral titles and topics per format, counted on the client.
 const exam: Record<string, string[]> = {};
-for (const f of readdirSync("public/exam-studio").filter((f) => /^[a-z]+-\d+\.json$/.test(f))) {
-  const d = JSON.parse(readFileSync(`public/exam-studio/${f}`, "utf8"));
+for (const f of readdirSync("exam-bank/exam-studio").filter((f) => /^[a-z]+-\d+\.json$/.test(f))) {
+  const d = JSON.parse(readFileSync(`exam-bank/exam-studio/${f}`, "utf8"));
   const fmt = String(d.format ?? f.split("-")[0]);
   for (const it of d.items ?? []) (exam[fmt] ??= []).push(low([String(it.title ?? ""), String(it.theme ?? ""), String(it.topic ?? "").slice(0, 80)]));
 }

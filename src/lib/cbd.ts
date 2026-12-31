@@ -1,5 +1,6 @@
 import { namePatients } from "./patientNames";
-// FACRRM-style CBD cases (Exam Studio). Static JSON in public/exam-studio/cbd, written only by scripts/import-cbd.mjs.
+import { examFetch } from "./examVault";
+// FACRRM-style CBD cases (Exam Studio). Static JSON in exam-bank/exam-studio/cbd, written only by scripts/import-cbd.mjs.
 export type CbdTask = { q: string; prompt: string; material: string[]; model: string; points: string[] };
 export type CbdCase = {
   id: string; num: number; area: string; title: string; context: string; patient: string; complaint: string;
@@ -24,13 +25,13 @@ export const CASE_BANKS = {
 export type CaseBank = keyof typeof CASE_BANKS;
 
 export async function loadCbdIndex(bank: CaseBank = "cbd"): Promise<CbdIndex> {
-  const r = await fetch(`/exam-studio/${CASE_BANKS[bank].dir}/index.json`);
+  const r = await examFetch(`/exam-studio/${CASE_BANKS[bank].dir}/index.json`);
   if (!r.ok) throw new Error("CBD index unavailable");
   return r.json() as Promise<CbdIndex>;
 }
 export async function loadCbdCase(id: string, bank: CaseBank = "cbd"): Promise<CbdCase> {
   if (!CASE_BANKS[bank].re.test(id)) throw new Error("Bad case id");
-  const r = await fetch(`/exam-studio/${CASE_BANKS[bank].dir}/${id}.json`);
+  const r = await examFetch(`/exam-studio/${CASE_BANKS[bank].dir}/${id}.json`);
   if (!r.ok) throw new Error("Case unavailable");
   return namePatients((await r.json()) as CbdCase, id);
 }

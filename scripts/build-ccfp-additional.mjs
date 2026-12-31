@@ -1,7 +1,7 @@
 // Source-only additional study cases. No models, network, original-bank writes or clinical rewriting.
 import { readFileSync, readdirSync, existsSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-const root = 'public/exam-studio', output = `${root}/ccfp-additional.json`;
+const root = 'exam-bank/exam-studio', output = `${root}/ccfp-additional.json`;
 const flatten = value => typeof value === 'string' ? value : Array.isArray(value) ? value.map(flatten).join('\n') : value && typeof value === 'object' ? Object.entries(value).map(([key, val]) => `${key.replaceAll('_', ' ')}: ${flatten(val)}`).join('\n') : value == null ? '' : String(value);
 const old = ['ccfp-practice', 'soo-samp-practice'].flatMap(file => JSON.parse(readFileSync(`${root}/${file}.json`, 'utf8')).items);
 const seen = new Set(old.map(item => `${item.format}:${item.source.sid}`));

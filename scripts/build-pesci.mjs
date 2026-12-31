@@ -1,6 +1,6 @@
 // DEVELOPMENT ONLY. PESCI practice cases: owner's 100 scenarios (drafts/exam-studio-src/pesci/source.txt) keep their
 // scenario text and candidate instructions word for word; the AI Gateway writes only examiner prompts, model answers,
-// marking points, fail gate and summary (review "AI-drafted, unreviewed"). Output public/exam-studio/pesci, exclusive create.
+// marking points, fail gate and summary (review "AI-drafted, unreviewed"). Output exam-bank/exam-studio/pesci, exclusive create.
 // Usage: bun scripts/build-pesci.mjs [--parse-only]
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -51,7 +51,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   const cases = parsePesci(readFileSync('drafts/exam-studio-src/pesci/source.txt', 'utf8'));
   console.log('parsed', cases.length, 'empty-task', cases.filter((c) => !c.tasks.length).map((c) => c.num));
   if (process.argv.includes('--parse-only')) process.exit(0);
-  const dir = 'public/exam-studio/pesci'; mkdirSync(dir, { recursive: true });
+  const dir = 'exam-bank/exam-studio/pesci'; mkdirSync(dir, { recursive: true });
   const todo = cases.filter((c) => !existsSync(`${dir}/${id(c.num)}.json`)); const failed = [];
   for (let i = 0; i < todo.length; i += 10) await Promise.all(todo.slice(i, i + 10).map(async (c) => {
     for (let a = 0; a < 2; a++) { try { writeFileSync(`${dir}/${id(c.num)}.json`, JSON.stringify(await writeCase(c)), { flag: 'wx' }); return; } catch (e) { if (a) failed.push([c.num, e.message]); } }

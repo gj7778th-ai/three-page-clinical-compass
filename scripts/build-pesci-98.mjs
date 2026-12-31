@@ -1,4 +1,4 @@
-// Deterministic: owner's uploaded PESCI case (drafts/exam-studio-src/pesci/case-098.txt) → public/exam-studio/pesci/PESCI-098.json.
+// Deterministic: owner's uploaded PESCI case (drafts/exam-studio-src/pesci/case-098.txt) → exam-bank/exam-studio/pesci/PESCI-098.json.
 // Owner words kept; only citation chrome ("+2", source-site names) dropped. Exclusive create. No AI.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 const src = readFileSync('drafts/exam-studio-src/pesci/case-098.txt', 'utf8').split('\n').map((l) => l.trim()).filter(Boolean);
@@ -28,12 +28,12 @@ const out = { id: 'PESCI-098', num: 98, area: 'GERIATRICS, PROFESSIONALISM AND A
   complaint: 'The interview panel will provide further information in response to appropriate questions.',
   tasks, fail_gate: 'Missing the most immediate clinical issue: emergency contraception following condom failure 48 hours ago.',
   summary: 'Fifteen-year-old seeking confidential contraception: mature minor assessment, HEEADSSS, safeguarding and emergency contraception after condom failure.', review: 'Owner-authored', minutes: 15 };
-const p = 'public/exam-studio/pesci/PESCI-098.json';
+const p = 'exam-bank/exam-studio/pesci/PESCI-098.json';
 writeFileSync(p, JSON.stringify(out)); // owner case: rebuilt deterministically from the upload
-const ix = JSON.parse(readFileSync('public/exam-studio/pesci/index.json', 'utf8'));
+const ix = JSON.parse(readFileSync('exam-bank/exam-studio/pesci/index.json', 'utf8'));
 ix.items = ix.items.filter((i) => i.id !== 'PESCI-098'); {
   ix.items.push({ id: 'PESCI-098', num: 98, area: out.area, title: out.title, tasks: tasks.length }); ix.items.sort((a, b) => a.num - b.num);
   ix.count = ix.items.length; ix.missing = ix.missing.filter((m) => m !== 'PESCI-098');
-  writeFileSync('public/exam-studio/pesci/index.json', JSON.stringify(ix));
+  writeFileSync('exam-bank/exam-studio/pesci/index.json', JSON.stringify(ix));
 }
 console.log(tasks.length, 'tasks;', tasks.map((t) => t.points.length).join(','));

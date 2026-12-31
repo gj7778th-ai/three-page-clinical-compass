@@ -4,6 +4,7 @@ import { useRole } from "@/lib/owner";
 import { loadFormat, loadStudioIndex, type Item } from "@/lib/examStudio";
 import { REVIEW_FORMATS, STATUS_LABEL, auditItem, humanReview, itemText, reviewStatus, type ReviewFormat, type Severity } from "@/lib/examReviewFlags";
 import { EXAM_BANKS } from "@/lib/examBanks";
+import { examFetch } from "@/lib/examVault";
 import { ExamItemEditor } from "@/components/studio/ExamItemEditor";
 
 type S = { f?: ReviewFormat | undefined; q?: string | undefined; flag?: string | undefined; kind?: Severity | undefined };
@@ -31,7 +32,7 @@ function ExamReview() {
   const [shown, setShown] = useState(PAGE);
   const [tick, setTick] = useState(0);
   const [summary, setSummary] = useState<Summary | null>(null);
-  useEffect(() => { if (role !== "owner" && role !== "editor") return; fetch("/exam-studio/quality/summary.json").then((r) => (r.ok ? r.json() : null)).then(setSummary).catch(() => setSummary(null)); }, [role]);
+  useEffect(() => { if (role !== "owner" && role !== "editor") return; examFetch("/exam-studio/quality/summary.json").then((r) => (r.ok ? r.json() : null)).then(setSummary).catch(() => setSummary(null)); }, [role]);
   useEffect(() => {
     if (role !== "owner" && role !== "editor") return;
     setItems(null); setShown(PAGE);

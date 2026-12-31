@@ -3,14 +3,14 @@
 // written here at development time, gated, and stored per case; the published app makes no AI calls.
 //   bun scripts/build-ccfp-samp4.mjs --check                 counts only
 //   bun scripts/build-ccfp-samp4.mjs --write 50 --out DIR    write up to 50 missing cases into DIR (exclusive create)
-//   bun scripts/build-ccfp-samp4.mjs --merge --out DIR       gate every stored case and build public/exam-studio/ccfp-samp4.json
+//   bun scripts/build-ccfp-samp4.mjs --merge --out DIR       gate every stored case and build exam-bank/exam-studio/ccfp-samp4.json
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 export const MODEL = 'openai/gpt-6.1-terra';
 export const STORE = 'drafts/ai-generated/exam/samp4';
-export const PUBLIC_FILE = 'public/exam-studio/ccfp-samp4.json';
-const BANKS = ['public/exam-studio/ccfp-practice.json', 'public/exam-studio/soo-samp-practice.json', 'public/exam-studio/ccfp-additional.json'];
+export const PUBLIC_FILE = 'exam-bank/exam-studio/ccfp-samp4.json';
+const BANKS = ['exam-bank/exam-studio/ccfp-practice.json', 'exam-bank/exam-studio/soo-samp-practice.json', 'exam-bank/exam-studio/ccfp-additional.json'];
 const words = (t) => String(t ?? '').trim().split(/\s+/).filter(Boolean).length;
 const norm = (t) => String(t ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 

@@ -8,7 +8,7 @@ import json
 spec = importlib.util.spec_from_file_location('import_exam', 'scripts/import-exam-studio.py')
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
-packaged = {item.get('repair_key') for path in glob.glob('public/exam-studio/*-*.json') for item in json.load(open(path)).get('items', [])}
+packaged = {item.get('repair_key') for path in glob.glob('exam-bank/exam-studio/*-*.json') for item in json.load(open(path)).get('items', [])}
 accepted, rejected = collections.Counter(), collections.Counter()
 missing = []
 for path in sorted(glob.glob('drafts/ai-generated/exam/*.json')):

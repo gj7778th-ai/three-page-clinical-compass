@@ -25,7 +25,7 @@ missing = sorted(set(range(1, 171)) - set(raw_cases))
 if missing:
     raise ValueError(f'Missing full source cases: {missing}; refusing abridged output')
 cases = collections.OrderedDict()
-for f in sorted(glob.glob("public/exam-studio/cbd/CBD-*.json")):
+for f in sorted(glob.glob("exam-bank/exam-studio/cbd/CBD-*.json")):
     d = json.loads(Path(f).read_text())
     if d["num"] in raw_cases:  # later practice-only CBD cases have no recovered chapter text and stay in Exam Studio
         cases.setdefault(d["area"], []).append(d)

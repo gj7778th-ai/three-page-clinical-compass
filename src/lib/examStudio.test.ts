@@ -9,10 +9,10 @@ describe("Exam Studio", () => {
   });
   it("parses older list-string keys", () => expect(asNums("[0, 3]")).toEqual([0, 3]));
   it("reports actual packaged levels without relabelling items to an authoring target", () => {
-    const idx = JSON.parse(readFileSync("public/exam-studio/index.json", "utf8")) as { formats: Record<string, { count: number; levels: Record<string, number> }> };
+    const idx = JSON.parse(readFileSync("exam-bank/exam-studio/index.json", "utf8")) as { formats: Record<string, { count: number; levels: Record<string, number> }> };
     for (const [format, metadata] of Object.entries(idx.formats)) {
-      const rows = readdirSync("public/exam-studio").filter(file => new RegExp(`^${format}-\\d+\\.json$`).test(file))
-        .flatMap(file => (JSON.parse(readFileSync(`public/exam-studio/${file}`, "utf8")) as { items: { level: string }[] }).items);
+      const rows = readdirSync("exam-bank/exam-studio").filter(file => new RegExp(`^${format}-\\d+\\.json$`).test(file))
+        .flatMap(file => (JSON.parse(readFileSync(`exam-bank/exam-studio/${file}`, "utf8")) as { items: { level: string }[] }).items);
       const actual: Record<string, number> = {};
       for (const row of rows) actual[row.level] = (actual[row.level] ?? 0) + 1;
       expect(metadata.count).toBe(rows.length);
@@ -20,15 +20,15 @@ describe("Exam Studio", () => {
     }
   });
   it("counts every packaged KFP, including the completed writing batches", () => {
-    const idx = JSON.parse(readFileSync("public/exam-studio/index.json", "utf8"));
-    const rows = readdirSync("public/exam-studio")
+    const idx = JSON.parse(readFileSync("exam-bank/exam-studio/index.json", "utf8"));
+    const rows = readdirSync("exam-bank/exam-studio")
       .filter((file) => /^kfp-\d+\.json$/.test(file))
-      .flatMap((file) => JSON.parse(readFileSync(`public/exam-studio/${file}`, "utf8")).items);
+      .flatMap((file) => JSON.parse(readFileSync(`exam-bank/exam-studio/${file}`, "utf8")).items);
     expect(rows.length).toBeGreaterThanOrEqual(1157);
     expect(idx.formats.kfp.count).toBe(rows.length);
     expect(new Set(rows.map((row) => row.sid)).size).toBe(rows.length);
-    const original = JSON.parse(readFileSync("public/studio-original/kfp.json", "utf8")) as { id: unknown }[];
-    const originalIndex = JSON.parse(readFileSync("public/studio-original/index.json", "utf8"));
+    const original = JSON.parse(readFileSync("exam-bank/studio-original/kfp.json", "utf8")) as { id: unknown }[];
+    const originalIndex = JSON.parse(readFileSync("exam-bank/studio-original/index.json", "utf8"));
     const originalIds = new Set(original.map((row) => row.id));
     const combined = original.length + rows.filter((row) => !originalIds.has(row.id)).length;
     expect(idx.formats.kfp.count + originalIndex.kfp.count).toBe(combined);

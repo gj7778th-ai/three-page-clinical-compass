@@ -7,7 +7,7 @@ def brief(it): return str(it.get('brief') or it.get('scenario') or it.get('conte
 out={}
 for fmt in ['cce','osce','stamps']:
     rows=[]
-    for f in sorted(glob.glob(f'public/exam-studio/{fmt}-*.json')):
+    for f in sorted(glob.glob(f'exam-bank/exam-studio/{fmt}-*.json')):
         for it in json.load(open(f))['items']:
             t=re.sub(r'—.*','',str(it.get('title','')))
             words=[w for w in re.findall(r'[a-z]{6,}',t.lower()) if w not in STOP]
@@ -17,7 +17,7 @@ for fmt in ['cce','osce','stamps']:
     out[fmt]=rows
 for fmt in ['cbd','pesci']:
     rows=[]
-    for f in sorted(glob.glob(f'public/exam-studio/{fmt}/*.json')):
+    for f in sorted(glob.glob(f'exam-bank/exam-studio/{fmt}/*.json')):
         c=json.load(open(f)); b=' '.join(str(c.get(k,'')) for k in ('context','complaint'))
         words=[w for w in re.findall(r'[a-z]{6,}',str(c.get('title','')).lower()) if w not in STOP]
         hit=[w for w in words if w in b.lower()]

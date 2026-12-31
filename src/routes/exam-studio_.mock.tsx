@@ -6,7 +6,7 @@ import { StationExhibits, stationExhibitId } from '@/components/studio/StationEx
 import { KfpQuestions } from "@/components/KfpQuestions";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { loadStudioIndex, loadFormat, asList, asNums, text, scoreKfpPick } from "@/lib/examStudio";
+import { loadStudioIndex, loadFormat, loadFreePool, asList, asNums, text, scoreKfpPick } from "@/lib/examStudio";
 import { MIXED_PAPER, MIXED_SECTIONS, FULL_PAPERS, drawFullPaper, paperPool, CLINICAL, drawMixedPaper, scoreMcq, scoreEmq, recordAttempt, recordMock, updateMock, topicOf, domainOf, type Paper, type MixedItem } from "@/lib/examPractice";
 import { bankById, curated } from "@/lib/examBanks";
 import type { Format } from "@/lib/examStudio";
@@ -37,6 +37,12 @@ function Mock() {
   const start = async (p: Paper) => {
     setPaper(p); setShort(null); setItems(null); setError(null); setAnswers({}); setAt(0); setSubmitted(null);
     try {
+      // Visitors without a subscription draw the free paper from the public sample; the full bank is never sent to them.
+      if (!access.allowed) {
+        if (p.id !== MIXED_PAPER.id) throw new Error("subscribers only");
+        setBasis(null); setItems(drawMixedPaper(await loadFreePool(), Date.now() & 0xffffffff)); setStarted(Date.now()); setNow(Date.now());
+        return;
+      }
       const idx = await loadStudioIndex();
       const fmts = ["mcq", "kfp", "emq", ...CLINICAL] as Format[];
       const banks = Object.fromEntries(await Promise.all(fmts.map(async (f) => [f, await loadFormat(f, idx.formats[f].chunks)] as const)));

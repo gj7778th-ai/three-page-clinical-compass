@@ -9,9 +9,9 @@ Return JSON {"tasks":[{"q","prompt" (short neutral follow-up),"model" (spoken an
 const textOf = (r) => r.output_text ?? r.output?.flatMap((o) => o.content ?? []).map((c) => c.text ?? '').join('') ?? '';
 const wc = (t) => String(t).split(/\s+/).filter(Boolean).length;
 mkdirSync('drafts/ai-generated/pesci-backup', { recursive: true });
-const ixp = 'public/exam-studio/pesci/index.json'; const ix = JSON.parse(readFileSync(ixp, 'utf8'));
+const ixp = 'exam-bank/exam-studio/pesci/index.json'; const ix = JSON.parse(readFileSync(ixp, 'utf8'));
 await Promise.all(process.argv.slice(2).map(async (n) => {
-  const id = `PESCI-${String(n).padStart(3, '0')}`, p = `public/exam-studio/pesci/${id}.json`;
+  const id = `PESCI-${String(n).padStart(3, '0')}`, p = `exam-bank/exam-studio/pesci/${id}.json`;
   const c = JSON.parse(readFileSync(p, 'utf8'));
   if (c.tasks.some((t) => t.added)) return console.log(id, 'already');
   const need = Math.min(2, Math.max(1, 6 - c.tasks.length));

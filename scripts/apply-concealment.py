@@ -16,14 +16,14 @@ def apply_items(fmt, items):
 if __name__ == "__main__":
     for fmt in FIELD:
         tot = 0
-        for p in sorted(glob.glob(f"public/exam-studio/{fmt}-*.json")):
+        for p in sorted(glob.glob(f"exam-bank/exam-studio/{fmt}-*.json")):
             d = json.load(open(p)); c = apply_items(fmt, d["items"]); tot += c
             if c: json.dump(d, open(p, "w"), ensure_ascii=False, separators=(",", ":"))
         print(fmt, "rewritten", tot)
     for fmt in ("cbd", "pesci"):
         tot = 0
         for field, m in (("complaint", load(fmt)), ("patient", load(fmt, "patient"))):
-            for p in sorted(glob.glob(f"public/exam-studio/{fmt}/*.json")):
+            for p in sorted(glob.glob(f"exam-bank/exam-studio/{fmt}/*.json")):
                 c = json.load(open(p)); o = str(c.get("original_" + field) or c.get(field) or "")
                 new = m.get(f"{fmt}|{o[:160]}")
                 if new and new != o and c.get(field) != new:

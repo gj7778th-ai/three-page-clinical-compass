@@ -1,5 +1,6 @@
 import type { Format, Item } from "./examStudio";
 import imageUrls from '@/assets/studio-original/images.json';
+import { examFetch } from './examVault';
 
 /** Keep the complete original object alongside aliases used by the existing bank. */
 export function originalItem(row: Record<string, unknown>, fmt: Format): Item {
@@ -16,22 +17,22 @@ export function originalItem(row: Record<string, unknown>, fmt: Format): Item {
   };
 }
 export async function loadOriginalFormat(fmt: Format): Promise<Item[]> {
-  const response = await fetch(`/studio-original/${fmt}.json`);
+  const response = await examFetch(`/studio-original/${fmt}.json`);
   if (!response.ok) throw new Error(`Could not load original ${fmt} content`);
   const rows: Record<string, unknown>[] = await response.json();
   if (fmt === 'stamps') {
     // Owner 11 Dec 2026: rural GP opening and three clear viva questions; the source file stays byte-preserved.
-    const rw = await fetch('/exam-studio/stamps-original-rewrite.json').then((r) => (r.ok ? r.json() as Promise<Record<string, { scenario: string; tasks: string[] }>> : {})).catch(() => ({}));
+    const rw = await examFetch('/exam-studio/stamps-original-rewrite.json').then((r) => (r.ok ? r.json() as Promise<Record<string, { scenario: string; tasks: string[] }>> : {})).catch(() => ({}));
     return rows.map((row) => { const o = (rw as Record<string, { scenario: string; tasks: string[] }>)[String(row['id'])]; return originalItem(o ? { ...row, original_scenario: row['scenario'], scenario: o.scenario, rewriteTasks: o.tasks } : row, fmt); });
   }
   if (fmt === 'kfp') {
     // Owner 12 Dec 2026: one-line originals show their expanded case; the source file stays byte-preserved.
-    const rw = await fetch('/exam-studio/kfp-original-rewrite.json').then((r) => (r.ok ? r.json() as Promise<Record<string, { scenario: string }>> : {})).catch(() => ({}));
+    const rw = await examFetch('/exam-studio/kfp-original-rewrite.json').then((r) => (r.ok ? r.json() as Promise<Record<string, { scenario: string }>> : {})).catch(() => ({}));
     return rows.map((row) => { const o = (rw as Record<string, { scenario: string }>)[String(row['id'])]; return originalItem(o ? { ...row, original_scenario: row['scenario'], scenario: o.scenario } : row, fmt); });
   }
   if (fmt === 'emq') {
     // 15 Dec 2026: original sets that used one case twice with two keys get one stage sentence per copy; the source file stays byte-preserved.
-    const rw = await fetch('/exam-studio/emq-original-rewrite.json').then((r) => (r.ok ? r.json() as Promise<EmqStems> : {})).catch(() => ({}));
+    const rw = await examFetch('/exam-studio/emq-original-rewrite.json').then((r) => (r.ok ? r.json() as Promise<EmqStems> : {})).catch(() => ({}));
     return rows.map((row) => originalItem(withEmqStems(row, (rw as EmqStems)[String(row['id'])]), fmt));
   }
   return rows.map((row) => originalItem(row, fmt));

@@ -12,7 +12,7 @@ def pk(it): return (str(it.get("title",""))+"|"+str(it.get("scenario",""))[:120]
 out={}
 for fmt in ('mcq','kfp','emq'):
     todo=[]
-    for p in sorted(glob.glob(f'public/exam-studio/{fmt}-*.json')):
+    for p in sorted(glob.glob(f'exam-bank/exam-studio/{fmt}-*.json')):
         for it in json.load(open(p))['items']:
             k=it.get('tk') if fmt=='emq' else it.get('repair_key')
             if not (str(k) in keys[fmt] or (fmt!='emq' and pk(it) in keys[fmt])): continue

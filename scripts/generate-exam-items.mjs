@@ -59,7 +59,7 @@ const fmt = arg('--format', 'mcq'), calls = Number(arg('--calls', 5)), per = Num
 const RESULTS = /\d\s*(mmol|µmol|umol|mg|g\/L|g\/dL|U\/L|IU|%|x\s?10|×\s?10|mL\/min|ng|pmol|mIU|kPa)|\b(CT|MRI|ECG|X-ray|x-ray|CXR|ultrasound|scan|biopsy|culture|serology|blood tests?|bloods|FBC|LFTs?|eGFR|HbA1c|TSH|CRP|ESR|troponin|INR|urinalysis|dipstick|swab|PCR|spirometry|FEV1)\b[^.]{0,40}\b(shows?|showed|reveals?|revealed|demonstrates?|is|are|was|were|returns?|positive|negative|normal|raised|elevated|low|high)\b/i; // investigation results in a stem give the diagnosis away
 const giveaway = (t, ans) => { const a = String(ans ?? '').toLowerCase().split(/\W+/).filter((w) => w.length > 4); return a.length > 0 && new RegExp(`(shows?|showed|confirms?|confirmed|consistent with|diagnostic of|suggestive of|in keeping with)[^.]{0,40}(${a.join('|')})`, 'i').test(t); };
 const OUT = resolve('drafts/ai-generated/exam'); mkdirSync(OUT, { recursive: true });
-const have = () => { const f = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats[fmt]; return (fmt === 'emq' ? f?.cases : f?.count) ?? 0; }; // EMQ target counts cases
+const have = () => { const f = JSON.parse(readFileSync('exam-bank/exam-studio/index.json', 'utf8')).formats[fmt]; return (fmt === 'emq' ? f?.cases : f?.count) ?? 0; }; // EMQ target counts cases
 const textOf = (r) => r.output_text ?? r.output?.flatMap((o) => o.content ?? []).map((c) => c.text ?? '').join('') ?? '';
 
 // --from-draft <book>: reword questions from drafts/book-extracts/<book>/chunks.json (owner request 29 Nov 2026).
@@ -144,8 +144,8 @@ if (process.argv.includes('--trim')) {
 if (UPGRADE) {
   const doneFile = resolve(OUT, `upgraded-${fmt}.json`);
   const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
-  const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats[fmt];
-  const all = []; for (let n = 1; n <= idx.chunks; n++) all.push(...JSON.parse(readFileSync(`public/exam-studio/${fmt}-${String(n).padStart(3, '0')}.json`, 'utf8')).items);
+  const idx = JSON.parse(readFileSync('exam-bank/exam-studio/index.json', 'utf8')).formats[fmt];
+  const all = []; for (let n = 1; n <= idx.chunks; n++) all.push(...JSON.parse(readFileSync(`exam-bank/exam-studio/${fmt}-${String(n).padStart(3, '0')}.json`, 'utf8')).items);
   const todo = all.filter((i) => !i.upgraded && !done.has(String(origOf(i))) && !done.has(String(i.title)));
   for (let c = 0; c < calls && todo.length; c++) {
     const batch = todo.splice(0, per);
@@ -175,8 +175,8 @@ if (UPGRADE) {
 const EMQ_TYPES = new Set(['diagnosis', 'investigation', 'management', 'treatment', 'prescribing safety', 'cause', 'referral', 'legal/ethical', 'prevention']);
 // --emq-fix: rewrite sets flagged mixed_options so every option is one question type; cases kept, re-keyed.
 if (process.argv.includes('--emq-fix')) {
-  const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats.emq;
-  const sets = []; for (let k = 1; k <= idx.chunks; k++) sets.push(...JSON.parse(readFileSync(`public/exam-studio/emq-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
+  const idx = JSON.parse(readFileSync('exam-bank/exam-studio/index.json', 'utf8')).formats.emq;
+  const sets = []; for (let k = 1; k <= idx.chunks; k++) sets.push(...JSON.parse(readFileSync(`exam-bank/exam-studio/emq-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
   const kid = (e) => `${e.theme}|${e.vignettes?.[0]?.stem ?? ''}`.slice(0, 160);
   const doneFile = resolve('drafts/ai-generated/emq-fix-done.json'); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
   const todo = sets.filter((e) => e.mixed_options && !done.has(kid(e)));
@@ -203,8 +203,8 @@ if (process.argv.includes('--rewrite')) {
   const [si, sn] = String(arg('--shard', '0/1')).split('/').map(Number);
   const wc = (t) => String(t ?? '').trim().split(/\s+/).filter(Boolean).length;
   const txt = (v) => Array.isArray(v) ? v.map((x) => typeof x === 'string' ? x : JSON.stringify(x)).join('; ') : typeof v === 'string' ? v : v ? JSON.stringify(v) : '';
-  const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats[fmt];
-  const items = []; for (let k = 1; k <= idx.chunks; k++) items.push(...JSON.parse(readFileSync(`public/exam-studio/${fmt}-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
+  const idx = JSON.parse(readFileSync('exam-bank/exam-studio/index.json', 'utf8')).formats[fmt];
+  const items = []; for (let k = 1; k <= idx.chunks; k++) items.push(...JSON.parse(readFileSync(`exam-bank/exam-studio/${fmt}-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
   const BAD = /bundle|\bPart \d|which [^?]{0,60}(most appropriate|most complete|adds the most)/i;
   const todo = [];
   const brief = (e) => String(e.scenario ?? e.brief ?? e.case ?? e.stem ?? '');
@@ -214,7 +214,7 @@ if (process.argv.includes('--rewrite')) {
     else if (fmt === 'kfp') { if (wc(brief(e)) < 70) todo.push({ key, scenario: brief(e), tasks: txt(e.task ?? (e.questions ?? []).map((q) => q.task ?? q.question)), marking: txt(e.answer_texts ?? (e.questions ?? []).map((q) => q.answer_texts)).slice(0, 600) }); }
     else if (wc(brief(e)) < 80) todo.push({ key, scenario: brief(e), tasks: txt(e.candidate_task ?? e.candidate_instructions ?? e.tasks), marking: txt(e.model_answer_brief ?? e.examiner_rubric ?? e.examiner_checklist).slice(0, 600) });
   }
-  if (fmt === 'stamps') for (const o of JSON.parse(readFileSync('public/studio-original/stamps.json', 'utf8'))) todo.push({ key: 'orig:' + o.id, scenario: String(o.scenario ?? ''), tasks: txt(o.tasks), marking: (o.parts ?? []).map((p) => p.options?.[p.correctIndex]).filter(Boolean).join('; ').slice(0, 900) });
+  if (fmt === 'stamps') for (const o of JSON.parse(readFileSync('exam-bank/studio-original/stamps.json', 'utf8'))) todo.push({ key: 'orig:' + o.id, scenario: String(o.scenario ?? ''), tasks: txt(o.tasks), marking: (o.parts ?? []).map((p) => p.options?.[p.correctIndex]).filter(Boolean).join('; ').slice(0, 900) });
   const doneFile = resolve(`drafts/ai-generated/rewrite-${fmt}-done.json`); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
   const mine = todo.filter((x, i) => i % sn === si && !done.has(x.key));
   console.log(JSON.stringify({ rewrite_todo: mine.length, total: todo.length }));
@@ -279,8 +279,8 @@ if (process.argv.includes('--lengthen-units')) {
 // --lengthen emq|mcq: owner (9 Dec 2026) wants scenarios of 3-6 lines; expand stems under 45 words to 45-90 words. Answer, options, names and explanation unchanged.
 // --fix-flagged (owner 15 Dec 2026): repair MCQs flagged by check_mcq_batch.py — scenario 45-95 words, 5 short similar-length choices (each <=90 chars, correct not the longest); same answer meaning, same correct_index. Output mcq-fix-*.json applied by the importer by key.
 if (process.argv.includes('--fix-flagged')) {
-  const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats.mcq;
-  const all = []; for (let k = 1; k <= idx.chunks; k++) all.push(...JSON.parse(readFileSync(`public/exam-studio/mcq-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
+  const idx = JSON.parse(readFileSync('exam-bank/exam-studio/index.json', 'utf8')).formats.mcq;
+  const all = []; for (let k = 1; k <= idx.chunks; k++) all.push(...JSON.parse(readFileSync(`exam-bank/exam-studio/mcq-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
   const wc = (t) => String(t ?? '').trim().split(/\s+/).filter(Boolean).length;
   const bad = (sc, o, ci) => { const L = o.map((x) => String(x).length); const rest = L.filter((_, n) => n !== ci).sort((a, b) => a - b); return wc(sc) < 45 || wc(sc) > 95 || o.length !== 5 || Math.max(...L) > 90 || Math.max(...L) > 2.5 * Math.max(1, Math.min(...L)) || new Set(o.map((x) => String(x).toLowerCase().replace(/\W+/g, ' ').trim())).size < o.length || (L[ci] > 1.6 * rest[rest.length - 1] && L[ci] - rest[rest.length - 1] > 15); };
   const doneFile = resolve('drafts/ai-generated/mcq-fix-done.json'); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
@@ -304,8 +304,8 @@ if (process.argv.includes('--fix-flagged')) {
 }
 if (process.argv.includes('--lengthen')) {
   const fmt = process.argv[process.argv.indexOf('--lengthen') + 1] === 'mcq' ? 'mcq' : 'emq';
-  const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats[fmt];
-  const sets = []; for (let k = 1; k <= idx.chunks; k++) sets.push(...JSON.parse(readFileSync(`public/exam-studio/${fmt}-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
+  const idx = JSON.parse(readFileSync('exam-bank/exam-studio/index.json', 'utf8')).formats[fmt];
+  const sets = []; for (let k = 1; k <= idx.chunks; k++) sets.push(...JSON.parse(readFileSync(`exam-bank/exam-studio/${fmt}-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
   const wc = (t) => String(t).trim().split(/\s+/).filter(Boolean).length;
   const doneFile = resolve(`drafts/ai-generated/${fmt}-lengthen-done.json`); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
   const todo = [];
@@ -328,10 +328,10 @@ if (process.argv.includes('--lengthen')) {
   }
   process.exit(0);
 }
-// --kfp-expand: owner (12 Dec 2026) — one-line original KFP cases become 3-7 line cases (70-125 words). Source bank stays byte-preserved; text goes to public/exam-studio/kfp-original-rewrite.json keyed by id.
+// --kfp-expand: owner (12 Dec 2026) — one-line original KFP cases become 3-7 line cases (70-125 words). Source bank stays byte-preserved; text goes to exam-bank/exam-studio/kfp-original-rewrite.json keyed by id.
 if (process.argv.includes('--kfp-expand')) {
-  const src = JSON.parse(readFileSync('public/studio-original/kfp.json', 'utf8'));
-  const outFile = resolve(process.env.KFP_RW_OUT ?? 'public/exam-studio/kfp-original-rewrite.json');
+  const src = JSON.parse(readFileSync('exam-bank/studio-original/kfp.json', 'utf8'));
+  const outFile = resolve(process.env.KFP_RW_OUT ?? 'exam-bank/exam-studio/kfp-original-rewrite.json');
   const have = existsSync(outFile) ? JSON.parse(readFileSync(outFile, 'utf8')) : {};
   const wc = (t) => String(t).trim().split(/\s+/).filter(Boolean).length;
   const todo = src.filter((r) => wc(r.scenario ?? '') < 45 && !have[r.id]);
@@ -360,8 +360,8 @@ if (process.argv.includes('--kfp-expand')) {
 if (process.argv.includes('--pad')) {
   const fmt = process.argv[process.argv.indexOf('--pad') + 1];
   const LADDER = { 1: 8, 2: 8, 3: 10, 4: 12, 5: 14, 6: 16 };
-  const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats[fmt];
-  const sets = []; for (let k = 1; k <= idx.chunks; k++) sets.push(...JSON.parse(readFileSync(`public/exam-studio/${fmt}-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
+  const idx = JSON.parse(readFileSync('exam-bank/exam-studio/index.json', 'utf8')).formats[fmt];
+  const sets = []; for (let k = 1; k <= idx.chunks; k++) sets.push(...JSON.parse(readFileSync(`exam-bank/exam-studio/${fmt}-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
   const key = (e) => fmt === 'emq' ? e.tk : e.repair_key ?? (String(e.title ?? '') + '|' + String(e.scenario ?? '').slice(0, 120)).slice(0, 200);
   const doneFile = resolve(`drafts/ai-generated/pad-${fmt}-done.json`); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
   const todo = [];
@@ -387,8 +387,8 @@ if (process.argv.includes('--pad')) {
 }
 // --emq-trim: shorten EMQ scenarios over 60 words to 35-60 words; answer, options and explanation unchanged.
 if (process.argv.includes('--emq-trim')) {
-  const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats.emq;
-  const sets = []; for (let k = 1; k <= idx.chunks; k++) sets.push(...JSON.parse(readFileSync(`public/exam-studio/emq-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
+  const idx = JSON.parse(readFileSync('exam-bank/exam-studio/index.json', 'utf8')).formats.emq;
+  const sets = []; for (let k = 1; k <= idx.chunks; k++) sets.push(...JSON.parse(readFileSync(`exam-bank/exam-studio/emq-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
   const kid = (e) => e.tk ?? `${e.theme}|${e.vignettes?.[0]?.stem ?? ''}`.slice(0, 160);
   const wc = (t) => String(t).trim().split(/\s+/).length;
   const doneFile = resolve('drafts/ai-generated/emq-trim-done.json'); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
@@ -411,8 +411,8 @@ if (process.argv.includes('--emq-trim')) {
 }
 // --mcq-trim: shorten EMQ scenarios over 60 words to 35-60 words; answer, options and explanation unchanged.
 if (process.argv.includes('--mcq-trim')) {
-  const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats.mcq;
-  const sets = []; for (let k = 1; k <= idx.chunks; k++) sets.push(...JSON.parse(readFileSync(`public/exam-studio/mcq-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
+  const idx = JSON.parse(readFileSync('exam-bank/exam-studio/index.json', 'utf8')).formats.mcq;
+  const sets = []; for (let k = 1; k <= idx.chunks; k++) sets.push(...JSON.parse(readFileSync(`exam-bank/exam-studio/mcq-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
   const kid = (e) => String(e.id ?? e.sid);
   const wc = (t) => String(t).trim().split(/\s+/).length;
   const doneFile = resolve('drafts/ai-generated/mcq-trim-done.json'); const done = new Set(existsSync(doneFile) && !process.env.TRIM_RETRY ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
@@ -440,10 +440,10 @@ if (process.argv.includes('--refit')) {
   const wc = (t) => String(t).trim().split(/\s+/).filter(Boolean).length;
   const doneFile = resolve('drafts/ai-generated/refit-done.json'); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
   const todo = [];
-  const idxAll = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats;
+  const idxAll = JSON.parse(readFileSync('exam-bank/exam-studio/index.json', 'utf8')).formats;
   for (const f of Object.keys(LIM)) {
     if (only && only !== f) continue;
-    for (let k = 1; k <= idxAll[f].chunks; k++) for (const e of JSON.parse(readFileSync(`public/exam-studio/${f}-${String(k).padStart(3, '0')}.json`, 'utf8')).items) {
+    for (let k = 1; k <= idxAll[f].chunks; k++) for (const e of JSON.parse(readFileSync(`exam-bank/exam-studio/${f}-${String(k).padStart(3, '0')}.json`, 'utf8')).items) {
       const [lo, hi] = LIM[f];
       const push = (key, i, stem, answer) => { const id = `${f}|${key}#${i}`; const w = wc(stem); if (!stem || done.has(id) || /\|.*\||\breport\b/i.test(stem)) return; const out = w < lo || w > hi; if (out) todo.push({ fmt: f, key, i, id, stem, answer, lo, hi, pri: 0 }); };
       if (f === 'emq') { const key = e.tk ?? `${e.theme}|${e.vignettes?.[0]?.stem ?? ''}`.slice(0, 160); e.vignettes?.forEach((v, i) => { if (!v.img) push(key, i, v.stem, e.options[v.answer_index]); }); }
@@ -482,8 +482,8 @@ if (process.argv.includes('--case-trim')) {
   const doneFile = resolve('drafts/ai-generated/case-trim-done.json'); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
   const todo = [];
   for (const [f, [lo, hi, field]] of Object.entries(LIM)) {
-    const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats[f];
-    for (let k = 1; k <= idx.chunks; k++) for (const st of JSON.parse(readFileSync(`public/exam-studio/${f}-${String(k).padStart(3, '0')}.json`, 'utf8')).items) {
+    const idx = JSON.parse(readFileSync('exam-bank/exam-studio/index.json', 'utf8')).formats[f];
+    for (let k = 1; k <= idx.chunks; k++) for (const st of JSON.parse(readFileSync(`exam-bank/exam-studio/${f}-${String(k).padStart(3, '0')}.json`, 'utf8')).items) {
       const t = st[field]; const key = `${f}|${st.id ?? st.title}|${field}`;
       if (typeof t === 'string' && !REP.test(t) && wc(t) > hi && !done.has(key)) todo.push({ fmt: f, id: st.id ?? null, title: st.title ?? null, field, key, text: t, lo, hi });
     }
@@ -512,8 +512,8 @@ if (process.argv.includes('--station-unspoil')) {
   const doneFile = resolve('drafts/ai-generated/station-unspoil-done.json'); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
   const todo = [];
   for (const f of ['cce', 'osce', 'stamps']) {
-    const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats[f];
-    for (let k = 1; k <= idx.chunks; k++) for (const st of JSON.parse(readFileSync(`public/exam-studio/${f}-${String(k).padStart(3, '0')}.json`, 'utf8')).items)
+    const idx = JSON.parse(readFileSync('exam-bank/exam-studio/index.json', 'utf8')).formats[f];
+    for (let k = 1; k <= idx.chunks; k++) for (const st of JSON.parse(readFileSync(`exam-bank/exam-studio/${f}-${String(k).padStart(3, '0')}.json`, 'utf8')).items)
       for (const fl of FIELDS) { const t = st[fl]; const id = `${f}|${st.id}|${fl}`; if (typeof t === 'string' && HINT.test(t) && !done.has(id)) todo.push({ fmt: f, id: st.id, field: fl, key: id, text: t }); }
   }
   console.log(JSON.stringify({ unspoil_todo: todo.length }));
@@ -536,8 +536,8 @@ if (process.argv.includes('--station-unspoil')) {
 }
 // --kfp-split: KFPs with several "Question N:" in the case get each option assigned to its question (owner 1 Dec 2026).
 if (process.argv.includes('--kfp-split')) {
-  const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats.kfp;
-  const its = []; for (let k = 1; k <= idx.chunks; k++) its.push(...JSON.parse(readFileSync(`public/exam-studio/kfp-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
+  const idx = JSON.parse(readFileSync('exam-bank/exam-studio/index.json', 'utf8')).formats.kfp;
+  const its = []; for (let k = 1; k <= idx.chunks; k++) its.push(...JSON.parse(readFileSync(`exam-bank/exam-studio/kfp-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
   const kid = (e) => String(e.id ?? e.title);
   const todo = its.filter((e) => Array.isArray(e.questions) && e.questions.length > 1 && !e.questions.every((q) => Array.isArray(q.options)));
   console.log(JSON.stringify({ split_todo: todo.length }));
@@ -562,8 +562,8 @@ if (process.argv.includes('--kfp-split')) {
   process.exit(0);
 }
 if (process.argv.includes('--emq-leadin')) {
-  const idx = JSON.parse(readFileSync('public/exam-studio/index.json', 'utf8')).formats.emq;
-  const sets = []; for (let k = 1; k <= idx.chunks; k++) sets.push(...JSON.parse(readFileSync(`public/exam-studio/emq-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
+  const idx = JSON.parse(readFileSync('exam-bank/exam-studio/index.json', 'utf8')).formats.emq;
+  const sets = []; for (let k = 1; k <= idx.chunks; k++) sets.push(...JSON.parse(readFileSync(`exam-bank/exam-studio/emq-${String(k).padStart(3, '0')}.json`, 'utf8')).items);
   const doneFile = resolve('drafts/ai-generated/emq-leadin-done.json'); const done = new Set(existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : []);
   const kid = (e) => `${e.theme}|${e.vignettes?.[0]?.stem ?? ''}`.slice(0, 160);
   const todo = sets.filter((e) => !e.lead_in && !done.has(kid(e)));
@@ -589,8 +589,8 @@ const COND_T = JSON.parse(readFileSync('src/data/conditions.json', 'utf8')).map(
 const USED_F = resolve('drafts/ai-generated/mcq-topics-used.json'); const USED = new Set(existsSync(USED_F) ? JSON.parse(readFileSync(USED_F, 'utf8')) : []);
 // --from-cases (CCE/OSCE): topics are CBD, StAMPS and KFP case titles, adapted with new names, ages and numbers (owner 3 Dec 2026).
 const FROM_CASES = process.argv.includes('--from-cases');
-const CASE_T = FROM_CASES ? [...readDir('public/exam-studio/cbd').filter((f) => f.startsWith('CBD-')).map((f) => JSON.parse(readFileSync('public/exam-studio/cbd/' + f, 'utf8')).title),
-  ...['stamps', 'kfp'].flatMap((k) => JSON.parse(readFileSync(`public/studio-original/${k}.json`, 'utf8')).map((r) => r.title).filter(Boolean))] : [];
+const CASE_T = FROM_CASES ? [...readDir('exam-bank/exam-studio/cbd').filter((f) => f.startsWith('CBD-')).map((f) => JSON.parse(readFileSync('exam-bank/exam-studio/cbd/' + f, 'utf8')).title),
+  ...['stamps', 'kfp'].flatMap((k) => JSON.parse(readFileSync(`exam-bank/studio-original/${k}.json`, 'utf8')).map((r) => r.title).filter(Boolean))] : [];
 const SBA = process.argv.includes('--sba');
 // --topics n1,n2: write only on these presentation sheets (owner 11 Dec 2026, new presentations); --no-import: load later from /tmp/pool.
 const TOPIC_N = String(arg('--topics', '')).split(',').filter(Boolean), NO_IMPORT = process.argv.includes('--no-import');

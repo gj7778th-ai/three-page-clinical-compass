@@ -1,3 +1,4 @@
+import { examFetch } from "./examVault";
 export type CcfpItem = {
   id: string; format: 'soo' | 'samp'; title: string; scenario: string; instructions?: string;
   concerns?: string[]; patientScript?: string[]; patientOpening?: string; examinerNarrative?: string;
@@ -23,7 +24,7 @@ export function mergeCcfpBanks(primary: CcfpBank, supplemental: SupplementalCcfp
 }
 export async function loadCcfpBank(): Promise<CcfpBank> {
   const [primary, supplemental, additional] = await Promise.all(['/exam-studio/ccfp-practice.json', '/exam-studio/soo-samp-practice.json', '/exam-studio/ccfp-additional.json'].map(async path => {
-    const response = await fetch(path);
+    const response = await examFetch(path);
     if (!response.ok) throw new Error('CCFP practice unavailable');
     return response.json();
   }));
@@ -39,7 +40,7 @@ export function scoreShortMenu(picked: number[], keys: number[], limit: number):
 /** Questions 2–4 written for single-question SAMP cases (scripts/build-ccfp-samp4.mjs); absent file means none yet. */
 export async function loadSampExtras(): Promise<Record<string, { task: string; options: string[]; answerCount: number; correctIndices: number[]; explanation: string }[]>> {
   try {
-    const response = await fetch('/exam-studio/ccfp-samp4.json');
+    const response = await examFetch('/exam-studio/ccfp-samp4.json');
     if (!response.ok) return {};
     return ((await response.json()) as { cases?: Record<string, never[]> }).cases ?? {};
   } catch { return {}; }

@@ -1,5 +1,5 @@
 // DEVELOPMENT ONLY (owner 15 Dec 2026). Runs the same automated checks as the owner review page over the packaged bank and writes
-// public/exam-studio/quality/summary.json for the owner dashboard. Counts are of the packaged files; owner edits saved online are not included.
+// exam-bank/exam-studio/quality/summary.json for the owner dashboard. Counts are of the packaged files; owner edits saved online are not included.
 // Automated checks are not medical verification.  Usage: bun scripts/exam-quality-report.ts [outFile]
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
@@ -10,22 +10,22 @@ import { EXAM_BANKS, bankMembership } from "../src/lib/examBanks";
 import { EXAM_PROFILE_VERSION } from "../src/lib/examProfiles";
 
 const read = (p: string) => JSON.parse(readFileSync(p, "utf8"));
-const overlay = (name: string): Record<string, { scenario: string; tasks?: string[] }> => { try { return read(`public/exam-studio/${name}`); } catch { return {}; } };
+const overlay = (name: string): Record<string, { scenario: string; tasks?: string[] }> => { try { return read(`exam-bank/exam-studio/${name}`); } catch { return {}; } };
 
 /** The pool exactly as Exam Studio builds it (original first, generated twins supply marking detail only), before duplicate removal. */
 export function packagedPool(f: Format): Item[] {
-  const rows: Record<string, unknown>[] = read(`public/studio-original/${f}.json`);
+  const rows: Record<string, unknown>[] = read(`exam-bank/studio-original/${f}.json`);
   const rw = f === "stamps" ? overlay("stamps-original-rewrite.json") : f === "kfp" ? overlay("kfp-original-rewrite.json") : {};
-  const stems: EmqStems = f === "emq" ? (() => { try { return read("public/exam-studio/emq-original-rewrite.json"); } catch { return {}; } })() : {};
+  const stems: EmqStems = f === "emq" ? (() => { try { return read("exam-bank/exam-studio/emq-original-rewrite.json"); } catch { return {}; } })() : {};
   const original = rows.map((r0) => { const row = withEmqStems(r0, stems[String(r0["id"])]); const o = rw[String(row["id"])]; return originalItem(o ? { ...row, original_scenario: row["scenario"], scenario: o.scenario, ...(o.tasks ? { rewriteTasks: o.tasks } : {}) } : row, f); });
-  const generated: Item[] = readdirSync("public/exam-studio").filter((x) => new RegExp(`^${f}-\\d+\\.json$`).test(x)).sort().flatMap((x) => read(`public/exam-studio/${x}`).items);
+  const generated: Item[] = readdirSync("exam-bank/exam-studio").filter((x) => new RegExp(`^${f}-\\d+\\.json$`).test(x)).sort().flatMap((x) => read(`exam-bank/exam-studio/${x}`).items);
   const ids = new Set(original.map((i) => i["id"])); const byId = new Map(generated.map((i) => [i["id"], i]));
   for (const i of original) { const twin = byId.get(i["id"]); if (twin) i["generatedSource"] = twin; }
   return [...original, ...generated.filter((i) => !ids.has(i["id"]))];
 }
 
 if (import.meta.main) {
-  const out = process.argv[2] ?? "public/exam-studio/quality/summary.json";
+  const out = process.argv[2] ?? "exam-bank/exam-studio/quality/summary.json";
   const formats: Record<string, unknown> = {}; let inspected = 0;
   for (const { id: f } of FORMATS) {
     const pool = packagedPool(f); const shown = dropDuplicateScenarios(pool);

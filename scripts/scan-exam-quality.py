@@ -10,7 +10,7 @@ def text(x, *keys):
     return ""
 def load(prefix):
     out = []
-    for f in sorted(glob.glob(f"public/exam-studio/{prefix}-*.json")) + [f"public/studio-original/{prefix}.json"]:
+    for f in sorted(glob.glob(f"exam-bank/exam-studio/{prefix}-*.json")) + [f"exam-bank/studio-original/{prefix}.json"]:
         try: d = json.load(open(f))
         except Exception: continue
         rows = d if isinstance(d, list) else d.get("items", [])

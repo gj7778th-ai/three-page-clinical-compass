@@ -4,8 +4,8 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 const STOP = new Set('and the of in with for including examination assessment adult adults child children childhood acute chronic management counselling disease disorder syndrome test tests'.split(' '));
 const topics = JSON.parse(readFileSync('src/data/refs/amc-topics.json', 'utf8')).topics;
 const text = [];
-for (const f of readdirSync('public/exam-studio')) if (/^mcq-\d+\.json$/.test(f)) {
-  const d = JSON.parse(readFileSync(`public/exam-studio/${f}`, 'utf8'));
+for (const f of readdirSync('exam-bank/exam-studio')) if (/^mcq-\d+\.json$/.test(f)) {
+  const d = JSON.parse(readFileSync(`exam-bank/exam-studio/${f}`, 'utf8'));
   for (const x of Array.isArray(d) ? d : d.items) text.push(`${x.title} ${x.domain} ${x.scenario} ${x.answer_text ?? ''}`.toLowerCase());
 }
 export const keyWords = (t) => t.toLowerCase().replace(/[^a-z ]/g, ' ').split(/\s+/).filter((w) => w.length > 3 && !STOP.has(w));

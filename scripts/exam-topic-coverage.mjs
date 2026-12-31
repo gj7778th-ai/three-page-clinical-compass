@@ -1,7 +1,7 @@
 // Free, deterministic: counts Exam Studio items per college topic and format by keyword match on title/topic/scenario.
 import fs from "node:fs";
 const banks = JSON.parse(fs.readFileSync("scripts/exam-bank-topics.json", "utf8"));
-const dir = "public/exam-studio", FMT = ["mcq", "emq", "kfp", "osce", "cce", "stamps"];
+const dir = "exam-bank/exam-studio", FMT = ["mcq", "emq", "kfp", "osce", "cce", "stamps"];
 const text = {};
 for (const f of FMT) {
   text[f] = [];

@@ -25,18 +25,21 @@ function CarePlanSheet() {
   const { slug } = Route.useParams();
   const p = carePlan(slug)!;
   const owner = useIsOwnerOnly();
-  const { data: override } = useOverride("guide", `care-plan:${slug}`);
+  const { data: override, isLoading: checking } = useOverride("guide", `care-plan:${slug}`);
+  // A withdrawn sheet is not requested for readers; its file is also left out of the published site.
+  const withheld = checking || (!!override?.deleted && !owner);
   const [html, setHtml] = useState<string | null>(null);
   const [state, setState] = useState<"loading" | "missing" | "failed" | "ok">("loading");
   useEffect(() => {
     let live = true;
     setHtml(null); setState("loading");
+    if (withheld) return;
     fetch(`/care-plans/${slug}.html`)
       .then((r) => (r.status === 404 ? (live && setState("missing"), null) : r.ok ? r.text() : Promise.reject()))
       .then((t) => { if (live && t !== null) { setHtml(t); setState("ok"); } })
       .catch(() => live && setState("failed"));
     return () => { live = false; };
-  }, [slug]);
+  }, [slug, withheld]);
   if (override?.deleted && !owner) return <Withdrawn />;
   return (
     <main className="mx-auto max-w-[1200px] px-3 py-4">

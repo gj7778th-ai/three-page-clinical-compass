@@ -78,9 +78,9 @@ describe('station resources and cascading prompts', () => {
   it('leaves future AI inactive', () => expect(STATION_AI_ENABLED).toBe(false));
 });
 describe('CCFP main bank and further source cases', () => {
-  const primary = read('public/exam-studio/ccfp-practice.json') as CcfpBank;
-  const supplemental = read('public/exam-studio/soo-samp-practice.json') as SupplementalCcfpBank;
-  const additional = read('public/exam-studio/ccfp-additional.json') as SupplementalCcfpBank;
+  const primary = read('exam-bank/exam-studio/ccfp-practice.json') as CcfpBank;
+  const supplemental = read('exam-bank/exam-studio/soo-samp-practice.json') as SupplementalCcfpBank;
+  const additional = read('exam-bank/exam-studio/ccfp-additional.json') as SupplementalCcfpBank;
   it('preserves all unique existing IDs and adds fifty SOO and fifty SAMP source cases', () => {
     const combined = mergeCcfpBanks(mergeCcfpBanks(primary, supplemental), additional);
     expect(combined.counts).toEqual({ soo: 450, samp: 450 });
@@ -100,7 +100,7 @@ describe('CCFP main bank and further source cases', () => {
   it('copies the new scenarios, options, answer limits and keys from the actual source', () => {
     expect(additional.items).toHaveLength(100);
     for (const item of additional.items) {
-      const source = read(`public/exam-studio/${item.source.file}`).items.find((s: Record<string, unknown>) => s['sid'] === item.source.sid)!;
+      const source = read(`exam-bank/exam-studio/${item.source.file}`).items.find((s: Record<string, unknown>) => s['sid'] === item.source.sid)!;
       expect(item.scenario).toBe(source.scenario);
       if (item.format === 'samp') {
         expect(item.options).toEqual(source.options);

@@ -1,6 +1,6 @@
 // Deterministic import of chat-drafted FACRRM-style CBD cases.
 // Source: drafts/chat-extracts/cbd/raw/message-*.md (copied verbatim from chat).
-// Output: public/exam-studio/cbd/index.json + public/exam-studio/cbd/CBD-###.json
+// Output: exam-bank/exam-studio/cbd/index.json + exam-bank/exam-studio/cbd/CBD-###.json
 // First occurrence of a case number wins (later chat repeats are ignored). No text is invented:
 // every model answer is copied from the draft; task questions and prompts are fixed generic wording.
 // Usage: node scripts/import-cbd.mjs [--write]   (dry-run by default; --write never overwrites)
@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const RAW = "drafts/chat-extracts/cbd/raw";
-const OUT = "public/exam-studio/cbd";
+const OUT = "exam-bank/exam-studio/cbd";
 const write = process.argv.includes("--write");
 const files = fs.readdirSync(RAW).filter((f) => /^message-\d+-.*\.md$/.test(f)).sort((a, b) => parseInt(a.split("-")[1]) - parseInt(b.split("-")[1]));
 

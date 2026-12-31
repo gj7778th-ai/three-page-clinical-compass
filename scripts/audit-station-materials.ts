@@ -10,8 +10,8 @@ export function stationMaterialAudit() {
     const low = p.toLowerCase();
     return (title.length > 8 && low.includes(title.toLowerCase())) || points.some((pt) => pt.length > 12 && low.includes(pt.toLowerCase()));
   }) ? [id] : [];
-  for (const bank of ["cbd", "pesci"]) for (const f of readdirSync(`public/exam-studio/${bank}`).filter((n) => /-\d+\.json$/.test(n))) {
-    const c = read(`public/exam-studio/${bank}/${f}`); const r = row(bank); r.cases++;
+  for (const bank of ["cbd", "pesci"]) for (const f of readdirSync(`exam-bank/exam-studio/${bank}`).filter((n) => /-\d+\.json$/.test(n))) {
+    const c = read(`exam-bank/exam-studio/${bank}/${f}`); const r = row(bank); r.cases++;
     const groups = caseFileMaterials(c, c.tasks.length);
     if (groups.length) r.withMaterials++;
     if (hasEvidence(groups)) r.withEvidence++;
@@ -20,7 +20,7 @@ export function stationMaterialAudit() {
     c.tasks.forEach((t: { prompt: string; points: string[] }, i: number) => r.leaks.push(...leak(`${c.id}#${i + 1}`, c.title, all[i], t.points, [t.prompt])));
   }
   const seen = new Set<string>();
-  for (const f of ["ccfp-practice", "soo-samp-practice", "ccfp-additional"]) for (const it of read(`public/exam-studio/${f}.json`).items) {
+  for (const f of ["ccfp-practice", "soo-samp-practice", "ccfp-additional"]) for (const it of read(`exam-bank/exam-studio/${f}.json`).items) {
     if (seen.has(it.id)) continue; seen.add(it.id);
     const r = row(it.format); r.cases++;
     const groups = groupMaterials(it.scenario);

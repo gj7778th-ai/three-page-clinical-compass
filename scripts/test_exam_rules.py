@@ -1,6 +1,6 @@
 """Owner rules (9 Dec 2026): EMQ sets 8-10 cases (existing 11-12 with 16 options allowed), 8-16 choices; no stored KFP practice copy outside the bank."""
 import json, glob
-sets = [s for f in sorted(glob.glob("public/exam-studio/emq-*.json")) for s in json.load(open(f))["items"]]
+sets = [s for f in sorted(glob.glob("exam-bank/exam-studio/emq-*.json")) for s in json.load(open(f))["items"]]
 assert sets, "no EMQ sets"
 for s in sets:
     n, o = len(s["vignettes"]), len(s["options"])

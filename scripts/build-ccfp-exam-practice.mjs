@@ -1,7 +1,7 @@
 // Deterministic study adaptations. No models, network calls or source-bank writes.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-const dir = 'public/exam-studio';
+const dir = 'exam-bank/exam-studio';
 const flatten = value => typeof value === 'number' || typeof value === 'boolean' ? String(value) : typeof value === 'string' ? value : Array.isArray(value) ? value.map(flatten).join('\n') : value && typeof value === 'object' ? Object.entries(value).map(([key, val]) => `${key.replaceAll('_', ' ')}: ${flatten(val)}`).join('\n') : '';
 const readBank = fmt => readdirSync(dir).filter(file => new RegExp(`^${fmt}-\\d+\\.json$`).test(file)).sort().flatMap(file => JSON.parse(readFileSync(`${dir}/${file}`, 'utf8')).items.map(item => ({ item, file })));
 const warning = 'Original GP Atlas study adaptation, not an official CFPC question. Source clinical content and keys are retained, not independently verified against current Canadian guidance. Use for educational practice and check clinical decisions before use.';
@@ -45,7 +45,7 @@ const dose = /\b\d+(?:\.\d+)?\s*(mg|micrograms?|mcg|units?)\b/i;
 const seen = new Set();
 // Reuse the first authored StAMPS question only: later parts may require undisclosed evolving facts.
 let stampsAdded = 0;
-for (const item of JSON.parse(readFileSync('public/studio-original/stamps.json', 'utf8'))) {
+for (const item of JSON.parse(readFileSync('exam-bank/studio-original/stamps.json', 'utf8'))) {
   if (stampsAdded >= 5) break;
   const part = item.parts?.[0];
   if (!part || !Array.isArray(part.options) || !Number.isInteger(part.correctIndex) || part.correctIndex < 0 || part.correctIndex >= part.options.length

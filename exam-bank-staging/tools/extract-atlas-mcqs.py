@@ -56,8 +56,8 @@ def duplicate(s):
         union=len(sig)+len(signatures[i])-overlap
         if union and overlap/union>=0.80:return True
     return False
-live_paths=sorted((ROOT/'public/exam-studio').glob('mcq-*.json'))
-original_paths=sorted((ROOT/'public/studio-original').glob('mcq*.json'))
+live_paths=sorted((ROOT/'exam-bank/exam-studio').glob('mcq-*.json'))
+original_paths=sorted((ROOT/'exam-bank/studio-original').glob('mcq*.json'))
 if not live_paths or not original_paths:
     raise SystemExit('Existing bank files missing; refusing to count potential duplicates')
 for p in live_paths+original_paths:

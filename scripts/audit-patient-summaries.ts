@@ -9,24 +9,24 @@ type Row = { id: string; title: string; text: string };
 const read = (f: string) => JSON.parse(readFileSync(f, 'utf8'));
 const str = (v: unknown) => (typeof v === 'string' ? v : Array.isArray(v) ? v.filter((x) => typeof x === 'string').join('\n') : '');
 function chunks(fmt: string): Row[] {
-  const dir = 'public/exam-studio';
+  const dir = 'exam-bank/exam-studio';
   const out: Row[] = [];
   for (const f of readdirSync(dir).filter((n) => new RegExp(`^${fmt}-\\d+\\.json$`).test(n))) {
     const data = read(`${dir}/${f}`); const items = Array.isArray(data) ? data : data.items ?? [];
     for (const it of items) out.push({ id: String(it.sid ?? it.id), title: str(it.title), text: str(it.scenario ?? it.brief) });
   }
-  const orig = `public/studio-original/${fmt}.json`;
+  const orig = `exam-bank/studio-original/${fmt}.json`;
   if (existsSync(orig)) for (const it of read(orig)) out.push({ id: String(it.id), title: str(it.title), text: str(it.brief ?? it.scenario) });
   return out;
 }
 function caseBank(bank: string): Row[] {
-  const dir = `public/exam-studio/${bank}`;
+  const dir = `exam-bank/exam-studio/${bank}`;
   if (!existsSync(dir)) return [];
   return readdirSync(dir).filter((n) => n.endsWith('.json') && n !== 'index.json').flatMap((f) => { const c = read(`${dir}/${f}`); return c && c.tasks ? [{ id: String(c.id ?? f), title: str(c.title), text: [c.context, c.patient, c.complaint].filter(Boolean).join('\n') }] : []; });
 }
 function ccfp(format: 'soo' | 'samp'): Row[] {
   const seen = new Set<string>(); const out: Row[] = [];
-  for (const f of ['ccfp-practice.json', 'soo-samp-practice.json', 'ccfp-additional.json']) for (const it of read(`public/exam-studio/${f}`).items) {
+  for (const f of ['ccfp-practice.json', 'soo-samp-practice.json', 'ccfp-additional.json']) for (const it of read(`exam-bank/exam-studio/${f}`).items) {
     if (it.format !== format || seen.has(it.scenario)) continue; seen.add(it.scenario); out.push({ id: it.id, title: str(it.title), text: str(it.scenario) });
   }
   return out;
