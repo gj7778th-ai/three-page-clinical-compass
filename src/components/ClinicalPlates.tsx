@@ -59,7 +59,7 @@ function PlateCard({ plate }: { plate: ClinicalPlate }) {
       <button type="button" aria-label={`Enlarge ${caption}`} onClick={() => setOpen(true)} className="block w-full cursor-zoom-in">
         <img src={src} alt={caption} width={plate.width} height={plate.height} loading="lazy" className={`h-64 w-full rounded object-contain ${dark ? "bg-atlas-scan" : "bg-card"}`} />
       </button>
-      <figcaption className="mt-2 break-words text-sm font-semibold">{caption}</figcaption>
+      <figcaption className="mt-2 break-words text-sm font-semibold">{caption}{plate.note && <span className="mt-0.5 block text-xs font-normal text-muted-foreground">{plate.note}</span>}</figcaption>
     </figure>
     {editor && <div data-no-picture-tools className="space-y-2 px-3 pb-3 text-sm">
       <div className="flex flex-wrap gap-2"><button type="button" onClick={() => { setTitle(caption); setEditing(!editing); }} className="rounded border px-2 py-1">Edit caption</button>

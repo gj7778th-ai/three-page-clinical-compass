@@ -66,10 +66,10 @@ function Page() {
       <Link to="/guide/$slug" params={{ slug: "clinical-picture-atlas" }} className="mb-6 block rounded-lg border-l-4 border-sec-red bg-card p-4 font-semibold shadow-sm">
         🖼️ Disease pictures: Atlas (head to toe, 340+ pictures) ›
       </Link>
-      <a href="/signs/radiology-album.html" className="mb-6 block rounded-lg border-l-4 border-sec-red bg-card p-4 shadow-sm">
+      <Link to="/guide/$slug" params={{ slug: "radiology-album" }} className="mb-6 block rounded-lg border-l-4 border-sec-red bg-card p-4 shadow-sm">
         <span className="block font-semibold">Family Medicine Radiology Album — X-ray, CT, MRI, ultrasound &amp; nuclear medicine ›</span>
-        <span className="block text-sm text-muted-foreground">352 clinical image targets, 12 source-checked examples and a separate normal CT anatomy appendix. Online source-linked edition; original images are not bundled.</span>
-      </a>
+        <span className="block text-sm text-muted-foreground">Illustrated album with the Radiology and ultrasound picture gallery.</span>
+      </Link>
       <nav aria-label="Signs reference catalogues" className="mb-6 grid gap-2 sm:grid-cols-2">
         {[
           ["Clinical signs compendium", "clinical-signs-compendium"],

@@ -35,5 +35,6 @@ for sha, title, ext, after in EXTRA:
     plates.insert(at, {"sha256": sha, "title": title, "group": GROUP, "width": 1536, "height": 1024, "url": pointer["url"], "bannered": False}); extra += 1
 if extra: P.write_text(json.dumps(plates, ensure_ascii=False))
 print(f"{len(add)} original radiology posters restored; {len(plates)} plates")
+subprocess.run([sys.executable, str(ROOT / "scripts/add-radiology-sign-pictures.py")], check=True)
 if "--no-regroup" not in sys.argv:
     subprocess.run([sys.executable, str(ROOT / "scripts/regroup-uploaded-plates.py")], check=True)

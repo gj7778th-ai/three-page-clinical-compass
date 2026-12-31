@@ -104,9 +104,9 @@ function GuideSheet() {
         </Link>
       )}
       {(slug === "clinical-picture-atlas" || slug === "diagnostic-imaging") && (
-        <a href="/signs/radiology-album.html" className="my-3 block rounded-md border bg-card p-3 text-sm font-semibold">
-          Family Medicine Radiology Album — 352 image targets (online source-linked edition) ›
-        </a>
+        <Link to="/guide/$slug" params={{ slug: "radiology-album" }} className="my-3 block rounded-md border bg-card p-3 text-sm font-semibold">
+          Family Medicine Radiology Album — illustrated album with pictures ›
+        </Link>
       )}
       <OwnerToolbar kind={"guide"} id={slug} source={html ?? ""} format="html" ownerOnly={p.group === "Genetics, Genomics & Genetic Counselling"} />
       <div className={`${tabFor(gi)} my-2 overflow-hidden rounded-md`}>

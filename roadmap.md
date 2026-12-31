@@ -393,4 +393,6 @@ Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only
 - [x] Create with Lovable beside Replace on plates, guide slots, Atlas pictures and emptied slots
 - [ ] Grid-style sign tables (names across a row) share their section's picture space; per-sign spaces there need the tables restructured – owner decision
 - [ ] Procedure sheets (Part 4) "Picture to come" boxes have no tools – on hold with Part 4
-- [ ] Six cross-listed imaging posters stay hidden from readers until the owner presses Show
+- [x] Six cross-listed imaging posters shown to readers again (owner approved 31 Dec; Hide flag cleared, nothing else changed)
+- [x] Radiology and ultrasound gallery: 221 distinct sign pictures added (302 shown); six held with reasons; Radiology Album links open the illustrated guide; ZIP backup in six parts in Files
+- [ ] 302 radiology pictures from the Additional 500 set without a confirmed name (99 caption guesses, 203 topic-only) held until named by the owner or a by-eye pass

@@ -17,7 +17,7 @@ export const CLINICAL_PLATE_GROUPS = [
   { key: "15_Airway_Anaesthesia_and_Ventilation", title: "Airway, anaesthesia and ventilation", guides: ["emergency-airway"], home: "emergency" },
   { key: "16_Medicinal_Cannabis", title: "Medicinal cannabis", guides: [], home: "cannabis" },
 ] as const;
-export type ClinicalPlate = { sha256: string; title: string; group: string; width: number; height: number; url: string; bannered?: boolean; also?: string[] };
+export type ClinicalPlate = { sha256: string; title: string; group: string; width: number; height: number; url: string; bannered?: boolean; also?: string[]; /** Provenance line shown under the caption. */ note?: string };
 export function groupsForGuide(slug: string): string[] {
   if (slug === "clinical-picture-atlas") return groupsByHome("atlas");
   if (/^cannabis-/.test(slug)) return ["cannabis", "16_Medicinal_Cannabis"];
