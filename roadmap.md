@@ -358,3 +358,13 @@ Use for MCQs, EMQs and OSCE/CCE case stations — topics and standout facts only
 
 - [x] Step 11: management entries merged into the one Step 11 table (1,368 joined to a diagnosis, 5,302 shown as scenario rows); Rare and Masquerades start closed (28 Dec). Open: owner to say what is wrong in Step 13.
 - [x] Three owner articles added to Clinical Guides (28 Dec)
+
+## 31 Dec uploads (approved plan: .lovable/plan/plan-use-the-31-december-uploads-…)
+- [x] Step 11 importer (scripts/import-step11-upload.ts): 22 rows / 44 medicine and dose cells on 10 sheets copied from the same row's own management wording (Batch 05 pass 06); 33 pairs held back (32 on sheets the Step 11 tool does not list rows for, 1 repeat). Audit: docs/audits/step11-upload-import-20261231.json
+- [ ] Batch 05 passes 07–09 (side effects, cautions, drafted management) and the 87 cells for sheet 3053: check each against sources, then load
+- [ ] Eleven listed presentations with no sheet (3018, 3020, 3021, 3027, 3034, 3035, 3037, 3072, 3079, 3080, 3106): recovered drafts 3037 and 3079 fail the import check (history mnemonic/letters empty; 3079 history items lack questions); the other nine exist only as outside PDFs/JSON write-ups to check
+- [ ] Sign pictures: 1000 set, Additional 500, 100 illustrations, numbered sign volumes → dedupe, attach, owner/editor queue; caption-saving fix; remove two "TEST sign 29 Dec" entries
+- [ ] Examination modules PE-01–PE-66 and 31 AMC cards: compare, add missing; AMC cards as numbered steps
+- [ ] Telehealth 26 sheets: apply sourced amendments after checking each link
+- [ ] Preventive Care PC short sheets and Fitness to Fly: compare and add checked material
+- [ ] Register check: 2,716 listed items open in the app
