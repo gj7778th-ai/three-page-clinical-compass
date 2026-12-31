@@ -24,10 +24,10 @@ So these uploads do not fill Step 11. They add about 640 draft cells on 173 shee
 - 418 pages, 66 modules (PE-01 All Types of Clinical Histories to PE-66 Cardiac Devices), 198 pictures. Its cover says it is a "source-preserving" compilation that has not been independently audited.
 - Its module list matches the examination sheets the app already has, including the AMC short cards (PE-44).
 
-### Book volume PDFs (F1–F6, Q0, Q1, Master Contents and Index)
-- These are printed copies of the app's own sheets: each page is stamped "Source export, 30 Dec 2026" and the covers say the content has not been independently audited. F1 alone is 6,112 pages; Q1 is the three-page edition of the same 400 sheets (1,227 pages).
-- The Master Index (146 pages) lists 2,388 presentations, 66 examination modules, 255 emergency pathways and six sign sections across 16 volumes. Nine volumes arrived; Q2–Q6 and the emergency and atlas volumes did not.
-- They hold no new clinical text for Step 11; the empty cells in the app are empty in these pages too.
+### Book volume PDFs (F0–F6, Q0–Q6, E1, A1, Master Index and register)
+- All 16 volumes have now arrived. They are printed copies of the app's own sheets: pages are stamped "Source export, 30 Dec 2026" and every cover says the content has not been independently audited. F1 alone is 6,112 pages; the Q volumes are the three-page editions of the same sheets.
+- The register lists 2,716 items: 2,388 presentations (the app's catalogue also has 2,388), 66 examination modules, 255 emergency pathways and 7 sign and guide sections (A1, 490 pages).
+- They hold no new clinical text for Step 11; cells that are empty in the app are empty on these pages too.
 
 ## Step 11 work
 
@@ -59,8 +59,9 @@ So these uploads do not fill Step 11. They add about 640 draft cells on 173 shee
 ## Book volume PDF work
 
 1. Do not import the volumes back into the app, because that would copy the app onto itself and could undo corrections made since 30 December.
-2. Use the Master Index as a checklist: confirm every listed presentation, examination module and emergency pathway opens in the app, and report any that are listed but missing.
-3. Optional, only if you say so: keep the volumes as an owner-only download shelf (not public, not for subscribers). They total about 330 MB, so they would be stored once as hosted files, with no duplicate copies.
+2. Use the register as a checklist: confirm each of the 2,716 listed items opens in the app, and report any that are listed but missing or that the app has and the book lacks.
+3. Compare the A1 signs volume section by section with the three sign chapters and add only pictures or sections the app lacks, alongside the picture work above.
+4. Optional, only if you say so: keep the volumes as an owner-only download shelf (not public, not for subscribers). They total about 500 MB, so they would be stored once as hosted files, with no duplicate copies.
 
 ## Not touched
 Parts 4 and 5, existing sheet numbers and links, existing wording, publishing.
