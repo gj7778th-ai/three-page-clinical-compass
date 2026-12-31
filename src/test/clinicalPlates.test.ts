@@ -45,3 +45,40 @@ describe("uploaded clinical plate allocation", () => {
     expect(groupsByHome("exam")).not.toContain(key);
   });
 });
+
+// Owner 31 Dec 2026: original radiology signs posters stay beside their replacements; imaging signs posters are cross-listed.
+describe("radiology and ultrasound plates keep the owner's originals", () => {
+  const RAD = "01_Radiology_and_Ultrasound";
+  const load = async () => { const { readFileSync } = await import("node:fs"); return JSON.parse(readFileSync("public/data/uploaded-clinical-plates.json", "utf8")) as ClinicalPlate[]; };
+  it("lists the five restored original posters with hosted pictures", async () => {
+    const all = await load();
+    for (const id of ["5100a9f1921ddc84", "eddee404f218497c", "6c7aab2d4077664a", "102cceb7f8e9cf68", "e9ea4016cf8569d0"]) {
+      const hit = all.filter((p) => p.sha256.startsWith(id));
+      expect(hit.length, id).toBe(1);
+      expect(hit[0]?.group).toBe(RAD);
+      expect(hit[0]?.url).toMatch(new RegExp(`^/__l5e/assets-v1/[0-9a-f-]{36}/${id}\\.jpg$`));
+    }
+  });
+  it("cross-lists the six imaging signs posters without moving them out of physical signs", async () => {
+    const all = await load();
+    const ids = ["e83b8b22803ddb6d", "7691f6d60529e1bd", "671b5a79b64362f6", "6abbc2075d8baa9c", "82c390489276f318", "15f35b6c1bd23cb6"];
+    for (const id of ids) {
+      const p = all.find((x) => x.sha256.startsWith(id));
+      expect(p?.group, id).toBe("08_Clinical_Examination_and_Signs");
+      expect(p?.also, id).toEqual([RAD]);
+    }
+    // Non-imaging posters formerly filed under radiology are not pulled back in.
+    expect(all.filter((p) => p.group.startsWith("08_") && (p.also ?? []).includes(RAD)).length).toBe(ids.length);
+    expect(platesForGroups(all, groupsForGuide("clinical-signs-compendium")).filter((p) => ids.some((id) => p.sha256.startsWith(id))).length).toBe(ids.length);
+  });
+  it("retains every radiology plate present before the restoration, including the six replacement posters", async () => {
+    const all = await load(), shown = platesForGroups(all, [RAD]);
+    expect(shown.length).toBe(80);
+    expect(all.filter((p) => p.group === RAD).length).toBe(74);
+    expect(shown.filter((p) => /^Radiology Signs – Poster [1-6]:/.test(p.title)).length).toBe(6);
+    for (const id of ["0ad15a52", "53b076ad", "0c1a918c", "ebc40d47", "95bf83e0", "f44c1fff", "048baa8e", "73ce8cfd", "8e621857", "3dd6f62c", "f900283a"]) expect(shown.some((p) => p.sha256.startsWith(id)), id).toBe(true);
+    expect(new Set(all.map((p) => p.sha256)).size).toBe(all.length);
+    expect(platesForGroups(all, groupsForGuide("radiology-album")).length).toBe(80);
+    expect(platesForGroups(all, groupsForGuide("diagnostic-imaging")).length).toBe(80);
+  });
+});

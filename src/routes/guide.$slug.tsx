@@ -97,6 +97,11 @@ function GuideSheet() {
   return (
     <main className="mx-auto max-w-[1200px] px-3 py-4">
       <SheetNav items={NAV_G.filter((g) => !g.hidden)} slug={slug} route="/guide/$slug" back={["cbd-marking-guide", "exam-masterclass"].includes(slug) ? "/exam-studio" : p.group === "Emergencies in Primary Care" || slug === "rural-remote-medicine" ? "/emergencies" : "/guide"} backLabel={["cbd-marking-guide", "exam-masterclass"].includes(slug) ? "Exam Studio" : p.group === "Emergencies in Primary Care" || slug === "rural-remote-medicine" ? "Emergencies" : "Clinical Guides"} />
+      {atlas && (
+        <Link to="/clinical-plates" search={{ group: "01_Radiology_and_Ultrasound" }} className="my-3 block rounded-md border-l-4 border-sec-red bg-card p-3 font-semibold shadow-sm hover:bg-secondary">
+          Diagnostic imaging – Radiology and ultrasound picture gallery (X-ray, CT, MRI, ultrasound and radiology signs posters) ›
+        </Link>
+      )}
       {(slug === "clinical-picture-atlas" || slug === "diagnostic-imaging") && (
         <a href="/signs/radiology-album.html" className="my-3 block rounded-md border bg-card p-3 text-sm font-semibold">
           Family Medicine Radiology Album — 352 image targets (online source-linked edition) ›
