@@ -1,5 +1,12 @@
 # Open tasks (newest first)
 
+## 1 Jan 2027 — Steps 11 and 13 column changes (plan approved 00:14 UTC)
+- [x] Step 11: Pathophysiology column; medicine, dose, side effects and contraindications moved inside Initial management (6 columns instead of 9).
+- [x] Step 13: contraindications, side effects, interactions and monitoring stacked under the dose (3 columns instead of 7), small type, colour-coded labels.
+- [x] Mechanism lines: 15 hand-written for chest pain; 7,318 rows on 1,556 sheets filled from 575 whole-name condition matches (audit docs/audits/step11-pathophysiology-20270101.json).
+- [ ] Remaining Step 11 rows have no mechanism line yet; writing them joins the bulk Step 11 writing task below (waits on AI credits). Condition-sourced lines are not independently source-checked.
+- [ ] masterRollout "does not modify any presentation source file" fails on 0505.json since the 31 Dec safety-cell fill (that write is not in the test's recorded chain); predates this change.
+
 ## 31 Dec 2026 — re-uploaded Part 1 gap filling and assignment (owner 11:26 UTC)
 - [x] Owner 12:14: catalogue-led reading refinement on all three signs chapters: 217 physical, 55 radiology and 56 pathology names link to exact existing rows; repeated headings grouped once. Original words, tables, pictures and captions preserved. Broader new clinical/sign material remains in the source-checking task below.
 - [x] Owner 12:20: EBM study navigation through all 66 original sections, definitions, indications, question book and glossary. Full-chapter/formula preservation tests pass. Tonight's 38 recorded owner messages reviewed and instruction checklist saved in docs/audits/evening-owner-instructions-20261231.md. This is a reading update, not a new clinical evidence audit.

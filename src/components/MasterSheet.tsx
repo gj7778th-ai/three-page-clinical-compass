@@ -24,6 +24,7 @@ import { familyPattern } from "@/lib/gpAtlas";
 import { useAllOverrides } from "@/lib/owner";
 import { Step11Matrix, buildRows } from "./Step11Matrix";
 import { namedInStep11Only } from "@/lib/step13Named";
+import { usePathophysiologyIndex, withPathophysiology } from "@/lib/step11Pathophysiology";
 import { finishDiagnosticRows, completeDiagnosticRows, mergeManagement } from "@/lib/mergedManagement";
 import { splitDdx } from "@/lib/ddxTiers";
 import { TemplateDetails } from "./TemplateDetails";
@@ -179,7 +180,13 @@ function Examination({ p, r }: { p: Sheet; r: Redesign }) {
   </FitSheet>;
 }
 
+/** Step 13: everything after the dose sits under it in small type with colour-coded labels (owner 1 Jan 2027); empty items are not listed. */
+function Safety({ contra, se, serious, interactions, monitoring }: { contra?: string | undefined; se?: string | undefined; serious?: string | undefined; interactions?: string | undefined; monitoring?: string | undefined }) {
+  const items = [["contra", "Contraindications", contra], ["se", "Side effects", se], ["serious", "Serious", serious], ["interact", "Interactions", interactions], ["monitor", "Monitoring", monitoring]] as const;
+  return <>{items.map(([kind, label, text]) => text?.trim() && text.trim() !== "—" ? <p key={kind} className="cp-safety" data-kind={kind}><b>{label}:</b> {text}</p> : null)}</>;
+}
 function Management({ p, r }: { p: Sheet; r: Redesign }) {
+  const pathoIndex = usePathophysiologyIndex();
   const d = p.differentials ?? { common: [], lessCommon: [], rare: [] };
   // Authored redesigns deliberately replace some unsafe legacy regimens: never revive those through the differential-list path.
   const rows = finishDiagnosticRows(completeDiagnosticRows(p.template?.ddxRows ?? [], buildRows({ ...p, conditionMgmt: r.derived ? p.conditionMgmt : [] } as Parameters<typeof buildRows>[0], (l) => splitDdx(l))), p);
@@ -197,7 +204,7 @@ function Management({ p, r }: { p: Sheet; r: Redesign }) {
   return <FitSheet>
     {fam ? <Sec title={`Pattern → likely cause → action (${fam.name})`} color="purple"><Bullets items={fam.branches} /><p><b>Disposition:</b> {fam.mgmt}</p></Sec> : null}
     <Sec n="11" pictureStep="11" extraPictureStep="12" title="Differential diagnoses, investigations and management" color="blue">
-      <Step11Matrix rows={merged.table} masquerades={p.masquerades} variants={p.variantDdx} emphasis merged />
+      <Step11Matrix rows={withPathophysiology(merged.table, pathoIndex, p.number)} masquerades={p.masquerades} variants={p.variantDdx} emphasis merged />
       {own && (d.common?.length || d.lessCommon?.length || d.rare?.length) ? <details className="cp-source-detail" open={asthma}><summary>Additional differential descriptions</summary>
         <div className="cp-card-grid">{([["Common", d.common], ["Less common", d.lessCommon], ["Rare", d.rare]] as const).filter(([, items]) => items?.length).map(([name, items]) => <div key={name}><h4 className="cp-sub">{name}</h4><Bullets items={items} /></div>)}</div>
       </details> : null}
@@ -225,11 +232,13 @@ function Management({ p, r }: { p: Sheet; r: Redesign }) {
         <ul>{r.pbs.map((x) => <li key={x.drug}><b>{x.drug}:</b> {x.listing}. {x.note} <a href={x.url} target="_blank" rel="noreferrer">pbs.gov.au</a></li>)}</ul>
         <p>Checked {r.pbsChecked}. Subsidy rules are separate from clinical indication. {r.pbsUnverified}</p></div> : null}
     </Sec> : null}
-    {p.drugs?.length || r.drugRef?.length || named.length || p.interactionAlerts?.length || p.specialPopulations?.length ? <Sec n="13" pictureStep="14" title="Drug reference – indication, dose, contraindications, side effects, interactions, monitoring" color="purple">
-      <table className="grid-t cp-table cp-striped" data-v2=""><thead><tr><th>Drug and class</th><th>Indication</th><th>Dose</th><th>Contraindications</th><th>Side effects</th><th>Interactions</th><th>Monitoring</th></tr></thead>
-        <tbody>{p.drugs?.map((x, i) => <tr key={`${x.drug}-${i}`}><td className="lbl" data-label="Drug"><span className="hl-drug" data-nohl="">{r.derived || isDeviceProduct(`${x.class} ${x.drug}`) ? x.drug : genericName(x.drug)}</span><DeviceBrand drug={x.drug} cls={x.class} dose={x.dose} />{x.brand && isDeviceProduct(`${x.class} ${x.drug}`) ? <span className="cp-prompt">Device names in supplied sheet: {x.brand}</span> : null}<span className="cp-prompt">{x.class}</span>{x.pbs ? <span className="cp-prompt">{asthma ? "Original PBS label (not reverified)" : "PBS (as recorded – check the current listing)"}: {x.pbs}</span> : null}</td><td data-label="Indication">{x.indication}</td><td data-label="Dose" className="step13-dose">{x.dose || "—"}</td><td data-label="Contraindications" className="cp-contra">{x.contraindications || "—"}</td><td data-label="Side effects">{x.sideEffects}</td><td data-label="Interactions" className="cp-contra">{x.interactions}</td><td data-label="Monitoring">{x.monitoring}</td></tr>)}
-          {r.drugRef?.map((x) => <tr key={x.drug}><td className="lbl" data-label="Drug"><span className="hl-drug" data-nohl="">{x.drug}</span><span className="cp-prompt">{x.cls}</span></td><td data-label="Indication">{x.indication}</td><td data-label="Dose">See Step 11 for the regimen</td><td data-label="Contraindications">—</td><td data-label="Side effects">{x.se}<span className="cp-serious"><b>Serious:</b> {x.serious}</span></td><td data-label="Interactions" className="cp-contra">{x.interactions}</td><td data-label="Monitoring">{x.monitoring}</td></tr>)}
-          {named.map((drug) => <tr key={`named-${drug}`} data-step11-named=""><td className="lbl" data-label="Drug"><span className="hl-drug" data-nohl="">{drug}</span></td><td data-label="Details" colSpan={6}>Named in the Step 11 treatment column of this sheet. Regimen: see Step 11. Full details: consult current Australian or authoritative UK prescribing guidance and the exact product information. UK-specific regimens must be labelled; Australian PBS eligibility requires separate verification.</td></tr>)}</tbody></table>
+    {p.drugs?.length || r.drugRef?.length || named.length || p.interactionAlerts?.length || p.specialPopulations?.length ? <Sec n="13" pictureStep="14" title="Drug reference – indication, dose and safety (contraindications, side effects, interactions, monitoring)" color="purple">
+      <table className="grid-t cp-table cp-striped cp-drugref" data-v2=""><thead><tr><th>Drug and class</th><th>Indication</th><th>Dose and safety</th></tr></thead>
+        <tbody>{p.drugs?.map((x, i) => <tr key={`${x.drug}-${i}`}><td className="lbl" data-label="Drug"><span className="hl-drug" data-nohl="">{r.derived || isDeviceProduct(`${x.class} ${x.drug}`) ? x.drug : genericName(x.drug)}</span><DeviceBrand drug={x.drug} cls={x.class} dose={x.dose} />{x.brand && isDeviceProduct(`${x.class} ${x.drug}`) ? <span className="cp-prompt">Device names in supplied sheet: {x.brand}</span> : null}<span className="cp-prompt">{x.class}</span>{x.pbs ? <span className="cp-prompt">{asthma ? "Original PBS label (not reverified)" : "PBS (as recorded – check the current listing)"}: {x.pbs}</span> : null}</td><td data-label="Indication">{x.indication}</td>
+            <td data-label="Dose and safety"><div className="step13-dose">{x.dose || "—"}</div><Safety contra={x.contraindications} se={x.sideEffects} interactions={x.interactions} monitoring={x.monitoring} /></td></tr>)}
+          {r.drugRef?.map((x) => <tr key={x.drug}><td className="lbl" data-label="Drug"><span className="hl-drug" data-nohl="">{x.drug}</span><span className="cp-prompt">{x.cls}</span></td><td data-label="Indication">{x.indication}</td>
+            <td data-label="Dose and safety"><div className="step13-dose">See Step 11 for the regimen</div><Safety se={x.se} serious={x.serious} interactions={x.interactions} monitoring={x.monitoring} /></td></tr>)}
+          {named.map((drug) => <tr key={`named-${drug}`} data-step11-named=""><td className="lbl" data-label="Drug"><span className="hl-drug" data-nohl="">{drug}</span></td><td data-label="Details" colSpan={2}>Named in the Step 11 treatment column of this sheet. Regimen: see Step 11. Full details: consult current Australian or authoritative UK prescribing guidance and the exact product information. UK-specific regimens must be labelled; Australian PBS eligibility requires separate verification.</td></tr>)}</tbody></table>
       <div className="cp-two-col">
         {p.interactionAlerts?.length ? <div className="cp-warning"><Sub icon="contraindication">High-risk interactions</Sub><Bullets items={p.interactionAlerts} /></div> : null}
         {p.specialPopulations?.length ? <div><Sub icon="paediatric">Special populations</Sub><ul className="cp-list">{p.specialPopulations.map((s, i) => <li key={`${s.group}-${i}`}><b>{s.group}:</b> {s.advice}</li>)}</ul></div> : null}

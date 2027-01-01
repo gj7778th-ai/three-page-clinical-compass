@@ -103,13 +103,24 @@ describe("merged Part 1 management", () => {
     expect(text).toContain("budesonide-formoterol Turbuhaler / Rapihaler, DuoResp Spiromax");
     expect(text).not.toContain("Ibilex, cefalexin");
   });
-  it.each([26, 62, 93, 100])("keeps old treatment text, nine columns and consecutive later step labels on sheet %s", n => {
+  it.each([26, 62, 93, 100])("keeps old treatment text, five or six columns and consecutive later step labels on sheet %s", n => {
     const p = JSON.parse(readFileSync(`src/data/pres/${String(n).padStart(4, "0")}.json`, "utf8"));
     const html = renderToStaticMarkup(<MasterSheet p={{ ...p, number: n }} />);
     const dom = new DOMParser().parseFromString(html, "text/html");
     const merged = dom.querySelector('[data-step="11"]')!;
     expect(merged).not.toBeNull();
-    expect(merged.querySelectorAll(".cp-merged-management thead tr")[0]?.children).toHaveLength(9);
+    // Owner 1 Jan 2027: medicine, dose, side effects and contraindications sit inside Initial management, not in columns of their own.
+    const heads = [...(merged.querySelectorAll(".cp-merged-management thead tr")[0]?.children ?? [])].map(h => h.textContent);
+    expect(heads).toHaveLength(5);
+    for (const gone of ["Medication", "Adult dose", "Common side effects", "Contraindications and cautions"]) expect(heads).not.toContain(gone);
+    // Step 13: three columns, with every safety item of the sheet still shown under the dose.
+    const ref = dom.querySelector(".cp-drugref");
+    if (ref) {
+      expect([...(ref.querySelector("thead tr")?.children ?? [])].map(h => h.textContent)).toEqual(["Drug and class", "Indication", "Dose and safety"]);
+      const shown = ref.textContent?.replace(/\s+/g, " ") ?? "";
+      for (const x of p.drugs ?? []) for (const field of ["indication", "dose", "contraindications", "sideEffects", "interactions", "monitoring"] as const) if (x[field]?.trim()) expect(shown, `${x.drug} ${field}`).toContain(x[field].replace(/\s+/g, " ").trim());
+      for (const x of p.redesign?.drugRef ?? []) for (const field of ["indication", "se", "serious", "interactions", "monitoring"] as const) if (x[field]?.trim()) expect(shown, `${x.drug} ${field}`).toContain(x[field].replace(/\s+/g, " ").trim());
+    }
     expect(merged.textContent).not.toContain("See Step 12");
     for (const old of [13, 14, 15, 16, 17, 18, 19]) {
       const section = dom.querySelector(`[data-picture-step="${old}"]`);
@@ -200,5 +211,26 @@ describe("merged Part 1 management", () => {
     }
     expect(copies).toBe(415);
     expect(copies + drafts).toBe(stage.appends.reduce((n, a) => n + a.added, 0));
+  });
+  it("adds a Pathophysiology column only when a row has a mechanism line and never shares it between rows", async () => {
+    const { withPathophysiology } = await import("@/lib/step11Pathophysiology");
+    const index = { names: { asthma: "General asthma line.", "pulmonary embolism": "Clot line." }, sheets: { "26": { asthma: "Sheet's own asthma line." } } };
+    const rows: Parameters<typeof Step11Matrix>[0]["rows"] = [{ tier: "common", condition: "Asthma" }, { tier: "mustNotMiss", condition: "Asthma" }, { tier: "uncommon", condition: "Pulmonary embolism (PE)" }, { tier: "rare", condition: "Severe asthma" }, { tier: "scenario", condition: "Pulmonary embolism" }];
+    expect(withPathophysiology(rows, index, 26).map(r => r.pathophysiology)).toEqual(["Sheet's own asthma line.", undefined, "Clot line.", undefined, undefined]);
+    expect(withPathophysiology(rows, index, 1).map(r => r.pathophysiology)[0]).toBe("General asthma line.");
+    expect(withPathophysiology(rows, undefined, 26).every(r => r.pathophysiology === undefined)).toBe(true);
+    const html = (r: Parameters<typeof Step11Matrix>[0]["rows"]) => renderToStaticMarkup(<Step11Matrix merged emphasis rows={r} />);
+    expect(html(rows)).not.toContain("<th>Pathophysiology</th>");
+    const filled = html(withPathophysiology(rows, index, 26));
+    expect(filled).toContain("<th>Pathophysiology</th>");
+    expect(filled).toContain("Clot line.");
+  });
+  it("packages a hand-written mechanism line for every chest pain Step 11 row and only whole-name matches elsewhere", () => {
+    const index = JSON.parse(readFileSync("public/data/step11-pathophysiology.json", "utf8"));
+    const p = JSON.parse(readFileSync("src/data/pres/0026.json", "utf8"));
+    const identity = (t: string) => t.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").replace(/\s+/g, " ").trim();
+    for (const row of p.template.ddxRows) expect(index.sheets["26"][identity(row.condition)], row.condition).toBeTruthy();
+    const audit = JSON.parse(readFileSync("docs/audits/step11-pathophysiology-20270101.json", "utf8"));
+    for (const m of audit.matches) expect([identity(m.condition), identity(m.condition.replace(/\s*[([][^)\]]*[)\]]\s*/g, " "))]).toContain(m.name);
   });
 });
