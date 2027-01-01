@@ -236,6 +236,7 @@ export const CHAT_GUIDES: ChatGuide[] = [
   { slug: "drug-induced-nutritional-deficiencies", title: "Drug-Induced Nutritional Deficiencies – medicines that deplete vitamins, minerals and electrolytes", group: "Prescribing", owner: true },
   { slug: "modern-disease-nomenclature", title: "Modern Disease Nomenclature – new and former names of diseases and syndromes", group: "Clinical Reasoning & Diagnostic Clues", owner: true },
   { slug: "clinical-mimics-masqueraders", title: "Clinical Mimics and Masqueraders – conditions that mimic each other, with distinguishing features", group: "Clinical Reasoning & Diagnostic Clues", owner: true },
+  { slug: "clinical-signs-recovered-album", title: "Additional Clinical, Radiological and Pathology Image Album", group: "Atlas", owner: true, partOf: "clinical-signs-compendium" },
 ];
 export const chatGuide = (slug: string) => CHAT_GUIDES.find((g) => g.slug === slug);
 /** Handbooks displayed inside the given chapter page, in list order. */
