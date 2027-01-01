@@ -3,7 +3,7 @@ import { PGlite } from '@electric-sql/pglite';
 import { readFileSync } from 'node:fs';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/integrations/supabase/types';
-import { readAttachedGuidePictures } from '@/lib/guidePictures.server';
+import { readAttachedGuidePictures, readPictureOverrides, callerIsEditor } from '@/lib/guidePictures.server';
 
 describe('guide picture file access', () => {
   it('only the uploader can read raw files; visitors and other accounts cannot', async () => {
@@ -60,5 +60,40 @@ describe('public teaching picture delivery', () => {
     const c = clients([{object_path:'../private.jpg'}]);
     await expect(readAttachedGuidePictures(c.reader,c.signer,'genetics')).rejects.toThrow('Teaching pictures unavailable');
     expect(c.createSignedUrls).not.toHaveBeenCalled();
+  });
+});
+
+describe('saved picture changes for readers', () => {
+  const rows = [
+    { picture_key: 'hidden', action: 'hide', object_path: 'teaching/hidden.png', caption: 'Hidden caption' },
+    { picture_key: 'cleared', action: 'delete', object_path: null, caption: null },
+    { picture_key: 'shown', action: 'replace', object_path: 'teaching/shown.png', caption: 'Shown caption' },
+  ];
+  function setup() {
+    const range = vi.fn().mockResolvedValue({ data: rows, error: null });
+    const reader = { from: () => ({ select: () => ({ eq: () => ({ order: () => ({ range }) }) }) }) } as unknown as SupabaseClient<Database>;
+    const createSignedUrls = vi.fn(async (paths: string[]) => ({ data: paths.map(path => ({ path, signedUrl: `https://example.test/${path}` })), error: null }));
+    const signer = { storage: { from: () => ({ createSignedUrls }) } } as unknown as SupabaseClient<Database>;
+    return { reader, signer, createSignedUrls };
+  }
+  it('never signs or captions a picture the owner hid, while the page still learns it is hidden', async () => {
+    const { reader, signer, createSignedUrls } = setup();
+    const out = await readPictureOverrides(reader, signer, '/guide/x');
+    expect(createSignedUrls).toHaveBeenCalledWith(['teaching/shown.png'], 3600);
+    expect(out).toEqual([
+      { key: 'hidden', action: 'hide', caption: null, url: null },
+      { key: 'cleared', action: 'delete', caption: null, url: null },
+      { key: 'shown', action: 'replace', caption: 'Shown caption', url: 'https://example.test/teaching/shown.png' },
+    ]);
+  });
+  it('gives the owner and editors the hidden picture and its caption', async () => {
+    const { reader, signer } = setup();
+    const out = await readPictureOverrides(reader, signer, '/guide/x', true);
+    expect(out[0]).toEqual({ key: 'hidden', action: 'hide', caption: 'Hidden caption', url: 'https://example.test/teaching/hidden.png' });
+  });
+  it('treats a missing or malformed session as a reader', async () => {
+    expect(await callerIsEditor(undefined)).toBe(false);
+    expect(await callerIsEditor('Bearer not-a-token')).toBe(false);
+    expect(await callerIsEditor('Basic abc.def.ghi')).toBe(false);
   });
 });

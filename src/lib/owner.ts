@@ -47,12 +47,25 @@ async function cleanHtml(html: string): Promise<string | null> {
   return DOMPurify.sanitize(html, { FORCE_BODY: true, ADD_TAGS: ["style"], FORBID_TAGS: ["script", "iframe", "object", "embed", "form"] });
 }
 
+/** Pages the owner removed: readers may learn only that a page is removed (kind and key), never its saved text. */
+async function fetchWithdrawn(kind: OverrideKind): Promise<Set<string>> {
+  const { data } = await supabase.rpc("withdrawn_overrides", { _kind: kind });
+  return new Set((data ?? []).map((r) => r.key));
+}
+const withdrawnQuery = (kind: OverrideKind) => ({ queryKey: ["withdrawn", kind], queryFn: () => fetchWithdrawn(kind), staleTime: 60_000 });
+const removedStub = (kind: string, key: string): Override => ({ kind, key, status: "unreviewed", review_note: null, body: null, deleted: true, updated_at: "", reviewed_at: null });
+
 export function useOverride(kind: OverrideKind, key: string) {
+  const qc = useQueryClient();
   return useQuery({
     queryKey: ["override", kind, key],
     queryFn: async () => {
-      const { data } = await supabase.from("content_overrides").select("*").eq("kind", kind).eq("key", key).maybeSingle();
-      const o = (data as Override | null) ?? null;
+      const [{ data }, withdrawn] = await Promise.all([
+        supabase.from("content_overrides").select("*").eq("kind", kind).eq("key", key).maybeSingle(),
+        qc.fetchQuery(withdrawnQuery(kind)),
+      ]);
+      // The owner and editors read the saved row itself; for readers a removed page has no readable row.
+      const o = (data as Override | null) ?? (withdrawn.has(key) ? removedStub(kind, key) : null);
       return o?.body && o.body.trimStart().startsWith("<") ? { ...o, body: await cleanHtml(o.body) } : o;
     },
     staleTime: 60_000,
@@ -60,11 +73,17 @@ export function useOverride(kind: OverrideKind, key: string) {
 }
 
 export function useAllOverrides(kind: OverrideKind) {
+  const qc = useQueryClient();
   return useQuery({
     queryKey: ["overrides", kind],
     queryFn: async () => {
-      const { data } = await supabase.from("content_overrides").select("key,deleted,status,reviewed_at,updated_at").eq("kind", kind);
-      return (data ?? []) as Pick<Override, "key" | "deleted" | "status" | "reviewed_at" | "updated_at">[];
+      const [{ data }, withdrawn] = await Promise.all([
+        supabase.from("content_overrides").select("key,deleted,status,reviewed_at,updated_at").eq("kind", kind),
+        qc.fetchQuery(withdrawnQuery(kind)),
+      ]);
+      const rows = (data ?? []) as Pick<Override, "key" | "deleted" | "status" | "reviewed_at" | "updated_at">[];
+      const seen = new Set(rows.map((r) => r.key));
+      return [...rows, ...[...withdrawn].filter((key) => !seen.has(key)).map((key) => removedStub(kind, key))];
     },
     staleTime: 60_000,
   });
@@ -77,7 +96,7 @@ export function useSaveOverride(kind: OverrideKind, key: string) {
       const { error } = await supabase.from("content_overrides").upsert({ kind, key, ...patch, updated_at: new Date().toISOString() });
       if (error) throw new Error(error.message);
     },
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ["override", kind, key] }); qc.invalidateQueries({ queryKey: ["overrides", kind] }); },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["override", kind, key] }); qc.invalidateQueries({ queryKey: ["overrides", kind] }); qc.invalidateQueries({ queryKey: ["withdrawn", kind] }); },
   });
 }
 

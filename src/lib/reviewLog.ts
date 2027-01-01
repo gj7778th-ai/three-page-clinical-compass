@@ -43,7 +43,7 @@ export function useSaveReview(num: string) {
       const { error } = entry.id ? await supabase.from("presentation_review_log").update(row).eq("id", entry.id) : await supabase.from("presentation_review_log").insert(row);
       if (error) throw new Error(error.message);
       if (markReviewed) {
-        const r = await supabase.from("content_overrides").upsert({ kind: "presentation", key: num, status: "reviewed", reviewed_at: new Date(entry.reviewed_on + "T12:00:00").toISOString(), updated_at: new Date().toISOString() });
+        const r = await supabase.from("content_overrides").upsert({ kind: "presentation", key: num, status: "reviewed", reviewed_at: new Date(Math.min(new Date(entry.reviewed_on + "T12:00:00").getTime(), Date.now())).toISOString(), updated_at: new Date().toISOString() });
         if (r.error) throw new Error(r.error.message);
       }
     },

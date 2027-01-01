@@ -41,6 +41,8 @@ export function PictureTools() {
   const qc = useQueryClient();
   const ovKey = useMemo(() => ["picture-overrides", path], [path]);
   const ov = useQuery({ queryKey: ovKey, queryFn: () => fetchOv({ data: { page: path } }) as Promise<Ov[]>, staleTime: 300_000 });
+  // Hidden pictures reach the owner and editors only, so the saved changes are read again when the role is known or changes.
+  useEffect(() => { void qc.invalidateQueries({ queryKey: ["picture-overrides"] }); }, [editor, qc]);
   const [hover, setHover] = useState<Pic | null>(null);
   const [rect, setRect] = useState<DOMRect | null>(null);
   const [active, setActive] = useState<Pic | null>(null);

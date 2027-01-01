@@ -103,7 +103,9 @@ describe("tables guarded by roles", () => {
   it("owner can delete/restore guides and atlas pictures; editors and readers cannot", async () => {
     for (const kind of ['guide', 'presentation', 'reference', 'pathway', 'atlas-picture']) {
       await as(OWNER, `insert into public.content_overrides (kind,key,deleted) values ('${kind}','curation-test',true)`);
-      expect(await as(USER, `select deleted from public.content_overrides where kind='${kind}' and key='curation-test'`)).toEqual([{ deleted: true }]);
+      // Readers learn only that the page is removed; the saved row itself is closed to them.
+      expect(await as(USER, `select deleted from public.content_overrides where kind='${kind}' and key='curation-test'`)).toEqual([]);
+      expect(await as(null, `select key from public.withdrawn_overrides('${kind}') where key='curation-test'`)).toEqual([{ key: "curation-test" }]);
       await expect(as(EDITOR, `update public.content_overrides set deleted=false where kind='${kind}' and key='curation-test'`)).rejects.toThrow(/Only the owner/);
       await expect(as(USER, `insert into public.content_overrides (kind,key,deleted) values ('${kind}','user-delete',true)`)).rejects.toThrow();
       await as(OWNER, `update public.content_overrides set deleted=false where kind='${kind}' and key='curation-test'`);
@@ -213,5 +215,51 @@ describe("distinct picture deletion", () => {
     expect(await as(OWNER, "select count(*)::int as n from public.sign_additions")).toEqual([{ n: 2 }]);
     await as(OWNER, "delete from public.sign_additions where name='Editor sign'");
     expect(await as(OWNER, "select name from public.sign_additions")).toEqual([{ name: "Owner sign" }]);
+  });
+});
+
+describe("security hardening, 1 Jan 2027", () => {
+  it("removed pages keep their saved text and review note from visitors and readers", async () => {
+    await as(OWNER, `insert into public.content_overrides (kind,key,body,review_note,status,deleted) values ('guide','withdrawn-guide','<p>withdrawn text</p>','private note','reviewed',true)`);
+    for (const uid of [null, USER]) {
+      expect(await as(uid, "select body from public.content_overrides where key='withdrawn-guide'")).toEqual([]);
+      expect(await as(uid, "select * from public.withdrawn_overrides('guide') where key='withdrawn-guide'")).toEqual([{ kind: "guide", key: "withdrawn-guide" }]);
+    }
+    expect(await as(EDITOR, "select body from public.content_overrides where key='withdrawn-guide'")).toEqual([{ body: "<p>withdrawn text</p>" }]);
+    await as(OWNER, "update public.content_overrides set deleted=false where key='withdrawn-guide'");
+    expect(await as(null, "select body from public.content_overrides where key='withdrawn-guide'")).toEqual([{ body: "<p>withdrawn text</p>" }]);
+    expect(await as(null, "select * from public.withdrawn_overrides('guide') where key='withdrawn-guide'")).toEqual([]);
+  });
+  it("a last-reviewed time cannot be later than the moment it is saved", async () => {
+    await as(EDITOR, `insert into public.content_overrides (kind,key,status,reviewed_at) values ('presentation','future-review','reviewed', now() + interval '5 years')`);
+    expect(await as(null, "select reviewed_at <= now() as ok from public.content_overrides where key='future-review'")).toEqual([{ ok: true }]);
+    await as(EDITOR, "update public.content_overrides set reviewed_at = now() + interval '1 year' where key='future-review'");
+    expect(await as(null, "select reviewed_at <= now() as ok from public.content_overrides where key='future-review'")).toEqual([{ ok: true }]);
+  });
+  it("review log dates cannot be in the future or out of order", async () => {
+    const row = (on: string, due: string) => `insert into public.presentation_review_log (presentation_number, reviewed_on, changes, follow_up, follow_up_due) values ('26', ${on}, 'c', 'f', ${due})`;
+    await expect(as(EDITOR, row("current_date + 30", "null"))).rejects.toThrow(/cannot be in the future/);
+    await expect(as(EDITOR, row("current_date - 10", "current_date - 20"))).rejects.toThrow(/earlier than the review date/);
+    await as(EDITOR, row("current_date - 10", "current_date + 60"));
+    await expect(as(EDITOR, "update public.presentation_review_log set reviewed_on = current_date + 400 where presentation_number='26'")).rejects.toThrow(/cannot be in the future/);
+  });
+  it("an editor cannot take over and delete another editor's picture request", async () => {
+    await as(OWNER, `insert into public.picture_edit_requests (picture_url, page_path, instruction) values ('owner-pic','/p','owner request')`);
+    await as(EDITOR, `update public.picture_edit_requests set created_by='${EDITOR}', created_at='2000-01-01', status='done' where picture_url='owner-pic'`);
+    expect(await as(OWNER, "select created_by, status, created_at > '2001-01-01' as kept from public.picture_edit_requests where picture_url='owner-pic'")).toEqual([{ created_by: OWNER, status: "done", kept: true }]);
+    await as(EDITOR, "delete from public.picture_edit_requests where picture_url='owner-pic'");
+    expect(await as(OWNER, "select count(*)::int as n from public.picture_edit_requests where picture_url='owner-pic'")).toEqual([{ n: 1 }]);
+  });
+  it("an editor cannot change who added a sign or when, so its place in the list stays", async () => {
+    await as(OWNER, `insert into public.sign_additions (page_slug,section_id,name,created_by) values ('clinical-signs-physical','order-test','Pinned sign','${OWNER}')`);
+    await as(EDITOR, `update public.sign_additions set created_at='2000-01-01', created_by='${EDITOR}', name='Pinned sign edited' where name='Pinned sign'`);
+    expect(await as(OWNER, "select created_by, created_at > '2001-01-01' as kept from public.sign_additions where name='Pinned sign edited'")).toEqual([{ created_by: OWNER, kept: true }]);
+  });
+  it("a removed editor can no longer open the teaching files they uploaded", async () => {
+    await as(OWNER, `select public.add_editor('new@test.au')`);
+    await as(NEWBIE, `insert into storage.objects (bucket_id,name,owner_id) values ('guide-pictures','teaching/former.png','${NEWBIE}')`);
+    expect(await as(NEWBIE, "select name from storage.objects where name='teaching/former.png'")).toEqual([{ name: "teaching/former.png" }]);
+    await as(OWNER, `select public.remove_editor('${NEWBIE}')`);
+    expect(await as(NEWBIE, "select name from storage.objects where name='teaching/former.png'")).toEqual([]);
   });
 });

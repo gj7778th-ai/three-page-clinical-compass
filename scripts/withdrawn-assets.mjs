@@ -41,7 +41,8 @@ export function stripWithdrawnAids(code, slugs) {
 async function fetchWithdrawn() {
   const url = env('VITE_SUPABASE_URL'), key = env('VITE_SUPABASE_PUBLISHABLE_KEY');
   if (!url || !key) return null;
-  const res = await fetch(`${url}/rest/v1/content_overrides?select=kind,key&deleted=eq.true`, { headers: { apikey: key, Authorization: `Bearer ${key}` } });
+  // Removed pages are listed by a database function that returns kind and key only; their saved text is not readable here.
+  const res = await fetch(`${url}/rest/v1/rpc/withdrawn_overrides`, { method: 'POST', headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' }, body: '{}' });
   if (!res.ok) throw new Error(`Cannot read withdrawn pages (${res.status}); refusing to publish them.`);
   return res.json();
 }

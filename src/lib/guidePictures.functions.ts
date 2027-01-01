@@ -1,4 +1,5 @@
 import { createServerFn } from '@tanstack/react-start';
+import { getRequestHeader } from '@tanstack/react-start/server';
 import { createClient } from '@supabase/supabase-js';
 import { z } from 'zod';
 import type { Database } from '@/integrations/supabase/types';
@@ -24,7 +25,7 @@ export const getAttachedGuidePictures = createServerFn({ method: 'GET' })
     void reader; // server reads selected public columns only, with the admin client
     return readAttachedGuidePictures(supabaseAdmin, supabaseAdmin, data.guide);
   });
-/** Public: which pictures on a page were hidden or replaced by the owner/editors (no private data). */
+/** Public: which pictures on a page were hidden or replaced by the owner/editors. Readers get files and captions of replacements only. */
 export const getPictureOverrides = createServerFn({ method: 'GET' })
   .inputValidator((input: unknown) => z.object({ page: z.string().min(1).max(300).regex(/^\/[^\s]*$/) }).parse(input))
   .handler(async ({ data }) => {
@@ -40,8 +41,10 @@ export const getPictureOverrides = createServerFn({ method: 'GET' })
         return fetch(input, { ...init, headers });
       } },
     });
-    const { readPictureOverrides } = await import('./guidePictures.server');
+    const { readPictureOverrides, callerIsEditor } = await import('./guidePictures.server');
     const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
     void reader;
-    return readPictureOverrides(supabaseAdmin, supabaseAdmin, data.page);
+    // Hidden and cleared pictures keep their file and caption for the owner and editors only.
+    const editor = await callerIsEditor(getRequestHeader('authorization'));
+    return readPictureOverrides(supabaseAdmin, supabaseAdmin, data.page, editor);
   });

@@ -610,6 +610,13 @@ export type Database = {
       redeem_access_code: { Args: { _code: string }; Returns: string }
       remove_editor: { Args: { _uid: string }; Returns: undefined }
       undo_source_book_review: { Args: { _id: string }; Returns: undefined }
+      withdrawn_overrides: {
+        Args: { _kind?: string }
+        Returns: {
+          key: string
+          kind: string
+        }[]
+      }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"
