@@ -1,0 +1,68 @@
+name: One-time GP Atlas recovered signs import
+on:
+  push:
+    branches: [atlas-signs-import-20270101]
+    paths: ['docs/atlas-image-import-staging-20270101/**']
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.ref == 'refs/heads/atlas-signs-import-20270101'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/atlas-image-import-staging-20270101/
+            /docs/audits/recovered-signs-20270101.json
+            /public/chat-guides/clinical-signs-*.html
+            /public/signs/recovered-20270101/
+            /src/lib/chatGuides.ts
+      - name: Verify and extract exact owner-provided import
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat docs/atlas-image-import-staging-20270101/part-*.bin > /tmp/gp-atlas-signs.zip
+          echo '558d737593a35b70abc5d628e5a5309e1e65a5f444271e6e42865c827d0cc8a2  /tmp/gp-atlas-signs.zip' | sha256sum -c -
+          python3 - <<'PY'
+          import zipfile, pathlib, hashlib, json, re, collections
+          z=zipfile.ZipFile('/tmp/gp-atlas-signs.zip')
+          assert z.testzip() is None
+          allowed={
+          'public/chat-guides/clinical-signs-physical.html','public/chat-guides/clinical-signs-radiology.html','public/chat-guides/clinical-signs-pathology.html','public/chat-guides/clinical-signs-compendium.html','public/chat-guides/clinical-signs-master-catalogue.html','public/chat-guides/clinical-signs-recovered-album.html','src/lib/chatGuides.ts','docs/audits/recovered-signs-20270101.json'}
+          imgs=[n for n in z.namelist() if re.fullmatch(r'public/signs/recovered-20270101/images/GPA-IMG-\d{4}\.jpg',n)]
+          assert len(imgs)==1500 and len(set(imgs))==1500
+          assert set(z.namelist())==allowed|set(imgs)|{'README.txt'}
+          audit=json.loads(z.read('docs/audits/recovered-signs-20270101.json'))
+          assert audit['attached']==128 and audit['remaining']==1372
+          for n in imgs:
+              aid=pathlib.Path(n).stem
+              assert hashlib.sha256(z.read(n)).hexdigest()==audit['asset_status'][aid]['sha256']
+          for chapter in ('physical','radiology','pathology'):
+              n='public/chat-guides/clinical-signs-'+chapter+'.html'
+              before=pathlib.Path(n).read_text()
+              after=z.read(n).decode()
+              old=collections.Counter(re.findall(r'<img\b[^>]*?\bsrc="([^"]+)"',before,re.I))
+              new=collections.Counter(re.findall(r'<img\b[^>]*?\bsrc="([^"]+)"',after,re.I))
+              assert all(new[k]>=v for k,v in old.items())
+              assert len(re.findall(r'data-gpa-recovered="GPA-IMG-\d{4}"',after))==len(audit['articles'][chapter]['placements'])
+          assert len(re.findall(r'data-gpa-asset="GPA-IMG-\d{4}"',z.read('public/chat-guides/clinical-signs-recovered-album.html').decode()))==1372
+          for n in sorted(allowed|set(imgs)):
+              p=pathlib.Path(n)
+              p.parent.mkdir(parents=True,exist_ok=True)
+              p.write_bytes(z.read(n))
+          print('128 placements + 1372 album images; 1500 exact JPEG hashes verified.')
+          PY
+      - name: Commit extracted assets and guides
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse public/chat-guides/clinical-signs-{physical,radiology,pathology,compendium,master-catalogue,recovered-album}.html public/signs/recovered-20270101/images src/lib/chatGuides.ts docs/audits/recovered-signs-20270101.json
+          git rm --sparse -r docs/atlas-image-import-staging-20270101
+          git commit -m "Fit 128 recovered signs into blank rows and add 1372-image atlas album"
+          git push origin HEAD:refs/heads/atlas-signs-import-20270101
