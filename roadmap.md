@@ -11,7 +11,8 @@
 - [x] 81 affected app tests, 3 caption tests and 8 owner-source preservation tests pass; desktop/phone checks pass for additions, captions and four-note dose source flow; clean build; saved in Git (not published).
 - [ ] Broad prescribing verification: older uploaded editions are references, not current dose authority; medicines without a source indication remain held for clinician review.
 - [ ] 2579 picture names remain section-only because no reliable individual name is supplied; two representative older images did not finish loading here (audit).
-- [ ] Five unrelated full-suite failures remain in held Parts 4/5 and an older source-byte assertion (audit); affected checks pass.
+- [x] Owner 14:24 UTC: the five full-suite failures (plus a sixth, the picture-link check path) were out-of-date checks, now corrected; complete suite 160 files / 1,054 tests pass. For owner review, unchanged: C571 hydroxychloroquine dose has no named source; 15 later dermatology monograph titles differ from the catalogue wording.
+- [ ] Owner 14:19 UTC: caption and label form for owner/editors on every picture; add the Queensland Primary Clinical Care Manual to the dose sources (upload not yet located).
 - [x] Owner 13:56 UTC: matching check unit read, AJGP and Oxford included in source audit; Australian PI used for four dose notes.
 - [x] Owner 13:50 UTC: Murtagh 8th edition (2022) read and cited for the matching treatment context.
 - [x] Owner 13:46 UTC: AMH located and read; it is the 2000 edition and not used alone as current dose authority.
