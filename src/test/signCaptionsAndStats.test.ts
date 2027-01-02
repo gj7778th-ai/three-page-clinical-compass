@@ -18,9 +18,13 @@ describe("sign picture captions come from the owner's text", () => {
     expect(names).toHaveLength(281);
     expect(names).not.toContain("Radiology illustration");
     expect(names[2]).toMatch(/^Pneumonia /);
-    expect(names.filter((n) => / — picture \d+ of \d+$/.test(n)).length).toBeGreaterThan(200);
+    // Owner 2 Jan: specific existing alt labels now replace section-only placeholders where available.
+    expect(names.every((n) => n.trim() && n !== "Picture" && n !== "Image")).toBe(true);
+    expect(names).toContain("Pneumothorax Visible pleural line with absent peripheral lung markings.");
     const v2 = read("clinical-signs-volumes-pictures-2");
-    expect(v2).toContain('alt="9. Syphilis serology — picture 1 of 9" data-uncaptioned="1"');
+    expect(v2).toContain('alt="9. Syphilis serology — picture 1"');
+    expect(v2).toContain("9. Syphilis serology — picture 1 of 9</figcaption>");
+    expect(v2).toContain('data-uncaptioned="1"');
   });
 
   it("keeps every original illustrated section, picture and caption in the rebuilt signs chapters", () => {
@@ -33,7 +37,8 @@ describe("sign picture captions come from the owner's text", () => {
     }
     for (const k of ["physical", "radiology", "pathology"]) {
       const html = read(`clinical-signs-${k}`);
-      expect((html.match(/<img/g) ?? []).length, k).toBe(audit[k]?.pictures);
+      const added = [...html.matchAll(/<figure[^>]*class="gpa-recovered-figure"[^>]*>[\s\S]*?<img/g)].length;
+      expect((html.match(/<img/g) ?? []).length, k).toBe((audit[k]?.pictures ?? 0) + added);
       expect(html, k).not.toContain("Illustrated signs source · View full size");
       expect(html, k).not.toContain("data-withheld-sign");
     }

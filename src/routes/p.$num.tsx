@@ -29,7 +29,7 @@ import { ReviewBox, CitationList } from "@/components/SheetReview";
 import { SheetOne, SheetExam, SheetTwo, SheetThree, SheetFour } from "@/components/Sheets";
 import { ModifiedPresentation, ClinicalModules } from "@/components/ModifiedPresentation";
 import { classifyPresentation, CATEGORY_LABELS, substantive } from "@/lib/presentationClassification";
-import { RevisedTelehealth } from "@/components/RevisedTelehealth";
+import { RevisedTelehealth, PdfArticleAdditions } from "@/components/RevisedTelehealth";
 import { MentalHealthPresentation } from "@/components/MentalHealthPresentation";
 import type { Presentation } from "@/lib/presentations";
 
@@ -120,6 +120,7 @@ function Page() {
           </section>}
         </> : <PresentationBody p={p} />}
       </div>
+      {!ov?.body && <PdfArticleAdditions p={p} />}
       <PathwayLinks pathways={pathwaysForPresentation(base.number)} />
       {cnav}
       <CitationList refs={p.references} />

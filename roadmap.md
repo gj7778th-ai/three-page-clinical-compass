@@ -1,11 +1,28 @@
 # Open tasks (newest first)
 
+## 2 Jan 2027 — all requested fixes since 31 Dec (approved plan)
+- [x] Compact medicine tables on previous-style and mixed layouts; patient-worded openings only; mnemonic-first history, repeats kept in a closed list; routine mental health Step 1A.
+- [x] Corrected 73 false plate links; Posters 9 and 11 in Pathology.
+- [x] 26 teleconsultations: 4 clinical, 1 examination-only, 1 MHTP preparation, 1 mixed, 19 non-clinical articles; all 190 amendments loaded.
+- [x] Read all 2388 Part 1 topics: 25 supported medicine-cell fills on 15 sheets; 1334 topic-specific paragraphs on 303 Type B/C sheets.
+- [x] Added 3374 captions on 29 guides; no blank labels on the four flagged guides. 2579 pictures lack a reliable specific name and retain section-only labels and editor tools.
+- [x] Desktop/phone checks passed for PDF cells, articles and captioned guides; 3 Python caption tests pass and publishing reruns the caption pass.
+- [x] Read complete uploaded Murtagh (8th, 2022), AMH (2000) and Oxford GP (4th, 2014); current 14 May 2026 Australian PI plus textbook/AJGP corroboration added as product notes to four capsule entries.
+- [x] 81 affected app tests, 3 caption tests and 8 owner-source preservation tests pass; desktop/phone checks pass for additions, captions and four-note dose source flow; clean build; saved in Git (not published).
+- [ ] Broad prescribing verification: older uploaded editions are references, not current dose authority; medicines without a source indication remain held for clinician review.
+- [ ] 2579 picture names remain section-only because no reliable individual name is supplied; two representative older images did not finish loading here (audit).
+- [ ] Five unrelated full-suite failures remain in held Parts 4/5 and an older source-byte assertion (audit); affected checks pass.
+- [x] Owner 13:56 UTC: matching check unit read, AJGP and Oxford included in source audit; Australian PI used for four dose notes.
+- [x] Owner 13:50 UTC: Murtagh 8th edition (2022) read and cited for the matching treatment context.
+- [x] Owner 13:46 UTC: AMH located and read; it is the 2000 edition and not used alone as current dose authority.
+
+
 ## 1 Jan 2027 — Steps 11 and 13 column changes (plan approved 00:14 UTC)
-- [x] Step 11: Pathophysiology column; medicine, dose, side effects and contraindications moved inside Initial management (6 columns instead of 9).
+- [x] Step 11: five columns; pathophysiology text under Condition (latest owner change), medicines/doses/safety inside Initial management.
 - [x] Step 13: contraindications, side effects, interactions and monitoring stacked under the dose (3 columns instead of 7), small type, colour-coded labels.
 - [x] Mechanism lines: 15 hand-written for chest pain; 7,318 rows on 1,556 sheets filled from 575 whole-name condition matches (audit docs/audits/step11-pathophysiology-20270101.json).
-- [ ] Remaining Step 11 rows have no mechanism line yet; writing them joins the bulk Step 11 writing task below (waits on AI credits). Condition-sourced lines are not independently source-checked.
-- [ ] masterRollout "does not modify any presentation source file" fails on 0505.json since the 31 Dec safety-cell fill (that write is not in the test's recorded chain); predates this change.
+- [x] Latest owner change supersedes bulk mechanism writing: show available lines only, under Condition. Condition-sourced lines are not independently source-checked.
+- [x] masterRollout source-byte test now follows the documented later-write chain and passes.
 
 ## 31 Dec 2026 — re-uploaded Part 1 gap filling and assignment (owner 11:26 UTC)
 - [x] Owner 12:14: catalogue-led reading refinement on all three signs chapters: 217 physical, 55 radiology and 56 pathology names link to exact existing rows; repeated headings grouped once. Original words, tables, pictures and captions preserved. Broader new clinical/sign material remains in the source-checking task below.

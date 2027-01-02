@@ -20,6 +20,12 @@ describe("owner rules, 2 Jan 2027", () => {
     }
     expect(isPatientVoice("Doctor, can you prescribe antibiotics during this phone consultation (telehealth and antibiotics)?")).toBe(true);
   });
+  it("does not give a pain mnemonic heading to a non-pain clinical topic", () => {
+    const r = deriveRedesign({ number:99999, presentation:"I have an itchy rash.", history:{mnemonic:"SOCRATES",items:[{letter:"T",label:"Timing",question:"When did the rash start?"}]}});
+    expect(r.framework).toBe("focused questions");
+    expect(r.history[0]?.group).not.toContain("SOCRATES");
+    expect(r.history[0]?.items[0]?.q).toContain("When did the rash start?");
+  });
   it("treats reworded questions as the same ask and keeps the first", () => {
     expect(sameQuestion("Does the pain travel to your arm, jaw or back?", "Does the pain travel anywhere, such as the arm, jaw or back?")).toBe(true);
     expect(sameQuestion("Have you had a fever?", "Do you smoke?")).toBe(false);

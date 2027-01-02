@@ -359,7 +359,7 @@ export function SheetThree({ p }: { p: Presentation }) {
         <table className="grid-t text-[0.88em] leading-[1.15]">
           <thead><tr><th className="w-[20%]">Drug and class</th><th className="w-[24%]">Indication</th><th>Dose and safety</th></tr></thead>
           <tbody>{p.drugs?.map((x, i) => (
-            <tr key={i}><td className="lbl"><span className="text-sec-green">{x.drug}</span><DeviceBrand drug={x.drug} cls={x.class} dose={x.dose} /><div className="font-normal text-sec-blue">{x.class}</div>{x.pbs ? <div className="font-normal text-[0.86em]">PBS / schedule: {x.pbs}</div> : null}</td><td><GreenDrugs text={x.indication} /></td><td><div className="step13-dose">{p.number === 26 ? <Points text={x.dose} /> : x.dose}</div><Safety contra={x.contraindications} se={x.sideEffects} interactions={x.interactions} monitoring={x.monitoring} /></td></tr>
+            <tr key={i}><td className="lbl"><span className="text-sec-green">{x.drug}</span><DeviceBrand drug={x.drug} cls={x.class} dose={x.dose} /><div className="font-normal text-sec-blue">{x.class}</div>{x.pbs ? <div className="font-normal text-[0.86em]">PBS / schedule: {x.pbs}</div> : null}</td><td><GreenDrugs text={x.indication} /></td><td><div className="step13-dose">{p.number === 26 ? <Points text={x.dose} /> : x.dose}</div><Safety doseNote={x.doseNote} contra={x.contraindications} se={x.sideEffects} interactions={x.interactions} monitoring={x.monitoring} /></td></tr>
           ))}</tbody>
         </table>
       </Sec>

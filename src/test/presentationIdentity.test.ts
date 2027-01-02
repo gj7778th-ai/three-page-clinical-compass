@@ -19,7 +19,10 @@ describe("canonical presentation identity", () => {
   it("loads the motor vehicle, workplace and aged care reports into their mixed groups", async () => {
     for (const n of [1412, 1420, 1424]) {
       const p = JSON.parse(readFileSync(`src/data/pres/${n}.json`, "utf8")) as Presentation;
-      vi.mocked(fetchSheetAsset).mockResolvedValueOnce(p);
+      vi.mocked(fetchSheetAsset).mockImplementation(async (path) => {
+        if (path.includes("/data/pdf-articles/")) return JSON.parse(readFileSync(`public/data/pdf-articles/${n}.json`,"utf8"));
+        return p;
+      });
       const loaded = await loadPresentation(n);
       expect(loaded?.number).toBe(n);
       expect(isMixedSheet(loaded!)).toBe(true);

@@ -40,6 +40,8 @@ export function deriveRedesign(p: MasterSource): Redesign {
   const structured = (p.history?.items ?? []).map((i) => ({ ...i, text: (i.question ?? i.detail ?? "").trim() })).filter((i) => (i.text || i.label?.trim()) && (!!i.label?.trim() || !asked.has(i.text.toLowerCase())))
     .map((i) => ({ q: [i.letter, i.label].filter((x) => x?.trim()).join(" · ") ? `${[i.letter, i.label].filter((x) => x?.trim()).join(" · ")}${i.text ? ` — ${i.text}` : ""}` : i.text }));
   // Owner (2 Jan 2027): mnemonic questions first, then only the questions the mnemonic did not already ask; a repeated question's reason moves under the mnemonic question.
+  const painMnemonic = /SOCRATES|PQRST|OPQRST/i.test(p.history?.mnemonic ?? "");
+  const mnemonicName = painMnemonic && !/pain|ache|sore|hurt/i.test(title) ? "" : p.history?.mnemonic;
   const history: Redesign["history"] = [];
   const mnemonic = (structured as HistoryAsk[]).map((x) => ({ ...x }));
   const other: HistoryAsk[] = [];
@@ -49,14 +51,14 @@ export function deriveRedesign(p: MasterSource): Redesign {
     if (twin) { if (why) twin.yes = [...(twin.yes ?? []), why]; twin.same = [...(twin.same ?? []), [h.area, h.q].filter((x) => x?.trim()).join(" — ")]; }
     else other.push({ idx });
   });
-  if (mnemonic.length) history.push({ group: p.history?.mnemonic ? `${p.history.mnemonic} questions` : hq.length ? "Structured questions" : "Focused questions", items: mnemonic });
+  if (mnemonic.length) history.push({ group: mnemonicName ? `${mnemonicName} questions` : hq.length ? "Structured questions" : "Focused questions", items: mnemonic });
   if (other.length) history.push({ group: mnemonic.length ? "Other questions" : "Focused questions", items: other });
   const sn = p.template?.safetyNet as RAG | undefined;
   const card = sn && [sn.red, sn.amber, sn.green].every((x) => Array.isArray(x)) && (sn.red!.length || sn.amber!.length || sn.green!.length) ? { red: sn.red!, amber: sn.amber!, green: sn.green! } : undefined;
   return {
     version: "derived-v1", derived: true,
     patientReply: patientWords(title) || title, secondQuestion: adaptiveQuestion(title),
-    framework: p.history?.mnemonic || "focused questions",
+    framework: mnemonicName || "focused questions",
     history,
     ...(card ? { actionCard: card } : {}),
     treatment: (p.conditionMgmt ?? []).map((c, source) => ({ c, source })).filter(({ c }) => c.condition?.trim()).map(({ c, source }) => ({ condition: c.condition, source, ...(c.rowKey ? { rowKey: c.rowKey } : {}), ...(c.initialManagement ? { note: c.initialManagement } : {}), ...(c.monitoring ? { monitoring: c.monitoring } : {}), rows: [{ line: "", drug: c.medication ?? "", dose: c.medicines, se: c.sideEffects, caution: c.contraindications }] })),

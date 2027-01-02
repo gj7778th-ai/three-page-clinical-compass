@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 const state=vi.hoisted(()=>({base:{} as Record<string,unknown>,override:null as null|{body:string|null;deleted:boolean},owner:false}));
 vi.mock("@tanstack/react-router",()=>({createFileRoute:()=> (options:Record<string,unknown>)=>({options,useLoaderData:()=>state.base}),Link:({children}: {children:ReactNode})=><span>{children}</span>,notFound:()=>new Error("not found")}));
 vi.mock("@tanstack/react-query",()=>({useQuery:()=>({data:[]})}));
-vi.mock("@/lib/owner",async original=>({...await original<typeof import("@/lib/owner")>(),useOverride:()=>({data:state.override}),useIsOwner:()=>state.owner}));
+vi.mock("@/lib/owner",async original=>({...await original<typeof import("@/lib/owner")>(),useAllOverrides:()=>({data:[]}),useOverride:()=>({data:state.override}),useIsOwner:()=>state.owner}));
 vi.mock("@/components/OwnerToolbar",()=>({OwnerToolbar:()=>null,Withdrawn:()=> <p>Withdrawn for readers</p>}));
 vi.mock("@/components/BackToChapter",()=>({BackToChapter:()=>null}));
 vi.mock("@/components/Ecg",()=>({EcgStrip:()=>null}));

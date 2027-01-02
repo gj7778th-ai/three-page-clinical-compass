@@ -23,3 +23,14 @@ export function RevisedTelehealth({ p }: { p: Presentation }) {
     </div>
   </section>;
 }
+
+/** Topic-specific action and follow-up additions from the owner Part 1 PDFs, shown without replacing any existing sheet sections. */
+export function PdfArticleAdditions({ p }: { p: Presentation }) {
+  const a = p.pdfArticle;
+  if (!a?.sections.length) return null;
+  return <section className="mx-auto mb-5 w-full max-w-5xl px-3" data-testid="pdf-article-additions" aria-label="Additional topic-specific article material">
+    <h2 className="mb-1 text-lg font-bold text-primary">Additional topic-specific action and follow-up</h2>
+    <p className="mb-2 text-[0.9em] text-muted-foreground">{a.source}</p>
+    <div className="space-y-3">{a.sections.map((s) => <Sec key={s.title} title={s.title} color={/Safety|escalation/.test(s.title) ? "red" : "blue"}><Ticks items={s.items} /></Sec>)}</div>
+  </section>;
+}

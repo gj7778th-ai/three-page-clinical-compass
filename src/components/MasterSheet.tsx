@@ -116,6 +116,7 @@ function History({ p, r }: { p: Sheet; r: Redesign }) {
   };
   return <>
     <Sec n="2A" title={`Adaptive and focused history – ${r.framework}`} color="green">
+      {r.derived && p.history?.mnemonic && p.history.mnemonic !== r.framework ? <details className="cp-prompt"><summary>Earlier source mnemonic (not applied to this topic)</summary><p>{p.history.mnemonic}</p></details> : null}
       <ol className="cp-opening">
         <li><p className="cp-question"><span className="cp-num">1</span>What brings you in today?</p><p className="cp-reply"><b>Patient:</b> “{r.patientReply}”</p></li>
         <li><p className="cp-question"><span className="cp-num">2</span>{TELL_ME_MORE}</p></li>
@@ -264,7 +265,7 @@ function Management({ p, r }: { p: Sheet; r: Redesign }) {
     {p.drugs?.length || r.drugRef?.length || named.length || p.interactionAlerts?.length || p.specialPopulations?.length ? <Sec n="13" pictureStep="14" title="Drug reference – indication, dose and safety (contraindications, side effects, interactions, monitoring)" color="purple">
       <table className="grid-t cp-table cp-striped cp-drugref" data-v2=""><thead><tr><th>Drug and class</th><th>Indication</th><th>Dose and safety</th></tr></thead>
         <tbody>{p.drugs?.map((x, i) => <tr key={`${x.drug}-${i}`}><td className="lbl" data-label="Drug"><span className="hl-drug" data-nohl="">{r.derived || isDeviceProduct(`${x.class} ${x.drug}`) ? x.drug : genericName(x.drug)}</span><DeviceBrand drug={x.drug} cls={x.class} dose={x.dose} />{x.brand && isDeviceProduct(`${x.class} ${x.drug}`) ? <span className="cp-prompt">Device names in supplied sheet: {x.brand}</span> : null}<span className="cp-prompt">{x.class}</span>{x.pbs ? <span className="cp-prompt">{asthma ? "Original PBS label (not reverified)" : "PBS (as recorded – check the current listing)"}: {x.pbs}</span> : null}</td><td data-label="Indication">{x.indication}</td>
-            <td data-label="Dose and safety"><div className="step13-dose">{x.dose || "—"}</div><Safety contra={x.contraindications} se={x.sideEffects} interactions={x.interactions} monitoring={x.monitoring} /></td></tr>)}
+            <td data-label="Dose and safety"><div className="step13-dose">{x.dose || "—"}</div><Safety doseNote={x.doseNote} contra={x.contraindications} se={x.sideEffects} interactions={x.interactions} monitoring={x.monitoring} /></td></tr>)}
           {r.drugRef?.map((x) => <tr key={x.drug}><td className="lbl" data-label="Drug"><span className="hl-drug" data-nohl="">{x.drug}</span><span className="cp-prompt">{x.cls}</span></td><td data-label="Indication">{x.indication}</td>
             <td data-label="Dose and safety"><div className="step13-dose">See Step 11 for the regimen</div><Safety se={x.se} serious={x.serious} interactions={x.interactions} monitoring={x.monitoring} /></td></tr>)}
           {named.map((drug) => <tr key={`named-${drug}`} data-step11-named=""><td className="lbl" data-label="Drug"><span className="hl-drug" data-nohl="">{drug}</span></td><td data-label="Details" colSpan={2}>Named in the Step 11 treatment column of this sheet. Regimen: see Step 11. Full details: consult current Australian or authoritative UK prescribing guidance and the exact product information. UK-specific regimens must be labelled; Australian PBS eligibility requires separate verification.</td></tr>)}</tbody></table>
