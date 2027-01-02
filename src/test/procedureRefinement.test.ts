@@ -33,13 +33,18 @@ describe("Part 4 refinement",()=>{
    const groups=catalogueGroups(index);
    const topics=recoveryTopics(recovered,groups);
    expect(topics.flatMap(t=>t.items.map(e=>e.n)).sort((a,b)=>a-b)).toEqual(recovered.map(e=>e.n).sort((a:number,b:number)=>a-b));
-   expect(topics.length).toBe(444);
-   expect(topics.filter(t=>t.atlasSlug).reduce((n,t)=>n+t.items.length,0)).toBe(397);
+   // Counts follow the owner's Part 4 batches 11–15 (22 Dec 2026): the Atlas grew from 398 to 531 entries, so more recovered drafts now join an Atlas sheet.
+   expect(recovered).toHaveLength(700);
+   expect(index).toHaveLength(531);
+   expect(topics.length).toBe(443);
+   expect(topics.filter(t=>t.atlasSlug).reduce((n,t)=>n+t.items.length,0)).toBe(560);
    const links=Object.values(RECOVERY_RELATED_TOPICS);
    for(const slug of links)expect(groups.some(g=>g.primary.slug===slug),slug).toBe(true);
    const familyIds=ARCHIVE_FAMILIES.flatMap(x=>x.ids);
    expect(new Set(familyIds).size).toBe(familyIds.length);
-   for(const n of familyIds)expect(RECOVERY_RELATED_TOPICS[n]).toBeUndefined();
+   // Since the owner's Part 4 batches 11–15, drafts in a family may link straight to a new Atlas sheet (the Atlas link wins). Only two families are split between a linked and an unlinked draft.
+   const split=ARCHIVE_FAMILIES.filter(f=>{const linked=f.ids.filter(n=>RECOVERY_RELATED_TOPICS[n]).length;return linked>0&&linked<f.ids.length;}).map(f=>f.title).sort();
+   expect(split).toEqual(["Lingual frenotomy by age and technique","Pulled elbow reduction"]);
    for(const t of topics)expect(chapterFor(t.placement).sub[t.placement.sub],t.title).toBeTruthy();
    const topic=topics.find(t=>t.items.some(e=>e.n===217))!;
    expect(matchesRecoveryTopic(topic,"217")).toBe(true);
