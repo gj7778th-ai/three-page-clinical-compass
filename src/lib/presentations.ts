@@ -19,6 +19,12 @@ export interface Presentation {
   ddxAdded?: import("./mergedManagement").AddedDifferential[];
   template?: { ddxRows?: { tier: string; condition: string; aliasOf?: string; features?: string; discriminator?: string; tests?: string; expected?: string; management?: string; disposition?: string }[]; [key: string]: unknown };
   professionalSections?: { title: string; items: string[] }[];
+  /** Revised tele-consultation overlay (owner, 2 Jan 2027): label shown in place of the type line, revised points for clinical and mixed topics, related pages and sources. */
+  layoutLabel?: string;
+  revisedSections?: { title: string; items: string[] }[];
+  revisedLinks?: { to: string; label: string }[];
+  revisedNote?: string;
+  revisedSources?: { title: string; url?: string }[];
   /** Structured mental health opening; the previous consultation remains a reading addition. */
   mentalHealthAssessment?: {
     category: "A" | "B";
@@ -99,11 +105,23 @@ export const sortedBuilt = [...builtNumbers].sort((a, b) => a - b);
 export function withPresentationNumber(p: Presentation, n: number): Presentation {
   return { ...p, number: n, ...(!p.objectives && p.subtitle ? { objectives: [p.subtitle] } : {}) };
 }
+/** The 26 tele-consultation topics (catalogue 2613–2637 and 3121) carry the owner's revised edition as an overlay built by scripts/build-telehealth-revised.py; sheet files stay unchanged. */
+export const isRevisedTelehealth = (n: number) => (n >= 2613 && n <= 2637) || n === 3121;
+export type TelehealthOverlay = { number: number; kind: string; presentationCategory: PresentationCategory; activatedModules?: PresentationModule[]; layoutLabel?: string; professionalSections?: { title: string; items: string[] }[]; revisedSections?: { title: string; items: string[] }[]; links?: { to: string; label: string }[]; revised?: string; sources?: { title: string; url?: string }[]; superseded?: string[] };
+export function applyTelehealthOverlay(p: Presentation, o: TelehealthOverlay): Presentation {
+  const blank = Object.fromEntries((o.superseded ?? []).map((k) => [k, []]));
+  return { ...p, ...blank, presentationCategory: o.presentationCategory,
+    ...(o.activatedModules ? { activatedModules: o.activatedModules } : {}), ...(o.layoutLabel ? { layoutLabel: o.layoutLabel } : {}),
+    ...(o.professionalSections ? { professionalSections: o.professionalSections } : {}), ...(o.revisedSections ? { revisedSections: o.revisedSections } : {}),
+    ...(o.links ? { revisedLinks: o.links } : {}), ...(o.revised ? { revisedNote: o.revised } : {}), ...(o.sources ? { revisedSources: o.sources } : {}) } as Presentation;
+}
 export async function loadPresentation(n: number): Promise<Presentation | undefined> {
   if (!Number.isSafeInteger(n) || n < 1) return undefined;
   const path = paths[String(n)];
   if (!path) return undefined;
   const p = await fetchSheetAsset<Presentation>(path);
   const numbered = withPresentationNumber(p, n);
-  return { ...numbered, presentationCategory: classifyPresentation(numbered) };
+  const revised = isRevisedTelehealth(n) ? await fetchSheetAsset<TelehealthOverlay>(`/data/telehealth-revised/${n}.json`).catch(() => undefined) : undefined;
+  const merged = revised ? applyTelehealthOverlay(numbered, revised) : numbered;
+  return { ...merged, presentationCategory: classifyPresentation(merged) };
 }

@@ -33,7 +33,7 @@ import { splitInvestigations, ecgIndicated, STEP5_TITLE, STEP6_TITLE, STEP7_TITL
 import { InvestigationRows, RiskAssessment } from "./Sheets";
 import { ActionDisclosure } from "./ActionDisclosure";
 import { Safety } from "./SafetyLines";
-import { sameQuestion } from "@/lib/questionOverlap";
+import { sameQuestion, isPurpose } from "@/lib/questionOverlap";
 import { assessmentPathway } from "@/lib/assessmentPathway";
 
 /**
@@ -89,11 +89,13 @@ function History({ p, r }: { p: Sheet; r: Redesign }) {
     const question = item.q ?? h?.question ?? "";
     const cues = h ? [...h.original.map((i) => p.history?.items[i]?.question), ...h.discriminators.map((i) => { const d = p.discriminators?.[i]; return d ? `${d.cause}: ${clinicalMeaning(d.positive)} → ${d.followUp}` : undefined; }), ...h.links.flatMap((i) => links?.[i]?.answers.map((a) => `${clinicalMeaning(a.answer)} → ${a.pointsTo}. ${a.why}`) ?? [])].filter((x): x is string => !!x) : [];
     const more = attached.get(question) ?? [];
-    const yes = [...(r.derived && h?.meaning ? [h.meaning] : []), ...(item.yes ?? []), ...more.flatMap((m) => m.yes)].filter((x, i, all) => x.trim() && all.indexOf(x) === i);
+    const reasons = [...(r.derived && h?.meaning ? [h.meaning] : []), ...(item.yes ?? [])];
+    const why = reasons.filter((x) => isPurpose(x));
+    const yes = [...reasons.filter((x) => !isPurpose(x)), ...more.flatMap((m) => m.yes)].filter((x, i, all) => x.trim() && all.indexOf(x) === i);
     const no = [...(item.no ?? []), ...more.flatMap((m) => m.no)].filter((x, i, all) => x.trim() && all.indexOf(x) === i);
     const same = [...(item.same ?? []), ...more.map((m) => m.q), ...more.flatMap((m) => m.same ?? [])].filter((x, i, all) => x.trim() && x !== question && all.indexOf(x) === i);
     const area = r.derived && h?.area && h.area !== "Focused history" ? h.area : "";
-    const hasClarification = !!(item.clarify?.length || h || yes.length || no.length || same.length || area);
+    const hasClarification = !!(item.clarify?.length || h || yes.length || no.length || same.length || area || why.length);
     n += 1;
     return <li className="cp-ask" key={`${n}-${question}`} data-has-clarification={hasClarification ? "" : undefined}>
       <p className="cp-question"><span className="cp-num">{n}</span>{question}</p>
@@ -105,6 +107,7 @@ function History({ p, r }: { p: Sheet; r: Redesign }) {
           <p className="cp-also"><b>Also ask:</b> {h.alternatives}</p>
         </> : null}
         {area ? <p className="cp-prompt" data-nohl=""><b>{area}</b></p> : null}
+        {why.length ? <p className="cp-why"><b>Why ask:</b> {why.join(" ")}</p> : null}
         <YesNo yes={yes} no={no} />
         {same.length ? <details className="cp-source-detail"><summary>Same question, other wording ({same.length})</summary><ul className="cp-list">{same.map((c) => <li key={c}>{c}</li>)}</ul></details> : null}
         {cues.length ? <details className="cp-source-detail"><summary>More diagnostic cues ({cues.length})</summary><ul className="cp-list">{cues.map((c) => <li key={c}>{c}</li>)}</ul></details> : null}

@@ -1,0 +1,6 @@
+GP ATLAS — TELEHEALTH AND TELECONSULTATION CHAPTER — REVISED EDITION
+30 December 2026
+26 catalogue presentations: P1635–P1659 and P2372. Two editions, same numbering.
+All 26 source JSON blobs were matched to the current GitHub source hash. The full and concise editions were rebuilt as separate PDF documents from the original structured history, test/record and differential or scenario data, and newly authored topic-specific safety, decision and management amendments. Core amendments supersede conflicting earlier draft material. The concise edition is exactly three A4 pages per topic, with abbreviated reference names; linked URLs are included in the full edition. The full ZIP contains the exact original JSON for provenance in a separate archival folder; those files are NOT updated clinical guidance. Old dose tables and potentially stale regulatory claims are not imported into revised content. The original PDFs, live repository and app were not altered.
+This is an educational editorial revision, with targeted reference checks, not an independent comprehensive clinical, legal, billing or prescribing review. Verify current applicability and local protocols before clinical use or publication; in particular MBS and compensation/insurance requirements can change.
+See index and Audit_Amendments.txt for specific topic-level changes and source links.

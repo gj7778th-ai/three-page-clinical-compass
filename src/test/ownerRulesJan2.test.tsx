@@ -3,6 +3,10 @@ import { readFileSync } from "node:fs";
 import { isPatientVoice, patientWords, otherWordings } from "@/lib/sheetHeader";
 import { sameQuestion, dropRepeats } from "@/lib/questionOverlap";
 import { deriveRedesign } from "@/lib/masterTemplate";
+import { applyTelehealthOverlay, isRevisedTelehealth, type Presentation, type TelehealthOverlay } from "@/lib/presentations";
+import { classifyPresentation, presentationModules } from "@/lib/presentationClassification";
+import { isMixedSheet } from "@/lib/mixedSheets";
+import { usesMasterTemplate } from "@/lib/masterTemplate";
 
 /** Owner rules of 2 Jan 2027: "Doctor," only on patient-worded titles; mnemonic first and no repeated history questions; false picture links removed. */
 describe("owner rules, 2 Jan 2027", () => {
@@ -40,5 +44,33 @@ describe("owner rules, 2 Jan 2027", () => {
     expect(Object.values(links).flat().filter((x) => /^(fluid|balance|laboratory|black|double|tissue|consultation)$/.test(x.word))).toEqual([]);
     const plates = JSON.parse(readFileSync("public/data/uploaded-clinical-plates.json", "utf8")) as { title: string; group: string }[];
     for (const t of ["Illustrated Signs Poster 9 ", "Illustrated Signs Poster 11 "]) expect(plates.find((p) => p.title.startsWith(t))?.group, t).toBe("07_Pathology_and_Laboratory_Medicine");
+  });
+  it("classifies the 26 tele-consultation topics as the owner listed them and applies all 190 amendment lines", () => {
+    const numbers = JSON.parse(readFileSync("src/data/presentation-numbers.json", "utf8")) as Record<string, number>;
+    const index = JSON.parse(readFileSync("public/data/telehealth-revised/index.json", "utf8")) as number[];
+    expect(index).toHaveLength(26);
+    const want: Record<number, string> = { 1635: "clinical", 1642: "clinical", 1648: "clinical", 1658: "clinical", 1641: "exam", 1643: "mhtp", 1654: "mixed" };
+    const amendments = readFileSync("drafts/telehealth-revised/Audit_Amendments.txt", "utf8").split("\n").filter((l) => /^[ADM]\|/.test(l)).map((l) => l.slice(2).trim());
+    expect(amendments).toHaveLength(156);
+    let shown = "";
+    for (const n of index) {
+      expect(isRevisedTelehealth(n)).toBe(true);
+      const o = JSON.parse(readFileSync(`public/data/telehealth-revised/${n}.json`, "utf8")) as TelehealthOverlay;
+      const display = numbers[String(n)]!;
+      expect(o.kind, `P${display}`).toBe(want[display] ?? "article");
+      const sheet = JSON.parse(readFileSync(`src/data/pres/${n}.json`, "utf8")) as Presentation;
+      const p = applyTelehealthOverlay({ ...sheet, number: n }, o);
+      shown += JSON.stringify([p.professionalSections, p.revisedSections]);
+      if (o.kind === "article" || o.kind === "mhtp" || o.kind === "exam") {
+        expect(classifyPresentation(p), `P${display}`).toBe("C");
+        expect(usesMasterTemplate(p) || isMixedSheet(p), `P${display} keeps the article layout`).toBe(false);
+        expect(presentationModules(p).filter((m) => ["triage", "history", "differentials", "medicines"].includes(m)), `P${display}`).toEqual([]);
+        expect(p.professionalSections?.length ?? 0, `P${display}`).toBeGreaterThanOrEqual(5);
+      }
+      if (o.kind === "exam") expect(presentationModules(p)).toEqual(["examination"]);
+      if (o.kind === "mixed") expect(isMixedSheet(p)).toBe(true);
+      if (display === 1658) expect(p.revisedSections?.map((x) => x.title)).toContain("Wound examination by video – inspection (look)");
+    }
+    for (const line of amendments) expect(shown.includes(JSON.stringify(line).slice(1, -1)), line.slice(0, 60)).toBe(true);
   });
 });

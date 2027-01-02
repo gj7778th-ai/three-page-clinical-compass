@@ -29,6 +29,7 @@ import { ReviewBox, CitationList } from "@/components/SheetReview";
 import { SheetOne, SheetExam, SheetTwo, SheetThree, SheetFour } from "@/components/Sheets";
 import { ModifiedPresentation, ClinicalModules } from "@/components/ModifiedPresentation";
 import { classifyPresentation, CATEGORY_LABELS, substantive } from "@/lib/presentationClassification";
+import { RevisedTelehealth } from "@/components/RevisedTelehealth";
 import { MentalHealthPresentation } from "@/components/MentalHealthPresentation";
 import type { Presentation } from "@/lib/presentations";
 
@@ -106,6 +107,7 @@ function Page() {
       )}
       <OwnerToolbar kind="presentation" id={String(base.number)} source={base} />
       {!ov?.body && <div className="mx-auto w-full max-w-5xl px-3 pt-3"><SheetSummary kind="pres" id={String(base.number)} /></div>}
+      {!ov?.body && teleconsultation && <RevisedTelehealth p={p} />}
       {!ov?.body && teleconsultation && <div className="mx-auto w-full max-w-5xl px-3"><SheetSummary kind="teleconsult" id={String(base.number)} /></div>}
       {!master && !isReferenceChapter(p.number) && <PresentationNavigator scope={sheetScope} sheetKey={base.number} />}
       {!master && !isReferenceChapter(p.number) && <StepControls />}

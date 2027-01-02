@@ -10,6 +10,7 @@ import { splitInvestigations, STEP5_TITLE, STEP6_TITLE, STEP7_TITLE, STEP8_TITLE
 import { DiagnosticAccuracy } from "./DiagnosticAccuracy";
 import { Step11Matrix, VariantPatterns } from "./Step11Matrix";
 import { assessmentPathway } from "@/lib/assessmentPathway";
+import { RevisedLinks, SourceList } from "./RevisedTelehealth";
 
 /** Only explicitly activated clinical modules appear on semi/non-clinical consultations. */
 export function ClinicalModules({ p }: { p: Presentation }) {
@@ -57,14 +58,14 @@ export function ModifiedPresentation({ p }: { p: Presentation }) {
   ] as const;
   return <article className="mx-auto w-full max-w-5xl px-4 text-base leading-relaxed">
     <SafeTop><AdminOpening p={p} /></SafeTop>
-    <header className="border-b pb-5"><p className="font-semibold text-primary">Type {category} — {CATEGORY_LABELS[category]}</p>{p.subtitle && <p className="mt-4">{p.subtitle}</p>}</header>
+    <header className="border-b pb-5"><p className="font-semibold text-primary" data-testid="layout-label">{p.layoutLabel ?? `Type ${category} — ${CATEGORY_LABELS[category]}`}</p>{p.subtitle && !p.layoutLabel && <p className="mt-4">{p.subtitle}</p>}<RevisedLinks p={p} /></header>
     <div className="mt-5 space-y-5">
       <ClinicalModules p={p} />
       {purpose.length > 0 && <Sec title="Purpose and consultation goals" color="blue"><Ticks items={purpose} /></Sec>}
       {questions.length > 0 && <Sec title="Clarification questions" color="teal"><Ticks items={questions.map(r => `${r.ask}${r.pointsTo ? ` — ${r.pointsTo}` : ""}`)} /></Sec>}
       {background.length > 0 && <Sec title="Relevant background and risk assessment" color="purple"><Ticks items={background.map(r => `${r.group}: ${r.detail}`)} /></Sec>}
       {(category === "C" || p.activatedModules?.includes("differentials")) && !!p.template?.ddxRows?.length && <Sec n="11" title={category === "C" ? "Assessment, decision and action matrix" : "Clinical and safeguarding decision matrix"} color="blue"><Step11Matrix rows={p.template.ddxRows} professional={category === "C"} variants={category === "C" ? undefined : p.variantDdx} /></Sec>}
-      {sections.map(([title, rows], i) => { const items = substantive(rows); return items.length > 0 ? <Sec key={`${title}-${i}`} title={title} color={title === "Safety-netting" ? "red" : "blue"}><Ticks items={items} /></Sec> : null; })}
+      {sections.map(([title, rows], i) => { const items = substantive(rows); return items.length > 0 ? <Sec key={`${title}-${i}`} title={title} color={title === "Safety-netting" || /escalate/i.test(title) ? "red" : "blue"}>{title === "Sources" && p.revisedSources?.length ? <SourceList sources={p.revisedSources} /> : <Ticks items={items} />}</Sec> : null; })}
       <ConsultDomains p={p} />
     </div>
   </article>;
