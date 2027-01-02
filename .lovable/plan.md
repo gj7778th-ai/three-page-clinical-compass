@@ -28,15 +28,15 @@ Your classification, as last stated:
 
 Content comes from your uploaded Telehealth 26 revised source and full Telehealth edition, with the 190 amendment lines applied. Billing thresholds, dates and controlled-medicine rules are only stated where a current official source can be cited; anything not confirmed is marked for your review rather than presented as settled.
 
-## Stage 3 — Material from the PDFs uploaded on 1–2 January
+## Stage 3 — Fill Steps 11 and 13 from your full Part 1 PDFs
 
-Sources: Part 1 Q0–Q6 volumes, Part 2 full and short PDFs, E1 Emergency Vol 01, Telehealth, ABG, AMC cards.
+Sources: the full Part 1 volumes Q0–Q6 (owner, 2 Jan: these hold everything needed for Step 11 and Step 13 rows and columns), plus Part 2 full and short PDFs, E1 Emergency Vol 01, Telehealth, ABG and AMC cards for Type B/C articles.
 
-1. Extract each topic's Step 11 rows, Step 13 medicines and Type B/C article text, matched by P number.
-2. Fill only empty cells and missing rows on the matching sheet; an existing cell is never overwritten. Mismatched or doubtful matches are held and listed.
+1. Read every Part 1 volume and extract each topic's Step 11 rows (condition, mechanism, cardinal features, investigations, initial management with medicines and doses, disposition) and Step 13 medicines (indication, dose, contraindications, side effects, interactions, monitoring), matched by P number.
+2. Fill every empty cell and add every missing row on the matching sheet from that text. An existing cell is not overwritten; where the PDF differs from what the sheet already says, the difference is listed for you rather than changed silently.
 3. Type B and C topics receive their article text the same way.
-4. A dated audit file records every cell added, every item held and why.
-5. Rows still empty afterwards need AI writing, which stopped on 1 Jan when credits ran out. That run restarts only if credits are available, and its text stays recorded as unreviewed in the audit.
+4. Doubtful matches (wrong topic, row belonging to another condition) are held and listed, never loaded.
+5. A dated audit file records every cell added, every item held and why, and the count of rows still empty per sheet. No AI writing is used for this stage, so it does not depend on credits for writing; only rows the PDFs truly do not cover remain open, and they are reported.
 
 ## Stage 4 — Picture captions and labels
 
