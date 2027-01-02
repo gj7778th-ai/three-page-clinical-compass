@@ -2,7 +2,7 @@
 
 Owner 31 Dec 2026: pictures from GP_Atlas_1000_Images_Part_03_Radiology.zip and the radiology sign-named pictures of
 GP_Atlas_Additional_Images_Part_01 are listed after the existing plates. The reviewed list (title, provenance note,
-held items with reasons) is scripts/radiology-sign-pictures.json. Idempotent: appends an entry only when its SHA is
+previously held items with reasons) is scripts/radiology-sign-pictures.json. Idempotent: appends an entry only when its SHA is
 absent, reading the URL from the stored pointer; never edits, moves or removes another entry.
 Called by restore-radiology-originals.py; run alone after any manifest rebuild."""
 import json, pathlib

@@ -73,21 +73,22 @@ describe("radiology and ultrasound plates keep the owner's originals", () => {
   });
   it("retains every radiology plate present before the restoration, including the six replacement posters", async () => {
     const all = await load(), shown = platesForGroups(all, [RAD]);
-    expect(shown.length).toBe(302);
-    expect(all.filter((p) => p.group === RAD).length).toBe(296);
+    expect(shown.length).toBe(308);
+    expect(all.filter((p) => p.group === RAD).length).toBe(302);
     expect(shown.filter((p) => /^Radiology Signs – Poster [1-6]:/.test(p.title)).length).toBe(6);
     for (const id of ["0ad15a52", "53b076ad", "0c1a918c", "ebc40d47", "95bf83e0", "f44c1fff", "048baa8e", "73ce8cfd", "8e621857", "3dd6f62c", "f900283a"]) expect(shown.some((p) => p.sha256.startsWith(id)), id).toBe(true);
     expect(new Set(all.map((p) => p.sha256)).size).toBe(all.length);
-    expect(platesForGroups(all, groupsForGuide("radiology-album")).length).toBe(302);
+    expect(platesForGroups(all, groupsForGuide("radiology-album")).length).toBe(308);
     expect(shown.filter((p) => p.title.startsWith("Adenoids and Epiglottitis X-ray Guide")).map((p) => p.sha256.slice(0, 8))).toEqual(["6aab3bab", "1a1a9f62"]);
-    expect(platesForGroups(all, groupsForGuide("diagnostic-imaging")).length).toBe(302);
+    expect(platesForGroups(all, groupsForGuide("diagnostic-imaging")).length).toBe(308);
   });
-  it("lists the owner's radiology sign pictures after the earlier plates, with provenance and no held or repeated picture", async () => {
+  it("lists the owner's radiology sign pictures after the earlier plates, including the six owner-approved previous holds with their review notes", async () => {
     const { readFile, access } = await import("node:fs/promises");
-    const reg = JSON.parse(await readFile("scripts/radiology-sign-pictures.json", "utf8")) as { pictures: { sha256: string; title: string; note: string; kind: string; assetId: string }[]; held: { assetId: string }[] };
+    const reg = JSON.parse(await readFile("scripts/radiology-sign-pictures.json", "utf8")) as { pictures: { sha256: string; title: string; note: string; kind: string; assetId: string }[]; held: { assetId: string }[]; previouslyHeld: { assetId: string; reason: string }[] };
     const all = await load(), rad = all.filter((p) => p.group === RAD);
-    expect(reg.pictures.length).toBe(221);
-    expect(reg.held.map((h) => h.assetId)).toEqual(["GPA-IMG-0609", "GPA-IMG-0610", "GPA-IMG-0712", "GPA-IMG-0714", "GPA-IMG-0715", "GPA-IMG-0724"]);
+    expect(reg.pictures.length).toBe(227);
+    expect(reg.held).toEqual([]);
+    expect(reg.previouslyHeld.map((h) => h.assetId)).toEqual(["GPA-IMG-0609", "GPA-IMG-0610", "GPA-IMG-0712", "GPA-IMG-0714", "GPA-IMG-0715", "GPA-IMG-0724"]);
     expect(rad.slice(75).map((p) => p.sha256)).toEqual(reg.pictures.map((p) => p.sha256));
     for (const r of reg.pictures) {
       const p = all.find((x) => x.sha256 === r.sha256);
@@ -96,9 +97,13 @@ describe("radiology and ultrasound plates keep the owner's originals", () => {
       expect(p?.url, r.assetId).toMatch(new RegExp(`^/__l5e/assets-v1/[0-9a-f-]{36}/${r.sha256.slice(0, 16)}\\.jpg$`));
       await access(`src/assets/clinical-plates/${RAD}/${r.sha256.slice(0, 16)}.jpg.asset.json`);
       // A drawing is never presented as a patient scan.
-      if (r.kind === "illustration") expect(r.note).toBe("Teaching illustration – not a patient scan"); else expect(r.note).toMatch(/^Source: owner-supplied /);
+      if (r.kind === "illustration") expect(r.note).toContain("Teaching illustration – not a patient scan"); else expect(r.note).toMatch(/^Source: owner-supplied /);
     }
-    expect(reg.pictures.filter((r) => r.kind === "illustration").length).toBe(29);
-    expect(reg.held.some((h) => reg.pictures.some((r) => r.assetId === h.assetId))).toBe(false);
+    expect(reg.pictures.filter((r) => r.kind === "illustration").length).toBe(30);
+    for (const h of reg.previouslyHeld) {
+      const r = reg.pictures.find((x) => x.assetId === h.assetId);
+      expect(r, h.assetId).toBeTruthy();
+      expect(r?.note, h.assetId).toContain(h.reason);
+    }
   });
 });

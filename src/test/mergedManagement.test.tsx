@@ -212,7 +212,7 @@ describe("merged Part 1 management", () => {
     expect(copies).toBe(415);
     expect(copies + drafts).toBe(stage.appends.reduce((n, a) => n + a.added, 0));
   });
-  it("adds a Pathophysiology column only when a row has a mechanism line and never shares it between rows", async () => {
+  it("places pathophysiology under the condition without a separate column and never shares it between rows", async () => {
     const { withPathophysiology } = await import("@/lib/step11Pathophysiology");
     const index = { names: { asthma: "General asthma line.", "pulmonary embolism": "Clot line." }, sheets: { "26": { asthma: "Sheet's own asthma line." } } };
     const rows: Parameters<typeof Step11Matrix>[0]["rows"] = [{ tier: "common", condition: "Asthma" }, { tier: "mustNotMiss", condition: "Asthma" }, { tier: "uncommon", condition: "Pulmonary embolism (PE)" }, { tier: "rare", condition: "Severe asthma" }, { tier: "scenario", condition: "Pulmonary embolism" }];
@@ -221,9 +221,17 @@ describe("merged Part 1 management", () => {
     expect(withPathophysiology(rows, undefined, 26).every(r => r.pathophysiology === undefined)).toBe(true);
     const html = (r: Parameters<typeof Step11Matrix>[0]["rows"]) => renderToStaticMarkup(<Step11Matrix merged emphasis rows={r} />);
     expect(html(rows)).not.toContain("<th>Pathophysiology</th>");
+    expect(html(rows)).not.toContain('class="cp-patho"');
     const filled = html(withPathophysiology(rows, index, 26));
-    expect(filled).toContain("<th>Pathophysiology</th>");
-    expect(filled).toContain("Clot line.");
+    expect(filled).not.toContain("<th>Pathophysiology</th>");
+    expect(filled).not.toContain('data-label="Pathophysiology"');
+    const filledDom = new DOMParser().parseFromString(filled, "text/html");
+    expect(filledDom.querySelector("table thead")?.querySelectorAll("th").length).toBe(5);
+    expect(filledDom.querySelectorAll(".cp-patho")).toHaveLength(2);
+    expect(filledDom.querySelector('td[data-label="Condition"] .cp-patho')?.textContent).toBe("Sheet's own asthma line.");
+    const peRow = [...filledDom.querySelectorAll("tbody tr")].find(row => row.textContent?.includes("Pulmonary embolism (PE)"));
+    expect(peRow?.querySelector('td[data-label="Condition"] .cp-patho')?.textContent).toBe("Clot line.");
+    expect(filled).not.toContain("Pathophysiology:");
   });
   it("packages a hand-written mechanism line for every chest pain Step 11 row and only whole-name matches elsewhere", () => {
     const index = JSON.parse(readFileSync("public/data/step11-pathophysiology.json", "utf8"));

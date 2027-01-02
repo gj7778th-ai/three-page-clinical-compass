@@ -8,8 +8,8 @@ Owner instruction: "Ok go restore all and zip." Continues `radiology-originals-r
 - Six cross-listed imaging posters (e83b8b22, 7691f6d6, 671b5a79, 6abbc207, 82c39048, 15f35b6c): saved Hide flag cleared on owner approval; no caption or replacement existed on them, none changed. They also show again in Clinical examination and signs, their home group.
 - "Adenoids and Epiglottitis X-ray Guide(1)" (1a1a9f62): compared with the first copy – a different poster (different layout and labels), kept.
 
-## Not imported, with reason
-- Held from Part 03 (6): GPA-IMG-0712/0714/0715 repeat the pictures of 0532/0537/0533 under a second title; 0609 and 0610 are screenshots of text, not images of the sign; 0724 ("rings-and-arcs calcification") shows microscopy, not the radiology sign.
+## Not imported in the 31 Dec restoration, with reason
+- Held from Part 03 in that restoration (6): GPA-IMG-0712/0714/0715 repeat the pictures of 0532/0537/0533 under a second title; 0609 and 0610 are screenshots of text, not images of the sign; 0724 ("rings-and-arcs calcification") shows microscopy, not the radiology sign. All six were later included on the owner's 2 Jan 2027 instruction, with these reasons kept visible.
 - `Radiology_Signs_Images.zip` (6): byte-identical to the six "Radiology Signs – Poster 1–6" already shown.
 - 100 and 50 Individual Sign Illustrations: their 30 radiology drawings are the same files as GPA-IMG-0721–0750 (source hash equal); the 11 identical archive copies of Part 03 add nothing.
 - Additional 500 register, radiology rows with no confirmed name: 99 text-recognition caption guesses and 203 topic-only pictures – held so that nothing is mislabelled.
@@ -26,3 +26,9 @@ Owner instruction: "Ok go restore all and zip." Continues `radiology-originals-r
 - Inaccessible originals: none; all 302 addresses return an image.
 - Backup: 6 ZIP parts (each under 20 MB) with manifest, in the owner's Files, not in the app.
 - Checks: `src/test/clinicalPlates.test.ts` (11 cases); reader check at 1280 and 390 px.
+
+## Owner-approved inclusion of the six previous holds (2 Jan 2027)
+- Owner instruction: include the six held-back images in the app. GPA-IMG-0609, 0610, 0712, 0714, 0715 and 0724 were uploaded as unchanged original bytes and appended once each to the Radiology and ultrasound gallery.
+- Radiology view: **302 → 308 pictures**; the imported radiology-sign list is **221 → 227**. All earlier entries, including the six cross-listed posters, remain.
+- Each added caption keeps its provenance and original review reason. The three repeated pictures are labelled as such; the two text screenshots are not presented as diagnostic images; 0724 remains labelled "Teaching illustration – not a patient scan" and its microscopy mismatch is stated.
+- `scripts/radiology-sign-pictures.json` keeps the six old reasons in `previouslyHeld`; the active `held` list is empty. No other picture or caption was changed.
