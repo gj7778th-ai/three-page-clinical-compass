@@ -14,6 +14,7 @@ export function MentalHealthPresentation({ p }: { p: Presentation }) {
       <a className="no-print mt-3 inline-block font-semibold text-primary underline" href="#additional-sheet">Go to additional sheet — previous consultation</a>
     </header>
     <div className="mt-5 space-y-5">
+      <div data-testid="mh-step-1a"><Sec n="Step 1A" title="Patient looks well — what brings you in?" color="blue"><p>Open with “What brings you in today?”, then follow the sections below in order. If any safety concern emerges, go straight to the risk assessment.</p></Sec></div>
       {assessment.sections.map((section, i) => <Sec key={section.title} n={String(i + 1)} title={section.title} color={i === 0 || /Risk assessment|Safety plan/.test(section.title) ? "red" : i % 2 ? "teal" : "blue"}>
         <Ticks items={section.items} />
         {section.title === "Mental state examination (MSE)" && <div className="mt-4 overflow-x-auto"><table className="grid-t">

@@ -42,8 +42,20 @@ export function complaintOf(title: string): string {
   return core.charAt(0).toUpperCase() + core.slice(1);
 }
 
-/** Patient's words, always starting "Doctor, …" with a proper capital I. */
+const FIRST_PERSON = /(?<![A-Za-z’'])(?:i|i['’]m|i['’]ve|i['’]d|i['’]ll|my|me|mine|myself|we|our|us)(?![A-Za-z])/i;
+const SPOKEN_START = /^(?:doctor\b|he\b|she\b|they\b|it\b|one\b|this\b|these\b|there\b|can\b|could\b|should\b|what\b|why\b|how\b|is\b|are\b|do\b|does\b|will\b)/i;
+/** True when the title is something a patient or carer would say (owner, 2 Jan 2027): third-person, ethical, policy, clinician and topic headings are not prefixed with "Doctor,". */
+export function isPatientVoice(title: string): boolean {
+  const t = title.trim();
+  if (/^doctor\b/i.test(t)) return true;
+  if (/^(?:a|an|the)\s+(?:patient|gp|doctor|clinician|family|parent|child|young person|competent|substitute|former|pharmaceutical|employer|relative|bereaved|colleague)\b/i.test(t)) return false;
+  if (/^[^.?!]{0,40}:\s/.test(t) || /\btelehealth\b/i.test(t) && !FIRST_PERSON.test(t)) return false;
+  return FIRST_PERSON.test(t) || SPOKEN_START.test(t);
+}
+
+/** Patient's words starting "Doctor, …" with a proper capital I; empty when the title is not in a patient's voice. */
 export function patientWords(title: string): string {
+  if (!isPatientVoice(title)) return "";
   let t = title.trim().replace(/\s+/g, " ");
   if (!/[.?!]$/.test(t)) t += ".";
   t = t.replace(/^doctor,?\s*/i, "");
@@ -70,6 +82,7 @@ export const VISIT_LABEL: Record<VisitType, string> = {
 
 /** 2–3 other ways patients commonly put the same visit (the type's standard opening plus plain variants). */
 export function otherWordings(title: string): string[] {
+  if (!isPatientVoice(title)) return [];
   const v = visitType(title), c = complaintOf(title).toLowerCase();
   const out = new Set<string>([OPENING[v]]);
   if (v === "pain") { out.add(`It really hurts – ${c}.`); out.add(`I can't get comfortable because of this ${c.replace(/^pain (in|on) (my )?/, "")}.`); }

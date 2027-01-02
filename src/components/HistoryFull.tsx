@@ -7,6 +7,7 @@ import { openingQuestions, AGENDA_QUESTION, CLOSING_CONCERN, TELL_ME_MORE } from
 import { isRequestPresentation } from "@/lib/nonClinical";
 import { chapterOfNumber } from "@/lib/chapterOf";
 import { mergeDiscriminatingQuestions, historyBucket } from "@/lib/discriminatingQuestions";
+import { dropRepeats } from "@/lib/questionOverlap";
 
 const Row = ({ q, a, label }: { q: string; a?: string; label?: string }) => (
   <tr>{label !== undefined && <td className="lbl">{label}</td>}<td className="history-question">{q}</td><td>{a ? <>If yes → {a}</> : null}</td></tr>
@@ -29,14 +30,26 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
   const ownName = oq.archetype !== "pain" && /SOCRATES|PQRST|OPQRST/i.test(p.history?.mnemonic ?? "") ? "" : (p.history?.mnemonic ?? "");
   const seenOwn = new Set<string>();
   const ownItems = (p.history?.items ?? []).filter((h) => { const k = (h.question ?? (h as { detail?: string }).detail ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); if (!k || seenOwn.has(k)) return false; seenOwn.add(k); return true; });
-  const ownBy = (bucket: string) => ownItems.filter(h => historyBucket(h.question ?? (h as {detail?: string}).detail ?? "") === bucket);
+  // Owner (2 Jan 2027): mnemonic/framework questions first; later groups drop any question the earlier ones already ask.
+  const frameworkAsked = oq.clarifiers.map(([, q]) => q);
+  const ownShown = dropRepeats(ownItems, (h) => h.question ?? (h as { detail?: string }).detail ?? "", frameworkAsked);
+  const ownBy = (bucket: string) => ownShown.filter(h => historyBucket(h.question ?? (h as {detail?: string}).detail ?? "") === bucket);
   const detailed = ((p.template as {historyQuestions?: {area?: string; q: string; why?: string}[]} | undefined)?.historyQuestions ?? []);
-  const detailBy = (bucket: string) => detailed.filter(h => historyBucket(h.q) === bucket);
+  const askedSoFar = [...frameworkAsked, ...ownShown.map((h) => h.question ?? (h as { detail?: string }).detail ?? "")];
+  const detailedShown = dropRepeats(detailed, (h) => h.q, askedSoFar);
+  const detailBy = (bucket: string) => detailedShown.filter(h => historyBucket(h.q) === bucket);
   const ownBody = (rows: typeof ownItems) => rows.map((h, i) => <tr key={i}><td className="lbl"><span className="letter mr-1">{h.letter}</span>{h.label}</td><td colSpan={2} className="history-question">{h.question ?? (h as {detail?: string}).detail}</td></tr>);
   const detailBody = (rows: typeof detailed) => rows.map((h, i) => <tr key={i}><td className="lbl">{h.area ?? ""}</td><td className="history-question">{h.q}</td><td className="text-[0.9em]">{h.why ?? ""}</td></tr>);
-  const discriminating = !nc && !req ? mergeDiscriminatingQuestions(p) : [];
+  const discriminating0 = !nc && !req ? mergeDiscriminatingQuestions(p) : [];
+  const discriminating = dropRepeats(discriminating0, (d) => d.question);
+  const allDisc = discriminating0;
+  const repeated = [
+    ...(own ? ownItems.filter((h) => !ownShown.includes(h)).map((h) => [h.letter, h.label, h.question ?? (h as { detail?: string }).detail].filter(Boolean).join(" · ")) : []),
+    ...detailed.filter((h) => !detailedShown.includes(h)).map((h) => [h.area, h.q, h.why].filter(Boolean).join(" — ")),
+    ...allDisc.filter((d) => !discriminating.includes(d)).map((d) => [d.question, d.cause, d.positive, d.followUp].filter(Boolean).join(" — ")),
+  ];
   const by = (bucket: string) => discriminating.filter(d => historyBucket(d.question) === bucket);
-  const questionHead = <tr><th>Question to ask</th><th>Possible condition</th><th>Positive answer means</th></tr>;
+  const questionHead = <tr><th>Question to ask</th><th>If yes – possible condition</th><th>What the answer means</th></tr>;
   const questionBody = (rows: typeof discriminating) => rows.map((d, i) => <tr key={i}><td className="history-question">{d.question}</td><td className="lbl">{d.cause}</td><td>{d.positive}{d.followUp ? <> → <i>then ask:</i> <span className="history-question">{d.followUp}</span></> : null}</td></tr>);
   const hx = HX.filter((g) => !(nc && g.clinicalOnly)).map((g, i) => ({ ...g, n: i + 2 }));
   const grp = (g: (typeof hx)[number]) => <Group key={g.key} t={`${g.n}. ${g.title}`} layout="question">{g.rows.map(([q, a], i) => <Row key={i} q={q} a={a} />)}</Group>;
@@ -56,6 +69,7 @@ export function HistoryFull({ p, nc }: { p: Presentation; nc: boolean }) {
         {own && ownBy("discriminator").length ? <Group t={ownName ? `Topic-specific questions – ${ownName}` : "Topic-specific questions"}>{ownBody(ownBy("discriminator"))}</Group> : null}
         {detailBy("discriminator").length ? <Group t="Detailed questions for this presentation" layout="detailed">{detailBody(detailBy("discriminator"))}</Group> : null}
         {by("discriminator").length ? <Group t="Discriminating questions (ask → possible condition → what a yes means)" layout="discriminator">{questionHead}{questionBody(by("discriminator"))}</Group> : null}
+        {repeated.length ? <details className="mb-[1.5mm]"><summary className="cursor-pointer text-navy font-bold">Same questions, other wording ({repeated.length})</summary><ul className="ticks">{repeated.map((q, i) => <li key={i}><span>{q}</span></li>)}</ul></details> : null}
         <p className="history-question mt-2">{CLOSING_CONCERN}</p>
       </div>
     </section>

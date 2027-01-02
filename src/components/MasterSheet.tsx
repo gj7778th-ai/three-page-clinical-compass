@@ -32,6 +32,8 @@ import { ConsultDomains } from "./ConsultDomains";
 import { splitInvestigations, ecgIndicated, STEP5_TITLE, STEP6_TITLE, STEP7_TITLE, STEP8_TITLE, STEP9_TITLE, FURTHER_SETTING_NOTE } from "@/lib/investigationSplit";
 import { InvestigationRows, RiskAssessment } from "./Sheets";
 import { ActionDisclosure } from "./ActionDisclosure";
+import { Safety } from "./SafetyLines";
+import { sameQuestion } from "@/lib/questionOverlap";
 import { assessmentPathway } from "@/lib/assessmentPathway";
 
 /**
@@ -62,24 +64,50 @@ function History({ p, r }: { p: Sheet; r: Redesign }) {
   const areas = new Map(rows.map((h) => [h.area, h]));
   const links = (p.template as { questionLinks?: Link5[] } | undefined)?.questionLinks;
   let n = 4;
-  const ask = (item: HistoryAsk) => {
+  // Owner (2 Jan 2027): no repeats and no separate clarification heading; each question carries "If yes" (possible cause) and, where the sheet states it, "If no".
+  const isNo = (t: string) => /^(?:no\b|none\b|absent\b|negative\b|not\b)/i.test(t.trim());
+  const extra: { q: string; yes: string[]; no: string[]; same?: string[] }[] = r.derived ? [
+    ...(p.discriminators ?? []).filter((d) => d.question?.trim()).map((d) => ({ q: d.question, yes: [`${d.cause}${d.positive ? ` — ${d.positive}` : ""}${d.followUp ? ` → then ask: ${d.followUp}` : ""}`], no: [] as string[] })),
+    ...(links ?? []).filter((l) => l.q?.trim()).map((l) => ({ q: l.q, yes: l.answers.filter((a) => !isNo(a.answer)).map((a) => `${l.answers.length > 1 || !/^yes\b/i.test(a.answer.trim()) ? `${a.answer}: ` : ""}${a.pointsTo}${a.why ? ` — ${a.why}` : ""}`), no: l.answers.filter((a) => isNo(a.answer)).map((a) => `${a.pointsTo}${a.why ? ` — ${a.why}` : ""}`) })),
+  ] : [];
+  const shown = r.history.flatMap((g) => g.items.map((item) => item.q ?? (item.idx !== undefined ? rows[item.idx]?.question : item.area ? areas.get(item.area)?.question : "") ?? ""));
+  const attached = new Map<string, typeof extra>();
+  const standalone: typeof extra = [];
+  for (const e of extra) {
+    const home = shown.find((q) => q && sameQuestion(q, e.q)) ?? standalone.find((x) => sameQuestion(x.q, e.q))?.q;
+    const twin = standalone.find((x) => x.q === home);
+    if (twin) { twin.same = [...(twin.same ?? []), e.q]; twin.yes.push(...e.yes.filter((y) => !twin.yes.includes(y))); twin.no.push(...e.no.filter((y) => !twin.no.includes(y))); }
+    else if (home) attached.set(home, [...(attached.get(home) ?? []), e]);
+    else standalone.push({ ...e, yes: [...e.yes], no: [...e.no] });
+  }
+  const YesNo = ({ yes, no }: { yes: string[]; no: string[] }) => <>
+    {yes.length ? <p className="cp-yes"><b>If yes:</b> {yes.length === 1 ? yes[0] : <span className="cp-yn-list">{yes.map((y) => <span key={y}>{y}</span>)}</span>}</p> : null}
+    {no.length ? <p className="cp-no"><b>If no:</b> {no.length === 1 ? no[0] : <span className="cp-yn-list">{no.map((y) => <span key={y}>{y}</span>)}</span>}</p> : null}
+  </>;
+  const ask = (item: HistoryAsk & { no?: string[] }) => {
     const h = item.idx !== undefined ? rows[item.idx] : item.area ? areas.get(item.area) : undefined;
     const question = item.q ?? h?.question ?? "";
     const cues = h ? [...h.original.map((i) => p.history?.items[i]?.question), ...h.discriminators.map((i) => { const d = p.discriminators?.[i]; return d ? `${d.cause}: ${clinicalMeaning(d.positive)} → ${d.followUp}` : undefined; }), ...h.links.flatMap((i) => links?.[i]?.answers.map((a) => `${clinicalMeaning(a.answer)} → ${a.pointsTo}. ${a.why}`) ?? [])].filter((x): x is string => !!x) : [];
-    const hasClarification = !!(item.clarify?.length || h);
+    const more = attached.get(question) ?? [];
+    const yes = [...(r.derived && h?.meaning ? [h.meaning] : []), ...(item.yes ?? []), ...more.flatMap((m) => m.yes)].filter((x, i, all) => x.trim() && all.indexOf(x) === i);
+    const no = [...(item.no ?? []), ...more.flatMap((m) => m.no)].filter((x, i, all) => x.trim() && all.indexOf(x) === i);
+    const same = [...(item.same ?? []), ...more.map((m) => m.q), ...more.flatMap((m) => m.same ?? [])].filter((x, i, all) => x.trim() && x !== question && all.indexOf(x) === i);
+    const area = r.derived && h?.area && h.area !== "Focused history" ? h.area : "";
+    const hasClarification = !!(item.clarify?.length || h || yes.length || no.length || same.length || area);
     n += 1;
     return <li className="cp-ask" key={`${n}-${question}`} data-has-clarification={hasClarification ? "" : undefined}>
       <p className="cp-question"><span className="cp-num">{n}</span>{question}</p>
       {hasClarification ? <div className="cp-clarify">
-        <span className="cp-clarify-h"><CLINICAL_ICONS.clarification aria-hidden="true" />Focused clarification</span>
         {item.clarify?.length ? <ul className="cp-answers">{item.clarify.map(([a, c]) => <li key={a}><span className="cp-answer">{a}</span> → <span className="hl-condition" data-nohl="">{c}</span></li>)}</ul> : null}
-        {h ? <>
-          <p>{h.meaning}</p>
-          {r.derived && h.area ? <p className="cp-prompt" data-nohl=""><b>{h.area}</b></p> : null}
-          {r.derived ? null : <><p className="cp-limit"><b>Does not exclude:</b> {h.limitations}</p>
-          <p className="cp-also"><b>Also ask:</b> {h.alternatives}</p></>}
-          {cues.length ? <details className="cp-source-detail"><summary>More diagnostic cues ({cues.length})</summary><ul className="cp-list">{cues.map((c) => <li key={c}>{c}</li>)}</ul></details> : null}
+        {h && !r.derived ? <>
+          <p className="cp-yes"><b>If yes:</b> {h.meaning}</p>
+          <p className="cp-no"><b>If no:</b> does not exclude — {h.limitations}</p>
+          <p className="cp-also"><b>Also ask:</b> {h.alternatives}</p>
         </> : null}
+        {area ? <p className="cp-prompt" data-nohl=""><b>{area}</b></p> : null}
+        <YesNo yes={yes} no={no} />
+        {same.length ? <details className="cp-source-detail"><summary>Same question, other wording ({same.length})</summary><ul className="cp-list">{same.map((c) => <li key={c}>{c}</li>)}</ul></details> : null}
+        {cues.length ? <details className="cp-source-detail"><summary>More diagnostic cues ({cues.length})</summary><ul className="cp-list">{cues.map((c) => <li key={c}>{c}</li>)}</ul></details> : null}
       </div> : null}
     </li>;
   };
@@ -92,9 +120,11 @@ function History({ p, r }: { p: Sheet; r: Redesign }) {
         
       </ol>
       {r.history.map((g) => <section className="cp-history-group" key={g.group}><h4 className="cp-group-h">{g.group === "Original focused respiratory questions" ? "Additional respiratory questions" : g.group}</h4><ol className="cp-asks">{g.items.map(ask)}</ol></section>)}
-      {(r.actionCard || r.derived) && (p.openingQuestions?.length || p.discriminators?.length) ? <details className="cp-source-detail"><summary>Additional questions</summary>
+      {standalone.length ? <section className="cp-history-group" data-testid="discriminating-questions"><h4 className="cp-group-h">Discriminating questions</h4><ol className="cp-asks">{standalone.map(ask)}</ol></section> : null}
+      {r.derived && (standalone.length || attached.size) ? <p className="cp-prompt">A “no” answer makes the linked cause less likely but does not exclude it unless the line says so.</p> : null}
+      {(r.actionCard || r.derived) && (p.openingQuestions?.length || (!r.derived && p.discriminators?.length)) ? <details className="cp-source-detail"><summary>Additional questions</summary>
         {(p.openingQuestions as unknown as (string | { patientSays: string; ask: string; pointsTo: string })[] | undefined)?.map((x, i) => typeof x === "string" ? <p className="cp-question" key={i}>{x}</p> : <div className="cp-field" key={i}><strong>“{x.patientSays}”</strong><p>{x.ask}</p><p className="cp-prompt">{x.pointsTo}</p></div>)}
-        {p.discriminators?.map((x, i) => <div className="cp-field" key={i}><strong>{x.cause}</strong><p>{x.question}</p><p className="cp-positive-finding" data-nohl="">{x.positive}</p><p>{x.followUp}</p></div>)}
+        {r.derived ? null : p.discriminators?.map((x, i) => <div className="cp-field" key={i}><strong>{x.cause}</strong><p>{x.question}</p><p className="cp-positive-finding" data-nohl="">{x.positive}</p><p>{x.followUp}</p></div>)}
       </details> : null}
       <p className="cp-question cp-history-close">{CLOSING_CONCERN}</p>
     </Sec>
@@ -181,10 +211,6 @@ function Examination({ p, r }: { p: Sheet; r: Redesign }) {
 }
 
 /** Step 13: everything after the dose sits under it in small type with colour-coded labels (owner 1 Jan 2027); empty items are not listed. */
-function Safety({ contra, se, serious, interactions, monitoring }: { contra?: string | undefined; se?: string | undefined; serious?: string | undefined; interactions?: string | undefined; monitoring?: string | undefined }) {
-  const items = [["contra", "Contraindications", contra], ["se", "Side effects", se], ["serious", "Serious", serious], ["interact", "Interactions", interactions], ["monitor", "Monitoring", monitoring]] as const;
-  return <>{items.map(([kind, label, text]) => text?.trim() && text.trim() !== "—" ? <p key={kind} className="cp-safety" data-kind={kind}><b>{label}:</b> {text}</p> : null)}</>;
-}
 function Management({ p, r }: { p: Sheet; r: Redesign }) {
   const pathoIndex = usePathophysiologyIndex();
   const d = p.differentials ?? { common: [], lessCommon: [], rare: [] };

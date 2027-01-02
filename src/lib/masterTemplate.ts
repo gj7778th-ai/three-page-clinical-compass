@@ -6,6 +6,7 @@ import { adaptiveQuestion } from "./complaintQuestions";
 import { isWorkThreeStage } from "./workInjury";
 import { patientWords } from "./sheetHeader";
 import { termIn } from "./termMatch";
+import { sameQuestion } from "./questionOverlap";
 import { isAssessmentVisit } from "./assessmentVisits";
 import EXCLUDED from "@/data/refs/master-template-exclusions.json";
 
@@ -38,9 +39,18 @@ export function deriveRedesign(p: MasterSource): Redesign {
   const asked = new Set(hq.map((h) => (h.q ?? "").trim().toLowerCase()));
   const structured = (p.history?.items ?? []).map((i) => ({ ...i, text: (i.question ?? i.detail ?? "").trim() })).filter((i) => (i.text || i.label?.trim()) && (!!i.label?.trim() || !asked.has(i.text.toLowerCase())))
     .map((i) => ({ q: [i.letter, i.label].filter((x) => x?.trim()).join(" · ") ? `${[i.letter, i.label].filter((x) => x?.trim()).join(" · ")}${i.text ? ` — ${i.text}` : ""}` : i.text }));
+  // Owner (2 Jan 2027): mnemonic questions first, then only the questions the mnemonic did not already ask; a repeated question's reason moves under the mnemonic question.
   const history: Redesign["history"] = [];
-  if (hq.length) history.push({ group: "Focused questions", items: hq.map((_, idx) => ({ idx })) });
-  if (structured.length) history.push({ group: hq.length ? (p.history?.mnemonic ? `${p.history.mnemonic} framework` : "Structured questions") : "Focused questions", items: structured });
+  const mnemonic = (structured as HistoryAsk[]).map((x) => ({ ...x }));
+  const other: HistoryAsk[] = [];
+  hq.forEach((h, idx) => {
+    const twin = mnemonic.find((m) => sameQuestion(m.q ?? "", h.q ?? ""));
+    const why = (h as { why?: string }).why?.trim();
+    if (twin) { if (why) twin.yes = [...(twin.yes ?? []), why]; twin.same = [...(twin.same ?? []), [h.area, h.q].filter((x) => x?.trim()).join(" — ")]; }
+    else other.push({ idx });
+  });
+  if (mnemonic.length) history.push({ group: p.history?.mnemonic ? `${p.history.mnemonic} questions` : hq.length ? "Structured questions" : "Focused questions", items: mnemonic });
+  if (other.length) history.push({ group: mnemonic.length ? "Other questions" : "Focused questions", items: other });
   const sn = p.template?.safetyNet as RAG | undefined;
   const card = sn && [sn.red, sn.amber, sn.green].every((x) => Array.isArray(x)) && (sn.red!.length || sn.amber!.length || sn.green!.length) ? { red: sn.red!, amber: sn.amber!, green: sn.green! } : undefined;
   return {
@@ -60,7 +70,7 @@ export function redesignFor(p: MasterSource): Redesign | undefined {
 }
 export const usesMasterTemplate = (p: MasterSource) => !!redesignFor(p);
 
-export type HistoryAsk = { q?: string; area?: string; idx?: number; clarify?: [string, string][] };
+export type HistoryAsk = { q?: string; area?: string; idx?: number; clarify?: [string, string][]; yes?: string[]; same?: string[] };
 export type TreatmentRow = { line: string; drug: string; dose: string; se: string; caution: string };
 export type Redesign = {
   version: string; review?: string;

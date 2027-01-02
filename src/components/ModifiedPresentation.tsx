@@ -1,4 +1,5 @@
 import { DeviceBrand } from "./DeviceBrand";
+import { Safety } from "./SafetyLines";
 import { SafeTop } from "@/components/SafeTop";
 import { AdminOpening } from "@/components/AdminOpening";
 import type { Presentation } from "@/lib/presentations";
@@ -33,7 +34,7 @@ export function ClinicalModules({ p }: { p: Presentation }) {
       <Sec n="9" title={STEP9_TITLE} color="blue"><table className="grid-t"><tbody>{f?.imaging?.map((x, i) => <tr key={i}><td className="lbl">{x.modality}</td><td><b>{x.finding}</b> – {x.suggests}</td><td><DiagnosticAccuracy claim={x} /></td></tr>)}</tbody></table>{!f?.imaging?.length && <p>No positive imaging findings supplied in this sheet.</p>}</Sec>
     </>}
     {has("differentials") && !p.template?.ddxRows?.length && (ddx.length > 0 || !!p.variantDdx?.length) && <Sec title="Clinical differential assessment" color="blue"><Ticks items={ddx} /><VariantPatterns variants={p.variantDdx} /></Sec>}
-    {has("medicines") && drugs.length > 0 && <Sec title="Indicated medicines" color="purple"><div className="overflow-x-auto"><table className="grid-t"><thead><tr><th>Generic medicine</th><th>Indication</th><th>Dose</th><th>Cautions and monitoring</th></tr></thead><tbody>{drugs.map((r, i) => <tr key={i}><td>{r.drug}<DeviceBrand drug={r.drug} cls={r.class} dose={r.dose} /></td><td>{r.indication}</td><td>{r.dose}</td><td>{[r.sideEffects, r.contraindications, r.interactions, r.monitoring].filter(Boolean).join(" · ")}</td></tr>)}</tbody></table></div></Sec>}
+    {has("medicines") && drugs.length > 0 && <Sec title="Indicated medicines" color="purple"><div className="overflow-x-auto"><table className="grid-t"><thead><tr><th>Generic medicine</th><th>Indication</th><th>Dose and safety</th></tr></thead><tbody>{drugs.map((r, i) => <tr key={i}><td>{r.drug}<DeviceBrand drug={r.drug} cls={r.class} dose={r.dose} /></td><td>{r.indication}</td><td><div className="step13-dose">{r.dose}</div><Safety contra={r.contraindications} se={r.sideEffects} interactions={r.interactions} monitoring={r.monitoring} /></td></tr>)}</tbody></table></div></Sec>}
   </>;
 }
 
